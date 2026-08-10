@@ -285,6 +285,7 @@ print_plan() {
   echo "  Keep the same case and label across dry run, preflight, and interactive capture."
   echo
   echo "Phases:"
+  echo "  NATIVE_SESSION_PHASE=post-signal-check RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh"
   echo "  NATIVE_SESSION_PHASE=prepare  RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh"
   echo "  NATIVE_SESSION_PHASE=capture-dry-run bash docs/test-cases/native-manual-device-session.sh"
   echo "  NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh"
@@ -556,6 +557,18 @@ print_plan() {
   echo '6. Run native result readiness before apply; capture output alone is not completion evidence.'
 }
 
+run_post_signal_check() {
+  echo "Refreshing post-signal native/manual gates."
+  run_command 'npm run test:native-target-signal'
+  require_native_rerun_gate_open
+  run_command 'npm run test:native-unblocker'
+  run_command 'npm run test:native-target-signal'
+  require_native_rerun_gate_open
+  run_command 'npm run test:native-readiness'
+  run_command 'npm run test:native-manual-handoff'
+  run_command 'npm run test:native-manual-session-preflight'
+}
+
 run_prepare() {
   require_native_rerun_gate_open
   echo "Preparing connected native target."
@@ -604,6 +617,9 @@ case "$PHASE" in
   plan)
     print_plan
     ;;
+  post-signal-check)
+    run_post_signal_check
+    ;;
   prepare)
     run_prepare
     ;;
@@ -624,7 +640,7 @@ case "$PHASE" in
     ;;
   all)
     require_all_phase_finalization_confirmation
-    require_native_rerun_gate_open
+    run_post_signal_check
     run_prepare
     run_command 'npm run test:native-manual-session-preflight'
     run_capture_preflight

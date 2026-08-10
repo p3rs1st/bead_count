@@ -2255,6 +2255,7 @@ const expectedNativeManualSessionScriptAssertions = [
   "generated session shell rejects placeholder, missing, live, template, draft, skeleton, and report paths before finalization commands",
   "generated session shell requires RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 before all-phase finalization",
   "generated session shell rejects malformed session gate values before phase execution",
+  "generated session shell refreshes post-signal target, unblocker, readiness, handoff, and preflight gates before all-phase execution",
   "generated session shell delegates capture execution to the existing dry-run-gated capture helper",
   "generated session shell preserves prepare, capture, and finalization command order from the next-actions report",
   "generated session shell exposes per-phase execution through NATIVE_SESSION_PHASE",
@@ -15323,7 +15324,17 @@ assert.deepEqual(
 );
 assert.deepEqual(
   nativeManualSessionScriptReport.script.phases,
-  ["plan", "prepare", "capture-dry-run", "capture-preflight", "capture-interactive", "capture-continuous", "finalize", "all"],
+  [
+    "plan",
+    "post-signal-check",
+    "prepare",
+    "capture-dry-run",
+    "capture-preflight",
+    "capture-interactive",
+    "capture-continuous",
+    "finalize",
+    "all",
+  ],
   "native manual session script phase list changed unexpectedly",
 );
 assert.deepEqual(
@@ -15880,6 +15891,13 @@ assert(
     nativeManualSessionScript.includes("Candidate checks blocked while case reports: missing_evidence_files") &&
     nativeManualSessionScript.includes("Connected-device quick start:") &&
     nativeManualSessionScript.includes("Connect a real Android device or stable simulator that can launch the app UI.") &&
+    nativeManualSessionScript.includes(
+      "NATIVE_SESSION_PHASE=post-signal-check RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    ) &&
+    nativeManualSessionScript.includes("run_post_signal_check") &&
+    /run_post_signal_check\(\) \{[\s\S]*npm run test:native-target-signal[\s\S]*require_native_rerun_gate_open[\s\S]*npm run test:native-unblocker[\s\S]*npm run test:native-readiness[\s\S]*npm run test:native-manual-handoff[\s\S]*npm run test:native-manual-session-preflight/.test(
+      nativeManualSessionScript,
+    ) &&
     nativeManualSessionScript.includes("Rerun npm run test:native-manual-session-preflight after prepare.") &&
     nativeManualSessionScript.includes("Do not run blocked emulator/package-reuse attempts again until the native target signal changes.") &&
     nativeManualSessionScript.includes("must not be treated as completion evidence") &&
@@ -15915,7 +15933,7 @@ assert(
     /run_candidate_command 'npm run test:native-result-readiness'/.test(nativeManualSessionFinalizeFunction) &&
     /run_candidate_command 'npm run test:native-result-apply'/.test(nativeManualSessionFinalizeFunction) &&
     /require_all_phase_finalization_confirmation/.test(nativeManualSessionAllPhase) &&
-    /require_native_rerun_gate_open[\s\S]*run_prepare[\s\S]*run_command 'npm run test:native-manual-session-preflight'[\s\S]*run_capture_preflight[\s\S]*run_capture_interactive/.test(
+    /run_post_signal_check[\s\S]*run_prepare[\s\S]*run_command 'npm run test:native-manual-session-preflight'[\s\S]*run_capture_preflight[\s\S]*run_capture_interactive/.test(
       nativeManualSessionAllPhase,
     ) &&
     /run_capture_preflight/.test(nativeManualSessionAllPhase) &&

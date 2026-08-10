@@ -403,6 +403,7 @@ const assertions = [
   "generated session shell rejects placeholder, missing, live, template, draft, skeleton, and report paths before finalization commands",
   "generated session shell requires RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 before all-phase finalization",
   "generated session shell rejects malformed session gate values before phase execution",
+  "generated session shell refreshes post-signal target, unblocker, readiness, handoff, and preflight gates before all-phase execution",
   "generated session shell delegates capture execution to the existing dry-run-gated capture helper",
   "generated session shell preserves prepare, capture, and finalization command order from the next-actions report",
   "generated session shell exposes per-phase execution through NATIVE_SESSION_PHASE",
@@ -1160,6 +1161,7 @@ const sessionLines = [
   "  echo \"  Keep the same case and label across dry run, preflight, and interactive capture.\"",
   "  echo",
   "  echo \"Phases:\"",
+  "  echo \"  NATIVE_SESSION_PHASE=post-signal-check RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh\"",
   "  echo \"  NATIVE_SESSION_PHASE=prepare  RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh\"",
   "  echo \"  NATIVE_SESSION_PHASE=capture-dry-run bash docs/test-cases/native-manual-device-session.sh\"",
   "  echo \"  NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh\"",
@@ -1286,6 +1288,18 @@ const sessionLines = [
   ...capturePhase.captureProvenanceChecklist.map((item) => `  echo ${shellQuote(item)}`),
   "}",
   "",
+  "run_post_signal_check() {",
+  "  echo \"Refreshing post-signal native/manual gates.\"",
+  "  run_command 'npm run test:native-target-signal'",
+  "  require_native_rerun_gate_open",
+  "  run_command 'npm run test:native-unblocker'",
+  "  run_command 'npm run test:native-target-signal'",
+  "  require_native_rerun_gate_open",
+  "  run_command 'npm run test:native-readiness'",
+  "  run_command 'npm run test:native-manual-handoff'",
+  "  run_command 'npm run test:native-manual-session-preflight'",
+  "}",
+  "",
   "run_prepare() {",
   "  require_native_rerun_gate_open",
   "  echo \"Preparing connected native target.\"",
@@ -1326,6 +1340,9 @@ const sessionLines = [
   "  plan)",
   "    print_plan",
   "    ;;",
+  "  post-signal-check)",
+  "    run_post_signal_check",
+  "    ;;",
   "  prepare)",
   "    run_prepare",
   "    ;;",
@@ -1346,7 +1363,7 @@ const sessionLines = [
   "    ;;",
   "  all)",
   "    require_all_phase_finalization_confirmation",
-  "    require_native_rerun_gate_open",
+  "    run_post_signal_check",
   "    run_prepare",
   "    run_command 'npm run test:native-manual-session-preflight'",
   "    run_capture_preflight",
@@ -1467,6 +1484,9 @@ assert(
     ) &&
     dryRun.stdout.includes("  Do not run blocked emulator/package-reuse attempts again until the native target signal changes.") &&
     dryRun.stdout.includes("Next recommended capture:") &&
+    dryRun.stdout.includes(
+      "  NATIVE_SESSION_PHASE=post-signal-check RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    ) &&
     dryRun.stdout.includes(`  Case: ${nextRecommendedCapture.caseId}`) &&
     dryRun.stdout.includes(`  Label: ${nextRecommendedCapture.captureLabel}`) &&
     dryRun.stdout.includes(`  Queue command: ${nextRecommendedCapture.nextCaptureCommand}`) &&
@@ -1611,6 +1631,36 @@ assert(
     staleSourceDryRunCheck.expectedCaseIdsPrinted &&
     staleSourceDryRunCheck.shortcutExcludedCasesOmitted,
   "session script stale-source capture dry-run must forward STALE_SOURCE_ONLY=1 to the capture helper and exclude shortcut-excluded cases",
+);
+
+const postSignalCheckDryRun = runSessionScript({ NATIVE_SESSION_PHASE: "post-signal-check" });
+assert.equal(postSignalCheckDryRun.status, 0, `session script post-signal dry-run must pass: ${postSignalCheckDryRun.stderr}`);
+assert(
+  postSignalCheckDryRun.stdout.includes("Refreshing post-signal native/manual gates.") &&
+    postSignalCheckDryRun.stdout.includes("[dry-run] npm run test:native-target-signal") &&
+    postSignalCheckDryRun.stdout.includes("[dry-run] npm run test:native-unblocker") &&
+    postSignalCheckDryRun.stdout.includes("[dry-run] npm run test:native-readiness") &&
+    postSignalCheckDryRun.stdout.includes("[dry-run] npm run test:native-manual-handoff") &&
+    postSignalCheckDryRun.stdout.includes("[dry-run] npm run test:native-manual-session-preflight"),
+  "session script post-signal dry-run must show the ordered post-signal refresh gates",
+);
+
+const postSignalCheckBlocked = spawnSync("bash", [SESSION_SCRIPT_PATH], {
+  cwd: process.cwd(),
+  encoding: "utf8",
+  timeout: 30000,
+  env: {
+    ...process.env,
+    NATIVE_SESSION_PHASE: "post-signal-check",
+    RUN_NATIVE_SESSION: "1",
+  },
+});
+assert.notEqual(postSignalCheckBlocked.status, 0, "session script post-signal execution must fail closed while rerun gate is blocked");
+assert(
+  postSignalCheckBlocked.stdout.includes("Refreshing post-signal native/manual gates.") &&
+    postSignalCheckBlocked.stderr.includes("Native rerun gate is closed: blocked_until_new_native_target_signal") &&
+    postSignalCheckBlocked.stderr.includes("Refresh command: npm run test:native-target-signal"),
+  "session script post-signal execution must refresh target signal then stop on the closed rerun gate",
 );
 
 const capturePreflightDryRun = runSessionScript({ NATIVE_SESSION_PHASE: "capture-preflight" });
@@ -1962,7 +2012,17 @@ const report = {
     },
     recommendedAdbCommand: "adb",
     recommendedAdbCommandSource: "bootstrapped Android SDK platform-tools PATH",
-    phases: ["plan", "prepare", "capture-dry-run", "capture-preflight", "capture-interactive", "capture-continuous", "finalize", "all"],
+    phases: [
+      "plan",
+      "post-signal-check",
+      "prepare",
+      "capture-dry-run",
+      "capture-preflight",
+      "capture-interactive",
+      "capture-continuous",
+      "finalize",
+      "all",
+    ],
     appSourceFingerprint: manualPlanReport.appSourceFingerprint,
     resultEntryChecklist,
     candidateInitialization,

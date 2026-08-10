@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-10T00:12:24.171Z",
+  "generatedAt": "2026-08-10T00:38:33.532Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "c7db66b8aa2c465b583a82a4af961915b89945755147130cab76f226d9937c2f"
+      "sha256": "c278b689073061927a79fb3654211d816274db46f3456e30e5781a5ac3b7c2c2"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,11 +19,11 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "be6b49a12623f0555dc96db6571482ff3ded3ee3d852fc95f6df948063989233"
+      "sha256": "301eff82693e1c1e59436354c35a0be4ed9a0e1fabd756537dae0e37d59247a6"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "a3d5ed451b1f1e055b0470f940c276e0d60df84ee6084120c8dfd135bd1df125"
+      "sha256": "ccd62add9c369ba6623f23b45a0fdf0a0c241072fab4443e7270e06f728798e6"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
@@ -31,7 +31,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "d7fe11da6ed18feda896a93ad6ddfb3b71fbe753b45d348c1fc6630287dffab3"
+      "sha256": "0001dd86eaa8e331b6c4e1739ee670b59179363bc8125c33ff47fff21227b69c"
     }
   ],
   "passed": true,
@@ -73,8 +73,8 @@
   },
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "1cd59c10c3576791b660213d2b8731b0e855933e65d8cf2cd821e2a414d54cc4",
-    "lineCount": 639,
+    "sha256": "37657f17c1021eac5931d82f605948025631d68fd2caf3578053c40622e67ecd",
+    "lineCount": 655,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
     "phaseVariable": "NATIVE_SESSION_PHASE",
@@ -94,6 +94,7 @@
     "recommendedAdbCommandSource": "bootstrapped Android SDK platform-tools PATH",
     "phases": [
       "plan",
+      "post-signal-check",
       "prepare",
       "capture-dry-run",
       "capture-preflight",
@@ -631,6 +632,7 @@
     "    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt: capture provenance must include current App source fingerprint e38c193ac898d0fb159d38c500790f3c5fe368777de5c81a915e1ca61c7a5512",
     "  Keep the same case and label across dry run, preflight, and interactive capture.",
     "Phases:",
+    "  NATIVE_SESSION_PHASE=post-signal-check RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
     "  NATIVE_SESSION_PHASE=prepare  RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
     "  NATIVE_SESSION_PHASE=capture-dry-run bash docs/test-cases/native-manual-device-session.sh",
     "  NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
@@ -1169,6 +1171,13 @@
       "name": "all-dry-run",
       "exitCode": 0,
       "stdoutTail": [
+        "Refreshing post-signal native/manual gates.",
+        "[dry-run] npm run test:native-target-signal",
+        "[dry-run] npm run test:native-unblocker",
+        "[dry-run] npm run test:native-target-signal",
+        "[dry-run] npm run test:native-readiness",
+        "[dry-run] npm run test:native-manual-handoff",
+        "[dry-run] npm run test:native-manual-session-preflight",
         "Preparing connected native target.",
         "[dry-run] npm run test:native-device-evidence",
         "[dry-run] npm run test:native-fixture-staging",
@@ -1252,6 +1261,7 @@
     "generated session shell rejects placeholder, missing, live, template, draft, skeleton, and report paths before finalization commands",
     "generated session shell requires RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 before all-phase finalization",
     "generated session shell rejects malformed session gate values before phase execution",
+    "generated session shell refreshes post-signal target, unblocker, readiness, handoff, and preflight gates before all-phase execution",
     "generated session shell delegates capture execution to the existing dry-run-gated capture helper",
     "generated session shell preserves prepare, capture, and finalization command order from the next-actions report",
     "generated session shell exposes per-phase execution through NATIVE_SESSION_PHASE",

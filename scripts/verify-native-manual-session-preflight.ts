@@ -901,6 +901,7 @@ assert(
     sessionShell.includes("npm run test:native-manual-result-entry-checklist") &&
     sessionShell.includes("docs/test-cases/native-manual-result-entry-checklist.md") &&
     sessionShell.includes("run_candidate_command") &&
+    sessionShell.includes("run_post_signal_check") &&
     sessionShell.includes("require_finalization_candidate") &&
     sessionShell.includes("reject_forbidden_finalization_candidate") &&
     sessionShell.includes("require_all_phase_finalization_confirmation") &&
@@ -917,6 +918,7 @@ assert(
     /run_candidate_command 'npm run test:native-result-readiness'/.test(finalizeFunction) &&
     /run_candidate_command 'npm run test:native-result-apply'/.test(finalizeFunction) &&
     /require_all_phase_finalization_confirmation/.test(allPhase) &&
+    /run_post_signal_check/.test(allPhase) &&
     /run_capture_interactive/.test(allPhase) &&
     /run_finalize/.test(allPhase),
   "session shell must keep capture execution phases behind RUN_NATIVE_SESSION and finalization behind MANUAL_NATIVE_RESULTS_PATH",
@@ -941,6 +943,7 @@ assert.deepEqual(
 assert.equal(sessionScriptReport.script.phaseVariable, "NATIVE_SESSION_PHASE");
 assert.deepEqual(sessionScriptReport.script.phases, [
   "plan",
+  "post-signal-check",
   "prepare",
   "capture-dry-run",
   "capture-preflight",
