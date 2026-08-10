@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-10T14:11:00.753Z",
+  "generatedAt": "2026-08-10T14:27:30.345Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-target-wait.ts",
-      "sha256": "1aeda295c6d7953336c9727f7cf685986b1fd58b543e7f998194126857b5dede"
+      "sha256": "74062f1c4c448efe50f1463849ab8264db1dfb3a3992a500ab94ca4b00ef0db5"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/wait-native-target-signal.ts",
-      "sha256": "43586d5d74ae52a162dd595ef6b47189b70893b4c69473438431095509d463fa"
+      "sha256": "8de30a5f44dbdf0e9f24ce0a7a60419ff6e2f49892d7db3162f81e9306aa8eca"
     }
   ],
   "passed": true,
@@ -65,10 +65,10 @@
     ],
     "stderrTail": [
       "AssertionError [ERR_ASSERTION]: NATIVE_TARGET_WAIT_ATTEMPTS must be between 1 and 120",
-      "    at readPositiveInteger (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:93:3)",
-      "    at run (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:154:23)",
-      "    at assert (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:226:1)",
-      "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:229:2)",
+      "    at readPositiveInteger (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:103:3)",
+      "    at run (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:172:23)",
+      "    at assert (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:248:1)",
+      "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:251:2)",
       "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
       "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
       "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
@@ -91,10 +91,10 @@
     ],
     "stderrTail": [
       "AssertionError [ERR_ASSERTION]: NATIVE_TARGET_WAIT_INTERVAL_SECONDS must be a positive integer",
-      "    at readPositiveInteger (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:91:3)",
-      "    at run (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:155:27)",
-      "    at assert (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:226:1)",
-      "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:229:2)",
+      "    at readPositiveInteger (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:101:3)",
+      "    at run (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:173:27)",
+      "    at assert (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:248:1)",
+      "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:251:2)",
       "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
       "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
       "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
@@ -111,7 +111,7 @@
   },
   "assertions": [
     "native target wait helper can be exercised in bounded single-probe mode without overwriting the saved wait evidence",
-    "default single-probe wait preserves stronger saved wait evidence instead of downgrading it",
+    "default single-probe wait preserves stronger saved wait evidence while refreshing metadata snapshots",
     "single-probe verifier output is explicitly separated from the recommended 120-attempt native target wait command",
     "wait report status follows adb or hardware-accelerated emulator availability",
     "wait helper rejects invalid polling attempt and interval values",

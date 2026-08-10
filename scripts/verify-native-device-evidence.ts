@@ -366,8 +366,19 @@ const fileFingerprintLines = (relativePath: string) => {
 const readJson = <T>(relativePath: string) => JSON.parse(readFileSync(path.join(process.cwd(), relativePath), "utf8")) as T;
 const formatCommandArtifact = (lines: string[]) => `${lines.join("\n").replace(/\n+$/u, "")}\n`;
 
+const shouldPreserveExistingNativeEvidenceArtifact = (filePath: string) =>
+  nativeRerunGate.shouldRepeatBlockedNativeAttempts === false && existsSync(filePath);
+
+const existingTemplateMatchesCurrentAppSource = (filePath: string) =>
+  existsSync(filePath) &&
+  readFileSync(filePath, "utf8").includes(`App source fingerprint: ${currentAppSourceFingerprint}`) &&
+  readFileSync(filePath, "utf8").includes(`App source fingerprint files: ${APP_SOURCE_FINGERPRINT_FILES.join(", ")}`);
+
 const writeCommand = (fileName: string, result: RunResult, extraLines: string[] = []) => {
   const filePath = path.join(DEVICE_EVIDENCE_DIR, fileName);
+  if (shouldPreserveExistingNativeEvidenceArtifact(filePath)) {
+    return path.relative(process.cwd(), filePath);
+  }
   writeFileSync(
     filePath,
     formatCommandArtifact([
@@ -577,6 +588,9 @@ const writeCaseNoteTemplates = () =>
       assert(manualCase, `manual plan missing case for notes template: ${caseId}`);
       assert(queueCase, `native manual execution queue missing case for notes template: ${caseId}`);
       const filePath = path.join(DEVICE_EVIDENCE_DIR, `${caseId}-notes.template.txt`);
+      if (shouldPreserveExistingNativeEvidenceArtifact(filePath) && existingTemplateMatchesCurrentAppSource(filePath)) {
+        return [caseId, path.relative(process.cwd(), filePath)];
+      }
       writeFileSync(filePath, buildNotesTemplate(manualCase, notes, queueCase));
       return [caseId, path.relative(process.cwd(), filePath)];
     }),

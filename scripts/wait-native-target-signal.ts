@@ -26,10 +26,20 @@ type ProbeResult = {
 };
 
 type WaitReport = {
+  [key: string]: unknown;
   status?: "native_target_signal_available" | "still_blocked";
   attemptCount?: number;
   maxAttempts?: number;
   intervalSeconds?: number;
+  sourceSnapshots?: Array<{ file: string; sha256: string }>;
+  nextCommands?: string[];
+  completionBoundary?: {
+    isCompletionEvidence: boolean;
+    launchesApp: boolean;
+    recordsManualCaseEvidence: boolean;
+    requiresRealNativeManualEvidence: boolean;
+  };
+  limitation?: string;
 };
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
@@ -126,6 +136,14 @@ const shouldPreserveExistingWaitReport = (existingReport: WaitReport | undefined
   return existingAttempts > nextAttempts;
 };
 
+const refreshPreservedWaitReportMetadata = (existingReport: WaitReport, nextReport: WaitReport): WaitReport => ({
+  ...existingReport,
+  sourceSnapshots: nextReport.sourceSnapshots,
+  nextCommands: nextReport.nextCommands,
+  completionBoundary: nextReport.completionBoundary,
+  limitation: nextReport.limitation,
+});
+
 const probe = (): ProbeResult => {
   const adbDevicesResult = runCommand(ADB, ["devices", "-l"]);
   const accelCheckResult = runCommand(EMULATOR, ["-accel-check"]);
@@ -211,6 +229,10 @@ const run = async () => {
   mkdirSync(ARTIFACT_DIR, { recursive: true });
   const existingReport = readExistingWaitReport();
   if (shouldPreserveExistingWaitReport(existingReport, report)) {
+    writeFileSync(
+      OUTPUT_PATH,
+      `${JSON.stringify(refreshPreservedWaitReportMetadata(existingReport as WaitReport, report), null, 2)}\n`,
+    );
     console.log(
       `Native target wait ${report.status}: attempts=${report.attemptCount}, onlineAdb=${lastAttempt.adb.onlineDeviceCount}, devKvm=${lastAttempt.acceleration.devKvmExists}, accel=${lastAttempt.acceleration.hardwareAcceleratedEmulatorAvailable}; preserved existing ${existingReport?.status} report with attempts=${existingReport?.attemptCount ?? existingReport?.maxAttempts}.`,
     );

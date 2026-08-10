@@ -730,6 +730,15 @@ const fileFingerprintLines = (relativePath: string) => {
   return [`outputBytes=${statSync(absolutePath).size}`, `outputSha256=${sha256File(relativePath)}`];
 };
 const formatCommandArtifact = (lines: string[]) => `${lines.join("\n").replace(/\n+$/u, "")}\n`;
+
+const shouldPreserveExistingNativeEvidenceArtifact = (filePath: string) =>
+  nativeRerunGate.shouldRepeatBlockedNativeAttempts === false && existsSync(filePath);
+
+const existingTemplateMatchesCurrentAppSource = (filePath: string) =>
+  existsSync(filePath) &&
+  readFileSync(filePath, "utf8").includes(`App source fingerprint: ${currentAppSourceFingerprint}`) &&
+  readFileSync(filePath, "utf8").includes(`App source fingerprint files: ${APP_SOURCE_FINGERPRINT_FILES.join(", ")}`);
+
 const writeCaptureProvenance = (
   artifactStem: string,
   details: {
@@ -775,6 +784,9 @@ const writeCaptureProvenance = (
 
 const writeCommand = (fileName: string, result: RunResult, extraLines: string[] = []) => {
   const filePath = path.join(DEVICE_EVIDENCE_DIR, fileName);
+  if (shouldPreserveExistingNativeEvidenceArtifact(filePath)) {
+    return path.relative(process.cwd(), filePath);
+  }
   writeFileSync(
     filePath,
     formatCommandArtifact([
@@ -999,6 +1011,9 @@ const writeNotesTemplate = (manualCase: ManualCase) => {
   const notesPath = path.join(DEVICE_EVIDENCE_DIR, `${manualCase.id}-notes.template.txt`);
   const representativeLabel = representativeCaptureLabelByCase[manualCase.id];
   assert(representativeLabel, `${manualCase.id} is missing a representative capture label`);
+  if (shouldPreserveExistingNativeEvidenceArtifact(notesPath) && existingTemplateMatchesCurrentAppSource(notesPath)) {
+    return path.relative(process.cwd(), notesPath);
+  }
   writeFileSync(notesPath, buildNotesTemplate(manualCase, representativeLabel, fixtureById));
   return path.relative(process.cwd(), notesPath);
 };
