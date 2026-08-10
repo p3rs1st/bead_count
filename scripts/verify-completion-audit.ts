@@ -20563,8 +20563,9 @@ assert.deepEqual(
     steps: [
       "Connect a real Android device or stable simulator that can launch the app UI.",
       `Run \`${nativeTargetWaitCommand}\` while connecting the target; it is wait evidence only, not completion evidence.`,
-      "Run `npm run test:native-unblocker` after a target signal appears.",
-      "Run `npm run test:native-target-signal`; continue only when it reports a native target signal.",
+      "Run `npm run test:native-target-signal` after a target signal appears.",
+      "Run `npm run test:native-unblocker`; continue only when it reports a native target signal.",
+      "Run `npm run test:native-target-signal` to confirm the target signal after unblocker refresh.",
       "Run `npm run test:native-manual-session-script` to refresh the phase-gated session helper.",
       "Run `npm run native-manual-post-signal-check`; continue only when the post-signal gates pass.",
       "Run `NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh`.",

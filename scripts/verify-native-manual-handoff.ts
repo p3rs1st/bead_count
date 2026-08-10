@@ -2773,8 +2773,8 @@ const requireRecommendedSessionCommand = (command: string) => {
 const waitForTargetCommand = requireRecommendedSessionCommand(
   "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
 );
-const refreshUnblockerCommand = requireRecommendedSessionCommand("npm run test:native-unblocker");
 const refreshTargetSignalCommand = requireRecommendedSessionCommand("npm run test:native-target-signal");
+const refreshUnblockerCommand = requireRecommendedSessionCommand("npm run test:native-unblocker");
 const generateSessionScriptCommand = requireRecommendedSessionCommand("npm run test:native-manual-session-script");
 const postSignalCheckCommand = requireRecommendedSessionCommand("npm run native-manual-post-signal-check");
 const prepareSessionCommand = requireRecommendedSessionCommand(
@@ -2802,8 +2802,9 @@ const connectedDeviceQuickStart: ConnectedDeviceQuickStart = {
   steps: [
     "Connect a real Android device or stable simulator that can launch the app UI.",
     `Run \`${waitForTargetCommand}\` while connecting the target; it is wait evidence only, not completion evidence.`,
-    `Run \`${refreshUnblockerCommand}\` after a target signal appears.`,
-    `Run \`${refreshTargetSignalCommand}\`; continue only when it reports a native target signal.`,
+    `Run \`${refreshTargetSignalCommand}\` after a target signal appears.`,
+    `Run \`${refreshUnblockerCommand}\`; continue only when it reports a native target signal.`,
+    `Run \`${refreshTargetSignalCommand}\` to confirm the target signal after unblocker refresh.`,
     `Run \`${generateSessionScriptCommand}\` to refresh the phase-gated session helper.`,
     `Run \`${postSignalCheckCommand}\`; continue only when the post-signal gates pass.`,
     `Run \`${prepareSessionCommand}\`.`,

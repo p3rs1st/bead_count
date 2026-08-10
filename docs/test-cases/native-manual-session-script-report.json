@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-10T01:53:35.224Z",
+  "generatedAt": "2026-08-10T02:04:03.073Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "8170a0937645e2a611a2f48f445f9499caf6786411d846f5e39fef6aa24dd024"
+      "sha256": "2481518c48108ef9ae34ccb2782152c5eb4c72e2783e304b399b20d167724d9e"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,11 +19,11 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "02026bc0c1b5f632e52c662a2265b60ca0f5f6fb1def415289a1861b309caf83"
+      "sha256": "af965da7b8b42b978d88f44a130ab2d34783ac23f2722d65dcbf7ec621b8ad9c"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "68527a94d83db991bfe19ddea859fe2b33453a35d43ae97afefff1632f59b2a5"
+      "sha256": "1d041bf66e446af9841b7ecfc2bf044e5c8cb23175d31df829a3b2dd9f393eb8"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
@@ -31,7 +31,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "393ea1384dd4e13d301ec575efef1ecb66025c57103264ff4561e68cc58bf41d"
+      "sha256": "38f208b5f297f1b23b823698e683b65ab10acda8df429d2b8db7c162ce9aca09"
     }
   ],
   "passed": true,
@@ -73,8 +73,8 @@
   },
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "32c4634d378c39b529bd4f2b7a53c42d7e9929fbd2c6786336eaef618b5e402e",
-    "lineCount": 655,
+    "sha256": "4b1aec447edf2ad1812336186c93f0294871bab5d992cb5ac666c96e11c53ab8",
+    "lineCount": 657,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
     "phaseVariable": "NATIVE_SESSION_PHASE",
@@ -591,15 +591,17 @@
     "  2. Run NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait while connecting the target; it is wait evidence only, not completion evidence.",
     "  3. Run npm run test:native-target-signal after a target signal appears.",
     "  4. Run npm run test:native-unblocker; continue only when it reports a native target signal.",
-    "  5. Run npm run native-manual-post-signal-check; continue only when the post-signal gates pass.",
-    "  6. Run NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
-    "  7. Rerun npm run test:native-manual-session-preflight after prepare.",
-    "  8. Run NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
-    "  9. Run NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
-    "  10. Fill docs/test-cases/native-manual-result-entry-checklist.md, then initialize docs/test-cases/manual-native-results.completed-candidate.json.",
-    "  11. Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness.",
-    "  12. Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply.",
-    "  13. Optionally run NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh as the session-wrapper finalization check.",
+    "  5. Run npm run test:native-target-signal to confirm the target signal after unblocker refresh.",
+    "  6. Run npm run test:native-manual-session-script to refresh the phase-gated session helper.",
+    "  7. Run npm run native-manual-post-signal-check; continue only when the post-signal gates pass.",
+    "  8. Run NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    "  9. Rerun npm run test:native-manual-session-preflight after prepare.",
+    "  10. Run NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    "  11. Run NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    "  12. Fill docs/test-cases/native-manual-result-entry-checklist.md, then initialize docs/test-cases/manual-native-results.completed-candidate.json.",
+    "  13. Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness.",
+    "  14. Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply.",
+    "  15. Optionally run NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh as the session-wrapper finalization check.",
     "  Do not run blocked emulator/package-reuse attempts again until the native target signal changes.",
     "Next recommended capture:",
     "  Case: native-pattern-generated-grid",
