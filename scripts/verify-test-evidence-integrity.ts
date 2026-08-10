@@ -90,7 +90,6 @@ const GENERATED_AT_REPORT_SCRIPT_ALLOWLIST = [
   "scripts/verify-native-manual-execution-queue-negative.ts",
   "scripts/verify-native-manual-result-apply-negative.ts",
   "scripts/verify-native-manual-result-readiness-negative.ts",
-  "scripts/verify-ui-artifacts.ts",
   "scripts/verify-web-ui-run.ts",
   "scripts/wait-native-target-signal.ts",
 ] as const;

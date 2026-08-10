@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type Report = {
   project?: string;
@@ -56,6 +57,7 @@ const WEB_UI_RUN_REPORT_PATH = path.join(ARTIFACT_DIR, "web-ui-run-report.json")
 const APP_SOURCE_PATH = path.join(process.cwd(), "App.tsx");
 const sourceSnapshotPaths = [
   "scripts/verify-ui-artifacts.ts",
+  "scripts/stableGeneratedReport.ts",
   "App.tsx",
   "tests/web-ui.spec.ts",
   "src/lib/inventory.ts",
@@ -4428,5 +4430,5 @@ for (const item of featureEntryCoverage) {
   });
 }
 
-writeFileSync(OUTPUT_PATH, `${JSON.stringify(summary, null, 2)}\n`);
+writeFileSync(OUTPUT_PATH, `${JSON.stringify(reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, summary), null, 2)}\n`);
 console.log(`UI artifact verification passed: ${summary.screenshots.length} screenshots, ${summary.reports.length} reports.`);

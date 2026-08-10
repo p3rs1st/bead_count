@@ -1724,6 +1724,7 @@ const expectedAccountSummaryPerformanceMatrix = {
 } as const;
 const expectedUiArtifactSourceSnapshotFiles = [
   "scripts/verify-ui-artifacts.ts",
+  "scripts/stableGeneratedReport.ts",
   "App.tsx",
   "tests/web-ui.spec.ts",
   "src/lib/inventory.ts",
