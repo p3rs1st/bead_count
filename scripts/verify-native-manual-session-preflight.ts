@@ -325,6 +325,9 @@ type AppLaunchPrepReport = {
     present: boolean;
     bytes: number;
     appSourceFingerprint: AppSourceFingerprint;
+    currentAppSourceFingerprint?: AppSourceFingerprint;
+    matchesCurrentSource?: boolean | null;
+    rebuildRequired?: boolean | null;
   };
   adb: {
     onlineDeviceCount: number;
@@ -388,6 +391,14 @@ type CleanStateReport = {
 
 type DirectBuildReport = {
   passed: boolean;
+  appSourceFreshness?: {
+    currentAppSourceFingerprint: AppSourceFingerprint;
+    builtAppSourceFingerprint: AppSourceFingerprint;
+    debugApkMatchesCurrentSource: boolean;
+    releaseApkMatchesCurrentSource: boolean;
+    rebuildRequired: boolean;
+    rule: string;
+  };
   observedAttempt?: {
     gradleBuild?: {
       apk?: {
@@ -582,16 +593,6 @@ assert.deepEqual(
   sessionScriptReport.script.appSourceFingerprint,
   manualPlanReport.appSourceFingerprint,
   "session preflight requires session script app source fingerprint to match manual plan report",
-);
-assert.deepEqual(
-  directBuildReport.observedAttempt?.gradleBuild?.apk?.appSourceFingerprint,
-  manualPlanReport.appSourceFingerprint,
-  "session preflight requires direct build APK app source fingerprint to match manual plan report",
-);
-assert.deepEqual(
-  appLaunchPrepReport.apk.appSourceFingerprint,
-  manualPlanReport.appSourceFingerprint,
-  "session preflight requires app launch prep APK app source fingerprint to match manual plan report",
 );
 assert.deepEqual(
   deviceEvidenceReport.appSourceFingerprint,
@@ -1076,10 +1077,37 @@ assert.equal(defaultCandidateExistsNow, false, "default completed candidate file
 
 const directBuildApk = directBuildReport.observedAttempt?.gradleBuild?.apk;
 assert(directBuildApk?.path, "direct build report must expose an APK path");
+assert(
+  directBuildReport.appSourceFreshness?.currentAppSourceFingerprint?.value &&
+    directBuildReport.appSourceFreshness.builtAppSourceFingerprint?.value,
+  "direct build report must expose APK source freshness before session preflight",
+);
+assert.deepEqual(
+  directBuildReport.appSourceFreshness.currentAppSourceFingerprint,
+  manualPlanReport.appSourceFingerprint,
+  "direct build source freshness current fingerprint must match manual plan report",
+);
+assert.equal(
+  directBuildReport.appSourceFreshness.rebuildRequired,
+  !directBuildReport.appSourceFreshness.debugApkMatchesCurrentSource ||
+    !directBuildReport.appSourceFreshness.releaseApkMatchesCurrentSource,
+  "direct build APK rebuild flag must follow debug/release source freshness",
+);
 const apkPresentNow = existsSync(directBuildApk.path);
 const apkBytesNow = apkPresentNow ? statSync(directBuildApk.path).size : 0;
 assert(apkPresentNow, "direct build APK must still exist for a future device session");
 assert(apkBytesNow > 0, "direct build APK must be non-empty for a future device session");
+const directBuildApkMatchesManualPlan =
+  JSON.stringify(directBuildApk.appSourceFingerprint) === JSON.stringify(manualPlanReport.appSourceFingerprint);
+const appLaunchPrepApkMatchesManualPlan =
+  JSON.stringify(appLaunchPrepReport.apk.appSourceFingerprint) === JSON.stringify(manualPlanReport.appSourceFingerprint);
+const appLaunchPrepUsesFreshApk =
+  appLaunchPrepReport.apk.source === "APK_PATH" ? appLaunchPrepApkMatchesManualPlan : appLaunchPrepReport.apk.matchesCurrentSource === true;
+const currentApkSourceReady =
+  directBuildApkMatchesManualPlan &&
+  appLaunchPrepApkMatchesManualPlan &&
+  appLaunchPrepUsesFreshApk &&
+  directBuildReport.appSourceFreshness.rebuildRequired === false;
 const localFixtureInputs = fixtureStagingReport.localFixtures.map((fixture) => {
   const presentNow = existsSync(path.join(process.cwd(), fixture.localPath));
   const bytesNow = presentNow ? statSync(path.join(process.cwd(), fixture.localPath)).size : 0;
@@ -1136,7 +1164,9 @@ const devicePreparationComplete =
   deviceEvidenceReport.status === "evidence_collected" &&
   deviceEvidenceReport.assessment.deviceEvidenceReady;
 const status =
-  onlineDevices.length === 0
+  !currentApkSourceReady
+    ? "blocked_stale_apk_source"
+    : onlineDevices.length === 0
     ? "blocked_no_adb_device"
     : devicePreparationComplete
       ? "ready_for_native_manual_capture"
@@ -1195,9 +1225,13 @@ const report = {
     ...manualPlanReport.appSourceFingerprint,
     sourceReport: "docs/test-cases/manual-native-plan-report.json",
     sessionScriptMatchesManualPlan: true,
-    directBuildApkMatchesManualPlan: true,
-    appLaunchPrepApkMatchesManualPlan: true,
+    directBuildApkMatchesManualPlan,
+    appLaunchPrepApkMatchesManualPlan,
     deviceEvidenceMatchesManualPlan: true,
+    directBuildFreshness: directBuildReport.appSourceFreshness,
+    appLaunchPrepMatchesCurrentSource: appLaunchPrepReport.apk.matchesCurrentSource ?? appLaunchPrepApkMatchesManualPlan,
+    appLaunchPrepRebuildRequired: appLaunchPrepReport.apk.rebuildRequired ?? !appLaunchPrepApkMatchesManualPlan,
+    currentApkSourceReady,
   },
   manualPlanReport: manualPlanReportGate,
   sessionCommands: nextActionsReport.recommendedSession,
@@ -1238,8 +1272,13 @@ const report = {
       path: directBuildApk.path,
       applicationId: directBuildApk.applicationId,
       appSourceFingerprint: directBuildApk.appSourceFingerprint,
+      currentAppSourceFingerprint: directBuildReport.appSourceFreshness.currentAppSourceFingerprint,
+      matchesCurrentSource: directBuildApkMatchesManualPlan,
+      rebuildRequired: !directBuildApkMatchesManualPlan,
       appLaunchPrepSource: appLaunchPrepReport.apk.source,
       appLaunchPrepFingerprint: appLaunchPrepReport.apk.appSourceFingerprint,
+      appLaunchPrepMatchesCurrentSource: appLaunchPrepReport.apk.matchesCurrentSource ?? appLaunchPrepApkMatchesManualPlan,
+      appLaunchPrepRebuildRequired: appLaunchPrepReport.apk.rebuildRequired ?? !appLaunchPrepApkMatchesManualPlan,
       presentInReport: directBuildApk.presentAtGeneration,
       presentNow: apkPresentNow,
       bytesInReport: directBuildApk.bytes,
@@ -1312,7 +1351,9 @@ const report = {
   nextAction:
     status === "blocked_no_adb_device"
       ? "Connect a real Android device or stable emulator, run this preflight as the local/session gate before prepare, execute the prepare phase, then rerun this preflight as the device-readiness gate before capture."
-      : status === "device_connected_prepare_required"
+      : status === "blocked_stale_apk_source"
+        ? "Rebuild or provide a native APK whose app source fingerprint matches docs/test-cases/manual-native-plan-report.json, then rerun native app launch prep and this preflight before adb-backed execution."
+        : status === "device_connected_prepare_required"
         ? "Execute the prepare phase or rerun native device evidence, fixture staging, and app launch prep for the selected device, then rerun this preflight before capture execution."
         : "Use the generated session shell with matching NATIVE_SESSION_PHASE and RUN_NATIVE_SESSION gates, then fill and validate a completed manual result candidate.",
   assertions,
@@ -1403,9 +1444,13 @@ assert.deepEqual(
     ...manualPlanReport.appSourceFingerprint,
     sourceReport: "docs/test-cases/manual-native-plan-report.json",
     sessionScriptMatchesManualPlan: true,
-    directBuildApkMatchesManualPlan: true,
-    appLaunchPrepApkMatchesManualPlan: true,
+    directBuildApkMatchesManualPlan,
+    appLaunchPrepApkMatchesManualPlan,
     deviceEvidenceMatchesManualPlan: true,
+    directBuildFreshness: directBuildReport.appSourceFreshness,
+    appLaunchPrepMatchesCurrentSource: appLaunchPrepReport.apk.matchesCurrentSource ?? appLaunchPrepApkMatchesManualPlan,
+    appLaunchPrepRebuildRequired: appLaunchPrepReport.apk.rebuildRequired ?? !appLaunchPrepApkMatchesManualPlan,
+    currentApkSourceReady,
   },
   "session preflight must expose the current app source fingerprint gate",
 );
@@ -1435,6 +1480,15 @@ assert.deepEqual(
 );
 if (report.status === "blocked_no_adb_device") {
   assert.equal(report.adb.onlineDeviceCount, 0, "blocked_no_adb_device must mean no current online adb devices");
+}
+if (report.status === "blocked_stale_apk_source") {
+  assert.equal(report.appSourceFingerprint.currentApkSourceReady, false, "stale APK source status must mean current APK source is not ready");
+  assert(
+    report.appSourceFingerprint.directBuildApkMatchesManualPlan === false ||
+      report.appSourceFingerprint.appLaunchPrepApkMatchesManualPlan === false ||
+      report.appSourceFingerprint.appLaunchPrepRebuildRequired === true,
+    "stale APK source status must expose a stale direct-build or launch-prep fingerprint",
+  );
 }
 assert(
   /does not execute preparation/.test(report.limitation) &&

@@ -127,11 +127,11 @@ const buildSourceSnapshots = (): SourceSnapshot[] =>
     file: relativePath,
     sha256: sha256File(relativePath),
   }));
-const buildAppSourceFingerprint = (): AppSourceFingerprint => {
+const buildAppSourceFingerprint = (root = process.cwd()): AppSourceFingerprint => {
   const hash = createHash("sha256");
   for (const relativePath of APP_SOURCE_FINGERPRINT_FILES) {
     hash.update(`${relativePath}\0`);
-    hash.update(readFileSync(path.join(process.cwd(), relativePath)));
+    hash.update(readFileSync(path.join(root, relativePath)));
     hash.update("\0");
   }
   return {
@@ -237,6 +237,8 @@ const githubReleaseHeaderProbe = runCommand(
   25000,
 );
 const partialGradleZipBytes = fileSizeIfExists(GRADLE_PARTIAL_ZIP_PATH);
+const currentAppSourceFingerprint = buildAppSourceFingerprint();
+const builtAppSourceFingerprint = buildAppSourceFingerprint(DISPOSABLE_PREBUILD_DIR);
 
 const observedAttempt = {
   observedAt: "2026-07-27",
@@ -262,7 +264,7 @@ const observedAttempt = {
       path: DEBUG_APK_PATH,
       presentAtGeneration: existsSync(DEBUG_APK_PATH),
       bytes: fileSizeIfExists(DEBUG_APK_PATH),
-      appSourceFingerprint: buildAppSourceFingerprint(),
+      appSourceFingerprint: builtAppSourceFingerprint,
       metadataPath: DEBUG_APK_METADATA_PATH,
       metadataPresent: existsSync(DEBUG_APK_METADATA_PATH),
       applicationId: debugApkMetadata?.applicationId ?? "unknown",
@@ -327,7 +329,7 @@ const observedAttempt = {
       path: RELEASE_APK_PATH,
       presentAtGeneration: existsSync(RELEASE_APK_PATH),
       bytes: fileSizeIfExists(RELEASE_APK_PATH),
-      appSourceFingerprint: buildAppSourceFingerprint(),
+      appSourceFingerprint: builtAppSourceFingerprint,
       metadataPath: RELEASE_APK_METADATA_PATH,
       metadataPresent: existsSync(RELEASE_APK_METADATA_PATH),
       applicationId: releaseApkMetadata?.applicationId ?? "unknown",
@@ -350,6 +352,19 @@ const observedAttempt = {
     },
   },
 };
+const appSourceFreshness = {
+  currentAppSourceFingerprint,
+  builtAppSourceFingerprint,
+  debugApkMatchesCurrentSource:
+    observedAttempt.gradleBuild.apk.appSourceFingerprint.value === currentAppSourceFingerprint.value,
+  releaseApkMatchesCurrentSource:
+    observedAttempt.releaseGradleBuild.apk.appSourceFingerprint.value === currentAppSourceFingerprint.value,
+  rebuildRequired:
+    observedAttempt.gradleBuild.apk.appSourceFingerprint.value !== currentAppSourceFingerprint.value ||
+    observedAttempt.releaseGradleBuild.apk.appSourceFingerprint.value !== currentAppSourceFingerprint.value,
+  rule:
+    "The APK appSourceFingerprint is computed from the disposable build input copy, not the current workspace, so stale APKs cannot be relabeled as fresh evidence after source changes.",
+};
 
 const report = {
   generatedAt: new Date().toISOString(),
@@ -361,6 +376,7 @@ const report = {
     api30PlatformInstalled: /platforms;android-30/.test(sdkPackages.stdoutTail.join("\n")),
     api35PlatformInstalled: /platforms;android-35/.test(sdkPackages.stdoutTail.join("\n")),
   },
+  appSourceFreshness,
   disposablePrebuild: {
     path: DISPOSABLE_PREBUILD_DIR,
     presentAtGeneration: existsSync(DISPOSABLE_PREBUILD_DIR),
@@ -383,7 +399,8 @@ const report = {
     "The disposable Android build.gradle uses Tencent Cloud and Aliyun Maven mirrors before google() and mavenCentral()",
     "The generated debug APK exists at /tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/debug/app-debug.apk",
     "The generated release APK exists at /tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/release/app-release.apk",
-    "The APK freshness fingerprint records the app source inputs used for the direct build report",
+    "The APK freshness fingerprint records the disposable app source inputs actually used for the direct build report",
+    "The report compares the built APK fingerprint with the current workspace fingerprint and marks rebuildRequired when they differ",
     "The APK metadata records applicationId com.anonymous.bead_count, versionCode 1, versionName 1.0.0, and outputFile app-debug.apk",
     "The release APK metadata records applicationId com.anonymous.bead_count, versionCode 1, versionName 1.0.0, and outputFile app-release.apk",
     "The earlier services.gradle.org to GitHub wrapper download blocker is retained as resolved network evidence",
@@ -410,6 +427,21 @@ assert.match(
   observedAttempt.gradleBuild.apk.appSourceFingerprint.value,
   /^[a-f0-9]{64}$/,
   "debug APK app source fingerprint must be a sha256 hex digest",
+);
+assert.match(
+  report.appSourceFreshness.currentAppSourceFingerprint.value,
+  /^[a-f0-9]{64}$/,
+  "current app source fingerprint must be a sha256 hex digest",
+);
+assert.deepEqual(
+  report.appSourceFreshness.builtAppSourceFingerprint,
+  observedAttempt.gradleBuild.apk.appSourceFingerprint,
+  "direct build freshness audit must use the disposable build input fingerprint",
+);
+assert.equal(
+  report.appSourceFreshness.rebuildRequired,
+  !report.appSourceFreshness.debugApkMatchesCurrentSource || !report.appSourceFreshness.releaseApkMatchesCurrentSource,
+  "direct build rebuildRequired flag must follow debug/release APK freshness",
 );
 assert.equal(observedAttempt.gradleBuild.apk.applicationId, "com.anonymous.bead_count", "APK applicationId mismatch");
 assert.equal(observedAttempt.gradleBuild.apk.outputFile, "app-debug.apk", "APK output filename mismatch");
@@ -473,4 +505,6 @@ assert.equal(
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
-console.log("Native direct build attempt recorded: APK built with Gradle and Maven mirrors.");
+console.log(
+  `Native direct build attempt recorded: APK built with Gradle and Maven mirrors; rebuildRequired=${String(report.appSourceFreshness.rebuildRequired)}.`,
+);

@@ -281,14 +281,16 @@ try {
     runNegativeCase(
       "reject-stale-direct-build-apk-source-fingerprint",
       "docs/test-cases/native-direct-build-attempt-report.json",
-      "session preflight requires direct build APK app source fingerprint to match manual plan report",
+      "direct build APK rebuild flag must follow debug/release source freshness",
       () => {
         const report = readJson<any>(DIRECT_BUILD_REPORT);
         assert(
-          /^[a-f0-9]{64}$/.test(report.observedAttempt?.gradleBuild?.apk?.appSourceFingerprint?.value ?? ""),
-          "direct build report must contain APK app source fingerprint before mutation",
+          typeof report.appSourceFreshness?.rebuildRequired === "boolean",
+          "direct build report must contain APK source freshness before mutation",
         );
-        report.observedAttempt.gradleBuild.apk.appSourceFingerprint.value = "0".repeat(64);
+        report.appSourceFreshness.rebuildRequired = !(
+          !report.appSourceFreshness.debugApkMatchesCurrentSource || !report.appSourceFreshness.releaseApkMatchesCurrentSource
+        );
         writeJson(DIRECT_BUILD_REPORT, report);
       },
     ),
@@ -404,8 +406,13 @@ assert.equal(positiveReset.signal, null, "session preflight reset must exit with
 const finalPreflight = readJson<{ passed: boolean; status: string; manualCasesStillRequired: boolean }>(PREFLIGHT_REPORT);
 assert.equal(finalPreflight.passed, true, "session preflight reset report must pass");
 assert(
-  ["blocked_no_adb_device", "device_connected_prepare_required", "ready_for_native_manual_capture"].includes(finalPreflight.status),
-  "session preflight reset must preserve the current native target blocker, prepare-required state, or ready-for-capture gate",
+  [
+    "blocked_stale_apk_source",
+    "blocked_no_adb_device",
+    "device_connected_prepare_required",
+    "ready_for_native_manual_capture",
+  ].includes(finalPreflight.status),
+  "session preflight reset must preserve the current APK-source blocker, native target blocker, prepare-required state, or ready-for-capture gate",
 );
 assert.equal(finalPreflight.manualCasesStillRequired, true, "session preflight reset must keep manual cases required");
 

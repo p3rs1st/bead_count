@@ -46,6 +46,14 @@ type DirectBuildApk = {
 
 type DirectBuildReport = {
   passed: boolean;
+  appSourceFreshness?: {
+    currentAppSourceFingerprint: AppSourceFingerprint;
+    builtAppSourceFingerprint: AppSourceFingerprint;
+    debugApkMatchesCurrentSource: boolean;
+    releaseApkMatchesCurrentSource: boolean;
+    rebuildRequired: boolean;
+    rule: string;
+  };
   observedAttempt?: {
     gradleBuild?: {
       apk?: DirectBuildApk;
@@ -82,6 +90,9 @@ type NativeAppLaunchPrepReport = {
     present: boolean;
     bytes: number;
     appSourceFingerprint: AppSourceFingerprint;
+    currentAppSourceFingerprint: AppSourceFingerprint;
+    matchesCurrentSource: boolean | null;
+    rebuildRequired: boolean | null;
   };
   adb: {
     adbExists: boolean;
@@ -105,6 +116,7 @@ type NativeAppLaunchPrepReport = {
     launchReady: boolean;
     result:
       | "apk_missing_for_native_app_launch"
+      | "apk_stale_for_native_app_launch"
       | "no_adb_device_online_for_native_app_launch"
       | "adb_device_online_but_install_failed"
       | "adb_device_online_but_app_not_foreground_after_launch"
@@ -374,6 +386,7 @@ assert(
 const reportedDebugApk = directBuildReport.observedAttempt?.gradleBuild?.apk;
 const reportedReleaseApk = directBuildReport.observedAttempt?.releaseGradleBuild?.apk;
 const reportedApk = reportedReleaseApk ?? reportedDebugApk;
+const apkFreshness = directBuildReport.appSourceFreshness;
 assert(reportedApk?.path, "native direct build report must expose a debug or release APK path");
 assert.equal(reportedApk.applicationId, PACKAGE_NAME, "native direct build report application id changed unexpectedly");
 assert(
@@ -384,6 +397,15 @@ assert.match(
   reportedApk.appSourceFingerprint.value,
   /^[a-f0-9]{64}$/,
   "native app launch prep requires a concrete APK app source fingerprint",
+);
+assert(
+  apkFreshness?.currentAppSourceFingerprint?.value && apkFreshness.builtAppSourceFingerprint?.value,
+  "native app launch prep requires direct build report to expose APK source freshness",
+);
+assert.equal(
+  apkFreshness.rebuildRequired,
+  !apkFreshness.debugApkMatchesCurrentSource || !apkFreshness.releaseApkMatchesCurrentSource,
+  "native app launch prep APK rebuild flag must follow debug/release source freshness",
 );
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
@@ -413,6 +435,9 @@ const baseReport = {
     present: apkPresent,
     bytes: apkBytes,
     appSourceFingerprint: reportedApk.appSourceFingerprint,
+    currentAppSourceFingerprint: apkFreshness.currentAppSourceFingerprint,
+    matchesCurrentSource: apkSource === "APK_PATH" ? null : !apkFreshness.rebuildRequired,
+    rebuildRequired: apkSource === "APK_PATH" ? null : apkFreshness.rebuildRequired,
   },
   adb: {
     adbExists,
@@ -443,6 +468,19 @@ if (!apkPresent) {
       launchReady: false,
       result: "apk_missing_for_native_app_launch",
       reason: `APK is missing at ${apkPath}. Re-run npm run test:native-direct-build-attempt or provide APK_PATH.`,
+    },
+  };
+} else if (apkSource === "native-direct-build-attempt-report" && apkFreshness.rebuildRequired) {
+  report = {
+    ...baseReport,
+    status: "blocked",
+    assessment: {
+      launchReady: false,
+      result: "apk_stale_for_native_app_launch",
+      reason:
+        `APK at ${apkPath} was built from app source fingerprint ${reportedApk.appSourceFingerprint.value}, ` +
+        `but the current workspace fingerprint is ${apkFreshness.currentAppSourceFingerprint.value}. ` +
+        "Rebuild the native APK from current sources before adb install or provide a separately verified APK_PATH.",
     },
   };
 } else if (!selectedSerial) {
@@ -564,6 +602,11 @@ assert.equal(
   "native app launch prep report rerun flag must follow current target availability",
 );
 assert.equal(report.manualCasesStillRequired, true, "native app launch prep must not replace manual native cases");
+assert.equal(
+  report.apk.source === "native-direct-build-attempt-report" && report.apk.rebuildRequired === true,
+  report.assessment.result === "apk_stale_for_native_app_launch",
+  "native app launch prep stale APK result must mirror direct-build source freshness",
+);
 assert(
   /does not execute native picker/.test(report.limitation) && /must not be treated as completion evidence/.test(report.limitation),
   "native app launch prep limitation must keep manual execution gap explicit",

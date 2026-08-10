@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-10T04:10:34.059Z",
+  "generatedAt": "2026-08-10T04:29:32.465Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-evidence-gaps.ts",
@@ -27,7 +27,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "1a8e871df4e6ca6076156155c74db7f75452dc0d31633483cdcd4c8417381fba"
+      "sha256": "6f97be2275711c60aaca255a32675bdb8e77e82cd2b20917cc52aa4d136c0b0d"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -35,15 +35,15 @@
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "1686ea899d5cbecb67f93a1311d9ef0933a494711e93117a105f7a4eee10f047"
+      "sha256": "97283f1daf5c3f4e9167a35ff339d8b75ad63370c933d235e7f8ad0ca925eb5e"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "f59ce0aee026e9aaec338334d27680eb542dda387b2383c2034b31381d6991ba"
+      "sha256": "ef9eb5e56e8f1f117570551480aaf6f77bf6215cabe25a02632b3c162b39444a"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "25b7eb2386f4a93e959c3a296392a02abe32ec6f3e241669880785a8cdc8bb31"
+      "sha256": "84812d1d7622b4617b5b4ee3a5d231f64e1fd99d7b5404bd3433f6d9a2088189"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
@@ -107,7 +107,7 @@
   "appLaunchPrep": {
     "file": "docs/test-cases/native-app-launch-prep-report.json",
     "status": "blocked",
-    "result": "no_adb_device_online_for_native_app_launch",
+    "result": "apk_stale_for_native_app_launch",
     "packageName": "com.anonymous.bead_count",
     "mainActivity": "com.anonymous.bead_count/.MainActivity",
     "launchReady": false

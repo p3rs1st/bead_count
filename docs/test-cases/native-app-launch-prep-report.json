@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-10T04:06:42.053Z",
+  "generatedAt": "2026-08-10T04:25:35.916Z",
   "sourceSnapshots": [
     {
       "file": "scripts/prepare-native-app-launch.ts",
-      "sha256": "e044c161c8b80288a3e45452f9d9dfbd0558b1383daa985c9b8c50f2fcf7b325"
+      "sha256": "08d84fdd05a8b894ec5a11268c77d4ace34d776c5de61591704787929e1e0959"
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
-      "sha256": "c210c7be055ba9b1107d1a4a31b55731c16a287b972de46be074dc22119a3850"
+      "sha256": "c4fac1c94588bcd62394e4eea0423e13a26342e739b7ea7c59335ecc2f438a88"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
@@ -48,7 +48,26 @@
         "src/lib/storage.ts",
         "src/lib/types.ts"
       ]
-    }
+    },
+    "currentAppSourceFingerprint": {
+      "algorithm": "sha256",
+      "value": "9108a897e450e922ad8f271710baa80405727ef98966f3931a6ed0fada316fe4",
+      "files": [
+        "App.tsx",
+        "app.json",
+        "package.json",
+        "package-lock.json",
+        "tsconfig.json",
+        "src/lib/files.ts",
+        "src/lib/inventory.ts",
+        "src/lib/palette.ts",
+        "src/lib/patternRecognition.ts",
+        "src/lib/storage.ts",
+        "src/lib/types.ts"
+      ]
+    },
+    "matchesCurrentSource": false,
+    "rebuildRequired": true
   },
   "adb": {
     "adbExists": true,
@@ -71,7 +90,7 @@
   "status": "blocked",
   "assessment": {
     "launchReady": false,
-    "result": "no_adb_device_online_for_native_app_launch",
-    "reason": "No adb device is currently online, so the APK cannot be installed or foregrounded from this workstation."
+    "result": "apk_stale_for_native_app_launch",
+    "reason": "APK at /tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/release/app-release.apk was built from app source fingerprint a74c23d7f41ee46359f8d7d25dabc47c23206267d4f9d1e45314579a7088b41b, but the current workspace fingerprint is 9108a897e450e922ad8f271710baa80405727ef98966f3931a6ed0fada316fe4. Rebuild the native APK from current sources before adb install or provide a separately verified APK_PATH."
   }
 }
