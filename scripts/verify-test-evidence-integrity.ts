@@ -118,6 +118,9 @@ const NATIVE_TARGET_SIGNAL_MARKDOWN_PATH = "docs/test-cases/native-target-signal
 const sourceSnapshotPaths = [
   "scripts/verify-test-evidence-integrity.ts",
   STABLE_GENERATED_REPORT_SOURCE_PATH,
+  "scripts/verify-readme-entrypoint.ts",
+  "README.md",
+  "docs/test-cases/readme-entrypoint-report.json",
   ...DOWNLOADED_PATTERN_FIXTURE_SPECS.map((fixture) => fixture.metadataPath),
 ] as const;
 const allowedEmptyEvidenceFiles = [
@@ -142,7 +145,7 @@ const allowedInvalidSignatureEvidenceFileSet = new Set<string>(allowedInvalidSig
 const expectedCountsByExtension = {
   ".err": 10,
   ".jpg": 9,
-  ".json": 97,
+  ".json": 98,
   ".log": 8,
   ".md": 9,
   ".pid": 8,
@@ -526,6 +529,7 @@ let report = {
     "downloaded Pixelbeads WebP fixture metadata entries pin local image sha256 values and byte sizes",
     "every verifier using stable generatedAt reuse snapshots scripts/stableGeneratedReport.ts",
     "every generatedAt report script is either stable or explicitly classified as volatile runtime evidence",
+    "the root README entrypoint report is present, source-snapshotted, and tied to the current completion audit state",
     "saved evidence covers Web UI screenshots, generated pattern fixtures, backup ZIP fixtures, Excel fixtures, native attempt logs, native target-signal Markdown, and verifier reports",
   ],
   limitation:

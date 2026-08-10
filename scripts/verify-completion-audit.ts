@@ -1897,9 +1897,11 @@ const expectedWebVisualReviewSourceSnapshotFiles = [
 const expectedLocalAuditSourceSnapshotFiles = [
   "scripts/verify-local-audit.ts",
   "docs/verification.md",
+  "README.md",
   "package.json",
   "scripts/verify-qa-tooling.ts",
   "scripts/verify-core.ts",
+  "scripts/verify-readme-entrypoint.ts",
   "scripts/verify-recognition-responsiveness.ts",
   "scripts/verify-pattern-summary-performance.ts",
   "scripts/verify-inventory-summary-performance.ts",
@@ -1965,6 +1967,7 @@ const expectedLocalAuditSteps = [
   { id: "typecheck", command: "npm run typecheck" },
   { id: "qa-tooling", command: "npm run test:qa-tooling" },
   { id: "core", command: "npm run test:core" },
+  { id: "readme-entrypoint", command: "npm run test:readme-entrypoint" },
   { id: "recognition-responsiveness", command: "npm run test:recognition-responsiveness" },
   { id: "pattern-summary-performance", command: "npm run test:pattern-summary-performance" },
   { id: "inventory-summary-performance", command: "npm run test:inventory-summary-performance" },
@@ -2042,6 +2045,13 @@ const expectedLocalAuditSteps = [
   { id: "native-readiness", command: "npm run test:native-readiness" },
 ] as const;
 const localAuditStepEvidence = `docs/test-cases/local-audit-report.json records ${expectedLocalAuditSteps.length} prerequisite verification steps across typecheck, optional QA tooling, core logic, UI artifacts, native contracts, native readiness, manual plan, and negative result validation`;
+const expectedReadmeEntrypointSourceSnapshotFiles = [
+  "scripts/verify-readme-entrypoint.ts",
+  "scripts/stableGeneratedReport.ts",
+  "README.md",
+  "package.json",
+  "docs/test-cases/completion-audit-report.json",
+] as const;
 const expectedQaToolingSourceSnapshotFiles = [
   "scripts/verify-qa-tooling.ts",
   "scripts/stableGeneratedReport.ts",
@@ -2064,13 +2074,16 @@ const expectedInteractiveAccessibilitySourceSnapshotFiles = [
 const expectedTestEvidenceIntegritySourceSnapshotFiles = [
   "scripts/verify-test-evidence-integrity.ts",
   "scripts/stableGeneratedReport.ts",
+  "scripts/verify-readme-entrypoint.ts",
+  "README.md",
+  "docs/test-cases/readme-entrypoint-report.json",
   "docs/test-cases/patterns/pixelbeads-cute-cat.json",
   "docs/test-cases/patterns/pixelbeads-spongebob.json",
 ] as const;
 const expectedTestEvidenceCountsByExtension = {
   ".err": 10,
   ".jpg": 9,
-  ".json": 97,
+  ".json": 98,
   ".log": 8,
   ".md": 9,
   ".mp4": 1,
@@ -2093,6 +2106,7 @@ const expectedTestEvidenceIntegrityAssertions = [
   "downloaded Pixelbeads WebP fixture metadata entries pin local image sha256 values and byte sizes",
   "every verifier using stable generatedAt reuse snapshots scripts/stableGeneratedReport.ts",
   "every generatedAt report script is either stable or explicitly classified as volatile runtime evidence",
+  "the root README entrypoint report is present, source-snapshotted, and tied to the current completion audit state",
   "saved evidence covers Web UI screenshots, generated pattern fixtures, backup ZIP fixtures, Excel fixtures, native attempt logs, native target-signal Markdown, and verifier reports",
 ] as const;
 const expectedAllowedEmptyEvidenceFiles = [
@@ -4740,12 +4754,14 @@ const expectedLongActionEntryPointEvidence = [
 
 const requiredFiles = [
   "App.tsx",
+  "README.md",
   "package.json",
   "scripts/verify-completion-audit.ts",
   "src/lib/patternRecognition.ts",
   "src/lib/files.ts",
   "tests/web-ui.spec.ts",
   "scripts/verify-core.ts",
+  "scripts/verify-readme-entrypoint.ts",
   "scripts/verify-recognition-responsiveness.ts",
   "scripts/verify-pattern-summary-performance.ts",
   "scripts/verify-inventory-summary-performance.ts",
@@ -4804,6 +4820,7 @@ const requiredFiles = [
   "docs/test-cases/pattern-summary-performance-report.json",
   "docs/test-cases/inventory-summary-performance-report.json",
   "docs/test-cases/account-summary-performance-report.json",
+  "docs/test-cases/readme-entrypoint-report.json",
   "docs/test-cases/local-audit-report.json",
   "docs/test-cases/qa-tooling-report.json",
   "docs/test-cases/web-ui-run-report.json",
@@ -4905,6 +4922,11 @@ assert.equal(
   "NATIVE_SESSION_PHASE=post-signal-check RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
   "package.json must expose a short npm entry for the post-signal native/manual gate refresh",
 );
+assert.equal(
+  packageJson.scripts["test:readme-entrypoint"],
+  "tsx scripts/verify-readme-entrypoint.ts",
+  "package.json must expose the root README entrypoint verifier as an npm script",
+);
 const localAuditReport = JSON.parse(readText("docs/test-cases/local-audit-report.json")) as {
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
@@ -4922,6 +4944,24 @@ const localAuditReport = JSON.parse(readText("docs/test-cases/local-audit-report
   }>;
   intentionallyExcluded: Array<{ command: string; reason: string }>;
   limitation: string;
+};
+const readmeEntrypointReport = JSON.parse(readText("docs/test-cases/readme-entrypoint-report.json")) as {
+  sourceSnapshots: SourceSnapshot[];
+  passed: boolean;
+  readme: string;
+  completionAudit: {
+    file: string;
+    completionAchieved: boolean;
+    blockerCount: number;
+    nextRequiredGate: string;
+  };
+  checkedCommands: string[];
+  checkedReferences: string[];
+  checkedBoundaryPhrases: string[];
+  completionBoundary: {
+    isCompletionEvidence: boolean;
+    reason: string;
+  };
 };
 const qaToolingReport = JSON.parse(readText("docs/test-cases/qa-tooling-report.json")) as QaToolingReport;
 const coreReport = JSON.parse(readText("docs/test-cases/core-report.json")) as {
@@ -8917,6 +8957,58 @@ assert(localAuditReport.durationMs > 0, "local audit report must include a posit
 assert(
   localAuditReport.steps.every((step) => Number.isInteger(step.durationMs) && step.durationMs >= 0),
   "local audit report must include per-step durations",
+);
+assert.equal(readmeEntrypointReport.passed, true, "README entrypoint report must pass");
+assertSourceSnapshotsCurrent(
+  "README entrypoint report",
+  readmeEntrypointReport.sourceSnapshots,
+  expectedReadmeEntrypointSourceSnapshotFiles,
+);
+assert.equal(readmeEntrypointReport.readme, "README.md", "README entrypoint report must verify the root README");
+assert.equal(
+  readmeEntrypointReport.completionAudit.file,
+  "docs/test-cases/completion-audit-report.json",
+  "README entrypoint report must point to the completion audit report",
+);
+assert.equal(
+  readmeEntrypointReport.completionAudit.completionAchieved,
+  false,
+  "README entrypoint report must not claim completion while native/manual blockers remain",
+);
+assert.equal(
+  readmeEntrypointReport.completionAudit.blockerCount,
+  9,
+  "README entrypoint report must expose the current blocker count",
+);
+assert.equal(
+  readmeEntrypointReport.completionAudit.nextRequiredGate,
+  "native-target-signal",
+  "README entrypoint report must expose the current next gate",
+);
+assert.deepEqual(
+  readmeEntrypointReport.checkedCommands,
+  [
+    "npm run web",
+    "npm run typecheck",
+    "npm run test:core",
+    "npm run test:web-run-report",
+    "npm run test:local-audit",
+    "npm run test:completion-audit",
+    "npm run test:native-target-signal",
+    "npm run test:native-unblocker",
+    "npm run test:wireless-adb-target",
+  ],
+  "README entrypoint report command list changed unexpectedly",
+);
+assert(
+  readmeEntrypointReport.checkedReferences.includes("docs/test-cases/native-manual-handoff.md") &&
+    readmeEntrypointReport.checkedReferences.includes("docs/test-cases/manual-native-results.json"),
+  "README entrypoint report must keep native/manual handoff and canonical results references visible",
+);
+assert.equal(
+  readmeEntrypointReport.completionBoundary.isCompletionEvidence,
+  false,
+  "README entrypoint report must not be completion evidence",
 );
 assert(
   readText("scripts/verify-local-audit.ts").includes("[local-audit] start") &&
@@ -29261,6 +29353,7 @@ assert(
 
 const requiredExportedSourceSnapshotKeys = [
   "localAudit",
+  "readmeEntrypoint",
   "qaTooling",
   "core",
   "recognitionResponsiveness",
@@ -29316,9 +29409,11 @@ const requiredExportedSourceSnapshotKeys = [
   "nativeNotesTemplates",
   "nativeReadiness",
 ] as const;
+const expectedExportedSourceSnapshotSetCount = requiredExportedSourceSnapshotKeys.length;
 
 const verifiedArtifactReportPaths = {
   localAudit: "docs/test-cases/local-audit-report.json",
+  readmeEntrypoint: "docs/test-cases/readme-entrypoint-report.json",
   qaTooling: "docs/test-cases/qa-tooling-report.json",
   core: "docs/test-cases/core-report.json",
   recognitionResponsiveness: "docs/test-cases/recognition-responsiveness-report.json",
@@ -29744,6 +29839,12 @@ const finalCompletionDecisionAudit = {
       completionEvidence: false,
     },
     {
+      signal: "readme-entrypoint-passed",
+      value: readmeEntrypointReport.passed,
+      reason: readmeEntrypointReport.completionBoundary.reason,
+      completionEvidence: false,
+    },
+    {
       signal: "core-local-automation-generated",
       value: coreReport.commands.length > 0,
       reason:
@@ -30073,7 +30174,7 @@ const finalCompletionDecisionAudit = {
     },
     {
       signal: "proxy-signal-coverage-audit-passed",
-      value: requiredExportedSourceSnapshotKeys.length === 54,
+      value: requiredExportedSourceSnapshotKeys.length === expectedExportedSourceSnapshotSetCount,
       reason:
         "Proxy-signal coverage auditing verifies that exported evidence groups have explicit non-completion boundaries; it does not execute native/manual workflows, collect required capture artifacts, complete notes, apply results, or clear blockers.",
       completionEvidence: false,
@@ -30193,7 +30294,7 @@ assert.equal(finalCompletionDecisionAudit.objectiveRestatement.deliverableCount,
 assert.equal(finalCompletionDecisionAudit.objectiveRestatement.promptChecklistItems, 24, "final completion decision audit must cover every prompt checklist item");
 assert.equal(finalCompletionDecisionAudit.inspectedEvidence.localMissingArtifacts, 0, "final completion decision audit must inspect local missing artifacts");
 assert.equal(finalCompletionDecisionAudit.inspectedEvidence.sourceSnapshotMismatches, 0, "final completion decision audit must inspect source snapshot freshness");
-assert.equal(finalCompletionDecisionAudit.proxySignalsRejected.length, 69, "final completion decision audit must list rejected proxy signals");
+assert.equal(finalCompletionDecisionAudit.proxySignalsRejected.length, 70, "final completion decision audit must list rejected proxy signals");
 assert(
   finalCompletionDecisionAudit.proxySignalsRejected.every((signal) => signal.completionEvidence === false),
   "final completion decision audit must reject proxy signals as completion evidence",
@@ -30269,6 +30370,15 @@ assert(
       signal.completionEvidence === false,
   ),
   "final completion decision audit must report local evidence coverage separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "readme-entrypoint-passed" &&
+      signal.value === readmeEntrypointReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report README entrypoint verification separately from completion evidence",
 );
 assert(
   finalCompletionDecisionAudit.proxySignalsRejected.some(
@@ -30673,7 +30783,7 @@ assert(
   finalCompletionDecisionAudit.proxySignalsRejected.some(
     (signal) =>
       signal.signal === "proxy-signal-coverage-audit-passed" &&
-      signal.value === (requiredExportedSourceSnapshotKeys.length === 54) &&
+      signal.value === (requiredExportedSourceSnapshotKeys.length === expectedExportedSourceSnapshotSetCount) &&
       signal.completionEvidence === false,
   ),
   "final completion decision audit must report proxy-signal coverage audits separately from completion evidence",
@@ -30794,6 +30904,7 @@ if (blockerCount > 0) {
 
 const proxySignalCoverageMatrix = {
   localAudit: ["local-audit-passed"],
+  readmeEntrypoint: ["readme-entrypoint-passed"],
   qaTooling: ["qa-tooling-discovery"],
   core: ["core-local-automation-generated"],
   recognitionResponsiveness: ["recognition-responsiveness-static-passed"],
@@ -30873,7 +30984,11 @@ const proxySignalCoverageAudit = {
     row.missingSignals.map((signal) => ({ artifactGroup: row.artifactGroup, signal })),
   ),
 };
-assert.equal(proxySignalCoverageAudit.artifactGroupCount, 55, "proxy signal coverage audit must cover every exported artifact group");
+assert.equal(
+  proxySignalCoverageAudit.artifactGroupCount,
+  expectedExportedSourceSnapshotSetCount,
+  "proxy signal coverage audit must cover every exported artifact group",
+);
 assert.equal(
   proxySignalCoverageAudit.mappedArtifactGroupCount,
   proxySignalCoverageAudit.artifactGroupCount,
@@ -30972,6 +31087,7 @@ let report = {
     reportPaths: verifiedArtifactReportPaths,
     sourceSnapshots: {
       localAudit: localAuditReport.sourceSnapshots,
+      readmeEntrypoint: readmeEntrypointReport.sourceSnapshots,
       qaTooling: qaToolingReport.sourceSnapshots,
       core: coreReport.sourceSnapshots,
       recognitionResponsiveness: recognitionResponsivenessReport.sourceSnapshots,
@@ -31026,6 +31142,12 @@ let report = {
       nativeCaseEvidenceQueuePreflight: nativeCaseEvidenceQueuePreflightReport.sourceSnapshots,
       nativeNotesTemplates: nativeNotesTemplateReport.sourceSnapshots,
       nativeReadiness: nativeReadinessReport.sourceSnapshots,
+    },
+    readmeEntrypoint: {
+      checkedCommands: readmeEntrypointReport.checkedCommands,
+      checkedReferences: readmeEntrypointReport.checkedReferences,
+      completionAudit: readmeEntrypointReport.completionAudit,
+      completionBoundary: readmeEntrypointReport.completionBoundary,
     },
     core: {
       inventory: coreReport.inventoryResults,

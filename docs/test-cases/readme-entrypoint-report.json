@@ -1,0 +1,68 @@
+{
+  "generatedAt": "2026-08-10T06:38:43.032Z",
+  "sourceSnapshots": [
+    {
+      "file": "scripts/verify-readme-entrypoint.ts",
+      "sha256": "f526c7a208038ed4d0330044b7191b0c9a3f147a9fc7eeb84efb5d13652d41a7"
+    },
+    {
+      "file": "scripts/stableGeneratedReport.ts",
+      "sha256": "b202cd62a1c44d638a264aa2b6f17f8d37f529a79fe6fa3db8655a5fd85471d3"
+    },
+    {
+      "file": "README.md",
+      "sha256": "13d8cbb05641ea8dc2accccb84ab1142c40ce76dda5ad4dadbe0b46352075a52"
+    },
+    {
+      "file": "package.json",
+      "sha256": "35897c12702e8518439c57941dba15776405760638d37a34f828b84c829b4946"
+    },
+    {
+      "file": "docs/test-cases/completion-audit-report.json",
+      "sha256": "a3407ce0e2cdb2296d77beff4e24106f8af97aa95df7bdf41c5a08f446b1e0b8"
+    }
+  ],
+  "passed": true,
+  "readme": "README.md",
+  "completionAudit": {
+    "file": "docs/test-cases/completion-audit-report.json",
+    "completionAchieved": false,
+    "blockerCount": 9,
+    "nextRequiredGate": "native-target-signal"
+  },
+  "checkedCommands": [
+    "npm run web",
+    "npm run typecheck",
+    "npm run test:core",
+    "npm run test:web-run-report",
+    "npm run test:local-audit",
+    "npm run test:completion-audit",
+    "npm run test:native-target-signal",
+    "npm run test:native-unblocker",
+    "npm run test:wireless-adb-target"
+  ],
+  "checkedReferences": [
+    "docs/test-cases/completion-audit-report.json",
+    "docs/test-cases/completion-audit-summary.md",
+    "docs/test-cases/local-audit-report.json",
+    "docs/test-cases/web-ui-run-report.json",
+    "docs/test-cases/manual-native-plan.json",
+    "docs/test-cases/native-target-signal.md",
+    "docs/test-cases/native-target-gate.md",
+    "docs/test-cases/native-manual-handoff.md",
+    "docs/test-cases/native-manual-runbook.md",
+    "docs/test-cases/native-manual-result-entry-checklist.md",
+    "docs/test-cases/manual-native-results.json"
+  ],
+  "checkedBoundaryPhrases": [
+    "Completion is not achieved yet.",
+    "Native/manual evidence is still required",
+    "Do not treat generated reports, runbooks, queue files, result-entry checklists, or candidate skeletons as completion evidence.",
+    "Final completion requires real native/manual capture artifacts",
+    "Do not edit it directly."
+  ],
+  "completionBoundary": {
+    "isCompletionEvidence": false,
+    "reason": "This verifier checks that the root README points to current gates and artifacts. It does not execute native/manual workflows or replace completion-audit evidence."
+  }
+}

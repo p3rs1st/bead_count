@@ -32,6 +32,14 @@ type NativeGateReport = {
   rerunGate?: NativeRerunGate;
 };
 
+type NativeDirectBuildAttemptReport = {
+  appSourceFreshness?: {
+    currentAppSourceFingerprint?: {
+      value?: string;
+    };
+  };
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "local-audit-report.json");
 const NATIVE_DIRECT_BUILD_ATTEMPT_REPORT_PATH = path.join(ARTIFACT_DIR, "native-direct-build-attempt-report.json");
@@ -41,9 +49,11 @@ const NATIVE_UNBLOCKER_REPORT_PATH = path.join(ARTIFACT_DIR, "native-unblocker-r
 const sourceSnapshotPaths = [
   "scripts/verify-local-audit.ts",
   "docs/verification.md",
+  "README.md",
   "package.json",
   "scripts/verify-qa-tooling.ts",
   "scripts/verify-core.ts",
+  "scripts/verify-readme-entrypoint.ts",
   "scripts/verify-recognition-responsiveness.ts",
   "scripts/verify-pattern-summary-performance.ts",
   "scripts/verify-inventory-summary-performance.ts",
@@ -105,9 +115,31 @@ const sourceSnapshotPaths = [
   "scripts/verify-android-emulator-probe.ts",
   "scripts/verify-native-readiness.ts",
 ] as const;
+const APP_SOURCE_FINGERPRINT_FILES = [
+  "App.tsx",
+  "app.json",
+  "package.json",
+  "package-lock.json",
+  "tsconfig.json",
+  "src/lib/files.ts",
+  "src/lib/inventory.ts",
+  "src/lib/palette.ts",
+  "src/lib/patternRecognition.ts",
+  "src/lib/storage.ts",
+  "src/lib/types.ts",
+] as const;
 
 const sha256File = (relativePath: string) =>
   createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
+const buildAppSourceFingerprintValue = () => {
+  const hash = createHash("sha256");
+  for (const relativePath of APP_SOURCE_FINGERPRINT_FILES) {
+    hash.update(`${relativePath}\0`);
+    hash.update(readFileSync(path.join(process.cwd(), relativePath)));
+    hash.update("\0");
+  }
+  return hash.digest("hex");
+};
 
 const buildSourceSnapshots = () =>
   sourceSnapshotPaths.map((relativePath) => ({
@@ -164,8 +196,14 @@ const shouldReuseNativeLaunchAttemptReport = () => {
     rerunGate.shouldRepeatBlockedNativeAttempts === false
   );
 };
+const directBuildReportMatchesCurrentAppSource = () => {
+  const report = readJsonIfExists<NativeDirectBuildAttemptReport>(NATIVE_DIRECT_BUILD_ATTEMPT_REPORT_PATH);
+  return report?.appSourceFreshness?.currentAppSourceFingerprint?.value === buildAppSourceFingerprintValue();
+};
 const shouldReuseNativeDirectBuildAttemptReport = () =>
-  shouldReuseNativeLaunchAttemptReport() && existsSync(NATIVE_DIRECT_BUILD_ATTEMPT_REPORT_PATH);
+  shouldReuseNativeLaunchAttemptReport() &&
+  existsSync(NATIVE_DIRECT_BUILD_ATTEMPT_REPORT_PATH) &&
+  directBuildReportMatchesCurrentAppSource();
 
 const steps: Step[] = [
   {
@@ -189,6 +227,12 @@ const steps: Step[] = [
       "docs/test-cases/patterns/generated-grid-pattern.jpg",
       "docs/test-cases/patterns/generated-legend-priority-pattern.jpg",
     ],
+  },
+  {
+    id: "readme-entrypoint",
+    command: "npm run test:readme-entrypoint",
+    purpose: "Verify the root README points to the current completion gate, reports, and native/manual handoff boundary.",
+    requiredArtifacts: ["docs/test-cases/readme-entrypoint-report.json"],
   },
   {
     id: "recognition-responsiveness",

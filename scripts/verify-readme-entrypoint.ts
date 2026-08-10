@@ -1,0 +1,145 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
+
+type CompletionAuditReport = {
+  completionAchieved: boolean;
+  blockerCount: number;
+  nextRequiredGate: {
+    id: string;
+    command: string;
+    evidence: string;
+  };
+};
+
+type PackageJson = {
+  scripts: Record<string, string>;
+};
+
+const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
+const OUTPUT_PATH = path.join(ARTIFACT_DIR, "readme-entrypoint-report.json");
+const README_PATH = "README.md";
+const COMPLETION_AUDIT_PATH = "docs/test-cases/completion-audit-report.json";
+const sourceSnapshotPaths = [
+  "scripts/verify-readme-entrypoint.ts",
+  "scripts/stableGeneratedReport.ts",
+  README_PATH,
+  "package.json",
+  COMPLETION_AUDIT_PATH,
+] as const;
+
+const readText = (relativePath: string) => readFileSync(path.join(process.cwd(), relativePath), "utf8");
+const readJson = <T>(relativePath: string) => JSON.parse(readText(relativePath)) as T;
+const sha256File = (relativePath: string) => createHash("sha256").update(readText(relativePath)).digest("hex");
+const buildSourceSnapshots = () =>
+  sourceSnapshotPaths.map((relativePath) => ({
+    file: relativePath,
+    sha256: sha256File(relativePath),
+  }));
+
+const readme = readText(README_PATH);
+const completionAudit = readJson<CompletionAuditReport>(COMPLETION_AUDIT_PATH);
+const packageJson = readJson<PackageJson>("package.json");
+
+const requiredCommands = [
+  "npm run web",
+  "npm run typecheck",
+  "npm run test:core",
+  "npm run test:web-run-report",
+  "npm run test:local-audit",
+  "npm run test:completion-audit",
+  "npm run test:native-target-signal",
+  "npm run test:native-unblocker",
+  "npm run test:wireless-adb-target",
+] as const;
+
+const requiredReferences = [
+  COMPLETION_AUDIT_PATH,
+  "docs/test-cases/completion-audit-summary.md",
+  "docs/test-cases/local-audit-report.json",
+  "docs/test-cases/web-ui-run-report.json",
+  "docs/test-cases/manual-native-plan.json",
+  "docs/test-cases/native-target-signal.md",
+  "docs/test-cases/native-target-gate.md",
+  "docs/test-cases/native-manual-handoff.md",
+  "docs/test-cases/native-manual-runbook.md",
+  "docs/test-cases/native-manual-result-entry-checklist.md",
+  "docs/test-cases/manual-native-results.json",
+] as const;
+
+const requiredPhrases = [
+  "Completion is not achieved yet.",
+  "Native/manual evidence is still required",
+  "Do not treat generated reports, runbooks, queue files, result-entry checklists, or candidate skeletons as completion evidence.",
+  "Final completion requires real native/manual capture artifacts",
+  "Do not edit it directly.",
+] as const;
+
+assert(readme.startsWith("# Bead Count"), "README must start with the project title");
+assert(readme.includes("Expo/React Native bead inventory app"), "README must describe the app type");
+assert(
+  readme.includes("The authoritative completion gate is:") &&
+    readme.includes("npm run test:completion-audit"),
+  "README must expose the authoritative completion gate",
+);
+assert(
+  readme.includes(`currently reports ${completionAudit.blockerCount} blocker groups`),
+  "README blocker count must match completion audit",
+);
+assert.equal(completionAudit.completionAchieved, false, "README verifier currently expects an incomplete audit state");
+assert(
+  readme.includes("Completion is not achieved yet."),
+  "README must not imply completion while completion audit is blocked",
+);
+assert(
+  readme.includes(`The next required gate is \`${completionAudit.nextRequiredGate.id}\`.`),
+  "README next required gate must match completion audit",
+);
+
+for (const phrase of requiredPhrases) {
+  assert(readme.includes(phrase), `README is missing required boundary phrase: ${phrase}`);
+}
+
+for (const command of requiredCommands) {
+  assert(readme.includes(command), `README is missing command: ${command}`);
+  const scriptName = /^npm run ([^\s]+)$/.exec(command)?.[1];
+  if (scriptName) {
+    assert(packageJson.scripts[scriptName], `README command must exist in package.json scripts: ${command}`);
+  }
+}
+
+const missingReferences = requiredReferences.filter((reference) => !existsSync(path.join(process.cwd(), reference)));
+assert.deepEqual(missingReferences, [], "README must only reference existing canonical artifacts");
+for (const reference of requiredReferences) {
+  assert(readme.includes(reference), `README is missing artifact reference: ${reference}`);
+}
+
+let report = {
+  generatedAt: new Date().toISOString(),
+  sourceSnapshots: buildSourceSnapshots(),
+  passed: true,
+  readme: README_PATH,
+  completionAudit: {
+    file: COMPLETION_AUDIT_PATH,
+    completionAchieved: completionAudit.completionAchieved,
+    blockerCount: completionAudit.blockerCount,
+    nextRequiredGate: completionAudit.nextRequiredGate.id,
+  },
+  checkedCommands: [...requiredCommands],
+  checkedReferences: [...requiredReferences],
+  checkedBoundaryPhrases: [...requiredPhrases],
+  completionBoundary: {
+    isCompletionEvidence: false,
+    reason:
+      "This verifier checks that the root README points to current gates and artifacts. It does not execute native/manual workflows or replace completion-audit evidence.",
+  },
+};
+
+mkdirSync(ARTIFACT_DIR, { recursive: true });
+report = reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report);
+writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+console.log(
+  `README entrypoint verification passed: ${requiredCommands.length} commands, ${requiredReferences.length} references.`,
+);
