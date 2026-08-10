@@ -75,6 +75,7 @@ const sha256Path = (filePath: string) => createHash("sha256").update(readFileSyn
 const sha256File = (relativePath: string) => sha256Path(path.join(process.cwd(), relativePath));
 const repoRelative = (filePath: string) => path.relative(process.cwd(), filePath);
 const commandTail = (value: string) => value.trim().split(/\r?\n/).filter(Boolean).slice(-8);
+const progressLogIntervalMs = 30_000;
 const APP_SOURCE_FINGERPRINT_FILES = [
   "App.tsx",
   "app.json",
@@ -1984,6 +1985,20 @@ const negativeCases: NegativeCase[] = [
 ];
 
 const liveResultShaBefore = sha256Path(LIVE_RESULTS_PATH);
+const startedAt = Date.now();
+let lastProgressLogAt = 0;
+const logProgress = (completed: number, total: number, force = false) => {
+  const elapsedMs = Date.now() - startedAt;
+  if (!force && completed !== 1 && completed !== total && completed % 10 !== 0 && elapsedMs - lastProgressLogAt < progressLogIntervalMs) {
+    return;
+  }
+  lastProgressLogAt = elapsedMs;
+  console.log(
+    `Native manual result readiness negative verification progress: ${completed}/${total} invalid candidates checked after ${Math.round(
+      elapsedMs / 1000,
+    )}s.`,
+  );
+};
 let caseResults: Array<{
   id: string;
   candidate: string;
@@ -1998,7 +2013,8 @@ let caseResults: Array<{
 }> = [];
 
 try {
-  caseResults = negativeCases.map((negativeCase) => {
+  console.log(`Native manual result readiness negative verification started: ${negativeCases.length} invalid candidates.`);
+  caseResults = negativeCases.map((negativeCase, index) => {
     cleanupNativeManualSerialMismatchFixture();
     cleanupPlaceholderCaptureArtifacts();
     writeFileSync(QUEUE_REPORT_PATH, queueReportTextBefore);
@@ -2071,6 +2087,9 @@ try {
         `${negativeCase.id} readiness report must include expected manual-plan validation error`,
       );
     }
+
+    const completed = index + 1;
+    logProgress(completed, negativeCases.length);
 
     return {
       id: negativeCase.id,
@@ -2161,6 +2180,8 @@ const report = {
   passed: true,
   sourceResults: repoRelative(LIVE_RESULTS_PATH),
   liveResultSha256: liveResultShaBefore,
+  durationMs: Date.now() - startedAt,
+  progressLogIntervalMs,
   caseCount: caseResults.length,
   cases: caseResults,
   finalReadinessReport: repoRelative(READINESS_REPORT_PATH),

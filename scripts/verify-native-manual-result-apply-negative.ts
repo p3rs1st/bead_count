@@ -229,6 +229,7 @@ const buildLiveManualPlanEnv = () => {
   delete env.MANUAL_NATIVE_RESULTS_ALLOW_OVERRIDE_COMPLETION;
   return env;
 };
+const progressLogIntervalMs = 30_000;
 
 assert(existsSync(LIVE_RESULTS_PATH), "manual-native-results.json is missing");
 assert(existsSync(TEMPLATE_PATH), "manual-native-results.template.json is missing");
@@ -1963,6 +1964,20 @@ const negativeCases: NegativeCase[] = [
 ];
 
 const liveResultShaBefore = sha256Path(LIVE_RESULTS_PATH);
+const startedAt = Date.now();
+let lastProgressLogAt = 0;
+const logProgress = (completed: number, total: number, force = false) => {
+  const elapsedMs = Date.now() - startedAt;
+  if (!force && completed !== 1 && completed !== total && completed % 10 !== 0 && elapsedMs - lastProgressLogAt < progressLogIntervalMs) {
+    return;
+  }
+  lastProgressLogAt = elapsedMs;
+  console.log(
+    `Native manual result apply negative verification progress: ${completed}/${total} invalid candidates checked after ${Math.round(
+      elapsedMs / 1000,
+    )}s.`,
+  );
+};
 let caseResults: Array<{
   id: string;
   candidate: string;
@@ -1976,7 +1991,8 @@ let caseResults: Array<{
 }> = [];
 
 try {
-  caseResults = negativeCases.map((negativeCase) => {
+  console.log(`Native manual result apply negative verification started: ${negativeCases.length} invalid candidates.`);
+  caseResults = negativeCases.map((negativeCase, index) => {
     cleanupNativeManualSerialMismatchFixture();
     cleanupPlaceholderCaptureArtifacts();
     writeFileSync(QUEUE_REPORT_PATH, queueReportTextBefore);
@@ -2027,6 +2043,9 @@ try {
         `${negativeCase.id} apply report must include expected manual-plan validation error`,
       );
     }
+
+    const completed = index + 1;
+    logProgress(completed, negativeCases.length);
 
     return {
       id: negativeCase.id,
@@ -2134,6 +2153,8 @@ const report = {
   passed: true,
   sourceResults: repoRelative(LIVE_RESULTS_PATH),
   liveResultSha256: liveResultShaBefore,
+  durationMs: Date.now() - startedAt,
+  progressLogIntervalMs,
   caseCount: caseResults.length,
   cases: caseResults,
   finalApplyReport: repoRelative(APPLY_REPORT_PATH),
