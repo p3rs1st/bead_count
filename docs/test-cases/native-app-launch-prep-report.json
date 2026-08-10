@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-10T04:56:46.951Z",
+  "generatedAt": "2026-08-10T05:29:52.724Z",
   "sourceSnapshots": [
     {
       "file": "scripts/prepare-native-app-launch.ts",
@@ -7,11 +7,11 @@
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
-      "sha256": "c4fac1c94588bcd62394e4eea0423e13a26342e739b7ea7c59335ecc2f438a88"
+      "sha256": "12401a7f436fa83625b9ff338fbf3c275ac9df4e9eb3d9b23a516893d901c6ee"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "65889edaf07e777ac00bc0aa0379cbc9ba38cf04617ec0c01ffbd174af4849d9"
+      "sha256": "900af7181b684d5543a9a9d77826b27922bfc8dbece7f583531962e9cee9e57f"
     }
   ],
   "passed": true,
@@ -28,13 +28,13 @@
     "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
   },
   "apk": {
-    "path": "/tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/release/app-release.apk",
+    "path": "/tmp/bead_count_prebuild_1786338261/android/app/build/outputs/apk/release/app-release.apk",
     "source": "native-direct-build-attempt-report",
     "present": true,
     "bytes": 71852295,
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "a74c23d7f41ee46359f8d7d25dabc47c23206267d4f9d1e45314579a7088b41b",
+      "value": "9108a897e450e922ad8f271710baa80405727ef98966f3931a6ed0fada316fe4",
       "files": [
         "App.tsx",
         "app.json",
@@ -66,8 +66,8 @@
         "src/lib/types.ts"
       ]
     },
-    "matchesCurrentSource": false,
-    "rebuildRequired": true
+    "matchesCurrentSource": true,
+    "rebuildRequired": false
   },
   "adb": {
     "adbExists": true,
@@ -90,7 +90,7 @@
   "status": "blocked",
   "assessment": {
     "launchReady": false,
-    "result": "apk_stale_for_native_app_launch",
-    "reason": "APK at /tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/release/app-release.apk was built from app source fingerprint a74c23d7f41ee46359f8d7d25dabc47c23206267d4f9d1e45314579a7088b41b, but the current workspace fingerprint is 9108a897e450e922ad8f271710baa80405727ef98966f3931a6ed0fada316fe4. Rebuild the native APK from current sources before adb install or provide a separately verified APK_PATH."
+    "result": "no_adb_device_online_for_native_app_launch",
+    "reason": "No adb device is currently online, so the APK cannot be installed or foregrounded from this workstation."
   }
 }

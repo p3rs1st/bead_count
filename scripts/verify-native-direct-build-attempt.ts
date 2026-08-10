@@ -26,7 +26,7 @@ type AppSourceFingerprint = {
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-direct-build-attempt-report.json");
 const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
-const DISPOSABLE_PREBUILD_DIR = "/tmp/bead_count_prebuild_1785160650";
+const DISPOSABLE_PREBUILD_DIR = "/tmp/bead_count_prebuild_1786338261";
 const WRAPPER_PATH = path.join(DISPOSABLE_PREBUILD_DIR, "android", "gradle", "wrapper", "gradle-wrapper.properties");
 const ROOT_BUILD_PATH = path.join(DISPOSABLE_PREBUILD_DIR, "android", "build.gradle");
 const APP_BUILD_PATH = path.join(DISPOSABLE_PREBUILD_DIR, "android", "app", "build.gradle");
@@ -79,8 +79,8 @@ const MANIFEST_MERGER_REPORT_PATH = path.join(
   "logs",
   "manifest-merger-debug-report.txt",
 );
-const DEBUG_BUILD_LOG_PATH = "/tmp/bead_count_assemble_debug_mirror_1785166300.log";
-const RELEASE_BUILD_LOG_PATH = "/tmp/bead_count_assemble_release_mirror_1785168060.log";
+const DEBUG_BUILD_LOG_PATH = "/tmp/bead_count_assemble_debug_mirror_1786338261_clean.log";
+const RELEASE_BUILD_LOG_PATH = "/tmp/bead_count_assemble_release_mirror_1786338261_clean.log";
 const JDK17_HOME = "/data00/home/liucaiyu/.local/jdks/openjdk-17-deb12/usr/lib/jvm/java-17-openjdk-amd64";
 const GRADLE_DISTRIBUTION_URL = "https://services.gradle.org/distributions/gradle-9.3.1-bin.zip";
 const GRADLE_MIRROR_DISTRIBUTION_URL = "https://mirrors.cloud.tencent.com/gradle/gradle-9.3.1-bin.zip";
@@ -245,7 +245,7 @@ const observedAttempt = {
   disposableDir: DISPOSABLE_PREBUILD_DIR,
   prebuild: {
     command:
-      "CI=1 EXPO_NO_TELEMETRY=1 npx expo prebuild --platform android --no-install /tmp/bead_count_prebuild_1785160650",
+      "CI=1 EXPO_NO_TELEMETRY=1 npx expo prebuild --platform android --no-install /tmp/bead_count_prebuild_1786338261",
     exitCode: 0,
     createdAndroidProject: existsSync(path.join(DISPOSABLE_PREBUILD_DIR, "android")),
     generatedApplicationId: /applicationId 'com\.anonymous\.bead_count'/.test(appBuildGradle)
@@ -397,8 +397,8 @@ const report = {
     "Direct assembleRelease reached BUILD SUCCESSFUL after the same Gradle and Maven mirror workaround",
     "The release APK build ran :app:createBundleReleaseJsAndAssets with expo export:embed --platform android --dev false",
     "The disposable Android build.gradle uses Tencent Cloud and Aliyun Maven mirrors before google() and mavenCentral()",
-    "The generated debug APK exists at /tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/debug/app-debug.apk",
-    "The generated release APK exists at /tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/release/app-release.apk",
+    "The generated debug APK exists at /tmp/bead_count_prebuild_1786338261/android/app/build/outputs/apk/debug/app-debug.apk",
+    "The generated release APK exists at /tmp/bead_count_prebuild_1786338261/android/app/build/outputs/apk/release/app-release.apk",
     "The APK freshness fingerprint records the disposable app source inputs actually used for the direct build report",
     "The report compares the built APK fingerprint with the current workspace fingerprint and marks rebuildRequired when they differ",
     "The APK metadata records applicationId com.anonymous.bead_count, versionCode 1, versionName 1.0.0, and outputFile app-debug.apk",
