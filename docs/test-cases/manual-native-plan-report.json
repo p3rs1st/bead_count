@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-10T16:22:05.181Z",
+  "generatedAt": "2026-08-10T16:31:20.258Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "35503e68622c8989354f2983c815623089d76b54f903de3611244e3cb773427f"
+      "sha256": "6a30f44903ec50872b0298662a7d76493cd72ff118721b37b180ff2f1bf9416b"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -82,6 +82,56 @@
       "web-incompatible-backup",
       "saved-web-screenshots"
     ],
+    "fixtureCaseCoverage": {
+      "generated-grid-pattern": [
+        "native-pattern-generated-grid",
+        "native-runtime-responsiveness",
+        "native-zoom-gesture"
+      ],
+      "pixelbeads-cute-cat-webp": [
+        "native-pattern-downloaded-webp"
+      ],
+      "pixelbeads-spongebob-webp": [
+        "native-pattern-downloaded-webp"
+      ],
+      "web-import-deltas": [
+        "native-excel-import"
+      ],
+      "web-missing-amount-deltas": [
+        "native-excel-import"
+      ],
+      "web-empty-deltas": [
+        "native-excel-import"
+      ],
+      "web-import-backup": [
+        "native-backup-import",
+        "native-runtime-responsiveness"
+      ],
+      "web-incomplete-backup": [
+        "native-backup-import"
+      ],
+      "web-missing-pattern-image-backup": [
+        "native-backup-import"
+      ],
+      "web-dirty-backup": [
+        "native-backup-import"
+      ],
+      "web-invalid-backup": [
+        "native-backup-import"
+      ],
+      "web-corrupt-manifest-backup": [
+        "native-backup-import"
+      ],
+      "web-missing-manifest-backup": [
+        "native-backup-import"
+      ],
+      "web-incompatible-backup": [
+        "native-backup-import"
+      ],
+      "saved-web-screenshots": [
+        "human-visual-review"
+      ]
+    },
     "categories": [
       "manual-visual-review",
       "native-backup",

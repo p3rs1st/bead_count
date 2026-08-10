@@ -1651,6 +1651,20 @@ for (const manualCase of plan.cases) {
     assert(fixtureIds.has(fixtureId), `${manualCase.id} references missing fixture ${fixtureId}`);
   }
 }
+const fixtureCaseCoverage = Object.fromEntries(
+  plan.fixtures.map((fixture) => [
+    fixture.id,
+    plan.cases.filter((manualCase) => manualCase.required && manualCase.fixtures.includes(fixture.id)).map((manualCase) => manualCase.id),
+  ]),
+);
+for (const fixture of plan.fixtures) {
+  if (fixture.required) {
+    assert(
+      fixtureCaseCoverage[fixture.id].length > 0,
+      `${fixture.id} required fixture must be covered by at least one required manual native case`,
+    );
+  }
+}
 
 assert.equal(results.schemaVersion, 1, "manual results schema version changed unexpectedly");
 assert(["pending", "blocked", "failed", "passed"].includes(results.summary.overallStatus), "invalid manual overall status");
@@ -1826,6 +1840,7 @@ let report = {
     caseIds: plan.cases.map((manualCase) => manualCase.id),
     fixtureCount: plan.fixtures.length,
     fixtureIds: plan.fixtures.map((fixture) => fixture.id),
+    fixtureCaseCoverage,
     categories: Array.from(categories).sort(),
   },
   results: {

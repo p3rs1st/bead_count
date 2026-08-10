@@ -8870,6 +8870,7 @@ const manualPlanReport = JSON.parse(readText("docs/test-cases/manual-native-plan
     caseIds: string[];
     fixtureCount: number;
     fixtureIds: string[];
+    fixtureCaseCoverage: Record<string, string[]>;
     categories: string[];
   };
   results: {
@@ -22297,6 +22298,31 @@ assert.deepEqual(
   [...expectedManualNativeFixtureIds],
   "manual/native plan fixture matrix changed unexpectedly",
 );
+const expectedManualFixtureCaseCoverage = Object.fromEntries(
+  manualNativePlan.fixtures.map((fixture) => [
+    fixture.id,
+    manualNativePlan.cases
+      .filter((manualCase) => manualCase.fixtures.includes(fixture.id))
+      .map((manualCase) => manualCase.id),
+  ]),
+);
+assert.deepEqual(
+  manualPlanReport.plan.fixtureCaseCoverage,
+  expectedManualFixtureCaseCoverage,
+  "manual/native plan fixture case coverage must match manual-native-plan.json",
+);
+for (const fixtureId of expectedManualNativeFixtureIds) {
+  assert(
+    manualPlanReport.plan.fixtureCaseCoverage[fixtureId]?.length > 0,
+    `${fixtureId} required manual/native fixture must be covered by at least one case`,
+  );
+  for (const caseId of manualPlanReport.plan.fixtureCaseCoverage[fixtureId]) {
+    assert(
+      expectedNativeDeviceCaseIds.includes(caseId as (typeof expectedNativeDeviceCaseIds)[number]),
+      `${fixtureId} fixture coverage references unknown manual/native case: ${caseId}`,
+    );
+  }
+}
 assert.deepEqual(
   manualPlanReport.plan.categories,
   [...expectedManualNativeCategories],
