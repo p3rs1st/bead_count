@@ -32774,6 +32774,12 @@ const completionAuditMarkdown = [
   `  - QA tooling: status=${evidenceIntegrityGuardrailAudit.qaToolingBoundary.status}; aitestAvailable=${evidenceIntegrityGuardrailAudit.qaToolingBoundary.aitestAvailable}; completionEvidence=${evidenceIntegrityGuardrailAudit.qaToolingBoundary.isCompletionEvidence}; substitutesNativeManual=${evidenceIntegrityGuardrailAudit.qaToolingBoundary.substitutesForManualNativeEvidence}`,
   `  - Native evidence helpers: unblocker=${evidenceIntegrityGuardrailAudit.nativeEvidenceBoundary.nativeUnblockerResult}; wirelessAdb=${evidenceIntegrityGuardrailAudit.nativeEvidenceBoundary.wirelessAdbTargetStatus}; deviceEvidence=${evidenceIntegrityGuardrailAudit.nativeEvidenceBoundary.nativeDeviceEvidenceResult}; caseCapture=${evidenceIntegrityGuardrailAudit.nativeEvidenceBoundary.nativeCaseEvidenceCaptureResult}`,
   `  - Native rerun gate: ${evidenceIntegrityGuardrailAudit.nativeEvidenceBoundary.rerunGateStatus}; repeat=${evidenceIntegrityGuardrailAudit.nativeEvidenceBoundary.shouldRepeatBlockedNativeAttempts}`,
+  `  - Stable generatedAt scripts: ${testEvidenceIntegrityReport.stableGeneratedReportGuardrail.checkedScriptCount}`,
+  `  - Volatile generatedAt scripts: ${testEvidenceIntegrityReport.stableGeneratedReportGuardrail.volatileScriptCount}`,
+  "  - Volatile generatedAt reasons:",
+  ...testEvidenceIntegrityReport.stableGeneratedReportGuardrail.volatileScriptReasons.map(
+    (entry) => `    - \`${entry.file}\` (${entry.category}): ${entry.reason}`,
+  ),
   `  - Limitation: ${evidenceIntegrityGuardrailAudit.limitation}`,
   `- Readiness negative guardrails: passed=${completionEvidenceBoundaryAudit.negativeGuardrails.readinessPassed}; cases=${completionEvidenceBoundaryAudit.negativeGuardrails.readinessCaseCount}`,
   `- Apply negative guardrails: passed=${completionEvidenceBoundaryAudit.negativeGuardrails.applyPassed}; cases=${completionEvidenceBoundaryAudit.negativeGuardrails.applyCaseCount}`,
@@ -33542,6 +33548,15 @@ assert(
     ) &&
     completionAuditMarkdown.includes(
       `  - Native rerun gate: ${evidenceIntegrityGuardrailAudit.nativeEvidenceBoundary.rerunGateStatus}; repeat=${evidenceIntegrityGuardrailAudit.nativeEvidenceBoundary.shouldRepeatBlockedNativeAttempts}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Stable generatedAt scripts: ${testEvidenceIntegrityReport.stableGeneratedReportGuardrail.checkedScriptCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Volatile generatedAt scripts: ${testEvidenceIntegrityReport.stableGeneratedReportGuardrail.volatileScriptCount}`,
+    ) &&
+    testEvidenceIntegrityReport.stableGeneratedReportGuardrail.volatileScriptReasons.every((entry) =>
+      completionAuditMarkdown.includes(`    - \`${entry.file}\` (${entry.category}): ${entry.reason}`),
     ) &&
     completionAuditMarkdown.includes(`  - Limitation: ${evidenceIntegrityGuardrailAudit.limitation}`),
   "completion audit markdown summary must expose evidence integrity guardrail freshness and non-substitution fields",
