@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 
 type Step = {
   id: string;
@@ -13,6 +13,14 @@ type Step = {
   timeoutMs?: number;
   reuseExistingArtifacts?: boolean;
   restoreDeletedNativeEvidenceBeforeRun?: boolean;
+};
+
+type CommandResult = {
+  status: number | null;
+  signal: NodeJS.Signals | null;
+  stdout: string;
+  stderr: string;
+  timedOut: boolean;
 };
 
 type PackageJson = {
@@ -204,6 +212,9 @@ const shouldReuseNativeDirectBuildAttemptReport = () =>
   shouldReuseNativeLaunchAttemptReport() &&
   existsSync(NATIVE_DIRECT_BUILD_ATTEMPT_REPORT_PATH) &&
   directBuildReportMatchesCurrentAppSource();
+const tail = (value: string, lines = 8) => value.trim().split(/\r?\n/).filter(Boolean).slice(-lines);
+const progressLogIntervalMs = 30_000;
+const shouldForwardChildProgressLine = (line: string) => /verification progress:/.test(line);
 
 const steps: Step[] = [
   {
@@ -856,7 +867,76 @@ const restoreDeletedNativeEvidenceFiles = () => {
   return { restoredDeletedNativeEvidenceFiles: deletedFiles };
 };
 
-const runStep = (step: Step) => {
+const runCommand = (
+  step: Step,
+  executable: string,
+  args: string[],
+  timeoutMs: number,
+  env: NodeJS.ProcessEnv,
+  startedAtMs: number,
+) =>
+  new Promise<CommandResult>((resolve) => {
+    const child = spawn(executable, args, {
+      cwd: process.cwd(),
+      env,
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+
+    let stdout = "";
+    let stderr = "";
+    let settled = false;
+
+    const finish = (result: Omit<CommandResult, "stdout" | "stderr" | "timedOut"> & { timedOut?: boolean }) => {
+      if (settled) {
+        return;
+      }
+      settled = true;
+      clearInterval(progressTimer);
+      clearTimeout(timeoutTimer);
+      resolve({
+        ...result,
+        stdout,
+        stderr,
+        timedOut: result.timedOut ?? false,
+      });
+    };
+
+    const progressTimer = setInterval(() => {
+      const elapsedSeconds = Math.round((Date.now() - startedAtMs) / 1000);
+      console.log(`[local-audit] still running ${step.id}: ${elapsedSeconds}s elapsed`);
+    }, progressLogIntervalMs);
+
+    const timeoutTimer = setTimeout(() => {
+      child.kill("SIGTERM");
+      finish({ status: null, signal: "SIGTERM", timedOut: true });
+    }, timeoutMs);
+
+    const handleOutput = (chunk: Buffer | string, stream: "stdout" | "stderr") => {
+      const text = chunk.toString();
+      if (stream === "stdout") {
+        stdout += text;
+      } else {
+        stderr += text;
+      }
+      for (const line of text.split(/\r?\n/).filter(Boolean)) {
+        if (shouldForwardChildProgressLine(line)) {
+          console.log(`[local-audit] ${step.id}: ${line}`);
+        }
+      }
+    };
+
+    child.stdout.on("data", (chunk: Buffer | string) => handleOutput(chunk, "stdout"));
+    child.stderr.on("data", (chunk: Buffer | string) => handleOutput(chunk, "stderr"));
+    child.on("error", (error) => {
+      stderr += `${error.message}\n`;
+      finish({ status: null, signal: null });
+    });
+    child.on("close", (status, signal) => {
+      finish({ status, signal });
+    });
+  });
+
+const runStep = async (step: Step) => {
   const preRunRestoration = step.restoreDeletedNativeEvidenceBeforeRun
     ? restoreDeletedNativeEvidenceFiles()
     : { restoredDeletedNativeEvidenceFiles: [] as string[] };
@@ -866,32 +946,38 @@ const runStep = (step: Step) => {
   const directTsxScriptPath = npxTsxScriptPath(step.command);
   assert(scriptName || directTsxScriptPath, `${step.id} command must be an npm run script or npx tsx script: ${step.command}`);
   console.log(`[local-audit] start ${step.id}: ${step.command}`);
+  const timeoutMs = step.timeoutMs ?? 120000;
   const result = step.reuseExistingArtifacts
     ? {
         status: 0,
         signal: null,
         stdout: `Reused existing artifacts for ${step.id}; command was not executed.\n`,
         stderr: "",
+        timedOut: false,
       }
     : scriptName
-      ? spawnSync("npm", ["run", scriptName], {
-          cwd: process.cwd(),
-          encoding: "utf8",
-          env: {
+      ? await runCommand(
+          step,
+          "npm",
+          ["run", scriptName],
+          timeoutMs,
+          {
             ...process.env,
             ...step.env,
           },
-          timeout: step.timeoutMs ?? 120000,
-        })
-      : spawnSync("npx", ["tsx", directTsxScriptPath as string], {
-        cwd: process.cwd(),
-        encoding: "utf8",
-        env: {
-          ...process.env,
-          ...step.env,
-        },
-        timeout: step.timeoutMs ?? 120000,
-      });
+          startedAtMs,
+        )
+      : await runCommand(
+          step,
+          "npx",
+          ["tsx", directTsxScriptPath as string],
+          timeoutMs,
+          {
+            ...process.env,
+            ...step.env,
+          },
+          startedAtMs,
+        );
   const finishedAtMs = Date.now();
   const finishedAt = new Date().toISOString();
   const durationMs = finishedAtMs - startedAtMs;
@@ -914,8 +1000,9 @@ const runStep = (step: Step) => {
     durationMs,
     exitCode: result.status,
     signal: result.signal,
-    stdoutTail: result.stdout.trim().split(/\r?\n/).slice(-8),
-    stderrTail: result.stderr.trim().split(/\r?\n/).filter(Boolean).slice(-8),
+    timedOut: result.timedOut,
+    stdoutTail: tail(result.stdout),
+    stderrTail: tail(result.stderr),
     requiredArtifacts: step.requiredArtifacts,
     missingArtifacts,
     ...preRunRestoration,
@@ -926,41 +1013,48 @@ const runStep = (step: Step) => {
   return step.reuseExistingArtifacts ? { ...stepResult, reusedExistingArtifacts: true } : stepResult;
 };
 
-const auditStartedAtMs = Date.now();
-const stepResults = steps.map(runStep);
-const auditDurationMs = Date.now() - auditStartedAtMs;
-const failedSteps = stepResults.filter((step) => !step.passed);
+const main = async () => {
+  const auditStartedAtMs = Date.now();
+  const stepResults = [];
+  for (const step of steps) {
+    stepResults.push(await runStep(step));
+  }
+  const auditDurationMs = Date.now() - auditStartedAtMs;
+  const failedSteps = stepResults.filter((step) => !step.passed);
 
-const report = {
-  generatedAt: new Date().toISOString(),
-  sourceSnapshots: buildSourceSnapshots(),
-  passed: failedSteps.length === 0,
-  durationMs: auditDurationMs,
-  steps: stepResults,
-  intentionallyExcluded: [
-    {
-      command: "npm run test:web",
-      reason:
-        "Playwright Web UI coverage requires a running Expo Web server at APP_URL. Existing saved Web UI artifacts are verified here, but this local audit wrapper does not start or own the server.",
-    },
-    {
-      command: "native simulator or real-device manual execution",
-      reason:
-        "Native picker, share-sheet, gesture, and runtime responsiveness validation requires Android/iOS tooling or a real device. This wrapper records readiness and current blocked results only.",
-    },
-  ],
-  limitation:
-    "This local audit runs all prerequisite verification that can execute directly in this shell without an externally running Web server or native device. It records optional QA tooling availability, and reuses the existing Android emulator probe report instead of repeating the known no-KVM emulator launch. It does not replace Web Playwright reruns, native/manual execution, or the final completion audit.",
+  const report = {
+    generatedAt: new Date().toISOString(),
+    sourceSnapshots: buildSourceSnapshots(),
+    passed: failedSteps.length === 0,
+    durationMs: auditDurationMs,
+    progressLogIntervalMs,
+    steps: stepResults,
+    intentionallyExcluded: [
+      {
+        command: "npm run test:web",
+        reason:
+          "Playwright Web UI coverage requires a running Expo Web server at APP_URL. Existing saved Web UI artifacts are verified here, but this local audit wrapper does not start or own the server.",
+      },
+      {
+        command: "native simulator or real-device manual execution",
+        reason:
+          "Native picker, share-sheet, gesture, and runtime responsiveness validation requires Android/iOS tooling or a real device. This wrapper records readiness and current blocked results only.",
+      },
+    ],
+    limitation:
+      "This local audit runs all prerequisite verification that can execute directly in this shell without an externally running Web server or native device. It records optional QA tooling availability, and reuses the existing Android emulator probe report instead of repeating the known no-KVM emulator launch. It does not replace Web Playwright reruns, native/manual execution, or the final completion audit.",
+  };
+
+  mkdirSync(ARTIFACT_DIR, { recursive: true });
+  writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+  assert.deepEqual(
+    failedSteps.map((step) => ({ id: step.id, exitCode: step.exitCode, missingArtifacts: step.missingArtifacts })),
+    [],
+    "Local audit has failed steps",
+  );
+  console.log(
+    `Local audit passed: ${stepResults.length} prerequisite steps in ${auditDurationMs}ms. Run npm run test:completion-audit to refresh final objective status.`,
+  );
 };
 
-mkdirSync(ARTIFACT_DIR, { recursive: true });
-writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
-assert.deepEqual(
-  failedSteps.map((step) => ({ id: step.id, exitCode: step.exitCode, missingArtifacts: step.missingArtifacts })),
-  [],
-  "Local audit has failed steps",
-);
-console.log(
-  `Local audit passed: ${stepResults.length} prerequisite steps in ${auditDurationMs}ms. Run npm run test:completion-audit to refresh final objective status.`,
-);
-process.exit(0);
+void main();
