@@ -386,6 +386,13 @@ const sessionCommands = [
     purpose: "Print the current native/manual status, session phases, and capture filters without executing device commands.",
   },
   {
+    phase: "post-signal-check",
+    command: "npm run native-manual-post-signal-check",
+    requiresConnectedDevice: true,
+    purpose:
+      "After a new native target signal appears, refresh target-signal, unblocker, readiness, handoff, and session preflight gates before prepare.",
+  },
+  {
     phase: "prepare",
     command: `NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash ${sessionHelperFile}`,
     requiresConnectedDevice: true,
@@ -723,6 +730,11 @@ assert.equal(
   "next-action report requires the phase-gated session preflight script",
 );
 assert.equal(
+  packageJson.scripts["native-manual-post-signal-check"],
+  "NATIVE_SESSION_PHASE=post-signal-check RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+  "next-action report requires a short npm entry for the post-signal native/manual gate refresh",
+);
+assert.equal(
   packageJson.scripts["test:native-manual-result-entry-checklist"],
   "tsx scripts/verify-native-manual-result-entry-checklist.ts",
   "next-action report requires the native/manual result-entry checklist script",
@@ -935,8 +947,8 @@ const finalizationHandoff: FinalizationHandoff = {
   candidateInitializationCommand: candidateInitialization.command,
   candidateReadinessCommand: candidateReadiness.command,
   candidateApplyCommand: candidateApply.command,
-  finalizeSessionCommand: sessionCommands[4].command,
-  allInOneSessionCommand: sessionCommands[5].command,
+  finalizeSessionCommand: sessionCommands[5].command,
+  allInOneSessionCommand: sessionCommands[6].command,
   completionAuditCommand,
   preFinalizeChecklist: [
     "Run the result-entry checklist while reviewing every native/manual case.",
@@ -1107,19 +1119,19 @@ const recommendedSession = {
   recommendedConnectedDeviceSequence: [
     ...nativeTargetConnectCommands,
     "npm run test:native-manual-session-script",
-    "npm run test:native-manual-session-preflight",
     sessionCommands[1].command,
-    "npm run test:native-manual-session-preflight",
     sessionCommands[2].command,
+    "npm run test:native-manual-session-preflight",
     sessionCommands[3].command,
+    sessionCommands[4].command,
     resultEntryChecklist.command,
     candidateInitialization.command,
     candidateReadiness.command,
     candidateApply.command,
-    sessionCommands[4].command,
+    sessionCommands[5].command,
     completionAuditCommand,
   ],
-  guardedAllInOneCommand: sessionCommands[5].command,
+  guardedAllInOneCommand: sessionCommands[6].command,
   finalizationHandoff,
   dryRunCommands: ["npm run test:native-manual-session-script", sessionCommands[0].command],
   preflightCommand: "npm run test:native-manual-session-preflight",

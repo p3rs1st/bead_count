@@ -552,6 +552,11 @@ const manualPlanReportGate: ManualPlanReportGate = {
 
 assert.equal(packageJson.scripts["test:native-manual-session-script"], "tsx scripts/verify-native-manual-session-script.ts");
 assert.equal(packageJson.scripts["test:native-manual-session-preflight"], "tsx scripts/verify-native-manual-session-preflight.ts");
+assert.equal(
+  packageJson.scripts["native-manual-post-signal-check"],
+  "NATIVE_SESSION_PHASE=post-signal-check RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+  "session preflight requires a short npm entry for the post-signal native/manual gate refresh",
+);
 assert.equal(sessionScriptReport.passed, true, "session preflight requires a passing session script report");
 assert.equal(nextActionsReport.passed, true, "session preflight requires a passing next-actions report");
 assert.equal(captureCommandsReport.passed, true, "session preflight requires a passing capture command report");
@@ -723,6 +728,11 @@ assert.deepEqual(
       requiresConnectedDevice: false,
     },
     {
+      phase: "post-signal-check",
+      command: "npm run native-manual-post-signal-check",
+      requiresConnectedDevice: true,
+    },
+    {
       phase: "prepare",
       command: "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
       requiresConnectedDevice: true,
@@ -763,7 +773,7 @@ assert.deepEqual(
     "npm run test:native-unblocker",
     "npm run test:native-target-signal",
     "npm run test:native-manual-session-script",
-    "npm run test:native-manual-session-preflight",
+    "npm run native-manual-post-signal-check",
     "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
     "npm run test:native-manual-session-preflight",
     "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",

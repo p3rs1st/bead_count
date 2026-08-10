@@ -542,6 +542,11 @@ assert.equal(nextActionsReport.recommendedSequence[1].phase, "prepare-device", "
 assert.equal(nextActionsReport.recommendedSequence[2].phase, "capture-evidence", "session script capture phase changed");
 assert.equal(nextActionsReport.recommendedSequence[3].phase, "record-and-apply-results", "session script finalization phase changed");
 assert.equal(
+  packageJson.scripts["native-manual-post-signal-check"],
+  "NATIVE_SESSION_PHASE=post-signal-check RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+  "session script requires the post-signal native/manual gate refresh npm entry",
+);
+assert.equal(
   nextActionsReport.recommendedSequence[3].resultEntryChecklist.command,
   "npm run test:native-manual-result-entry-checklist",
   "session script requires the result-entry checklist command in next-actions",
@@ -1113,7 +1118,7 @@ const sessionLines = [
   `  echo ${shellQuote(`  2. Run ${deviceReadinessSummary.connectTargetCommands[0]} while connecting the target; it is wait evidence only, not completion evidence.`)}`,
   `  echo ${shellQuote(`  3. Run ${deviceReadinessSummary.connectTargetCommands[1]} after a target signal appears.`)}`,
   `  echo ${shellQuote(`  4. Run ${deviceReadinessSummary.connectTargetCommands[2]}; continue only when it reports a native target signal.`)}`,
-  `  echo ${shellQuote(`  5. Run ${deviceReadinessSummary.preflightCommand}; continue only when it reports a native target signal.`)}`,
+  "  echo \"  5. Run npm run native-manual-post-signal-check; continue only when the post-signal gates pass.\"",
   "  echo \"  6. Run NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh\"",
   "  echo \"  7. Rerun npm run test:native-manual-session-preflight after prepare.\"",
   "  echo \"  8. Run NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh\"",
@@ -1460,7 +1465,7 @@ assert(
     dryRun.stdout.includes(`  2. Run ${deviceReadinessSummary.connectTargetCommands[0]} while connecting the target; it is wait evidence only, not completion evidence.`) &&
     dryRun.stdout.includes(`  3. Run ${deviceReadinessSummary.connectTargetCommands[1]} after a target signal appears.`) &&
     dryRun.stdout.includes(`  4. Run ${deviceReadinessSummary.connectTargetCommands[2]}; continue only when it reports a native target signal.`) &&
-    dryRun.stdout.includes(`  5. Run ${deviceReadinessSummary.preflightCommand}; continue only when it reports a native target signal.`) &&
+    dryRun.stdout.includes("  5. Run npm run native-manual-post-signal-check; continue only when the post-signal gates pass.") &&
     dryRun.stdout.includes("  6. Run NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh") &&
     dryRun.stdout.includes("  7. Rerun npm run test:native-manual-session-preflight after prepare.") &&
     dryRun.stdout.includes("  8. Run NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh") &&
@@ -1484,6 +1489,7 @@ assert(
     ) &&
     dryRun.stdout.includes("  Do not run blocked emulator/package-reuse attempts again until the native target signal changes.") &&
     dryRun.stdout.includes("Next recommended capture:") &&
+    dryRun.stdout.includes("npm run native-manual-post-signal-check") &&
     dryRun.stdout.includes(
       "  NATIVE_SESSION_PHASE=post-signal-check RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
     ) &&

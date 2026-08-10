@@ -63,6 +63,7 @@
     "test:native-manual-session-script": "tsx scripts/verify-native-manual-session-script.ts",
     "test:native-manual-session-preflight": "tsx scripts/verify-native-manual-session-preflight.ts",
     "test:native-manual-session-preflight-negative": "tsx scripts/verify-native-manual-session-preflight-negative.ts",
+    "native-manual-post-signal-check": "NATIVE_SESSION_PHASE=post-signal-check RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
     "test:native-result-draft": "tsx scripts/generate-native-manual-result-draft.ts",
     "test:native-result-candidate-init": "tsx scripts/init-native-manual-result-candidate.ts",
     "test:native-result-candidate-init-verify": "tsx scripts/verify-native-manual-result-candidate-init.ts",

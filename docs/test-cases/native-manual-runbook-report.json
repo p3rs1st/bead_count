@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-10T00:08:36.136Z",
+  "generatedAt": "2026-08-10T01:07:55.274Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
-      "sha256": "bd223ff27f7420826ddcd6f7cec02f859e81c558fa91aeefc4ce1c3a80f9f7da"
+      "sha256": "6b310195f868ff7f120eaec545e0e5b7694b9e13a543e68938a0dc86574e13ea"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -23,7 +23,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "683c18f7375bb99f4dac1e0d1d23e40bcfedce36904d823c430afa7420021b84"
+      "sha256": "5ec66f1e5ddfceb2b5bf84df67e3896f65667534cdd0d517a1097b13dd9b8562"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -31,7 +31,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "60d4efc7058b081547bf4f0cb39bd668f7bc9e5a57c9992d3406a4e7a5b9a963"
+      "sha256": "d0370bf7a76bb1bcc88bcd2c112e8693d534dabec700076a1ef3c5b67f3c3231"
     }
   ],
   "passed": true,
@@ -41,7 +41,7 @@
     "path": "docs/test-cases/manual-native-plan-report.json",
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "e38c193ac898d0fb159d38c500790f3c5fe368777de5c81a915e1ca61c7a5512",
+      "value": "f54150d594cfb5dae48c0f65ab19b6554ad8e822e3e0aeeb3a0fe9a9077048da",
       "files": [
         "App.tsx",
         "app.json",
@@ -253,6 +253,7 @@
       "RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh",
       "npm run test:native-target-signal",
       "npm run test:native-manual-session-script",
+      "npm run native-manual-post-signal-check",
       "bash docs/test-cases/native-manual-device-session.sh",
       "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
       "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
@@ -789,15 +790,15 @@
   },
   "connectedDeviceRunbookSummary": {
     "status": "blocked",
-    "phaseCount": 6,
-    "commandCount": 6,
-    "requiresConnectedDeviceCommandCount": 4,
+    "phaseCount": 7,
+    "commandCount": 7,
+    "requiresConnectedDeviceCommandCount": 5,
     "recommendedConnectedDeviceSequence": [
       "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
       "npm run test:native-unblocker",
       "npm run test:native-target-signal",
       "npm run test:native-manual-session-script",
-      "npm run test:native-manual-session-preflight",
+      "npm run native-manual-post-signal-check",
       "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
       "npm run test:native-manual-session-preflight",
       "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",

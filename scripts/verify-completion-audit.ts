@@ -2544,6 +2544,11 @@ const expectedNativeManualSessionCommandSummaries = [
     requiresConnectedDevice: false,
   },
   {
+    phase: "post-signal-check",
+    command: "npm run native-manual-post-signal-check",
+    requiresConnectedDevice: true,
+  },
+  {
     phase: "prepare",
     command: "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
     requiresConnectedDevice: true,
@@ -4887,6 +4892,11 @@ assert.equal(
   packageJson.scripts["test:native-manual-audit-refresh"],
   "tsx scripts/verify-native-manual-audit-refresh.ts",
   "package.json must expose the native/manual audit refresh verifier as an npm script",
+);
+assert.equal(
+  packageJson.scripts["native-manual-post-signal-check"],
+  "NATIVE_SESSION_PHASE=post-signal-check RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+  "package.json must expose a short npm entry for the post-signal native/manual gate refresh",
 );
 const localAuditReport = JSON.parse(readText("docs/test-cases/local-audit-report.json")) as {
   sourceSnapshots: SourceSnapshot[];
@@ -16116,7 +16126,7 @@ assert.deepEqual(
     "npm run test:native-unblocker",
     "npm run test:native-target-signal",
     "npm run test:native-manual-session-script",
-    "npm run test:native-manual-session-preflight",
+    "npm run native-manual-post-signal-check",
     "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
     "npm run test:native-manual-session-preflight",
     "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
@@ -19672,7 +19682,7 @@ assert.deepEqual(
     "npm run test:native-unblocker",
     "npm run test:native-target-signal",
     "npm run test:native-manual-session-script",
-    "npm run test:native-manual-session-preflight",
+    "npm run native-manual-post-signal-check",
     "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
     "npm run test:native-manual-session-preflight",
     "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
@@ -20553,7 +20563,8 @@ assert.deepEqual(
       `Run \`${nativeTargetWaitCommand}\` while connecting the target; it is wait evidence only, not completion evidence.`,
       "Run `npm run test:native-unblocker` after a target signal appears.",
       "Run `npm run test:native-target-signal`; continue only when it reports a native target signal.",
-      "Run `npm run test:native-manual-session-preflight`; continue only when it reports a native target signal.",
+      "Run `npm run test:native-manual-session-script` to refresh the phase-gated session helper.",
+      "Run `npm run native-manual-post-signal-check`; continue only when the post-signal gates pass.",
       "Run `NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh`.",
       "Rerun `npm run test:native-manual-session-preflight` after prepare.",
       "Run `NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh`.",
@@ -20677,6 +20688,7 @@ for (const command of [
   "npm run test:native-case-evidence",
   "npm run test:native-manual-evidence-gaps",
   "npm run test:native-manual-session-script",
+  "npm run native-manual-post-signal-check",
   "bash docs/test-cases/native-manual-device-session.sh",
   "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
   "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
@@ -23536,7 +23548,7 @@ assert.deepEqual(
     "npm run test:native-unblocker",
     "npm run test:native-target-signal",
     "npm run test:native-manual-session-script",
-    "npm run test:native-manual-session-preflight",
+    "npm run native-manual-post-signal-check",
     "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
     "npm run test:native-manual-session-preflight",
     "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
@@ -26065,7 +26077,7 @@ assert.deepEqual(
 );
 assert.deepEqual(
   nativeManualSessionPreflightGateAudit.connectedDevicePhases,
-  ["prepare", "capture-preflight", "capture-interactive", "all"],
+  ["post-signal-check", "prepare", "capture-preflight", "capture-interactive", "all"],
   "native manual session preflight gate audit must identify every connected-device phase",
 );
 assert.equal(

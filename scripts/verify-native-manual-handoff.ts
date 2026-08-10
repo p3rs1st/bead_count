@@ -1211,7 +1211,7 @@ assert.deepEqual(
     "npm run test:native-unblocker",
     "npm run test:native-target-signal",
     "npm run test:native-manual-session-script",
-    "npm run test:native-manual-session-preflight",
+    "npm run native-manual-post-signal-check",
     "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
     "npm run test:native-manual-session-preflight",
     "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
@@ -1223,7 +1223,7 @@ assert.deepEqual(
     "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
     "npm run test:completion-audit",
   ],
-  "native manual handoff must consume the target-wait, two-step session preflight, candidate initialization, and completion audit sequence from next-actions",
+  "native manual handoff must consume the target-wait, post-signal gate refresh, post-prepare preflight, candidate initialization, and completion audit sequence from next-actions",
 );
 assert.deepEqual(
   nextActionsReport.recommendedSession.finalizationHandoff,
@@ -2357,6 +2357,7 @@ const requiredRunbookCommands = [
   "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
   "RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh",
   "npm run test:native-manual-session-script",
+  "npm run native-manual-post-signal-check",
   "bash docs/test-cases/native-manual-device-session.sh",
   "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
   "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
@@ -2385,6 +2386,9 @@ for (const command of requiredRunbookCommands) {
     const scriptName = command.replace(/^npm run /, "").split(/\s+/)[0];
     assert(packageJson.scripts[scriptName], `package.json is missing script for ${command}`);
   }
+}
+for (const command of runbookReport.verifiedReferences.commands) {
+  assert(runbook.includes(command), `runbook report verified command must exist in markdown: ${command}`);
 }
 
 const boundaryLiterals = [
@@ -2757,23 +2761,58 @@ const formatMarkdownNumberedList = (items: readonly string[], empty = "None") =>
   items.length ? items.map((item, index) => `${index + 1}. ${item}`).join("\n") : `- ${empty}`;
 const formatMarkdownTableRow = (cells: readonly string[]) => `| ${cells.join(" | ")} |`;
 const finalCompletionAuditCommand = nextActionsReport.recommendedSession.finalizationHandoff.completionAuditCommand;
+const recommendedSessionCommands = nextActionsReport.recommendedSession.recommendedConnectedDeviceSequence;
+const requireRecommendedSessionCommand = (command: string) => {
+  assert(
+    recommendedSessionCommands.includes(command),
+    `native manual handoff quick start requires recommended session command: ${command}`,
+  );
+  return command;
+};
+const waitForTargetCommand = requireRecommendedSessionCommand(
+  "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
+);
+const refreshUnblockerCommand = requireRecommendedSessionCommand("npm run test:native-unblocker");
+const refreshTargetSignalCommand = requireRecommendedSessionCommand("npm run test:native-target-signal");
+const generateSessionScriptCommand = requireRecommendedSessionCommand("npm run test:native-manual-session-script");
+const postSignalCheckCommand = requireRecommendedSessionCommand("npm run native-manual-post-signal-check");
+const prepareSessionCommand = requireRecommendedSessionCommand(
+  "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+);
+const preflightSessionCommand = requireRecommendedSessionCommand("npm run test:native-manual-session-preflight");
+const capturePreflightSessionCommand = requireRecommendedSessionCommand(
+  "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+);
+const captureInteractiveSessionCommand = requireRecommendedSessionCommand(
+  "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+);
+const candidateReadinessCommand = requireRecommendedSessionCommand(
+  "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+);
+const candidateApplyCommand = requireRecommendedSessionCommand(
+  "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+);
+const finalizeSessionCommand = requireRecommendedSessionCommand(
+  "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+);
 
 const connectedDeviceQuickStart: ConnectedDeviceQuickStart = {
   title: "Connected-Device Quick Start",
   steps: [
     "Connect a real Android device or stable simulator that can launch the app UI.",
-    `Run \`${nextActionsReport.recommendedSession.recommendedConnectedDeviceSequence[0]}\` while connecting the target; it is wait evidence only, not completion evidence.`,
-    `Run \`${nextActionsReport.recommendedSession.recommendedConnectedDeviceSequence[1]}\` after a target signal appears.`,
-    `Run \`${nextActionsReport.recommendedSession.recommendedConnectedDeviceSequence[2]}\`; continue only when it reports a native target signal.`,
-    `Run \`${nextActionsReport.recommendedSession.recommendedConnectedDeviceSequence[4]}\`; continue only when it reports a native target signal.`,
-    `Run \`${nextActionsReport.recommendedSession.recommendedConnectedDeviceSequence[5]}\`.`,
-    `Rerun \`${nextActionsReport.recommendedSession.recommendedConnectedDeviceSequence[6]}\` after prepare.`,
-    `Run \`${nextActionsReport.recommendedSession.recommendedConnectedDeviceSequence[7]}\`.`,
-    `Run \`${nextActionsReport.recommendedSession.recommendedConnectedDeviceSequence[8]}\`.`,
+    `Run \`${waitForTargetCommand}\` while connecting the target; it is wait evidence only, not completion evidence.`,
+    `Run \`${refreshUnblockerCommand}\` after a target signal appears.`,
+    `Run \`${refreshTargetSignalCommand}\`; continue only when it reports a native target signal.`,
+    `Run \`${generateSessionScriptCommand}\` to refresh the phase-gated session helper.`,
+    `Run \`${postSignalCheckCommand}\`; continue only when the post-signal gates pass.`,
+    `Run \`${prepareSessionCommand}\`.`,
+    `Rerun \`${preflightSessionCommand}\` after prepare.`,
+    `Run \`${capturePreflightSessionCommand}\`.`,
+    `Run \`${captureInteractiveSessionCommand}\`.`,
     "Fill `docs/test-cases/native-manual-result-entry-checklist.md`, then initialize `docs/test-cases/manual-native-results.completed-candidate.json`.",
-    `Run \`${nextActionsReport.recommendedSession.recommendedConnectedDeviceSequence[11]}\`.`,
-    `Run \`${nextActionsReport.recommendedSession.recommendedConnectedDeviceSequence[12]}\`.`,
-    `Optionally run \`${nextActionsReport.recommendedSession.recommendedConnectedDeviceSequence[13]}\` as the session-wrapper finalization check.`,
+    `Run \`${candidateReadinessCommand}\`.`,
+    `Run \`${candidateApplyCommand}\`.`,
+    `Optionally run \`${finalizeSessionCommand}\` as the session-wrapper finalization check.`,
     `Run \`${finalCompletionAuditCommand}\`; completion is only achieved when it reports zero blockers.`,
   ],
   rerunGuard: "Do not run blocked emulator/package-reuse attempts again until the native target signal changes.",
@@ -2796,8 +2835,8 @@ let report = {
   runbook: {
     file: "docs/test-cases/native-manual-runbook.md",
     report: "docs/test-cases/native-manual-runbook-report.json",
-    commandCount: requiredRunbookCommands.length,
-    requiredCommands: requiredRunbookCommands,
+    commandCount: runbookReport.verifiedReferences.commands.length,
+    requiredCommands: runbookReport.verifiedReferences.commands,
   },
   connectTarget: {
     sourceReport: "docs/test-cases/native-manual-next-actions-report.json",
