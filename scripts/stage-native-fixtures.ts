@@ -34,9 +34,18 @@ type NativeUnblockerReport = {
   rerunGate: NativeRerunGate;
 };
 
+type ManualNativePlan = {
+  fixtures: Array<{
+    id: string;
+    path: string;
+    required: boolean;
+  }>;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-fixture-staging-report.json");
 const NATIVE_UNBLOCKER_REPORT_PATH = path.join(ARTIFACT_DIR, "native-unblocker-report.json");
+const MANUAL_NATIVE_PLAN_PATH = path.join(ARTIFACT_DIR, "manual-native-plan.json");
 const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
 const ADB = path.join(SDK_ROOT, "platform-tools", "adb");
 const DEVICE_DIR = "/sdcard/Download/bead-count-test-fixtures";
@@ -44,6 +53,7 @@ const sourceSnapshotPaths = [
   "scripts/stage-native-fixtures.ts",
   "scripts/stableGeneratedReport.ts",
   "docs/test-cases/native-unblocker-report.json",
+  "docs/test-cases/manual-native-plan.json",
 ] as const;
 
 const fixtures: Fixture[] = [
@@ -175,7 +185,9 @@ const parseOnlineDevices = (output: string) =>
     .filter((device) => device.state === "device");
 const readJson = <T>(filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as T;
 assert(existsSync(NATIVE_UNBLOCKER_REPORT_PATH), "native-unblocker-report.json is missing");
+assert(existsSync(MANUAL_NATIVE_PLAN_PATH), "manual-native-plan.json is missing");
 const nativeUnblockerReport = readJson<NativeUnblockerReport>(NATIVE_UNBLOCKER_REPORT_PATH);
+const manualNativePlan = readJson<ManualNativePlan>(MANUAL_NATIVE_PLAN_PATH);
 const nativeRerunGate = nativeUnblockerReport.rerunGate;
 assert.equal(nativeUnblockerReport.passed, true, "native fixture staging requires a passing native unblocker report");
 assert.equal(
@@ -189,6 +201,32 @@ assert(
     : /Do not repeat prior blocked/.test(nativeRerunGate.reason),
   "native fixture staging requires a rerun gate reason that matches current target availability",
 );
+
+const visualOnlyManualFixtureId = "saved-web-screenshots";
+const fixtureIds = fixtures.map((fixture) => fixture.id);
+const planFixtureIds = manualNativePlan.fixtures.map((fixture) => fixture.id);
+assert.equal(new Set(fixtureIds).size, fixtureIds.length, "native fixture staging ids must be unique");
+assert.equal(new Set(planFixtureIds).size, planFixtureIds.length, "manual native plan fixture ids must be unique");
+const stageablePlanFixtures = manualNativePlan.fixtures.filter((fixture) => fixture.id !== visualOnlyManualFixtureId);
+const visualOnlyFixture = manualNativePlan.fixtures.find((fixture) => fixture.id === visualOnlyManualFixtureId);
+assert(visualOnlyFixture, "manual native plan must keep saved web screenshots as a visual-only fixture");
+assert.equal(
+  visualOnlyFixture.path,
+  "docs/test-cases/ui",
+  "manual native plan visual-only fixture path changed unexpectedly",
+);
+assert.deepEqual(
+  stageablePlanFixtures.map((fixture) => fixture.id),
+  fixtureIds,
+  "native fixture staging must track every stageable manual native plan fixture in plan order",
+);
+for (const planFixture of stageablePlanFixtures) {
+  assert.equal(planFixture.required, true, `${planFixture.id} manual native plan fixture must remain required`);
+  const stagingFixture = fixtures.find((fixture) => fixture.id === planFixture.id);
+  assert(stagingFixture, `${planFixture.id} is missing from native fixture staging`);
+  assert.equal(stagingFixture.localPath, planFixture.path, `${planFixture.id} staging path must match manual native plan`);
+}
+
 const fixtureStatus = fixtures.map((fixture) => {
   const absolutePath = path.join(process.cwd(), fixture.localPath);
   return {

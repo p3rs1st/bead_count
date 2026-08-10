@@ -2651,6 +2651,7 @@ const expectedNativeFixtureStagingSourceSnapshotFiles = [
   "scripts/stage-native-fixtures.ts",
   "scripts/stableGeneratedReport.ts",
   "docs/test-cases/native-unblocker-report.json",
+  "docs/test-cases/manual-native-plan.json",
 ] as const;
 const expectedNativeAppLaunchPrepSourceSnapshotFiles = [
   "scripts/prepare-native-app-launch.ts",
