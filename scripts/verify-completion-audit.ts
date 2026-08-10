@@ -2308,7 +2308,7 @@ const expectedNativeManualSessionScriptAssertions = [
   "generated session shell requires RUN_NATIVE_SESSION=1 before executing preparation, capture, or finalization commands",
   "generated session shell executes parsed session commands directly without bash -lc",
   "generated session shell rejects unsupported or duplicated parsed commands before execution",
-  "generated session shell blocks adb-backed execution while the native rerun gate is closed",
+  "generated session shell blocks adb-backed preflight and execution while the native rerun gate is closed",
   "generated session shell requires MANUAL_NATIVE_RESULTS_PATH before executing result readiness or apply finalization commands",
   "generated session shell rejects placeholder, missing, live, template, draft, skeleton, and report paths before finalization commands",
   "generated session shell requires RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 before all-phase finalization",
@@ -2352,6 +2352,7 @@ const expectedNativeManualSessionPreflightAssertions = [
   "device session preflight preserves the native rerun gate from the generated session plan",
   "device session preflight requires the phase-gated session shell file and capture helper gates",
   "device session preflight requires session parser negative checks before device execution",
+  "device session preflight requires capture preflight to fail closed before the capture helper while the native rerun gate is closed",
   "device session preflight verifies the APK and local fixture inputs exist before device execution",
   "device session preflight mirrors the recommended phase-gated session commands from next actions",
   "device session preflight mirrors the next recommended capture summary from the generated session plan",
@@ -7440,6 +7441,17 @@ const nativeManualSessionScriptReport = JSON.parse(
     stderrTail: string[];
     stderrIncludesClosedGateReason: boolean;
     stoppedBeforePrepareMessage: boolean;
+    acceptableNewSignalsPrinted: boolean;
+  };
+  capturePreflightRerunGateBlockCheck: {
+    name: string;
+    skipped: boolean;
+    exitCode: number | null;
+    signal: NodeJS.Signals | null;
+    stdoutTail: string[];
+    stderrTail: string[];
+    stderrIncludesClosedGateReason: boolean;
+    stoppedBeforeCaptureHelper: boolean;
     acceptableNewSignalsPrinted: boolean;
   };
   resultEntrySummary: {
@@ -16333,6 +16345,31 @@ if (!nativeManualSessionScriptReport.deviceReadinessSummary.rerunGate.shouldRepe
     true,
     "native manual session script prepare execution block must print acceptable target signals",
   );
+  assert.equal(
+    nativeManualSessionScriptReport.capturePreflightRerunGateBlockCheck.name,
+    "capture-preflight-rerun-gate-closed",
+    "native manual session script must check capture preflight while the native rerun gate is closed",
+  );
+  assert.equal(
+    nativeManualSessionScriptReport.capturePreflightRerunGateBlockCheck.exitCode,
+    1,
+    "native manual session script capture preflight must fail while the native rerun gate is closed",
+  );
+  assert.equal(
+    nativeManualSessionScriptReport.capturePreflightRerunGateBlockCheck.stderrIncludesClosedGateReason,
+    true,
+    "native manual session script capture preflight must print the native rerun gate reason",
+  );
+  assert.equal(
+    nativeManualSessionScriptReport.capturePreflightRerunGateBlockCheck.stoppedBeforeCaptureHelper,
+    true,
+    "native manual session script capture preflight must stop before capture helper output",
+  );
+  assert.equal(
+    nativeManualSessionScriptReport.capturePreflightRerunGateBlockCheck.acceptableNewSignalsPrinted,
+    true,
+    "native manual session script capture preflight block must print acceptable target signals",
+  );
 }
 assert.deepEqual(
   nativeManualSessionScriptReport.parserNegativeChecks.map((check) => check.name),
@@ -16435,6 +16472,9 @@ assert(
     nativeManualSessionScript.includes("must point to an existing completed candidate file") &&
     nativeManualSessionScript.includes("require_all_phase_finalization_confirmation") &&
     /run_prepare\(\) \{[\s\S]*require_native_rerun_gate_open[\s\S]*Preparing connected native target/.test(
+      nativeManualSessionScript,
+    ) &&
+    /run_capture_preflight\(\) \{[\s\S]*require_native_rerun_gate_open[\s\S]*RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1/.test(
       nativeManualSessionScript,
     ) &&
     /run_capture_interactive\(\) \{[\s\S]*require_native_rerun_gate_open[\s\S]*RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1/.test(

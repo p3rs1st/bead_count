@@ -405,7 +405,7 @@ const assertions = [
   "generated session shell requires RUN_NATIVE_SESSION=1 before executing preparation, capture, or finalization commands",
   "generated session shell executes parsed session commands directly without bash -lc",
   "generated session shell rejects unsupported or duplicated parsed commands before execution",
-  "generated session shell blocks adb-backed execution while the native rerun gate is closed",
+  "generated session shell blocks adb-backed preflight and execution while the native rerun gate is closed",
   "generated session shell requires MANUAL_NATIVE_RESULTS_PATH before executing result readiness or apply finalization commands",
   "generated session shell rejects placeholder, missing, live, template, draft, skeleton, and report paths before finalization commands",
   "generated session shell requires RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 before all-phase finalization",
@@ -1344,6 +1344,7 @@ const sessionLines = [
   "}",
   "",
   "run_capture_preflight() {",
+  "  require_native_rerun_gate_open",
   `  run_command ${shellQuote(`RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash ${captureCommandsReport.script.file}`)}`,
   "}",
   "",
@@ -1938,6 +1939,71 @@ if (!deviceReadinessSummary.rerunGate.shouldRepeatBlockedNativeAttempts) {
   );
 }
 
+const capturePreflightRerunGateBlockCheck = deviceReadinessSummary.rerunGate.shouldRepeatBlockedNativeAttempts
+  ? {
+      name: "capture-preflight-rerun-gate-open",
+      skipped: true,
+      exitCode: null,
+      signal: null,
+      stdoutTail: [] as string[],
+      stderrTail: [] as string[],
+      stderrIncludesClosedGateReason: false,
+      stoppedBeforeCaptureHelper: true,
+      acceptableNewSignalsPrinted: false,
+    }
+  : (() => {
+      const result = spawnSync("bash", [SESSION_SCRIPT_PATH], {
+        cwd: process.cwd(),
+        encoding: "utf8",
+        timeout: 30000,
+        env: {
+          ...process.env,
+          NATIVE_SESSION_PHASE: "capture-preflight",
+          RUN_NATIVE_SESSION: "1",
+        },
+      });
+      return {
+        name: "capture-preflight-rerun-gate-closed",
+        skipped: false,
+        exitCode: result.status,
+        signal: result.signal,
+        stdoutTail: outputTail(result.stdout),
+        stderrTail: outputTail(result.stderr),
+        stderrIncludesClosedGateReason:
+          result.stderr.includes("Native rerun gate is closed") &&
+          result.stderr.includes(`Native rerun gate reason: ${deviceReadinessSummary.rerunGate.reason}`),
+        stoppedBeforeCaptureHelper:
+          !result.stdout.includes("Native/manual capture command list") &&
+          !result.stdout.includes("RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1"),
+        acceptableNewSignalsPrinted:
+          deviceReadinessSummary.rerunGate.acceptableNewSignals.every((signal) =>
+            result.stderr.includes(`- ${signal}`),
+          ) && result.stderr.includes("Refresh command: npm run test:native-target-signal"),
+      };
+    })();
+if (!deviceReadinessSummary.rerunGate.shouldRepeatBlockedNativeAttempts) {
+  assert.equal(
+    capturePreflightRerunGateBlockCheck.exitCode,
+    1,
+    "session script capture preflight execution must fail fast while native rerun gate is closed",
+  );
+  assert.equal(
+    capturePreflightRerunGateBlockCheck.stderrIncludesClosedGateReason,
+    true,
+    "session script capture preflight execution must print the closed native rerun gate reason",
+  );
+  assert.equal(
+    capturePreflightRerunGateBlockCheck.stoppedBeforeCaptureHelper,
+    true,
+    "session script capture preflight execution must stop before delegating to the capture helper",
+  );
+  assert.equal(
+    capturePreflightRerunGateBlockCheck.acceptableNewSignalsPrinted,
+    true,
+    "session script capture preflight execution must print acceptable native target signals when blocked",
+  );
+}
+
 const unknownPhase = runSessionScript({ NATIVE_SESSION_PHASE: "unknown" });
 assert.notEqual(unknownPhase.status, 0, "session script must reject unknown phases");
 assert(unknownPhase.stderr.includes("Unknown NATIVE_SESSION_PHASE"), "session script unknown phase error changed");
@@ -1987,11 +2053,11 @@ const unsupportedCommand = runMutatedSessionScript(
   "unsupported-command",
   (script) =>
     script.replace(
-      "run_command 'RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh'",
+      "bash 'docs/test-cases/native-manual-capture-commands.sh'",
       "run_command 'RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 node scripts/not-supported-by-session-parser.js'",
     ),
   {
-    NATIVE_SESSION_PHASE: "capture-preflight",
+    NATIVE_SESSION_PHASE: "capture-dry-run",
     RUN_NATIVE_SESSION: "1",
   },
 );
@@ -2004,11 +2070,11 @@ const duplicateEnvAssignment = runMutatedSessionScript(
   "duplicate-env",
   (script) =>
     script.replace(
-      "run_command 'RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh'",
+      "bash 'docs/test-cases/native-manual-capture-commands.sh'",
       "run_command 'RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh'",
     ),
   {
-    NATIVE_SESSION_PHASE: "capture-preflight",
+    NATIVE_SESSION_PHASE: "capture-dry-run",
     RUN_NATIVE_SESSION: "1",
   },
 );
@@ -2069,6 +2135,7 @@ let report = {
   },
   deviceReadinessSummary,
   rerunGateExecutionBlockCheck,
+  capturePreflightRerunGateBlockCheck,
   resultEntrySummary,
   resultEntryCompletionBoundary: resultEntryChecklistReport.completionBoundary,
   resultEntryCaseSummaries,

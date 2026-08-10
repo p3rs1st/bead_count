@@ -586,6 +586,7 @@ run_capture_dry_run() {
 }
 
 run_capture_preflight() {
+  require_native_rerun_gate_open
   run_command 'RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh'
 }
 

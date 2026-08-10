@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-10T17:26:58.011Z",
+  "generatedAt": "2026-08-10T17:42:15.579Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-preflight.ts",
-      "sha256": "1300785424eec665a18fb8dcdd485c29d4ef03580e0e825ab6e0b3ec2ada519e"
+      "sha256": "ac62a569f5e1df37c3a0245c120dc80107a2122b6b4d7550a01d1a83bfb1b58c"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -23,23 +23,23 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "e4c317aae9d9d32e1b6799df918cf47559400cacc2ff6bca33cfb10ca6ec1f09"
+      "sha256": "4d2d3ca235753d0a020a74f8ab8b7d5ba9a4f7a6a10d0d6c9d5f97c3d8f63eae"
     },
     {
       "file": "docs/test-cases/native-manual-device-session.sh",
-      "sha256": "1d9486533ddd112ecb554f0863299b40b02d4ac59601a2bd364ff4df93bc5a47"
+      "sha256": "db0df32ddc5b93f897aa319a008d4aceadad281e591fd92721f5f6d475097fdb"
     },
     {
       "file": "docs/test-cases/native-manual-session-script-report.json",
-      "sha256": "03bc7dfad44ed3305c8b42e1bd2a2efd11e6052d6d145317f50bbf52006bd548"
+      "sha256": "cf75d039d485247e5fb8c9a562a0d54628c91a191c8cb3b041d80d52c23f6709"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "a1ab616330658cc40871085c92869d153ec88e4f384fb214261db76531f597a6"
+      "sha256": "8cc926f18639207d03cc071bffca77c438a09dd048245dd41a35b998e0b51503"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "b246e496c658be752a587ac8c03b935a4ce91d0063e00830bf6dd254f79000d5"
+      "sha256": "c95492ddd43130407558e8a1aebf17c917520dbb1d6bafc7d346e0e5a6ca0710"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
@@ -51,11 +51,11 @@
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "aea9d6c95ae0e65383a9f24833862acba066ca0e9ed05b573c691a7dabc6b70a"
+      "sha256": "5242e7fe9c1f8345a762939b52dcee30d326b4eed8e510aba17db154340c6255"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "a2a9c6f887f21581b14b37dfa9bf20dfb2fcd9828bf9233e613ddddbe1e74ef1"
+      "sha256": "86f0bf70b852cd8785b2b8735c6f63b80a8e90af748e49d43ff040a8569fe19e"
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
@@ -874,8 +874,8 @@
     },
     "sessionScript": {
       "file": "docs/test-cases/native-manual-device-session.sh",
-      "sha256": "1d9486533ddd112ecb554f0863299b40b02d4ac59601a2bd364ff4df93bc5a47",
-      "lineCount": 657,
+      "sha256": "db0df32ddc5b93f897aa319a008d4aceadad281e591fd92721f5f6d475097fdb",
+      "lineCount": 658,
       "defaultMode": "plan-only",
       "androidSdkPathBootstrap": {
         "defaultAndroidSdkRoot": "/data00/home/liucaiyu/Android/Sdk",
@@ -1042,6 +1042,7 @@
     "device session preflight preserves the native rerun gate from the generated session plan",
     "device session preflight requires the phase-gated session shell file and capture helper gates",
     "device session preflight requires session parser negative checks before device execution",
+    "device session preflight requires capture preflight to fail closed before the capture helper while the native rerun gate is closed",
     "device session preflight verifies the APK and local fixture inputs exist before device execution",
     "device session preflight mirrors the recommended phase-gated session commands from next actions",
     "device session preflight mirrors the next recommended capture summary from the generated session plan",

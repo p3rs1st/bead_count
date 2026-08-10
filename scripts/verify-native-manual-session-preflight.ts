@@ -244,6 +244,17 @@ type SessionScriptReport = {
     stoppedBeforePrepareMessage: boolean;
     acceptableNewSignalsPrinted: boolean;
   };
+  capturePreflightRerunGateBlockCheck: {
+    name: string;
+    skipped: boolean;
+    exitCode: number | null;
+    signal: NodeJS.Signals | null;
+    stdoutTail: string[];
+    stderrTail: string[];
+    stderrIncludesClosedGateReason: boolean;
+    stoppedBeforeCaptureHelper: boolean;
+    acceptableNewSignalsPrinted: boolean;
+  };
   parserNegativeChecks: Array<{
     name: string;
     exitCode: number | null;
@@ -470,6 +481,7 @@ const assertions = [
   "device session preflight preserves the native rerun gate from the generated session plan",
   "device session preflight requires the phase-gated session shell file and capture helper gates",
   "device session preflight requires session parser negative checks before device execution",
+  "device session preflight requires capture preflight to fail closed before the capture helper while the native rerun gate is closed",
   "device session preflight verifies the APK and local fixture inputs exist before device execution",
   "device session preflight mirrors the recommended phase-gated session commands from next actions",
   "device session preflight mirrors the next recommended capture summary from the generated session plan",
@@ -1041,6 +1053,31 @@ if (!sessionScriptReport.deviceReadinessSummary.rerunGate.shouldRepeatBlockedNat
     sessionScriptReport.rerunGateExecutionBlockCheck.acceptableNewSignalsPrinted,
     true,
     "session preflight requires prepare execution block to print acceptable target signals",
+  );
+  assert.equal(
+    sessionScriptReport.capturePreflightRerunGateBlockCheck.name,
+    "capture-preflight-rerun-gate-closed",
+    "session preflight requires capture-preflight execution to check the closed native rerun gate",
+  );
+  assert.equal(
+    sessionScriptReport.capturePreflightRerunGateBlockCheck.exitCode,
+    1,
+    "session preflight requires capture-preflight execution to fail while native rerun gate is closed",
+  );
+  assert.equal(
+    sessionScriptReport.capturePreflightRerunGateBlockCheck.stderrIncludesClosedGateReason,
+    true,
+    "session preflight requires capture-preflight execution to print the closed native rerun gate reason",
+  );
+  assert.equal(
+    sessionScriptReport.capturePreflightRerunGateBlockCheck.stoppedBeforeCaptureHelper,
+    true,
+    "session preflight requires capture-preflight execution to stop before capture helper delegation",
+  );
+  assert.equal(
+    sessionScriptReport.capturePreflightRerunGateBlockCheck.acceptableNewSignalsPrinted,
+    true,
+    "session preflight requires capture-preflight execution to print acceptable target signals",
   );
 }
 assert.equal(captureCommandsReport.script.defaultMode, "dry-run");
