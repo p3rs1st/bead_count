@@ -2426,6 +2426,7 @@ const expectedNativeManualSessionPreflightNegativeAssertions = [
 ] as const;
 const expectedNativeManualExecutionQueueNegativeSourceSnapshotFiles = [
   "scripts/verify-native-manual-execution-queue-negative.ts",
+  "scripts/stableGeneratedReport.ts",
   "scripts/verify-native-manual-execution-queue.ts",
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",

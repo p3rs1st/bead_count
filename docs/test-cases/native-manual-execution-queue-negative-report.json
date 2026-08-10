@@ -1,9 +1,13 @@
 {
-  "generatedAt": "2026-08-10T19:27:34.712Z",
+  "generatedAt": "2026-08-10T19:36:41.876Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue-negative.ts",
-      "sha256": "aa3018d50066a7bd277706805fd826b90bbf254b164420414a205029bc82ae47"
+      "sha256": "8bdba4307a6b38372624a9d8c2849de4decbac01bc1f93a4a9288c93df984447"
+    },
+    {
+      "file": "scripts/stableGeneratedReport.ts",
+      "sha256": "b202cd62a1c44d638a264aa2b6f17f8d37f529a79fe6fa3db8655a5fd85471d3"
     },
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
@@ -23,11 +27,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-      "sha256": "33b01520f4a7697344bc1d1f49e2051e27ca425736312e6b76ddb355b0f21d69"
+      "sha256": "37571ad771850904cabc53613c1906ab97057da4663f8504dcaf8dc9e7127363"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "3af47a87b9040b7156b6974e6f4045dc207698c1d88530b1e682a18b33cc4522"
+      "sha256": "8082b667348c30b3df5dfad851c72fe5578c08568f4e75a1c3d7cf82672cecfc"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -164,8 +168,8 @@
     "queueChecklist": "f31601ed8d981fa463a6515de201873b782c62fe5d4e1fad2a13087cf1098c9c",
     "candidateSkeleton": "12f50e6285df435ea08bfb7a87b94487c235b2d4fa1090bca42072aca3c82b28",
     "draftReport": "b5c37573578c5361162d6a6a1ba74c1a75719b0284f6cd2fea65d5a0e6f86e95",
-    "evidenceGapsReport": "33b01520f4a7697344bc1d1f49e2051e27ca425736312e6b76ddb355b0f21d69",
-    "handoffReport": "3af47a87b9040b7156b6974e6f4045dc207698c1d88530b1e682a18b33cc4522"
+    "evidenceGapsReport": "37571ad771850904cabc53613c1906ab97057da4663f8504dcaf8dc9e7127363",
+    "handoffReport": "8082b667348c30b3df5dfad851c72fe5578c08568f4e75a1c3d7cf82672cecfc"
   },
   "assertions": [
     "a zero-byte expected capture artifact remains in missingArtifacts",

@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type SourceSnapshot = {
   file: string;
@@ -122,6 +123,7 @@ const EVIDENCE_GAPS_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-evidenc
 const HANDOFF_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-handoff-report.json");
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-execution-queue-negative.ts",
+  "scripts/stableGeneratedReport.ts",
   "scripts/verify-native-manual-execution-queue.ts",
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
@@ -521,5 +523,5 @@ const report = {
 };
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
-writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+writeFileSync(OUTPUT_PATH, `${JSON.stringify(reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report), null, 2)}\n`);
 console.log(`Native manual execution queue negative verification passed: zero-byte artifact remained missing for ${selectedCase.id}.`);

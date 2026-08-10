@@ -87,7 +87,6 @@ const GENERATED_AT_REPORT_SCRIPT_ALLOWLIST = [
   "scripts/verify-native-bundles.ts",
   "scripts/verify-native-direct-build-attempt.ts",
   "scripts/verify-native-launch-attempt.ts",
-  "scripts/verify-native-manual-execution-queue-negative.ts",
   "scripts/verify-native-manual-result-apply-negative.ts",
   "scripts/verify-native-manual-result-readiness-negative.ts",
   "scripts/verify-web-ui-run.ts",
