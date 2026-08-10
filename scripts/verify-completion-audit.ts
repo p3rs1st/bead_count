@@ -2144,7 +2144,7 @@ const expectedTestEvidenceIntegrityAssertions = [
   "downloaded Pixelbeads WebP fixture metadata entries match their local images, source URLs, expected color counts, and expected bead totals",
   "downloaded Pixelbeads WebP fixture metadata entries pin local image sha256 values and byte sizes",
   "every verifier using stable generatedAt reuse snapshots scripts/stableGeneratedReport.ts",
-  "every generatedAt report script is either stable or explicitly classified as volatile runtime evidence",
+  "every generatedAt report script is either stable or explicitly classified as volatile runtime evidence with a reason",
   "the root README entrypoint report is present, source-snapshotted, and tied to the current completion audit state",
   "saved evidence covers Web UI screenshots, generated pattern fixtures, backup ZIP fixtures, Excel fixtures, native attempt logs, native target-signal Markdown, and verifier reports",
 ] as const;
@@ -5483,6 +5483,7 @@ const testEvidenceIntegrityReport = JSON.parse(readText("docs/test-cases/test-ev
     staleVolatileAllowlistEntries: string[];
     checkedScripts: string[];
     volatileScripts: string[];
+    volatileScriptReasons: Array<{ file: string; category: string; reason: string }>;
   };
   files: Array<{
     file: string;
@@ -10371,6 +10372,9 @@ assert.deepEqual(
     staleVolatileAllowlistEntries: [],
     checkedScripts: [...testEvidenceIntegrityReport.stableGeneratedReportGuardrail.checkedScripts].sort(),
     volatileScripts: [...testEvidenceIntegrityReport.stableGeneratedReportGuardrail.volatileScripts].sort(),
+    volatileScriptReasons: [...testEvidenceIntegrityReport.stableGeneratedReportGuardrail.volatileScriptReasons].sort((left, right) =>
+      left.file.localeCompare(right.file),
+    ),
   },
   "test evidence integrity report must classify generatedAt report scripts as stable or explicitly volatile",
 );
@@ -10385,6 +10389,17 @@ assert(
 assert(
   testEvidenceIntegrityReport.stableGeneratedReportGuardrail.checkedScripts.includes("scripts/verify-test-evidence-integrity.ts"),
   "test evidence integrity report must include itself in the stable generatedAt helper guardrail",
+);
+assert.deepEqual(
+  testEvidenceIntegrityReport.stableGeneratedReportGuardrail.volatileScriptReasons.map((entry) => entry.file).sort(),
+  [...testEvidenceIntegrityReport.stableGeneratedReportGuardrail.volatileScripts].sort(),
+  "test evidence integrity report volatile generatedAt reasons must cover exactly the volatile scripts",
+);
+assert(
+  testEvidenceIntegrityReport.stableGeneratedReportGuardrail.volatileScriptReasons.every(
+    (entry) => entry.category.trim().length > 0 && entry.reason.trim().length > 0,
+  ),
+  "test evidence integrity report volatile generatedAt reasons must be non-empty",
 );
 assert.deepEqual(
   testEvidenceIntegrityReport.assertions,

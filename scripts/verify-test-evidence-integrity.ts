@@ -78,18 +78,62 @@ const OUTPUT_PATH = path.join(ARTIFACT_DIR, "test-evidence-integrity-report.json
 const DEFAULT_COMPLETED_CANDIDATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.completed-candidate.json");
 const SCRIPTS_DIR = path.join(process.cwd(), "scripts");
 const STABLE_GENERATED_REPORT_SOURCE_PATH = "scripts/stableGeneratedReport.ts";
-const GENERATED_AT_REPORT_SCRIPT_ALLOWLIST = [
-  "scripts/capture-native-case-evidence.ts",
-  "scripts/init-native-manual-result-candidate.ts",
-  "scripts/verify-android-emulator-probe.ts",
-  "scripts/verify-local-audit.ts",
-  "scripts/verify-native-bundles.ts",
-  "scripts/verify-native-direct-build-attempt.ts",
-  "scripts/verify-native-launch-attempt.ts",
-  "scripts/verify-native-manual-result-apply-negative.ts",
-  "scripts/verify-native-manual-result-readiness-negative.ts",
-  "scripts/verify-web-ui-run.ts",
-  "scripts/wait-native-target-signal.ts",
+const VOLATILE_GENERATED_AT_REPORT_SCRIPTS = [
+  {
+    file: "scripts/capture-native-case-evidence.ts",
+    category: "native_capture_event",
+    reason: "records an explicit native/manual capture command invocation and evidence-file write attempt",
+  },
+  {
+    file: "scripts/init-native-manual-result-candidate.ts",
+    category: "candidate_creation_event",
+    reason: "records an explicit completed-candidate initialization attempt and target-file creation boundary",
+  },
+  {
+    file: "scripts/verify-android-emulator-probe.ts",
+    category: "host_probe",
+    reason: "records current Android emulator and host acceleration probe state including refreshed runtime evidence",
+  },
+  {
+    file: "scripts/verify-local-audit.ts",
+    category: "timed_audit_run",
+    reason: "records local audit startedAt, finishedAt, per-step durations, and total duration",
+  },
+  {
+    file: "scripts/verify-native-bundles.ts",
+    category: "timed_build_run",
+    reason: "records Expo native bundle export attempts, temporary output directories, and command timing",
+  },
+  {
+    file: "scripts/verify-native-direct-build-attempt.ts",
+    category: "native_attempt_log",
+    reason: "records native direct-build attempt state from the current workstation environment",
+  },
+  {
+    file: "scripts/verify-native-launch-attempt.ts",
+    category: "native_attempt_log",
+    reason: "records native launch attempt state from the current workstation environment",
+  },
+  {
+    file: "scripts/verify-native-manual-result-apply-negative.ts",
+    category: "timed_negative_matrix",
+    reason: "records durationMs and progress interval evidence for the native/manual apply rejection matrix",
+  },
+  {
+    file: "scripts/verify-native-manual-result-readiness-negative.ts",
+    category: "timed_negative_matrix",
+    reason: "records durationMs and progress interval evidence for the native/manual readiness rejection matrix",
+  },
+  {
+    file: "scripts/verify-web-ui-run.ts",
+    category: "timed_ui_run",
+    reason: "records Playwright Web UI command execution, per-test durations, and app URL runtime state",
+  },
+  {
+    file: "scripts/wait-native-target-signal.ts",
+    category: "wait_probe",
+    reason: "records a current native-target wait/polling observation rather than a stable source-derived report",
+  },
 ] as const;
 const forbiddenNativeManualEvidenceFiles = [
   "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
@@ -217,7 +261,14 @@ const generatedAtReportScripts = readdirSync(SCRIPTS_DIR)
 const stableGeneratedReportUsages = generatedAtReportScripts
   .filter((usage) => usage.importsHelper)
   .sort((left, right) => left.file.localeCompare(right.file));
-const allowedVolatileGeneratedAtScriptSet = new Set<string>(GENERATED_AT_REPORT_SCRIPT_ALLOWLIST);
+const volatileGeneratedAtScriptReasons = VOLATILE_GENERATED_AT_REPORT_SCRIPTS.map((entry) => ({
+  file: entry.file,
+  category: entry.category,
+  reason: entry.reason,
+}));
+const allowedVolatileGeneratedAtScriptSet = new Set<string>(
+  VOLATILE_GENERATED_AT_REPORT_SCRIPTS.map((entry) => entry.file),
+);
 const volatileGeneratedAtReportScripts = generatedAtReportScripts.filter((usage) => !usage.importsHelper);
 const unclassifiedGeneratedAtReportScripts = volatileGeneratedAtReportScripts
   .filter((usage) => !allowedVolatileGeneratedAtScriptSet.has(usage.file))
@@ -225,6 +276,16 @@ const unclassifiedGeneratedAtReportScripts = volatileGeneratedAtReportScripts
 const staleVolatileGeneratedAtAllowlistEntries = [...allowedVolatileGeneratedAtScriptSet]
   .filter((file) => !volatileGeneratedAtReportScripts.some((usage) => usage.file === file))
   .sort();
+const missingVolatileGeneratedAtReasons = volatileGeneratedAtReportScripts
+  .filter((usage) => !volatileGeneratedAtScriptReasons.some((entry) => entry.file === usage.file))
+  .map((usage) => usage.file);
+const staleVolatileGeneratedAtReasons = volatileGeneratedAtScriptReasons
+  .filter((entry) => !volatileGeneratedAtReportScripts.some((usage) => usage.file === entry.file))
+  .map((entry) => entry.file)
+  .sort();
+const blankVolatileGeneratedAtReasons = volatileGeneratedAtScriptReasons
+  .filter((entry) => entry.category.trim().length === 0 || entry.reason.trim().length === 0)
+  .map((entry) => entry.file);
 assert.deepEqual(
   unclassifiedGeneratedAtReportScripts,
   [],
@@ -235,6 +296,17 @@ assert.deepEqual(
   [],
   "volatile generatedAt allowlist entries must still be report scripts that do not use stable generatedAt reuse",
 );
+assert.deepEqual(
+  missingVolatileGeneratedAtReasons,
+  [],
+  "volatile generatedAt report scripts must have explicit volatility reasons",
+);
+assert.deepEqual(
+  staleVolatileGeneratedAtReasons,
+  [],
+  "volatile generatedAt reason entries must still be report scripts that do not use stable generatedAt reuse",
+);
+assert.deepEqual(blankVolatileGeneratedAtReasons, [], "volatile generatedAt report reasons must be non-empty");
 const missingStableGeneratedReportSnapshots = stableGeneratedReportUsages
   .filter((usage) => !usage.snapshotsHelper)
   .map((usage) => usage.file);
@@ -544,6 +616,7 @@ let report = {
     staleVolatileAllowlistEntries: staleVolatileGeneratedAtAllowlistEntries,
     checkedScripts: stableGeneratedReportUsages.map((usage) => usage.file),
     volatileScripts: volatileGeneratedAtReportScripts.map((usage) => usage.file),
+    volatileScriptReasons: volatileGeneratedAtScriptReasons,
   },
   files: evidenceFiles,
   assertions: [
@@ -555,7 +628,7 @@ let report = {
     "downloaded Pixelbeads WebP fixture metadata entries match their local images, source URLs, expected color counts, and expected bead totals",
     "downloaded Pixelbeads WebP fixture metadata entries pin local image sha256 values and byte sizes",
     "every verifier using stable generatedAt reuse snapshots scripts/stableGeneratedReport.ts",
-    "every generatedAt report script is either stable or explicitly classified as volatile runtime evidence",
+    "every generatedAt report script is either stable or explicitly classified as volatile runtime evidence with a reason",
     "the root README entrypoint report is present, source-snapshotted, and tied to the current completion audit state",
     "saved evidence covers Web UI screenshots, generated pattern fixtures, backup ZIP fixtures, Excel fixtures, native attempt logs, native target-signal Markdown, and verifier reports",
   ],
