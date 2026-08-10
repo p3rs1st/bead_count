@@ -372,7 +372,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
     anchorSnippet: "accessibilityLabel={patternInspectAccessibilityLabel}",
     onPressSnippet: "onPress={() => openSelectedPattern(pattern)}",
     handlerSnippets: [
-      "accessibilityHint={patternInspectAccessibilityHint}",
+      "accessibilityHint={busyPatternCardActionAccessibilityHint(patternInspectAccessibilityHint)}",
       "const patternInspectAccessibilityHint = canInspect\n        ? `会打开 ${pattern.name} 明细，查看 ${patternCardUsageText}用量和${patternCardStockText}状态；不会扣减或修改库存。`\n        : '识别成功且有用量明细后才能查看图纸明细。';",
       "const openSelectedPattern = async (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
       "await runBusy('准备明细', async () =>",
@@ -417,7 +417,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "{patternDeductConfirmActionText}",
       "{patternForceDeductActionText}",
       "accessibilityHint={patternShortageFillAccessibilityHint}",
-      "accessibilityHint={patternDeductAccessibilityHint}",
+      "accessibilityHint={busyPatternCardActionAccessibilityHint(patternDeductAccessibilityHint)}",
       "accessibilityHint={patternDeductConfirmAccessibilityHint}",
       "accessibilityHint={patternForceDeductAccessibilityHint}",
       "accessibilityLabel={patternDeductConfirmAccessibilityLabel}",
@@ -495,7 +495,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "recognitionStatus: 'recognizing'",
       "notifyPatternRecognitionStarted(pattern.name, activeAccountName, true);",
       "const patternRerunAccessibilityHint = canRerunRecognition\n        ? `会重新识别 ${pattern.name} 的图纸用量，并替换当前 ${patternCardUsageText}结果；不会立即扣减库存，完成或失败都会提示。`\n        : pattern.status === 'deducted'\n          ? '已扣减图纸需先回退库存后才能重新识别。'\n          : '需要保留图纸图片后才能重新识别。';",
-      "accessibilityHint={patternRerunAccessibilityHint}",
+      "accessibilityHint={busyPatternCardActionAccessibilityHint(patternRerunAccessibilityHint)}",
       "notify(`${pattern.name} 重新识别成功`",
     ],
     reportEvidence: [
@@ -551,7 +551,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "accessibilityLabel={patternRollbackConfirmAccessibilityLabel}",
       "const rollbackImpactText = formatRollbackImpactText(getPatternRollbackDeltas(pattern));",
       "const patternRollbackAccessibilityHint = canRollback\n        ? `会打开 ${pattern.name} 回退确认，并预览${rollbackImpactText}；确认前不会恢复库存或改回图纸状态。`\n        : '当前图纸未扣减库存，无需回退。';",
-      "accessibilityHint={patternRollbackAccessibilityHint}",
+      "accessibilityHint={busyPatternCardActionAccessibilityHint(patternRollbackAccessibilityHint)}",
       "const requestRollbackPattern = (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
       "notify('图纸回退待确认', `${pattern.name} 已进入回退确认，${rollbackPreviewSummary}；确认前图纸和库存未改变。`, 'info');",
       "const rollbackPattern = async (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
@@ -589,7 +589,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "await exportPatternExcel(pattern, async (label) =>",
       "await waitForFileStageDelayForTesting();",
       "const patternExportAccessibilityHint = canInspect\n        ? `会导出 ${pattern.name} 的 ${patternCardUsageText}用量明细，不会修改库存或图纸；完成或失败都会提示。`\n        : '识别成功且有用量明细后才能导出。';",
-      "accessibilityHint={patternExportAccessibilityHint}",
+      "accessibilityHint={busyPatternCardActionAccessibilityHint(patternExportAccessibilityHint)}",
     ],
     reportEvidence: [
       {
@@ -615,7 +615,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "notify('图纸删除待确认', `${pattern.name} 已进入删除确认，将删除 ${pattern.beads.length} 色、${patternTotal} 个图纸用量；库存未改变，确认前图纸仍保留。`, 'info');",
       "setDeletePatternId(pattern.id);",
       "const patternDeleteAccessibilityHint = `会先打开 ${pattern.name} 删除确认，将删除 ${patternCardUsageText}图纸用量；确认前不会删除图纸或修改库存；如果图纸已扣减，删除也不会自动回退已扣库存。`;",
-      "accessibilityHint={patternDeleteAccessibilityHint}",
+      "accessibilityHint={busyPatternCardActionAccessibilityHint(patternDeleteAccessibilityHint)}",
     ],
     reportEvidence: [
       {
@@ -1942,6 +1942,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "const patternCardUsageText = `${pattern.beads.length} 色 / ${cardSummary.beadTotal} 个`;" },
       { file: "App.tsx", snippet: "const patternCardStockText = cardSummary.shortageCount\n        ? `缺 ${cardSummary.shortageCount} 色 / ${cardSummary.missingTotal} 个`\n        : '库存充足';" },
       { file: "App.tsx", snippet: "const rollbackImpactText = formatRollbackImpactText(getPatternRollbackDeltas(pattern));" },
+      { file: "App.tsx", snippet: "const busyPatternCardActionAccessibilityHint = (hint: string) => isBusy ? `${hint}当前正在处理操作，完成前不能操作该图纸。` : hint;" },
       { file: "App.tsx", snippet: "const patternInspectAccessibilityHint = canInspect\n        ? `会打开 ${pattern.name} 明细，查看 ${patternCardUsageText}用量和${patternCardStockText}状态；不会扣减或修改库存。`\n        : '识别成功且有用量明细后才能查看图纸明细。';" },
       { file: "App.tsx", snippet: "const patternZoomAccessibilityLabel = isBusy ? `${pattern.name} 放大，处理中` : pattern.imageUri ? `${pattern.name} 放大` : `${pattern.name} 放大，无图片`;" },
       { file: "App.tsx", snippet: "const patternZoomAccessibilityHint = pattern.imageUri\n        ? `会打开 ${pattern.name} 全屏图纸，可双指缩放或拖动查看细节；当前 ${patternCardUsageText}用量，${patternCardStockText}；不会修改图纸或库存。`\n        : '需要保留图纸图片后才能打开全屏查看。';" },
@@ -1995,9 +1996,9 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "{patternExportActionText}" },
       { file: "App.tsx", snippet: "{patternDeleteActionText}" },
       { file: "App.tsx", snippet: "accessibilityLabel={patternInspectAccessibilityLabel}" },
-      { file: "App.tsx", snippet: "accessibilityHint={patternInspectAccessibilityHint}" },
+      { file: "App.tsx", snippet: "accessibilityHint={busyPatternCardActionAccessibilityHint(patternInspectAccessibilityHint)}" },
       { file: "App.tsx", snippet: "accessibilityLabel={patternZoomAccessibilityLabel}" },
-      { file: "App.tsx", snippet: "accessibilityHint={patternZoomAccessibilityHint}" },
+      { file: "App.tsx", snippet: "accessibilityHint={busyPatternCardActionAccessibilityHint(patternZoomAccessibilityHint)}" },
       { file: "App.tsx", snippet: "accessibilityLabel={patternRerunAccessibilityLabel}" },
       { file: "App.tsx", snippet: "accessibilityLabel={patternDeductAccessibilityLabel}" },
       { file: "App.tsx", snippet: "accessibilityLabel={patternRollbackAccessibilityLabel}" },

@@ -2162,6 +2162,7 @@ function AppContent() {
   const inventoryEditInputAccessibilityHint = '输入内容只会更新预览，不会立即修改库存；检查后点应用保存。';
   const colorQueryInputAccessibilityHint = '输入内容只会查询当前库存和图纸需求，不会修改库存数量。';
   const busyListRangeAccessibilityHint = (hint: string, target: string) => isBusy ? `${hint}当前正在处理操作，完成前不能调整${target}显示范围。` : hint;
+  const busyPatternCardActionAccessibilityHint = (hint: string) => isBusy ? `${hint}当前正在处理操作，完成前不能操作该图纸。` : hint;
   const inventoryFilterCounts = activeInventorySummary.filterCounts;
   const activePatternSummary = useMemo(
     () => summarizePatternsFromMap(activeData.patterns, activeInventoryCountMap),
@@ -6366,7 +6367,7 @@ function AppContent() {
                             accessibilityRole="button"
                             accessibilityState={{ disabled: isInspectDisabled, busy: isBusy }}
                             accessibilityLabel={patternInspectAccessibilityLabel}
-                            accessibilityHint={patternInspectAccessibilityHint}
+                            accessibilityHint={busyPatternCardActionAccessibilityHint(patternInspectAccessibilityHint)}
                             onPress={() => openSelectedPattern(pattern)}
                           >
                             <Text
@@ -6389,7 +6390,7 @@ function AppContent() {
                             accessibilityRole="button"
                             accessibilityState={{ disabled: isZoomDisabled, busy: isBusy }}
                             accessibilityLabel={patternZoomAccessibilityLabel}
-                            accessibilityHint={patternZoomAccessibilityHint}
+                            accessibilityHint={busyPatternCardActionAccessibilityHint(patternZoomAccessibilityHint)}
                             onPress={() => openZoomedPattern(pattern)}
                           >
                             <Text
@@ -6412,7 +6413,7 @@ function AppContent() {
                             accessibilityRole="button"
                             accessibilityState={{ disabled: isRerunRecognitionDisabled, busy: isBusy }}
                             accessibilityLabel={patternRerunAccessibilityLabel}
-                            accessibilityHint={patternRerunAccessibilityHint}
+                            accessibilityHint={busyPatternCardActionAccessibilityHint(patternRerunAccessibilityHint)}
                             onPress={() => rerunPatternRecognition(pattern)}
                           >
                             <Text
@@ -6435,7 +6436,7 @@ function AppContent() {
                             accessibilityRole="button"
                             accessibilityState={{ disabled: isDeductDisabled, busy: isBusy }}
                             accessibilityLabel={patternDeductAccessibilityLabel}
-                            accessibilityHint={patternDeductAccessibilityHint}
+                            accessibilityHint={busyPatternCardActionAccessibilityHint(patternDeductAccessibilityHint)}
                             onPress={() => onPatternUsePress(pattern)}
                           >
                             <Text
@@ -6458,7 +6459,7 @@ function AppContent() {
                             accessibilityRole="button"
                             accessibilityState={{ disabled: isRollbackDisabled, busy: isBusy }}
                             accessibilityLabel={patternRollbackAccessibilityLabel}
-                            accessibilityHint={patternRollbackAccessibilityHint}
+                            accessibilityHint={busyPatternCardActionAccessibilityHint(patternRollbackAccessibilityHint)}
                             onPress={() => requestRollbackPattern(pattern)}
                           >
                             <Text
@@ -6481,7 +6482,7 @@ function AppContent() {
                             accessibilityRole="button"
                             accessibilityState={{ disabled: isPatternExportDisabled, busy: isBusy }}
                             accessibilityLabel={patternExportAccessibilityLabel}
-                            accessibilityHint={patternExportAccessibilityHint}
+                            accessibilityHint={busyPatternCardActionAccessibilityHint(patternExportAccessibilityHint)}
                             onPress={() => onExportPattern(pattern)}
                           >
                             <Text
@@ -6504,7 +6505,7 @@ function AppContent() {
                             accessibilityRole="button"
                             accessibilityState={{ disabled: isPatternDeleteDisabled, busy: isBusy }}
                             accessibilityLabel={patternDeleteAccessibilityLabel}
-                            accessibilityHint={patternDeleteAccessibilityHint}
+                            accessibilityHint={busyPatternCardActionAccessibilityHint(patternDeleteAccessibilityHint)}
                             onPress={() => requestDeletePattern(pattern)}
                           >
                             <Text
