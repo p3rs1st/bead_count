@@ -415,7 +415,7 @@ assert(
     "const accountSearchInputAccessibilityHint = '按账号名称、库存色号或图纸内容筛选账号列表，只改变显示结果，不会切换或修改账号。';",
     "const accountSearchClearAccessibilityHint = hasAccountSearch ? inputClearAccessibilityHint : '当前没有可清空的账号搜索输入。';",
     "const accountNameClearAccessibilityHint = hasAccountNameInput ? inputClearAccessibilityHint : '当前没有可清空的新账号名称输入。';",
-    "const accountMainAccessibilityHint = isActiveAccount\n        ? `会重新整理 ${account.name} 的账号摘要；该账号包含 ${accountSummaryHint}；不会切换账号或修改库存、图纸。`\n        : `会切换到 ${account.name}；该账号包含 ${accountSummaryHint}；不会合并或修改任何账号数据，完成或失败都会提示。`;",
+    "const accountMainAccessibilityHint = isActiveAccount\n        ? `会重新整理 ${account.name} 的账号摘要；该账号包含 ${accountSummaryHint}；不会切换账号或修改库存、图纸，完成或失败都会提示。`\n        : `会切换到 ${account.name}；该账号包含 ${accountSummaryHint}；不会合并或修改任何账号数据，完成或失败都会提示。`;",
     "const accountRenameAccessibilityHint = `会进入 ${account.name} 的重命名编辑；该账号包含 ${accountSummaryHint}；保存前不会修改账号名称、库存或图纸，也不会切换账号或影响账号数据。`;",
     "const accountDeleteAccessibilityHint = isOnlyAccount\n        ? '至少保留一个账号，当前账号不能删除。'\n        : `会先打开 ${account.name} 删除确认；该账号包含 ${accountSummaryHint}；确认前不会删除账号或账号数据。`;",
     "const renameClearAccessibilityHint = hasEditingAccountNameInput ? inputClearAccessibilityHint : '当前没有可清空的重命名账号名称输入。';",
