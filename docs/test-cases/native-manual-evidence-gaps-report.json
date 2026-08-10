@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-10T03:08:48.017Z",
+  "generatedAt": "2026-08-10T03:13:56.750Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-evidence-gaps.ts",
@@ -35,19 +35,19 @@
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "bc5688fa8d4d7b6525b0206767369f3a4d5818af861f6461adc9ecb7c5b16d7c"
+      "sha256": "379179e6d013c2f772d972988162096180e904e8f1161f2ab349ecc5b38adfd6"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "52590defd3b7bbb49bcfbba8a89552e744aef78cb27b57506e4912d4d029e8cd"
+      "sha256": "7c38e9186e895e9e54e29dd4ee7ce7c50381ea980a91f4f15728c6b84537d5ff"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "70a93ecadbf9b59e0dcef7bb61fc890c2e1d8443b3f86230c76d587e5359b783"
+      "sha256": "2453497f4795d52af56ce3730347832ee16e1f6460b55ba17e68351e689af1e9"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "3bb499056bdb222716f20bfd924c2b2e5eef9248dfa7eac0ae60c83da491b507"
+      "sha256": "b16ed3528947c01728dbc550e3189ce8da24da9ebbd5ffdb5729354bfaf04fa8"
     }
   ],
   "passed": true,
@@ -114,7 +114,7 @@
   },
   "caseEvidenceCapture": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
-    "result": "native_rerun_gate_closed_for_case_capture",
+    "result": "no_case_selected_for_native_case_capture",
     "commandExamples": {
       "native-pattern-generated-grid": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
       "native-pattern-downloaded-webp": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence",
@@ -198,7 +198,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
           "kind": "supporting",
-          "bytes": 132
+          "bytes": 358
         },
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
@@ -428,7 +428,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
           "kind": "supporting",
-          "bytes": 132
+          "bytes": 358
         },
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
@@ -662,7 +662,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
           "kind": "supporting",
-          "bytes": 132
+          "bytes": 358
         },
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
@@ -1022,7 +1022,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
           "kind": "supporting",
-          "bytes": 132
+          "bytes": 358
         },
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
@@ -1685,7 +1685,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
           "kind": "supporting",
-          "bytes": 132
+          "bytes": 358
         },
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
@@ -2013,7 +2013,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
           "kind": "supporting",
-          "bytes": 132
+          "bytes": 358
         },
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
@@ -2313,7 +2313,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
           "kind": "supporting",
-          "bytes": 132
+          "bytes": 358
         },
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
@@ -2639,7 +2639,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
           "kind": "supporting",
-          "bytes": 132
+          "bytes": 358
         },
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
