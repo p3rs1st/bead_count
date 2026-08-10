@@ -17,6 +17,8 @@ const sourceSnapshotPaths = [
   "scripts/stableGeneratedReport.ts",
   "App.tsx",
   "tests/web-ui.spec.ts",
+  "docs/test-cases/ui/desktop-layout-audit-report.json",
+  "docs/test-cases/ui/mobile-layout-audit-report.json",
 ] as const;
 
 const readText = (relativePath: string) => readFileSync(path.join(process.cwd(), relativePath), "utf8");
