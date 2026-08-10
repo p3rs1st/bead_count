@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-10T21:29:18.732Z",
+  "generatedAt": "2026-08-10T21:46:50.955Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-visual-review.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "c2faed5f19af7b08dbb70ada7fa1e4104449ee116c4f214a74490b99ae9e886a"
+      "sha256": "ffbeebf09af5032a13c1b5ac0dc14de75a90852fb7993d835424a696c9c03a41"
     },
     {
       "file": "playwright.config.ts",
@@ -19,7 +19,7 @@
     },
     {
       "file": "docs/test-cases/ui-artifact-report.json",
-      "sha256": "6ec25a4fd85341b155af7126cf809456dc9975a7f3c80de74cb8d64924c7fb70"
+      "sha256": "6a5bdbbddea9744d6c42e525a9f7e0fe01993fa5d8c09c4f1602e4ad23ff0434"
     },
     {
       "file": "docs/test-cases/ui/desktop-inventory.png",
@@ -35,11 +35,11 @@
     },
     {
       "file": "docs/test-cases/ui/desktop-account-management.png",
-      "sha256": "db4ddf925a733cb19648973a899abd333ffd57b05bbbb1eccf03a951d43b4613"
+      "sha256": "5617a93d697989427c27c4c66d99d6230933502cc5e9d9fe0c27a87a529a04f0"
     },
     {
       "file": "docs/test-cases/ui/desktop-excel-import.png",
-      "sha256": "51478dcb78d2ebab84cad6dbe57e7b55ccd4ba650e7dda5230dae3749ed387fb"
+      "sha256": "a34861ae86f6c7a81295d35103b7e1c3e9702a1a1775deab09196fd75a6c38e8"
     },
     {
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
@@ -51,7 +51,7 @@
     },
     {
       "file": "docs/test-cases/ui/desktop-pattern-rerun.png",
-      "sha256": "bdcee4846fbbb20328be40b87753bf24bbd83c9fcc0dcf85fa139fa2c297490c"
+      "sha256": "5fd6fff7b8ef614948aef2136d91ebe0a4368adebe68726c0aaba249018c9eb5"
     },
     {
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
@@ -75,7 +75,7 @@
     },
     {
       "file": "docs/test-cases/ui/mobile-account-management.png",
-      "sha256": "c60c16a7ba06edc6af7ee38dd05fff4fae8015b3ddc628a220ccae12cc56c9e8"
+      "sha256": "c3f821167da549d9e0d0c2bba7bacf45c38dd94a0e55bd1ce500de1a92326165"
     },
     {
       "file": "docs/test-cases/ui/mobile-excel-import.png",
@@ -83,7 +83,7 @@
     },
     {
       "file": "docs/test-cases/ui/mobile-pattern-actions.png",
-      "sha256": "b0a13a2761a186d4219e171a163ce3c38ed8741f88efee294a7711b2da40aef0"
+      "sha256": "b16f150144cf2ae595e1f8647f0be639592d35388d95c3dc491b80dc650ba04c"
     },
     {
       "file": "docs/test-cases/ui/mobile-pattern-import.png",
@@ -99,7 +99,7 @@
     },
     {
       "file": "docs/test-cases/ui/mobile-backup-import.png",
-      "sha256": "1d2b4cfc7db3990b788dbfb1e630ce2906b01434f5544c63f90cb0eef6649b45"
+      "sha256": "c7229270b677e8627919ee13f5e40b3d07f57f70d5026b864f4f2ca6915853d5"
     }
   ],
   "dimensionContracts": {
@@ -158,9 +158,9 @@
       "width": 1280,
       "height": 900,
       "sampledPixels": 14300,
-      "uniqueColorBuckets": 32,
-      "nonWhiteRatio": 0.8806,
-      "darkPixelRatio": 0.0156,
+      "uniqueColorBuckets": 30,
+      "nonWhiteRatio": 0.8788,
+      "darkPixelRatio": 0.0162,
       "accentPixelRatio": 0.0142
     },
     {
@@ -278,9 +278,9 @@
       "width": 1081,
       "height": 1999,
       "sampledPixels": 12936,
-      "uniqueColorBuckets": 32,
-      "nonWhiteRatio": 0.8785,
-      "darkPixelRatio": 0.0258,
+      "uniqueColorBuckets": 35,
+      "nonWhiteRatio": 0.9034,
+      "darkPixelRatio": 0.024,
       "accentPixelRatio": 0.0137
     },
     {
@@ -302,9 +302,9 @@
       "width": 1081,
       "height": 1999,
       "sampledPixels": 12936,
-      "uniqueColorBuckets": 29,
-      "nonWhiteRatio": 0.8799,
-      "darkPixelRatio": 0.0342,
+      "uniqueColorBuckets": 28,
+      "nonWhiteRatio": 0.8602,
+      "darkPixelRatio": 0.0346,
       "accentPixelRatio": 0.0139
     },
     {
@@ -350,10 +350,10 @@
       "width": 1081,
       "height": 1999,
       "sampledPixels": 12936,
-      "uniqueColorBuckets": 38,
-      "nonWhiteRatio": 0.5266,
-      "darkPixelRatio": 0.0301,
-      "accentPixelRatio": 0.0424
+      "uniqueColorBuckets": 35,
+      "nonWhiteRatio": 0.52,
+      "darkPixelRatio": 0.0325,
+      "accentPixelRatio": 0.0456
     }
   ],
   "byProject": [
@@ -371,7 +371,7 @@
         "real-pattern-import",
         "backup-import"
       ],
-      "averageUniqueColorBuckets": 39
+      "averageUniqueColorBuckets": 38.8
     },
     {
       "project": "mobile",
@@ -387,7 +387,7 @@
         "real-pattern-import",
         "backup-import"
       ],
-      "averageUniqueColorBuckets": 38.7
+      "averageUniqueColorBuckets": 38.6
     }
   ],
   "assertions": [

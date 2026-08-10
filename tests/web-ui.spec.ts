@@ -1180,7 +1180,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await expect(backupImportSafetyHint).toContainText("当前账号已有 3 色 / 195 个 库存和 1 张 / 20 个 图纸用量");
   await expect(backupImportSafetyHint).toContainText("导入前先导出完整备份");
   await expect(backupImportSafetyHint).toContainText("之后可用备份文件回退");
-  await expect(page.getByText("导入完成会提示本次导入和合并后的色数、拼豆、图纸、图纸用量，方便和备份前导出的文件核对。")).toBeVisible();
+  await expect(page.getByText("导入完成或失败都会提示；成功时会显示本次导入和合并后的色数、拼豆、图纸、图纸用量，方便和备份前导出的文件核对。")).toBeVisible();
   const inventoryExportButton = page.getByRole("button", { name: "导出当前账号库存 Excel" });
   const backupExportButton = page.getByRole("button", { name: "导出当前账号完整数据备份" });
   const beforeInventoryExportFailure = await snapshotActiveAccountData(page);
@@ -3877,7 +3877,7 @@ test("full backup import merges inventory and patterns into the active web accou
   await expect(backupImportSafetyHint).toContainText("当前账号已有 1 色 / 7 个 库存和 0 张 / 0 个 图纸用量");
   await expect(backupImportSafetyHint).toContainText("导入前先导出完整备份");
   await expect(backupImportSafetyHint).toContainText("之后可用备份文件回退");
-  await expect(page.getByText("导入完成会提示本次导入和合并后的色数、拼豆、图纸、图纸用量，方便和备份前导出的文件核对。")).toBeVisible();
+  await expect(page.getByText("导入完成或失败都会提示；成功时会显示本次导入和合并后的色数、拼豆、图纸、图纸用量，方便和备份前导出的文件核对。")).toBeVisible();
   const beforeBackupImportFailure = await snapshotActiveAccountData(page);
   await failNextStateSave(page, "模拟备份导入保存失败");
   const failedBackupChooserPromise = page.waitForEvent("filechooser");
