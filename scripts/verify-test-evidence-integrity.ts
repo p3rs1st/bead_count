@@ -82,7 +82,6 @@ const GENERATED_AT_REPORT_SCRIPT_ALLOWLIST = [
   "scripts/verify-native-manual-result-readiness.ts",
   "scripts/verify-native-manual-session-preflight-negative.ts",
   "scripts/verify-native-manual-session-preflight.ts",
-  "scripts/verify-native-manual-session-script.ts",
   "scripts/verify-ui-artifacts.ts",
   "scripts/verify-web-ui-run.ts",
   "scripts/wait-native-target-signal.ts",
