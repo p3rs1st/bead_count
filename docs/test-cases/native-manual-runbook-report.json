@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-10T07:05:08.135Z",
+  "generatedAt": "2026-08-10T07:26:21.665Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
@@ -296,12 +296,12 @@
     "apkPath": "/tmp/bead_count_prebuild_1786338261/android/app/build/outputs/apk/release/app-release.apk",
     "status": "blocked",
     "launchReady": false,
-    "result": "apk_stale_for_native_app_launch"
+    "result": "no_adb_device_online_for_native_app_launch"
   },
   "caseEvidenceCapture": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
-    "status": "not_requested",
-    "result": "no_case_selected_for_native_case_capture",
+    "status": "blocked",
+    "result": "native_rerun_gate_closed_for_case_capture",
     "commandExamples": {
       "native-pattern-generated-grid": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
       "native-pattern-downloaded-webp": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence",

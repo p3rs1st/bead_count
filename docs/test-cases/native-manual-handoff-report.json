@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-10T07:11:44.347Z",
+  "generatedAt": "2026-08-10T07:37:07.279Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
@@ -95,7 +95,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "87e50b1fedb92e7a5ab8b82bb261ae987f836cb336ad82ca908d431aaba45494"
+      "sha256": "966e977dee1dfb353a9fc17d6b71fe0f657ea5c89c085c42e527d9514d8ebae0"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -103,15 +103,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "aae614f964a5eba8cc39fe41b37903379896e69edf2feffe5b33cbb6d5f0e71a"
+      "sha256": "6c46d03e7980286db57ad26336a1cbe419f3c0c9deedba7f4d2abb91eb476b3b"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "f58f4b2965386cc31a8f7278052469add6e090f59724590d41e32116bfac0e42"
+      "sha256": "a151d6526b32be28966bbbc35bdf0e450191847e52e11565b82a5f01bc19d4f7"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "4dfea3da02be754a7da6d0a7edd4bdd6863cbc5504ea18709d71d60ca8571b2c"
+      "sha256": "c5b75ede43682221daf2ce14b17c66077cc8537d49a4a77b7f20da355a98808e"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -2232,12 +2232,12 @@
     "file": "docs/test-cases/native-app-launch-prep-report.json",
     "packageName": "com.anonymous.bead_count",
     "mainActivity": "com.anonymous.bead_count/.MainActivity",
-    "result": "apk_stale_for_native_app_launch",
+    "result": "no_adb_device_online_for_native_app_launch",
     "manualCasesStillRequired": true
   },
   "caseEvidenceCapture": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
-    "result": "no_case_selected_for_native_case_capture",
+    "result": "native_rerun_gate_closed_for_case_capture",
     "manualCasesStillRequired": true,
     "commandExamples": {
       "native-pattern-generated-grid": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",

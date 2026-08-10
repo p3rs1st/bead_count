@@ -178,6 +178,8 @@ const parseHeaderLocation = (result: RunResult) =>
   outputText(result)
     .match(/^location:\s*(.+)$/im)?.[1]
     ?.trim() ?? "unknown";
+const gradleTaskWasLogged = (log: string, task: string) =>
+  new RegExp(`^> Task ${task.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:\\s|$)`, "m").test(log);
 
 const sdkmanagerPath = path.join(SDK_ROOT, "cmdline-tools", "latest", "bin", "sdkmanager");
 const javaVersion = runCommand("java", ["-version"]);
@@ -279,7 +281,7 @@ const observedAttempt = {
       buildSuccessful: /^BUILD SUCCESSFUL in .+$/m.test(debugBuildLog),
       actionableTasks: debugBuildLog.match(/^(\d+ actionable tasks: .+)$/m)?.[1] ?? "unknown",
       usedTencentMavenMirror: debugBuildLog.includes("https://mirrors.cloud.tencent.com/nexus/repository/maven-public/"),
-      completedAssembleDebug: /^> Task :app:assembleDebug$/m.test(debugBuildLog),
+      completedAssembleDebug: gradleTaskWasLogged(debugBuildLog, ":app:assembleDebug"),
     },
     workaround: {
       gradleDistributionMirror: GRADLE_MIRROR_DISTRIBUTION_URL,
@@ -346,8 +348,8 @@ const observedAttempt = {
       buildSuccessful: /^BUILD SUCCESSFUL in .+$/m.test(releaseBuildLog),
       actionableTasks: releaseBuildLog.match(/^(\d+ actionable tasks: .+)$/m)?.[1] ?? "unknown",
       usedTencentMavenMirror: releaseBuildLog.includes("https://mirrors.cloud.tencent.com/nexus/repository/maven-public/"),
-      completedAssembleRelease: /^> Task :app:assembleRelease$/m.test(releaseBuildLog),
-      createdEmbeddedJsBundle: /^> Task :app:createBundleReleaseJsAndAssets$/m.test(releaseBuildLog),
+      completedAssembleRelease: gradleTaskWasLogged(releaseBuildLog, ":app:assembleRelease"),
+      createdEmbeddedJsBundle: gradleTaskWasLogged(releaseBuildLog, ":app:createBundleReleaseJsAndAssets"),
       expoExportEmbedCommand: releaseBuildLog.includes("export:embed --platform android --dev false --reset-cache"),
     },
   },

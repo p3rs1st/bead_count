@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-10T07:03:47.779Z",
+  "generatedAt": "2026-08-10T07:33:08.198Z",
   "sourceSnapshots": [
     {
       "file": "scripts/capture-native-case-evidence.ts",
@@ -27,11 +27,11 @@
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "cde452da24cd9e1f03dfb2f892e35d43bf5be4415db862b36dc84ec82f5b7f3b"
+      "sha256": "46d7e229bc25a536e39d277c1353f5ba7e8157aa4220432186f96f82615d65fa"
     },
     {
       "file": "docs/test-cases/native-target-signal-report.json",
-      "sha256": "622b826b72be3d4aa87e9e48cf09df5e49e3fcb030cabedb36eefe2b7172f17f"
+      "sha256": "f3b50535d284104e1d4298ffc43c1f9509cd3f2a661a7e7a1b74a9486c79c9e2"
     }
   ],
   "appSourceFingerprint": {
@@ -76,8 +76,8 @@
   "passed": true,
   "plan": "docs/test-cases/manual-native-plan.json",
   "caseCount": 8,
-  "selectedCaseId": "",
-  "captureLabel": "snapshot",
+  "selectedCaseId": "native-pattern-generated-grid",
+  "captureLabel": "busy",
   "rerunGate": {
     "status": "blocked_until_new_native_target_signal",
     "shouldRepeatBlockedNativeAttempts": false,
@@ -184,10 +184,10 @@
   },
   "manualCasesStillRequired": true,
   "limitation": "This helper captures current-device artifacts for a named manual case only. It does not execute native picker, document picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it never marks manual-native-results.json cases as passed.",
-  "status": "not_requested",
+  "status": "blocked",
   "assessment": {
     "captureReady": false,
-    "result": "no_case_selected_for_native_case_capture",
-    "reason": "No CASE_ID was provided. The helper validated manual case ids and command examples without collecting case-specific evidence."
+    "result": "native_rerun_gate_closed_for_case_capture",
+    "reason": "Native rerun gate is closed; adb-backed native case capture is blocked until a new native target signal is available. Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
   }
 }
