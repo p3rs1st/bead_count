@@ -631,7 +631,10 @@ const deviceReadinessSummary = {
 };
 assert.deepEqual(
   deviceReadinessSummary.connectTargetCommands,
-  nextActionsReport.recommendedSession.recommendedConnectedDeviceSequence.slice(0, 3),
+  nextActionsReport.recommendedSession.recommendedConnectedDeviceSequence.slice(
+    0,
+    deviceReadinessSummary.connectTargetCommands.length,
+  ),
   "session script connect-target commands must lead the recommended connected-device sequence",
 );
 assert(
@@ -639,6 +642,11 @@ assert(
     "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
   ),
   "session script connect-target commands must include the native-target wait helper",
+);
+assert(
+  deviceReadinessSummary.connectTargetCommands.includes("npm run test:native-manual-session-script") &&
+    deviceReadinessSummary.connectTargetCommands.includes("npm run native-manual-post-signal-check"),
+  "session script connect-target commands must include the session helper refresh and post-signal native/manual gate",
 );
 const resultEntrySummary = {
   status: resultEntryChecklistReport.status,

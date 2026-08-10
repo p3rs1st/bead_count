@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-10T00:59:41.581Z",
+  "generatedAt": "2026-08-10T01:35:13.108Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-unblocker.ts",
-      "sha256": "4a33298e5e75b5e253a4357fdbf3e8dc4948b67df3c5ee862a0f8b239b573283"
+      "sha256": "a75abf09366fcd8b7a54c11fcc320fd00795e7d71c8658c6191db788bed9394b"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -118,20 +118,20 @@
       "executableNow": false
     },
     {
-      "id": "refresh-native-readiness",
-      "command": "npm run test:native-readiness",
-      "evidence": "docs/test-cases/native-readiness-report.json",
+      "id": "confirm-target-signal",
+      "command": "npm run test:native-target-signal",
+      "evidence": "docs/test-cases/native-target-signal-report.json",
       "executableNow": false
     },
     {
-      "id": "refresh-native-manual-handoff",
-      "command": "npm run test:native-manual-handoff",
-      "evidence": "docs/test-cases/native-manual-handoff-report.json",
+      "id": "refresh-native-manual-session-script",
+      "command": "npm run test:native-manual-session-script",
+      "evidence": "docs/test-cases/native-manual-device-session.sh",
       "executableNow": false
     },
     {
-      "id": "run-native-manual-session-preflight",
-      "command": "npm run test:native-manual-session-preflight",
+      "id": "run-native-manual-post-signal-check",
+      "command": "npm run native-manual-post-signal-check",
       "evidence": "docs/test-cases/native-manual-session-preflight-report.json",
       "executableNow": false
     }
@@ -139,9 +139,9 @@
   "verificationCommandsAfterNewSignal": [
     "npm run test:native-target-signal",
     "npm run test:native-unblocker",
-    "npm run test:native-readiness",
-    "npm run test:native-manual-handoff",
-    "npm run test:native-manual-session-preflight",
+    "npm run test:native-target-signal",
+    "npm run test:native-manual-session-script",
+    "npm run native-manual-post-signal-check",
     "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
     "npm run test:native-manual-session-preflight",
     "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
@@ -156,7 +156,7 @@
     "Use /data00/home/liucaiyu/Android/Sdk/platform-tools/adb directly if adb is not on PATH.",
     "Use a host with hardware virtualization/KVM or connect a real Android device.",
     "While waiting for the target, run NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait; it writes docs/test-cases/native-target-signal-wait-report.json and is not completion evidence.",
-    "After a new native target signal, run npm run test:native-target-signal, npm run test:native-unblocker, and npm run test:native-target-signal again so the lightweight signal report mirrors the refreshed unblocker gate.",
+    "After a new native target signal, run npm run test:native-target-signal, npm run test:native-unblocker, npm run test:native-target-signal, npm run test:native-manual-session-script, and npm run native-manual-post-signal-check before preparing device fixtures.",
     "Then refresh npm run test:native-readiness and use docs/test-cases/native-readiness-report.json nativeManualCaseNextSteps for the per-case CASE_ID/CAPTURE_LABEL commands.",
     "Then refresh npm run test:native-manual-handoff and use docs/test-cases/native-manual-handoff.md Case Next Steps for the connected-device handoff table.",
     "Then run the native/manual cases in docs/test-cases/manual-native-plan.json.",

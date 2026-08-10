@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-10T01:27:02.878Z",
+  "generatedAt": "2026-08-10T01:41:58.673Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
@@ -19,7 +19,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "175ed1b8f6b295a11aed7a9bf265f2c96219a6c66271dc5e5270de72d0ade44f"
+      "sha256": "22b38e875ab6bd891c8cdb375d1f10cc4480f0eb36a151068cf8e41210ce1d6d"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -95,7 +95,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "ce2f50101a35aa8edc5bfa9feac1de61f87741e213b84d78ca5d48845e16536f"
+      "sha256": "a0a005ac640f0712016b5fc1fe9bcbfc75acc662c32d0c3d1b7d2d79b744d524"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -103,15 +103,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "314e5457397948694b06e2d8934cfbfa9717edd1d2a25316fd4f27a1ed6b265e"
+      "sha256": "ace894c6035d96fd0a17f54f4f1e36aa6e23515128065abbf609e52238757067"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "a2ecd1cd527290f40d0578b13afc3949c2969cecb3e62785003ee9755018b69c"
+      "sha256": "7effca60f9e461729734d0b621025a7f289ae897a6cd0402a7efc1b0d07411f9"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "3771783b4b7b7f9ac5f8b55b73942a0065b8ccb14dbdec0cb374a669bc350959"
+      "sha256": "cd4c0ba904606862b755a280d8af2f965d6e862faa4540d777db0b7f3dc97dbe"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -274,6 +274,20 @@
         "action": "Rerun the lightweight target-signal report and continue only when it mirrors the refreshed unblocker gate.",
         "command": "npm run test:native-target-signal",
         "evidence": "docs/test-cases/native-target-signal-report.json",
+        "executableNow": false
+      },
+      {
+        "id": "refresh-native-manual-session-script",
+        "action": "After the refreshed target signal is confirmed, regenerate the phase-gated native/manual session helper.",
+        "command": "npm run test:native-manual-session-script",
+        "evidence": "docs/test-cases/native-manual-device-session.sh",
+        "executableNow": false
+      },
+      {
+        "id": "run-native-manual-post-signal-check",
+        "action": "Run the canonical post-signal native/manual gate refresh before preparing device fixtures.",
+        "command": "npm run native-manual-post-signal-check",
+        "evidence": "docs/test-cases/native-manual-session-preflight-report.json",
         "executableNow": false
       }
     ]

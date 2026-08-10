@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-10T01:26:58.122Z",
+  "generatedAt": "2026-08-10T01:41:53.926Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "1cbe2f354c992d3af3c26f1e8e8de4e54778ac8738e56163afbdb400996aff59"
+      "sha256": "8170a0937645e2a611a2f48f445f9499caf6786411d846f5e39fef6aa24dd024"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -19,19 +19,19 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "ce2f50101a35aa8edc5bfa9feac1de61f87741e213b84d78ca5d48845e16536f"
+      "sha256": "a0a005ac640f0712016b5fc1fe9bcbfc75acc662c32d0c3d1b7d2d79b744d524"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "314e5457397948694b06e2d8934cfbfa9717edd1d2a25316fd4f27a1ed6b265e"
+      "sha256": "ace894c6035d96fd0a17f54f4f1e36aa6e23515128065abbf609e52238757067"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "bf8be021a73fbf6820cf95ebf89e1471032bb509cc5e1c5e663f0a1f9125a288"
+      "sha256": "9e5a544cf5b7e8cfb856bbc038fc9aacc55e1d05d55bc7c40dbb876182876da7"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "71a26422bcec4792ee4618f70a254055167ecbcdbac1e186979060c557edddab"
+      "sha256": "1c15ec72cefda4edeb4094aa2865a421be253ca2bd0a11eeae137fef033c72f2"
     }
   ],
   "passed": true,
@@ -269,7 +269,9 @@
     "connectTargetCommands": [
       "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
       "npm run test:native-unblocker",
-      "npm run test:native-target-signal"
+      "npm run test:native-target-signal",
+      "npm run test:native-manual-session-script",
+      "npm run native-manual-post-signal-check"
     ],
     "preflightCommand": "npm run test:native-manual-session-preflight",
     "captureDeviceEvidenceGate": "npm run test:native-device-evidence",

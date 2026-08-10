@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-09T23:03:22.478Z",
+  "generatedAt": "2026-08-10T01:42:40.318Z",
   "sourceSnapshots": [
     {
       "file": "scripts/wait-native-target-signal.ts",
-      "sha256": "981a500fbc2f67e48ee813796f31badab38d3e3dda5989b24720737ddb8cf6cc"
+      "sha256": "115c90ab017e3845f98807e58d67650c6062b30d67806d59bf1bbecbe8b751be"
     }
   ],
   "passed": true,
@@ -12,7 +12,7 @@
   "maxAttempts": 1,
   "intervalSeconds": 1,
   "finalProbe": {
-    "checkedAt": "2026-08-09T23:03:22.477Z",
+    "checkedAt": "2026-08-10T01:42:40.317Z",
     "adb": {
       "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
       "exitCode": 0,
@@ -42,7 +42,7 @@
   },
   "attempts": [
     {
-      "checkedAt": "2026-08-09T23:03:22.477Z",
+      "checkedAt": "2026-08-10T01:42:40.317Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -73,7 +73,7 @@
   ],
   "nextCommands": [
     "Leave npm run native-target-wait running with NATIVE_TARGET_WAIT_ATTEMPTS and NATIVE_TARGET_WAIT_INTERVAL_SECONDS while connecting a device.",
-    "After a signal appears, run npm run test:native-target-signal and continue only when the rerun gate opens."
+    "After a signal appears, run npm run test:native-target-signal, npm run test:native-unblocker, npm run test:native-target-signal, npm run test:native-manual-session-script, and npm run native-manual-post-signal-check before preparing device fixtures."
   ],
   "completionBoundary": {
     "isCompletionEvidence": false,

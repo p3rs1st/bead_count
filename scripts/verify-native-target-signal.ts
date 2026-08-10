@@ -152,9 +152,16 @@ const unblockSequence = localTargetSignalAvailable
         executableNow: true,
       },
       {
-        id: "session-preflight",
-        action: "Run native/manual session preflight before preparing device fixtures.",
-        command: "npm run test:native-manual-session-preflight",
+        id: "refresh-native-manual-session-script",
+        action: "Regenerate the phase-gated native/manual session helper before using the post-signal gate.",
+        command: "npm run test:native-manual-session-script",
+        evidence: "docs/test-cases/native-manual-device-session.sh",
+        executableNow: true,
+      },
+      {
+        id: "run-native-manual-post-signal-check",
+        action: "Run the canonical post-signal native/manual gate refresh before preparing device fixtures.",
+        command: "npm run native-manual-post-signal-check",
         evidence: "docs/test-cases/native-manual-session-preflight-report.json",
         executableNow: true,
       },
@@ -180,6 +187,20 @@ const unblockSequence = localTargetSignalAvailable
         action: "Rerun the lightweight target-signal report and continue only when it mirrors the refreshed unblocker gate.",
         command: "npm run test:native-target-signal",
         evidence: NATIVE_TARGET_SIGNAL_REPORT_ARTIFACT,
+        executableNow: false,
+      },
+      {
+        id: "refresh-native-manual-session-script",
+        action: "After the refreshed target signal is confirmed, regenerate the phase-gated native/manual session helper.",
+        command: "npm run test:native-manual-session-script",
+        evidence: "docs/test-cases/native-manual-device-session.sh",
+        executableNow: false,
+      },
+      {
+        id: "run-native-manual-post-signal-check",
+        action: "Run the canonical post-signal native/manual gate refresh before preparing device fixtures.",
+        command: "npm run native-manual-post-signal-check",
+        evidence: "docs/test-cases/native-manual-session-preflight-report.json",
         executableNow: false,
       },
     ];
@@ -223,7 +244,8 @@ let report = {
     ? [
         "npm run test:native-unblocker",
         "npm run test:native-target-signal",
-        "npm run test:native-manual-session-preflight",
+        "npm run test:native-manual-session-script",
+        "npm run native-manual-post-signal-check",
         "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
         "npm run test:native-manual-session-preflight",
         "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
@@ -237,7 +259,7 @@ let report = {
     : [
         "Do not repeat prior blocked native attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
         "Connect a real Android device or move to a host where /dev/kvm exists and emulator -accel-check succeeds.",
-        "Then run npm run test:native-target-signal, npm run test:native-unblocker, and npm run test:native-target-signal again so this signal report mirrors the refreshed unblocker gate.",
+        "Then run npm run test:native-target-signal, npm run test:native-unblocker, npm run test:native-target-signal, npm run test:native-manual-session-script, and npm run native-manual-post-signal-check before preparing device fixtures.",
       ],
   unblockSequence,
   completionBoundary: {
@@ -290,7 +312,11 @@ assert.equal(
     (report.observedSignals.devKvmExists && report.observedSignals.emulatorAccelExitCode === 0),
   "configured AVD presence alone must not count as a native target signal",
 );
-assert.equal(report.unblockSequence.length, 3, "target signal report must expose a three-step unblock sequence");
+assert.equal(
+  report.unblockSequence.length,
+  report.observedSignals.localTargetSignalAvailable ? 4 : 5,
+  "target signal report must expose the target wait/refresh steps plus the post-signal session gate",
+);
 assert.equal(
   report.unblockSequence[0].id,
   report.observedSignals.localTargetSignalAvailable ? "refresh-native-unblocker" : "wait-for-native-target",
@@ -299,6 +325,11 @@ assert.equal(
 assert(
   report.unblockSequence.every((step) => step.evidence && typeof step.executableNow === "boolean"),
   "target signal unblock sequence must expose evidence and executable-now state for every step",
+);
+assert(
+  report.unblockSequence.some((step) => step.command === "npm run test:native-manual-session-script") &&
+    report.unblockSequence.some((step) => step.command === "npm run native-manual-post-signal-check"),
+  "target signal unblock sequence must expose the session helper refresh and post-signal native/manual gate",
 );
 assert(
   report.observedSignals.localTargetSignalAvailable

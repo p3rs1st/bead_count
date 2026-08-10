@@ -669,8 +669,13 @@ assert.equal(
 );
 assert.equal(
   nativeTargetSignalReport.unblockSequence.length,
-  3,
-  "native target signal report must expose a three-step unblock sequence before next-action summary",
+  nativeTargetSignalReport.observedSignals.localTargetSignalAvailable ? 4 : 5,
+  "native target signal report must expose the target wait/refresh steps plus the post-signal session gate before next-action summary",
+);
+assert(
+  nativeTargetSignalReport.unblockSequence.some((step) => step.command === "npm run test:native-manual-session-script") &&
+    nativeTargetSignalReport.unblockSequence.some((step) => step.command === "npm run native-manual-post-signal-check"),
+  "native target signal report must expose the session helper refresh and post-signal native/manual gate before next-action summary",
 );
 assert.equal(
   nativeTargetSignalReport.completionBoundary.isCompletionEvidence,
@@ -1090,6 +1095,11 @@ assert(
   nativeTargetConnectCommands.includes("NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait"),
   "recommended native target connect commands must include the long-running native-target wait helper",
 );
+assert(
+  nativeTargetConnectCommands.includes("npm run test:native-manual-session-script") &&
+    nativeTargetConnectCommands.includes("npm run native-manual-post-signal-check"),
+  "recommended native target connect commands must include the session helper refresh and post-signal native/manual gate",
+);
 assert.equal(
   recommendedSequence[2].deviceEvidenceGate,
   captureCommandsReport.script.deviceEvidenceGate,
@@ -1118,8 +1128,6 @@ const recommendedSession = {
   commands: sessionCommands,
   recommendedConnectedDeviceSequence: [
     ...nativeTargetConnectCommands,
-    "npm run test:native-manual-session-script",
-    sessionCommands[1].command,
     sessionCommands[2].command,
     "npm run test:native-manual-session-preflight",
     sessionCommands[3].command,

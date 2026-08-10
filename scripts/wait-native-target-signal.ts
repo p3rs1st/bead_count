@@ -143,11 +143,12 @@ const run = async () => {
           "npm run test:native-target-signal",
           "npm run test:native-unblocker",
           "npm run test:native-target-signal",
-          "npm run test:native-manual-session-preflight",
+          "npm run test:native-manual-session-script",
+          "npm run native-manual-post-signal-check",
         ]
       : [
           "Leave npm run native-target-wait running with NATIVE_TARGET_WAIT_ATTEMPTS and NATIVE_TARGET_WAIT_INTERVAL_SECONDS while connecting a device.",
-          "After a signal appears, run npm run test:native-target-signal and continue only when the rerun gate opens.",
+          "After a signal appears, run npm run test:native-target-signal, npm run test:native-unblocker, npm run test:native-target-signal, npm run test:native-manual-session-script, and npm run native-manual-post-signal-check before preparing device fixtures.",
         ],
     completionBoundary: {
       isCompletionEvidence: false,

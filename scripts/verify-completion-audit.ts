@@ -11420,9 +11420,9 @@ assert.deepEqual(
   [
     "npm run test:native-target-signal",
     "npm run test:native-unblocker",
-    "npm run test:native-readiness",
-    "npm run test:native-manual-handoff",
-    "npm run test:native-manual-session-preflight",
+    "npm run test:native-target-signal",
+    "npm run test:native-manual-session-script",
+    "npm run native-manual-post-signal-check",
   ],
   "native unblocker report must expose the machine-readable post-signal verification entry sequence",
 );
@@ -11556,7 +11556,7 @@ assert(
   nativeTargetSignalReport.nextCommands.some((command) => command.includes("npm run test:native-unblocker")) &&
     (nativeTargetSignalReport.rerunGate.shouldRepeatBlockedNativeAttempts
       ? nativeTargetSignalReport.nextCommands.some((command) =>
-          command.includes("npm run test:native-manual-session-preflight"),
+          command.includes("npm run native-manual-post-signal-check"),
         ) &&
         nativeTargetSignalReport.nextCommands.some((command) =>
           command.includes("NATIVE_SESSION_PHASE=capture-interactive"),
@@ -25885,6 +25885,8 @@ const nativeManualTargetSignalIntakeAudit: NativeManualTargetSignalIntakeAudit =
     "npm run test:native-target-signal",
     "npm run test:native-unblocker",
     "npm run test:native-target-signal",
+    "npm run test:native-manual-session-script",
+    "npm run native-manual-post-signal-check",
   ],
   evidenceArtifacts: ["docs/test-cases/native-target-signal-report.json", "docs/test-cases/native-unblocker-report.json"],
   unblockSequence: nativeTargetSignalReport.unblockSequence,
@@ -25917,8 +25919,15 @@ assert.deepEqual(
 );
 assert.deepEqual(
   nativeManualTargetSignalIntakeAudit.verificationCommands,
-  [nativeTargetWaitCommand, "npm run test:native-target-signal", "npm run test:native-unblocker", "npm run test:native-target-signal"],
-  "native manual target signal intake audit must expose the target signal refresh chain",
+  [
+    nativeTargetWaitCommand,
+    "npm run test:native-target-signal",
+    "npm run test:native-unblocker",
+    "npm run test:native-target-signal",
+    "npm run test:native-manual-session-script",
+    "npm run native-manual-post-signal-check",
+  ],
+  "native manual target signal intake audit must expose the target signal refresh chain and post-signal native/manual gate",
 );
 assert.equal(
   nativeManualTargetSignalIntakeAudit.firstCommand,
@@ -25942,8 +25951,8 @@ assert.equal(
 );
 assert.equal(
   nativeManualTargetSignalIntakeAudit.unblockSequence.length,
-  3,
-  "native manual target signal intake audit must expose the structured target-signal unblock sequence",
+  nativeManualTargetSignalIntakeAudit.canRepeatBlockedNativeAttempts ? 4 : 5,
+  "native manual target signal intake audit must expose the structured target-signal unblock sequence and post-signal native/manual gate",
 );
 assert.equal(
   nativeManualTargetSignalIntakeAudit.unblockSequence[0].id,
@@ -29164,23 +29173,16 @@ const afterTargetSignalActions: NativeTargetUnblockStep[] = [
     executableNow: nativeManualTargetSignalIntakeAudit.canRepeatBlockedNativeAttempts,
   },
   {
-    id: "refresh-native-readiness",
-    action: "Refresh native readiness and use the case next-step rows for adb-backed capture commands.",
-    command: "npm run test:native-readiness",
-    evidence: "docs/test-cases/native-readiness-report.json",
+    id: "refresh-native-manual-session-script",
+    action: "Regenerate the phase-gated native/manual session helper before using the post-signal gate.",
+    command: "npm run test:native-manual-session-script",
+    evidence: "docs/test-cases/native-manual-device-session.sh",
     executableNow: nativeManualTargetSignalIntakeAudit.canRepeatBlockedNativeAttempts,
   },
   {
-    id: "refresh-native-manual-handoff",
-    action: "Refresh the connected-device handoff table before executing native/manual cases.",
-    command: "npm run test:native-manual-handoff",
-    evidence: "docs/test-cases/native-manual-handoff-report.json",
-    executableNow: nativeManualTargetSignalIntakeAudit.canRepeatBlockedNativeAttempts,
-  },
-  {
-    id: "run-native-manual-session-preflight",
-    action: "Run the session preflight before native/manual capture and continue only when it reports a usable native target.",
-    command: "npm run test:native-manual-session-preflight",
+    id: "run-native-manual-post-signal-check",
+    action: "Run the canonical post-signal native/manual gate refresh before preparing device fixtures.",
+    command: "npm run native-manual-post-signal-check",
     evidence: "docs/test-cases/native-manual-session-preflight-report.json",
     executableNow: nativeManualTargetSignalIntakeAudit.canRepeatBlockedNativeAttempts,
   },
@@ -29188,9 +29190,8 @@ const afterTargetSignalActions: NativeTargetUnblockStep[] = [
 const requiredAfterTargetSignalCommands = [
   "npm run test:native-target-signal",
   "npm run test:native-unblocker",
-  "npm run test:native-readiness",
-  "npm run test:native-manual-handoff",
-  "npm run test:native-manual-session-preflight",
+  "npm run test:native-manual-session-script",
+  "npm run native-manual-post-signal-check",
 ];
 assert.equal(currentWaitAction.id, "wait-for-native-target", "current wait action must remain the blocked wait step");
 assert.equal(

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-10T00:59:54.118Z",
+  "generatedAt": "2026-08-10T01:35:25.864Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-target-signal.ts",
-      "sha256": "8a0e59959fbb887f7262773e02b3d1c4ad06a3f61b47a5ab0653c170b81f5198"
+      "sha256": "7ca3bf80b8491ae7748d5d8e47b7f1ab87e03a5b55211ade4ddca6697d8a4625"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "63c1eda35f9596925ebb978095a6c602be73a2a99a77085c163f93db925805dc"
+      "sha256": "3bb499056bdb222716f20bfd924c2b2e5eef9248dfa7eac0ae60c83da491b507"
     }
   ],
   "passed": true,
@@ -80,7 +80,7 @@
   "nextCommands": [
     "Do not repeat prior blocked native attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
     "Connect a real Android device or move to a host where /dev/kvm exists and emulator -accel-check succeeds.",
-    "Then run npm run test:native-target-signal, npm run test:native-unblocker, and npm run test:native-target-signal again so this signal report mirrors the refreshed unblocker gate."
+    "Then run npm run test:native-target-signal, npm run test:native-unblocker, npm run test:native-target-signal, npm run test:native-manual-session-script, and npm run native-manual-post-signal-check before preparing device fixtures."
   ],
   "unblockSequence": [
     {
@@ -102,6 +102,20 @@
       "action": "Rerun the lightweight target-signal report and continue only when it mirrors the refreshed unblocker gate.",
       "command": "npm run test:native-target-signal",
       "evidence": "docs/test-cases/native-target-signal-report.json",
+      "executableNow": false
+    },
+    {
+      "id": "refresh-native-manual-session-script",
+      "action": "After the refreshed target signal is confirmed, regenerate the phase-gated native/manual session helper.",
+      "command": "npm run test:native-manual-session-script",
+      "evidence": "docs/test-cases/native-manual-device-session.sh",
+      "executableNow": false
+    },
+    {
+      "id": "run-native-manual-post-signal-check",
+      "action": "Run the canonical post-signal native/manual gate refresh before preparing device fixtures.",
+      "command": "npm run native-manual-post-signal-check",
+      "evidence": "docs/test-cases/native-manual-session-preflight-report.json",
       "executableNow": false
     }
   ],
