@@ -179,6 +179,7 @@ const sourceSnapshotPaths = [
   "scripts/verify-native-device-evidence.ts",
   "scripts/native-manual-prompts.ts",
   "docs/test-cases/manual-native-plan.json",
+  "docs/test-cases/manual-native-plan-report.json",
   "docs/test-cases/native-unblocker-report.json",
   "docs/test-cases/native-case-evidence-capture-report.json",
   "docs/test-cases/native-manual-execution-queue-report.json",

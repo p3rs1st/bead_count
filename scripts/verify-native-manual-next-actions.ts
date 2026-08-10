@@ -342,6 +342,7 @@ const sourceSnapshotPaths = [
   "docs/test-cases/native-manual-evidence-gaps-report.json",
   "docs/test-cases/native-manual-execution-queue-report.json",
   "docs/test-cases/native-manual-capture-commands-report.json",
+  "docs/test-cases/manual-native-plan-report.json",
   "docs/test-cases/native-unblocker-report.json",
   "docs/test-cases/native-target-signal-report.json",
   WIRELESS_ADB_TARGET_REPORT,
