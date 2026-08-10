@@ -4,6 +4,9 @@ import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "no
 import path from "node:path";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
+const NATIVE_HOST_CAPABILITY_COMMAND = "npm run test:native-host-capability";
+const NATIVE_HOST_CAPABILITY_REPORT = "docs/test-cases/native-host-capability-report.json";
+
 type SourceSnapshot = {
   file: string;
   sha256: string;
@@ -748,6 +751,8 @@ const nextActionsReport = readJson<{
       recommendedAdbCommand: string;
       recommendedAdbCommandSource: string;
       diagnosticAdbCommand: string;
+      hostCapabilityCommand: string;
+      hostCapabilityReport: string;
       rerunGate: NativeRerunGate;
       unblockSequence: NativeTargetUnblockStep[];
     },
@@ -2801,6 +2806,7 @@ const connectedDeviceQuickStart: ConnectedDeviceQuickStart = {
   title: "Connected-Device Quick Start",
   steps: [
     "Connect a real Android device or stable simulator that can launch the app UI.",
+    `Run \`${NATIVE_HOST_CAPABILITY_COMMAND}\` to refresh host adb/KVM/emulator diagnostics; it writes \`${NATIVE_HOST_CAPABILITY_REPORT}\` and is not completion evidence.`,
     `Run \`${waitForTargetCommand}\` while connecting the target; it is wait evidence only, not completion evidence.`,
     `Run \`${refreshTargetSignalCommand}\` after a target signal appears.`,
     `Run \`${refreshUnblockerCommand}\`; continue only when it reports a native target signal.`,
@@ -2847,6 +2853,8 @@ let report = {
     recommendedAdbCommand: nextActionsReport.recommendedSequence[0].recommendedAdbCommand,
     recommendedAdbCommandSource: nextActionsReport.recommendedSequence[0].recommendedAdbCommandSource,
     diagnosticAdbCommand: nextActionsReport.recommendedSequence[0].diagnosticAdbCommand,
+    hostCapabilityCommand: nextActionsReport.recommendedSequence[0].hostCapabilityCommand,
+    hostCapabilityReport: nextActionsReport.recommendedSequence[0].hostCapabilityReport,
     rerunGate: nextActionsReport.recommendedSequence[0].rerunGate,
     unblockSequence: nextActionsReport.recommendedSequence[0].unblockSequence,
   },
@@ -3319,6 +3327,8 @@ assert(
 assert(
   handoffMarkdown.includes(`Native rerun gate: ${report.rerunGate.status}`) &&
     handoffMarkdown.includes(`Repeat blocked native attempts: ${report.rerunGate.shouldRepeatBlockedNativeAttempts}`) &&
+    handoffMarkdown.includes(NATIVE_HOST_CAPABILITY_COMMAND) &&
+    handoffMarkdown.includes(NATIVE_HOST_CAPABILITY_REPORT) &&
     handoffMarkdown.includes(report.connectedDeviceQuickStart.rerunGuard),
   "native manual handoff markdown must preserve the current native rerun gate",
 );

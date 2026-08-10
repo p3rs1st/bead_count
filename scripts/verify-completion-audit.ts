@@ -6585,6 +6585,8 @@ const nativeManualHandoffReport = JSON.parse(readText("docs/test-cases/native-ma
     recommendedAdbCommand: string;
     recommendedAdbCommandSource: string;
     diagnosticAdbCommand: string;
+    hostCapabilityCommand: string;
+    hostCapabilityReport: string;
     rerunGate: NativeRerunGate;
     unblockSequence: NativeTargetUnblockStep[];
   };
@@ -8138,6 +8140,8 @@ const nativeManualNextActionsReport = JSON.parse(readText("docs/test-cases/nativ
       recommendedAdbCommand: string;
       recommendedAdbCommandSource: string;
       diagnosticAdbCommand: string;
+      hostCapabilityCommand: string;
+      hostCapabilityReport: string;
       rerunGate: NativeRerunGate;
       unblockSequence: NativeTargetUnblockStep[];
     },
@@ -21002,6 +21006,7 @@ assert.deepEqual(
     title: "Connected-Device Quick Start",
     steps: [
       "Connect a real Android device or stable simulator that can launch the app UI.",
+      `Run \`${nativeHostCapabilityCommand}\` to refresh host adb/KVM/emulator diagnostics; it writes \`${nativeHostCapabilityEvidence}\` and is not completion evidence.`,
       `Run \`${nativeTargetWaitCommand}\` while connecting the target; it is wait evidence only, not completion evidence.`,
       "Run `npm run test:native-target-signal` after a target signal appears.",
       "Run `npm run test:native-unblocker`; continue only when it reports a native target signal.",
@@ -21025,6 +21030,8 @@ assert.deepEqual(
 assert(
   nativeManualHandoffReport.connectedDeviceQuickStart.steps.every((step) => nativeManualHandoffMarkdown.includes(step)) &&
     nativeManualHandoffMarkdown.includes(nativeManualHandoffReport.connectedDeviceQuickStart.title) &&
+    nativeManualHandoffMarkdown.includes(nativeHostCapabilityCommand) &&
+    nativeManualHandoffMarkdown.includes(nativeHostCapabilityEvidence) &&
     nativeManualHandoffMarkdown.includes("continue only when it reports a native target signal") &&
     nativeManualHandoffMarkdown.includes("npm run test:native-result-readiness") &&
     nativeManualHandoffMarkdown.includes("npm run test:native-result-apply") &&
@@ -21167,6 +21174,8 @@ assert.deepEqual(
     recommendedAdbCommand: nativeManualNextActionsReport.recommendedSequence[0].recommendedAdbCommand,
     recommendedAdbCommandSource: nativeManualNextActionsReport.recommendedSequence[0].recommendedAdbCommandSource,
     diagnosticAdbCommand: nativeManualNextActionsReport.recommendedSequence[0].diagnosticAdbCommand,
+    hostCapabilityCommand: nativeManualNextActionsReport.recommendedSequence[0].hostCapabilityCommand,
+    hostCapabilityReport: nativeManualNextActionsReport.recommendedSequence[0].hostCapabilityReport,
     rerunGate: nativeManualNextActionsReport.recommendedSequence[0].rerunGate,
     unblockSequence: nativeManualNextActionsReport.recommendedSequence[0].unblockSequence,
   },

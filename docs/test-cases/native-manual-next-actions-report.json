@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-10T11:15:24.373Z",
+  "generatedAt": "2026-08-10T11:32:20.121Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-next-actions.ts",
-      "sha256": "eb55c63f09053c609a0577db82ca70c0180020dbbf20f8adca420dded1048ca7"
+      "sha256": "26ae75cb9c71282c571182ad84d4137dd78cc2988f541a1f8b3d5014fc645c39"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -27,7 +27,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-      "sha256": "268746d55719fd08a32832224bd213755d7872d5721afb9595de1d2223308d1b"
+      "sha256": "b6cd7179b1aea1a281ab4211119645d803067c0df74115f212c2db38135450b7"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -51,19 +51,19 @@
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "d0a7992469e8988c42c59cb90521475c9183b09f2cb293d32ae1ed25d4e8c3cf"
+      "sha256": "fbc03a841edc24f0d4729d26ab5205a462d6f57a23ccb4e777d22d78f161f60b"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "41913dc8bb7992bca543de2d1634e87b033b21028953396f7b1b215609da6bdc"
+      "sha256": "e9af724ebc5bfcf1c8e9f5c8280c234450701ec1eb348f017b0c98347b45216e"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "085a7ebe23d99101907adc8f2345326ff114a1c3301db73ded6ef9531e3280c0"
+      "sha256": "2ddca0e08be083830b2963b2eeb3313e5e1382b22f5eea83d6c2b8cbb6d0401f"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "0943f8bfc4d5473f7277dfbe05a3eff87cb01876bda557fba8624843ad922483"
+      "sha256": "ffc5884c9cc4a7d4386ca442eaff318bc4ee8adbc8ffb717d60759c5c6d57b75"
     }
   ],
   "manualPlanReport": {
@@ -414,6 +414,8 @@
       "recommendedAdbCommand": "adb",
       "recommendedAdbCommandSource": "bootstrapped Android SDK platform-tools PATH",
       "diagnosticAdbCommand": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb",
+      "hostCapabilityCommand": "npm run test:native-host-capability",
+      "hostCapabilityReport": "docs/test-cases/native-host-capability-report.json",
       "rerunGate": {
         "status": "blocked_until_new_native_target_signal",
         "shouldRepeatBlockedNativeAttempts": false,

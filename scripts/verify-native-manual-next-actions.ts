@@ -5,6 +5,9 @@ import path from "node:path";
 import { nativeManualResultEntryCompletionBoundary } from "./nativeManualCompletionBoundary";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
+const NATIVE_HOST_CAPABILITY_COMMAND = "npm run test:native-host-capability";
+const NATIVE_HOST_CAPABILITY_REPORT = "docs/test-cases/native-host-capability-report.json";
+
 type SourceSnapshot = {
   file: string;
   sha256: string;
@@ -1096,6 +1099,8 @@ const recommendedSequence = [
     recommendedAdbCommand: RECOMMENDED_ADB_COMMAND,
     recommendedAdbCommandSource: RECOMMENDED_ADB_COMMAND_SOURCE,
     diagnosticAdbCommand: nativeUnblockerReport.currentEnvironment.recommendedAdbCommand,
+    hostCapabilityCommand: NATIVE_HOST_CAPABILITY_COMMAND,
+    hostCapabilityReport: NATIVE_HOST_CAPABILITY_REPORT,
     rerunGate: nativeUnblockerReport.rerunGate,
     unblockSequence: nativeTargetSignalReport.unblockSequence,
   },
@@ -1152,15 +1157,29 @@ assert.deepEqual(
     recommendedAdbCommand: recommendedSequence[0].recommendedAdbCommand,
     recommendedAdbCommandSource: recommendedSequence[0].recommendedAdbCommandSource,
     diagnosticAdbCommand: recommendedSequence[0].diagnosticAdbCommand,
+    hostCapabilityCommand: recommendedSequence[0].hostCapabilityCommand,
+    hostCapabilityReport: recommendedSequence[0].hostCapabilityReport,
     unblockSequence: recommendedSequence[0].unblockSequence,
   },
   {
     recommendedAdbCommand: RECOMMENDED_ADB_COMMAND,
     recommendedAdbCommandSource: RECOMMENDED_ADB_COMMAND_SOURCE,
     diagnosticAdbCommand: nativeUnblockerReport.currentEnvironment.recommendedAdbCommand,
+    hostCapabilityCommand: NATIVE_HOST_CAPABILITY_COMMAND,
+    hostCapabilityReport: NATIVE_HOST_CAPABILITY_REPORT,
     unblockSequence: nativeTargetSignalReport.unblockSequence,
   },
-  "connect phase must recommend bootstrapped adb while preserving the diagnostic absolute adb command",
+  "connect phase must recommend bootstrapped adb while preserving host diagnostics",
+);
+assert.equal(
+  recommendedSequence[0].hostCapabilityCommand,
+  NATIVE_HOST_CAPABILITY_COMMAND,
+  "connect phase must expose the host capability diagnostic command",
+);
+assert.equal(
+  recommendedSequence[0].hostCapabilityReport,
+  NATIVE_HOST_CAPABILITY_REPORT,
+  "connect phase must expose the host capability diagnostic report",
 );
 assert.equal(
   recommendedSequence[0].unblockSequence[0].id,

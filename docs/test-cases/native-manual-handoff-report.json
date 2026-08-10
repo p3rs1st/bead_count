@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-10T11:15:30.320Z",
+  "generatedAt": "2026-08-10T11:32:26.048Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "bf77d7b8d74f5fa20644a9681da42273ee4f449ee8317b1732e54ba3caf21825"
+      "sha256": "06ab46febb12406e197c14c6766a06a2cf3e1ac30b04699ee808daa85ad15a8c"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -19,7 +19,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "c0985a816ffdb91fd90d887100b311811a63a500ff6765318bcb21df88a8d13d"
+      "sha256": "a03a47db9bc1b83cb88c9a76b8512549d70c53b02b9cbef6adb3d3d41a90dbdf"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -95,7 +95,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "f31e10f10a932756db5181980bfad719dd9fd367fa221ca2d6a2a78dd75246a4"
+      "sha256": "e83984533dbff18024aa5c454730aba98a3fb528a8a41333a06d22f87f3ed528"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -103,7 +103,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "e9370dcbabb1a17980b0455dc22b1939571e9f12014560db543719497886907e"
+      "sha256": "7035ed8c14bda43cc85332f83f3a127b7cb8a8cd313a22ef0e1a213342e250ef"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -111,7 +111,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "c7f0abc77d5768da05c014897c16b94b7d67e1aba374f3aeee41b6b3722583ba"
+      "sha256": "df9d9e3bf86ee3efd302d2abbc68de08f86e33d37807af9e17cdcea708098434"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -244,6 +244,8 @@
     "recommendedAdbCommand": "adb",
     "recommendedAdbCommandSource": "bootstrapped Android SDK platform-tools PATH",
     "diagnosticAdbCommand": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb",
+    "hostCapabilityCommand": "npm run test:native-host-capability",
+    "hostCapabilityReport": "docs/test-cases/native-host-capability-report.json",
     "rerunGate": {
       "status": "blocked_until_new_native_target_signal",
       "shouldRepeatBlockedNativeAttempts": false,
@@ -581,6 +583,7 @@
     "title": "Connected-Device Quick Start",
     "steps": [
       "Connect a real Android device or stable simulator that can launch the app UI.",
+      "Run `npm run test:native-host-capability` to refresh host adb/KVM/emulator diagnostics; it writes `docs/test-cases/native-host-capability-report.json` and is not completion evidence.",
       "Run `NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait` while connecting the target; it is wait evidence only, not completion evidence.",
       "Run `npm run test:native-target-signal` after a target signal appears.",
       "Run `npm run test:native-unblocker`; continue only when it reports a native target signal.",
