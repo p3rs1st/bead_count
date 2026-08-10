@@ -12040,7 +12040,7 @@ assert(
 assertSourceSnapshotsCurrent(
   "native target wait verifier report",
   nativeTargetWaitVerifierReport.sourceSnapshots,
-  ["scripts/verify-native-target-wait.ts", "scripts/wait-native-target-signal.ts"],
+  ["scripts/verify-native-target-wait.ts", "scripts/stableGeneratedReport.ts", "scripts/wait-native-target-signal.ts"],
 );
 assert.equal(nativeTargetWaitVerifierReport.passed, true, "native target wait verifier report must pass");
 assert.equal(

@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
+import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type SourceSnapshot = {
   file: string;
@@ -48,7 +49,7 @@ const SINGLE_PROBE_COMMAND =
   "NATIVE_TARGET_WAIT_ATTEMPTS=1 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=1 NATIVE_TARGET_WAIT_REPORT_PATH=<temp> npm run native-target-wait";
 const RECOMMENDED_WAIT_COMMAND =
   "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait";
-const sourceSnapshotPaths = ["scripts/verify-native-target-wait.ts", WAIT_SCRIPT] as const;
+const sourceSnapshotPaths = ["scripts/verify-native-target-wait.ts", "scripts/stableGeneratedReport.ts", WAIT_SCRIPT] as const;
 
 const sha256File = (relativePath: string) =>
   createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
@@ -132,7 +133,7 @@ try {
     "native target wait nonnumeric interval rejection message changed",
   );
 
-  const report = {
+  let report = {
     generatedAt: new Date().toISOString(),
     sourceSnapshots: buildSourceSnapshots(),
     passed: true,
@@ -184,6 +185,8 @@ try {
     limitation:
       "This verifier exercises the wait helper in single-probe mode only and writes that probe to a temporary report. It does not wait for or create a native target, launch the app, or collect native/manual evidence.",
   };
+
+  report = reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report);
 
   mkdirSync(ARTIFACT_DIR, { recursive: true });
   writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
