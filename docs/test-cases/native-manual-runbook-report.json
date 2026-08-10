@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-10T01:49:46.931Z",
+  "generatedAt": "2026-08-10T02:07:32.056Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
-      "sha256": "6b310195f868ff7f120eaec545e0e5b7694b9e13a543e68938a0dc86574e13ea"
+      "sha256": "19e601c4819e01250491b14bdf89ca7f929475a829c4620586bb5eb1f23b0a23"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -23,7 +23,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "5ec66f1e5ddfceb2b5bf84df67e3896f65667534cdd0d517a1097b13dd9b8562"
+      "sha256": "29361f27422019418082fc6aadca40898aa1931567546bd7fce6347353f5f71d"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -251,7 +251,9 @@
       "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
       "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
       "RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
       "npm run test:native-target-signal",
+      "npm run test:native-unblocker",
       "npm run test:native-manual-session-script",
       "npm run native-manual-post-signal-check",
       "bash docs/test-cases/native-manual-device-session.sh",

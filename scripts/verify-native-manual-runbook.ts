@@ -638,7 +638,9 @@ const requiredCommands = [
   "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
   "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
   "RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh",
+  "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
   "npm run test:native-target-signal",
+  "npm run test:native-unblocker",
   "npm run test:native-manual-session-script",
   "npm run native-manual-post-signal-check",
   "bash docs/test-cases/native-manual-device-session.sh",
@@ -742,6 +744,16 @@ assert(
 );
 const sessionPreflightIndex = runbook.indexOf("npm run test:native-manual-session-preflight");
 assert(sessionPreflightIndex > -1, "runbook must reference the native/manual session preflight command");
+const nativeTargetWaitIndex = runbook.indexOf("NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait");
+assert(nativeTargetWaitIndex > -1, "runbook must reference the bounded native-target wait command");
+const targetSignalRefreshIndex = runbook.indexOf("npm run test:native-target-signal", nativeTargetWaitIndex);
+assert(targetSignalRefreshIndex > -1, "runbook must refresh the target-signal report after the native-target wait helper");
+const nativeUnblockerIndex = runbook.indexOf("npm run test:native-unblocker", targetSignalRefreshIndex);
+assert(nativeUnblockerIndex > -1, "runbook must refresh the full native unblocker after the target-signal report");
+const targetSignalConfirmIndex = runbook.indexOf("npm run test:native-target-signal", nativeUnblockerIndex);
+assert(targetSignalConfirmIndex > -1, "runbook must confirm the target-signal report after the native unblocker refresh");
+const sessionScriptIndex = runbook.indexOf("npm run test:native-manual-session-script", targetSignalConfirmIndex);
+assert(sessionScriptIndex > -1, "runbook must regenerate the session helper after confirming the target signal");
 const postSignalCheckIndex = runbook.indexOf("npm run native-manual-post-signal-check");
 assert(postSignalCheckIndex > -1, "runbook must reference the post-signal native/manual gate refresh command");
 const sessionPrepareIndex = runbook.indexOf(
@@ -751,8 +763,13 @@ const sessionCapturePreflightIndex = runbook.indexOf(
   "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
 );
 assert(
-  postSignalCheckIndex > -1 && postSignalCheckIndex < sessionPrepareIndex,
-  "runbook must place the post-signal gate refresh before the prepare phase",
+  nativeTargetWaitIndex < targetSignalRefreshIndex &&
+    targetSignalRefreshIndex < nativeUnblockerIndex &&
+    nativeUnblockerIndex < targetSignalConfirmIndex &&
+    targetSignalConfirmIndex < sessionScriptIndex &&
+    sessionScriptIndex < postSignalCheckIndex &&
+    postSignalCheckIndex < sessionPrepareIndex,
+  "runbook must place wait, target-signal, unblocker, target-signal confirmation, session helper, and post-signal gate before prepare",
 );
 assert(
   sessionPreflightIndex > sessionPrepareIndex && sessionPreflightIndex < sessionCapturePreflightIndex,
@@ -827,6 +844,10 @@ const requiredLiterals = [
   "waits for Enter so the tester can put the native app on the matching screen before each adb-backed capture",
   "Use the phase-gated session helper when you want one resumable entry point for preparation, capture, and result finalization",
   "The default session helper invocation prints the current plan without running adb commands",
+  "Run the bounded native-target wait helper while connecting the target",
+  "refresh `npm run test:native-target-signal` after a target signal appears",
+  "run `npm run test:native-unblocker`",
+  "rerun `npm run test:native-target-signal` to confirm the refreshed unblocker signal",
   "Run `npm run native-manual-post-signal-check` after regenerating the session helper and before the `prepare` phase",
   "target-signal, unblocker, readiness, handoff, and session preflight gates refresh together before device execution starts",
   "After `prepare` refreshes device evidence, fixture staging, and app launch reports for the selected target",
