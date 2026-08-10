@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { spawnSync } from "node:child_process";
+import { spawn } from "node:child_process";
 
 type SourceSnapshot = {
   file: string;
@@ -38,6 +38,15 @@ type ObjectiveCoverageSpec = {
   objectivePhrases: string[];
   userRequirement: string;
   testTitles: string[];
+};
+
+type CommandResult = {
+  status: number | null;
+  signal: NodeJS.Signals | null;
+  stdout: string;
+  stderr: string;
+  error?: Error;
+  durationMs: number;
 };
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
@@ -192,129 +201,191 @@ const parseJsonReporterOutput = (stdout: string) => {
 
 const appUrl = process.env.APP_URL ?? "http://localhost:8082";
 const command = "npx playwright test --reporter=json";
-const result = spawnSync("npx", ["playwright", "test", "--reporter=json"], {
-  cwd: process.cwd(),
-  encoding: "utf8",
-  timeout: playwrightRunTimeoutMs,
-  env: {
-    ...process.env,
-    APP_URL: appUrl,
-    CI: "1",
-    FORCE_COLOR: "0",
-    NO_COLOR: "1",
-  },
-});
 
-assert.equal(
-  result.status,
-  0,
-  `Playwright Web UI run failed with status ${result.status}, signal ${result.signal ?? "none"}, error ${result.error?.message ?? "none"}:\n${result.stderr}\n${result.stdout}`,
-);
-
-const parsed = parseJsonReporterOutput(result.stdout);
-const specs = (parsed.suites ?? []).flatMap((suite) => collectSpecs(suite));
-const tests: TestSummary[] = [];
-for (const spec of specs) {
-  for (const test of spec.tests ?? []) {
-    const firstResult = test.results?.[0];
-    tests.push({
-      project: test.projectName ?? "unknown",
-      title: spec.title,
-      status: firstResult?.status ?? "unknown",
-      durationMs: firstResult?.duration ?? 0,
-    });
-  }
-}
-
-const expectedTestKeys = expectedProjects.flatMap((project) => expectedTitles.map((title) => `${project}::${title}`)).sort();
-const actualTestKeys = tests.map((test) => `${test.project}::${test.title}`).sort();
-assert.deepEqual(actualTestKeys, expectedTestKeys, "Playwright Web UI run did not execute the expected project/title matrix");
-assert.deepEqual(
-  tests.filter((test) => test.status !== "passed"),
-  [],
-  "Playwright Web UI run has non-passed tests",
-);
-assert(tests.every((test) => test.durationMs > 0), "Playwright Web UI run must record positive test durations");
-
-const passedTestKeys = new Set(tests.map((test) => `${test.project}::${test.title}`));
-const objectiveCoverage = expectedObjectiveCoverage.map((item) => {
-  for (const title of item.testTitles) {
-    assert(
-      expectedTitles.includes(title as (typeof expectedTitles)[number]),
-      `${item.id} references an unknown Web UI test title: ${title}`,
-    );
-  }
-  const expectedObjectiveTestKeys = expectedProjects.flatMap((project) =>
-    item.testTitles.map((title) => `${project}::${title}`),
+const runPlaywrightWithProgress = async (): Promise<CommandResult> => {
+  const startedAt = Date.now();
+  console.log(
+    `Starting Playwright Web UI verification against ${appUrl}; timeout ${Math.round(playwrightRunTimeoutMs / 1000)}s.`,
   );
-  const missingPassedTests = expectedObjectiveTestKeys.filter((key) => !passedTestKeys.has(key));
-  assert.deepEqual(missingPassedTests, [], `${item.id} objective coverage has missing passed tests`);
-  return {
-    ...item,
-    projects: [...expectedProjects],
-    expectedTestCount: expectedObjectiveTestKeys.length,
-    passedTestCount: expectedObjectiveTestKeys.length - missingPassedTests.length,
+
+  return await new Promise((resolve) => {
+    const child = spawn("npx", ["playwright", "test", "--reporter=json"], {
+      cwd: process.cwd(),
+      env: {
+        ...process.env,
+        APP_URL: appUrl,
+        CI: "1",
+        FORCE_COLOR: "0",
+        NO_COLOR: "1",
+      },
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+
+    let stdout = "";
+    let stderr = "";
+    let settled = false;
+
+    const finish = (result: Omit<CommandResult, "stdout" | "stderr" | "durationMs">) => {
+      if (settled) {
+        return;
+      }
+      settled = true;
+      clearInterval(progressTimer);
+      clearTimeout(timeoutTimer);
+      resolve({
+        ...result,
+        stdout,
+        stderr,
+        durationMs: Date.now() - startedAt,
+      });
+    };
+
+    const progressTimer = setInterval(() => {
+      const elapsedSeconds = Math.round((Date.now() - startedAt) / 1000);
+      console.log(`Playwright Web UI verification still running after ${elapsedSeconds}s...`);
+    }, 30_000);
+
+    const timeoutTimer = setTimeout(() => {
+      child.kill("SIGTERM");
+      finish({
+        status: null,
+        signal: "SIGTERM",
+        error: new Error(`Playwright Web UI run timed out after ${playwrightRunTimeoutMs}ms`),
+      });
+    }, playwrightRunTimeoutMs);
+
+    child.stdout.on("data", (chunk: Buffer | string) => {
+      stdout += chunk.toString();
+    });
+    child.stderr.on("data", (chunk: Buffer | string) => {
+      stderr += chunk.toString();
+    });
+    child.on("error", (error) => {
+      finish({ status: null, signal: null, error });
+    });
+    child.on("close", (status, signal) => {
+      finish({ status, signal });
+    });
+  });
+};
+
+const main = async () => {
+  const result = await runPlaywrightWithProgress();
+  console.log(`Playwright Web UI verification finished in ${Math.round(result.durationMs / 1000)}s.`);
+
+  assert.equal(
+    result.status,
+    0,
+    `Playwright Web UI run failed with status ${result.status}, signal ${result.signal ?? "none"}, error ${result.error?.message ?? "none"}:\n${result.stderr}\n${result.stdout}`,
+  );
+
+  const parsed = parseJsonReporterOutput(result.stdout);
+  const specs = (parsed.suites ?? []).flatMap((suite) => collectSpecs(suite));
+  const tests: TestSummary[] = [];
+  for (const spec of specs) {
+    for (const test of spec.tests ?? []) {
+      const firstResult = test.results?.[0];
+      tests.push({
+        project: test.projectName ?? "unknown",
+        title: spec.title,
+        status: firstResult?.status ?? "unknown",
+        durationMs: firstResult?.duration ?? 0,
+      });
+    }
+  }
+
+  const expectedTestKeys = expectedProjects.flatMap((project) => expectedTitles.map((title) => `${project}::${title}`)).sort();
+  const actualTestKeys = tests.map((test) => `${test.project}::${test.title}`).sort();
+  assert.deepEqual(actualTestKeys, expectedTestKeys, "Playwright Web UI run did not execute the expected project/title matrix");
+  assert.deepEqual(
+    tests.filter((test) => test.status !== "passed"),
+    [],
+    "Playwright Web UI run has non-passed tests",
+  );
+  assert(tests.every((test) => test.durationMs > 0), "Playwright Web UI run must record positive test durations");
+
+  const passedTestKeys = new Set(tests.map((test) => `${test.project}::${test.title}`));
+  const objectiveCoverage = expectedObjectiveCoverage.map((item) => {
+    for (const title of item.testTitles) {
+      assert(
+        expectedTitles.includes(title as (typeof expectedTitles)[number]),
+        `${item.id} references an unknown Web UI test title: ${title}`,
+      );
+    }
+    const expectedObjectiveTestKeys = expectedProjects.flatMap((project) =>
+      item.testTitles.map((title) => `${project}::${title}`),
+    );
+    const missingPassedTests = expectedObjectiveTestKeys.filter((key) => !passedTestKeys.has(key));
+    assert.deepEqual(missingPassedTests, [], `${item.id} objective coverage has missing passed tests`);
+    return {
+      ...item,
+      projects: [...expectedProjects],
+      expectedTestCount: expectedObjectiveTestKeys.length,
+      passedTestCount: expectedObjectiveTestKeys.length - missingPassedTests.length,
+      status: "passed" as const,
+    };
+  });
+  const coveredTitles = new Set(objectiveCoverage.flatMap((item) => item.testTitles));
+  assert.deepEqual(
+    [...expectedTitles].filter((title) => !coveredTitles.has(title)),
+    [],
+    "Every expected Web UI test title must map to at least one objective coverage row",
+  );
+  const objectiveCoverageSummary = {
+    rowCount: objectiveCoverage.length,
+    objectivePhraseCount: new Set(objectiveCoverage.flatMap((item) => item.objectivePhrases)).size,
+    coveredTitleCount: coveredTitles.size,
+    expectedTitleCount: expectedTitles.length,
+    expectedProjectCount: expectedProjects.length,
+    expectedTestCount: expectedTestKeys.length,
+    passedTestCount: tests.length,
     status: "passed" as const,
+    limitation:
+      "This Web objective coverage matrix maps passed desktop/mobile Playwright tests to user requirements. It does not replace native picker, share-sheet, gesture, responsiveness, or real-device visual-review evidence.",
   };
-});
-const coveredTitles = new Set(objectiveCoverage.flatMap((item) => item.testTitles));
-assert.deepEqual(
-  [...expectedTitles].filter((title) => !coveredTitles.has(title)),
-  [],
-  "Every expected Web UI test title must map to at least one objective coverage row",
-);
-const objectiveCoverageSummary = {
-  rowCount: objectiveCoverage.length,
-  objectivePhraseCount: new Set(objectiveCoverage.flatMap((item) => item.objectivePhrases)).size,
-  coveredTitleCount: coveredTitles.size,
-  expectedTitleCount: expectedTitles.length,
-  expectedProjectCount: expectedProjects.length,
-  expectedTestCount: expectedTestKeys.length,
-  passedTestCount: tests.length,
-  status: "passed" as const,
-  limitation:
-    "This Web objective coverage matrix maps passed desktop/mobile Playwright tests to user requirements. It does not replace native picker, share-sheet, gesture, responsiveness, or real-device visual-review evidence.",
-};
-const consoleDiagnosticsGate = {
-  source: "tests/web-ui.spec.ts auto fixture",
-  checkedMessageTypes: ["console.error", "console.warning", "pageerror"],
-  expectedProjects: [...expectedProjects],
-  expectedTitleCount: expectedTitles.length,
-  expectedProjectCount: expectedProjects.length,
-  expectedTestCount: expectedTestKeys.length,
-  passedTestCount: tests.length,
-  status: "passed" as const,
-  assertion:
-    "Every Web UI Playwright test automatically fails on browser console errors, console warnings, or page errors.",
-};
-assert.equal(
-  consoleDiagnosticsGate.passedTestCount,
-  consoleDiagnosticsGate.expectedTestCount,
-  "Console diagnostics gate must cover every expected Web UI test execution",
-);
+  const consoleDiagnosticsGate = {
+    source: "tests/web-ui.spec.ts auto fixture",
+    checkedMessageTypes: ["console.error", "console.warning", "pageerror"],
+    expectedProjects: [...expectedProjects],
+    expectedTitleCount: expectedTitles.length,
+    expectedProjectCount: expectedProjects.length,
+    expectedTestCount: expectedTestKeys.length,
+    passedTestCount: tests.length,
+    status: "passed" as const,
+    assertion:
+      "Every Web UI Playwright test automatically fails on browser console errors, console warnings, or page errors.",
+  };
+  assert.equal(
+    consoleDiagnosticsGate.passedTestCount,
+    consoleDiagnosticsGate.expectedTestCount,
+    "Console diagnostics gate must cover every expected Web UI test execution",
+  );
 
-const report = {
-  generatedAt: new Date().toISOString(),
-  sourceSnapshots: buildSourceSnapshots(),
-  command,
-  timeoutMs: playwrightRunTimeoutMs,
-  appUrl,
-  passed: true,
-  projectCount: expectedProjects.length,
-  titleCount: expectedTitles.length,
-  testCount: tests.length,
-  expectedProjects,
-  expectedTitles,
-  tests,
-  objectiveCoverageSummary,
-  objectiveCoverage,
-  consoleDiagnosticsGate,
-  stdoutTail: result.stdout.trim().split(/\r?\n/).slice(-12),
-  stderrTail: result.stderr.trim().split(/\r?\n/).filter(Boolean).slice(-12),
-  limitation:
-    "This report is a fresh Playwright Web UI execution against APP_URL. It does not execute native picker, share-sheet, gesture, or real-device visual review cases.",
+  const report = {
+    generatedAt: new Date().toISOString(),
+    sourceSnapshots: buildSourceSnapshots(),
+    command,
+    timeoutMs: playwrightRunTimeoutMs,
+    appUrl,
+    passed: true,
+    projectCount: expectedProjects.length,
+    titleCount: expectedTitles.length,
+    testCount: tests.length,
+    expectedProjects,
+    expectedTitles,
+    tests,
+    objectiveCoverageSummary,
+    objectiveCoverage,
+    consoleDiagnosticsGate,
+    stdoutTail: result.stdout.trim().split(/\r?\n/).slice(-12),
+    stderrTail: result.stderr.trim().split(/\r?\n/).filter(Boolean).slice(-12),
+    limitation:
+      "This report is a fresh Playwright Web UI execution against APP_URL. It does not execute native picker, share-sheet, gesture, or real-device visual review cases.",
+  };
+
+  mkdirSync(ARTIFACT_DIR, { recursive: true });
+  writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+  console.log(`Web UI run verification passed: ${tests.length} tests across ${expectedProjects.length} projects.`);
 };
 
-mkdirSync(ARTIFACT_DIR, { recursive: true });
-writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
-console.log(`Web UI run verification passed: ${tests.length} tests across ${expectedProjects.length} projects.`);
+void main();
