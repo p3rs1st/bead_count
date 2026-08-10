@@ -421,7 +421,9 @@ const steps: Step[] = [
     command: "npm run test:manual-plan",
     purpose: "Validate manual/native plan and current blocked or passed result evidence before dependent capture reports snapshot it.",
     requiredArtifacts: [
+      "docs/test-cases/manual-native-plan.json",
       "docs/test-cases/manual-native-plan-report.json",
+      "docs/test-cases/manual-native-results.template.json",
       "docs/test-cases/manual-native-results.json",
     ],
   },
@@ -465,7 +467,9 @@ const steps: Step[] = [
     purpose:
       "Refresh the manual/native plan report after the generated draft rewrites the template, draft, and completed-candidate skeleton inputs.",
     requiredArtifacts: [
+      "docs/test-cases/manual-native-plan.json",
       "docs/test-cases/manual-native-plan-report.json",
+      "docs/test-cases/manual-native-results.template.json",
       "docs/test-cases/manual-native-results.json",
     ],
   },

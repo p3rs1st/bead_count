@@ -9082,6 +9082,28 @@ for (const step of localAuditReport.steps) {
     assertArtifactReadyOrGeneratedByCompletionAudit(artifact, `${step.id} local audit required artifact`);
   }
 }
+const assertLocalAuditStepRequiresArtifacts = (stepId: string, artifacts: string[]) => {
+  const step = localAuditReport.steps.find((candidate) => candidate.id === stepId);
+  assert(step, `local audit must include ${stepId}`);
+  for (const artifact of artifacts) {
+    assert(
+      step.requiredArtifacts.includes(artifact),
+      `${stepId} local audit step must require native/manual source artifact: ${artifact}`,
+    );
+  }
+};
+assertLocalAuditStepRequiresArtifacts("manual-plan", [
+  "docs/test-cases/manual-native-plan.json",
+  "docs/test-cases/manual-native-plan-report.json",
+  "docs/test-cases/manual-native-results.template.json",
+  "docs/test-cases/manual-native-results.json",
+]);
+assertLocalAuditStepRequiresArtifacts("manual-plan-post-draft", [
+  "docs/test-cases/manual-native-plan.json",
+  "docs/test-cases/manual-native-plan-report.json",
+  "docs/test-cases/manual-native-results.template.json",
+  "docs/test-cases/manual-native-results.json",
+]);
 assert(
   /reuses the existing Android emulator probe report/.test(localAuditReport.limitation) &&
     /does not replace Web Playwright reruns, native\/manual execution, or the final completion audit/.test(
