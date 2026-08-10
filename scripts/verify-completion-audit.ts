@@ -2053,7 +2053,6 @@ const expectedReadmeEntrypointSourceSnapshotFiles = [
   "scripts/stableGeneratedReport.ts",
   "README.md",
   "package.json",
-  "docs/test-cases/completion-audit-report.json",
 ] as const;
 const expectedQaToolingSourceSnapshotFiles = [
   "scripts/verify-qa-tooling.ts",

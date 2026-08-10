@@ -27,7 +27,6 @@ const sourceSnapshotPaths = [
   "scripts/stableGeneratedReport.ts",
   README_PATH,
   "package.json",
-  COMPLETION_AUDIT_PATH,
 ] as const;
 
 const readText = (relativePath: string) => readFileSync(path.join(process.cwd(), relativePath), "utf8");
