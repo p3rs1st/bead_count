@@ -30503,6 +30503,8 @@ let report = {
   completionAchieved: blockerCount === 0,
   rerunGate: completionRerunGate,
   blockerCount,
+  sourceSnapshotMismatches: evidenceIntegrityGuardrailAudit.sourceSnapshots.mismatches,
+  completionClaimMismatches: evidenceIntegrityGuardrailAudit.completionClaims.mismatchCount,
   nextRequiredGate: finalCompletionDecisionAudit.nextRequiredGate,
   currentNativeTargetSignalStatus,
   guardedNativeSessionCommand,
@@ -31096,6 +31098,16 @@ assert.equal(
   report.verifiedArtifacts.localAuditRequiredArtifacts.length,
   report.localAuditSteps,
   "completion audit report must export every local audit step required artifact list",
+);
+assert.equal(
+  report.sourceSnapshotMismatches,
+  evidenceIntegrityGuardrailAudit.sourceSnapshots.mismatches,
+  "completion audit report top-level source snapshot mismatch count must mirror the guardrail audit",
+);
+assert.equal(
+  report.completionClaimMismatches,
+  evidenceIntegrityGuardrailAudit.completionClaims.mismatchCount,
+  "completion audit report top-level completion claim mismatch count must mirror the guardrail audit",
 );
 assert.deepEqual(
   report.nextRequiredGate,
