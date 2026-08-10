@@ -1200,7 +1200,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await expect(operationNotice(page)).toContainText("导出只生成文件，不会修改库存、图纸或账号数据，完成或失败都会提示。");
   await expect(page.getByLabel("正在处理：生成库存表")).toBeVisible();
   await expect(page.getByLabel("正在处理：生成库存表")).toHaveAttribute("role", "progressbar");
-  await expect(page.getByText("主账号 · 完成后会提示结果，期间请留在当前页面。")).toBeVisible();
+  await expect(page.getByText("主账号 · 完成或失败都会提示结果，期间请留在当前页面。")).toBeVisible();
   await expect(inventoryExportButton).toHaveAttribute("aria-disabled", "true");
   await expect(inventoryExportButton).toHaveAttribute("aria-label", "导出当前账号库存 Excel，导出中");
   await expect(inventoryExportButton).toContainText("导出中");
@@ -1235,7 +1235,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await expect(page.getByLabel("正在处理：打包备份")).toHaveAttribute("role", "progressbar");
   await expect(page.getByLabel("正在处理：打包图纸 0/1")).toBeVisible();
   await expect(page.getByLabel("正在处理：打包图纸 1/1")).toBeVisible();
-  await expect(page.getByText("主账号 · 完成后会提示结果，期间请留在当前页面。")).toBeVisible();
+  await expect(page.getByText("主账号 · 完成或失败都会提示结果，期间请留在当前页面。")).toBeVisible();
   await expect(backupExportButton).toHaveAttribute("aria-disabled", "true");
   await expect(backupExportButton).toHaveAttribute("aria-label", "导出当前账号完整数据备份，导出中");
   await expect(backupExportButton).toContainText("导出中");
@@ -4121,7 +4121,7 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByLabel("正在处理：保存库存")).toBeVisible();
   await expect(page.getByLabel("正在处理：保存库存")).toHaveAttribute("role", "progressbar");
   await expect(page.getByLabel("处理进度指示器")).toBeVisible();
-  await expect(page.getByText("主账号 · 完成后会提示结果，期间请留在当前页面。")).toBeVisible();
+  await expect(page.getByText("主账号 · 完成或失败都会提示结果，期间请留在当前页面。")).toBeVisible();
   await expect(page.getByLabel("应用单色库存")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("textbox", { name: "单色 MARD 色号" })).not.toBeEditable();
   await expect(page.getByRole("textbox", { name: "单色增删数量" })).not.toBeEditable();
@@ -4377,6 +4377,7 @@ test("busy states disable long-action controls before file selection completes",
         "busy live region is exposed as a progressbar",
         "busy live region includes a visible progress indicator",
         "busy live region explains completion feedback",
+        "busy live region explains failure feedback",
         "busy live region names the active account and asks the user to stay on the current page",
         "single inventory save disables edit controls while local persistence is pending",
         "single inventory code input is disabled during inventory save",
@@ -5250,7 +5251,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(operationNotice(page)).toContainText("导出只生成文件，不会修改库存、图纸或账号数据，完成或失败都会提示。");
   await expect(page.getByLabel("正在处理：生成图纸表")).toBeVisible();
   await expect(page.getByLabel("正在处理：生成图纸表")).toHaveAttribute("role", "progressbar");
-  await expect(page.getByText("图纸账号 · 完成后会提示结果，期间请留在当前页面。")).toBeVisible();
+  await expect(page.getByText("图纸账号 · 完成或失败都会提示结果，期间请留在当前页面。")).toBeVisible();
   const busyPatternExportButton = page.getByLabel(/^库存充足图纸 导出/);
   await expect(busyPatternExportButton).toHaveAttribute("aria-disabled", "true");
   await expect(busyPatternExportButton).toHaveAttribute("aria-label", "库存充足图纸 导出，处理中");

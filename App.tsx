@@ -1978,7 +1978,7 @@ function AppContent() {
   const noticeCloseActionText = isBusy ? '处理中' : '关闭';
   const noticeCloseAccessibilityLabel = isBusy ? '关闭操作通知，处理中' : '关闭操作通知';
   const noticeCloseAccessibilityHint = isBusy
-    ? '当前操作还在处理中，关闭通知不会取消操作；完成后会提示结果。'
+    ? '当前操作还在处理中，关闭通知不会取消操作；完成或失败都会提示结果。'
     : '只会关闭当前提示，不会修改库存、图纸或账号数据。';
   const isActionBusy = () => Boolean(busyRef.current || busy);
   const resetPatternDetailWindow = () => {
@@ -2172,7 +2172,7 @@ function AppContent() {
   const activeDeductedPatternCount = activePatternSummary.deducted;
   const activeAccountName = activeAccount?.name ?? '未选择账号';
   const busyStatusText = busy ? `正在处理：${busy}` : '';
-  const busyCompletionHintText = busy ? `${activeAccountName} · 完成后会提示结果，期间请留在当前页面。` : '';
+  const busyCompletionHintText = busy ? `${activeAccountName} · 完成或失败都会提示结果，期间请留在当前页面。` : '';
   const busyProgressAccessibilityLabel = busyStatusText;
   const headerSummaryPrimary = `${activeAccount?.name ?? '未选择账号'} · ${activeData.inventory.length} 色 · ${totalBeads} 个`;
   const headerSummaryDetail = `图纸 ${activeData.patterns.length} 张 / ${activePatternBeadTotal} 个 · 可开工 ${activeReadyPatternCount} 张 / 需补货 ${activeShortagePatternCount} 张 / 已扣减 ${activeDeductedPatternCount} 张`;

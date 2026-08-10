@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-10T20:26:38.217Z",
+  "generatedAt": "2026-08-10T21:00:05.486Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "f554a1b2d1e6da5529d06a7fbc29a9c0dddb4b9aafa993e1dc0af114d1dec527"
+      "sha256": "9d75c03558fc3a71e1648d876d995838055e93761404659d1fa4a38ccd75e767"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "ab322021e10d22a2728adff9e24461f26ab9cc8a80bc4c8d7c7bbfbef31f12dd"
+      "sha256": "80aacbfde17e6a8388b54ca4c9d17724890eb41439df7acdc631270fc677bd3d"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "0c2fdeecdf4b01d4d04e57692ce1dd3f306221361e29d419e1dad09b6732fa0c"
+      "sha256": "d7c366e78be2252966e3f0f4bd26faceff3ec049bd8124031a76417018706abe"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -55,7 +55,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions.png",
       "project": "desktop",
       "view": "direct-actions",
-      "bytes": 35357,
+      "bytes": 35352,
       "width": 1280,
       "height": 900
     },
@@ -71,7 +71,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 34332,
+      "bytes": 34334,
       "width": 1280,
       "height": 900
     },
@@ -183,7 +183,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 449928,
+      "bytes": 452642,
       "width": 1081,
       "height": 1999
     },
@@ -311,7 +311,7 @@
       "file": "docs/test-cases/ui/desktop-busy-interactions-report.json",
       "project": "desktop",
       "kind": "busy-interactions-report",
-      "checkedCount": 95,
+      "checkedCount": 96,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -461,7 +461,7 @@
       "file": "docs/test-cases/ui/mobile-busy-interactions-report.json",
       "project": "mobile",
       "kind": "busy-interactions-report",
-      "checkedCount": 95,
+      "checkedCount": 96,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -1239,6 +1239,7 @@
           "busy live region is exposed as a progressbar",
           "busy live region includes a visible progress indicator",
           "busy live region explains completion feedback",
+          "busy live region explains failure feedback",
           "busy live region names the active account and asks the user to stay on the current page",
           "single inventory save disables edit controls while local persistence is pending",
           "single inventory code input is disabled during inventory save",

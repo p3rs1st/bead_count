@@ -9,34 +9,9 @@ Tester: TODO
 Executed at: TODO ISO timestamp, for example 2026-07-30T10:15:00+08:00
 Environment: TODO Android device or stable emulator model, Android OS version, SDK level, adb serial, and app package com.anonymous.bead_count
 App build/source revision: TODO APK variant or source commit used for this native/manual run
-App source fingerprint: 7bab199407db9de7bab8ff9d5f64331f860f9dbeb16add88a43ee1bddc26cf8b (current value from docs/test-cases/manual-native-plan-report.json; verify before execution)
+App source fingerprint: 3b3bc69eee9f4a4f163aec0e400f4d0758d3807e2c359a589fba1a70caaeae78 (current value from docs/test-cases/manual-native-plan-report.json; verify before execution)
 App source fingerprint files: App.tsx, app.json, package.json, package-lock.json, tsconfig.json, src/lib/files.ts, src/lib/inventory.ts, src/lib/palette.ts, src/lib/patternRecognition.ts, src/lib/storage.ts, src/lib/types.ts (current file list from docs/test-cases/manual-native-plan-report.json; verify before execution)
 Evidence reviewed: TODO summary of the screenshots, UI hierarchy XML, status files, videos, gfxinfo, and logs used for this result
-
-Representative capture command:
-- CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence
-
-All capture commands for this case:
-- CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence
-- CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence
-
-Expected capture artifacts by label:
-- picker:
-  - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker.png
-  - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-screenshot-status.txt
-  - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt
-  - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-focus.txt
-  - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-activity-top.txt
-  - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui.xml
-  - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui-hierarchy-status.txt
-- result:
-  - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result.png
-  - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-screenshot-status.txt
-  - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt
-  - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-focus.txt
-  - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-activity-top.txt
-  - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui.xml
-  - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui-hierarchy-status.txt
 
 Reviewed evidence files:
 - TODO: replace each checklist item below with `- <path>` after reviewing the file; readiness only accepts non-TODO reviewed evidence paths.
@@ -61,14 +36,6 @@ Reviewed evidence files:
 - TODO: review docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui.xml
 - TODO: review docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui-hierarchy-status.txt
 - TODO: review docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt
-
-Completion blockers covered when passed:
-- 方便使用：常用流程可快捷完成且状态清晰
-- 导入拼豆图纸并自动识别数量
-- 多次测试并保证功能正确性
-- 测试所有功能
-- 测试所有 UI
-- 测试用例尽可能覆盖
 
 Result entry guidance:
 - Notes template: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt
@@ -114,6 +81,43 @@ Result entry guidance:
   - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-activity-top.txt
   - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui.xml
   - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui-hierarchy-status.txt
+  - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result.png
+  - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt
+  - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-focus.txt
+  - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-activity-top.txt
+  - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui.xml
+  - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui-hierarchy-status.txt
+- Do not mark this case passed from the base device evidence report alone.
+
+Completion blockers covered when passed:
+- 方便使用：常用流程可快捷完成且状态清晰
+- 导入拼豆图纸并自动识别数量
+- 多次测试并保证功能正确性
+- 测试所有功能
+- 测试所有 UI
+- 测试用例尽可能覆盖
+
+Representative capture command:
+- CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence
+
+All capture commands for this case:
+- CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence
+- CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence
+
+Next capture command:
+- CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence
+
+Expected capture artifacts by label:
+- picker:
+  - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker.png
+  - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt
+  - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-focus.txt
+  - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-activity-top.txt
+  - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui.xml
+  - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui-hierarchy-status.txt
+- result:
   - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result.png
   - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-screenshot-status.txt
   - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt

@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-10T13:17:40.653Z",
+  "generatedAt": "2026-08-10T20:43:33.953Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "03f8eb4cb40bb5493b853ce721cf8359985c2beed92ea94e72d2090f1c2a695d"
+      "sha256": "b942cb93d82e56668c449a754f5b0264f0c0000a239199dd2960cdb19fad195d"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "ab322021e10d22a2728adff9e24461f26ab9cc8a80bc4c8d7c7bbfbef31f12dd"
+      "sha256": "80aacbfde17e6a8388b54ca4c9d17724890eb41439df7acdc631270fc677bd3d"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,15 +24,15 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "0c2fdeecdf4b01d4d04e57692ce1dd3f306221361e29d419e1dad09b6732fa0c"
+      "sha256": "d7c366e78be2252966e3f0f4bd26faceff3ec049bd8124031a76417018706abe"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1529,
+    "sourceCheckCount": 1530,
     "reportReferenceCount": 104,
-    "checkedItemCount": 507
+    "checkedItemCount": 508
   },
   "contracts": [
     {
@@ -61,7 +61,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 294,
+      "sourceCheckCount": 295,
       "reportEvidence": [
         {
           "reports": [
@@ -73,6 +73,7 @@
             "busy live region is exposed as a progressbar",
             "busy live region includes a visible progress indicator",
             "busy live region explains completion feedback",
+            "busy live region explains failure feedback",
             "busy live region names the active account and asks the user to stay on the current page",
             "bottom tabs are disabled while a long action is pending",
             "pattern tab is disabled while a long action is pending",
