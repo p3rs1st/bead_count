@@ -1542,6 +1542,15 @@ const expectedCoreSourceSnapshotFiles = [
   "src/lib/patternRecognition.ts",
   "src/lib/palette.ts",
   "src/lib/types.ts",
+  "docs/test-cases/patterns/generated-grid-pattern.jpg",
+  "docs/test-cases/patterns/generated-variable-cell-grid-pattern.jpg",
+  "docs/test-cases/patterns/generated-single-color-grid-pattern.jpg",
+  "docs/test-cases/patterns/generated-false-tiny-grid-bounds-pattern.jpg",
+  "docs/test-cases/patterns/generated-two-color-legend-pattern.jpg",
+  "docs/test-cases/patterns/generated-extended-prefix-legend-pattern.jpg",
+  "docs/test-cases/patterns/generated-legend-priority-pattern.jpg",
+  "docs/test-cases/patterns/generated-incomplete-legend-pattern.jpg",
+  "docs/test-cases/patterns/generated-zero-count-legend-pattern.jpg",
 ] as const;
 const expectedRecognitionResponsivenessSourceSnapshotFiles = [
   "scripts/verify-recognition-responsiveness.ts",
@@ -5004,6 +5013,7 @@ const coreReport = JSON.parse(readText("docs/test-cases/core-report.json")) as {
     generatedGridPattern: string;
     generatedVariableCellGridPattern: string;
     generatedSingleColorGridPattern: string;
+    generatedFalseTinyGridBoundsPattern: string;
     generatedTwoColorLegendPattern: string;
     generatedExtendedPrefixLegendPattern: string;
     generatedLegendPriorityPattern: string;
@@ -9356,6 +9366,11 @@ assert.equal(
   "core generated single-color grid artifact path changed unexpectedly",
 );
 assert.equal(
+  coreReport.artifacts.generatedFalseTinyGridBoundsPattern,
+  "docs/test-cases/patterns/generated-false-tiny-grid-bounds-pattern.jpg",
+  "core generated false-tiny-grid-bounds artifact path changed unexpectedly",
+);
+assert.equal(
   coreReport.artifacts.generatedTwoColorLegendPattern,
   "docs/test-cases/patterns/generated-two-color-legend-pattern.jpg",
   "core generated two-color legend artifact path changed unexpectedly",
@@ -9383,6 +9398,7 @@ assert.equal(
 assert(fileExists(coreReport.artifacts.generatedGridPattern), "core generated grid artifact is missing");
 assert(fileExists(coreReport.artifacts.generatedVariableCellGridPattern), "core generated variable-cell grid artifact is missing");
 assert(fileExists(coreReport.artifacts.generatedSingleColorGridPattern), "core generated single-color grid artifact is missing");
+assert(fileExists(coreReport.artifacts.generatedFalseTinyGridBoundsPattern), "core generated false-tiny-grid-bounds artifact is missing");
 assert(fileExists(coreReport.artifacts.generatedTwoColorLegendPattern), "core generated two-color legend artifact is missing");
 assert(fileExists(coreReport.artifacts.generatedExtendedPrefixLegendPattern), "core generated extended-prefix legend artifact is missing");
 assert(fileExists(coreReport.artifacts.generatedLegendPriorityPattern), "core generated legend artifact is missing");
