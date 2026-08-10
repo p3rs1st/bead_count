@@ -3974,12 +3974,12 @@ const expectedAccessibilityStateEvidence = [
   {
     id: "inventory-filter-labels",
     requirement: "inventory filter controls expose natural action labels without repeated wording",
-    sourceCheckCount: 23,
+    sourceCheckCount: 24,
   },
   {
     id: "pattern-filter-labels",
     requirement: "pattern filter controls expose natural action labels without repeated wording",
-    sourceCheckCount: 25,
+    sourceCheckCount: 26,
   },
   {
     id: "query-result-live-region",
@@ -4710,7 +4710,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "inventory-feedback",
-    sourceCheckCount: 213,
+    sourceCheckCount: 216,
     reportEvidenceCount: 2,
     reportCount: 4,
     checkedItemCount: 61,

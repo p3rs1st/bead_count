@@ -2309,6 +2309,7 @@ function AppContent() {
   const collapseInventoryAccessibilityLabel = `收起库存列表，当前显示 ${visibleInventory.length} 色，收起到 ${inventoryListInitialVisibleCount} 色`;
   const showMoreInventoryAccessibilityHint = '只展开当前库存列表显示范围，不会修改库存数量。';
   const collapseInventoryAccessibilityHint = '只收起当前库存列表显示范围，不会修改库存数量。';
+  const inventoryFilterAccessibilityHint = (hint: string) => isBusy ? `${hint}当前正在处理操作，完成前不能切换库存筛选。` : hint;
   const showMoreInventoryBusyAccessibilityLabel = isBusy ? `${showMoreInventoryAccessibilityLabel}，处理中` : showMoreInventoryAccessibilityLabel;
   const collapseInventoryBusyAccessibilityLabel = isBusy ? `${collapseInventoryAccessibilityLabel}，处理中` : collapseInventoryAccessibilityLabel;
   const activeInventoryFilterLabel = INVENTORY_FILTERS.find((filter) => filter.key === inventoryFilter)?.label ?? '全部';
@@ -2527,6 +2528,7 @@ function AppContent() {
   const collapsePatternsAccessibilityLabel = `收起图纸列表，当前显示 ${visiblePatterns.length} 张，收起到 ${patternListInitialVisibleCount} 张`;
   const showMorePatternsAccessibilityHint = '只展开当前图纸列表显示范围，不会修改图纸或库存。';
   const collapsePatternsAccessibilityHint = '只收起当前图纸列表显示范围，不会修改图纸或库存。';
+  const patternFilterAccessibilityHint = (hint: string) => isBusy ? `${hint}当前正在处理操作，完成前不能切换图纸筛选。` : hint;
   const showMorePatternsBusyAccessibilityLabel = isBusy ? `${showMorePatternsAccessibilityLabel}，处理中` : showMorePatternsAccessibilityLabel;
   const collapsePatternsBusyAccessibilityLabel = isBusy ? `${collapsePatternsAccessibilityLabel}，处理中` : collapsePatternsAccessibilityLabel;
   const filteredPatternCombinedShortage = useMemo(() => {
@@ -5729,7 +5731,7 @@ function AppContent() {
                       disabled={isBusy}
                       accessibilityRole="button"
                       accessibilityLabel={filter.accessibilityLabel}
-                      accessibilityHint={filter.accessibilityHint}
+                      accessibilityHint={inventoryFilterAccessibilityHint(filter.accessibilityHint)}
                       accessibilityState={{ selected, disabled: isBusy, busy: isBusy }}
                       onPress={() => switchInventoryFilter(filter.key)}
                     >
@@ -6097,7 +6099,7 @@ function AppContent() {
                       disabled={isBusy}
                       accessibilityRole="button"
                       accessibilityLabel={filter.accessibilityLabel}
-                      accessibilityHint={filter.accessibilityHint}
+                      accessibilityHint={patternFilterAccessibilityHint(filter.accessibilityHint)}
                       accessibilityState={{ selected, disabled: isBusy, busy: isBusy }}
                       onPress={() => switchPatternFilter(filter.key)}
                     >

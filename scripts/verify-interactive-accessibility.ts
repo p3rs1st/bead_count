@@ -513,6 +513,15 @@ assert(
   appSource.includes('horizontal\n                keyboardShouldPersistTaps="handled"\n                showsHorizontalScrollIndicator={false}\n                contentContainerStyle={styles.collectionChips}\n                accessibilityLabel="图纸筛选"'),
   "pattern filters must keep tap handling while the keyboard is open",
 );
+assert(
+  [
+    "const inventoryFilterAccessibilityHint = (hint: string) => isBusy ? `${hint}当前正在处理操作，完成前不能切换库存筛选。` : hint;",
+    "accessibilityHint={inventoryFilterAccessibilityHint(filter.accessibilityHint)}",
+    "const patternFilterAccessibilityHint = (hint: string) => isBusy ? `${hint}当前正在处理操作，完成前不能切换图纸筛选。` : hint;",
+    "accessibilityHint={patternFilterAccessibilityHint(filter.accessibilityHint)}",
+  ].every((snippet) => appSource.includes(snippet)),
+  "busy filter controls must explain why filtering is unavailable",
+);
 assert.deepEqual(issues, [], "interactive accessibility issues were found");
 
 const keyboardTapPersistence: KeyboardTapPersistence = {
