@@ -9404,6 +9404,23 @@ assert(fileExists(coreReport.artifacts.generatedExtendedPrefixLegendPattern), "c
 assert(fileExists(coreReport.artifacts.generatedLegendPriorityPattern), "core generated legend artifact is missing");
 assert(fileExists(coreReport.artifacts.generatedIncompleteLegendPattern), "core generated incomplete legend artifact is missing");
 assert(fileExists(coreReport.artifacts.generatedZeroCountLegendPattern), "core generated zero-count legend artifact is missing");
+const coreGeneratedPatternArtifactPaths = [
+  coreReport.artifacts.generatedGridPattern,
+  coreReport.artifacts.generatedVariableCellGridPattern,
+  coreReport.artifacts.generatedSingleColorGridPattern,
+  coreReport.artifacts.generatedFalseTinyGridBoundsPattern,
+  coreReport.artifacts.generatedTwoColorLegendPattern,
+  coreReport.artifacts.generatedExtendedPrefixLegendPattern,
+  coreReport.artifacts.generatedLegendPriorityPattern,
+  coreReport.artifacts.generatedIncompleteLegendPattern,
+  coreReport.artifacts.generatedZeroCountLegendPattern,
+] as const;
+const localAuditCoreStep = localAuditReport.steps.find((step) => step.id === "core");
+assert(localAuditCoreStep, "local audit must include core verification");
+assert(
+  coreGeneratedPatternArtifactPaths.every((artifact) => localAuditCoreStep.requiredArtifacts.includes(artifact)),
+  "local audit core step must require every generated pattern artifact published by the core report",
+);
 assert.equal(coreReport.inventoryResults.acceptedDeltaCount, 3, "core inventory accepted delta count changed unexpectedly");
 assert.equal(coreReport.inventoryResults.ignoredInvalidDelta, true, "core inventory invalid-delta behavior changed unexpectedly");
 assert.equal(coreReport.inventoryResults.rejectedFractionalDelta, true, "core inventory fractional-delta behavior changed unexpectedly");
