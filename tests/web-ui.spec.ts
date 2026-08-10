@@ -78,6 +78,9 @@ const TEST_PATTERN_IMAGE_URI = `data:image/jpeg;base64,${readFileSync(
   "base64",
 )}`;
 const TEST_GRID_PATTERN_IMAGE_URI = `data:image/jpeg;base64,${readFileSync(GENERATED_GRID_PATTERN_PATH, "base64")}`;
+const STABLE_BACKUP_FIXTURE_EXPORTED_AT = "2026-07-27T00:00:00.000Z";
+const STABLE_BACKUP_FIXTURE_ENTRY_DATE = new Date(STABLE_BACKUP_FIXTURE_EXPORTED_AT);
+const stableBackupZipFileOptions = { date: STABLE_BACKUP_FIXTURE_ENTRY_DATE };
 type RealWebpPatternMetadata = {
   name: string;
   sourcePage: string;
@@ -952,6 +955,12 @@ test.beforeAll(async () => {
         },
       ],
     },
+    undefined,
+    undefined,
+    {
+      exportedAt: STABLE_BACKUP_FIXTURE_EXPORTED_AT,
+      entryDate: STABLE_BACKUP_FIXTURE_ENTRY_DATE,
+    },
   );
   writeFileSync(WEB_IMPORT_BACKUP_PATH, Buffer.from(base64, "base64"));
   const dirtyBackupBase64 = await createBackupZipBase64(
@@ -1002,55 +1011,66 @@ test.beforeAll(async () => {
         },
       ],
     },
+    undefined,
+    undefined,
+    {
+      exportedAt: STABLE_BACKUP_FIXTURE_EXPORTED_AT,
+      entryDate: STABLE_BACKUP_FIXTURE_ENTRY_DATE,
+    },
   );
   writeFileSync(WEB_DIRTY_BACKUP_PATH, Buffer.from(dirtyBackupBase64, "base64"));
   const missingPatternImageBackupZip = new JSZip();
-  missingPatternImageBackupZip.file("bead-count-backup.json", JSON.stringify({
-    schema: "bead-count-backup",
-    version: 1,
-    exportedAt: "2026-07-27T00:00:00.000Z",
-    account: { id: "acct_missing_image", name: "缺图备份", createdAt: "2026-07-27T00:00:00.000Z" },
-    data: {
-      inventory: [
-        { id: "C5", mard: "C5", coco: "H07", count: 6, updatedAt: "2026-07-27T00:00:00.000Z" },
-      ],
-      patterns: [
-        {
-          id: "pattern_missing_image",
-          name: "缺图备份图纸",
-          imageUri: "file:///missing-pattern-image.jpg",
-          importedAt: "2026-07-27T00:00:00.000Z",
-          beads: [
-            { key: "C5::H07", mard: "C5", coco: "H07", count: 6, colorHex: "#06ABE3" },
-          ],
-          status: "available",
-          recognitionStatus: "success",
-          recognition: {
-            method: "grid-color-count",
-            confidence: "medium",
-            note: "缺图备份导入测试图纸。",
+  missingPatternImageBackupZip.file(
+    "bead-count-backup.json",
+    JSON.stringify({
+      schema: "bead-count-backup",
+      version: 1,
+      exportedAt: STABLE_BACKUP_FIXTURE_EXPORTED_AT,
+      account: { id: "acct_missing_image", name: "缺图备份", createdAt: "2026-07-27T00:00:00.000Z" },
+      data: {
+        inventory: [
+          { id: "C5", mard: "C5", coco: "H07", count: 6, updatedAt: "2026-07-27T00:00:00.000Z" },
+        ],
+        patterns: [
+          {
+            id: "pattern_missing_image",
+            name: "缺图备份图纸",
+            imageUri: "file:///missing-pattern-image.jpg",
+            importedAt: "2026-07-27T00:00:00.000Z",
+            beads: [
+              { key: "C5::H07", mard: "C5", coco: "H07", count: 6, colorHex: "#06ABE3" },
+            ],
+            status: "available",
+            recognitionStatus: "success",
+            recognition: {
+              method: "grid-color-count",
+              confidence: "medium",
+              note: "缺图备份导入测试图纸。",
+            },
           },
-        },
-      ],
-    },
-    patternImages: {
-      pattern_missing_image: "patterns/missing-pattern-image.jpg",
-    },
-  }, null, 2));
+        ],
+      },
+      patternImages: {
+        pattern_missing_image: "patterns/missing-pattern-image.jpg",
+      },
+    }, null, 2),
+    stableBackupZipFileOptions,
+  );
   const missingPatternImageBackupBase64 = await missingPatternImageBackupZip.generateAsync({ type: "base64" });
   writeFileSync(WEB_MISSING_PATTERN_IMAGE_BACKUP_PATH, Buffer.from(missingPatternImageBackupBase64, "base64"));
   const corruptManifestZip = new JSZip();
-  corruptManifestZip.file("bead-count-backup.json", "{not valid json");
+  corruptManifestZip.file("bead-count-backup.json", "{not valid json", stableBackupZipFileOptions);
   const corruptManifestBase64 = await corruptManifestZip.generateAsync({ type: "base64" });
   writeFileSync(WEB_CORRUPT_MANIFEST_BACKUP_PATH, Buffer.from(corruptManifestBase64, "base64"));
   const missingManifestZip = new JSZip();
-  missingManifestZip.file("readme.txt", "missing backup manifest");
+  missingManifestZip.file("readme.txt", "missing backup manifest", stableBackupZipFileOptions);
   const missingManifestBase64 = await missingManifestZip.generateAsync({ type: "base64" });
   writeFileSync(WEB_MISSING_MANIFEST_BACKUP_PATH, Buffer.from(missingManifestBase64, "base64"));
   const incompatibleBackupZip = new JSZip();
   incompatibleBackupZip.file(
     "bead-count-backup.json",
     JSON.stringify({ schema: "bead-count-backup", version: 99, account: {}, data: { inventory: [], patterns: [] } }),
+    stableBackupZipFileOptions,
   );
   const incompatibleBackupBase64 = await incompatibleBackupZip.generateAsync({ type: "base64" });
   writeFileSync(WEB_INCOMPATIBLE_BACKUP_PATH, Buffer.from(incompatibleBackupBase64, "base64"));
@@ -1058,6 +1078,7 @@ test.beforeAll(async () => {
   incompleteBackupZip.file(
     "bead-count-backup.json",
     JSON.stringify({ schema: "bead-count-backup", version: 1, account: { id: "broken", name: "坏备份" }, data: {} }),
+    stableBackupZipFileOptions,
   );
   const incompleteBackupBase64 = await incompleteBackupZip.generateAsync({ type: "base64" });
   writeFileSync(WEB_INCOMPLETE_BACKUP_PATH, Buffer.from(incompleteBackupBase64, "base64"));
@@ -4277,6 +4298,9 @@ test("busy states disable long-action controls before file selection completes",
   const patternChooserPromise = page.waitForEvent("filechooser");
   await patternImportButton.click();
   await expect(page.getByLabel("正在处理：选择图纸")).toBeVisible();
+  await expect(operationNotice(page)).toContainText("图纸选择已开始");
+  await expect(operationNotice(page)).toContainText("正在为 主账号 选择图纸图片");
+  await expect(operationNotice(page)).toContainText("取消选择不会修改库存、图纸或账号数据");
   await expect(page.getByRole("textbox", { name: "图纸名称" })).not.toBeEditable();
   await expect(page.getByRole("textbox", { name: "搜索图纸或色号" })).not.toBeEditable();
   await expect(getPatternNameClearButton(page)).toHaveAttribute("aria-disabled", "true");
@@ -4394,6 +4418,7 @@ test("busy states disable long-action controls before file selection completes",
         "backup import disables pattern tab while the file picker is pending",
         "backup import disables account tab while the file picker is pending",
         "pattern import shows busy live region before image selection completes",
+        "pattern import selection start notice explains account scope and cancellation safety",
         "pattern name input exposes an explicit purpose label",
         "pattern name input is read-only while image selection is pending",
         "pattern search input is read-only while image selection is pending",

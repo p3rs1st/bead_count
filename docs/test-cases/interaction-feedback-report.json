@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-10T08:12:09.710Z",
+  "generatedAt": "2026-08-10T12:30:37.995Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "41c9abbe8659972bbddf0f782dd520ca087e3025029a9656d79e23e6fe04f66c"
+      "sha256": "569c7e4f8891d1d46e0692d5afdfb48fc3f8347c0e58993f7ed2fdba60721790"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,11 +12,11 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "91c74218b9358b5e01559513ca1205a1def201d2f3f5d150da9a35ab4d75d82b"
+      "sha256": "57738a360137f4c4632566e1a85466123be29ab316ae043a95c277895ed8c7e6"
     },
     {
       "file": "src/lib/files.ts",
-      "sha256": "669cd5f190a89b7859ebd8429079a6049a4a93e085536072f21ae522761b58b9"
+      "sha256": "2a8e19cf24aa8fa52ffaffe231286854e3b21ae7b7394a9afc2880d57e4f10a9"
     },
     {
       "file": "src/lib/storage.ts",
@@ -24,15 +24,15 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "85197b1194fc8b38a46657177774d8e8dd726ca91a77c250a7620280714b0595"
+      "sha256": "0715254b9e9cc51504ff60cc853ac8303b853efff4ac9569ce6805247f2b0d05"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1517,
+    "sourceCheckCount": 1521,
     "reportReferenceCount": 104,
-    "checkedItemCount": 502
+    "checkedItemCount": 503
   },
   "contracts": [
     {
@@ -341,7 +341,7 @@
     {
       "id": "pattern-import-feedback",
       "requirement": "Pattern import exposes selection, preparation, and recognition busy phases with success or failure notices without mutating active account data on failures.",
-      "sourceCheckCount": 57,
+      "sourceCheckCount": 61,
       "reportEvidence": [
         {
           "reports": [
@@ -390,6 +390,7 @@
           ],
           "checkedItems": [
             "pattern import shows busy live region before image selection completes",
+            "pattern import selection start notice explains account scope and cancellation safety",
             "pattern import shows preparation and recognition busy phases after fixture selection",
             "pattern name input is read-only while image selection is pending",
             "pattern search input is read-only while image selection is pending",

@@ -13,6 +13,10 @@ const waitForFileTaskYield = () => new Promise<void>((resolve) => setTimeout(res
 const fileTaskRowYieldInterval = 200;
 type FileProgress = (label: string) => void | Promise<void>;
 type JsonPrimitive = string | number | boolean | null;
+type BackupZipOptions = {
+  exportedAt?: string;
+  entryDate?: Date;
+};
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   Boolean(value) && typeof value === "object";
@@ -355,9 +359,11 @@ export const createBackupZipBase64 = async (
   data: AccountData,
   readPatternImageBase64?: (pattern: Pattern) => Promise<{ fileName: string; base64: string } | null>,
   onProgress?: FileProgress,
+  options?: BackupZipOptions,
 ) => {
   const zip = new JSZip();
   const patternImages: Record<string, string> = {};
+  const zipFileOptions = options?.entryDate ? { date: options.entryDate } : undefined;
   const patternCount = data.patterns.length;
   if (patternCount) {
     await onProgress?.(`打包图纸 0/${patternCount}`);
@@ -397,13 +403,18 @@ export const createBackupZipBase64 = async (
     if (image) {
       const fileName = `patterns/${safeBackupPatternImageFileName(image.fileName, pattern.id)}`;
       patternImages[pattern.id] = fileName;
-      zip.file(fileName, image.base64, { base64: true });
+      zip.file(fileName, image.base64, { base64: true, ...zipFileOptions });
     }
   }
   await waitForFileTaskYield();
-  const manifest = await stringifyBackupManifestResponsive(account, data, patternImages, new Date().toISOString());
+  const manifest = await stringifyBackupManifestResponsive(
+    account,
+    data,
+    patternImages,
+    options?.exportedAt ?? new Date().toISOString(),
+  );
   await waitForFileTaskYield();
-  zip.file("bead-count-backup.json", manifest);
+  zip.file("bead-count-backup.json", manifest, zipFileOptions);
   await waitForFileTaskYield();
   const base64 = await zip.generateAsync({ type: "base64" });
   await waitForFileTaskYield();

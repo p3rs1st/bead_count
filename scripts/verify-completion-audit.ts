@@ -3802,6 +3802,7 @@ const expectedBusyInteractionReportEvidence = [
       "backup import disables pattern tab while the file picker is pending",
       "backup import disables account tab while the file picker is pending",
       "pattern import shows busy live region before image selection completes",
+      "pattern import selection start notice explains account scope and cancellation safety",
       "pattern name input exposes an explicit purpose label",
       "pattern name input is read-only while image selection is pending",
       "pattern search input is read-only while image selection is pending",
@@ -3956,7 +3957,7 @@ const expectedFileTaskResponsivenessEvidence = [
     id: "backup-zip",
     operation: "backup zip creation and parsing yield between heavy zip steps",
     sourceFile: "src/lib/files.ts",
-    sourceCheckCount: 17,
+    sourceCheckCount: 18,
   },
   {
     id: "backup-restore",
@@ -4666,10 +4667,10 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "pattern-import-feedback",
-    sourceCheckCount: 57,
+    sourceCheckCount: 61,
     reportEvidenceCount: 3,
     reportCount: 6,
-    checkedItemCount: 37,
+    checkedItemCount: 38,
   },
   {
     id: "account-backup-feedback",

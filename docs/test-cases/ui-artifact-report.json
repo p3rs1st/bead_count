@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-08-10T12:17:19.945Z",
+  "generatedAt": "2026-08-10T12:32:29.841Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "b8898f0cfc502a3dc0d0fefb607c9dbfb455a228aa9adcf1eebc9807ce92f580"
+      "sha256": "1ba87054e88ea3a1fddfe3aa7759a33a0b250f09b3758cd26e92363b66e4accd"
     },
     {
       "file": "App.tsx",
-      "sha256": "91c74218b9358b5e01559513ca1205a1def201d2f3f5d150da9a35ab4d75d82b"
+      "sha256": "57738a360137f4c4632566e1a85466123be29ab316ae043a95c277895ed8c7e6"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "85197b1194fc8b38a46657177774d8e8dd726ca91a77c250a7620280714b0595"
+      "sha256": "0715254b9e9cc51504ff60cc853ac8303b853efff4ac9569ce6805247f2b0d05"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -19,7 +19,7 @@
     },
     {
       "file": "src/lib/files.ts",
-      "sha256": "669cd5f190a89b7859ebd8429079a6049a4a93e085536072f21ae522761b58b9"
+      "sha256": "2a8e19cf24aa8fa52ffaffe231286854e3b21ae7b7394a9afc2880d57e4f10a9"
     },
     {
       "file": "src/lib/storage.ts",
@@ -307,7 +307,7 @@
       "file": "docs/test-cases/ui/desktop-busy-interactions-report.json",
       "project": "desktop",
       "kind": "busy-interactions-report",
-      "checkedCount": 94,
+      "checkedCount": 95,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -457,7 +457,7 @@
       "file": "docs/test-cases/ui/mobile-busy-interactions-report.json",
       "project": "mobile",
       "kind": "busy-interactions-report",
-      "checkedCount": 94,
+      "checkedCount": 95,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -1290,6 +1290,7 @@
           "backup import disables pattern tab while the file picker is pending",
           "backup import disables account tab while the file picker is pending",
           "pattern import shows busy live region before image selection completes",
+          "pattern import selection start notice explains account scope and cancellation safety",
           "pattern name input exposes an explicit purpose label",
           "pattern name input is read-only while image selection is pending",
           "pattern search input is read-only while image selection is pending",
@@ -1450,7 +1451,7 @@
         "id": "backup-zip",
         "operation": "backup zip creation and parsing yield between heavy zip steps",
         "sourceFile": "src/lib/files.ts",
-        "sourceCheckCount": 17
+        "sourceCheckCount": 18
       },
       {
         "id": "backup-restore",

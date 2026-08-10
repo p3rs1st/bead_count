@@ -2033,6 +2033,13 @@ function AppContent() {
   const notifyFileSelectionCanceled = (target: string) => {
     notify('已取消选择文件', `已取消选择文件，${target}未执行，数据未改变。`, 'info');
   };
+  const notifyPatternImageSelectionStarted = (accountName: string) => {
+    notify(
+      '图纸选择已开始',
+      `正在为 ${accountName} 选择图纸图片；选择完成后会先加入图纸并在后台识别用量，取消选择不会修改库存、图纸或账号数据。`,
+      'info',
+    );
+  };
   const notifyPatternRecognitionStarted = (patternName: string, accountName: string, isRerun = false) => {
     notify(
       isRerun ? '图纸重新识别已开始' : '图纸识别已开始',
@@ -3978,6 +3985,7 @@ function AppContent() {
     try {
       busyRef.current = '选择图纸';
       setBusy('选择图纸');
+      notifyPatternImageSelectionStarted(activeAccountName);
       await waitForUiPaint();
       let imageUri = '';
       let assetFileName = '';
