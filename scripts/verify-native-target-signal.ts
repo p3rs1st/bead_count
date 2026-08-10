@@ -24,6 +24,21 @@ type NativeRerunGate = {
 
 type NativeUnblockerReport = {
   rerunGate: NativeRerunGate;
+  adbMdns: {
+    command: string;
+    exitCode: number | null;
+    signal: NodeJS.Signals | null;
+    discoveredServiceCount: number;
+    services: Array<{
+      instance: string;
+      service: string;
+      endpoint: string;
+      raw: string;
+    }>;
+    stdoutTail: string[];
+    stderrTail: string[];
+    completionEvidence: boolean;
+  };
   assessment: {
     localUnblockerAvailable: boolean;
     result: string;
@@ -87,6 +102,20 @@ const parseAdbDevices = (stdoutTail: string[]) => {
     return { serial, state, raw: line };
   });
 };
+const parseMdnsServices = (stdoutTail: string[]) => {
+  const lines = stdoutTail
+    .map((line) => line.trim())
+    .filter((line) => line && !line.startsWith("List of discovered mdns services"));
+  return lines.map((line) => {
+    const parts = line.split(/\s+/);
+    return {
+      instance: parts[0] ?? "unknown",
+      service: parts[1] ?? "unknown",
+      endpoint: parts[2] ?? "unknown",
+      raw: line,
+    };
+  });
+};
 const parseAvdNames = (stdoutTail: string[]) =>
   stdoutTail.map((line) => line.trim()).filter((line) => line && !/^INFO\s+\|/.test(line));
 const formatMarkdownList = (items: readonly string[], empty = "None") =>
@@ -97,9 +126,11 @@ const formatMarkdownCommands = (commands: readonly string[], empty = "None") =>
 assert(existsSync(NATIVE_UNBLOCKER_REPORT_PATH), "native unblocker report must exist before target signal check");
 const nativeUnblockerReport = JSON.parse(readFileSync(NATIVE_UNBLOCKER_REPORT_PATH, "utf8")) as NativeUnblockerReport;
 const adbDevicesResult = runCommand(ADB, ["devices", "-l"]);
+const adbMdnsServicesResult = runCommand(ADB, ["mdns", "services"]);
 const avdListResult = runCommand(EMULATOR, ["-list-avds"]);
 const accelCheckResult = runCommand(EMULATOR, ["-accel-check"]);
 const adbDevices = parseAdbDevices(adbDevicesResult.stdoutTail);
+const adbMdnsServices = parseMdnsServices(adbMdnsServicesResult.stdoutTail);
 const onlineAdbDevices = adbDevices.filter((device) => device.state === "device");
 const availableAvdNames = parseAvdNames(avdListResult.stdoutTail);
 const devKvmExists = existsSync("/dev/kvm");
@@ -126,6 +157,11 @@ const nativeUnblockerConsistency = {
   adbSignalMatches: rerunGate.hasOnlineAdbDevice === nativeUnblockerReport.rerunGate.hasOnlineAdbDevice,
   emulatorSignalMatches:
     rerunGate.hasHardwareAcceleratedEmulator === nativeUnblockerReport.rerunGate.hasHardwareAcceleratedEmulator,
+  adbMdnsMatches:
+    adbMdnsServicesResult.exitCode === nativeUnblockerReport.adbMdns.exitCode &&
+    adbMdnsServices.length === nativeUnblockerReport.adbMdns.discoveredServiceCount &&
+    JSON.stringify(adbMdnsServices.map((service) => service.raw)) ===
+      JSON.stringify(nativeUnblockerReport.adbMdns.services.map((service) => service.raw)),
   upstreamStatus: nativeUnblockerReport.rerunGate.status,
   localStatus: rerunGate.status,
 };
@@ -232,6 +268,13 @@ let report = {
     adbDevices,
     adbStdoutTail: adbDevicesResult.stdoutTail,
     adbStderrTail: adbDevicesResult.stderrTail,
+    adbMdnsCommand: adbMdnsServicesResult.command,
+    adbMdnsExitCode: adbMdnsServicesResult.exitCode,
+    adbMdnsSignal: adbMdnsServicesResult.signal,
+    adbMdnsDiscoveredServiceCount: adbMdnsServices.length,
+    adbMdnsServices,
+    adbMdnsStdoutTail: adbMdnsServicesResult.stdoutTail,
+    adbMdnsStderrTail: adbMdnsServicesResult.stderrTail,
     avdListCommand: avdListResult.command,
     avdListExitCode: avdListResult.exitCode,
     avdListSignal: avdListResult.signal,
@@ -303,6 +346,16 @@ assert.equal(
 );
 assert.equal(report.rerunGate.acceptableNewSignals.length, 3, "target signal check must preserve canonical signal list");
 assert(report.rerunGate.acceptableNewSignals.some((signal) => /adb device/.test(signal)), "target signal check must cover adb devices");
+assert.equal(
+  report.nativeUnblockerConsistency.adbMdnsMatches,
+  true,
+  "target signal mDNS discovery must mirror native unblocker mDNS discovery",
+);
+assert.equal(
+  report.observedSignals.adbMdnsDiscoveredServiceCount,
+  report.observedSignals.adbMdnsServices.length,
+  "target signal mDNS discovery count must match parsed services",
+);
 assert(report.rerunGate.acceptableNewSignals.some((signal) => /\/dev\/kvm|KVM/.test(signal)), "target signal check must cover KVM");
 assert(
   report.rerunGate.acceptableNewSignals.some((signal) => /stable simulator/.test(signal)),
@@ -373,10 +426,15 @@ const nativeTargetSignalMarkdown = [
   "## Observed Signals",
   "",
   `- Online adb devices: ${report.observedSignals.onlineAdbDeviceCount}`,
+  `- Wireless adb mDNS services: ${report.observedSignals.adbMdnsDiscoveredServiceCount}`,
   `- Configured AVDs: ${report.observedSignals.configuredAvdCount}`,
   `- /dev/kvm exists: ${report.observedSignals.devKvmExists}`,
   `- Emulator accel exit code: ${report.observedSignals.emulatorAccelExitCode}`,
   `- Local target signal available: ${report.observedSignals.localTargetSignalAvailable}`,
+  "",
+  "Wireless adb mDNS services:",
+  "",
+  formatMarkdownList(report.observedSignals.adbMdnsServices.map((service) => service.raw)),
   "",
   "Configured AVD names:",
   "",
@@ -387,6 +445,7 @@ const nativeTargetSignalMarkdown = [
   `- Status matches: ${report.nativeUnblockerConsistency.statusMatches}`,
   `- Repeat gate matches: ${report.nativeUnblockerConsistency.repeatGateMatches}`,
   `- adb signal matches: ${report.nativeUnblockerConsistency.adbSignalMatches}`,
+  `- adb mDNS discovery matches: ${report.nativeUnblockerConsistency.adbMdnsMatches}`,
   `- Emulator signal matches: ${report.nativeUnblockerConsistency.emulatorSignalMatches}`,
   `- Refresh required: ${report.nativeUnblockerConsistency.refreshRequired}`,
   `- Guidance: ${report.nativeUnblockerConsistency.refreshGuidance}`,

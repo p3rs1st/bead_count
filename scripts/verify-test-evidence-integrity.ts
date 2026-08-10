@@ -44,6 +44,7 @@ type NativeTargetSignalReport = {
     statusMatches: boolean;
     repeatGateMatches: boolean;
     adbSignalMatches: boolean;
+    adbMdnsMatches: boolean;
     emulatorSignalMatches: boolean;
     upstreamStatus: "native_target_signal_available" | "blocked_until_new_native_target_signal";
     localStatus: "native_target_signal_available" | "blocked_until_new_native_target_signal";
@@ -417,6 +418,7 @@ assert.deepEqual(
     statusMatches: true,
     repeatGateMatches: true,
     adbSignalMatches: true,
+    adbMdnsMatches: true,
     emulatorSignalMatches: true,
     upstreamStatus: nativeTargetSignalReport.status,
     localStatus: nativeTargetSignalReport.status,
@@ -440,6 +442,7 @@ assert(
     nativeTargetSignalMarkdown.includes(`Upstream native-unblocker status: ${nativeTargetSignalReport.status}`) &&
     nativeTargetSignalMarkdown.includes(`Local target-signal status: ${nativeTargetSignalReport.status}`) &&
     nativeTargetSignalMarkdown.includes("Refresh native unblocker required: false") &&
+    nativeTargetSignalMarkdown.includes("adb mDNS discovery matches: true") &&
     nativeTargetSignalMarkdown.includes(nativeTargetSignalReport.nativeUnblockerConsistency.refreshGuidance),
   "native target-signal markdown must expose native-unblocker consistency and refresh guidance",
 );

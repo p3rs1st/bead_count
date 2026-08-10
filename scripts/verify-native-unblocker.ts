@@ -81,6 +81,20 @@ const parseAdbDevices = (stdoutTail: string[]) => {
     return { serial, state, raw: line };
   });
 };
+const parseMdnsServices = (stdoutTail: string[]) => {
+  const lines = stdoutTail
+    .map((line) => line.trim())
+    .filter((line) => line && !line.startsWith("List of discovered mdns services"));
+  return lines.map((line) => {
+    const parts = line.split(/\s+/);
+    return {
+      instance: parts[0] ?? "unknown",
+      service: parts[1] ?? "unknown",
+      endpoint: parts[2] ?? "unknown",
+      raw: line,
+    };
+  });
+};
 
 const parseAvdNames = (stdoutTail: string[]) =>
   stdoutTail
@@ -131,10 +145,12 @@ type NativeLaunchReport = {
 };
 
 const adbDevicesResult = runCommand(ADB, ["devices", "-l"]);
+const adbMdnsServicesResult = runCommand(ADB, ["mdns", "services"]);
 const adbOnPath = Boolean(commandPath("adb"));
 const avdListResult = runCommand(AVDMANAGER, ["list", "avd"], 30000);
 const accelCheckResult = runCommand(EMULATOR, ["-accel-check"]);
 const adbDevices = parseAdbDevices(adbDevicesResult.stdoutTail);
+const adbMdnsServices = parseMdnsServices(adbMdnsServicesResult.stdoutTail);
 const onlineAdbDevices = adbDevices.filter((device) => device.state === "device");
 const avdNames = parseAvdNames(avdListResult.stdoutTail);
 const nativeLaunchReport = readJsonIfExists<NativeLaunchReport>(NATIVE_LAUNCH_REPORT);
@@ -248,6 +264,16 @@ let report = {
     stdoutTail: adbDevicesResult.stdoutTail,
     stderrTail: adbDevicesResult.stderrTail,
   },
+  adbMdns: {
+    command: adbMdnsServicesResult.command,
+    exitCode: adbMdnsServicesResult.exitCode,
+    signal: adbMdnsServicesResult.signal,
+    discoveredServiceCount: adbMdnsServices.length,
+    services: adbMdnsServices,
+    stdoutTail: adbMdnsServicesResult.stdoutTail,
+    stderrTail: adbMdnsServicesResult.stderrTail,
+    completionEvidence: false,
+  },
   avd: {
     command: avdListResult.command,
     exitCode: avdListResult.exitCode,
@@ -310,6 +336,13 @@ assert.equal(report.currentEnvironment.adbExists, true, "adb must exist for nati
 assert(report.currentEnvironment.recommendedAdbCommand.endsWith("/platform-tools/adb"), "native unblocker assessment must expose the fixed adb command");
 assert.equal(report.currentEnvironment.emulatorExists, true, "emulator must exist for native unblocker assessment");
 assert.equal(report.currentEnvironment.avdmanagerExists, true, "avdmanager must exist for native unblocker assessment");
+assert.equal(report.adbMdns.completionEvidence, false, "adb mDNS discovery must not be completion evidence");
+assert(Array.isArray(report.adbMdns.services), "adb mDNS discovery must expose parsed services");
+assert.equal(
+  report.adbMdns.discoveredServiceCount,
+  report.adbMdns.services.length,
+  "adb mDNS discovery count must match parsed service rows",
+);
 assert(report.avd.configuredAvdCount >= 1, "native unblocker assessment must see at least one configured AVD");
 assert.equal(
   report.priorRuntimeEvidence.packageReuseAlreadyTriedAndBlocked,
@@ -396,11 +429,16 @@ const nativeTargetGateMarkdown = [
   `- Recommended adb command: \`${report.currentEnvironment.recommendedAdbCommand}\``,
   `- adb on PATH: ${report.currentEnvironment.adbOnPath}`,
   `- Online adb devices: ${report.adb.onlineDeviceCount}`,
+  `- Wireless adb mDNS services: ${report.adbMdns.discoveredServiceCount}`,
   `- /dev/kvm exists: ${report.currentEnvironment.devKvmExists}`,
   `- Hardware-accelerated emulator available: ${report.acceleration.hardwareAcceleratedEmulatorAvailable}`,
   `- KVM unavailable: ${report.acceleration.kvmUnavailable}`,
   `- Configured AVDs: ${report.avd.configuredAvdCount}`,
   formatMarkdownList(report.avd.names),
+  "",
+  "Wireless adb mDNS services:",
+  "",
+  formatMarkdownList(report.adbMdns.services.map((service) => service.raw)),
   "",
   "## Prior Blocked Native Attempts",
   "",

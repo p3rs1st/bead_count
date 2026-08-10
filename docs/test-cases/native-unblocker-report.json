@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-10T03:12:40.068Z",
+  "generatedAt": "2026-08-10T03:37:21.168Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-unblocker.ts",
-      "sha256": "a75abf09366fcd8b7a54c11fcc320fd00795e7d71c8658c6191db788bed9394b"
+      "sha256": "38102c1dbe2850acebc6113fe466428051679bf5aece7c99bad76f3045303695"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -34,6 +34,18 @@
       "List of devices attached"
     ],
     "stderrTail": []
+  },
+  "adbMdns": {
+    "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb mdns services",
+    "exitCode": 0,
+    "signal": null,
+    "discoveredServiceCount": 0,
+    "services": [],
+    "stdoutTail": [
+      "List of discovered mdns services"
+    ],
+    "stderrTail": [],
+    "completionEvidence": false
   },
   "avd": {
     "command": "/data00/home/liucaiyu/Android/Sdk/cmdline-tools/latest/bin/avdmanager list avd",

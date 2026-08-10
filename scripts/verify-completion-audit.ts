@@ -6182,6 +6182,21 @@ const nativeUnblockerReport = JSON.parse(readText("docs/test-cases/native-unbloc
     onlineDeviceCount: number;
     realOrStableDeviceAvailable: boolean;
   };
+  adbMdns: {
+    command: string;
+    exitCode: number | null;
+    signal: string | null;
+    discoveredServiceCount: number;
+    services: Array<{
+      instance: string;
+      service: string;
+      endpoint: string;
+      raw: string;
+    }>;
+    stdoutTail: string[];
+    stderrTail: string[];
+    completionEvidence: boolean;
+  };
   avd: {
     configuredAvdCount: number;
     names: string[];
@@ -6235,6 +6250,18 @@ const nativeTargetSignalReport = JSON.parse(readText("docs/test-cases/native-tar
     adbDevices: Array<Record<string, unknown>>;
     adbStdoutTail: string[];
     adbStderrTail: string[];
+    adbMdnsCommand: string;
+    adbMdnsExitCode: number | null;
+    adbMdnsSignal: string | null;
+    adbMdnsDiscoveredServiceCount: number;
+    adbMdnsServices: Array<{
+      instance: string;
+      service: string;
+      endpoint: string;
+      raw: string;
+    }>;
+    adbMdnsStdoutTail: string[];
+    adbMdnsStderrTail: string[];
     avdListCommand: string;
     avdListExitCode: number | null;
     avdListSignal: string | null;
@@ -11525,6 +11552,21 @@ assert.equal(
   nativeTargetSignalReport.observedSignals.onlineAdbDeviceCount,
   nativeUnblockerReport.adb.onlineDeviceCount,
   "native target signal adb count must mirror native unblocker",
+);
+assert.equal(
+  nativeUnblockerReport.adbMdns.completionEvidence,
+  false,
+  "native unblocker mDNS discovery must not be completion evidence",
+);
+assert.equal(
+  nativeTargetSignalReport.observedSignals.adbMdnsDiscoveredServiceCount,
+  nativeUnblockerReport.adbMdns.discoveredServiceCount,
+  "native target signal mDNS service count must mirror native unblocker",
+);
+assert.deepEqual(
+  nativeTargetSignalReport.observedSignals.adbMdnsServices.map((service) => service.raw),
+  nativeUnblockerReport.adbMdns.services.map((service) => service.raw),
+  "native target signal mDNS service rows must mirror native unblocker",
 );
 assert.equal(
   nativeTargetSignalReport.observedSignals.devKvmExists,
@@ -25899,6 +25941,8 @@ const nativeManualTargetSignalIntakeAudit: NativeManualTargetSignalIntakeAudit =
   observedSignals: {
     onlineAdbDeviceCount: nativeManualBlockerSummary.nativeTargetDiagnostics.observedSignals.onlineAdbDeviceCount,
     adbSignal: nativeManualBlockerSummary.nativeTargetDiagnostics.observedSignals.adbSignal,
+    adbMdnsDiscoveredServiceCount:
+      nativeManualBlockerSummary.nativeTargetDiagnostics.observedSignals.adbMdnsDiscoveredServiceCount,
     devKvmExists: nativeManualBlockerSummary.nativeTargetDiagnostics.observedSignals.devKvmExists,
     emulatorAccelSignal: nativeManualBlockerSummary.nativeTargetDiagnostics.observedSignals.emulatorAccelSignal,
     localTargetSignalAvailable: nativeManualBlockerSummary.nativeTargetDiagnostics.observedSignals.localTargetSignalAvailable,
