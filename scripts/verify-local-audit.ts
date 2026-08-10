@@ -236,7 +236,14 @@ const steps: Step[] = [
     requiredArtifacts: [
       "docs/test-cases/core-report.json",
       "docs/test-cases/patterns/generated-grid-pattern.jpg",
+      "docs/test-cases/patterns/generated-variable-cell-grid-pattern.jpg",
+      "docs/test-cases/patterns/generated-single-color-grid-pattern.jpg",
+      "docs/test-cases/patterns/generated-false-tiny-grid-bounds-pattern.jpg",
+      "docs/test-cases/patterns/generated-two-color-legend-pattern.jpg",
+      "docs/test-cases/patterns/generated-extended-prefix-legend-pattern.jpg",
       "docs/test-cases/patterns/generated-legend-priority-pattern.jpg",
+      "docs/test-cases/patterns/generated-incomplete-legend-pattern.jpg",
+      "docs/test-cases/patterns/generated-zero-count-legend-pattern.jpg",
     ],
   },
   {
