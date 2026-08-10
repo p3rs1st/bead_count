@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-10T02:31:31.465Z",
+  "generatedAt": "2026-08-10T02:41:21.784Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-audit-refresh.ts",
-      "sha256": "482e248ca3cf7fc11ae68446216b9d84282db5323de7026bb11c5a7da4b10f2f"
+      "sha256": "bcbffbecde397cc4af861cd2464ca28c1f7ae3e779dd098cdac3d345794a43ef"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/refresh-native-manual-audit-evidence.ts",
-      "sha256": "71c552923fae198082478795bfb02a29a1a714efbdd168eda15cb042532b1ef8"
+      "sha256": "2a21297caa346a7dbbf85032e4e2248ba1248a0eb14467b37277b1a2cfeb500b"
     }
   ],
   "passed": true,
@@ -42,7 +42,8 @@
     "Web UI run report is refreshed after native/manual sourceSnapshot producers and before local audit",
     "local audit is refreshed immediately before completion audit",
     "completion audit is the final command",
-    "package.json exposes separate commands for running and verifying the native/manual audit refresh sequence"
+    "package.json exposes separate commands for running and verifying the native/manual audit refresh sequence",
+    "native/manual refresh summary prints completion audit source snapshot and completion claim mismatch counts"
   ],
   "completionBoundary": {
     "isCompletionEvidence": false,

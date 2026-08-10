@@ -5,6 +5,8 @@ import path from "node:path";
 type CompletionAuditReport = {
   completionAchieved: boolean;
   blockerCount: number;
+  sourceSnapshotMismatches: number;
+  completionClaimMismatches: number;
 };
 
 type NativeTargetSignalReport = {
@@ -146,6 +148,8 @@ console.log(
       elapsedSeconds,
       completionAchieved: completionAudit.completionAchieved,
       blockerCount: completionAudit.blockerCount,
+      sourceSnapshotMismatches: completionAudit.sourceSnapshotMismatches,
+      completionClaimMismatches: completionAudit.completionClaimMismatches,
       nativeTargetStatus: targetSignal.status,
       shouldRepeatBlockedNativeAttempts: targetSignal.rerunGate.shouldRepeatBlockedNativeAttempts,
       onlineAdbDeviceCount: targetSignal.observedSignals.onlineAdbDeviceCount,

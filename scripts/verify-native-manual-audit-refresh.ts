@@ -187,6 +187,11 @@ assert(
     refreshSource.includes("spawnSync(nativeTargetWaitVerifier.command, nativeTargetWaitVerifier.args"),
   "refresh script must execute the native target wait verifier hook during the final refresh sequence",
 );
+assert(
+  refreshSource.includes("sourceSnapshotMismatches: completionAudit.sourceSnapshotMismatches") &&
+    refreshSource.includes("completionClaimMismatches: completionAudit.completionClaimMismatches"),
+  "refresh script summary must expose completion audit integrity mismatch counts",
+);
 for (const artifact of connectedDeviceSequenceArtifacts) {
   assertOrderedTokens(artifact, readText(artifact), canonicalConnectedDevicePrefix);
 }
@@ -233,6 +238,7 @@ let report = {
     "local audit is refreshed immediately before completion audit",
     "completion audit is the final command",
     "package.json exposes separate commands for running and verifying the native/manual audit refresh sequence",
+    "native/manual refresh summary prints completion audit source snapshot and completion claim mismatch counts",
   ],
   completionBoundary: {
     isCompletionEvidence: false,
