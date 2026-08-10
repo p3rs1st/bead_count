@@ -2453,6 +2453,7 @@ const expectedNativeManualResultCandidateInitSourceSnapshotFiles = [
 ] as const;
 const expectedNativeManualResultReadinessSourceSnapshotFiles = [
   "scripts/verify-native-manual-result-readiness.ts",
+  "scripts/stableGeneratedReport.ts",
   "scripts/nativeManualCompletionBoundary.ts",
   "scripts/apply-native-manual-results.ts",
   "scripts/nativeManualCaptureProvenance.ts",
@@ -2478,6 +2479,7 @@ const expectedNativeManualResultReadinessNegativeSourceSnapshotFiles = [
 ] as const;
 const expectedNativeManualApplySourceSnapshotFiles = [
   "scripts/apply-native-manual-results.ts",
+  "scripts/stableGeneratedReport.ts",
   "scripts/nativeManualCompletionBoundary.ts",
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",

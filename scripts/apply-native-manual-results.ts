@@ -7,6 +7,7 @@ import path from "node:path";
 import { nativeManualResultEntryCompletionBoundary } from "./nativeManualCompletionBoundary";
 import { findPassedResultsWithInvalidCaptureProvenanceEvidence } from "./nativeManualCaptureProvenance";
 import { findPassedResultsWithInvalidMediaEvidenceContent } from "./nativeManualMediaEvidence";
+import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type ApplyStatus = "not_requested" | "rejected" | "applied";
 
@@ -180,6 +181,7 @@ const sourceSnapshotsCurrent = (snapshots: SourceSnapshot[]) =>
 const buildSourceSnapshots = () =>
   [
     "scripts/apply-native-manual-results.ts",
+    "scripts/stableGeneratedReport.ts",
     "scripts/nativeManualCompletionBoundary.ts",
     "scripts/nativeManualCaptureProvenance.ts",
     "scripts/nativeManualMediaEvidence.ts",
@@ -338,7 +340,7 @@ const writeReport = (
     limitation:
       "This helper only applies a tester-supplied candidate result file after the native/manual execution queue has no missing evidence, every referenced capture artifact exists in the current filesystem, and the manual plan verifier accepts it. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it rejects symlink or directory candidates, the generated template, device draft, candidate skeleton, candidate-init/apply/queue/readiness report-shaped files, queue-incomplete candidates, and malformed manual summaries or result objects.",
   };
-  writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+  writeFileSync(OUTPUT_PATH, `${JSON.stringify(reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report), null, 2)}\n`);
 };
 
 const disallowedSources = new Map([

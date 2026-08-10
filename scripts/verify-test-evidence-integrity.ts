@@ -79,7 +79,6 @@ const DEFAULT_COMPLETED_CANDIDATE_PATH = path.join(ARTIFACT_DIR, "manual-native-
 const SCRIPTS_DIR = path.join(process.cwd(), "scripts");
 const STABLE_GENERATED_REPORT_SOURCE_PATH = "scripts/stableGeneratedReport.ts";
 const GENERATED_AT_REPORT_SCRIPT_ALLOWLIST = [
-  "scripts/apply-native-manual-results.ts",
   "scripts/capture-native-case-evidence.ts",
   "scripts/init-native-manual-result-candidate.ts",
   "scripts/verify-android-emulator-probe.ts",
@@ -92,7 +91,6 @@ const GENERATED_AT_REPORT_SCRIPT_ALLOWLIST = [
   "scripts/verify-native-manual-result-apply-negative.ts",
   "scripts/verify-native-manual-result-candidate-init.ts",
   "scripts/verify-native-manual-result-readiness-negative.ts",
-  "scripts/verify-native-manual-result-readiness.ts",
   "scripts/verify-ui-artifacts.ts",
   "scripts/verify-web-ui-run.ts",
   "scripts/wait-native-target-signal.ts",

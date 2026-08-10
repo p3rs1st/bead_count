@@ -7,6 +7,7 @@ import path from "node:path";
 import { nativeManualResultEntryCompletionBoundary } from "./nativeManualCompletionBoundary";
 import { findPassedResultsWithInvalidCaptureProvenanceEvidence } from "./nativeManualCaptureProvenance";
 import { findPassedResultsWithInvalidMediaEvidenceContent } from "./nativeManualMediaEvidence";
+import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type ReadinessStatus =
   | "not_requested"
@@ -150,6 +151,7 @@ const APP_SOURCE_FINGERPRINT_FILES = [
 ] as const;
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-result-readiness.ts",
+  "scripts/stableGeneratedReport.ts",
   "scripts/nativeManualCompletionBoundary.ts",
   "scripts/apply-native-manual-results.ts",
   "scripts/nativeManualCaptureProvenance.ts",
@@ -1466,7 +1468,7 @@ const writeReport = (
     limitation:
       "This read-only verifier checks whether a tester-supplied manual/native result candidate is safe to hand to the apply helper, including current filesystem checks for every capture artifact referenced by the execution queue. It rejects symlink or directory candidates, the generated template, device draft, candidate skeleton, and candidate-init/apply/queue/readiness report-shaped files. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows; it does not edit manual-native-results.json; and it must not be treated as completion evidence.",
   };
-  writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+  writeFileSync(OUTPUT_PATH, `${JSON.stringify(reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report), null, 2)}\n`);
 };
 
 const rejectCandidate = (
