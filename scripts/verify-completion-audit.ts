@@ -1961,6 +1961,7 @@ const expectedLocalAuditSourceSnapshotFiles = [
   "scripts/verify-native-launch-attempt.ts",
   "scripts/verify-native-unblocker.ts",
   "scripts/verify-native-target-signal.ts",
+  "scripts/verify-native-target-handoff-consistency.ts",
   "scripts/verify-native-host-capability.ts",
   "scripts/verify-wireless-adb-target.ts",
   "scripts/wait-native-target-signal.ts",
@@ -2077,6 +2078,7 @@ const expectedLocalAuditSteps = [
   { id: "native-manual-session-preflight-final", command: "npm run test:native-manual-session-preflight" },
   { id: "native-manual-session-preflight-negative-final", command: "npm run test:native-manual-session-preflight-negative" },
   { id: "native-manual-handoff-final", command: "npm run test:native-manual-handoff" },
+  { id: "native-target-handoff-consistency", command: "npm run test:native-target-handoff-consistency" },
   { id: "native-manual-execution-queue-negative", command: "npm run test:native-manual-execution-queue-negative" },
   { id: "native-manual-audit-refresh", command: "npm run test:native-manual-audit-refresh" },
   { id: "native-case-evidence-queue-preflight", command: "npm run test:native-case-evidence-queue-preflight" },
@@ -2122,7 +2124,7 @@ const expectedTestEvidenceIntegritySourceSnapshotFiles = [
 const expectedTestEvidenceCountsByExtension = {
   ".err": 10,
   ".jpg": 9,
-  ".json": 98,
+  ".json": 99,
   ".log": 8,
   ".md": 9,
   ".mp4": 1,
@@ -2205,6 +2207,7 @@ const expectedNativeManualHandoffSourceSnapshotFiles = [
   "package.json",
   "scripts/verify-local-audit.ts",
   "scripts/verify-completion-audit.ts",
+  "scripts/verify-native-target-handoff-consistency.ts",
   "scripts/verify-interactive-accessibility.ts",
   "scripts/verify-test-evidence-integrity.ts",
   "scripts/verify-disabled-state-consistency.ts",
@@ -4846,6 +4849,7 @@ const requiredFiles = [
   "scripts/verify-native-launch-attempt.ts",
   "scripts/verify-native-unblocker.ts",
   "scripts/verify-native-target-signal.ts",
+  "scripts/verify-native-target-handoff-consistency.ts",
   "scripts/verify-native-host-capability.ts",
   "scripts/verify-wireless-adb-target.ts",
   "scripts/stableGeneratedReport.ts",
@@ -4905,6 +4909,7 @@ const requiredFiles = [
   "docs/test-cases/native-unblocker-report.json",
   "docs/test-cases/native-target-signal-report.json",
   "docs/test-cases/native-target-signal.md",
+  "docs/test-cases/native-target-handoff-consistency-report.json",
   "docs/test-cases/native-target-signal-wait-report.json",
   "docs/test-cases/native-target-wait-report.json",
   "docs/test-cases/native-host-capability-report.json",
@@ -6411,6 +6416,34 @@ const nativeTargetSignalReport = JSON.parse(readText("docs/test-cases/native-tar
     runsShareSheet: boolean;
     recordsManualCaseEvidence: boolean;
     requiresRealNativeManualEvidence: boolean;
+  };
+  limitation: string;
+};
+const nativeTargetHandoffConsistencyReport = JSON.parse(
+  readText("docs/test-cases/native-target-handoff-consistency-report.json"),
+) as {
+  sourceSnapshots: SourceSnapshot[];
+  passed: boolean;
+  status: "consistent";
+  consistencyChecks: Record<string, boolean>;
+  canonicalRerunGate: NativeRerunGate;
+  waitEvidenceBoundary: {
+    command: string;
+    evidence: string;
+    completionEvidence: boolean;
+    requiresPostSignalRefresh: boolean;
+  };
+  postSignalEntryCommands: string[];
+  connectedDeviceSequence: string[];
+  completionBoundary: {
+    targetSignal: {
+      isCompletionEvidence: boolean;
+      recordsManualCaseEvidence: boolean;
+      requiresRealNativeManualEvidence: boolean;
+    };
+    completionAchieved: boolean;
+    blockerCount: number;
+    conclusion: string;
   };
   limitation: string;
 };
@@ -12062,6 +12095,83 @@ assert.deepEqual(
 assert(
   /does not install or launch the app/.test(nativeTargetSignalReport.limitation),
   "native target signal limitation must keep runtime validation gap explicit",
+);
+assertSourceSnapshotsCurrent(
+  "native target handoff consistency report",
+  nativeTargetHandoffConsistencyReport.sourceSnapshots,
+  [
+    "scripts/verify-native-target-handoff-consistency.ts",
+    "scripts/stableGeneratedReport.ts",
+    "docs/test-cases/native-target-signal-report.json",
+    "docs/test-cases/native-target-signal.md",
+    "docs/test-cases/native-manual-handoff-report.json",
+    "docs/test-cases/native-manual-handoff.md",
+  ],
+);
+assert.equal(nativeTargetHandoffConsistencyReport.passed, true, "native target handoff consistency report must pass");
+assert.equal(
+  nativeTargetHandoffConsistencyReport.status,
+  "consistent",
+  "native target handoff consistency report must expose a consistent status",
+);
+assert(
+  Object.values(nativeTargetHandoffConsistencyReport.consistencyChecks).every(Boolean),
+  "native target handoff consistency report must pass every consistency check",
+);
+assert.deepEqual(
+  nativeTargetHandoffConsistencyReport.canonicalRerunGate,
+  nativeTargetSignalReport.rerunGate,
+  "native target handoff consistency report must pin the canonical target signal rerun gate",
+);
+assert.deepEqual(
+  nativeTargetHandoffConsistencyReport.waitEvidenceBoundary,
+  {
+    command: nativeTargetWaitCommand,
+    evidence: "docs/test-cases/native-target-signal-wait-report.json",
+    recommendedWhenBlocked: true,
+    completionEvidence: false,
+    doesNotLaunchApp: true,
+    doesNotRecordManualCaseEvidence: true,
+    requiresPostSignalRefresh: true,
+  },
+  "native target handoff consistency report must preserve the wait evidence boundary",
+);
+assert.deepEqual(
+  nativeTargetHandoffConsistencyReport.postSignalEntryCommands,
+  [
+    "npm run test:native-target-signal",
+    "npm run test:native-unblocker",
+    "npm run test:native-target-signal",
+    "npm run test:native-manual-session-script",
+    "npm run native-manual-post-signal-check",
+  ],
+  "native target handoff consistency report must pin the post-signal entry sequence",
+);
+assert(
+  nativeTargetHandoffConsistencyReport.connectedDeviceSequence.includes(
+    "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+  ),
+  "native target handoff consistency report must include interactive native/manual capture in the connected-device sequence",
+);
+assert.equal(
+  nativeTargetHandoffConsistencyReport.completionBoundary.targetSignal.isCompletionEvidence,
+  false,
+  "native target handoff consistency report must keep target signal separate from completion evidence",
+);
+assert.equal(
+  nativeTargetHandoffConsistencyReport.completionBoundary.completionAchieved,
+  false,
+  "native target handoff consistency report must mirror the incomplete completion audit status",
+);
+assert(
+  nativeTargetHandoffConsistencyReport.completionBoundary.blockerCount > 0,
+  "native target handoff consistency report must expose current completion blockers",
+);
+assert(
+  /does not connect to a device/.test(nativeTargetHandoffConsistencyReport.limitation) &&
+    /collect native\/manual evidence/.test(nativeTargetHandoffConsistencyReport.limitation) &&
+    /prove completion/.test(nativeTargetHandoffConsistencyReport.limitation),
+  "native target handoff consistency report limitation must keep the non-completion boundary explicit",
 );
 assertSourceSnapshotsCurrent(
   "native host capability report",
@@ -29693,6 +29803,7 @@ const requiredExportedSourceSnapshotKeys = [
   "nativeContract",
   "nativeUnblocker",
   "nativeTargetSignal",
+  "nativeTargetHandoffConsistency",
   "nativeHostCapability",
   "wirelessAdbTarget",
   "nativeDeviceEvidence",
@@ -29753,6 +29864,7 @@ const verifiedArtifactReportPaths = {
   nativeContract: "docs/test-cases/native-contract-report.json",
   nativeUnblocker: "docs/test-cases/native-unblocker-report.json",
   nativeTargetSignal: "docs/test-cases/native-target-signal-report.json",
+  nativeTargetHandoffConsistency: "docs/test-cases/native-target-handoff-consistency-report.json",
   nativeHostCapability: "docs/test-cases/native-host-capability-report.json",
   wirelessAdbTarget: "docs/test-cases/wireless-adb-target-report.json",
   nativeDeviceEvidence: "docs/test-cases/native-device-evidence-report.json",
@@ -30275,6 +30387,12 @@ const finalCompletionDecisionAudit = {
       completionEvidence: false,
     },
     {
+      signal: "native-target-handoff-consistency-passed",
+      value: nativeTargetHandoffConsistencyReport.passed,
+      reason: nativeTargetHandoffConsistencyReport.limitation,
+      completionEvidence: false,
+    },
+    {
       signal: "native-host-capability-generated",
       value: nativeHostCapabilityReport.passed,
       reason: nativeHostCapabilityReport.limitation,
@@ -30594,7 +30712,7 @@ assert.equal(finalCompletionDecisionAudit.objectiveRestatement.deliverableCount,
 assert.equal(finalCompletionDecisionAudit.objectiveRestatement.promptChecklistItems, 24, "final completion decision audit must cover every prompt checklist item");
 assert.equal(finalCompletionDecisionAudit.inspectedEvidence.localMissingArtifacts, 0, "final completion decision audit must inspect local missing artifacts");
 assert.equal(finalCompletionDecisionAudit.inspectedEvidence.sourceSnapshotMismatches, 0, "final completion decision audit must inspect source snapshot freshness");
-assert.equal(finalCompletionDecisionAudit.proxySignalsRejected.length, 70, "final completion decision audit must list rejected proxy signals");
+assert.equal(finalCompletionDecisionAudit.proxySignalsRejected.length, 71, "final completion decision audit must list rejected proxy signals");
 assert(
   finalCompletionDecisionAudit.proxySignalsRejected.every((signal) => signal.completionEvidence === false),
   "final completion decision audit must reject proxy signals as completion evidence",
@@ -30787,6 +30905,15 @@ assert(
       signal.completionEvidence === false,
   ),
   "final completion decision audit must report native target wait verifier output separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "native-target-handoff-consistency-passed" &&
+      signal.value === nativeTargetHandoffConsistencyReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report native target handoff consistency separately from completion evidence",
 );
 assert(
   finalCompletionDecisionAudit.proxySignalsRejected.some(
@@ -31244,6 +31371,7 @@ const proxySignalCoverageMatrix = {
   nativeContract: ["native-contract-static-passed"],
   nativeUnblocker: ["native-unblocker-generated"],
   nativeTargetSignal: ["native-target-signal-available"],
+  nativeTargetHandoffConsistency: ["native-target-handoff-consistency-passed"],
   nativeHostCapability: ["native-host-capability-generated"],
   wirelessAdbTarget: ["wireless-adb-target-generated"],
   nativeDeviceEvidence: ["native-device-evidence-generated"],
@@ -31427,6 +31555,7 @@ let report = {
       nativeContract: nativeContractReport.sourceSnapshots,
       nativeUnblocker: nativeUnblockerReport.sourceSnapshots,
       nativeTargetSignal: nativeTargetSignalReport.sourceSnapshots,
+      nativeTargetHandoffConsistency: nativeTargetHandoffConsistencyReport.sourceSnapshots,
       nativeHostCapability: nativeHostCapabilityReport.sourceSnapshots,
 	      wirelessAdbTarget: wirelessAdbTargetReport.sourceSnapshots,
       nativeDeviceEvidence: nativeDeviceEvidenceReport.sourceSnapshots,
@@ -31895,6 +32024,14 @@ let report = {
       applyStatus: nativeManualHandoffReport.apply.status,
     },
     nativeManualHandoffLimitation: nativeManualHandoffReport.limitation,
+    nativeTargetHandoffConsistencyStatus: {
+      passed: nativeTargetHandoffConsistencyReport.passed,
+      status: nativeTargetHandoffConsistencyReport.status,
+      postSignalEntryCommands: nativeTargetHandoffConsistencyReport.postSignalEntryCommands,
+      completionAchieved: nativeTargetHandoffConsistencyReport.completionBoundary.completionAchieved,
+      blockerCount: nativeTargetHandoffConsistencyReport.completionBoundary.blockerCount,
+    },
+    nativeTargetHandoffConsistencyLimitation: nativeTargetHandoffConsistencyReport.limitation,
     nativeDirectBuildAttemptResult: nativeDirectBuildAttemptReport.observedAttempt.gradleBuild.result,
     nativeDirectBuildAttemptLimitation: nativeDirectBuildAttemptReport.limitation,
     androidEmulatorProbeResult: androidEmulatorProbeReport.bootProbe.result,

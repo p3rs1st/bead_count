@@ -81,6 +81,7 @@ const sourceSnapshotPaths = [
   "scripts/verify-native-launch-attempt.ts",
   "scripts/verify-native-unblocker.ts",
   "scripts/verify-native-target-signal.ts",
+  "scripts/verify-native-target-handoff-consistency.ts",
   "scripts/verify-native-host-capability.ts",
   "scripts/verify-wireless-adb-target.ts",
   "scripts/wait-native-target-signal.ts",
@@ -802,6 +803,13 @@ const steps: Step[] = [
       "docs/test-cases/native-manual-handoff-report.json",
       "docs/test-cases/native-manual-handoff.md",
     ],
+  },
+  {
+    id: "native-target-handoff-consistency",
+    command: "npm run test:native-target-handoff-consistency",
+    purpose:
+      "Verify native target signal, connected-device handoff, and completion-audit next-step guidance stay synchronized.",
+    requiredArtifacts: ["docs/test-cases/native-target-handoff-consistency-report.json"],
   },
   {
     id: "native-manual-execution-queue-negative",

@@ -1,0 +1,352 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
+
+type SourceSnapshot = {
+  file: string;
+  sha256: string;
+};
+
+type NativeRerunGate = {
+  status: "native_target_signal_available" | "blocked_until_new_native_target_signal";
+  shouldRepeatBlockedNativeAttempts: boolean;
+  hasOnlineAdbDevice: boolean;
+  hasHardwareAcceleratedEmulator: boolean;
+  acceptableNewSignals: string[];
+  reason: string;
+};
+
+type NativeTargetUnblockStep = {
+  id: string;
+  action: string;
+  command: string;
+  evidence: string;
+  executableNow: boolean;
+};
+
+type NativeTargetSignalReport = {
+  passed: boolean;
+  status: NativeRerunGate["status"];
+  mirrorsNativeUnblocker: boolean;
+  rerunGate: NativeRerunGate;
+  currentDiagnosticActions: Array<{
+    id: string;
+    command: string;
+    evidence: string;
+    executableNow: boolean;
+    completionEvidence: boolean;
+  }>;
+  waitEvidenceBoundary: {
+    command: string;
+    evidence: string;
+    recommendedWhenBlocked: boolean;
+    completionEvidence: boolean;
+    doesNotLaunchApp: boolean;
+    doesNotRecordManualCaseEvidence: boolean;
+    requiresPostSignalRefresh: boolean;
+  };
+  unblockSequence: NativeTargetUnblockStep[];
+  completionBoundary: {
+    isCompletionEvidence: boolean;
+    launchesApp: boolean;
+    runsPicker: boolean;
+    runsShareSheet: boolean;
+    recordsManualCaseEvidence: boolean;
+    requiresRealNativeManualEvidence: boolean;
+  };
+};
+
+type NativeManualHandoffReport = {
+  passed: boolean;
+  rerunGate: NativeRerunGate;
+  connectTarget: {
+    status: string;
+    hostCapabilityCommand: string;
+    hostCapabilityReport: string;
+    rerunGate: NativeRerunGate;
+    unblockSequence: NativeTargetUnblockStep[];
+  };
+  recommendedSession: {
+    recommendedConnectedDeviceSequence: string[];
+    finalizationHandoff: {
+      candidateInitializationCommand: string;
+      candidateReadinessCommand: string;
+      candidateApplyCommand: string;
+      completionAuditCommand: string;
+      guardrails: {
+        candidateMustBeSeparateFromLiveResults: boolean;
+        readinessRequiredBeforeApply: boolean;
+        applyRequiredBeforeCompletionAudit: boolean;
+        completionEvidenceRequiresZeroBlockerAudit: boolean;
+      };
+    };
+    nextRecommendedCapture: {
+      caseId: string;
+      captureLabel: string;
+      nextCaptureCommand: string;
+      filteredDryRunCommand: string;
+      filteredPreflightCommand: string;
+      filteredInteractiveCommand: string;
+      readyForResultEntry: string;
+      candidateCheckStatus: string;
+      artifactStatus: {
+        ready: boolean;
+        missingArtifactCount: number;
+        invalidArtifactCount: number;
+        invalidArtifacts: string[];
+      };
+    };
+  };
+  connectedDeviceQuickStart: {
+    steps: string[];
+    rerunGuard: string;
+  };
+  limitation: string;
+};
+
+type CompletionAuditReport = {
+  completionAchieved: boolean;
+  rerunGate: NativeRerunGate;
+  blockerCount: number;
+  nextRequiredGate: {
+    id: string;
+    command: string;
+    evidence: string;
+    currentWaitAction: NativeTargetUnblockStep;
+    afterTargetSignalActions: NativeTargetUnblockStep[];
+    verificationCommandsAfterNewSignal: string[];
+    detail: string;
+  };
+  currentNativeTargetSignalStatus: {
+    status: NativeRerunGate["status"];
+    shouldRepeatBlockedNativeAttempts: boolean;
+    waitReportEvidence: string;
+    completionEvidence: boolean;
+    acceptableNewSignals: string[];
+  };
+  currentWaitAction: NativeTargetUnblockStep;
+  afterTargetSignalActions: NativeTargetUnblockStep[];
+  verificationCommandsAfterNewSignal: string[];
+  conclusion: string;
+};
+
+const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
+const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-target-handoff-consistency-report.json");
+const TARGET_SIGNAL_REPORT_PATH = "docs/test-cases/native-target-signal-report.json";
+const TARGET_SIGNAL_MARKDOWN_PATH = "docs/test-cases/native-target-signal.md";
+const HANDOFF_REPORT_PATH = "docs/test-cases/native-manual-handoff-report.json";
+const HANDOFF_MARKDOWN_PATH = "docs/test-cases/native-manual-handoff.md";
+const COMPLETION_AUDIT_REPORT_PATH = "docs/test-cases/completion-audit-report.json";
+const COMPLETION_AUDIT_SUMMARY_PATH = "docs/test-cases/completion-audit-summary.md";
+const NATIVE_TARGET_WAIT_COMMAND =
+  "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait";
+const NATIVE_TARGET_WAIT_EVIDENCE = "docs/test-cases/native-target-signal-wait-report.json";
+const sourceSnapshotPaths = [
+  "scripts/verify-native-target-handoff-consistency.ts",
+  "scripts/stableGeneratedReport.ts",
+  TARGET_SIGNAL_REPORT_PATH,
+  TARGET_SIGNAL_MARKDOWN_PATH,
+  HANDOFF_REPORT_PATH,
+  HANDOFF_MARKDOWN_PATH,
+] as const;
+
+const repoPath = (relativePath: string) => path.join(process.cwd(), relativePath);
+const readText = (relativePath: string) => readFileSync(repoPath(relativePath), "utf8");
+const readJson = <T>(relativePath: string) => JSON.parse(readText(relativePath)) as T;
+const sha256File = (relativePath: string) =>
+  createHash("sha256").update(readFileSync(repoPath(relativePath))).digest("hex");
+const buildSourceSnapshots = (): SourceSnapshot[] =>
+  sourceSnapshotPaths.map((relativePath) => ({
+    file: relativePath,
+    sha256: sha256File(relativePath),
+  }));
+const commandsFromSteps = (steps: readonly NativeTargetUnblockStep[]) => steps.map((step) => step.command);
+const canonicalizePostSignalCommands = (commands: readonly string[]) =>
+  commands.filter((command) => command !== NATIVE_TARGET_WAIT_COMMAND);
+const assertIncludesAll = (label: string, text: string, snippets: readonly string[]) => {
+  const missing = snippets.filter((snippet) => !text.includes(snippet));
+  assert.deepEqual(missing, [], `${label} must include all expected snippets`);
+};
+const assertSameRerunGate = (label: string, actual: NativeRerunGate, expected: NativeRerunGate) => {
+  assert.deepEqual(actual, expected, `${label} must mirror the canonical native target rerun gate`);
+};
+
+const targetSignalReport = readJson<NativeTargetSignalReport>(TARGET_SIGNAL_REPORT_PATH);
+const targetSignalMarkdown = readText(TARGET_SIGNAL_MARKDOWN_PATH);
+const handoffReport = readJson<NativeManualHandoffReport>(HANDOFF_REPORT_PATH);
+const handoffMarkdown = readText(HANDOFF_MARKDOWN_PATH);
+const completionAuditReport = readJson<CompletionAuditReport>(COMPLETION_AUDIT_REPORT_PATH);
+const completionAuditSummary = readText(COMPLETION_AUDIT_SUMMARY_PATH);
+const canonicalRerunGate = targetSignalReport.rerunGate;
+const targetUnblockCommands = commandsFromSteps(targetSignalReport.unblockSequence);
+const handoffUnblockCommands = commandsFromSteps(handoffReport.connectTarget.unblockSequence);
+const auditPostSignalCommands = canonicalizePostSignalCommands(completionAuditReport.verificationCommandsAfterNewSignal);
+const handoffPostSignalCommands = canonicalizePostSignalCommands(
+  handoffReport.recommendedSession.recommendedConnectedDeviceSequence,
+);
+const targetPostSignalCommands = canonicalizePostSignalCommands(targetUnblockCommands);
+const commonPostSignalEntryCommands = [
+  "npm run test:native-target-signal",
+  "npm run test:native-unblocker",
+  "npm run test:native-target-signal",
+  "npm run test:native-manual-session-script",
+  "npm run native-manual-post-signal-check",
+] as const;
+
+for (const relativePath of sourceSnapshotPaths) {
+  assert(existsSync(repoPath(relativePath)), `${relativePath} must exist before consistency verification`);
+}
+assert.equal(targetSignalReport.passed, true, "native target signal report must pass");
+assert.equal(handoffReport.passed, true, "native manual handoff report must pass");
+assert.equal(targetSignalReport.mirrorsNativeUnblocker, true, "target signal report must mirror native unblocker");
+assertSameRerunGate("handoff top-level rerun gate", handoffReport.rerunGate, canonicalRerunGate);
+assertSameRerunGate("handoff connect-target rerun gate", handoffReport.connectTarget.rerunGate, canonicalRerunGate);
+assertSameRerunGate("completion audit rerun gate", completionAuditReport.rerunGate, canonicalRerunGate);
+assert.equal(completionAuditReport.currentNativeTargetSignalStatus.status, canonicalRerunGate.status);
+assert.equal(
+  completionAuditReport.currentNativeTargetSignalStatus.shouldRepeatBlockedNativeAttempts,
+  canonicalRerunGate.shouldRepeatBlockedNativeAttempts,
+);
+assert.deepEqual(
+  completionAuditReport.currentNativeTargetSignalStatus.acceptableNewSignals,
+  canonicalRerunGate.acceptableNewSignals,
+);
+assert.deepEqual(handoffReport.connectTarget.unblockSequence, targetSignalReport.unblockSequence);
+assert.equal(targetSignalReport.waitEvidenceBoundary.command, NATIVE_TARGET_WAIT_COMMAND);
+assert.equal(targetSignalReport.waitEvidenceBoundary.evidence, NATIVE_TARGET_WAIT_EVIDENCE);
+assert.equal(targetSignalReport.waitEvidenceBoundary.completionEvidence, false);
+assert.equal(targetSignalReport.waitEvidenceBoundary.requiresPostSignalRefresh, true);
+assert.deepEqual(completionAuditReport.currentWaitAction, targetSignalReport.unblockSequence[0]);
+assert.equal(completionAuditReport.nextRequiredGate.currentWaitAction.command, NATIVE_TARGET_WAIT_COMMAND);
+assert.equal(completionAuditReport.currentNativeTargetSignalStatus.waitReportEvidence, NATIVE_TARGET_WAIT_EVIDENCE);
+assert.deepEqual(targetPostSignalCommands, commonPostSignalEntryCommands);
+assert.deepEqual(handoffUnblockCommands, targetUnblockCommands);
+assert.deepEqual(
+  auditPostSignalCommands.slice(0, commonPostSignalEntryCommands.length),
+  [...commonPostSignalEntryCommands],
+);
+assert.deepEqual(
+  handoffPostSignalCommands.slice(0, commonPostSignalEntryCommands.length),
+  [...commonPostSignalEntryCommands],
+);
+assert(
+  handoffPostSignalCommands.includes("NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh"),
+  "handoff sequence must include interactive native/manual capture after post-signal gates",
+);
+assert(
+  auditPostSignalCommands.includes(
+    "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+  ),
+  "completion audit post-signal commands must include candidate readiness",
+);
+assert(
+  auditPostSignalCommands.includes(
+    "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+  ),
+  "completion audit post-signal commands must include candidate apply",
+);
+assert.equal(targetSignalReport.completionBoundary.isCompletionEvidence, false);
+assert.equal(targetSignalReport.completionBoundary.recordsManualCaseEvidence, false);
+assert.equal(targetSignalReport.completionBoundary.requiresRealNativeManualEvidence, true);
+assert.equal(completionAuditReport.currentNativeTargetSignalStatus.completionEvidence, false);
+assert.equal(completionAuditReport.completionAchieved, false);
+assert(completionAuditReport.blockerCount > 0, "completion audit must still expose blockers");
+assert(
+  /not complete yet/.test(completionAuditReport.conclusion),
+  "completion audit conclusion must keep the unfinished native/manual boundary explicit",
+);
+assert.equal(
+  handoffReport.recommendedSession.finalizationHandoff.guardrails.candidateMustBeSeparateFromLiveResults,
+  true,
+);
+assert.equal(handoffReport.recommendedSession.finalizationHandoff.guardrails.readinessRequiredBeforeApply, true);
+assert.equal(handoffReport.recommendedSession.finalizationHandoff.guardrails.applyRequiredBeforeCompletionAudit, true);
+assert.equal(
+  handoffReport.recommendedSession.finalizationHandoff.guardrails.completionEvidenceRequiresZeroBlockerAudit,
+  true,
+);
+assert.equal(
+  handoffReport.recommendedSession.nextRecommendedCapture.readyForResultEntry,
+  "stale_app_source_evidence_needs_recapture",
+);
+assert.equal(handoffReport.recommendedSession.nextRecommendedCapture.artifactStatus.ready, false);
+assert(
+  handoffReport.recommendedSession.nextRecommendedCapture.artifactStatus.invalidArtifactCount > 0,
+  "next recommended capture must keep stale current-source recapture visible",
+);
+assertIncludesAll("native target signal markdown", targetSignalMarkdown, [
+  `Status: ${canonicalRerunGate.status}`,
+  `Native rerun gate: ${canonicalRerunGate.status}`,
+  `Repeat blocked native attempts: ${String(canonicalRerunGate.shouldRepeatBlockedNativeAttempts)}`,
+  canonicalRerunGate.reason,
+  NATIVE_TARGET_WAIT_COMMAND,
+  NATIVE_TARGET_WAIT_EVIDENCE,
+  "Requires post-signal refresh: true",
+  "Completion still requires real device or stable simulator evidence",
+]);
+assertIncludesAll("native target signal markdown acceptable signals", targetSignalMarkdown, canonicalRerunGate.acceptableNewSignals);
+assertIncludesAll("native target signal markdown unblock commands", targetSignalMarkdown, targetUnblockCommands);
+assertIncludesAll("native manual handoff markdown", handoffMarkdown, [
+  `Native rerun gate: ${canonicalRerunGate.status}`,
+  `Repeat blocked native attempts: ${String(canonicalRerunGate.shouldRepeatBlockedNativeAttempts)}`,
+  handoffReport.connectedDeviceQuickStart.rerunGuard,
+  NATIVE_TARGET_WAIT_COMMAND,
+  "Run `npm run test:native-target-signal` after a target signal appears.",
+  "Run `npm run native-manual-post-signal-check`; continue only when the post-signal gates pass.",
+  "completion is only achieved when it reports zero blockers",
+  handoffReport.recommendedSession.nextRecommendedCapture.nextCaptureCommand,
+  handoffReport.recommendedSession.nextRecommendedCapture.filteredPreflightCommand,
+  handoffReport.recommendedSession.nextRecommendedCapture.filteredInteractiveCommand,
+]);
+assertIncludesAll("native manual handoff markdown connected-device sequence", handoffMarkdown, handoffReport.recommendedSession.recommendedConnectedDeviceSequence);
+assertIncludesAll("completion audit summary", completionAuditSummary, [
+  `Native target signal status: ${canonicalRerunGate.status}`,
+  `Current wait command: \`${NATIVE_TARGET_WAIT_COMMAND}\``,
+  `Current wait evidence: \`${NATIVE_TARGET_WAIT_EVIDENCE}\``,
+  "Completion achieved: false",
+  "Completion requires real device or stable simulator capture artifacts",
+]);
+assertIncludesAll("completion audit summary post-signal commands", completionAuditSummary, commonPostSignalEntryCommands);
+assertIncludesAll("completion audit summary acceptable signals", completionAuditSummary, canonicalRerunGate.acceptableNewSignals);
+
+const consistencyChecks = {
+  rerunGateMatches: true,
+  acceptableSignalsMatch: true,
+  waitBoundaryMatches: true,
+  postSignalEntrySequenceMatches: true,
+  handoffSequenceIncludesCapture: true,
+  candidateFinalizationGuarded: true,
+  markdownMirrorsJson: true,
+  completionBoundaryBlocked: true,
+  nextCaptureStillRequiresRecapture: true,
+} as const;
+let report = {
+  generatedAt: new Date().toISOString(),
+  sourceSnapshots: buildSourceSnapshots(),
+  passed: true,
+  status: "consistent",
+  consistencyChecks,
+  canonicalRerunGate,
+  acceptableNewNativeTargetSignalsLabel: "Acceptable new native target signals:",
+  acceptableNewNativeTargetSignals: canonicalRerunGate.acceptableNewSignals,
+  waitEvidenceBoundary: targetSignalReport.waitEvidenceBoundary,
+  postSignalEntryCommands: [...commonPostSignalEntryCommands],
+  connectedDeviceSequence: handoffReport.recommendedSession.recommendedConnectedDeviceSequence,
+  nextRequiredGate: completionAuditReport.nextRequiredGate,
+  nextRecommendedCapture: handoffReport.recommendedSession.nextRecommendedCapture,
+  completionBoundary: {
+    targetSignal: targetSignalReport.completionBoundary,
+    completionAchieved: completionAuditReport.completionAchieved,
+    blockerCount: completionAuditReport.blockerCount,
+    conclusion: completionAuditReport.conclusion,
+  },
+  limitation:
+    "This verifier checks native target, handoff, and completion-audit consistency only. It does not connect to a device, wait for a target, collect native/manual evidence, create result candidates, apply manual results, or prove completion.",
+};
+
+report = reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report);
+mkdirSync(ARTIFACT_DIR, { recursive: true });
+writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+console.log(`Native target handoff consistency passed. Report: ${path.relative(process.cwd(), OUTPUT_PATH)}`);

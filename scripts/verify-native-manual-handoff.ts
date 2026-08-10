@@ -598,6 +598,7 @@ const sourceSnapshotPaths = [
   "package.json",
   "scripts/verify-local-audit.ts",
   "scripts/verify-completion-audit.ts",
+  "scripts/verify-native-target-handoff-consistency.ts",
   "scripts/verify-interactive-accessibility.ts",
   "scripts/verify-test-evidence-integrity.ts",
   "scripts/verify-disabled-state-consistency.ts",
@@ -1130,6 +1131,11 @@ assert(
   "completion audit must require the native/manual handoff markdown",
 );
 assert(
+  completionAuditSource.includes("docs/test-cases/native-target-handoff-consistency-report.json") &&
+    completionAuditSource.includes("nativeTargetHandoffConsistency"),
+  "completion audit must require the native target handoff consistency report",
+);
+assert(
   completionAuditSource.includes("docs/test-cases/native-manual-execution-queue-report.json"),
   "completion audit must require the native/manual execution queue report",
 );
@@ -1157,6 +1163,7 @@ assert(
     completionAuditSource.includes("nativeManualResultReadiness") &&
     completionAuditSource.includes("nativeManualResultReadinessNegative") &&
     completionAuditSource.includes("nativeManualHandoff") &&
+    completionAuditSource.includes("nativeTargetHandoffConsistency") &&
     completionAuditSource.includes("expectedNativeManualHandoffSourceSnapshotFiles"),
   "completion audit must validate native/manual handoff evidence and source snapshots",
 );
