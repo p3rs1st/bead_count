@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-10T12:33:17.969Z",
+  "generatedAt": "2026-08-10T13:02:37.167Z",
   "passed": true,
   "sourceSnapshots": [
     {
@@ -85,7 +85,7 @@
     },
     "builtAppSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "30d7cab922eede15549ef2e8c1bd9a5b1a18e8f7782285e70635172b68d6fbb6",
+      "value": "b138f6e1ec32eecf5a01a2a6e4d727212e3a34c4c31ddfdf71c831aabc1993e5",
       "files": [
         "App.tsx",
         "app.json",
@@ -100,9 +100,9 @@
         "src/lib/types.ts"
       ]
     },
-    "debugApkMatchesCurrentSource": false,
-    "releaseApkMatchesCurrentSource": false,
-    "rebuildRequired": true,
+    "debugApkMatchesCurrentSource": true,
+    "releaseApkMatchesCurrentSource": true,
+    "rebuildRequired": false,
     "rule": "The APK appSourceFingerprint is computed from the disposable build input copy, not the current workspace, so stale APKs cannot be relabeled as fresh evidence after source changes."
   },
   "disposablePrebuild": {
@@ -130,15 +130,15 @@
       "command": "JAVA_HOME=/data00/home/liucaiyu/.local/jdks/openjdk-17-deb12/usr/lib/jvm/java-17-openjdk-amd64 PATH=\"$JAVA_HOME/bin:$PATH\" NODE_ENV=production GRADLE_OPTS='-Xmx4096m -Dorg.gradle.jvmargs=-Xmx4096m' ANDROID_HOME=/data00/home/liucaiyu/Android/Sdk ANDROID_SDK_ROOT=/data00/home/liucaiyu/Android/Sdk EXPO_NO_TELEMETRY=1 timeout --kill-after=10s 1200s ./gradlew :app:assembleDebug --no-daemon --stacktrace --console=plain --info --max-workers=4",
       "exitCode": 0,
       "result": "apk_built_with_mirrors",
-      "duration": "39s",
-      "taskSummary": "216 actionable tasks: 55 executed, 161 up-to-date",
+      "duration": "13s",
+      "taskSummary": "216 actionable tasks: 17 executed, 199 up-to-date",
       "apk": {
         "path": "/tmp/bead_count_prebuild_1786338261/android/app/build/outputs/apk/debug/app-debug.apk",
         "presentAtGeneration": true,
         "bytes": 140444242,
         "appSourceFingerprint": {
           "algorithm": "sha256",
-          "value": "30d7cab922eede15549ef2e8c1bd9a5b1a18e8f7782285e70635172b68d6fbb6",
+          "value": "b138f6e1ec32eecf5a01a2a6e4d727212e3a34c4c31ddfdf71c831aabc1993e5",
           "files": [
             "App.tsx",
             "app.json",
@@ -165,7 +165,7 @@
         "path": "/tmp/bead_count_assemble_debug_mirror_1786338261_clean.log",
         "presentAtGeneration": true,
         "buildSuccessful": true,
-        "actionableTasks": "216 actionable tasks: 55 executed, 161 up-to-date",
+        "actionableTasks": "216 actionable tasks: 17 executed, 199 up-to-date",
         "usedTencentMavenMirror": false,
         "completedAssembleDebug": true
       },
@@ -191,14 +191,14 @@
           "signal": null,
           "stdoutTail": [
             "HTTP/1.1 307 Temporary Redirect",
-            "Date: Mon, 10 Aug 2026 12:32:56 GMT",
+            "Date: Mon, 10 Aug 2026 13:02:13 GMT",
             "Content-Type: text/html; charset=UTF-8",
             "Content-Length: 169",
             "Connection: keep-alive",
             "Location: https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
             "Strict-Transport-Security: max-age=31536000; includeSubDomains; preload",
             "Server: cloudflare",
-            "CF-RAY: a28f06b06eb81d3e-LAX"
+            "CF-RAY: a28f319918192b7d-LAX"
           ],
           "stderrTail": []
         },
@@ -210,11 +210,11 @@
           "stdoutTail": [
             "http_code=307",
             "url_effective=https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
-            "remote_ip=104.16.72.101",
-            "time_total=11.432885"
+            "remote_ip=104.16.73.101",
+            "time_total=13.085469"
           ],
           "stderrTail": [
-            "curl: (28) Failed to connect to github.com port 443 after 10000 ms: Timeout was reached"
+            "curl: (28) Failed to connect to github.com port 443 after 10001 ms: Timeout was reached"
           ]
         },
         "githubReleaseProbe": {
@@ -223,7 +223,7 @@
           "signal": null,
           "stdoutTail": [],
           "stderrTail": [
-            "curl: (28) Failed to connect to github.com port 443 after 10001 ms: Timeout was reached"
+            "curl: (28) Failed to connect to github.com port 443 after 10000 ms: Timeout was reached"
           ]
         },
         "partialZipPath": "/home/liucaiyu/.gradle/wrapper/dists/gradle-9.3.1-bin/23ovyewtku6u96viwx3xl3oks/gradle-9.3.1-bin.zip.part",
@@ -241,15 +241,15 @@
       "command": "JAVA_HOME=/data00/home/liucaiyu/.local/jdks/openjdk-17-deb12/usr/lib/jvm/java-17-openjdk-amd64 PATH=\"$JAVA_HOME/bin:$PATH\" NODE_ENV=production GRADLE_OPTS='-Xmx4096m -Dorg.gradle.jvmargs=-Xmx4096m' ANDROID_HOME=/data00/home/liucaiyu/Android/Sdk ANDROID_SDK_ROOT=/data00/home/liucaiyu/Android/Sdk EXPO_NO_TELEMETRY=1 timeout --kill-after=10s 1200s ./gradlew :app:assembleRelease --no-daemon --stacktrace --console=plain --info --max-workers=4",
       "exitCode": 0,
       "result": "release_apk_built_with_embedded_js_bundle",
-      "duration": "1m 7s",
-      "taskSummary": "332 actionable tasks: 76 executed, 256 up-to-date",
+      "duration": "30s",
+      "taskSummary": "328 actionable tasks: 22 executed, 306 up-to-date",
       "apk": {
         "path": "/tmp/bead_count_prebuild_1786338261/android/app/build/outputs/apk/release/app-release.apk",
         "presentAtGeneration": true,
-        "bytes": 71852295,
+        "bytes": 71852747,
         "appSourceFingerprint": {
           "algorithm": "sha256",
-          "value": "30d7cab922eede15549ef2e8c1bd9a5b1a18e8f7782285e70635172b68d6fbb6",
+          "value": "b138f6e1ec32eecf5a01a2a6e4d727212e3a34c4c31ddfdf71c831aabc1993e5",
           "files": [
             "App.tsx",
             "app.json",
@@ -278,7 +278,7 @@
         "path": "/tmp/bead_count_assemble_release_mirror_1786338261_clean.log",
         "presentAtGeneration": true,
         "buildSuccessful": true,
-        "actionableTasks": "332 actionable tasks: 76 executed, 256 up-to-date",
+        "actionableTasks": "328 actionable tasks: 22 executed, 306 up-to-date",
         "usedTencentMavenMirror": false,
         "completedAssembleRelease": true,
         "createdEmbeddedJsBundle": true,
