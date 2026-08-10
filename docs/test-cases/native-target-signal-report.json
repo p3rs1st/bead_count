@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-10T10:58:55.091Z",
+  "generatedAt": "2026-08-10T11:35:12.075Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-target-signal.ts",
-      "sha256": "4470a26eada6ffe936d9f72ea35d3996cc5b8385fe530614a010da268b4b4310"
+      "sha256": "75ba6b5dc62b6f1d758ad2c5a7cc59660ffe71c64e9d245367d80e518d1a1f82"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -88,6 +88,7 @@
     "localTargetSignalAvailable": false
   },
   "nextCommands": [
+    "Run npm run test:native-host-capability to refresh host adb/KVM/emulator diagnostics; it writes docs/test-cases/native-host-capability-report.json and is not completion evidence.",
     "Do not repeat prior blocked native attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
     "Connect a real Android device or move to a host where /dev/kvm exists and emulator -accel-check succeeds.",
     "Then run npm run test:native-target-signal, npm run test:native-unblocker, npm run test:native-target-signal, npm run test:native-manual-session-script, and npm run native-manual-post-signal-check before preparing device fixtures."

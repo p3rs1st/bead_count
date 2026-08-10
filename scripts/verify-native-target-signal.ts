@@ -52,6 +52,8 @@ const NATIVE_UNBLOCKER_REPORT_PATH = path.join(ARTIFACT_DIR, "native-unblocker-r
 const NATIVE_TARGET_SIGNAL_REPORT_ARTIFACT = "docs/test-cases/native-target-signal-report.json";
 const NATIVE_TARGET_SIGNAL_MARKDOWN_ARTIFACT = "docs/test-cases/native-target-signal.md";
 const NATIVE_UNBLOCKER_REPORT_ARTIFACT = "docs/test-cases/native-unblocker-report.json";
+const NATIVE_HOST_CAPABILITY_COMMAND = "npm run test:native-host-capability";
+const NATIVE_HOST_CAPABILITY_ARTIFACT = "docs/test-cases/native-host-capability-report.json";
 const NATIVE_TARGET_WAIT_COMMAND =
   "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait";
 const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
@@ -307,6 +309,7 @@ let report = {
         "npm run test:completion-audit",
       ]
     : [
+        `Run ${NATIVE_HOST_CAPABILITY_COMMAND} to refresh host adb/KVM/emulator diagnostics; it writes ${NATIVE_HOST_CAPABILITY_ARTIFACT} and is not completion evidence.`,
         "Do not repeat prior blocked native attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
         "Connect a real Android device or move to a host where /dev/kvm exists and emulator -accel-check succeeds.",
         "Then run npm run test:native-target-signal, npm run test:native-unblocker, npm run test:native-target-signal, npm run test:native-manual-session-script, and npm run native-manual-post-signal-check before preparing device fixtures.",
@@ -505,6 +508,14 @@ assert(
 assert(
   report.nextCommands.every((command) => nativeTargetSignalMarkdown.includes(command)),
   "native target signal markdown must include every next command",
+);
+assert(
+  report.rerunGate.shouldRepeatBlockedNativeAttempts ||
+    (report.nextCommands[0].includes(NATIVE_HOST_CAPABILITY_COMMAND) &&
+      report.nextCommands[0].includes(NATIVE_HOST_CAPABILITY_ARTIFACT) &&
+      nativeTargetSignalMarkdown.includes(NATIVE_HOST_CAPABILITY_COMMAND) &&
+      nativeTargetSignalMarkdown.includes(NATIVE_HOST_CAPABILITY_ARTIFACT)),
+  "blocked native target signal guidance must expose host capability diagnostics as non-completion evidence",
 );
 assert(
   report.unblockSequence.every(
