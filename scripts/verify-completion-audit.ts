@@ -2480,6 +2480,7 @@ const expectedNativeManualNextActionsSourceSnapshotFiles = [
   "docs/test-cases/native-manual-capture-commands-report.json",
   "docs/test-cases/native-unblocker-report.json",
   "docs/test-cases/native-target-signal-report.json",
+  "docs/test-cases/wireless-adb-target-report.json",
   "docs/test-cases/native-device-evidence-report.json",
   "docs/test-cases/native-fixture-staging-report.json",
   "docs/test-cases/native-app-launch-prep-report.json",
@@ -2490,6 +2491,7 @@ const expectedNativeManualNextActionsAssertions = [
   "every capture command in the next action report comes from the generated queue",
   "every capture case exposes which completion blockers can be closed after passed native/manual evidence",
   "native target wait, unblocker refresh, and target-signal confirmation are surfaced before session execution",
+  "wireless adb discovery and guarded pair/connect commands are surfaced before connected-device execution",
   "preparation, capture, and finalization npm scripts exist in package.json",
   "capture command shell helper remains dry-run gated before adb-backed execution",
   "capture provenance checklist is surfaced in the capture phase before connected-device execution",
@@ -7398,7 +7400,11 @@ const nativeManualSessionPreflightReport = JSON.parse(
 ) as {
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
-  status: "blocked_no_adb_device" | "device_connected_prepare_required" | "ready_for_native_manual_capture";
+  status:
+    | "blocked_stale_apk_source"
+    | "blocked_no_adb_device"
+    | "device_connected_prepare_required"
+    | "ready_for_native_manual_capture";
   rerunGate: NativeRerunGate;
   adb: {
     command: string;
@@ -7461,6 +7467,9 @@ const nativeManualSessionPreflightReport = JSON.parse(
     directBuildApkMatchesManualPlan: boolean;
     appLaunchPrepApkMatchesManualPlan: boolean;
     deviceEvidenceMatchesManualPlan: boolean;
+    appLaunchPrepMatchesCurrentSource?: boolean;
+    appLaunchPrepRebuildRequired?: boolean;
+    currentApkSourceReady?: boolean;
   };
   manualPlanReport: {
     path: string;
@@ -7556,8 +7565,13 @@ const nativeManualSessionPreflightReport = JSON.parse(
       path: string;
       applicationId: string;
       appSourceFingerprint: AppSourceFingerprint;
+      currentAppSourceFingerprint?: AppSourceFingerprint;
+      matchesCurrentSource?: boolean;
+      rebuildRequired?: boolean;
       appLaunchPrepSource: string;
       appLaunchPrepFingerprint: AppSourceFingerprint;
+      appLaunchPrepMatchesCurrentSource?: boolean;
+      appLaunchPrepRebuildRequired?: boolean;
       presentInReport: boolean;
       presentNow: boolean;
       bytesInReport: number;
@@ -8085,6 +8099,32 @@ const nativeManualNextActionsReport = JSON.parse(readText("docs/test-cases/nativ
       unblockSequence: NativeTargetUnblockStep[];
     },
     {
+      phase: "wireless-adb-target";
+      status: string;
+      report: string;
+      markdown: string;
+      executionGate: {
+        enabled: boolean;
+        variable: string;
+        defaultMode: string;
+        missingInputs: string[];
+      };
+      localNativeTargetSignalAvailable: boolean;
+      onlineDeviceCount: number;
+      mdnsServiceCount: number;
+      connectServiceCount: number;
+      pairingServiceCount: number;
+      recommendedCommands: {
+        discover: string;
+        wait: string;
+        connect: string;
+        pair: string;
+        refreshAfterSignal: string[];
+      };
+      completionBoundary: CompletionBoundary;
+      limitation: string;
+    },
+    {
       phase: "prepare-device";
       commands: string[];
     },
@@ -8168,6 +8208,22 @@ const nativeManualNextActionsReport = JSON.parse(readText("docs/test-cases/nativ
   assertions: string[];
   limitation: string;
 };
+const nativeManualNextActionConnectPhase = nativeManualNextActionsReport.recommendedSequence.find(
+  (phase) => phase.phase === "connect-target",
+);
+const nativeManualNextActionPreparePhase = nativeManualNextActionsReport.recommendedSequence.find(
+  (phase) => phase.phase === "prepare-device",
+);
+const nativeManualNextActionCapturePhase = nativeManualNextActionsReport.recommendedSequence.find(
+  (phase) => phase.phase === "capture-evidence",
+);
+const nativeManualNextActionFinalizePhase = nativeManualNextActionsReport.recommendedSequence.find(
+  (phase) => phase.phase === "record-and-apply-results",
+);
+assert(nativeManualNextActionConnectPhase, "native manual next-actions connect-target phase is missing");
+assert(nativeManualNextActionPreparePhase, "native manual next-actions prepare-device phase is missing");
+assert(nativeManualNextActionCapturePhase, "native manual next-actions capture-evidence phase is missing");
+assert(nativeManualNextActionFinalizePhase, "native manual next-actions record-and-apply-results phase is missing");
 const nativeManualResultEntryChecklistReport = JSON.parse(
   readText("docs/test-cases/native-manual-result-entry-checklist-report.json"),
 ) as {
@@ -8338,6 +8394,9 @@ const nativeAppLaunchPrepReport = JSON.parse(readText("docs/test-cases/native-ap
     present: boolean;
     bytes: number;
     appSourceFingerprint: AppSourceFingerprint;
+    currentAppSourceFingerprint?: AppSourceFingerprint;
+    matchesCurrentSource?: boolean | null;
+    rebuildRequired?: boolean | null;
   };
   adb: {
     adbExists: boolean;
@@ -8578,6 +8637,14 @@ const nativeManualDraftReport = JSON.parse(readText("docs/test-cases/native-manu
 const nativeDirectBuildAttemptReport = JSON.parse(readText("docs/test-cases/native-direct-build-attempt-report.json")) as {
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
+  appSourceFreshness: {
+    currentAppSourceFingerprint: AppSourceFingerprint;
+    builtAppSourceFingerprint: AppSourceFingerprint;
+    debugApkMatchesCurrentSource: boolean;
+    releaseApkMatchesCurrentSource: boolean;
+    rebuildRequired: boolean;
+    rule: string;
+  };
   disposablePrebuild: {
     androidDirPresent: boolean;
     wrapperPresent: boolean;
@@ -12234,10 +12301,37 @@ assert.equal(
 );
 assert(nativeAppLaunchPrepReport.apk.path.length > 0, "native app launch prep must expose APK path");
 assert.deepEqual(
-  nativeAppLaunchPrepReport.apk.appSourceFingerprint,
+  nativeAppLaunchPrepReport.apk.currentAppSourceFingerprint ?? nativeAppLaunchPrepReport.apk.appSourceFingerprint,
   manualPlanReport.appSourceFingerprint,
-  "native app launch prep APK fingerprint must match manual plan app source fingerprint",
+  "native app launch prep current app source fingerprint must match manual plan app source fingerprint",
 );
+if (nativeAppLaunchPrepReport.apk.rebuildRequired === true) {
+  assert.notDeepEqual(
+    nativeAppLaunchPrepReport.apk.appSourceFingerprint,
+    manualPlanReport.appSourceFingerprint,
+    "stale native app launch prep APK fingerprint must differ from manual plan app source fingerprint",
+  );
+  assert.equal(
+    nativeAppLaunchPrepReport.apk.matchesCurrentSource,
+    false,
+    "stale native app launch prep APK must be marked as not matching current source",
+  );
+  assert.equal(
+    nativeAppLaunchPrepReport.assessment.result,
+    "apk_stale_for_native_app_launch",
+    "stale native app launch prep APK must produce the stale APK blocker",
+  );
+} else {
+  assert.deepEqual(
+    nativeAppLaunchPrepReport.apk.appSourceFingerprint,
+    manualPlanReport.appSourceFingerprint,
+    "fresh native app launch prep APK fingerprint must match manual plan app source fingerprint",
+  );
+  assert(
+    nativeAppLaunchPrepReport.apk.matchesCurrentSource !== false,
+    "fresh native app launch prep APK must not be marked as stale",
+  );
+}
 assert.deepEqual(
   nativeAppLaunchPrepReport.rerunGate,
   nativeUnblockerReport.rerunGate,
@@ -12277,6 +12371,7 @@ if (nativeAppLaunchPrepReport.status === "launched") {
   assert(
     [
       "apk_missing_for_native_app_launch",
+      "apk_stale_for_native_app_launch",
       "no_adb_device_online_for_native_app_launch",
       "adb_device_online_but_install_failed",
       "adb_device_online_but_app_not_foreground_after_launch",
@@ -15515,9 +15610,9 @@ assert.deepEqual(
 assert.deepEqual(
   nativeManualSessionScriptReport.commandSummary,
   {
-    prepareCommandCount: nativeManualNextActionsReport.recommendedSequence[1].commands.length,
+    prepareCommandCount: nativeManualNextActionPreparePhase.commands.length,
     captureCommandCount: nativeManualCaptureCommandsReport.commandCount,
-    finalizationCommandCount: nativeManualNextActionsReport.recommendedSequence[3].finalizationCommands.length,
+    finalizationCommandCount: nativeManualNextActionFinalizePhase.finalizationCommands.length,
     caseCount: nativeManualNextActionsReport.totals.caseCount,
     missingEvidenceFileCount: nativeManualNextActionsReport.totals.missingEvidenceFiles.length,
   },
@@ -15531,11 +15626,11 @@ assert.deepEqual(
     deviceEvidenceStatus: nativeManualNextActionsReport.currentBlockers.deviceEvidenceStatus,
     fixtureStagingStatus: nativeManualNextActionsReport.currentBlockers.fixtureStagingStatus,
     appLaunchPrepStatus: nativeManualNextActionsReport.currentBlockers.appLaunchPrepStatus,
-    connectTargetCommands: nativeManualNextActionsReport.recommendedSequence[0].unblockSequence.map((step) => step.command),
+    connectTargetCommands: nativeManualNextActionConnectPhase.unblockSequence.map((step) => step.command),
     preflightCommand: nativeManualNextActionsReport.recommendedSession.preflightCommand,
     captureDeviceEvidenceGate: nativeManualCaptureCommandsReport.script.deviceEvidenceGate,
     captureDeviceEvidenceReadyCheck: nativeManualCaptureCommandsReport.script.deviceEvidenceReadyCheck,
-    rerunGate: nativeManualNextActionsReport.recommendedSequence[0].rerunGate,
+    rerunGate: nativeManualNextActionConnectPhase.rerunGate,
   },
   "native manual session script device-readiness summary must mirror next-actions and capture-helper gates",
 );
@@ -15611,7 +15706,7 @@ assert.deepEqual(
   })),
   "native manual session script result-entry case summaries must mirror the result-entry checklist report",
 );
-const expectedNextRecommendedCaptureCase = nativeManualNextActionsReport.recommendedSequence[2].cases[0];
+const expectedNextRecommendedCaptureCase = nativeManualNextActionCapturePhase.cases[0];
 assert(expectedNextRecommendedCaptureCase, "native manual session script requires a next recommended capture case");
 const expectedNextRecommendedCapture = {
   caseId: expectedNextRecommendedCaptureCase.id,
@@ -15628,7 +15723,7 @@ const expectedNextRecommendedCapture = {
     .replace("<label>", expectedNextRecommendedCaptureCase.nextCaptureLabel),
   notesTemplate: expectedNextRecommendedCaptureCase.notesTemplate,
   canonicalNotesFile: expectedNextRecommendedCaptureCase.canonicalNotesFile,
-  suggestedCandidateFile: nativeManualNextActionsReport.recommendedSequence[3].defaultCandidate,
+  suggestedCandidateFile: nativeManualNextActionFinalizePhase.defaultCandidate,
   readyForResultEntry: expectedNextRecommendedCaptureCase.readyForResultEntry,
   candidateCheckStatus: expectedNextRecommendedCaptureCase.candidateCheckStatus,
   candidateCheckBlockedReason: expectedNextRecommendedCaptureCase.candidateCheckBlockedReason,
@@ -16100,10 +16195,10 @@ assert(
     /run_finalize/.test(nativeManualSessionAllPhase),
   "native manual session script must be phase-gated, delegate capture, and keep completion boundary explicit",
 );
-for (const command of nativeManualNextActionsReport.recommendedSequence[1].commands) {
+for (const command of nativeManualNextActionPreparePhase.commands) {
   assert(nativeManualSessionScript.includes(command), `native manual session script is missing prepare command: ${command}`);
 }
-for (const command of nativeManualNextActionsReport.recommendedSequence[3].finalizationCommands) {
+for (const command of nativeManualNextActionFinalizePhase.finalizationCommands) {
   const candidatePrefix = "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json ";
   const expectedCommand = command.startsWith(candidatePrefix) ? command.slice(candidatePrefix.length) : command;
   assert(nativeManualSessionScript.includes(expectedCommand), `native manual session script is missing finalization command: ${expectedCommand}`);
@@ -16126,16 +16221,32 @@ assertSourceSnapshotsCurrent(
   expectedNativeManualSessionPreflightSourceSnapshotFiles,
 );
 assert.equal(nativeManualSessionPreflightReport.passed, true, "native manual session preflight report must pass");
+const expectedNativeManualSessionPreflightStatus =
+  nativeManualSessionPreflightReport.appSourceFingerprint.currentApkSourceReady === false
+    ? "blocked_stale_apk_source"
+    : nativeManualSessionPreflightReport.rerunGate.shouldRepeatBlockedNativeAttempts &&
+        nativeDeviceEvidenceReport.status === "evidence_collected"
+      ? "ready_for_native_manual_capture"
+      : nativeManualSessionPreflightReport.rerunGate.shouldRepeatBlockedNativeAttempts
+        ? "device_connected_prepare_required"
+        : "blocked_no_adb_device";
 assert.equal(
   nativeManualSessionPreflightReport.status,
-  nativeManualSessionPreflightReport.rerunGate.shouldRepeatBlockedNativeAttempts &&
-    nativeDeviceEvidenceReport.status === "evidence_collected"
-    ? "ready_for_native_manual_capture"
-    : nativeManualSessionPreflightReport.rerunGate.shouldRepeatBlockedNativeAttempts
-      ? "device_connected_prepare_required"
-      : "blocked_no_adb_device",
-  "native manual session preflight status must mirror current target availability and preparation state",
+  expectedNativeManualSessionPreflightStatus,
+  "native manual session preflight status must mirror APK source freshness, current target availability, and preparation state",
 );
+if (nativeManualSessionPreflightReport.status === "blocked_stale_apk_source") {
+  assert.equal(
+    nativeManualSessionPreflightReport.appSourceFingerprint.currentApkSourceReady,
+    false,
+    "blocked_stale_apk_source must mean current APK source is not ready",
+  );
+  assert.equal(
+    nativeManualSessionPreflightReport.appSourceFingerprint.appLaunchPrepRebuildRequired,
+    true,
+    "blocked_stale_apk_source must require APK rebuild in app launch prep",
+  );
+}
 assert(
   nativeDeviceEvidenceReport.status === "blocked" || nativeDeviceEvidenceReport.status === "evidence_collected",
   "native manual session preflight depends on the current native device evidence status schema",
@@ -16231,17 +16342,51 @@ assert.deepEqual(
   [],
   "native manual session preflight bootstrapped adb probe must not emit stderr",
 );
+assert.equal(
+  nativeManualSessionPreflightReport.appSourceFingerprint.algorithm,
+  manualPlanReport.appSourceFingerprint.algorithm,
+  "native manual session preflight app source fingerprint algorithm must mirror the manual plan report",
+);
+assert.equal(
+  nativeManualSessionPreflightReport.appSourceFingerprint.value,
+  manualPlanReport.appSourceFingerprint.value,
+  "native manual session preflight current app source fingerprint must mirror the manual plan report",
+);
 assert.deepEqual(
-  nativeManualSessionPreflightReport.appSourceFingerprint,
-  {
-    ...manualPlanReport.appSourceFingerprint,
-    sourceReport: "docs/test-cases/manual-native-plan-report.json",
-    sessionScriptMatchesManualPlan: true,
-    directBuildApkMatchesManualPlan: true,
-    appLaunchPrepApkMatchesManualPlan: true,
-    deviceEvidenceMatchesManualPlan: true,
-  },
-  "native manual session preflight must expose the current app source fingerprint gate",
+  nativeManualSessionPreflightReport.appSourceFingerprint.files,
+  manualPlanReport.appSourceFingerprint.files,
+  "native manual session preflight app source fingerprint file list must mirror the manual plan report",
+);
+assert.equal(
+  nativeManualSessionPreflightReport.appSourceFingerprint.sourceReport,
+  "docs/test-cases/manual-native-plan-report.json",
+  "native manual session preflight app source fingerprint source report changed unexpectedly",
+);
+assert.equal(
+  nativeManualSessionPreflightReport.appSourceFingerprint.sessionScriptMatchesManualPlan,
+  true,
+  "native manual session preflight session script fingerprint must match manual plan",
+);
+assert.equal(
+  nativeManualSessionPreflightReport.appSourceFingerprint.deviceEvidenceMatchesManualPlan,
+  true,
+  "native manual session preflight device evidence fingerprint must match manual plan",
+);
+assert.equal(
+  nativeManualSessionPreflightReport.appSourceFingerprint.directBuildApkMatchesManualPlan,
+  !nativeDirectBuildAttemptReport.appSourceFreshness.rebuildRequired,
+  "native manual session preflight direct-build APK freshness flag must mirror direct build report",
+);
+assert.equal(
+  nativeManualSessionPreflightReport.appSourceFingerprint.appLaunchPrepApkMatchesManualPlan,
+  nativeAppLaunchPrepReport.apk.matchesCurrentSource === true,
+  "native manual session preflight app-launch APK freshness flag must mirror app launch prep report",
+);
+assert.equal(
+  nativeManualSessionPreflightReport.appSourceFingerprint.currentApkSourceReady,
+  !nativeDirectBuildAttemptReport.appSourceFreshness.rebuildRequired &&
+    nativeAppLaunchPrepReport.apk.matchesCurrentSource === true,
+  "native manual session preflight current APK source readiness must mirror direct-build and app-launch freshness",
 );
 assert.deepEqual(
   nativeManualSessionPreflightReport.manualPlanReport,
@@ -16363,8 +16508,8 @@ assert.deepEqual(
     candidateCheckStatus: "blocked_missing_evidence_files",
     candidateCheckBlockedReason:
       "Default candidate init, readiness, and apply are blocked until every native/manual capture artifact exists and every canonical notes file is completed.",
-    caseReadinessBlockerCount: nativeManualNextActionsReport.recommendedSequence[2].cases.length,
-    caseReadinessBlockers: nativeManualNextActionsReport.recommendedSequence[2].cases.map((manualCase) => ({
+    caseReadinessBlockerCount: nativeManualNextActionCapturePhase.cases.length,
+    caseReadinessBlockers: nativeManualNextActionCapturePhase.cases.map((manualCase) => ({
       id: manualCase.id,
       readyForResultEntry: manualCase.readyForResultEntry,
       candidateCheckStatus: manualCase.candidateCheckStatus,
@@ -16388,15 +16533,44 @@ assert(
 assert.equal(nativeManualSessionPreflightReport.inputs.apk.presentNow, true, "native manual session preflight must keep APK input available");
 assert(nativeManualSessionPreflightReport.inputs.apk.bytesNow > 0, "native manual session preflight APK input must be non-empty");
 assert.deepEqual(
-  nativeManualSessionPreflightReport.inputs.apk.appSourceFingerprint,
+  nativeManualSessionPreflightReport.inputs.apk.currentAppSourceFingerprint ??
+    nativeManualSessionPreflightReport.inputs.apk.appSourceFingerprint,
   manualPlanReport.appSourceFingerprint,
-  "native manual session preflight APK input fingerprint must match manual plan",
+  "native manual session preflight APK current source fingerprint must match manual plan",
 );
-assert.deepEqual(
-  nativeManualSessionPreflightReport.inputs.apk.appLaunchPrepFingerprint,
-  manualPlanReport.appSourceFingerprint,
-  "native manual session preflight app launch prep fingerprint must match manual plan",
+assert.equal(
+  nativeManualSessionPreflightReport.inputs.apk.rebuildRequired,
+  nativeManualSessionPreflightReport.inputs.apk.matchesCurrentSource === false,
+  "native manual session preflight APK input rebuild flag must mirror source freshness",
 );
+if (nativeManualSessionPreflightReport.inputs.apk.rebuildRequired === true) {
+  assert.notDeepEqual(
+    nativeManualSessionPreflightReport.inputs.apk.appSourceFingerprint,
+    manualPlanReport.appSourceFingerprint,
+    "stale native manual session preflight APK input fingerprint must differ from manual plan",
+  );
+  assert.notDeepEqual(
+    nativeManualSessionPreflightReport.inputs.apk.appLaunchPrepFingerprint,
+    manualPlanReport.appSourceFingerprint,
+    "stale native manual session preflight app launch prep fingerprint must differ from manual plan",
+  );
+  assert.equal(
+    nativeManualSessionPreflightReport.inputs.apk.appLaunchPrepRebuildRequired,
+    true,
+    "stale native manual session preflight app launch prep input must require rebuild",
+  );
+} else {
+  assert.deepEqual(
+    nativeManualSessionPreflightReport.inputs.apk.appSourceFingerprint,
+    manualPlanReport.appSourceFingerprint,
+    "fresh native manual session preflight APK input fingerprint must match manual plan",
+  );
+  assert.deepEqual(
+    nativeManualSessionPreflightReport.inputs.apk.appLaunchPrepFingerprint,
+    manualPlanReport.appSourceFingerprint,
+    "fresh native manual session preflight app launch prep fingerprint must match manual plan",
+  );
+}
 assert.equal(
   nativeManualSessionPreflightReport.inputs.localFixtureCount,
   nativeFixtureStagingReport.localFixtures.length,
@@ -19935,7 +20109,7 @@ assert(
 );
 assert.deepEqual(
   nativeManualNextActionsReport.recommendedSequence.map((phase) => phase.phase),
-  ["connect-target", "prepare-device", "capture-evidence", "record-and-apply-results"],
+  ["connect-target", "wireless-adb-target", "prepare-device", "capture-evidence", "record-and-apply-results"],
   "native manual next-actions must preserve the device execution phase order",
 );
 const nextActionConnectPhase = nativeManualNextActionsReport.recommendedSequence[0];
@@ -19969,6 +20143,27 @@ assert.deepEqual(
   nativeTargetSignalReport.unblockSequence,
   "native manual next-actions connect phase must mirror the native target-signal unblock sequence",
 );
+const nextActionWirelessAdbPhase = nativeManualNextActionsReport.recommendedSequence[1];
+assert.equal(
+  nextActionWirelessAdbPhase.phase,
+  "wireless-adb-target",
+  "native manual next-actions wireless adb phase changed unexpectedly",
+);
+assert.equal(
+  nextActionWirelessAdbPhase.completionBoundary.isCompletionEvidence,
+  false,
+  "native manual next-actions wireless adb phase must not be completion evidence",
+);
+assert.equal(
+  nextActionWirelessAdbPhase.executionGate.enabled,
+  false,
+  "native manual next-actions wireless adb phase must default to guidance-only mode",
+);
+assert(
+  /does not install or launch the app/.test(nextActionWirelessAdbPhase.limitation) &&
+    /record case evidence/.test(nextActionWirelessAdbPhase.limitation),
+  "native manual next-actions wireless adb phase must keep native evidence boundaries explicit",
+);
 assert.equal(
   nextActionConnectPhase.unblockSequence[0].id,
   nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts ? "refresh-native-unblocker" : "wait-for-native-target",
@@ -19995,13 +20190,13 @@ assert.equal(
   nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts,
   "native manual next-actions connect phase must mirror the current native rerun gate",
 );
-const nextActionPreparePhase = nativeManualNextActionsReport.recommendedSequence[1];
+const nextActionPreparePhase = nativeManualNextActionPreparePhase;
 assert.deepEqual(
   nextActionPreparePhase.commands,
   nativeManualExecutionQueueReport.preparationCommands,
   "native manual next-actions prepare phase must mirror queue preparation commands",
 );
-const nextActionCapturePhase = nativeManualNextActionsReport.recommendedSequence[2];
+const nextActionCapturePhase = nativeManualNextActionCapturePhase;
 assert.equal(
   nextActionCapturePhase.dryRunCommand,
   `bash ${nativeManualCaptureCommandsReport.script.file}`,
@@ -20113,7 +20308,7 @@ for (const manualCase of nextActionCapturePhase.cases) {
     `${manualCase.id} next action must expose which completion blockers it can close after passing`,
   );
 }
-const nextActionFinalizePhase = nativeManualNextActionsReport.recommendedSequence[3];
+const nextActionFinalizePhase = nativeManualNextActionFinalizePhase;
 assert.equal(
   nextActionFinalizePhase.defaultCandidate,
   nativeManualCleanStateReport.defaultCandidate.path,
@@ -21625,9 +21820,26 @@ assert.equal(
 assert.equal(nativeDirectBuildAttemptReport.observedAttempt.gradleBuild.apk.presentAtGeneration, true, "native direct build must record generated APK");
 assert(nativeDirectBuildAttemptReport.observedAttempt.gradleBuild.apk.bytes > 1024 * 1024, "native direct build APK file is empty or truncated");
 assert.deepEqual(
-  nativeDirectBuildAttemptReport.observedAttempt.gradleBuild.apk.appSourceFingerprint,
+  nativeDirectBuildAttemptReport.appSourceFreshness.currentAppSourceFingerprint,
   manualPlanReport.appSourceFingerprint,
-  "native direct build debug APK fingerprint must match manual plan app source fingerprint",
+  "native direct build current app source fingerprint must match manual plan app source fingerprint",
+);
+assert.deepEqual(
+  nativeDirectBuildAttemptReport.observedAttempt.gradleBuild.apk.appSourceFingerprint,
+  nativeDirectBuildAttemptReport.appSourceFreshness.builtAppSourceFingerprint,
+  "native direct build debug APK fingerprint must match disposable build input fingerprint",
+);
+assert.equal(
+  nativeDirectBuildAttemptReport.appSourceFreshness.debugApkMatchesCurrentSource,
+  nativeDirectBuildAttemptReport.observedAttempt.gradleBuild.apk.appSourceFingerprint.value ===
+    nativeDirectBuildAttemptReport.appSourceFreshness.currentAppSourceFingerprint.value,
+  "native direct build debug APK freshness flag must compare built and current source fingerprints",
+);
+assert.equal(
+  nativeDirectBuildAttemptReport.appSourceFreshness.rebuildRequired,
+  !nativeDirectBuildAttemptReport.appSourceFreshness.debugApkMatchesCurrentSource ||
+    !nativeDirectBuildAttemptReport.appSourceFreshness.releaseApkMatchesCurrentSource,
+  "native direct build rebuild flag must follow debug/release APK source freshness",
 );
 assert.equal(
   nativeDirectBuildAttemptReport.observedAttempt.gradleBuild.apk.applicationId,
@@ -21655,6 +21867,12 @@ assert.deepEqual(
   nativeDirectBuildAttemptReport.observedAttempt.releaseGradleBuild.apk.appSourceFingerprint,
   nativeDirectBuildAttemptReport.observedAttempt.gradleBuild.apk.appSourceFingerprint,
   "native direct build release APK fingerprint must match debug APK fingerprint",
+);
+assert.equal(
+  nativeDirectBuildAttemptReport.appSourceFreshness.releaseApkMatchesCurrentSource,
+  nativeDirectBuildAttemptReport.observedAttempt.releaseGradleBuild.apk.appSourceFingerprint.value ===
+    nativeDirectBuildAttemptReport.appSourceFreshness.currentAppSourceFingerprint.value,
+  "native direct build release APK freshness flag must compare built and current source fingerprints",
 );
 assert.equal(
   nativeDirectBuildAttemptReport.observedAttempt.releaseGradleBuild.apk.applicationId,
@@ -24565,7 +24783,11 @@ type NativeManualRerunTargetGateAudit = {
 };
 
 type NativeManualSessionPreflightGateAudit = {
-  status: "blocked_no_adb_device" | "device_connected_prepare_required" | "ready_for_native_manual_capture";
+  status:
+    | "blocked_stale_apk_source"
+    | "blocked_no_adb_device"
+    | "device_connected_prepare_required"
+    | "ready_for_native_manual_capture";
   gateClosed: boolean;
   passed: boolean;
   onlineDeviceCount: number;
@@ -26218,13 +26440,8 @@ assert.equal(
 );
 assert.equal(
   nativeManualSessionPreflightGateAudit.status,
-  nativeManualSessionPreflightReport.rerunGate.shouldRepeatBlockedNativeAttempts &&
-    nativeDeviceEvidenceReport.status === "evidence_collected"
-    ? "ready_for_native_manual_capture"
-    : nativeManualSessionPreflightReport.rerunGate.shouldRepeatBlockedNativeAttempts
-      ? "device_connected_prepare_required"
-      : "blocked_no_adb_device",
-  "native manual session preflight gate audit status must mirror current target availability and preparation state",
+  expectedNativeManualSessionPreflightStatus,
+  "native manual session preflight gate audit status must mirror APK source freshness, current target availability, and preparation state",
 );
 assert.equal(
   nativeManualSessionPreflightGateAudit.gateClosed,
@@ -26275,8 +26492,8 @@ assert.deepEqual(
     requiresReadinessBeforeApply: true,
     notCompletionEvidence: true,
     candidateCheckStatus: "blocked_missing_evidence_files",
-    caseReadinessBlockerCount: nativeManualNextActionsReport.recommendedSequence[2].cases.length,
-    caseReadinessBlockers: nativeManualNextActionsReport.recommendedSequence[2].cases.map((manualCase) => ({
+    caseReadinessBlockerCount: nativeManualNextActionCapturePhase.cases.length,
+    caseReadinessBlockers: nativeManualNextActionCapturePhase.cases.map((manualCase) => ({
       id: manualCase.id,
       candidateBlockedWhileCaseReports: manualCase.candidateBlockedWhileCaseReports,
     })),
@@ -26357,22 +26574,23 @@ const nativeManualAppSourceFreshnessAudit: NativeManualAppSourceFreshnessAudit =
     {
       name: "native-app-launch-prep",
       report: "docs/test-cases/native-app-launch-prep-report.json",
-      fingerprint: nativeAppLaunchPrepReport.apk.appSourceFingerprint.value,
-      current: nativeAppLaunchPrepReport.apk.appSourceFingerprint.value === currentAppSourceFingerprint,
+      fingerprint:
+        (nativeAppLaunchPrepReport.apk.currentAppSourceFingerprint ?? nativeAppLaunchPrepReport.apk.appSourceFingerprint).value,
+      current:
+        (nativeAppLaunchPrepReport.apk.currentAppSourceFingerprint ?? nativeAppLaunchPrepReport.apk.appSourceFingerprint)
+          .value === currentAppSourceFingerprint,
     },
     {
-      name: "native-direct-build-debug-apk",
+      name: "native-direct-build-debug-current-source",
       report: "docs/test-cases/native-direct-build-attempt-report.json",
-      fingerprint: nativeDirectBuildAttemptReport.observedAttempt.gradleBuild.apk.appSourceFingerprint.value,
-      current:
-        nativeDirectBuildAttemptReport.observedAttempt.gradleBuild.apk.appSourceFingerprint.value === currentAppSourceFingerprint,
+      fingerprint: nativeDirectBuildAttemptReport.appSourceFreshness.currentAppSourceFingerprint.value,
+      current: nativeDirectBuildAttemptReport.appSourceFreshness.currentAppSourceFingerprint.value === currentAppSourceFingerprint,
     },
     {
-      name: "native-direct-build-release-apk",
+      name: "native-direct-build-release-current-source",
       report: "docs/test-cases/native-direct-build-attempt-report.json",
-      fingerprint: nativeDirectBuildAttemptReport.observedAttempt.releaseGradleBuild.apk.appSourceFingerprint.value,
-      current:
-        nativeDirectBuildAttemptReport.observedAttempt.releaseGradleBuild.apk.appSourceFingerprint.value === currentAppSourceFingerprint,
+      fingerprint: nativeDirectBuildAttemptReport.appSourceFreshness.currentAppSourceFingerprint.value,
+      current: nativeDirectBuildAttemptReport.appSourceFreshness.currentAppSourceFingerprint.value === currentAppSourceFingerprint,
     },
     {
       name: "native-result-readiness",
@@ -29975,7 +30193,7 @@ assert.equal(finalCompletionDecisionAudit.objectiveRestatement.deliverableCount,
 assert.equal(finalCompletionDecisionAudit.objectiveRestatement.promptChecklistItems, 24, "final completion decision audit must cover every prompt checklist item");
 assert.equal(finalCompletionDecisionAudit.inspectedEvidence.localMissingArtifacts, 0, "final completion decision audit must inspect local missing artifacts");
 assert.equal(finalCompletionDecisionAudit.inspectedEvidence.sourceSnapshotMismatches, 0, "final completion decision audit must inspect source snapshot freshness");
-assert.equal(finalCompletionDecisionAudit.proxySignalsRejected.length, 68, "final completion decision audit must list rejected proxy signals");
+assert.equal(finalCompletionDecisionAudit.proxySignalsRejected.length, 69, "final completion decision audit must list rejected proxy signals");
 assert(
   finalCompletionDecisionAudit.proxySignalsRejected.every((signal) => signal.completionEvidence === false),
   "final completion decision audit must reject proxy signals as completion evidence",
@@ -31137,7 +31355,7 @@ let report = {
       captureCommandCount: nativeManualNextActionsReport.totals.captureCommandCount,
       localUnblockerAvailable: nativeManualNextActionsReport.currentBlockers.localUnblockerAvailable,
       onlineDeviceCount: nativeManualNextActionsReport.currentBlockers.onlineDeviceCount,
-      defaultCandidateExists: nativeManualNextActionsReport.recommendedSequence[3].defaultCandidateExists,
+      defaultCandidateExists: nativeManualNextActionFinalizePhase.defaultCandidateExists,
     },
     nativeManualNextActionsLimitation: nativeManualNextActionsReport.limitation,
     nativeManualResultEntryChecklistStatus: {
