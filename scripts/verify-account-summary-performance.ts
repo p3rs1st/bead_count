@@ -207,8 +207,8 @@ assertIncludes(appSource, "const collapseAccountsText = `收起到 ${accountList
 assertIncludes(appSource, "const showMoreAccountsActionText = isBusy ? '处理中' : showMoreAccountsText;", "account list busy action labels");
 assertIncludes(appSource, "const collapseAccountsActionText = isBusy ? '处理中' : collapseAccountsText;", "account list busy action labels");
 assertIncludes(appSource, "const collapseAccountsAccessibilityLabel = `收起账号列表，当前显示 ${visibleAccounts.length} 个，收起到 ${accountListInitialVisibleCount} 个`;", "account list collapse accessibility label");
-assertIncludes(appSource, "const showMoreAccountsAccessibilityHint = '只展开当前账号列表显示范围，不会切换、重命名或删除账号。';", "account list accessibility hints");
-assertIncludes(appSource, "const collapseAccountsAccessibilityHint = '只收起当前账号列表显示范围，不会切换、重命名或删除账号。';", "account list accessibility hints");
+assertIncludes(appSource, "const showMoreAccountsAccessibilityHint = busyListRangeAccessibilityHint('只展开当前账号列表显示范围，不会切换、重命名或删除账号。', '账号列表');", "account list accessibility hints");
+assertIncludes(appSource, "const collapseAccountsAccessibilityHint = busyListRangeAccessibilityHint('只收起当前账号列表显示范围，不会切换、重命名或删除账号。', '账号列表');", "account list accessibility hints");
 assertIncludes(appSource, "const nextVisibleCount = Math.min(filteredAccounts.length, visibleAccounts.length + accountListVisibleBatchSize);", "account list windowing");
 assertIncludes(appSource, "notifyWindowedListRangeChange('账号列表已展开', visibleAccounts.length, nextVisibleCount, filteredAccounts.length, '个账号', '账号数据未改变，当前账号未切换。');", "account list windowing");
 assertIncludes(appSource, "const collapseAccountList = () => {", "account list windowing");

@@ -522,6 +522,20 @@ assert(
   ].every((snippet) => appSource.includes(snippet)),
   "busy filter controls must explain why filtering is unavailable",
 );
+assert(
+  [
+    "const busyListRangeAccessibilityHint = (hint: string, target: string) => isBusy ? `${hint}当前正在处理操作，完成前不能调整${target}显示范围。` : hint;",
+    "const showMoreInventoryAccessibilityHint = busyListRangeAccessibilityHint('只展开当前库存列表显示范围，不会修改库存数量。', '库存列表');",
+    "const collapseInventoryAccessibilityHint = busyListRangeAccessibilityHint('只收起当前库存列表显示范围，不会修改库存数量。', '库存列表');",
+    "const showMorePatternsAccessibilityHint = busyListRangeAccessibilityHint('只展开当前图纸列表显示范围，不会修改图纸或库存。', '图纸列表');",
+    "const collapsePatternsAccessibilityHint = busyListRangeAccessibilityHint('只收起当前图纸列表显示范围，不会修改图纸或库存。', '图纸列表');",
+    "const showMorePatternDetailAccessibilityHint = busyListRangeAccessibilityHint('只展开当前图纸明细显示范围，不会修改图纸或库存。', '图纸明细');",
+    "const collapsePatternDetailAccessibilityHint = busyListRangeAccessibilityHint('只收起当前图纸明细显示范围，不会修改图纸或库存。', '图纸明细');",
+    "const showMoreAccountsAccessibilityHint = busyListRangeAccessibilityHint('只展开当前账号列表显示范围，不会切换、重命名或删除账号。', '账号列表');",
+    "const collapseAccountsAccessibilityHint = busyListRangeAccessibilityHint('只收起当前账号列表显示范围，不会切换、重命名或删除账号。', '账号列表');",
+  ].every((snippet) => appSource.includes(snippet)),
+  "busy windowed list controls must explain why display range controls are unavailable",
+);
 assert.deepEqual(issues, [], "interactive accessibility issues were found");
 
 const keyboardTapPersistence: KeyboardTapPersistence = {

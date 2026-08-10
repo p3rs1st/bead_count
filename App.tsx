@@ -2161,6 +2161,7 @@ function AppContent() {
   const inputClearAccessibilityHint = '只会清空当前输入内容，不会修改库存、图纸或账号数据。';
   const inventoryEditInputAccessibilityHint = '输入内容只会更新预览，不会立即修改库存；检查后点应用保存。';
   const colorQueryInputAccessibilityHint = '输入内容只会查询当前库存和图纸需求，不会修改库存数量。';
+  const busyListRangeAccessibilityHint = (hint: string, target: string) => isBusy ? `${hint}当前正在处理操作，完成前不能调整${target}显示范围。` : hint;
   const inventoryFilterCounts = activeInventorySummary.filterCounts;
   const activePatternSummary = useMemo(
     () => summarizePatternsFromMap(activeData.patterns, activeInventoryCountMap),
@@ -2307,8 +2308,8 @@ function AppContent() {
   const inventoryCellStatusText = isBusy ? '处理中' : '';
   const showMoreInventoryAccessibilityLabel = `显示更多库存，剩余 ${hiddenFilteredInventoryCount} 色`;
   const collapseInventoryAccessibilityLabel = `收起库存列表，当前显示 ${visibleInventory.length} 色，收起到 ${inventoryListInitialVisibleCount} 色`;
-  const showMoreInventoryAccessibilityHint = '只展开当前库存列表显示范围，不会修改库存数量。';
-  const collapseInventoryAccessibilityHint = '只收起当前库存列表显示范围，不会修改库存数量。';
+  const showMoreInventoryAccessibilityHint = busyListRangeAccessibilityHint('只展开当前库存列表显示范围，不会修改库存数量。', '库存列表');
+  const collapseInventoryAccessibilityHint = busyListRangeAccessibilityHint('只收起当前库存列表显示范围，不会修改库存数量。', '库存列表');
   const inventoryFilterAccessibilityHint = (hint: string) => isBusy ? `${hint}当前正在处理操作，完成前不能切换库存筛选。` : hint;
   const showMoreInventoryBusyAccessibilityLabel = isBusy ? `${showMoreInventoryAccessibilityLabel}，处理中` : showMoreInventoryAccessibilityLabel;
   const collapseInventoryBusyAccessibilityLabel = isBusy ? `${collapseInventoryAccessibilityLabel}，处理中` : collapseInventoryAccessibilityLabel;
@@ -2526,8 +2527,8 @@ function AppContent() {
     : `当前已显示全部图纸，共 ${activeData.patterns.length} 张；不会修改图纸或库存。`;
   const showMorePatternsAccessibilityLabel = `显示更多图纸，剩余 ${hiddenFilteredPatternCount} 张`;
   const collapsePatternsAccessibilityLabel = `收起图纸列表，当前显示 ${visiblePatterns.length} 张，收起到 ${patternListInitialVisibleCount} 张`;
-  const showMorePatternsAccessibilityHint = '只展开当前图纸列表显示范围，不会修改图纸或库存。';
-  const collapsePatternsAccessibilityHint = '只收起当前图纸列表显示范围，不会修改图纸或库存。';
+  const showMorePatternsAccessibilityHint = busyListRangeAccessibilityHint('只展开当前图纸列表显示范围，不会修改图纸或库存。', '图纸列表');
+  const collapsePatternsAccessibilityHint = busyListRangeAccessibilityHint('只收起当前图纸列表显示范围，不会修改图纸或库存。', '图纸列表');
   const patternFilterAccessibilityHint = (hint: string) => isBusy ? `${hint}当前正在处理操作，完成前不能切换图纸筛选。` : hint;
   const showMorePatternsBusyAccessibilityLabel = isBusy ? `${showMorePatternsAccessibilityLabel}，处理中` : showMorePatternsAccessibilityLabel;
   const collapsePatternsBusyAccessibilityLabel = isBusy ? `${collapsePatternsAccessibilityLabel}，处理中` : collapsePatternsAccessibilityLabel;
@@ -2901,8 +2902,8 @@ function AppContent() {
   const collapsePatternDetailActionText = isBusy ? '处理中' : collapsePatternDetailText;
   const showMorePatternDetailAccessibilityLabel = `显示更多图纸明细，剩余 ${hiddenSelectedPatternRowCount} 色`;
   const collapsePatternDetailAccessibilityLabel = `收起图纸明细，当前显示 ${visibleSelectedPatternRows.length} 色，收起到 ${patternDetailInitialVisibleCount} 色`;
-  const showMorePatternDetailAccessibilityHint = '只展开当前图纸明细显示范围，不会修改图纸或库存。';
-  const collapsePatternDetailAccessibilityHint = '只收起当前图纸明细显示范围，不会修改图纸或库存。';
+  const showMorePatternDetailAccessibilityHint = busyListRangeAccessibilityHint('只展开当前图纸明细显示范围，不会修改图纸或库存。', '图纸明细');
+  const collapsePatternDetailAccessibilityHint = busyListRangeAccessibilityHint('只收起当前图纸明细显示范围，不会修改图纸或库存。', '图纸明细');
   const showMorePatternDetailBusyAccessibilityLabel = isBusy ? `${showMorePatternDetailAccessibilityLabel}，处理中` : showMorePatternDetailAccessibilityLabel;
   const collapsePatternDetailBusyAccessibilityLabel = isBusy ? `${collapsePatternDetailAccessibilityLabel}，处理中` : collapsePatternDetailAccessibilityLabel;
   const patternDetailUsageText = selectedPatternDetail
@@ -3277,8 +3278,8 @@ function AppContent() {
   const collapseAccountsActionText = isBusy ? '处理中' : collapseAccountsText;
   const showMoreAccountsAccessibilityLabel = `显示更多账号，剩余 ${hiddenFilteredAccountCount} 个`;
   const collapseAccountsAccessibilityLabel = `收起账号列表，当前显示 ${visibleAccounts.length} 个，收起到 ${accountListInitialVisibleCount} 个`;
-  const showMoreAccountsAccessibilityHint = '只展开当前账号列表显示范围，不会切换、重命名或删除账号。';
-  const collapseAccountsAccessibilityHint = '只收起当前账号列表显示范围，不会切换、重命名或删除账号。';
+  const showMoreAccountsAccessibilityHint = busyListRangeAccessibilityHint('只展开当前账号列表显示范围，不会切换、重命名或删除账号。', '账号列表');
+  const collapseAccountsAccessibilityHint = busyListRangeAccessibilityHint('只收起当前账号列表显示范围，不会切换、重命名或删除账号。', '账号列表');
   const showMoreAccountsBusyAccessibilityLabel = isBusy ? `${showMoreAccountsAccessibilityLabel}，处理中` : showMoreAccountsAccessibilityLabel;
   const collapseAccountsBusyAccessibilityLabel = isBusy ? `${collapseAccountsAccessibilityLabel}，处理中` : collapseAccountsAccessibilityLabel;
 

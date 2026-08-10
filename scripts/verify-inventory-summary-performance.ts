@@ -299,8 +299,8 @@ assertIncludes(appSource, "const collapseInventoryText = `收起到 ${inventoryL
 assertIncludes(appSource, "const showMoreInventoryActionText = isBusy ? '处理中' : showMoreInventoryText;", "inventory window busy action labels");
 assertIncludes(appSource, "const collapseInventoryActionText = isBusy ? '处理中' : collapseInventoryText;", "inventory window busy action labels");
 assertIncludes(appSource, "const collapseInventoryAccessibilityLabel = `收起库存列表，当前显示 ${visibleInventory.length} 色，收起到 ${inventoryListInitialVisibleCount} 色`;", "inventory window collapse accessibility label");
-assertIncludes(appSource, "const showMoreInventoryAccessibilityHint = '只展开当前库存列表显示范围，不会修改库存数量。';", "inventory window accessibility hints");
-assertIncludes(appSource, "const collapseInventoryAccessibilityHint = '只收起当前库存列表显示范围，不会修改库存数量。';", "inventory window accessibility hints");
+assertIncludes(appSource, "const showMoreInventoryAccessibilityHint = busyListRangeAccessibilityHint('只展开当前库存列表显示范围，不会修改库存数量。', '库存列表');", "inventory window accessibility hints");
+assertIncludes(appSource, "const collapseInventoryAccessibilityHint = busyListRangeAccessibilityHint('只收起当前库存列表显示范围，不会修改库存数量。', '库存列表');", "inventory window accessibility hints");
 assertIncludes(appSource, "const nextVisibleCount = Math.min(filteredInventory.length, visibleInventory.length + inventoryListVisibleBatchSize);", "inventory window show-more notice");
 assertIncludes(appSource, "notifyWindowedListRangeChange('库存列表已展开', visibleInventory.length, nextVisibleCount, filteredInventory.length, '色', '库存数量未改变。');", "inventory window show-more notice");
 assertIncludes(appSource, "notifyWindowedListRangeChange('库存列表已收起', visibleInventory.length, inventoryListInitialVisibleCount, filteredInventory.length, '色', '库存数量未改变。');", "inventory window collapse notice");
