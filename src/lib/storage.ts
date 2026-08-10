@@ -188,10 +188,18 @@ export const writeBase64File = async (fileName: string, base64: string) => {
   return target;
 };
 
+export const safeRestoredPatternImageFileName = (fileName: string) => {
+  const safeName = fileName.replace(/[^a-zA-Z0-9._-]+/g, "_");
+  if (!safeName || !/[a-zA-Z0-9]/.test(safeName)) {
+    return "pattern.jpg";
+  }
+  return safeName;
+};
+
 export const writePatternImageBase64 = async (fileName: string, base64: string) => {
   const FileSystem = await loadFileSystem();
   const patternDir = await ensurePatternDirForFileSystem(FileSystem);
-  const safeName = fileName.replace(/[^a-zA-Z0-9._-]+/g, "_");
+  const safeName = `${createId("pattern_restore")}_${safeRestoredPatternImageFileName(fileName)}`;
   const target = `${patternDir}${safeName}`;
   await waitForStorageFileYield();
   await FileSystem.writeAsStringAsync(target, base64, {

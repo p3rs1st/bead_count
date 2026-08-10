@@ -9028,6 +9028,7 @@ assert.deepEqual(
     "missing backup manifest error",
     "incompatible backup manifest error",
     "incomplete backup manifest error",
+    "backup import pattern image restore filenames stay writable and basename-safe",
     "import merge",
     "backup import merge ignores negative inventory rows instead of decrementing current stock",
     "backup import merge adds positive imported inventory to current account stock",

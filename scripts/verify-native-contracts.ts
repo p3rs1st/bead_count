@@ -57,7 +57,7 @@ const checks = [
       /writeBase64File[\s\S]*?const target = `\$\{writableFileRoot\(FileSystem\)\}\$\{fileName\}`/.test(storageSource) &&
       /const ensurePatternDirForFileSystem = async \(FileSystem: Awaited<ReturnType<typeof loadFileSystem>>\) =>[\s\S]*?const patternDir = `\$\{writableFileRoot\(FileSystem\)\}patterns\/`/.test(storageSource) &&
       /copyPatternImage[\s\S]*?const patternDir = await ensurePatternDirForFileSystem\(FileSystem\)[\s\S]*?const target = `\$\{patternDir\}\$\{createId\("pattern_img"\)\}\.\$\{normalizedExt\}`[\s\S]*?FileSystem\.copyAsync/.test(storageSource) &&
-      /writePatternImageBase64[\s\S]*?const patternDir = await ensurePatternDirForFileSystem\(FileSystem\)[\s\S]*?const target = `\$\{patternDir\}\$\{safeName\}`[\s\S]*?FileSystem\.writeAsStringAsync/.test(storageSource) &&
+      /export const safeRestoredPatternImageFileName = \(fileName: string\) =>[\s\S]*?return "pattern\.jpg";[\s\S]*?writePatternImageBase64[\s\S]*?const patternDir = await ensurePatternDirForFileSystem\(FileSystem\)[\s\S]*?const safeName = `\$\{createId\("pattern_restore"\)\}_\$\{safeRestoredPatternImageFileName\(fileName\)\}`[\s\S]*?const target = `\$\{patternDir\}\$\{safeName\}`[\s\S]*?FileSystem\.writeAsStringAsync/.test(storageSource) &&
       /const waitForStorageFileYield = \(\) => new Promise<void>\(\(resolve\) => setTimeout\(resolve, 0\)\)/.test(storageSource) &&
       /copyPatternImage[\s\S]*?await waitForStorageFileYield\(\)[\s\S]*?FileSystem\.copyAsync[\s\S]*?await waitForStorageFileYield\(\)/.test(storageSource) &&
       /readFileAsBase64[\s\S]*?await waitForStorageFileYield\(\)[\s\S]*?FileSystem\.readAsStringAsync[\s\S]*?await waitForStorageFileYield\(\)/.test(storageSource) &&

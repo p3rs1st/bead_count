@@ -18,7 +18,7 @@ import {
   sanitizeImportedDataResponsive,
 } from "../src/lib/files";
 import { recognizePatternImageBase64 } from "../src/lib/patternRecognition";
-import { emptyAccountData, normalizeAppState, normalizeAppStateResponsive } from "../src/lib/storage";
+import { emptyAccountData, normalizeAppState, normalizeAppStateResponsive, safeRestoredPatternImageFileName } from "../src/lib/storage";
 import type { Account, AccountData, AppState, BeadItem, Pattern } from "../src/lib/types";
 
 type Rgb = { r: number; g: number; b: number };
@@ -1109,6 +1109,16 @@ const runFileChecks = async () => {
       "备份文件内容不完整，请重新导出完整备份后再导入。",
     ),
   };
+  assert.deepEqual(
+    [
+      safeRestoredPatternImageFileName(""),
+      safeRestoredPatternImageFileName("..."),
+      safeRestoredPatternImageFileName("拼豆 图片.webp"),
+      safeRestoredPatternImageFileName("pattern.ok.jpg"),
+    ],
+    ["pattern.jpg", "pattern.jpg", "_.webp", "pattern.ok.jpg"],
+    "backup import pattern image restore filenames stay writable and basename-safe",
+  );
 
   const merged = mergeImportedData({ inventory: [], patterns: [] }, data);
   assert.equal(merged.inventory.length, 2, "import merge adds inventory");
@@ -1646,6 +1656,7 @@ const saveArtifacts = (
           "missing backup manifest error",
           "incompatible backup manifest error",
           "incomplete backup manifest error",
+          "backup import pattern image restore filenames stay writable and basename-safe",
           "import merge",
           "backup import merge ignores negative inventory rows instead of decrementing current stock",
           "backup import merge adds positive imported inventory to current account stock",
