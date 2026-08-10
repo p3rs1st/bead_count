@@ -20,6 +20,8 @@ const NATIVE_UNBLOCKER_REPORT_ARTIFACT = "docs/test-cases/native-unblocker-repor
 const NATIVE_TARGET_GATE_ARTIFACT = "docs/test-cases/native-target-gate.md";
 const NATIVE_READINESS_REPORT_ARTIFACT = "docs/test-cases/native-readiness-report.json";
 const NATIVE_MANUAL_HANDOFF_ARTIFACT = "docs/test-cases/native-manual-handoff.md";
+const NATIVE_HOST_CAPABILITY_ARTIFACT = "docs/test-cases/native-host-capability-report.json";
+const NATIVE_HOST_CAPABILITY_COMMAND = "npm run test:native-host-capability";
 const WIRELESS_ADB_TARGET_ARTIFACT = "docs/test-cases/wireless-adb-target-report.json";
 const WIRELESS_ADB_TARGET_COMMAND = "npm run test:wireless-adb-target";
 const NATIVE_TARGET_WAIT_COMMAND =
@@ -321,7 +323,8 @@ let report = {
     : [
         `Use ${ADB} directly if adb is not on PATH.`,
         "Use a host with hardware virtualization/KVM or connect a real Android device.",
-	        `For wireless adb discovery and guarded pair/connect commands, run ${WIRELESS_ADB_TARGET_COMMAND}; it writes ${WIRELESS_ADB_TARGET_ARTIFACT} and is not completion evidence.`,
+        `For host adb/KVM/emulator diagnostics, run ${NATIVE_HOST_CAPABILITY_COMMAND}; it writes ${NATIVE_HOST_CAPABILITY_ARTIFACT} and is not completion evidence.`,
+        `For wireless adb discovery and guarded pair/connect commands, run ${WIRELESS_ADB_TARGET_COMMAND}; it writes ${WIRELESS_ADB_TARGET_ARTIFACT} and is not completion evidence.`,
         `While waiting for the target, run ${NATIVE_TARGET_WAIT_COMMAND}; it writes docs/test-cases/native-target-signal-wait-report.json and is not completion evidence.`,
         "After a new native target signal, run npm run test:native-target-signal, npm run test:native-unblocker, npm run test:native-target-signal, npm run test:native-manual-session-script, and npm run native-manual-post-signal-check before preparing device fixtures.",
         `Then refresh npm run test:native-readiness and use ${NATIVE_READINESS_REPORT_ARTIFACT} nativeManualCaseNextSteps for the per-case CASE_ID/CAPTURE_LABEL commands.`,
@@ -511,6 +514,8 @@ assert(
 );
 assert(
   nativeTargetGateMarkdown.includes(NATIVE_READINESS_REPORT_ARTIFACT) &&
+    nativeTargetGateMarkdown.includes(NATIVE_HOST_CAPABILITY_COMMAND) &&
+    nativeTargetGateMarkdown.includes(NATIVE_HOST_CAPABILITY_ARTIFACT) &&
     nativeTargetGateMarkdown.includes("npm run test:native-target-signal") &&
     nativeTargetGateMarkdown.includes("nativeManualCaseNextSteps.rows[*].nextCaptureCommand") &&
     nativeTargetGateMarkdown.includes("staleAppSourceRecapture.shortcut") &&
