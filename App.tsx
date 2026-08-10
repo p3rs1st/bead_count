@@ -2162,6 +2162,7 @@ function AppContent() {
   const inventoryEditInputAccessibilityHint = '输入内容只会更新预览，不会立即修改库存；检查后点应用保存。';
   const colorQueryInputAccessibilityHint = '输入内容只会查询当前库存和图纸需求，不会修改库存数量。';
   const busyListRangeAccessibilityHint = (hint: string, target: string) => isBusy ? `${hint}当前正在处理操作，完成前不能调整${target}显示范围。` : hint;
+  const busyBatchFillAccessibilityHint = (hint: string) => isBusy ? `${hint}当前正在处理操作，完成前不能填入或修改批量输入。` : hint;
   const busyPatternCardActionAccessibilityHint = (hint: string) => isBusy ? `${hint}当前正在处理操作，完成前不能操作该图纸。` : hint;
   const inventoryFilterCounts = activeInventorySummary.filterCounts;
   const activePatternSummary = useMemo(
@@ -5293,7 +5294,7 @@ function AppContent() {
                   disabled={isQueryReplenishDisabled}
                   accessibilityRole="button"
                   accessibilityLabel={queryReplenishAccessibilityLabel}
-                  accessibilityHint={queryReplenishAccessibilityHint}
+                  accessibilityHint={busyBatchFillAccessibilityHint(queryReplenishAccessibilityHint)}
                   accessibilityState={{ disabled: isQueryReplenishDisabled, busy: isBusy }}
                   onPress={fillQueryColorToBatch}
                 >
@@ -5315,7 +5316,7 @@ function AppContent() {
                   disabled={isQueryPatternDemandFillDisabled}
                   accessibilityRole="button"
                   accessibilityLabel={queryPatternDemandFillAccessibilityLabel}
-                  accessibilityHint={queryPatternDemandFillAccessibilityHint}
+                  accessibilityHint={busyBatchFillAccessibilityHint(queryPatternDemandFillAccessibilityHint)}
                   accessibilityState={{ disabled: isQueryPatternDemandFillDisabled, busy: isBusy }}
                   onPress={fillQueryPatternDemandToBatch}
                 >
@@ -5411,7 +5412,7 @@ function AppContent() {
                   disabled={isBusy}
                   accessibilityRole="button"
                   accessibilityLabel={collectionFillAccessibilityLabel(collection.label)}
-                  accessibilityHint={collectionFillAccessibilityHint(collection.label, collection.colors.length)}
+                  accessibilityHint={busyBatchFillAccessibilityHint(collectionFillAccessibilityHint(collection.label, collection.colors.length))}
                   accessibilityState={{ disabled: isBusy, busy: isBusy }}
                   onPress={() => fillCollectionToBatch(collection.id)}
                 >
@@ -5688,7 +5689,7 @@ function AppContent() {
                       disabled={isLowStockReplenishmentDisabled}
                       accessibilityRole="button"
                       accessibilityLabel={lowStockReplenishmentAccessibilityLabel}
-                      accessibilityHint={lowStockBatchFillAccessibilityHint}
+                      accessibilityHint={busyBatchFillAccessibilityHint(lowStockBatchFillAccessibilityHint)}
                       accessibilityState={{ disabled: isLowStockReplenishmentDisabled, busy: isBusy }}
                       onPress={fillLowStockToBatch}
                     >
@@ -6210,7 +6211,7 @@ function AppContent() {
                 disabled={isFilteredPatternShortageFillDisabled}
                 accessibilityRole="button"
                 accessibilityLabel={filteredPatternShortageFillAccessibilityLabel}
-                accessibilityHint={filteredPatternShortageFillAccessibilityHint}
+                accessibilityHint={busyBatchFillAccessibilityHint(filteredPatternShortageFillAccessibilityHint)}
                 accessibilityState={{ disabled: isFilteredPatternShortageFillDisabled, busy: isBusy }}
                 onPress={fillFilteredPatternShortageToBatch}
               >
@@ -6668,7 +6669,7 @@ function AppContent() {
                     disabled={isDataLowStockFillDisabled}
                     accessibilityRole="button"
                     accessibilityLabel={dataLowStockFillAccessibilityLabel}
-                    accessibilityHint={lowStockBatchFillAccessibilityHint}
+                    accessibilityHint={busyBatchFillAccessibilityHint(lowStockBatchFillAccessibilityHint)}
                     accessibilityState={{ disabled: isDataLowStockFillDisabled, busy: isBusy }}
                     onPress={fillLowStockToBatch}
                   >
@@ -7098,7 +7099,7 @@ function AppContent() {
                               isAccountLowStockFillDisabled && styles.disabledButton,
                             ]}
                             accessibilityLabel={accountLowStockFillAccessibilityLabel}
-                            accessibilityHint={lowStockBatchFillAccessibilityHint}
+                            accessibilityHint={busyBatchFillAccessibilityHint(lowStockBatchFillAccessibilityHint)}
                             disabled={isAccountLowStockFillDisabled}
                             accessibilityRole="button"
                             accessibilityState={{ disabled: isAccountLowStockFillDisabled, busy: isBusy }}
@@ -7442,7 +7443,7 @@ function AppContent() {
                     accessibilityRole="button"
                     accessibilityState={{ disabled: isBusy, busy: isBusy }}
                     accessibilityLabel={selectedPatternShortageFillAccessibilityLabel}
-                    accessibilityHint={selectedPatternShortageFillAccessibilityHint}
+                    accessibilityHint={busyBatchFillAccessibilityHint(selectedPatternShortageFillAccessibilityHint)}
                     onPress={() => fillShortageToBatch(selectedPattern, selectedPatternDetail.shortage)}
                   >
                     <Text
@@ -7691,7 +7692,7 @@ function AppContent() {
                   disabled={isPatternShortageFillDisabled}
                   accessibilityRole="button"
                   accessibilityLabel={patternShortageFillAccessibilityLabel}
-                  accessibilityHint={patternShortageFillAccessibilityHint}
+                  accessibilityHint={busyBatchFillAccessibilityHint(patternShortageFillAccessibilityHint)}
                   accessibilityState={{ disabled: isPatternShortageFillDisabled, busy: isBusy }}
                   onPress={() => patternAction && fillShortageToBatch(patternAction, patternActionShortage)}
                 >
