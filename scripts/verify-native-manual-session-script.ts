@@ -61,6 +61,130 @@ type ShortcutExcludedCapture = {
   rule: string;
 };
 
+type NativeRerunGate = {
+  status: "native_target_signal_available" | "blocked_until_new_native_target_signal";
+  shouldRepeatBlockedNativeAttempts: boolean;
+  hasOnlineAdbDevice: boolean;
+  hasHardwareAcceleratedEmulator: boolean;
+  acceptableNewSignals: string[];
+  reason: string;
+};
+
+type NextActionsConnectPhase = {
+  phase: "connect-target";
+  status: string;
+  detail: string;
+  recommendedAdbCommand: string;
+  rerunGate: NativeRerunGate;
+  unblockSequence: Array<{
+    id: string;
+    action: string;
+    command: string;
+    evidence: string;
+    executableNow: boolean;
+  }>;
+};
+
+type NextActionsPreparePhase = {
+  phase: "prepare-device";
+  commands: string[];
+};
+
+type NextActionsCapturePhase = {
+  phase: "capture-evidence";
+  dryRunCommand: string;
+  executionPreflightCommand: string;
+  interactiveExecutionCommand: string;
+  continuousExecutionCommand: string;
+  deviceEvidenceGate: string;
+  deviceEvidenceReadyCheck: string;
+  filters: string[];
+  filterConsistency: {
+    filters: string[];
+    dryRunCommand: string;
+    executionPreflightCommand: string;
+    interactiveExecutionCommand: string;
+    continuousExecutionCommand: string;
+    rule: string;
+  };
+  staleSourceOnlyCapture: {
+    gate: "STALE_SOURCE_ONLY=1";
+    source: string;
+    caseIds: string[];
+    caseCount: number;
+    commandCount: number;
+    dryRunCommand: string;
+    executionPreflightCommand: string;
+    interactiveExecutionCommand: string;
+    continuousExecutionCommand: string;
+    rule: string;
+  };
+  shortcutExcludedCapture: ShortcutExcludedCapture;
+  nextRecommendedCapture: {
+    caseId: string;
+    captureLabel: string;
+    nextCaptureCommand: string;
+    filteredDryRunCommand: string;
+    filteredPreflightCommand: string;
+    filteredInteractiveCommand: string;
+    notesTemplate: string;
+    canonicalNotesFile: string;
+    suggestedCandidateFile: string;
+    readyForResultEntry: string;
+    candidateCheckStatus: string;
+    candidateCheckBlockedReason: string;
+    artifactStatus: NextRecommendedCaptureArtifactStatus;
+  };
+  captureProvenanceChecklist: string[];
+  commandCount: number;
+  cases: Array<{
+    id: string;
+    readyForResultEntry: string;
+    candidateCheckStatus: string;
+    candidateBlockedWhileCaseReports: string;
+    candidateCheckBlockedReason: string;
+    missingEvidenceRecoveryInstructions: MissingEvidenceRecoveryInstruction[];
+    nextCaptureCommand: string;
+    allCaptureCommands: string[];
+    notesTemplate: string;
+    canonicalNotesFile: string;
+    initializationCommand: string;
+    readinessCommand: string;
+    applyCommand: string;
+  }>;
+};
+
+type NextActionsFinalizationPhase = {
+  phase: "record-and-apply-results";
+  defaultCandidate: string;
+  defaultCandidateExists: boolean;
+  resultEntryChecklist: {
+    command: string;
+    markdown: string;
+    report: string;
+    purpose: string;
+  };
+  candidateInitialization: {
+    command: string;
+    candidate: string;
+    report: string;
+    purpose: string;
+  };
+  candidateReadiness: {
+    command: string;
+    candidate: string;
+    report: string;
+    purpose: string;
+  };
+  candidateApply: {
+    command: string;
+    candidate: string;
+    report: string;
+    purpose: string;
+  };
+  finalizationCommands: string[];
+};
+
 type NextActionsReport = {
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
@@ -124,126 +248,7 @@ type NextActionsReport = {
     };
     shortcutExcludedCapture: ShortcutExcludedCapture;
   };
-  recommendedSequence: [
-    {
-      phase: "connect-target";
-      status: string;
-      detail: string;
-      recommendedAdbCommand: string;
-      rerunGate: {
-        status: "native_target_signal_available" | "blocked_until_new_native_target_signal";
-        shouldRepeatBlockedNativeAttempts: boolean;
-        hasOnlineAdbDevice: boolean;
-        hasHardwareAcceleratedEmulator: boolean;
-        acceptableNewSignals: string[];
-        reason: string;
-      };
-      unblockSequence: Array<{
-        id: string;
-        action: string;
-        command: string;
-        evidence: string;
-        executableNow: boolean;
-      }>;
-    },
-    {
-      phase: "prepare-device";
-      commands: string[];
-    },
-    {
-      phase: "capture-evidence";
-      dryRunCommand: string;
-      executionPreflightCommand: string;
-      interactiveExecutionCommand: string;
-      continuousExecutionCommand: string;
-      deviceEvidenceGate: string;
-      deviceEvidenceReadyCheck: string;
-      filters: string[];
-      filterConsistency: {
-        filters: string[];
-        dryRunCommand: string;
-        executionPreflightCommand: string;
-        interactiveExecutionCommand: string;
-        continuousExecutionCommand: string;
-        rule: string;
-      };
-      staleSourceOnlyCapture: {
-        gate: "STALE_SOURCE_ONLY=1";
-        source: string;
-        caseIds: string[];
-        caseCount: number;
-        commandCount: number;
-        dryRunCommand: string;
-        executionPreflightCommand: string;
-        interactiveExecutionCommand: string;
-        continuousExecutionCommand: string;
-        rule: string;
-      };
-      shortcutExcludedCapture: ShortcutExcludedCapture;
-      nextRecommendedCapture: {
-        caseId: string;
-        captureLabel: string;
-        nextCaptureCommand: string;
-        filteredDryRunCommand: string;
-        filteredPreflightCommand: string;
-        filteredInteractiveCommand: string;
-        notesTemplate: string;
-        canonicalNotesFile: string;
-        suggestedCandidateFile: string;
-        readyForResultEntry: string;
-        candidateCheckStatus: string;
-        candidateCheckBlockedReason: string;
-        artifactStatus: NextRecommendedCaptureArtifactStatus;
-      };
-      captureProvenanceChecklist: string[];
-      commandCount: number;
-      cases: Array<{
-        id: string;
-        readyForResultEntry: string;
-        candidateCheckStatus: string;
-        candidateBlockedWhileCaseReports: string;
-        candidateCheckBlockedReason: string;
-        missingEvidenceRecoveryInstructions: MissingEvidenceRecoveryInstruction[];
-        nextCaptureCommand: string;
-        allCaptureCommands: string[];
-        notesTemplate: string;
-        canonicalNotesFile: string;
-        initializationCommand: string;
-        readinessCommand: string;
-        applyCommand: string;
-      }>;
-    },
-    {
-      phase: "record-and-apply-results";
-      defaultCandidate: string;
-      defaultCandidateExists: boolean;
-      resultEntryChecklist: {
-        command: string;
-        markdown: string;
-        report: string;
-        purpose: string;
-      };
-      candidateInitialization: {
-        command: string;
-        candidate: string;
-        report: string;
-        purpose: string;
-      };
-      candidateReadiness: {
-        command: string;
-        candidate: string;
-        report: string;
-        purpose: string;
-      };
-      candidateApply: {
-        command: string;
-        candidate: string;
-        report: string;
-        purpose: string;
-      };
-      finalizationCommands: string[];
-    },
-  ];
+  recommendedSequence: Array<{ phase: string; [key: string]: any }>;
   limitation: string;
 };
 
@@ -461,6 +466,11 @@ const assertPackageScripts = (label: string, commands: readonly string[], packag
     }
   }
 };
+const requireRecommendedPhase = (report: NextActionsReport, phase: string) => {
+  const entry = report.recommendedSequence.find((candidate) => candidate.phase === phase);
+  assert(entry, `next-actions recommended sequence must include phase: ${phase}`);
+  return entry;
+};
 const outputLines = (value: string) => value.trim().split(/\r?\n/).filter(Boolean);
 const outputTail = (value: string) => outputLines(value).slice(-48);
 const runSessionScriptPath = (scriptPath: string, env?: Record<string, string>, timeout = 30000) =>
@@ -483,6 +493,13 @@ const manualPlanReportGate: ManualPlanReportGate = {
   manualCompletionAchieved: manualPlanReport.manualCompletionAchieved === true,
 };
 const nextActionsReport = readJson<NextActionsReport>("docs/test-cases/native-manual-next-actions-report.json");
+const connectPhase = requireRecommendedPhase(nextActionsReport, "connect-target") as NextActionsConnectPhase;
+const preparePhase = requireRecommendedPhase(nextActionsReport, "prepare-device") as NextActionsPreparePhase;
+const capturePhase = requireRecommendedPhase(nextActionsReport, "capture-evidence") as NextActionsCapturePhase;
+const finalizationPhase = requireRecommendedPhase(
+  nextActionsReport,
+  "record-and-apply-results",
+) as NextActionsFinalizationPhase;
 const captureCommandsReport = readJson<CaptureCommandsReport>("docs/test-cases/native-manual-capture-commands-report.json");
 const resultEntryChecklistReport = readJson<ResultEntryChecklistReport>(
   "docs/test-cases/native-manual-result-entry-checklist-report.json",
@@ -526,39 +543,39 @@ assert(
     nextActionsReport.currentBlockers.appLaunchPrepStatus === "launched",
   "session script must preserve current app launch prep state",
 );
-assert.equal(nextActionsReport.recommendedSequence[0].phase, "connect-target", "session script connect phase changed");
+assert.equal(connectPhase.phase, "connect-target", "session script connect phase changed");
 assert.equal(
-  nextActionsReport.recommendedSequence[0].rerunGate.shouldRepeatBlockedNativeAttempts,
-  nextActionsReport.recommendedSequence[0].rerunGate.status === "native_target_signal_available",
+  connectPhase.rerunGate.shouldRepeatBlockedNativeAttempts,
+  connectPhase.rerunGate.status === "native_target_signal_available",
   "session script rerun flag must follow next-actions native target availability",
 );
 assert(
-  nextActionsReport.recommendedSequence[0].rerunGate.status === "native_target_signal_available"
-    ? /native\/manual capture sequence can be attempted/.test(nextActionsReport.recommendedSequence[0].rerunGate.reason)
-    : /Do not repeat prior blocked/.test(nextActionsReport.recommendedSequence[0].rerunGate.reason),
+  connectPhase.rerunGate.status === "native_target_signal_available"
+    ? /native\/manual capture sequence can be attempted/.test(connectPhase.rerunGate.reason)
+    : /Do not repeat prior blocked/.test(connectPhase.rerunGate.reason),
   "session script rerun gate reason must match current target availability",
 );
-assert.equal(nextActionsReport.recommendedSequence[1].phase, "prepare-device", "session script prepare phase changed");
-assert.equal(nextActionsReport.recommendedSequence[2].phase, "capture-evidence", "session script capture phase changed");
-assert.equal(nextActionsReport.recommendedSequence[3].phase, "record-and-apply-results", "session script finalization phase changed");
+assert.equal(preparePhase.phase, "prepare-device", "session script prepare phase changed");
+assert.equal(capturePhase.phase, "capture-evidence", "session script capture phase changed");
+assert.equal(finalizationPhase.phase, "record-and-apply-results", "session script finalization phase changed");
 assert.equal(
   packageJson.scripts["native-manual-post-signal-check"],
   "NATIVE_SESSION_PHASE=post-signal-check RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
   "session script requires the post-signal native/manual gate refresh npm entry",
 );
 assert.equal(
-  nextActionsReport.recommendedSequence[3].resultEntryChecklist.command,
+  finalizationPhase.resultEntryChecklist.command,
   "npm run test:native-manual-result-entry-checklist",
   "session script requires the result-entry checklist command in next-actions",
 );
 assert.equal(
-  nextActionsReport.recommendedSequence[3].candidateInitialization.command,
+  finalizationPhase.candidateInitialization.command,
   "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
   "session script requires the completed-candidate initialization command in next-actions",
 );
 assert.equal(
-  nextActionsReport.recommendedSequence[3].candidateInitialization.candidate,
-  nextActionsReport.recommendedSequence[3].defaultCandidate,
+  finalizationPhase.candidateInitialization.candidate,
+  finalizationPhase.defaultCandidate,
   "session script candidate initialization target must match the default candidate path",
 );
 assert.equal(captureCommandsReport.passed, true, "session script requires a passing capture command report");
@@ -603,17 +620,16 @@ assert.equal(
   false,
   "session script result-entry checklist must keep default candidate absent",
 );
-assertPackageScripts("prepare", nextActionsReport.recommendedSequence[1].commands, packageJson);
-assertPackageScripts("capture", nextActionsReport.recommendedSequence[2].cases.flatMap((manualCase) => manualCase.allCaptureCommands), packageJson);
-assertPackageScripts("finalization", nextActionsReport.recommendedSequence[3].finalizationCommands, packageJson);
+assertPackageScripts("prepare", preparePhase.commands, packageJson);
+assertPackageScripts("capture", capturePhase.cases.flatMap((manualCase) => manualCase.allCaptureCommands), packageJson);
+assertPackageScripts("finalization", finalizationPhase.finalizationCommands, packageJson);
 
-const prepareCommands = nextActionsReport.recommendedSequence[1].commands;
-const capturePhase = nextActionsReport.recommendedSequence[2];
-const finalizationCommands = nextActionsReport.recommendedSequence[3].finalizationCommands;
-const resultEntryChecklist = nextActionsReport.recommendedSequence[3].resultEntryChecklist;
-const candidateInitialization = nextActionsReport.recommendedSequence[3].candidateInitialization;
-const candidateReadiness = nextActionsReport.recommendedSequence[3].candidateReadiness;
-const candidateApply = nextActionsReport.recommendedSequence[3].candidateApply;
+const prepareCommands = preparePhase.commands;
+const finalizationCommands = finalizationPhase.finalizationCommands;
+const resultEntryChecklist = finalizationPhase.resultEntryChecklist;
+const candidateInitialization = finalizationPhase.candidateInitialization;
+const candidateReadiness = finalizationPhase.candidateReadiness;
+const candidateApply = finalizationPhase.candidateApply;
 const captureFilterConsistency = capturePhase.filterConsistency;
 const staleSourceOnlyCapture = capturePhase.staleSourceOnlyCapture;
 const shortcutExcludedCapture = capturePhase.shortcutExcludedCapture;
@@ -623,11 +639,11 @@ const deviceReadinessSummary = {
   deviceEvidenceStatus: nextActionsReport.currentBlockers.deviceEvidenceStatus,
   fixtureStagingStatus: nextActionsReport.currentBlockers.fixtureStagingStatus,
   appLaunchPrepStatus: nextActionsReport.currentBlockers.appLaunchPrepStatus,
-  connectTargetCommands: nextActionsReport.recommendedSequence[0].unblockSequence.map((step) => step.command),
+  connectTargetCommands: connectPhase.unblockSequence.map((step: { command: string }) => step.command),
   preflightCommand: nextActionsReport.recommendedSession.preflightCommand,
   captureDeviceEvidenceGate: capturePhase.deviceEvidenceGate,
   captureDeviceEvidenceReadyCheck: capturePhase.deviceEvidenceReadyCheck,
-  rerunGate: nextActionsReport.recommendedSequence[0].rerunGate,
+  rerunGate: connectPhase.rerunGate,
 };
 assert.deepEqual(
   deviceReadinessSummary.connectTargetCommands,

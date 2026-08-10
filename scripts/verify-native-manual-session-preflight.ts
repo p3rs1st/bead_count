@@ -29,6 +29,30 @@ type PackageJson = {
   scripts: Record<string, string>;
 };
 
+type NextActionsRecommendedPhase = {
+  phase: string;
+  [key: string]: any;
+};
+
+type NextActionsConnectPhase = NextActionsRecommendedPhase & {
+  phase: "connect-target";
+  rerunGate: NativeRerunGate;
+};
+
+type NextActionsCapturePhase = NextActionsRecommendedPhase & {
+  phase: "capture-evidence";
+  cases: Array<{
+    id: string;
+    nextCaptureCommand: string;
+    notesTemplate: string;
+    readyForResultEntry: string;
+    candidateCheckStatus: string;
+    candidateBlockedWhileCaseReports: string;
+    candidateCheckBlockedReason: string;
+    canonicalNotesFile: string;
+  }>;
+};
+
 type NextActionsReport = {
   passed: boolean;
   status: string;
@@ -123,29 +147,7 @@ type NextActionsReport = {
     };
     limitation: string;
   };
-  recommendedSequence: [
-    {
-      phase: "connect-target";
-      rerunGate: NativeRerunGate;
-    },
-    {
-      phase: "prepare-device";
-    },
-    {
-      phase: "capture-evidence";
-      cases: Array<{
-        id: string;
-        nextCaptureCommand: string;
-        notesTemplate: string;
-        readyForResultEntry: string;
-        candidateCheckStatus: string;
-        candidateBlockedWhileCaseReports: string;
-        candidateCheckBlockedReason: string;
-        canonicalNotesFile: string;
-      }>;
-    },
-    ...unknown[],
-  ];
+  recommendedSequence: NextActionsRecommendedPhase[];
 };
 
 type NativeRerunGate = {
@@ -521,6 +523,11 @@ const runCommand = (command: string, args: string[], timeout = 15000, envOverrid
   });
 const readJson = <T>(relativePath: string) =>
   JSON.parse(readFileSync(path.join(process.cwd(), relativePath), "utf8")) as T;
+const requireRecommendedPhase = (report: NextActionsReport, phase: string) => {
+  const entry = report.recommendedSequence.find((candidate) => candidate.phase === phase);
+  assert(entry, `next-actions recommended sequence must include phase: ${phase}`);
+  return entry;
+};
 const parseAdbDevices = (output: string) =>
   output
     .split(/\r?\n/)
@@ -534,6 +541,8 @@ const parseAdbDevices = (output: string) =>
 const packageJson = readJson<PackageJson>("package.json");
 const sessionScriptReport = readJson<SessionScriptReport>("docs/test-cases/native-manual-session-script-report.json");
 const nextActionsReport = readJson<NextActionsReport>("docs/test-cases/native-manual-next-actions-report.json");
+const nextActionConnectPhase = requireRecommendedPhase(nextActionsReport, "connect-target") as NextActionsConnectPhase;
+const nextActionCapturePhase = requireRecommendedPhase(nextActionsReport, "capture-evidence") as NextActionsCapturePhase;
 const captureCommandsReport = readJson<CaptureCommandsReport>("docs/test-cases/native-manual-capture-commands-report.json");
 const fixtureStagingReport = readJson<FixtureStagingReport>("docs/test-cases/native-fixture-staging-report.json");
 const appLaunchPrepReport = readJson<AppLaunchPrepReport>("docs/test-cases/native-app-launch-prep-report.json");
@@ -611,7 +620,7 @@ assert.match(
 assert.equal(sessionScriptReport.status, nextActionsReport.status, "session and next-action statuses must stay aligned");
 assert.deepEqual(
   sessionScriptReport.deviceReadinessSummary.rerunGate,
-  nextActionsReport.recommendedSequence[0].rerunGate,
+  nextActionConnectPhase.rerunGate,
   "session preflight requires the session script rerun gate to mirror next-actions",
 );
 assert.equal(
@@ -661,7 +670,7 @@ assert.equal(
   "session preflight result-entry default candidate state must match clean-state report",
 );
 assert.equal(sessionScriptReport.script.file, "docs/test-cases/native-manual-device-session.sh");
-const firstCaptureCase = nextActionsReport.recommendedSequence[2].cases[0];
+const firstCaptureCase = nextActionCapturePhase.cases[0];
 assert(firstCaptureCase, "session preflight requires at least one capture case");
 const firstCaptureLabelMatch = /\bCAPTURE_LABEL=([^\s]+)/.exec(firstCaptureCase.nextCaptureCommand);
 assert(firstCaptureLabelMatch, "session preflight requires the first capture command to include CAPTURE_LABEL");
@@ -1109,9 +1118,8 @@ const reportOnlineDeviceCounts = {
 };
 const currentTargetStillAvailable =
   onlineDevices.length > 0 &&
-  nextActionsReport.recommendedSequence[0].rerunGate.status === "native_target_signal_available" &&
-  nextActionsReport.recommendedSequence[0].rerunGate.shouldRepeatBlockedNativeAttempts;
-const nextActionCapturePhase = nextActionsReport.recommendedSequence[2];
+  nextActionConnectPhase.rerunGate.status === "native_target_signal_available" &&
+  nextActionConnectPhase.rerunGate.shouldRepeatBlockedNativeAttempts;
 assert.equal(nextActionCapturePhase.phase, "capture-evidence", "session preflight requires next-actions capture phase case guidance");
 const resultCandidateCaseReadinessBlockers = nextActionCapturePhase.cases.map((manualCase) => ({
   id: manualCase.id,
@@ -1143,7 +1151,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   status,
-  rerunGate: nextActionsReport.recommendedSequence[0].rerunGate,
+  rerunGate: nextActionConnectPhase.rerunGate,
   adb: {
     command: commandString("adb", ["devices", "-l"]),
     pathPrefix: PLATFORM_TOOLS,
@@ -1246,7 +1254,7 @@ const report = {
       caseCount: nextActionsReport.totals.caseCount,
       captureCommandCount: nextActionsReport.totals.captureCommandCount,
       missingEvidence: nextActionsReport.totals.missingEvidence,
-      rerunGate: nextActionsReport.recommendedSequence[0].rerunGate,
+      rerunGate: nextActionConnectPhase.rerunGate,
     },
     sessionScript: {
       file: sessionScriptReport.script.file,
@@ -1380,7 +1388,7 @@ assert(
   report.adb.reportCountsAligned ||
     (report.adb.onlineDeviceCount === 0 &&
       nextActionsReport.currentBlockers.onlineDeviceCount > 0 &&
-      nextActionsReport.recommendedSequence[0].rerunGate.status === "native_target_signal_available") ||
+      nextActionConnectPhase.rerunGate.status === "native_target_signal_available") ||
     (report.status === "device_connected_prepare_required" &&
       report.adb.currentTargetStillAvailable &&
       fixtureStagingReport.status === "staged" &&

@@ -148,6 +148,48 @@ type QueueReport = {
   limitation: string;
 };
 
+type NextActionsCapturePhase = {
+  phase: "capture-evidence";
+  commandCount: number;
+  cases: Array<{
+    id: string;
+    category: string;
+    completionBlockersCoveredWhenPassed: string[];
+    readyForResultEntry: string;
+    candidateCheckStatus: string;
+    candidateBlockedWhileCaseReports: string;
+    candidateCheckBlockedReason: string;
+    missingEvidenceCount: number;
+    missingEvidenceRecoveryInstructions: MissingEvidenceRecoveryInstruction[];
+    missingRequiredEvidenceCount: number;
+    missingRequiredStepCount: number;
+    missingExpectedResultCount: number;
+    missingRequiredOutcomeNoteCount: number;
+    captureCommandCount: number;
+    captureManifestMissingArtifactCount: number;
+    captureManifestInvalidArtifactCount?: number;
+    nextCaptureCommand: string;
+    allCaptureCommands: string[];
+    notesTemplate: string;
+    canonicalNotesFile: string;
+    initializationCommand: string;
+    readinessCommand: string;
+    applyCommand: string;
+  }>;
+};
+
+type NextActionsFinalizePhase = {
+  phase: "record-and-apply-results";
+  defaultCandidate: string;
+  defaultCandidateExists: boolean;
+  finalizationCommands: string[];
+};
+
+type NextActionsRecommendedPhase =
+  | { phase: string; [key: string]: unknown }
+  | NextActionsCapturePhase
+  | NextActionsFinalizePhase;
+
 type NextActionsReport = {
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
@@ -162,45 +204,7 @@ type NextActionsReport = {
     captureManifestMissingArtifactCount: number;
     captureManifestInvalidArtifactCount?: number;
   };
-  recommendedSequence: [
-    unknown,
-    unknown,
-    {
-      phase: "capture-evidence";
-      commandCount: number;
-      cases: Array<{
-        id: string;
-        category: string;
-        completionBlockersCoveredWhenPassed: string[];
-        readyForResultEntry: string;
-        candidateCheckStatus: string;
-        candidateBlockedWhileCaseReports: string;
-        candidateCheckBlockedReason: string;
-        missingEvidenceCount: number;
-        missingEvidenceRecoveryInstructions: MissingEvidenceRecoveryInstruction[];
-        missingRequiredEvidenceCount: number;
-        missingRequiredStepCount: number;
-        missingExpectedResultCount: number;
-        missingRequiredOutcomeNoteCount: number;
-        captureCommandCount: number;
-        captureManifestMissingArtifactCount: number;
-        captureManifestInvalidArtifactCount?: number;
-        nextCaptureCommand: string;
-        allCaptureCommands: string[];
-        notesTemplate: string;
-        canonicalNotesFile: string;
-        initializationCommand: string;
-        readinessCommand: string;
-        applyCommand: string;
-      }>;
-    },
-    {
-      phase: "record-and-apply-results";
-      defaultCandidate: string;
-      defaultCandidateExists: boolean;
-      finalizationCommands: string[];
-    },
-  ];
+  recommendedSequence: NextActionsRecommendedPhase[];
   limitation: string;
 };
 
@@ -382,6 +386,18 @@ const assertPackageScripts = (label: string, commands: readonly string[], packag
     }
   }
 };
+const requireRecommendedPhase = <T extends NextActionsRecommendedPhase["phase"]>(
+  report: NextActionsReport,
+  phase: T,
+) => {
+  const entry = report.recommendedSequence.find((candidate) => candidate.phase === phase);
+  assert(entry, `next-actions recommended sequence must include phase: ${phase}`);
+  return entry;
+};
+const requireCapturePhase = (report: NextActionsReport) =>
+  requireRecommendedPhase(report, "capture-evidence") as NextActionsCapturePhase;
+const requireFinalizePhase = (report: NextActionsReport) =>
+  requireRecommendedPhase(report, "record-and-apply-results") as NextActionsFinalizePhase;
 
 const packageJson = readJson<PackageJson>("package.json");
 const queueReport = readJson<QueueReport>("docs/test-cases/native-manual-execution-queue-report.json");
@@ -391,6 +407,8 @@ const cleanStateReport = readJson<CleanStateReport>("docs/test-cases/native-manu
 const manualPlanReport = readJson<ManualPlanReport>("docs/test-cases/manual-native-plan-report.json");
 const nativeRerunGate = queueReport.rerunGate;
 const staleSourceOnlyCapture = nextActionsReport.recommendedSession.staleSourceOnlyCapture;
+const nextActionCapturePhase = requireCapturePhase(nextActionsReport);
+const nextActionFinalizePhase = requireFinalizePhase(nextActionsReport);
 const currentAppSourceFingerprint = buildAppSourceFingerprint();
 const manualPlanReportGate: ManualPlanReportGate = {
   path: "docs/test-cases/manual-native-plan-report.json",
@@ -464,20 +482,20 @@ assert.deepEqual(
   "candidate skeleton result order must match execution queue case order",
 );
 assert.deepEqual(
-  nextActionsReport.recommendedSequence[2].cases.map((manualCase) => manualCase.id),
+  nextActionCapturePhase.cases.map((manualCase) => manualCase.id),
   queueReport.plan.caseIds,
   "next-actions capture case order must match execution queue case order",
 );
-assert.equal(nextActionsReport.recommendedSequence[3].defaultCandidateExists, false, "next-actions must keep default candidate absent");
+assert.equal(nextActionFinalizePhase.defaultCandidateExists, false, "next-actions must keep default candidate absent");
 assert.deepEqual(
-  nextActionsReport.recommendedSequence[3].finalizationCommands,
+  nextActionFinalizePhase.finalizationCommands,
   queueReport.finalizationCommands,
   "next-actions finalization commands must match queue finalization commands",
 );
 assertPackageScripts("result entry finalization", queueReport.finalizationCommands.filter((command) => command.includes("npm run ")), packageJson);
 
 const skeletonByCaseId = new Map(candidateSkeleton.results.map((result) => [result.caseId, result]));
-const nextActionByCaseId = new Map(nextActionsReport.recommendedSequence[2].cases.map((manualCase) => [manualCase.id, manualCase]));
+const nextActionByCaseId = new Map(nextActionCapturePhase.cases.map((manualCase) => [manualCase.id, manualCase]));
 const queueActionByCaseId = new Map(queueReport.nextActions.map((manualCase) => [manualCase.id, manualCase]));
 
 const cases = queueReport.caseQueue.map((manualCase) => {

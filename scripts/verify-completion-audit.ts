@@ -1920,6 +1920,7 @@ const expectedLocalAuditSourceSnapshotFiles = [
   "scripts/verify-native-unblocker.ts",
   "scripts/verify-native-target-signal.ts",
   "scripts/verify-native-host-capability.ts",
+  "scripts/verify-wireless-adb-target.ts",
   "scripts/wait-native-target-signal.ts",
   "scripts/verify-native-target-wait.ts",
   "scripts/stableGeneratedReport.ts",
@@ -1984,6 +1985,7 @@ const expectedLocalAuditSteps = [
   { id: "native-launch-attempt", command: "npm run test:native-launch-attempt" },
   { id: "native-unblocker", command: "npm run test:native-unblocker" },
   { id: "native-host-capability", command: "npx tsx scripts/verify-native-host-capability.ts" },
+  { id: "wireless-adb-target", command: "npm run test:wireless-adb-target" },
   { id: "native-target-signal", command: "npm run test:native-target-signal" },
   { id: "native-target-wait", command: "npm run test:native-target-wait" },
   { id: "manual-plan", command: "npm run test:manual-plan" },
@@ -2068,9 +2070,9 @@ const expectedTestEvidenceIntegritySourceSnapshotFiles = [
 const expectedTestEvidenceCountsByExtension = {
   ".err": 10,
   ".jpg": 9,
-  ".json": 96,
+  ".json": 97,
   ".log": 8,
-  ".md": 8,
+  ".md": 9,
   ".mp4": 1,
   ".pid": 8,
   ".png": 72,
@@ -4765,6 +4767,7 @@ const requiredFiles = [
   "scripts/verify-native-unblocker.ts",
   "scripts/verify-native-target-signal.ts",
   "scripts/verify-native-host-capability.ts",
+  "scripts/verify-wireless-adb-target.ts",
   "scripts/stableGeneratedReport.ts",
   "scripts/verify-native-device-evidence.ts",
   "scripts/native-manual-prompts.ts",
@@ -4825,6 +4828,8 @@ const requiredFiles = [
   "docs/test-cases/native-target-wait-report.json",
   "docs/test-cases/native-host-capability-report.json",
   "docs/test-cases/native-host-capability.md",
+  "docs/test-cases/wireless-adb-target-report.json",
+  "docs/test-cases/wireless-adb-target.md",
   "docs/test-cases/native-device-evidence-report.json",
   "docs/test-cases/native-fixture-staging-report.json",
   "docs/test-cases/native-app-launch-prep-report.json",
@@ -6333,6 +6338,52 @@ const nativeHostCapabilityReport = JSON.parse(readText("docs/test-cases/native-h
   limitation: string;
 };
 const nativeHostCapabilityMarkdown = readText("docs/test-cases/native-host-capability.md");
+const wirelessAdbTargetReport = JSON.parse(readText("docs/test-cases/wireless-adb-target-report.json")) as {
+  sourceSnapshots: SourceSnapshot[];
+  passed: boolean;
+  status: string;
+  executionGate: {
+    enabled: boolean;
+    variable: "RUN_WIRELESS_ADB=1";
+    defaultMode: "guidance_only_no_pair_or_connect";
+    missingInputs: string[];
+  };
+  after: {
+    adbDevices: {
+      onlineDeviceCount: number;
+    };
+    adbMdns: {
+      discoveredServiceCount: number;
+      connectServiceCount: number;
+      pairingServiceCount: number;
+      services: Array<{
+        instance: string;
+        service: string;
+        endpoint: string;
+        raw: string;
+      }>;
+    };
+  };
+  localNativeTargetSignalAvailable: boolean;
+  recommendedCommands: {
+    discover: string;
+    wait: string;
+    connect: string;
+    pair: string;
+    refreshAfterSignal: string[];
+  };
+  completionBoundary: {
+    isCompletionEvidence: boolean;
+    launchesApp: boolean;
+    runsPicker: boolean;
+    runsShareSheet: boolean;
+    recordsManualCaseEvidence: boolean;
+    requiresRealNativeManualEvidence: boolean;
+    requiresZeroBlockerCompletionAudit: boolean;
+  };
+  limitation: string;
+};
+const wirelessAdbTargetMarkdown = readText("docs/test-cases/wireless-adb-target.md");
 const nativeDeviceEvidenceReport = JSON.parse(readText("docs/test-cases/native-device-evidence-report.json")) as {
   sourceSnapshots: SourceSnapshot[];
   appSourceFingerprint: AppSourceFingerprint;
@@ -11705,6 +11756,61 @@ assert(
   nativeHostCapabilityMarkdown.includes("not completion evidence") &&
     nativeHostCapabilityMarkdown.includes(nativeHostCapabilityReport.recommendedRoute),
   "native host capability markdown must expose the non-completion boundary and recommended route",
+);
+assertSourceSnapshotsCurrent(
+  "wireless adb target report",
+  wirelessAdbTargetReport.sourceSnapshots,
+  ["scripts/verify-wireless-adb-target.ts", "scripts/stableGeneratedReport.ts"],
+);
+assert.equal(wirelessAdbTargetReport.passed, true, "wireless adb target report must pass");
+assert.equal(
+  wirelessAdbTargetReport.executionGate.defaultMode,
+  "guidance_only_no_pair_or_connect",
+  "wireless adb helper must default to guidance-only mode",
+);
+assert.equal(
+  wirelessAdbTargetReport.localNativeTargetSignalAvailable,
+  wirelessAdbTargetReport.after.adbDevices.onlineDeviceCount > 0,
+  "wireless adb helper target signal must derive from online adb devices",
+);
+assert.equal(
+  wirelessAdbTargetReport.after.adbMdns.discoveredServiceCount,
+  wirelessAdbTargetReport.after.adbMdns.services.length,
+  "wireless adb helper mDNS service count must match parsed services",
+);
+assert.deepEqual(
+  wirelessAdbTargetReport.recommendedCommands.refreshAfterSignal,
+  nativeUnblockerReport.verificationCommandsAfterNewSignal.slice(0, 5),
+  "wireless adb helper post-signal commands must mirror native unblocker post-signal commands",
+);
+assert.deepEqual(
+  wirelessAdbTargetReport.completionBoundary,
+  {
+    isCompletionEvidence: false,
+    launchesApp: false,
+    runsPicker: false,
+    runsShareSheet: false,
+    recordsManualCaseEvidence: false,
+    requiresRealNativeManualEvidence: true,
+    requiresZeroBlockerCompletionAudit: true,
+  },
+  "wireless adb helper must keep the completion boundary explicit",
+);
+assert(
+  wirelessAdbTargetReport.recommendedCommands.connect.includes("RUN_WIRELESS_ADB=1") &&
+    wirelessAdbTargetReport.recommendedCommands.pair.includes("RUN_WIRELESS_ADB=1"),
+  "wireless adb pair/connect commands must stay behind RUN_WIRELESS_ADB",
+);
+assert(
+  /does not install or launch the app/.test(wirelessAdbTargetReport.limitation) &&
+    /zero-blocker completion audit/.test(wirelessAdbTargetReport.limitation),
+  "wireless adb helper limitation must keep app execution and completion gaps explicit",
+);
+assert(
+  wirelessAdbTargetMarkdown.includes("not completion evidence") &&
+    wirelessAdbTargetMarkdown.includes("Pair codes are not written") &&
+    wirelessAdbTargetMarkdown.includes(wirelessAdbTargetReport.recommendedCommands.discover),
+  "wireless adb markdown must expose the non-completion boundary, secret boundary, and discovery command",
 );
 assertSourceSnapshotsCurrent(
   "native target signal wait report",
@@ -28977,6 +29083,7 @@ const requiredExportedSourceSnapshotKeys = [
   "nativeUnblocker",
   "nativeTargetSignal",
   "nativeHostCapability",
+  "wirelessAdbTarget",
   "nativeDeviceEvidence",
   "nativeFixtureStaging",
   "nativeAppLaunchPrep",
@@ -29034,6 +29141,7 @@ const verifiedArtifactReportPaths = {
   nativeUnblocker: "docs/test-cases/native-unblocker-report.json",
   nativeTargetSignal: "docs/test-cases/native-target-signal-report.json",
   nativeHostCapability: "docs/test-cases/native-host-capability-report.json",
+  wirelessAdbTarget: "docs/test-cases/wireless-adb-target-report.json",
   nativeDeviceEvidence: "docs/test-cases/native-device-evidence-report.json",
   nativeFixtureStaging: "docs/test-cases/native-fixture-staging-report.json",
   nativeAppLaunchPrep: "docs/test-cases/native-app-launch-prep-report.json",
@@ -29097,6 +29205,8 @@ const evidenceIntegrityGuardrailAudit = {
   },
   nativeEvidenceBoundary: {
     nativeUnblockerResult: nativeUnblockerReport.assessment.result,
+	    wirelessAdbTargetStatus: wirelessAdbTargetReport.status,
+	    wirelessAdbTargetSignalAvailable: wirelessAdbTargetReport.localNativeTargetSignalAvailable,
     nativeDeviceEvidenceResult: nativeDeviceEvidenceReport.assessment.result,
     nativeCaseEvidenceCaptureResult: nativeCaseEvidenceCaptureReport.assessment.result,
     rerunGateStatus: nativeUnblockerReport.rerunGate.status,
@@ -29549,6 +29659,12 @@ const finalCompletionDecisionAudit = {
       signal: "native-host-capability-generated",
       value: nativeHostCapabilityReport.passed,
       reason: nativeHostCapabilityReport.limitation,
+      completionEvidence: false,
+    },
+    {
+      signal: "wireless-adb-target-generated",
+      value: wirelessAdbTargetReport.passed,
+      reason: wirelessAdbTargetReport.limitation,
       completionEvidence: false,
     },
     {
@@ -30056,6 +30172,15 @@ assert(
 assert(
   finalCompletionDecisionAudit.proxySignalsRejected.some(
     (signal) =>
+      signal.signal === "wireless-adb-target-generated" &&
+      signal.value === wirelessAdbTargetReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report wireless adb target guidance separately from completion evidence",
+);
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
       signal.signal === "native-unblocker-generated" &&
       signal.value === nativeUnblockerReport.passed &&
       signal.completionEvidence === false,
@@ -30491,6 +30616,7 @@ const proxySignalCoverageMatrix = {
   nativeUnblocker: ["native-unblocker-generated"],
   nativeTargetSignal: ["native-target-signal-available"],
   nativeHostCapability: ["native-host-capability-generated"],
+  wirelessAdbTarget: ["wireless-adb-target-generated"],
   nativeDeviceEvidence: ["native-device-evidence-generated"],
   nativeFixtureStaging: ["native-fixture-staging-generated"],
   nativeAppLaunchPrep: ["native-app-launch-prep-generated"],
@@ -30529,7 +30655,7 @@ const proxySignalCoverageAudit = {
     row.missingSignals.map((signal) => ({ artifactGroup: row.artifactGroup, signal })),
   ),
 };
-assert.equal(proxySignalCoverageAudit.artifactGroupCount, 54, "proxy signal coverage audit must cover every exported artifact group");
+assert.equal(proxySignalCoverageAudit.artifactGroupCount, 55, "proxy signal coverage audit must cover every exported artifact group");
 assert.equal(
   proxySignalCoverageAudit.mappedArtifactGroupCount,
   proxySignalCoverageAudit.artifactGroupCount,
@@ -30668,6 +30794,7 @@ let report = {
       nativeUnblocker: nativeUnblockerReport.sourceSnapshots,
       nativeTargetSignal: nativeTargetSignalReport.sourceSnapshots,
       nativeHostCapability: nativeHostCapabilityReport.sourceSnapshots,
+	      wirelessAdbTarget: wirelessAdbTargetReport.sourceSnapshots,
       nativeDeviceEvidence: nativeDeviceEvidenceReport.sourceSnapshots,
       nativeFixtureStaging: nativeFixtureStagingReport.sourceSnapshots,
       nativeAppLaunchPrep: nativeAppLaunchPrepReport.sourceSnapshots,
@@ -30886,6 +31013,18 @@ let report = {
       completionBoundary: nativeHostCapabilityReport.completionBoundary,
       limitation: nativeHostCapabilityReport.limitation,
     },
+	    wirelessAdbTarget: {
+	      status: wirelessAdbTargetReport.status,
+	      executionGate: wirelessAdbTargetReport.executionGate,
+	      localNativeTargetSignalAvailable: wirelessAdbTargetReport.localNativeTargetSignalAvailable,
+	      onlineAdbDeviceCount: wirelessAdbTargetReport.after.adbDevices.onlineDeviceCount,
+	      mdnsServiceCount: wirelessAdbTargetReport.after.adbMdns.discoveredServiceCount,
+	      connectServiceCount: wirelessAdbTargetReport.after.adbMdns.connectServiceCount,
+	      pairingServiceCount: wirelessAdbTargetReport.after.adbMdns.pairingServiceCount,
+	      recommendedCommands: wirelessAdbTargetReport.recommendedCommands,
+	      completionBoundary: wirelessAdbTargetReport.completionBoundary,
+	      limitation: wirelessAdbTargetReport.limitation,
+	    },
     nativeTargetWait: {
       status: nativeTargetSignalWaitReport.status,
       attemptCount: nativeTargetSignalWaitReport.attemptCount,
@@ -31974,7 +32113,7 @@ const completionAuditMarkdown = [
   `  - Manual completion achieved: ${evidenceIntegrityGuardrailAudit.completionClaims.manualCompletionAchieved}`,
   `  - Clean state: passed=${evidenceIntegrityGuardrailAudit.cleanState.passed}; defaultCandidateExists=${evidenceIntegrityGuardrailAudit.cleanState.defaultCandidateExists}; residualTempEntries=${evidenceIntegrityGuardrailAudit.cleanState.residualTempEntryCount}; forbiddenEvidenceEntriesAbsent=${evidenceIntegrityGuardrailAudit.cleanState.forbiddenEvidenceEntriesAbsent}`,
   `  - QA tooling: status=${evidenceIntegrityGuardrailAudit.qaToolingBoundary.status}; aitestAvailable=${evidenceIntegrityGuardrailAudit.qaToolingBoundary.aitestAvailable}; completionEvidence=${evidenceIntegrityGuardrailAudit.qaToolingBoundary.isCompletionEvidence}; substitutesNativeManual=${evidenceIntegrityGuardrailAudit.qaToolingBoundary.substitutesForManualNativeEvidence}`,
-  `  - Native evidence helpers: unblocker=${evidenceIntegrityGuardrailAudit.nativeEvidenceBoundary.nativeUnblockerResult}; deviceEvidence=${evidenceIntegrityGuardrailAudit.nativeEvidenceBoundary.nativeDeviceEvidenceResult}; caseCapture=${evidenceIntegrityGuardrailAudit.nativeEvidenceBoundary.nativeCaseEvidenceCaptureResult}`,
+  `  - Native evidence helpers: unblocker=${evidenceIntegrityGuardrailAudit.nativeEvidenceBoundary.nativeUnblockerResult}; wirelessAdb=${evidenceIntegrityGuardrailAudit.nativeEvidenceBoundary.wirelessAdbTargetStatus}; deviceEvidence=${evidenceIntegrityGuardrailAudit.nativeEvidenceBoundary.nativeDeviceEvidenceResult}; caseCapture=${evidenceIntegrityGuardrailAudit.nativeEvidenceBoundary.nativeCaseEvidenceCaptureResult}`,
   `  - Native rerun gate: ${evidenceIntegrityGuardrailAudit.nativeEvidenceBoundary.rerunGateStatus}; repeat=${evidenceIntegrityGuardrailAudit.nativeEvidenceBoundary.shouldRepeatBlockedNativeAttempts}`,
   `  - Limitation: ${evidenceIntegrityGuardrailAudit.limitation}`,
   `- Readiness negative guardrails: passed=${completionEvidenceBoundaryAudit.negativeGuardrails.readinessPassed}; cases=${completionEvidenceBoundaryAudit.negativeGuardrails.readinessCaseCount}`,
@@ -32732,7 +32871,7 @@ assert(
       `  - QA tooling: status=${evidenceIntegrityGuardrailAudit.qaToolingBoundary.status}; aitestAvailable=${evidenceIntegrityGuardrailAudit.qaToolingBoundary.aitestAvailable}; completionEvidence=${evidenceIntegrityGuardrailAudit.qaToolingBoundary.isCompletionEvidence}; substitutesNativeManual=${evidenceIntegrityGuardrailAudit.qaToolingBoundary.substitutesForManualNativeEvidence}`,
     ) &&
     completionAuditMarkdown.includes(
-      `  - Native evidence helpers: unblocker=${evidenceIntegrityGuardrailAudit.nativeEvidenceBoundary.nativeUnblockerResult}; deviceEvidence=${evidenceIntegrityGuardrailAudit.nativeEvidenceBoundary.nativeDeviceEvidenceResult}; caseCapture=${evidenceIntegrityGuardrailAudit.nativeEvidenceBoundary.nativeCaseEvidenceCaptureResult}`,
+      `  - Native evidence helpers: unblocker=${evidenceIntegrityGuardrailAudit.nativeEvidenceBoundary.nativeUnblockerResult}; wirelessAdb=${evidenceIntegrityGuardrailAudit.nativeEvidenceBoundary.wirelessAdbTargetStatus}; deviceEvidence=${evidenceIntegrityGuardrailAudit.nativeEvidenceBoundary.nativeDeviceEvidenceResult}; caseCapture=${evidenceIntegrityGuardrailAudit.nativeEvidenceBoundary.nativeCaseEvidenceCaptureResult}`,
     ) &&
     completionAuditMarkdown.includes(
       `  - Native rerun gate: ${evidenceIntegrityGuardrailAudit.nativeEvidenceBoundary.rerunGateStatus}; repeat=${evidenceIntegrityGuardrailAudit.nativeEvidenceBoundary.shouldRepeatBlockedNativeAttempts}`,

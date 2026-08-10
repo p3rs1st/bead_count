@@ -64,6 +64,7 @@ const sourceSnapshotPaths = [
   "scripts/verify-native-unblocker.ts",
   "scripts/verify-native-target-signal.ts",
   "scripts/verify-native-host-capability.ts",
+  "scripts/verify-wireless-adb-target.ts",
   "scripts/wait-native-target-signal.ts",
   "scripts/verify-native-target-wait.ts",
   "scripts/stableGeneratedReport.ts",
@@ -321,6 +322,16 @@ const steps: Step[] = [
     requiredArtifacts: [
       "docs/test-cases/native-host-capability-report.json",
       "docs/test-cases/native-host-capability.md",
+    ],
+  },
+  {
+    id: "wireless-adb-target",
+    command: "npm run test:wireless-adb-target",
+    purpose:
+      "Discover wireless adb services and print guarded pair/connect commands without launching native/manual workflows.",
+    requiredArtifacts: [
+      "docs/test-cases/wireless-adb-target-report.json",
+      "docs/test-cases/wireless-adb-target.md",
     ],
   },
   {

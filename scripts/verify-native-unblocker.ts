@@ -20,6 +20,8 @@ const NATIVE_UNBLOCKER_REPORT_ARTIFACT = "docs/test-cases/native-unblocker-repor
 const NATIVE_TARGET_GATE_ARTIFACT = "docs/test-cases/native-target-gate.md";
 const NATIVE_READINESS_REPORT_ARTIFACT = "docs/test-cases/native-readiness-report.json";
 const NATIVE_MANUAL_HANDOFF_ARTIFACT = "docs/test-cases/native-manual-handoff.md";
+const WIRELESS_ADB_TARGET_ARTIFACT = "docs/test-cases/wireless-adb-target-report.json";
+const WIRELESS_ADB_TARGET_COMMAND = "npm run test:wireless-adb-target";
 const NATIVE_TARGET_WAIT_COMMAND =
   "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait";
 const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
@@ -319,6 +321,7 @@ let report = {
     : [
         `Use ${ADB} directly if adb is not on PATH.`,
         "Use a host with hardware virtualization/KVM or connect a real Android device.",
+	        `For wireless adb discovery and guarded pair/connect commands, run ${WIRELESS_ADB_TARGET_COMMAND}; it writes ${WIRELESS_ADB_TARGET_ARTIFACT} and is not completion evidence.`,
         `While waiting for the target, run ${NATIVE_TARGET_WAIT_COMMAND}; it writes docs/test-cases/native-target-signal-wait-report.json and is not completion evidence.`,
         "After a new native target signal, run npm run test:native-target-signal, npm run test:native-unblocker, npm run test:native-target-signal, npm run test:native-manual-session-script, and npm run native-manual-post-signal-check before preparing device fixtures.",
         `Then refresh npm run test:native-readiness and use ${NATIVE_READINESS_REPORT_ARTIFACT} nativeManualCaseNextSteps for the per-case CASE_ID/CAPTURE_LABEL commands.`,
@@ -376,7 +379,11 @@ assert(
 );
 assert(
   report.nextActions.some((action) => action.includes(NATIVE_READINESS_REPORT_ARTIFACT) && action.includes("nativeManualCaseNextSteps")) &&
-    report.nextActions.some((action) => action.includes(NATIVE_MANUAL_HANDOFF_ARTIFACT) && action.includes("Case Next Steps")),
+    report.nextActions.some((action) => action.includes(NATIVE_MANUAL_HANDOFF_ARTIFACT) && action.includes("Case Next Steps")) &&
+    (report.rerunGate.shouldRepeatBlockedNativeAttempts ||
+      report.nextActions.some(
+        (action) => action.includes(WIRELESS_ADB_TARGET_COMMAND) && action.includes(WIRELESS_ADB_TARGET_ARTIFACT),
+      )),
   "native unblocker next actions must point to the per-case native/manual command sources",
 );
 assert(

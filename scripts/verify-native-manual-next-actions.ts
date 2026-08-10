@@ -162,6 +162,7 @@ type NativeUnblockerReport = {
   currentEnvironment: {
     recommendedAdbCommand: string;
   };
+  verificationCommandsAfterNewSignal: string[];
   limitation: string;
 };
 
@@ -189,6 +190,46 @@ type NativeTargetSignalReport = {
   completionBoundary: {
     isCompletionEvidence: boolean;
     requiresRealNativeManualEvidence: boolean;
+  };
+  limitation: string;
+};
+
+type WirelessAdbTargetReport = {
+  sourceSnapshots: SourceSnapshot[];
+  passed: boolean;
+  status: string;
+  executionGate: {
+    enabled: boolean;
+    variable: "RUN_WIRELESS_ADB=1";
+    defaultMode: "guidance_only_no_pair_or_connect";
+    missingInputs: string[];
+  };
+  after: {
+    adbDevices: {
+      onlineDeviceCount: number;
+    };
+    adbMdns: {
+      discoveredServiceCount: number;
+      connectServiceCount: number;
+      pairingServiceCount: number;
+    };
+  };
+  localNativeTargetSignalAvailable: boolean;
+  recommendedCommands: {
+    discover: string;
+    wait: string;
+    connect: string;
+    pair: string;
+    refreshAfterSignal: string[];
+  };
+  completionBoundary: {
+    isCompletionEvidence: boolean;
+    launchesApp: boolean;
+    runsPicker: boolean;
+    runsShareSheet: boolean;
+    recordsManualCaseEvidence: boolean;
+    requiresRealNativeManualEvidence: boolean;
+    requiresZeroBlockerCompletionAudit: boolean;
   };
   limitation: string;
 };
@@ -273,6 +314,8 @@ const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-next-actions-report.json");
 const RECOMMENDED_ADB_COMMAND = "adb";
 const RECOMMENDED_ADB_COMMAND_SOURCE = "bootstrapped Android SDK platform-tools PATH";
+const WIRELESS_ADB_TARGET_REPORT = "docs/test-cases/wireless-adb-target-report.json";
+const WIRELESS_ADB_TARGET_MARKDOWN = "docs/test-cases/wireless-adb-target.md";
 const APP_SOURCE_FINGERPRINT_FILES = [
   "App.tsx",
   "app.json",
@@ -298,6 +341,7 @@ const sourceSnapshotPaths = [
   "docs/test-cases/native-manual-capture-commands-report.json",
   "docs/test-cases/native-unblocker-report.json",
   "docs/test-cases/native-target-signal-report.json",
+  WIRELESS_ADB_TARGET_REPORT,
   "docs/test-cases/native-device-evidence-report.json",
   "docs/test-cases/native-fixture-staging-report.json",
   "docs/test-cases/native-app-launch-prep-report.json",
@@ -308,6 +352,7 @@ const assertions = [
   "every capture command in the next action report comes from the generated queue",
   "every capture case exposes which completion blockers can be closed after passed native/manual evidence",
   "native target wait, unblocker refresh, and target-signal confirmation are surfaced before session execution",
+  "wireless adb discovery and guarded pair/connect commands are surfaced before connected-device execution",
   "preparation, capture, and finalization npm scripts exist in package.json",
   "capture command shell helper remains dry-run gated before adb-backed execution",
   "capture provenance checklist is surfaced in the capture phase before connected-device execution",
@@ -524,6 +569,7 @@ const staleSourceOnlyCapture = {
 const staleSourceOnlyCaseIdSet = new Set(staleSourceOnlyCapture.caseIds);
 const nativeUnblockerReport = readJson<NativeUnblockerReport>("docs/test-cases/native-unblocker-report.json");
 const nativeTargetSignalReport = readJson<NativeTargetSignalReport>("docs/test-cases/native-target-signal-report.json");
+const wirelessAdbTargetReport = readJson<WirelessAdbTargetReport>(WIRELESS_ADB_TARGET_REPORT);
 const nativeDeviceEvidenceReport = readJson<BlockedNativeReport>("docs/test-cases/native-device-evidence-report.json");
 const nativeFixtureStagingReport = readJson<BlockedNativeReport>("docs/test-cases/native-fixture-staging-report.json");
 const nativeAppLaunchPrepReport = readJson<BlockedNativeReport>("docs/test-cases/native-app-launch-prep-report.json");
@@ -687,6 +733,32 @@ assert.equal(
   true,
   "native target signal report must keep real native/manual evidence requirement explicit",
 );
+assert.equal(wirelessAdbTargetReport.passed, true, "wireless adb target report must pass before next-action summary");
+assert.equal(
+  wirelessAdbTargetReport.executionGate.defaultMode,
+  "guidance_only_no_pair_or_connect",
+  "wireless adb helper must default to guidance-only mode",
+);
+assert.equal(
+  wirelessAdbTargetReport.completionBoundary.isCompletionEvidence,
+  false,
+  "wireless adb helper must not be completion evidence before next-action summary",
+);
+assert.equal(
+  wirelessAdbTargetReport.completionBoundary.requiresRealNativeManualEvidence,
+  true,
+  "wireless adb helper must keep native/manual evidence required before next-action summary",
+);
+assert.equal(
+  wirelessAdbTargetReport.localNativeTargetSignalAvailable,
+  wirelessAdbTargetReport.after.adbDevices.onlineDeviceCount > 0,
+  "wireless adb helper target signal must derive from online adb devices",
+);
+assert.deepEqual(
+  wirelessAdbTargetReport.recommendedCommands.refreshAfterSignal,
+  nativeUnblockerReport.verificationCommandsAfterNewSignal.slice(0, 5),
+  "wireless adb helper post-signal refresh commands must mirror native unblocker post-signal commands",
+);
 assert.equal(
   nativeUnblockerReport.assessment.localUnblockerAvailable,
   nativeUnblockerReport.adb.onlineDeviceCount > 0 || nativeUnblockerReport.rerunGate.hasHardwareAcceleratedEmulator,
@@ -728,6 +800,11 @@ assert.equal(
   packageJson.scripts["test:native-target-signal"],
   "tsx scripts/verify-native-target-signal.ts",
   "next-action report requires the lightweight native target-signal gate script",
+);
+assert.equal(
+  packageJson.scripts["test:wireless-adb-target"],
+  "tsx scripts/verify-wireless-adb-target.ts",
+  "next-action report requires the guarded wireless adb target helper script",
 );
 assert.equal(
   packageJson.scripts["test:native-manual-session-preflight"],
@@ -1023,6 +1100,21 @@ const recommendedSequence = [
     unblockSequence: nativeTargetSignalReport.unblockSequence,
   },
   {
+    phase: "wireless-adb-target",
+    status: wirelessAdbTargetReport.status,
+    report: WIRELESS_ADB_TARGET_REPORT,
+    markdown: WIRELESS_ADB_TARGET_MARKDOWN,
+    executionGate: wirelessAdbTargetReport.executionGate,
+    localNativeTargetSignalAvailable: wirelessAdbTargetReport.localNativeTargetSignalAvailable,
+    onlineDeviceCount: wirelessAdbTargetReport.after.adbDevices.onlineDeviceCount,
+    mdnsServiceCount: wirelessAdbTargetReport.after.adbMdns.discoveredServiceCount,
+    connectServiceCount: wirelessAdbTargetReport.after.adbMdns.connectServiceCount,
+    pairingServiceCount: wirelessAdbTargetReport.after.adbMdns.pairingServiceCount,
+    recommendedCommands: wirelessAdbTargetReport.recommendedCommands,
+    completionBoundary: wirelessAdbTargetReport.completionBoundary,
+    limitation: wirelessAdbTargetReport.limitation,
+  },
+  {
     phase: "prepare-device",
     commands: queueReport.preparationCommands,
   },
@@ -1101,17 +1193,32 @@ assert(
   "recommended native target connect commands must include the session helper refresh and post-signal native/manual gate",
 );
 assert.equal(
-  recommendedSequence[2].deviceEvidenceGate,
+  recommendedSequence[1].recommendedCommands.discover,
+  "npm run test:wireless-adb-target",
+  "wireless adb phase must expose the guidance-only discovery command",
+);
+assert(
+  recommendedSequence[1].recommendedCommands.connect.includes("RUN_WIRELESS_ADB=1") &&
+    recommendedSequence[1].recommendedCommands.pair.includes("RUN_WIRELESS_ADB=1"),
+  "wireless adb phase must keep pair/connect behind RUN_WIRELESS_ADB",
+);
+assert.equal(
+  recommendedSequence[1].completionBoundary.isCompletionEvidence,
+  false,
+  "wireless adb phase must not be completion evidence",
+);
+assert.equal(
+  recommendedSequence[3].deviceEvidenceGate,
   captureCommandsReport.script.deviceEvidenceGate,
   "capture phase must expose the capture helper device evidence gate",
 );
 assert.equal(
-  recommendedSequence[2].deviceEvidenceReadyCheck,
+  recommendedSequence[3].deviceEvidenceReadyCheck,
   captureCommandsReport.script.deviceEvidenceReadyCheck,
   "capture phase must expose the capture helper device evidence readiness check",
 );
 assert.deepEqual(
-  recommendedSequence[2].captureProvenanceChecklist,
+  recommendedSequence[3].captureProvenanceChecklist,
   captureCommandsReport.script.captureProvenanceChecklist,
   "capture phase must expose the capture helper provenance checklist",
 );
