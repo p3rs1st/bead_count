@@ -52,6 +52,7 @@ const requiredCommands = [
   "npm run test:completion-audit",
   "npm run test:native-target-signal",
   "npm run test:native-unblocker",
+  "npm run test:native-host-capability",
   "npm run test:wireless-adb-target",
 ] as const;
 

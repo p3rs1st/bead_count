@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-10T10:28:09.094Z",
+  "generatedAt": "2026-08-10T10:47:42.336Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-readme-entrypoint.ts",
-      "sha256": "f526c7a208038ed4d0330044b7191b0c9a3f147a9fc7eeb84efb5d13652d41a7"
+      "sha256": "58a13d75ec15b15e9b985fa9fd1d750dcd33dcd7f9de80af63a7d89fbe8bbe5d"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "README.md",
-      "sha256": "13d8cbb05641ea8dc2accccb84ab1142c40ce76dda5ad4dadbe0b46352075a52"
+      "sha256": "89b1ab24fc3eea7e8ca8f29140142d58de285b07bcea898221db1d5239cfea06"
     },
     {
       "file": "package.json",
@@ -19,7 +19,7 @@
     },
     {
       "file": "docs/test-cases/completion-audit-report.json",
-      "sha256": "ffc4dd01da8b3445cc6a996dd7cf721097fade2a4742121f9b73856e1fc83a85"
+      "sha256": "3b47a42b06ef160ebdbc2adaf383caf41480f02ab07f85dfafe27a9d458c766a"
     }
   ],
   "passed": true,
@@ -39,6 +39,7 @@
     "npm run test:completion-audit",
     "npm run test:native-target-signal",
     "npm run test:native-unblocker",
+    "npm run test:native-host-capability",
     "npm run test:wireless-adb-target"
   ],
   "checkedReferences": [
