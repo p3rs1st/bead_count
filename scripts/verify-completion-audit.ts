@@ -2658,6 +2658,7 @@ const expectedNativeHostCapabilitySourceSnapshotFiles = [
 ] as const;
 const expectedNativeDeviceEvidenceSourceSnapshotFiles = [
   "scripts/verify-native-device-evidence.ts",
+  "scripts/stableGeneratedReport.ts",
   "scripts/native-manual-prompts.ts",
   "docs/test-cases/manual-native-plan.json",
   "docs/test-cases/manual-native-plan-report.json",

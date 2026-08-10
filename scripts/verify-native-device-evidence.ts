@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "no
 import path from "node:path";
 import { spawnSync, execFileSync } from "node:child_process";
 import { requiredOutcomeNotesByCase } from "./native-manual-prompts";
+import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type RunResult = {
   command: string;
@@ -177,6 +178,7 @@ const MAIN_ACTIVITY = `${PACKAGE_NAME}/.MainActivity`;
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 const sourceSnapshotPaths = [
   "scripts/verify-native-device-evidence.ts",
+  "scripts/stableGeneratedReport.ts",
   "scripts/native-manual-prompts.ts",
   "docs/test-cases/manual-native-plan.json",
   "docs/test-cases/manual-native-plan-report.json",
@@ -942,6 +944,7 @@ assert(
   "native device evidence collector should be run while completion remains blocked",
 );
 
+report = reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report);
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 console.log(`Native rerun gate: ${report.rerunGate.status}`);
 console.log(`Repeat blocked native attempts: ${String(report.rerunGate.shouldRepeatBlockedNativeAttempts)}`);

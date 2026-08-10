@@ -86,7 +86,6 @@ const GENERATED_AT_REPORT_SCRIPT_ALLOWLIST = [
   "scripts/verify-local-audit.ts",
   "scripts/verify-manual-plan-negative.ts",
   "scripts/verify-native-bundles.ts",
-  "scripts/verify-native-device-evidence.ts",
   "scripts/verify-native-direct-build-attempt.ts",
   "scripts/verify-native-launch-attempt.ts",
   "scripts/verify-native-manual-execution-queue-negative.ts",
