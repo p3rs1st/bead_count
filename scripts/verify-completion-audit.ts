@@ -1444,7 +1444,7 @@ const expectedVerificationDocSnippets = [
   },
   {
     id: "readiness-negative-candidate-guardrails",
-    snippet: "candidate-skeleton, candidate-init/apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, directory",
+    snippet: "candidate-skeleton, candidate-init/apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, hardlink-to-disallowed-source, directory",
   },
   {
     id: "capture-manifest-guardrails",
@@ -1475,7 +1475,7 @@ const expectedVerificationDocSnippets = [
   },
   {
     id: "initializer-overwrite-guardrails",
-    snippet: "initializer refuses to overwrite files, symlinks, or directories",
+    snippet: "initializer refuses to overwrite files, symlinks, hardlinks to protected sources, or directories",
   },
   {
     id: "invalid-apply-candidate-guardrails",
@@ -17395,7 +17395,7 @@ assert(
       nativeManualResultCandidateInitReport.limitation,
     ) &&
     /refuses to overwrite/.test(nativeManualResultCandidateInitReport.limitation) &&
-    /symlinks, or directories/.test(nativeManualResultCandidateInitReport.limitation) &&
+    /symlinks, hardlinks to protected sources, or directories/.test(nativeManualResultCandidateInitReport.limitation) &&
     /rejects live\/template\/draft\/skeleton and native\/manual report targets/.test(
       nativeManualResultCandidateInitReport.limitation,
     ) &&
@@ -17738,6 +17738,7 @@ const requiredReadinessNegativeCases = [
   "reject-copied-template-placeholder",
   "reject-invalid-json-candidate",
   "reject-symlink-candidate",
+  "reject-hardlink-candidate",
   "reject-directory-candidate",
   "reject-report-shape-candidate",
   "reject-missing-schema-version",
@@ -19198,6 +19199,7 @@ const requiredApplyNegativeCases = [
   "reject-copied-template-placeholder",
   "reject-invalid-json-candidate",
   "reject-symlink-candidate",
+  "reject-hardlink-candidate",
   "reject-directory-candidate",
   "reject-report-shape-candidate",
   "reject-missing-schema-version",
@@ -20041,7 +20043,7 @@ assert.equal(
   "native manual result apply negative report must reset apply report",
 );
 assert(
-  /rejects live, template, generated-draft, candidate-skeleton, candidate-init\/apply\/queue\/readiness report path, copied-placeholder, invalid-JSON, symlink, directory, report-shaped, missing or wrong schema version, non-object candidate, missing or non-object summary, missing or non-array result entries, malformed-summary, blank-summary, malformed-result/.test(
+  /rejects live, template, generated-draft, candidate-skeleton, candidate-init\/apply\/queue\/readiness report path, copied-placeholder, invalid-JSON, symlink, hardlink-to-disallowed-source, directory, report-shaped, missing or wrong schema version, non-object candidate, missing or non-object summary, missing or non-array result entries, malformed-summary, blank-summary, malformed-result/.test(
     nativeManualResultApplyNegativeReport.limitation,
   ) &&
     /blank-result-tester/.test(nativeManualResultApplyNegativeReport.limitation) &&

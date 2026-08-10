@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, lstatSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import type { Stats } from "node:fs";
 import path from "node:path";
 import { nativeManualResultEntryCompletionBoundary } from "./nativeManualCompletionBoundary";
 import { findPassedResultsWithInvalidCaptureProvenanceEvidence } from "./nativeManualCaptureProvenance";
@@ -210,6 +211,18 @@ const disallowedSources = new Map([
   [path.resolve(CANDIDATE_INIT_REPORT_PATH), "candidate must not be a native manual result candidate init report"],
   [path.resolve(OUTPUT_PATH), "candidate must not be a native manual result readiness report"],
 ]);
+const findDisallowedHardlinkSource = (candidatePath: string, candidateStats: Stats) => {
+  for (const [sourcePath, reason] of disallowedSources) {
+    if (sourcePath === candidatePath || !existsSync(sourcePath)) {
+      continue;
+    }
+    const sourceStats = statSync(sourcePath);
+    if (sourceStats.isFile() && sourceStats.dev === candidateStats.dev && sourceStats.ino === candidateStats.ino) {
+      return { sourcePath, reason };
+    }
+  }
+  return null;
+};
 
 const hasPlaceholderText = (value: unknown): boolean => {
   if (typeof value === "string") {
@@ -1528,8 +1541,17 @@ if (!existsSync(candidatePath)) {
 if (lstatSync(candidatePath).isSymbolicLink()) {
   rejectCandidate(candidate, `manual native result candidate must be a regular file, not a symlink: ${candidatePath}`, candidateChecks);
 }
-if (!statSync(candidatePath).isFile()) {
+const candidateStats = statSync(candidatePath);
+if (!candidateStats.isFile()) {
   rejectCandidate(candidate, `manual native result candidate must be a file: ${candidatePath}`, candidateChecks);
+}
+const disallowedHardlinkSource = findDisallowedHardlinkSource(candidatePath, candidateStats);
+if (disallowedHardlinkSource) {
+  rejectCandidate(
+    candidate,
+    `${disallowedHardlinkSource.reason}; candidate must not be a hardlink to ${repoRelative(disallowedHardlinkSource.sourcePath)}`,
+    candidateChecks,
+  );
 }
 candidateChecks.regularFile = true;
 

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from "node:fs";
+import { existsSync, linkSync, mkdirSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 type SourceSnapshot = {
@@ -347,7 +347,7 @@ try {
   assert(
     /refuses to overwrite files/.test(tempReport.limitation) &&
       /refuses to create the default suggested candidate implicitly/.test(tempReport.limitation) &&
-      /symlinks, or directories/.test(tempReport.limitation) &&
+      /symlinks, hardlinks to protected sources, or directories/.test(tempReport.limitation) &&
       /does not execute native workflows/.test(tempReport.limitation) &&
       /does not.*edit manual-native-results\.json/.test(tempReport.limitation),
     "candidate init report limitation must keep execution and live-result boundaries explicit",
@@ -373,6 +373,19 @@ try {
     "candidate init symlink-target rejection reason mismatch",
   );
   assert.equal(sha256Path(symlinkTargetPath), sha256Path(SKELETON_PATH), "candidate init symlink rejection must not alter the link target");
+
+  const liveResultShaBefore = sha256Path(LIVE_RESULTS_PATH);
+  const hardlinkCandidatePath = path.join(TEMP_DIR, "hardlink-live-result.json");
+  linkSync(LIVE_RESULTS_PATH, hardlinkCandidatePath);
+  const hardlinkRejectResult = runInit(hardlinkCandidatePath, path.join(TEMP_DIR, "hardlink-reject-report.json"));
+  assert.notEqual(hardlinkRejectResult.status, 0, "candidate init must reject a hardlink to a protected target");
+  assert(
+    /candidate init target must not be a hardlink to docs\/test-cases\/manual-native-results\.json/.test(
+      `${hardlinkRejectResult.stdout}\n${hardlinkRejectResult.stderr}`,
+    ),
+    "candidate init hardlink-target rejection reason mismatch",
+  );
+  assert.equal(sha256Path(LIVE_RESULTS_PATH), liveResultShaBefore, "candidate init hardlink rejection must not alter live results");
 
   const directoryCandidatePath = path.join(TEMP_DIR, "directory-candidate");
   mkdirSync(directoryCandidatePath, { recursive: true });
@@ -463,6 +476,7 @@ try {
     },
     overwriteRejected: overwriteResult.status !== 0,
     symlinkRejected: symlinkRejectResult.status !== 0,
+    hardlinkRejected: hardlinkRejectResult.status !== 0,
     directoryRejected: directoryRejectResult.status !== 0,
     disallowedTargetCases: disallowedResults,
     candidateSafety: {
@@ -483,7 +497,7 @@ try {
       applyCommand: "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
     },
     limitation:
-      "This verifier tests candidate initialization with temporary files only. It confirms the helper requires an explicit MANUAL_NATIVE_RESULTS_PATH, refuses the explicit default suggested candidate until current native/manual capture artifacts, canonical notes, and verified manual completion exist, copies the pending TODO skeleton only for an explicit temporary target, refuses to overwrite existing files, symlinks, or directories, rejects live/template/draft/skeleton and native/manual report targets, and leaves the real suggested completed-candidate file absent until a tester intentionally initializes it after real native/manual capture artifacts and notes exist.",
+      "This verifier tests candidate initialization with temporary files only. It confirms the helper requires an explicit MANUAL_NATIVE_RESULTS_PATH, refuses the explicit default suggested candidate until current native/manual capture artifacts, canonical notes, and verified manual completion exist, copies the pending TODO skeleton only for an explicit temporary target, refuses to overwrite existing files, symlinks, hardlinks to protected sources, or directories, rejects live/template/draft/skeleton and native/manual report targets, and leaves the real suggested completed-candidate file absent until a tester intentionally initializes it after real native/manual capture artifacts and notes exist.",
   };
 
   mkdirSync(ARTIFACT_DIR, { recursive: true });

@@ -990,11 +990,11 @@ const requiredLiterals = [
   "initialized candidate is still not completion evidence",
   "overallStatus: pending",
   "refuses to overwrite files",
-  "refuses to overwrite files, symlinks, or directories",
+  "refuses to overwrite files, symlinks, hardlinks to protected sources, or directories",
   "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:manual-plan",
   "rejects symlink or directory candidates, `manual-native-results.template.json`, `manual-native-results.device-draft.json`, `manual-native-results.completed-candidate.skeleton.json`, the live `manual-native-results.json`, candidate-init/apply/queue/readiness report-shaped files, and malformed manual summaries or result objects as direct sources",
   "rejects live, template, generated-draft, candidate-skeleton, candidate-init/apply/queue/readiness report path",
-  "invalid-JSON, symlink, directory, report-shaped",
+  "invalid-JSON, symlink, hardlink-to-disallowed-source, directory, report-shaped",
   "missing or wrong schema version",
   "non-object candidate",
   "missing or non-object summary",
@@ -1745,7 +1745,7 @@ assert(
       candidateInitReport.limitation,
     ) &&
     /refuses to overwrite/.test(candidateInitReport.limitation) &&
-    /symlinks, or directories/.test(candidateInitReport.limitation) &&
+    /symlinks, hardlinks to protected sources, or directories/.test(candidateInitReport.limitation) &&
     /leaves the real suggested completed-candidate file absent/.test(candidateInitReport.limitation) &&
     /after real native\/manual capture artifacts and notes exist/.test(candidateInitReport.limitation),
   "candidate init limitation must keep initialization boundary explicit",
@@ -1790,6 +1790,7 @@ const requiredApplyNegativeCases = [
   "reject-copied-template-placeholder",
   "reject-invalid-json-candidate",
   "reject-symlink-candidate",
+  "reject-hardlink-candidate",
   "reject-directory-candidate",
   "reject-report-shape-candidate",
   "reject-missing-schema-version",
@@ -1910,7 +1911,7 @@ assert.equal(
   "native manual result apply negative report must reset the no-op apply report",
 );
 assert(
-  /rejects live, template, generated-draft, candidate-skeleton, candidate-init\/apply\/queue\/readiness report path, copied-placeholder, invalid-JSON, symlink, directory, report-shaped, missing or wrong schema version, non-object candidate, missing or non-object summary, missing or non-array result entries, malformed-summary, blank-summary, malformed-result/.test(
+  /rejects live, template, generated-draft, candidate-skeleton, candidate-init\/apply\/queue\/readiness report path, copied-placeholder, invalid-JSON, symlink, hardlink-to-disallowed-source, directory, report-shaped, missing or wrong schema version, non-object candidate, missing or non-object summary, missing or non-array result entries, malformed-summary, blank-summary, malformed-result/.test(
     applyNegativeReport.limitation,
   ) &&
     /blank-result-tester/.test(applyNegativeReport.limitation) &&

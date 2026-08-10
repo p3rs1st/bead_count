@@ -368,6 +368,7 @@ const REQUIRED_APPLY_NEGATIVE_CASES = [
   "reject-copied-template-placeholder",
   "reject-invalid-json-candidate",
   "reject-symlink-candidate",
+  "reject-hardlink-candidate",
   "reject-directory-candidate",
   "reject-report-shape-candidate",
   "reject-missing-schema-version",
@@ -486,6 +487,7 @@ const REQUIRED_READINESS_NEGATIVE_CASES = [
   "reject-copied-template-placeholder",
   "reject-invalid-json-candidate",
   "reject-symlink-candidate",
+  "reject-hardlink-candidate",
   "reject-directory-candidate",
   "reject-report-shape-candidate",
   "reject-missing-schema-version",
@@ -2185,7 +2187,7 @@ assert(
       candidateInitReport.limitation,
     ) &&
     /refuses to overwrite/.test(candidateInitReport.limitation) &&
-    /symlinks, or directories/.test(candidateInitReport.limitation) &&
+    /symlinks, hardlinks to protected sources, or directories/.test(candidateInitReport.limitation) &&
     /rejects live\/template\/draft\/skeleton and native\/manual report targets/.test(candidateInitReport.limitation) &&
     /leaves the real suggested completed-candidate file absent/.test(candidateInitReport.limitation) &&
     /after real native\/manual capture artifacts and notes exist/.test(candidateInitReport.limitation),

@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, lstatSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import type { Stats } from "node:fs";
 import path from "node:path";
 
 type SourceSnapshot = {
@@ -210,7 +211,7 @@ const writeReport = (
       applyCommand: "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-apply",
     },
     limitation:
-      "This helper only initializes a separate completed-candidate JSON from the generated skeleton when MANUAL_NATIVE_RESULTS_PATH explicitly names a target file that does not already exist. It refuses to create the default suggested candidate implicitly, requires all native/manual capture artifacts and canonical notes before creating the explicit default suggested candidate, refuses to overwrite files, symlinks, or directories, and rejects the live result, template, draft, and skeleton paths. It does not execute native workflows, remove TODO placeholders, validate manual completion, or edit manual-native-results.json.",
+      "This helper only initializes a separate completed-candidate JSON from the generated skeleton when MANUAL_NATIVE_RESULTS_PATH explicitly names a target file that does not already exist. It refuses to create the default suggested candidate implicitly, requires all native/manual capture artifacts and canonical notes before creating the explicit default suggested candidate, refuses to overwrite files, symlinks, hardlinks to protected sources, or directories, and rejects the live result, template, draft, and skeleton paths. It does not execute native workflows, remove TODO placeholders, validate manual completion, or edit manual-native-results.json.",
   };
   writeFileSync(reportPath, `${JSON.stringify(report, null, 2)}\n`);
 };
@@ -223,6 +224,29 @@ const reject = (reason: string): never => {
     });
   }
   throw new Error(reason);
+};
+const disallowedTargets = [
+  [LIVE_RESULTS_PATH, "candidate init target must not be the live manual-native-results.json file"],
+  [TEMPLATE_PATH, "candidate init target must not be the manual-native-results.template.json file"],
+  [DRAFT_PATH, "candidate init target must not be the generated manual-native-results.device-draft.json file"],
+  [SKELETON_PATH, "candidate init target must not be the generated manual-native-results.completed-candidate.skeleton.json file"],
+  [REPORT_PATH, "candidate init target must not be the native manual result candidate init report"],
+  [EXECUTION_QUEUE_REPORT_PATH, "candidate init target must not be the native manual execution queue report"],
+  [READINESS_REPORT_PATH, "candidate init target must not be the native manual result readiness report"],
+  [APPLY_REPORT_PATH, "candidate init target must not be the native manual result apply report"],
+] as const;
+const findDisallowedHardlinkTarget = (candidateStats: Stats) => {
+  for (const [sourcePath, reason] of disallowedTargets) {
+    const absoluteSourcePath = path.resolve(sourcePath);
+    if (absoluteSourcePath === candidatePath || !existsSync(absoluteSourcePath)) {
+      continue;
+    }
+    const sourceStats = statSync(absoluteSourcePath);
+    if (sourceStats.isFile() && sourceStats.dev === candidateStats.dev && sourceStats.ino === candidateStats.ino) {
+      return { sourcePath: absoluteSourcePath, reason };
+    }
+  }
+  return null;
 };
 
 const manualPlanReportGate = readManualPlanReportGate();
@@ -245,16 +269,7 @@ if (!existsSync(SKELETON_PATH) || !statSync(SKELETON_PATH).isFile() || statSync(
 if (candidatePath === path.resolve(reportPath)) {
   reject("candidate init target must not be the candidate init report output path");
 }
-for (const [disallowedPath, reason] of [
-  [LIVE_RESULTS_PATH, "candidate init target must not be the live manual-native-results.json file"],
-  [TEMPLATE_PATH, "candidate init target must not be the manual-native-results.template.json file"],
-  [DRAFT_PATH, "candidate init target must not be the generated manual-native-results.device-draft.json file"],
-  [SKELETON_PATH, "candidate init target must not be the generated manual-native-results.completed-candidate.skeleton.json file"],
-  [REPORT_PATH, "candidate init target must not be the native manual result candidate init report"],
-  [EXECUTION_QUEUE_REPORT_PATH, "candidate init target must not be the native manual execution queue report"],
-  [READINESS_REPORT_PATH, "candidate init target must not be the native manual result readiness report"],
-  [APPLY_REPORT_PATH, "candidate init target must not be the native manual result apply report"],
-] as const) {
+for (const [disallowedPath, reason] of disallowedTargets) {
   if (candidatePath === path.resolve(disallowedPath)) {
     reject(reason);
   }
@@ -266,6 +281,14 @@ if (existsSync(candidatePath)) {
   }
   if (candidateStats.isDirectory()) {
     reject(`candidate init target must be a file path, not a directory: ${candidatePath}`);
+  }
+  if (candidateStats.isFile()) {
+    const disallowedHardlinkTarget = findDisallowedHardlinkTarget(statSync(candidatePath));
+    if (disallowedHardlinkTarget) {
+      reject(
+        `${disallowedHardlinkTarget.reason}; candidate init target must not be a hardlink to ${repoRelative(disallowedHardlinkTarget.sourcePath)}`,
+      );
+    }
   }
   reject(`candidate init target already exists and will not be overwritten: ${candidatePath}`);
 }
