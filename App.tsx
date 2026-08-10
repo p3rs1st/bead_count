@@ -6340,7 +6340,7 @@ function AppContent() {
                             adjustsFontSizeToFit
                             minimumFontScale={0.75}
                           >
-                            正在识别色号用量，完成后会提示。
+                            正在识别色号用量，完成或失败都会提示。
                           </Text>
                         ) : null}
                         {pattern.recognitionStatus === 'failed' ? (

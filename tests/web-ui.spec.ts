@@ -3694,7 +3694,7 @@ test("pattern recognition can be rerun without deleting the pattern", async ({ p
   await rerunRecognitionButton.click();
   await expect(page.getByLabel("正在处理：识别图纸")).toBeVisible();
   await expect(page.getByLabel("库存充足图纸 正在识别色号用量")).toBeVisible();
-  await expect(page.getByText("正在识别色号用量，完成后会提示。")).toBeVisible();
+  await expect(page.getByText("正在识别色号用量，完成或失败都会提示。")).toBeVisible();
   await expect(operationNotice(page)).toContainText("图纸重新识别已开始");
   await expect(operationNotice(page)).toContainText("库存充足图纸 已开始后台识别");
   await expect(operationNotice(page)).toContainText("会优先读取色号用量栏，无法可信读取时按格取色统计");
@@ -4347,7 +4347,7 @@ test("busy states disable long-action controls before file selection completes",
   await expect(patternImportButton).toHaveAttribute("aria-label", "选择图纸图片并识别，识别中");
   await expect(patternImportButton).toContainText("识别中");
   await expect(page.getByLabel("Busy 图纸 正在识别色号用量")).toBeVisible();
-  await expect(page.getByText("正在识别色号用量，完成后会提示。")).toBeVisible();
+  await expect(page.getByText("正在识别色号用量，完成或失败都会提示。")).toBeVisible();
   await expect(operationNotice(page)).toContainText("图纸识别已开始");
   await expect(operationNotice(page)).toContainText("Busy 图纸 已开始后台识别");
   await expect(operationNotice(page)).toContainText("识别只统计 主账号 的图纸用量，不会扣减库存；完成或失败都会提示。");

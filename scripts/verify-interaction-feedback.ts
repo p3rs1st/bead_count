@@ -1623,7 +1623,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "pressed && !isBusy && styles.primaryButtonPressed" },
       { file: "App.tsx", snippet: "{patternImportActionText}" },
       { file: "App.tsx", snippet: "accessibilityLabel={`${pattern.name} 正在识别色号用量`}" },
-      { file: "App.tsx", snippet: "正在识别色号用量，完成后会提示。" },
+      { file: "App.tsx", snippet: "正在识别色号用量，完成或失败都会提示。" },
       { file: "App.tsx", snippet: "accessibilityLiveRegion=\"polite\"" },
       { file: "App.tsx", snippet: "const nextPatterns = await replacePatternByIdResponsive(currentAccountData.patterns, patternId" },
       { file: "App.tsx", snippet: "const nextPatterns = await replacePatternByIdResponsive(currentData.patterns, importedPatternId" },
