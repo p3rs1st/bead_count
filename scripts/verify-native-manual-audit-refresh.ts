@@ -36,6 +36,31 @@ const unique = <T>(values: readonly T[]) => Array.from(new Set(values));
 const refreshSource = readText(REFRESH_SCRIPT);
 const packageJson = JSON.parse(readText("package.json")) as PackageJson;
 const sourceFile = ts.createSourceFile(REFRESH_SCRIPT, refreshSource, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
+const canonicalConnectedDevicePrefix = [
+  "native-target-wait",
+  "test:native-target-signal",
+  "test:native-unblocker",
+  "test:native-target-signal",
+  "test:native-manual-session-script",
+  "native-manual-post-signal-check",
+] as const;
+const connectedDeviceSequenceArtifacts = [
+  "docs/test-cases/native-target-gate.md",
+  "docs/test-cases/native-target-signal.md",
+  "docs/test-cases/native-manual-runbook.md",
+  "docs/test-cases/native-manual-handoff.md",
+  "docs/test-cases/native-manual-device-session.sh",
+  "docs/test-cases/completion-audit-summary.md",
+] as const;
+
+const assertOrderedTokens = (label: string, text: string, tokens: readonly string[]) => {
+  let cursor = -1;
+  for (const token of tokens) {
+    const nextIndex = text.indexOf(token, cursor + 1);
+    assert(nextIndex > cursor, `${label} must preserve connected-device token order and duplicates: ${token}`);
+    cursor = nextIndex;
+  }
+};
 
 const readStringArrayConst = (name: string) => {
   let values: string[] | undefined;
@@ -162,6 +187,9 @@ assert(
     refreshSource.includes("spawnSync(nativeTargetWaitVerifier.command, nativeTargetWaitVerifier.args"),
   "refresh script must execute the native target wait verifier hook during the final refresh sequence",
 );
+for (const artifact of connectedDeviceSequenceArtifacts) {
+  assertOrderedTokens(artifact, readText(artifact), canonicalConnectedDevicePrefix);
+}
 assert.equal(
   packageJson.scripts["native-manual-audit-refresh"],
   "tsx scripts/refresh-native-manual-audit-evidence.ts",
@@ -197,6 +225,7 @@ let report = {
     "native unblocker is rebuilt before target-signal and execution-queue consumers",
     "native case evidence is rebuilt after unblocker and target-signal, then before case-evidence consumers",
     "native target wait verifier is refreshed immediately after target-signal before downstream native/manual consumers",
+    "generated connected-device handoff artifacts preserve the wait, target-signal, unblocker, target-signal confirmation, session-script, and post-signal gate order",
     "native device evidence is rebuilt after case-capture and execution-queue producers",
     "execution queue is rebuilt before capture-command, queue-preflight, notes-template, candidate-init, readiness, next-actions, result-entry, and handoff consumers",
     "clean-state, next-actions, result-entry, session-script, preflight, handoff, and queue-negative run in dependency order",

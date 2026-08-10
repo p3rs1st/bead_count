@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-10T00:02:05.208Z",
+  "generatedAt": "2026-08-10T02:31:31.465Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-audit-refresh.ts",
-      "sha256": "9abe1dcf9848baf44506b06f0f7852dc01c85bc2c42c30143fe2923226411126"
+      "sha256": "482e248ca3cf7fc11ae68446216b9d84282db5323de7026bb11c5a7da4b10f2f"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -35,6 +35,7 @@
     "native unblocker is rebuilt before target-signal and execution-queue consumers",
     "native case evidence is rebuilt after unblocker and target-signal, then before case-evidence consumers",
     "native target wait verifier is refreshed immediately after target-signal before downstream native/manual consumers",
+    "generated connected-device handoff artifacts preserve the wait, target-signal, unblocker, target-signal confirmation, session-script, and post-signal gate order",
     "native device evidence is rebuilt after case-capture and execution-queue producers",
     "execution queue is rebuilt before capture-command, queue-preflight, notes-template, candidate-init, readiness, next-actions, result-entry, and handoff consumers",
     "clean-state, next-actions, result-entry, session-script, preflight, handoff, and queue-negative run in dependency order",
