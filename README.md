@@ -1,0 +1,68 @@
+# Bead Count
+
+Expo/React Native bead inventory app for tracking bead stock, importing pattern images, estimating required bead counts, and checking whether an account has enough inventory for a pattern.
+
+## Current Verification Status
+
+The authoritative completion gate is:
+
+```bash
+npm run test:completion-audit
+```
+
+Current audited state:
+
+- Completion is not achieved yet.
+- `docs/test-cases/completion-audit-report.json` currently reports 9 blocker groups.
+- The next required gate is `native-target-signal`.
+- Local, Web, static, and guardrail evidence is refreshed and saved under `docs/test-cases/`.
+- Native/manual evidence is still required on a real Android device, KVM-capable host, or stable simulator.
+
+Do not treat generated reports, runbooks, queue files, result-entry checklists, or candidate skeletons as completion evidence. Final completion requires real native/manual capture artifacts for every required case, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit.
+
+## Main Commands
+
+Run the app:
+
+```bash
+npm run web
+```
+
+Core and Web verification:
+
+```bash
+npm run typecheck
+npm run test:core
+npm run test:web-run-report
+npm run test:local-audit
+npm run test:completion-audit
+```
+
+Native/manual target gate:
+
+```bash
+npm run test:native-target-signal
+npm run test:native-unblocker
+npm run test:wireless-adb-target
+```
+
+After a real device, KVM-capable host, or stable simulator is available, follow:
+
+- `docs/test-cases/native-target-signal.md`
+- `docs/test-cases/native-target-gate.md`
+- `docs/test-cases/native-manual-handoff.md`
+- `docs/test-cases/native-manual-runbook.md`
+- `docs/test-cases/native-manual-result-entry-checklist.md`
+
+## Evidence Map
+
+- Objective audit: `docs/test-cases/completion-audit-report.json`
+- Human-readable audit summary: `docs/test-cases/completion-audit-summary.md`
+- Broad local sweep: `docs/test-cases/local-audit-report.json`
+- Web UI run: `docs/test-cases/web-ui-run-report.json`
+- Native/manual plan: `docs/test-cases/manual-native-plan.json`
+- Native/manual handoff: `docs/test-cases/native-manual-handoff.md`
+- Native/manual runbook: `docs/test-cases/native-manual-runbook.md`
+- Native device evidence directory: `docs/test-cases/native-device-evidence/`
+
+The live native/manual result file is `docs/test-cases/manual-native-results.json`. Do not edit it directly. Use the completed-candidate flow documented in the native/manual runbook.
