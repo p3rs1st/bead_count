@@ -2254,6 +2254,7 @@ const expectedNativeManualCaptureCommandsSourceSnapshotFiles = [
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
   "docs/test-cases/native-manual-execution-queue-report.json",
+  "docs/test-cases/manual-native-plan-report.json",
   "docs/test-cases/native-unblocker-report.json",
 ] as const;
 const expectedNativeManualCaptureCommandAssertions = [
