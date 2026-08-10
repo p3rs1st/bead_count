@@ -31178,6 +31178,10 @@ const formatMarkdownCommands = (commands: string[], empty = "None") =>
         .map((command) => `  - \`${command}\``)
         .join("\n")
     : `  - ${empty}`;
+const formatMarkdownCommandSequence = (commands: string[], empty = "None") =>
+  commands.length
+    ? commands.map((command) => `  - \`${command}\``).join("\n")
+    : `  - ${empty}`;
 const formatMarkdownArtifacts = (artifacts: string[], empty = "None") =>
   uniqueStrings(artifacts)
     .map((artifact) => `  - \`${artifact}\``)
@@ -31218,9 +31222,9 @@ const completionAuditMarkdown = [
   `- Current wait command: \`${nativeManualTargetSignalIntakeAudit.unblockSequence[0].command}\``,
   `- Current wait evidence: \`${nativeManualTargetSignalIntakeAudit.unblockSequence[0].evidence}\``,
   "- After target signal actions:",
-  formatMarkdownCommands(afterTargetSignalActions.map((action) => action.command)),
+  formatMarkdownCommandSequence(afterTargetSignalActions.map((action) => action.command)),
   "- Full post-signal verification sequence:",
-  formatMarkdownCommands(verificationCommandsAfterNewSignal),
+  formatMarkdownCommandSequence(verificationCommandsAfterNewSignal),
   "",
   "## Final Completion Decision Audit",
   "",
@@ -31268,9 +31272,9 @@ const completionAuditMarkdown = [
   `  - Current wait command: \`${nativeManualTargetSignalIntakeAudit.unblockSequence[0].command}\``,
   `  - Current wait evidence: \`${nativeManualTargetSignalIntakeAudit.unblockSequence[0].evidence}\``,
   "  - After target signal actions:",
-  formatMarkdownCommands(afterTargetSignalActions.map((action) => action.command)),
+  formatMarkdownCommandSequence(afterTargetSignalActions.map((action) => action.command)),
   "  - Full post-signal verification sequence:",
-  formatMarkdownCommands(verificationCommandsAfterNewSignal),
+  formatMarkdownCommandSequence(verificationCommandsAfterNewSignal),
   `  - Detail: ${finalCompletionDecisionAudit.nextRequiredGate.detail}`,
   `- Decision: ${finalCompletionDecisionAudit.decision}`,
   "",
@@ -31868,7 +31872,7 @@ const completionAuditMarkdown = [
   ]),
   "## Connected-Device Sequence",
   "",
-  formatMarkdownCommands(nativeManualBlockerSummary.recommendedSession.recommendedConnectedDeviceSequence),
+  formatMarkdownCommandSequence(nativeManualBlockerSummary.recommendedSession.recommendedConnectedDeviceSequence),
   "",
   "## Next Native Capture",
   "",
@@ -31996,6 +32000,42 @@ assert(
 assert(
   requiredAfterTargetSignalCommands.every((command) => completionAuditMarkdown.includes(`  - \`${command}\``)),
   "completion audit markdown summary must expose the post-signal verification sequence",
+);
+const assertMarkdownCommandSequence = (heading: string, commands: string[], label: string) => {
+  const headingIndex = completionAuditMarkdown.indexOf(heading);
+  assert(headingIndex >= 0, `${label} heading is missing`);
+  let cursor = headingIndex;
+  for (const command of commands) {
+    const commandLine = `  - \`${command}\``;
+    const nextIndex = completionAuditMarkdown.indexOf(commandLine, cursor + 1);
+    assert(nextIndex > cursor, `${label} must preserve command order and duplicates: ${command}`);
+    cursor = nextIndex;
+  }
+};
+assertMarkdownCommandSequence(
+  "- After target signal actions:",
+  afterTargetSignalActions.map((action) => action.command),
+  "top-level after-target-signal markdown sequence",
+);
+assertMarkdownCommandSequence(
+  "- Full post-signal verification sequence:",
+  verificationCommandsAfterNewSignal,
+  "top-level full post-signal markdown sequence",
+);
+assertMarkdownCommandSequence(
+  "  - After target signal actions:",
+  afterTargetSignalActions.map((action) => action.command),
+  "next-gate after-target-signal markdown sequence",
+);
+assertMarkdownCommandSequence(
+  "  - Full post-signal verification sequence:",
+  verificationCommandsAfterNewSignal,
+  "next-gate full post-signal markdown sequence",
+);
+assertMarkdownCommandSequence(
+  "## Connected-Device Sequence",
+  nativeManualBlockerSummary.recommendedSession.recommendedConnectedDeviceSequence,
+  "connected-device markdown sequence",
 );
 assert(
   verificationCommandsAfterNewSignal.every((command) => completionAuditMarkdown.includes(`  - \`${command}\``)),
