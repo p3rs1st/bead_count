@@ -2445,6 +2445,7 @@ const expectedNativeManualExecutionQueueNegativeAssertions = [
 ] as const;
 const expectedNativeManualResultCandidateInitSourceSnapshotFiles = [
   "scripts/verify-native-manual-result-candidate-init.ts",
+  "scripts/stableGeneratedReport.ts",
   "scripts/init-native-manual-result-candidate.ts",
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",

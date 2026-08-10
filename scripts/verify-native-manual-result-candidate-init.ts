@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, linkSync, mkdirSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type SourceSnapshot = {
   file: string;
@@ -173,6 +174,7 @@ const countTodos = (value: unknown): number => {
 const buildSourceSnapshots = (): SourceSnapshot[] =>
   [
     "scripts/verify-native-manual-result-candidate-init.ts",
+    "scripts/stableGeneratedReport.ts",
     "scripts/init-native-manual-result-candidate.ts",
     "scripts/nativeManualCaptureProvenance.ts",
     "scripts/nativeManualMediaEvidence.ts",
@@ -501,7 +503,7 @@ try {
   };
 
   mkdirSync(ARTIFACT_DIR, { recursive: true });
-  writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+  writeFileSync(OUTPUT_PATH, `${JSON.stringify(reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report), null, 2)}\n`);
   console.log(
     "Native manual result candidate init verification passed: explicit path required, temp candidate created, and unsafe targets rejected.",
   );
