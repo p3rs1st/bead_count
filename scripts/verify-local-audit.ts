@@ -371,7 +371,7 @@ const steps: Step[] = [
   },
   {
     id: "native-host-capability",
-    command: "npx tsx scripts/verify-native-host-capability.ts",
+    command: "npm run test:native-host-capability",
     purpose:
       "Record host-level adb, KVM, and emulator acceleration signals that explain whether native/manual execution can proceed on this machine.",
     requiredArtifacts: [

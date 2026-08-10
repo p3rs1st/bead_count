@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-10T10:21:30.169Z",
+  "generatedAt": "2026-08-10T10:40:44.345Z",
   "sourceSnapshots": [
     {
       "file": "scripts/prepare-native-app-launch.ts",
@@ -7,11 +7,11 @@
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
-      "sha256": "466a1b52ac761dbb94fcac0e3f6fbc9d7767f7ca7fc9324da5d4b804eb94887e"
+      "sha256": "e1e1e4bb3a3faf8215364f8ed7be8e72626f3d9164bfdb98143975c024e3be51"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "396795f477b7bc1e26a2081400e31d8e7eee8ba41d05398693d7273f19aba15d"
+      "sha256": "d4e4b174457cf08200b2d69dff45aa20dd3891e858508b5fdd21bfb45976cd18"
     }
   ],
   "passed": true,
@@ -51,7 +51,7 @@
     },
     "currentAppSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "30d7cab922eede15549ef2e8c1bd9a5b1a18e8f7782285e70635172b68d6fbb6",
+      "value": "bd917d9f84f3c25fc396321001c28ba06511de1e7bb49446503cec197ec28230",
       "files": [
         "App.tsx",
         "app.json",
@@ -66,8 +66,8 @@
         "src/lib/types.ts"
       ]
     },
-    "matchesCurrentSource": true,
-    "rebuildRequired": false
+    "matchesCurrentSource": false,
+    "rebuildRequired": true
   },
   "adb": {
     "adbExists": true,
@@ -90,7 +90,7 @@
   "status": "blocked",
   "assessment": {
     "launchReady": false,
-    "result": "no_adb_device_online_for_native_app_launch",
-    "reason": "No adb device is currently online, so the APK cannot be installed or foregrounded from this workstation."
+    "result": "apk_stale_for_native_app_launch",
+    "reason": "APK at /tmp/bead_count_prebuild_1786338261/android/app/build/outputs/apk/release/app-release.apk was built from app source fingerprint 30d7cab922eede15549ef2e8c1bd9a5b1a18e8f7782285e70635172b68d6fbb6, but the current workspace fingerprint is bd917d9f84f3c25fc396321001c28ba06511de1e7bb49446503cec197ec28230. Rebuild the native APK from current sources before adb install or provide a separately verified APK_PATH."
   }
 }

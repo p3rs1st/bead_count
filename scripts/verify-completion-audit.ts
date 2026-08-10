@@ -1987,7 +1987,7 @@ const expectedLocalAuditSteps = [
   { id: "native-direct-build-attempt", command: "npm run test:native-direct-build-attempt" },
   { id: "native-launch-attempt", command: "npm run test:native-launch-attempt" },
   { id: "native-unblocker", command: "npm run test:native-unblocker" },
-  { id: "native-host-capability", command: "npx tsx scripts/verify-native-host-capability.ts" },
+  { id: "native-host-capability", command: "npm run test:native-host-capability" },
   { id: "wireless-adb-target", command: "npm run test:wireless-adb-target" },
   { id: "native-target-signal", command: "npm run test:native-target-signal" },
   { id: "native-target-wait", command: "npm run test:native-target-wait" },

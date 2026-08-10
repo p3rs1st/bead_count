@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-10T07:23:51.284Z",
+  "generatedAt": "2026-08-10T10:29:22.996Z",
   "passed": true,
   "sourceSnapshots": [
     {
@@ -20,7 +20,7 @@
     },
     {
       "file": "package.json",
-      "sha256": "35897c12702e8518439c57941dba15776405760638d37a34f828b84c829b4946"
+      "sha256": "4b392da7c694853a1133791ab9697fdf97a3549dde78eb9b3bbc46b2c17c7d3d"
     },
     {
       "file": "package-lock.json",
@@ -68,7 +68,7 @@
   "appSourceFreshness": {
     "currentAppSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "30d7cab922eede15549ef2e8c1bd9a5b1a18e8f7782285e70635172b68d6fbb6",
+      "value": "bd917d9f84f3c25fc396321001c28ba06511de1e7bb49446503cec197ec28230",
       "files": [
         "App.tsx",
         "app.json",
@@ -100,9 +100,9 @@
         "src/lib/types.ts"
       ]
     },
-    "debugApkMatchesCurrentSource": true,
-    "releaseApkMatchesCurrentSource": true,
-    "rebuildRequired": false,
+    "debugApkMatchesCurrentSource": false,
+    "releaseApkMatchesCurrentSource": false,
+    "rebuildRequired": true,
     "rule": "The APK appSourceFingerprint is computed from the disposable build input copy, not the current workspace, so stale APKs cannot be relabeled as fresh evidence after source changes."
   },
   "disposablePrebuild": {
@@ -191,14 +191,14 @@
           "signal": null,
           "stdoutTail": [
             "HTTP/1.1 307 Temporary Redirect",
-            "Date: Mon, 10 Aug 2026 07:23:30 GMT",
+            "Date: Mon, 10 Aug 2026 10:29:02 GMT",
             "Content-Type: text/html; charset=UTF-8",
             "Content-Length: 169",
             "Connection: keep-alive",
             "Location: https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
             "Strict-Transport-Security: max-age=31536000; includeSubDomains; preload",
             "Server: cloudflare",
-            "CF-RAY: a28d416a1e85c4f6-LAX"
+            "CF-RAY: a28e512fcbf608cd-LAX"
           ],
           "stderrTail": []
         },
@@ -210,8 +210,8 @@
           "stdoutTail": [
             "http_code=307",
             "url_effective=https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
-            "remote_ip=104.16.72.101",
-            "time_total=10.874387"
+            "remote_ip=2606:4700::6810:4965",
+            "time_total=10.801385"
           ],
           "stderrTail": [
             "curl: (28) Failed to connect to github.com port 443 after 10001 ms: Timeout was reached"

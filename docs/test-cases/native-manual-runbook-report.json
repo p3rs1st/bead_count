@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-10T09:34:33.077Z",
+  "generatedAt": "2026-08-10T10:30:20.071Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
@@ -31,7 +31,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "819cceb85b57e4bc32f6d43324faca0a5854c1e7ed3868c9515526e7968d64d5"
+      "sha256": "529a1820ee34af1b8f4816f60e314de913f43bb969d18d243dd10db5d7f64fd0"
     }
   ],
   "passed": true,
@@ -41,7 +41,7 @@
     "path": "docs/test-cases/manual-native-plan-report.json",
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "30d7cab922eede15549ef2e8c1bd9a5b1a18e8f7782285e70635172b68d6fbb6",
+      "value": "bd917d9f84f3c25fc396321001c28ba06511de1e7bb49446503cec197ec28230",
       "files": [
         "App.tsx",
         "app.json",
@@ -296,7 +296,7 @@
     "apkPath": "/tmp/bead_count_prebuild_1786338261/android/app/build/outputs/apk/release/app-release.apk",
     "status": "blocked",
     "launchReady": false,
-    "result": "no_adb_device_online_for_native_app_launch"
+    "result": "apk_stale_for_native_app_launch"
   },
   "caseEvidenceCapture": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
