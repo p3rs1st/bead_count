@@ -290,6 +290,10 @@ type NativeTargetUnblockStep = {
   executableNow: boolean;
 };
 
+type NativeTargetDiagnosticAction = NativeTargetUnblockStep & {
+  completionEvidence: boolean;
+};
+
 type NativeManualTargetSignalIntakeAudit = {
   status: "blocked" | "ready";
   rerunGateStatus: string;
@@ -298,7 +302,7 @@ type NativeManualTargetSignalIntakeAudit = {
   firstCommand: string;
   verificationCommands: string[];
   evidenceArtifacts: string[];
-  currentDiagnosticActions: NativeTargetUnblockStep[];
+  currentDiagnosticActions: NativeTargetDiagnosticAction[];
   unblockSequence: NativeTargetUnblockStep[];
   acceptableNewSignals: string[];
   observedSignals: {
@@ -322,6 +326,8 @@ type NativeTargetWaitReport = {
   attemptCount: number;
   maxAttempts: number;
   intervalSeconds: number;
+  recommendedWaitCommand: string;
+  singleProbeIsRecommendedWaitRun: boolean;
   finalProbe: {
     adb: {
       onlineDeviceCount: number;
@@ -339,6 +345,12 @@ type NativeTargetWaitReport = {
     launchesApp: boolean;
     recordsManualCaseEvidence: boolean;
     requiresRealNativeManualEvidence: boolean;
+  };
+  waitEvidenceBoundary: {
+    completionEvidence: boolean;
+    doesNotLaunchApp: boolean;
+    doesNotRecordManualCaseEvidence: boolean;
+    requiresPostSignalRefresh: boolean;
   };
   limitation: string;
 };
@@ -370,6 +382,8 @@ type NativeTargetWaitVerifierReport = {
     status: "native_target_signal_available" | "still_blocked";
     attemptCount: number;
     maxAttempts: number;
+    recommendedWaitCommand: string;
+    singleProbeIsRecommendedWaitRun: boolean;
     onlineAdbDeviceCount: number;
     devKvmExists: boolean;
     hardwareAcceleratedEmulatorAvailable: boolean;
@@ -6366,6 +6380,20 @@ const nativeTargetSignalReport = JSON.parse(readText("docs/test-cases/native-tar
     localTargetSignalAvailable: boolean;
   };
   nextCommands: string[];
+  currentDiagnosticActions: Array<
+    NativeTargetUnblockStep & {
+      completionEvidence: boolean;
+    }
+  >;
+  waitEvidenceBoundary: {
+    command: string;
+    evidence: string;
+    recommendedWhenBlocked: boolean;
+    completionEvidence: boolean;
+    doesNotLaunchApp: boolean;
+    doesNotRecordManualCaseEvidence: boolean;
+    requiresPostSignalRefresh: boolean;
+  };
   unblockSequence: NativeTargetUnblockStep[];
   completionBoundary: {
     isCompletionEvidence: boolean;
@@ -11930,6 +11958,33 @@ assert(
       nativeTargetSignalReport.unblockSequence[0].evidence === "docs/test-cases/native-target-signal-wait-report.json"),
   "native target signal report must expose the bounded wait helper as the blocked target-signal step",
 );
+assert.deepEqual(
+  nativeTargetSignalReport.currentDiagnosticActions,
+  [
+    {
+      id: "check-native-host-capability",
+      action: "Refresh host adb, CPU virtualization, KVM, and emulator acceleration diagnostics while waiting for a native target signal.",
+      command: nativeHostCapabilityCommand,
+      evidence: nativeHostCapabilityEvidence,
+      executableNow: true,
+      completionEvidence: false,
+    },
+  ],
+  "native target signal report must expose the current executable diagnostic action as non-completion evidence",
+);
+assert.deepEqual(
+  nativeTargetSignalReport.waitEvidenceBoundary,
+  {
+    command: nativeTargetWaitCommand,
+    evidence: "docs/test-cases/native-target-signal-wait-report.json",
+    recommendedWhenBlocked: true,
+    completionEvidence: false,
+    doesNotLaunchApp: true,
+    doesNotRecordManualCaseEvidence: true,
+    requiresPostSignalRefresh: true,
+  },
+  "native target signal report must keep native-target wait evidence separate from native/manual completion evidence",
+);
 const expectedNativeTargetWaitStep = {
   id: "wait-for-native-target",
   action:
@@ -12111,6 +12166,28 @@ assert.deepEqual(
   },
   "native target signal wait report must keep the completion boundary explicit",
 );
+assert.equal(
+  nativeTargetSignalWaitReport.recommendedWaitCommand,
+  nativeTargetWaitCommand,
+  "native target signal wait report must expose the recommended bounded wait command",
+);
+assert.equal(
+  nativeTargetSignalWaitReport.singleProbeIsRecommendedWaitRun,
+  nativeTargetSignalWaitReport.maxAttempts === 1
+    ? false
+    : nativeTargetSignalWaitReport.maxAttempts === 120 && nativeTargetSignalWaitReport.intervalSeconds === 5,
+  "native target signal wait report must distinguish single-probe verifier runs from the recommended wait command",
+);
+assert.deepEqual(
+  nativeTargetSignalWaitReport.waitEvidenceBoundary,
+  {
+    completionEvidence: false,
+    doesNotLaunchApp: true,
+    doesNotRecordManualCaseEvidence: true,
+    requiresPostSignalRefresh: true,
+  },
+  "native target signal wait report must keep wait evidence out of native/manual completion evidence",
+);
 assert(
   /does not install or launch the app/.test(nativeTargetSignalWaitReport.limitation) &&
     /replace native\/manual evidence/.test(nativeTargetSignalWaitReport.limitation),
@@ -12160,6 +12237,16 @@ assert.equal(
   nativeTargetWaitVerifierReport.currentWaitReport.maxAttempts,
   nativeTargetSignalWaitReport.maxAttempts,
   "native target wait verifier must preserve and summarize the saved wait report instead of overwriting it",
+);
+assert.equal(
+  nativeTargetWaitVerifierReport.currentWaitReport.recommendedWaitCommand,
+  nativeTargetWaitCommand,
+  "native target wait verifier must summarize the recommended wait command from the saved wait report",
+);
+assert.equal(
+  nativeTargetWaitVerifierReport.currentWaitReport.singleProbeIsRecommendedWaitRun,
+  nativeTargetSignalWaitReport.singleProbeIsRecommendedWaitRun,
+  "native target wait verifier must preserve whether the saved wait report was the recommended wait run",
 );
 assert.notEqual(
   nativeTargetWaitVerifierReport.invalidAttempts.exitCode,
@@ -26483,15 +26570,7 @@ const nativeManualTargetSignalIntakeAudit: NativeManualTargetSignalIntakeAudit =
     "docs/test-cases/native-target-signal-report.json",
     "docs/test-cases/native-unblocker-report.json",
   ],
-  currentDiagnosticActions: [
-    {
-      id: "check-native-host-capability",
-      action: "Refresh host adb, CPU virtualization, KVM, and emulator acceleration diagnostics while waiting for a native target signal.",
-      command: nativeHostCapabilityCommand,
-      evidence: nativeHostCapabilityEvidence,
-      executableNow: true,
-    },
-  ],
+  currentDiagnosticActions: nativeTargetSignalReport.currentDiagnosticActions,
   unblockSequence: nativeTargetSignalReport.unblockSequence,
   acceptableNewSignals: nativeManualRerunTargetGateAudit.acceptableNewSignals,
   observedSignals: {
@@ -26564,6 +26643,7 @@ assert.deepEqual(
       command: nativeHostCapabilityCommand,
       evidence: nativeHostCapabilityEvidence,
       executableNow: true,
+      completionEvidence: false,
     },
   ],
   "native manual target signal intake audit must expose host capability diagnostics as a current non-completion action",
@@ -26607,6 +26687,7 @@ for (const action of nativeManualTargetSignalIntakeAudit.currentDiagnosticAction
   assertKnownUnblockCommand(action.command, `${action.id} current diagnostic action`);
   assertArtifactReadyOrGeneratedByCompletionAudit(action.evidence, `${action.id} current diagnostic action`);
   assert.equal(action.executableNow, true, `${action.id} current diagnostic action must remain executable while blocked`);
+  assert.equal(action.completionEvidence, false, `${action.id} current diagnostic action must not be completion evidence`);
 }
 for (const step of nativeManualTargetSignalIntakeAudit.unblockSequence) {
   if (step.command !== "none") {

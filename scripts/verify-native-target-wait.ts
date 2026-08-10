@@ -18,6 +18,8 @@ type WaitReport = {
   attemptCount: number;
   maxAttempts: number;
   intervalSeconds: number;
+  recommendedWaitCommand: string;
+  singleProbeIsRecommendedWaitRun: boolean;
   finalProbe: {
     adb: {
       onlineDeviceCount: number;
@@ -35,6 +37,12 @@ type WaitReport = {
     launchesApp: boolean;
     recordsManualCaseEvidence: boolean;
     requiresRealNativeManualEvidence: boolean;
+  };
+  waitEvidenceBoundary: {
+    completionEvidence: boolean;
+    doesNotLaunchApp: boolean;
+    doesNotRecordManualCaseEvidence: boolean;
+    requiresPostSignalRefresh: boolean;
   };
   limitation: string;
 };
@@ -112,6 +120,11 @@ try {
   assert.equal(verifierWaitReport.attemptCount, 1, "single-probe verifier temp report must record one attempt");
   assert.equal(verifierWaitReport.maxAttempts, 1, "single-probe verifier temp report must record maxAttempts=1");
   assert.equal(verifierWaitReport.intervalSeconds, 1, "single-probe verifier temp report must record intervalSeconds=1");
+  assert.equal(
+    verifierWaitReport.singleProbeIsRecommendedWaitRun,
+    false,
+    "single-probe verifier temp report must not be treated as the recommended wait run",
+  );
 
   const waitReportBeforeDefaultSingleProbe = readJson<WaitReport>(WAIT_REPORT_PATH);
   const defaultSingleProbe = runWait({
@@ -154,6 +167,21 @@ try {
     waitReportAfterDefaultSingleProbe.sourceSnapshots,
     [{ file: WAIT_SCRIPT, sha256: sha256File(WAIT_SCRIPT) }],
     "default single-probe wait may refresh saved wait report metadata source snapshots",
+  );
+  assert.equal(
+    waitReportAfterDefaultSingleProbe.recommendedWaitCommand,
+    RECOMMENDED_WAIT_COMMAND,
+    "native target wait report must expose the recommended bounded wait command",
+  );
+  assert.equal(
+    waitReportAfterDefaultSingleProbe.waitEvidenceBoundary.completionEvidence,
+    false,
+    "native target wait evidence must not be completion evidence",
+  );
+  assert.equal(
+    waitReportAfterDefaultSingleProbe.waitEvidenceBoundary.requiresPostSignalRefresh,
+    true,
+    "native target wait evidence must require post-signal target/unblocker refresh",
   );
 
   const invalidAttempts = runWait({
@@ -207,12 +235,15 @@ try {
       preservedWaitReport: path.relative(process.cwd(), WAIT_REPORT_PATH),
     },
     currentWaitReport: {
-      status: waitReport.status,
-      attemptCount: waitReport.attemptCount,
-      maxAttempts: waitReport.maxAttempts,
-      onlineAdbDeviceCount: waitReport.finalProbe.adb.onlineDeviceCount,
-      devKvmExists: waitReport.finalProbe.acceleration.devKvmExists,
-      hardwareAcceleratedEmulatorAvailable: waitReport.finalProbe.acceleration.hardwareAcceleratedEmulatorAvailable,
+      status: waitReportAfterDefaultSingleProbe.status,
+      attemptCount: waitReportAfterDefaultSingleProbe.attemptCount,
+      maxAttempts: waitReportAfterDefaultSingleProbe.maxAttempts,
+      recommendedWaitCommand: waitReportAfterDefaultSingleProbe.recommendedWaitCommand,
+      singleProbeIsRecommendedWaitRun: waitReportAfterDefaultSingleProbe.singleProbeIsRecommendedWaitRun,
+      onlineAdbDeviceCount: waitReportAfterDefaultSingleProbe.finalProbe.adb.onlineDeviceCount,
+      devKvmExists: waitReportAfterDefaultSingleProbe.finalProbe.acceleration.devKvmExists,
+      hardwareAcceleratedEmulatorAvailable:
+        waitReportAfterDefaultSingleProbe.finalProbe.acceleration.hardwareAcceleratedEmulatorAvailable,
     },
     invalidAttempts: {
       exitCode: invalidAttempts.status,

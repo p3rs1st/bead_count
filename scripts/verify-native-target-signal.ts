@@ -173,6 +173,25 @@ const mirrorsNativeUnblocker = Object.values(nativeUnblockerConsistency)
 const refreshGuidance = mirrorsNativeUnblocker
   ? "The lightweight target signal currently matches the refreshed native-unblocker gate."
   : "Refresh npm run test:native-unblocker and then rerun npm run test:native-target-signal before starting native/manual execution.";
+const currentDiagnosticActions = [
+  {
+    id: "check-native-host-capability",
+    action: "Refresh host adb, CPU virtualization, KVM, and emulator acceleration diagnostics while waiting for a native target signal.",
+    command: NATIVE_HOST_CAPABILITY_COMMAND,
+    evidence: NATIVE_HOST_CAPABILITY_ARTIFACT,
+    executableNow: true,
+    completionEvidence: false,
+  },
+] as const;
+const waitEvidenceBoundary = {
+  command: NATIVE_TARGET_WAIT_COMMAND,
+  evidence: "docs/test-cases/native-target-signal-wait-report.json",
+  recommendedWhenBlocked: true,
+  completionEvidence: false,
+  doesNotLaunchApp: true,
+  doesNotRecordManualCaseEvidence: true,
+  requiresPostSignalRefresh: true,
+} as const;
 const unblockSequence = localTargetSignalAvailable
   ? [
       {
@@ -314,6 +333,8 @@ let report = {
         "Connect a real Android device or move to a host where /dev/kvm exists and emulator -accel-check succeeds.",
         "Then run npm run test:native-target-signal, npm run test:native-unblocker, npm run test:native-target-signal, npm run test:native-manual-session-script, and npm run native-manual-post-signal-check before preparing device fixtures.",
       ],
+  currentDiagnosticActions,
+  waitEvidenceBoundary,
   unblockSequence,
   completionBoundary: {
     isCompletionEvidence: false,
@@ -389,6 +410,20 @@ assert(
   report.unblockSequence.every((step) => step.evidence && typeof step.executableNow === "boolean"),
   "target signal unblock sequence must expose evidence and executable-now state for every step",
 );
+assert.deepEqual(
+  report.currentDiagnosticActions,
+  currentDiagnosticActions,
+  "target signal report must expose host capability diagnostics as the current executable non-completion action",
+);
+assert(
+  report.currentDiagnosticActions.every((action) => action.executableNow && action.completionEvidence === false),
+  "target signal current diagnostic actions must stay executable but not completion evidence",
+);
+assert.deepEqual(
+  report.waitEvidenceBoundary,
+  waitEvidenceBoundary,
+  "target signal report must keep bounded wait evidence separate from native/manual completion evidence",
+);
 assert(
   report.unblockSequence.some((step) => step.command === "npm run test:native-manual-session-script") &&
     report.unblockSequence.some((step) => step.command === "npm run native-manual-post-signal-check"),
@@ -463,6 +498,25 @@ const nativeTargetSignalMarkdown = [
   "",
   formatMarkdownCommands(report.nextCommands),
   "",
+  "## Current Diagnostic Actions",
+  "",
+  ...report.currentDiagnosticActions.flatMap((action) => [
+    `- ${action.id}: executableNow=${action.executableNow}; completionEvidence=${action.completionEvidence}`,
+    `  - Action: ${action.action}`,
+    `  - Command: \`${action.command}\``,
+    `  - Evidence: \`${action.evidence}\``,
+  ]),
+  "",
+  "## Wait Evidence Boundary",
+  "",
+  `- Command: \`${report.waitEvidenceBoundary.command}\``,
+  `- Evidence: \`${report.waitEvidenceBoundary.evidence}\``,
+  `- Recommended when blocked: ${report.waitEvidenceBoundary.recommendedWhenBlocked}`,
+  `- Completion evidence: ${report.waitEvidenceBoundary.completionEvidence}`,
+  `- Does not launch app: ${report.waitEvidenceBoundary.doesNotLaunchApp}`,
+  `- Does not record manual case evidence: ${report.waitEvidenceBoundary.doesNotRecordManualCaseEvidence}`,
+  `- Requires post-signal refresh: ${report.waitEvidenceBoundary.requiresPostSignalRefresh}`,
+  "",
   "## Unblock Sequence",
   "",
   ...report.unblockSequence.flatMap((step) => [
@@ -489,6 +543,8 @@ assert(
     nativeTargetSignalMarkdown.includes("## Native Unblocker Consistency") &&
     nativeTargetSignalMarkdown.includes("## Acceptable New Native Target Signals") &&
     nativeTargetSignalMarkdown.includes("## Next Commands") &&
+    nativeTargetSignalMarkdown.includes("## Current Diagnostic Actions") &&
+    nativeTargetSignalMarkdown.includes("## Wait Evidence Boundary") &&
     nativeTargetSignalMarkdown.includes("## Unblock Sequence") &&
     nativeTargetSignalMarkdown.includes("## Completion Boundary"),
   "native target signal markdown must expose signal, acceptable targets, next commands, and completion boundary sections",
@@ -516,6 +572,24 @@ assert(
       nativeTargetSignalMarkdown.includes(NATIVE_HOST_CAPABILITY_COMMAND) &&
       nativeTargetSignalMarkdown.includes(NATIVE_HOST_CAPABILITY_ARTIFACT)),
   "blocked native target signal guidance must expose host capability diagnostics as non-completion evidence",
+);
+assert(
+  report.currentDiagnosticActions.every(
+    (action) =>
+      nativeTargetSignalMarkdown.includes(
+        `- ${action.id}: executableNow=${action.executableNow}; completionEvidence=${action.completionEvidence}`,
+      ) &&
+      nativeTargetSignalMarkdown.includes(`  - Command: \`${action.command}\``) &&
+      nativeTargetSignalMarkdown.includes(`  - Evidence: \`${action.evidence}\``),
+  ),
+  "native target signal markdown must include every current diagnostic action",
+);
+assert(
+  nativeTargetSignalMarkdown.includes(`- Command: \`${report.waitEvidenceBoundary.command}\``) &&
+    nativeTargetSignalMarkdown.includes(`- Evidence: \`${report.waitEvidenceBoundary.evidence}\``) &&
+    nativeTargetSignalMarkdown.includes(`- Completion evidence: ${report.waitEvidenceBoundary.completionEvidence}`) &&
+    nativeTargetSignalMarkdown.includes(`- Requires post-signal refresh: ${report.waitEvidenceBoundary.requiresPostSignalRefresh}`),
+  "native target signal markdown must include the wait evidence boundary",
 );
 assert(
   report.unblockSequence.every(

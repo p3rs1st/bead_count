@@ -51,6 +51,22 @@ type NativeTargetSignalReport = {
     refreshRequired: boolean;
     refreshGuidance: string;
   };
+  currentDiagnosticActions: Array<{
+    id: string;
+    command: string;
+    evidence: string;
+    executableNow: boolean;
+    completionEvidence: boolean;
+  }>;
+  waitEvidenceBoundary: {
+    command: string;
+    evidence: string;
+    recommendedWhenBlocked: boolean;
+    completionEvidence: boolean;
+    doesNotLaunchApp: boolean;
+    doesNotRecordManualCaseEvidence: boolean;
+    requiresPostSignalRefresh: boolean;
+  };
   completionBoundary: {
     isCompletionEvidence: boolean;
     requiresRealNativeManualEvidence: boolean;
@@ -435,11 +451,29 @@ assert.equal(
   "native target-signal evidence must keep real native/manual evidence required",
 );
 assert(
+  nativeTargetSignalReport.currentDiagnosticActions.every(
+    (action) => action.executableNow && action.completionEvidence === false,
+  ),
+  "native target-signal current diagnostic actions must be executable but not completion evidence",
+);
+assert.equal(
+  nativeTargetSignalReport.waitEvidenceBoundary.completionEvidence,
+  false,
+  "native target-signal wait evidence must not become completion evidence",
+);
+assert.equal(
+  nativeTargetSignalReport.waitEvidenceBoundary.requiresPostSignalRefresh,
+  true,
+  "native target-signal wait evidence must require post-signal refresh",
+);
+assert(
   nativeTargetSignalMarkdown.includes("## Native Unblocker Consistency") &&
     nativeTargetSignalMarkdown.includes(`Upstream native-unblocker status: ${nativeTargetSignalReport.status}`) &&
     nativeTargetSignalMarkdown.includes(`Local target-signal status: ${nativeTargetSignalReport.status}`) &&
     nativeTargetSignalMarkdown.includes("Refresh native unblocker required: false") &&
     nativeTargetSignalMarkdown.includes("adb mDNS discovery matches: true") &&
+    nativeTargetSignalMarkdown.includes("## Current Diagnostic Actions") &&
+    nativeTargetSignalMarkdown.includes("## Wait Evidence Boundary") &&
     nativeTargetSignalMarkdown.includes(nativeTargetSignalReport.nativeUnblockerConsistency.refreshGuidance),
   "native target-signal markdown must expose native-unblocker consistency and refresh guidance",
 );
@@ -497,6 +531,12 @@ let report = {
     status: nativeTargetSignalReport.status,
     mirrorsNativeUnblocker: nativeTargetSignalReport.mirrorsNativeUnblocker,
     refreshRequired: nativeTargetSignalReport.nativeUnblockerConsistency.refreshRequired,
+    currentDiagnosticActionCount: nativeTargetSignalReport.currentDiagnosticActions.length,
+    diagnosticActionsCompletionEvidence: nativeTargetSignalReport.currentDiagnosticActions.some(
+      (action) => action.completionEvidence,
+    ),
+    waitEvidenceCompletionEvidence: nativeTargetSignalReport.waitEvidenceBoundary.completionEvidence,
+    waitEvidenceRequiresPostSignalRefresh: nativeTargetSignalReport.waitEvidenceBoundary.requiresPostSignalRefresh,
     completionEvidence: nativeTargetSignalReport.completionBoundary.isCompletionEvidence,
     requiresRealNativeManualEvidence: nativeTargetSignalReport.completionBoundary.requiresRealNativeManualEvidence,
   },

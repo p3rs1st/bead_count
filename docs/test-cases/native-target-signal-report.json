@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-10T13:43:41.869Z",
+  "generatedAt": "2026-08-10T17:19:10.087Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-target-signal.ts",
-      "sha256": "75ba6b5dc62b6f1d758ad2c5a7cc59660ffe71c64e9d245367d80e518d1a1f82"
+      "sha256": "7226505914129b4fa879949fadb034fa2dc1062b45ba4a184b087e78030064fe"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -93,6 +93,25 @@
     "Connect a real Android device or move to a host where /dev/kvm exists and emulator -accel-check succeeds.",
     "Then run npm run test:native-target-signal, npm run test:native-unblocker, npm run test:native-target-signal, npm run test:native-manual-session-script, and npm run native-manual-post-signal-check before preparing device fixtures."
   ],
+  "currentDiagnosticActions": [
+    {
+      "id": "check-native-host-capability",
+      "action": "Refresh host adb, CPU virtualization, KVM, and emulator acceleration diagnostics while waiting for a native target signal.",
+      "command": "npm run test:native-host-capability",
+      "evidence": "docs/test-cases/native-host-capability-report.json",
+      "executableNow": true,
+      "completionEvidence": false
+    }
+  ],
+  "waitEvidenceBoundary": {
+    "command": "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
+    "evidence": "docs/test-cases/native-target-signal-wait-report.json",
+    "recommendedWhenBlocked": true,
+    "completionEvidence": false,
+    "doesNotLaunchApp": true,
+    "doesNotRecordManualCaseEvidence": true,
+    "requiresPostSignalRefresh": true
+  },
   "unblockSequence": [
     {
       "id": "wait-for-native-target",

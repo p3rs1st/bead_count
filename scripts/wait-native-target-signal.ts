@@ -31,6 +31,14 @@ type WaitReport = {
   attemptCount?: number;
   maxAttempts?: number;
   intervalSeconds?: number;
+  recommendedWaitCommand?: string;
+  singleProbeIsRecommendedWaitRun?: boolean;
+  waitEvidenceBoundary?: {
+    completionEvidence: boolean;
+    doesNotLaunchApp: boolean;
+    doesNotRecordManualCaseEvidence: boolean;
+    requiresPostSignalRefresh: boolean;
+  };
   sourceSnapshots?: Array<{ file: string; sha256: string }>;
   nextCommands?: string[];
   completionBoundary?: {
@@ -44,6 +52,8 @@ type WaitReport = {
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const DEFAULT_OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-target-signal-wait-report.json");
+const RECOMMENDED_WAIT_COMMAND =
+  "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait";
 const OUTPUT_PATH = process.env.NATIVE_TARGET_WAIT_REPORT_PATH
   ? path.resolve(process.env.NATIVE_TARGET_WAIT_REPORT_PATH)
   : DEFAULT_OUTPUT_PATH;
@@ -138,9 +148,15 @@ const shouldPreserveExistingWaitReport = (existingReport: WaitReport | undefined
 
 const refreshPreservedWaitReportMetadata = (existingReport: WaitReport, nextReport: WaitReport): WaitReport => ({
   ...existingReport,
+  recommendedWaitCommand: nextReport.recommendedWaitCommand,
+  singleProbeIsRecommendedWaitRun:
+    (existingReport.maxAttempts ?? 0) === 1
+      ? false
+      : existingReport.maxAttempts === 120 && existingReport.intervalSeconds === 5,
   sourceSnapshots: nextReport.sourceSnapshots,
   nextCommands: nextReport.nextCommands,
   completionBoundary: nextReport.completionBoundary,
+  waitEvidenceBoundary: nextReport.waitEvidenceBoundary,
   limitation: nextReport.limitation,
 });
 
@@ -195,6 +211,8 @@ const run = async () => {
     attemptCount: attempts.length,
     maxAttempts,
     intervalSeconds,
+    recommendedWaitCommand: RECOMMENDED_WAIT_COMMAND,
+    singleProbeIsRecommendedWaitRun: maxAttempts === 1 ? false : maxAttempts === 120 && intervalSeconds === 5,
     finalProbe: lastAttempt,
     attempts,
     nextCommands: lastAttempt.localTargetSignalAvailable
@@ -215,11 +233,24 @@ const run = async () => {
       recordsManualCaseEvidence: false,
       requiresRealNativeManualEvidence: true,
     },
+    waitEvidenceBoundary: {
+      completionEvidence: false,
+      doesNotLaunchApp: true,
+      doesNotRecordManualCaseEvidence: true,
+      requiresPostSignalRefresh: true,
+    },
     limitation:
       "This helper only waits for adb/KVM target availability. It does not install or launch the app, run OS pickers, capture screenshots, fill manual results, or replace native/manual evidence.",
   };
 
   assert.equal(report.completionBoundary.isCompletionEvidence, false, "wait helper must not be completion evidence");
+  assert.equal(report.waitEvidenceBoundary.completionEvidence, false, "wait helper wait evidence must not be completion evidence");
+  assert.equal(report.waitEvidenceBoundary.requiresPostSignalRefresh, true, "wait helper must require post-signal refresh");
+  assert.equal(
+    report.singleProbeIsRecommendedWaitRun,
+    maxAttempts === 1 ? false : maxAttempts === 120 && intervalSeconds === 5,
+    "wait helper must distinguish single-probe verifier runs from the recommended wait command",
+  );
   assert.equal(
     report.status,
     report.finalProbe.localTargetSignalAvailable ? "native_target_signal_available" : "still_blocked",
