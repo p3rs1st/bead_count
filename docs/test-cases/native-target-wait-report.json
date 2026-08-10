@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-10T11:47:18.834Z",
+  "generatedAt": "2026-08-10T14:11:00.753Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-target-wait.ts",
-      "sha256": "ffb779bfc9161533b4a59ac671d999d6527a4a93f7188affc7bfd77423fb4331"
+      "sha256": "1aeda295c6d7953336c9727f7cf685986b1fd58b543e7f998194126857b5dede"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/wait-native-target-signal.ts",
-      "sha256": "115c90ab017e3845f98807e58d67650c6062b30d67806d59bf1bbecbe8b751be"
+      "sha256": "43586d5d74ae52a162dd595ef6b47189b70893b4c69473438431095509d463fa"
     }
   ],
   "passed": true,
@@ -39,6 +39,16 @@
       "maxAttempts": 1
     }
   },
+  "defaultSingleProbe": {
+    "exitCode": 0,
+    "stdoutTail": [
+      "> bead_count@1.0.0 native-target-wait",
+      "> tsx scripts/wait-native-target-signal.ts",
+      "Native target wait still_blocked: attempts=1, onlineAdb=0, devKvm=false, accel=false; preserved existing still_blocked report with attempts=120."
+    ],
+    "stderrTail": [],
+    "preservedWaitReport": "docs/test-cases/native-target-signal-wait-report.json"
+  },
   "currentWaitReport": {
     "status": "still_blocked",
     "attemptCount": 120,
@@ -55,10 +65,10 @@
     ],
     "stderrTail": [
       "AssertionError [ERR_ASSERTION]: NATIVE_TARGET_WAIT_ATTEMPTS must be between 1 and 120",
-      "    at readPositiveInteger (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:86:3)",
-      "    at run (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:115:23)",
-      "    at assert (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:177:1)",
-      "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:180:2)",
+      "    at readPositiveInteger (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:93:3)",
+      "    at run (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:154:23)",
+      "    at assert (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:226:1)",
+      "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:229:2)",
       "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
       "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
       "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
@@ -81,10 +91,10 @@
     ],
     "stderrTail": [
       "AssertionError [ERR_ASSERTION]: NATIVE_TARGET_WAIT_INTERVAL_SECONDS must be a positive integer",
-      "    at readPositiveInteger (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:84:3)",
-      "    at run (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:116:27)",
-      "    at assert (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:177:1)",
-      "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:180:2)",
+      "    at readPositiveInteger (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:91:3)",
+      "    at run (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:155:27)",
+      "    at assert (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:226:1)",
+      "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:229:2)",
       "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
       "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
       "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
@@ -101,6 +111,7 @@
   },
   "assertions": [
     "native target wait helper can be exercised in bounded single-probe mode without overwriting the saved wait evidence",
+    "default single-probe wait preserves stronger saved wait evidence instead of downgrading it",
     "single-probe verifier output is explicitly separated from the recommended 120-attempt native target wait command",
     "wait report status follows adb or hardware-accelerated emulator availability",
     "wait helper rejects invalid polling attempt and interval values",

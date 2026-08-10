@@ -113,6 +113,24 @@ try {
   assert.equal(verifierWaitReport.maxAttempts, 1, "single-probe verifier temp report must record maxAttempts=1");
   assert.equal(verifierWaitReport.intervalSeconds, 1, "single-probe verifier temp report must record intervalSeconds=1");
 
+  const waitReportBeforeDefaultSingleProbe = readJson<WaitReport>(WAIT_REPORT_PATH);
+  const defaultSingleProbe = runWait({
+    NATIVE_TARGET_WAIT_ATTEMPTS: "1",
+    NATIVE_TARGET_WAIT_INTERVAL_SECONDS: "1",
+  });
+  assert.equal(defaultSingleProbe.status, 0, `native target wait default single probe must pass: ${defaultSingleProbe.stderr}`);
+  assert(
+    defaultSingleProbe.stdout.includes("preserved existing") ||
+      waitReportBeforeDefaultSingleProbe.status === "native_target_signal_available",
+    "default single-probe run must report preserved evidence unless it found a target signal",
+  );
+  const waitReportAfterDefaultSingleProbe = readJson<WaitReport>(WAIT_REPORT_PATH);
+  assert.deepEqual(
+    waitReportAfterDefaultSingleProbe,
+    waitReportBeforeDefaultSingleProbe,
+    "default single-probe wait must not overwrite stronger saved wait evidence",
+  );
+
   const invalidAttempts = runWait({
     NATIVE_TARGET_WAIT_ATTEMPTS: "0",
     NATIVE_TARGET_WAIT_REPORT_PATH: path.join(VERIFIER_TEMP_DIR, "invalid-attempts.json"),
@@ -157,6 +175,12 @@ try {
         maxAttempts: verifierWaitReport.maxAttempts,
       },
     },
+    defaultSingleProbe: {
+      exitCode: defaultSingleProbe.status,
+      stdoutTail: outputTail(defaultSingleProbe.stdout),
+      stderrTail: outputTail(defaultSingleProbe.stderr),
+      preservedWaitReport: path.relative(process.cwd(), WAIT_REPORT_PATH),
+    },
     currentWaitReport: {
       status: waitReport.status,
       attemptCount: waitReport.attemptCount,
@@ -177,6 +201,7 @@ try {
     },
     assertions: [
       "native target wait helper can be exercised in bounded single-probe mode without overwriting the saved wait evidence",
+      "default single-probe wait preserves stronger saved wait evidence instead of downgrading it",
       "single-probe verifier output is explicitly separated from the recommended 120-attempt native target wait command",
       "wait report status follows adb or hardware-accelerated emulator availability",
       "wait helper rejects invalid polling attempt and interval values",

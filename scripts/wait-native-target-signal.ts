@@ -25,6 +25,13 @@ type ProbeResult = {
   localTargetSignalAvailable: boolean;
 };
 
+type WaitReport = {
+  status?: "native_target_signal_available" | "still_blocked";
+  attemptCount?: number;
+  maxAttempts?: number;
+  intervalSeconds?: number;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const DEFAULT_OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-target-signal-wait-report.json");
 const OUTPUT_PATH = process.env.NATIVE_TARGET_WAIT_REPORT_PATH
@@ -87,6 +94,38 @@ const readPositiveInteger = (name: string, fallback: number, max: number) => {
   return value;
 };
 
+const readExistingWaitReport = (): WaitReport | undefined => {
+  if (!existsSync(OUTPUT_PATH)) {
+    return undefined;
+  }
+  try {
+    return JSON.parse(readFileSync(OUTPUT_PATH, "utf8")) as WaitReport;
+  } catch {
+    return undefined;
+  }
+};
+
+const shouldPreserveExistingWaitReport = (existingReport: WaitReport | undefined, nextReport: WaitReport) => {
+  if (process.env.NATIVE_TARGET_WAIT_ALLOW_DOWNGRADE === "1") {
+    return false;
+  }
+  if (!existingReport) {
+    return false;
+  }
+  if (nextReport.status === "native_target_signal_available") {
+    return false;
+  }
+  if (existingReport.status === "native_target_signal_available") {
+    return true;
+  }
+  if (existingReport.status !== "still_blocked" || nextReport.status !== "still_blocked") {
+    return false;
+  }
+  const existingAttempts = existingReport.attemptCount ?? existingReport.maxAttempts ?? 0;
+  const nextAttempts = nextReport.attemptCount ?? nextReport.maxAttempts ?? 0;
+  return existingAttempts > nextAttempts;
+};
+
 const probe = (): ProbeResult => {
   const adbDevicesResult = runCommand(ADB, ["devices", "-l"]);
   const accelCheckResult = runCommand(EMULATOR, ["-accel-check"]);
@@ -127,7 +166,9 @@ const run = async () => {
 
   const lastAttempt = attempts[attempts.length - 1];
   assert(lastAttempt, "native target wait must record at least one probe");
-  const status = lastAttempt.localTargetSignalAvailable ? "native_target_signal_available" : "still_blocked";
+  const status: WaitReport["status"] = lastAttempt.localTargetSignalAvailable
+    ? "native_target_signal_available"
+    : "still_blocked";
   const report = {
     generatedAt: new Date().toISOString(),
     sourceSnapshots: buildSourceSnapshots(),
@@ -168,6 +209,14 @@ const run = async () => {
   );
 
   mkdirSync(ARTIFACT_DIR, { recursive: true });
+  const existingReport = readExistingWaitReport();
+  if (shouldPreserveExistingWaitReport(existingReport, report)) {
+    console.log(
+      `Native target wait ${report.status}: attempts=${report.attemptCount}, onlineAdb=${lastAttempt.adb.onlineDeviceCount}, devKvm=${lastAttempt.acceleration.devKvmExists}, accel=${lastAttempt.acceleration.hardwareAcceleratedEmulatorAvailable}; preserved existing ${existingReport?.status} report with attempts=${existingReport?.attemptCount ?? existingReport?.maxAttempts}.`,
+    );
+    return;
+  }
+
   writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
   console.log(
     `Native target wait ${report.status}: attempts=${report.attemptCount}, onlineAdb=${lastAttempt.adb.onlineDeviceCount}, devKvm=${lastAttempt.acceleration.devKvmExists}, accel=${lastAttempt.acceleration.hardwareAcceleratedEmulatorAvailable}.`,
