@@ -1,6 +1,6 @@
 # Bead Count Verification
 
-Updated: 2026-07-29
+Updated: 2026-08-10
 
 ## Objective Checklist
 
@@ -55,22 +55,28 @@ npm run test:android-emulator-probe
 npm run test:native-readiness
 npm run test:native-unblocker
 npx tsx scripts/verify-native-host-capability.ts
+npm run native-target-wait
 npm run test:native-target-signal
 npm run test:native-device-evidence
 npm run test:native-fixture-staging
 npm run test:native-app-launch-prep
 CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence
 npm run test:native-result-draft
+npm run test:native-manual-evidence-gaps
+npm run test:native-manual-result-entry-checklist
+npm run test:native-result-candidate-init
 npm run test:native-result-readiness
 npm run test:native-result-readiness-negative
 npm run test:native-result-apply
 npm run test:native-result-apply-negative
+npm run test:native-manual-clean-state
 npm run test:native-manual-runbook
 npm run test:native-manual-handoff
 npm run test:native-manual-execution-queue
 npm run test:native-manual-capture-commands
 npm run test:native-manual-next-actions
 npm run test:native-manual-session-script
+npm run native-manual-post-signal-check
 npm run test:native-manual-session-preflight
 npm run test:native-manual-session-preflight-negative
 npm run test:manual-plan
