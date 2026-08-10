@@ -176,6 +176,8 @@ STALE_SOURCE_ONLY=1 NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 
 STALE_SOURCE_ONLY=1 NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh
 ```
 
+Do not stop after `STALE_SOURCE_ONLY=1` if the handoff or session helper lists shortcut-excluded cases. Those cases have stronger non-stale-only blockers such as missing evidence files, so run their filtered dry run, preflight, and interactive capture commands separately or run the full capture helper after the shortcut.
+
 The session plan also prints the result-entry checklist command and artifact paths so the tester can review `docs/test-cases/native-manual-result-entry-checklist.md` before finalization. The checklist is a result-entry aid only; it does not execute native workflows, create or apply a completed candidate, edit `manual-native-results.json`, or provide completion evidence.
 
 ## Finalization Sequence

@@ -724,7 +724,10 @@ assert(
   runbook.includes("If only stale App source fingerprint evidence needs recapture") &&
     runbook.includes("STALE_SOURCE_ONLY=1") &&
     runbook.includes("stale_app_source_evidence_needs_recapture") &&
-    runbook.includes("does not create completion evidence"),
+    runbook.includes("does not create completion evidence") &&
+    runbook.includes("Do not stop after `STALE_SOURCE_ONLY=1` if the handoff or session helper lists shortcut-excluded cases") &&
+    runbook.includes("Those cases have stronger non-stale-only blockers such as missing evidence files") &&
+    runbook.includes("run their filtered dry run, preflight, and interactive capture commands separately or run the full capture helper after the shortcut"),
   "runbook must explain stale-source-only session capture as a non-completion-evidence aid",
 );
 assert(
@@ -856,6 +859,9 @@ const requiredLiterals = [
   "The generated native/manual helper scripts bootstrap `/data00/home/liucaiyu/Android/Sdk/platform-tools` onto `PATH` before adb-backed phases",
   "this runbook uses `adb` as the execution command",
   "The session plan also prints the result-entry checklist command and artifact paths",
+  "Do not stop after `STALE_SOURCE_ONLY=1` if the handoff or session helper lists shortcut-excluded cases",
+  "Those cases have stronger non-stale-only blockers such as missing evidence files",
+  "run their filtered dry run, preflight, and interactive capture commands separately or run the full capture helper after the shortcut",
   "review `docs/test-cases/native-manual-result-entry-checklist.md` before finalization",
   "The checklist is a result-entry aid only; it does not execute native workflows, create or apply a completed candidate, edit `manual-native-results.json`, or provide completion evidence",
   "After native/manual capture is complete, use this ordered sequence to move from collected evidence to a completion audit",
