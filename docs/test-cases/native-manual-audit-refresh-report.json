@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-09T23:57:26.383Z",
+  "generatedAt": "2026-08-10T00:02:05.208Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-audit-refresh.ts",
-      "sha256": "720e37d66a08476291280afffb8a1b55dcef0b3a8fbf8952bc55a7fede48ea78"
+      "sha256": "9abe1dcf9848baf44506b06f0f7852dc01c85bc2c42c30143fe2923226411126"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/refresh-native-manual-audit-evidence.ts",
-      "sha256": "eb75366f928e0b0876da7c32d53ccfcf911aca22f7a7ed9bc9567e1b8ddb34e7"
+      "sha256": "71c552923fae198082478795bfb02a29a1a714efbdd168eda15cb042532b1ef8"
     }
   ],
   "passed": true,
@@ -29,7 +29,8 @@
   "assertions": [
     "guardrail commands run before final sourceSnapshot rebuild",
     "readiness and apply negative guardrails are excluded from the final rebuild phase",
-    "manual plan and native result draft are rebuilt before downstream native/manual reports",
+    "native result draft settles the manual result template before manual plan is rebuilt for downstream native/manual reports",
+    "manual plan is rebuilt before native case evidence reads it",
     "native launch attempt is rebuilt before native unblocker",
     "native unblocker is rebuilt before target-signal and execution-queue consumers",
     "native case evidence is rebuilt after unblocker and target-signal, then before case-evidence consumers",

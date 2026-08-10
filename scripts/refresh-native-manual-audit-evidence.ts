@@ -52,11 +52,12 @@ const guardrailCommands = [
   "test:native-result-apply-negative",
 ] as const;
 
-// Keep producer reports before their sourceSnapshot consumers. In particular,
-// result-draft refreshes manual-native-plan-report and the device-draft JSON.
+// Keep producer reports before their sourceSnapshot consumers. The guardrail
+// phase refreshes manual-plan first so result-draft can run; the final phase
+// then lets result-draft settle the template before rebuilding manual-plan.
 const finalSnapshotCommands = [
-  "test:manual-plan",
   "test:native-result-draft",
+  "test:manual-plan",
   "test:native-launch-attempt",
   "test:native-unblocker",
   "test:native-target-signal",

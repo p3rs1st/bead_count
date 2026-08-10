@@ -98,7 +98,8 @@ assert(
   !finalSnapshotCommands.includes("test:native-result-apply-negative"),
   "apply negative must not run after final sourceSnapshot consumers are rebuilt",
 );
-assertBeforeInFinal("test:manual-plan", "test:native-result-draft");
+assertBeforeInFinal("test:native-result-draft", "test:manual-plan");
+assertBeforeInFinal("test:manual-plan", "test:native-case-evidence");
 assertBeforeInFinal("test:native-result-draft", "test:native-manual-execution-queue");
 assertBeforeInFinal("test:native-launch-attempt", "test:native-unblocker");
 assertBeforeInFinal("test:native-unblocker", "test:native-target-signal");
@@ -190,7 +191,8 @@ let report = {
   assertions: [
     "guardrail commands run before final sourceSnapshot rebuild",
     "readiness and apply negative guardrails are excluded from the final rebuild phase",
-    "manual plan and native result draft are rebuilt before downstream native/manual reports",
+    "native result draft settles the manual result template before manual plan is rebuilt for downstream native/manual reports",
+    "manual plan is rebuilt before native case evidence reads it",
     "native launch attempt is rebuilt before native unblocker",
     "native unblocker is rebuilt before target-signal and execution-queue consumers",
     "native case evidence is rebuilt after unblocker and target-signal, then before case-evidence consumers",
