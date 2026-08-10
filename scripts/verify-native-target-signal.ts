@@ -176,6 +176,13 @@ const unblockSequence = localTargetSignalAvailable
         executableNow: false,
       },
       {
+        id: "refresh-target-signal",
+        action: "After the bounded wait helper observes a target signal, refresh the lightweight target-signal report.",
+        command: "npm run test:native-target-signal",
+        evidence: NATIVE_TARGET_SIGNAL_REPORT_ARTIFACT,
+        executableNow: false,
+      },
+      {
         id: "refresh-native-unblocker",
         action: "After a target signal appears, refresh the full native unblocker gate.",
         command: "npm run test:native-unblocker",
@@ -314,7 +321,7 @@ assert.equal(
 );
 assert.equal(
   report.unblockSequence.length,
-  report.observedSignals.localTargetSignalAvailable ? 4 : 5,
+  report.observedSignals.localTargetSignalAvailable ? 4 : 6,
   "target signal report must expose the target wait/refresh steps plus the post-signal session gate",
 );
 assert.equal(

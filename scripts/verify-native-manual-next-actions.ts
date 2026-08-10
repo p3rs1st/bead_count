@@ -669,7 +669,7 @@ assert.equal(
 );
 assert.equal(
   nativeTargetSignalReport.unblockSequence.length,
-  nativeTargetSignalReport.observedSignals.localTargetSignalAvailable ? 4 : 5,
+  nativeTargetSignalReport.observedSignals.localTargetSignalAvailable ? 4 : 6,
   "native target signal report must expose the target wait/refresh steps plus the post-signal session gate before next-action summary",
 );
 assert(

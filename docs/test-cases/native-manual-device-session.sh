@@ -237,8 +237,8 @@ print_plan() {
   echo "Connected-device quick start:"
   echo "  1. Connect a real Android device or stable simulator that can launch the app UI."
   echo '  2. Run NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait while connecting the target; it is wait evidence only, not completion evidence.'
-  echo '  3. Run npm run test:native-unblocker after a target signal appears.'
-  echo '  4. Run npm run test:native-target-signal; continue only when it reports a native target signal.'
+  echo '  3. Run npm run test:native-target-signal after a target signal appears.'
+  echo '  4. Run npm run test:native-unblocker; continue only when it reports a native target signal.'
   echo "  5. Run npm run native-manual-post-signal-check; continue only when the post-signal gates pass."
   echo "  6. Run NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh"
   echo "  7. Rerun npm run test:native-manual-session-preflight after prepare."

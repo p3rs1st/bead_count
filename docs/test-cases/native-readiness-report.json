@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-10T01:42:11.606Z",
+  "generatedAt": "2026-08-10T01:53:52.932Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-readiness.ts",
@@ -19,11 +19,11 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "a0a005ac640f0712016b5fc1fe9bcbfc75acc662c32d0c3d1b7d2d79b744d524"
+      "sha256": "02026bc0c1b5f632e52c662a2265b60ca0f5f6fb1def415289a1861b309caf83"
     },
     {
       "file": "docs/test-cases/android-emulator-probe-report.json",
-      "sha256": "bd11ef49d4883d572fd697f131422e3a34df7a4d15baa9b23d40007f0ec0e97b"
+      "sha256": "06e675b8aca9a8dde95d0367e2f2a72ca4aeb05b688bf45dfef054a0e14e6d4d"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -31,15 +31,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "ace894c6035d96fd0a17f54f4f1e36aa6e23515128065abbf609e52238757067"
+      "sha256": "68527a94d83db991bfe19ddea859fe2b33453a35d43ae97afefff1632f59b2a5"
     },
     {
       "file": "docs/test-cases/native-manual-result-candidate-init-report.json",
-      "sha256": "33c7db0b961256c39c01121fd168fdd7c49e10a7dd5ffc254b22a3449c9fa098"
+      "sha256": "3a56a14b227986706b871b92cb7f36284996a0eda473e5804da65483b652c687"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "1c15ec72cefda4edeb4094aa2865a421be253ca2bd0a11eeae137fef033c72f2"
+      "sha256": "393ea1384dd4e13d301ec575efef1ecb66025c57103264ff4561e68cc58bf41d"
     }
   ],
   "automatedNativeReady": false,
@@ -938,6 +938,7 @@
     "preflightCommand": "npm run test:native-manual-session-preflight",
     "recommendedConnectedDeviceSequence": [
       "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
+      "npm run test:native-target-signal",
       "npm run test:native-unblocker",
       "npm run test:native-target-signal",
       "npm run test:native-manual-session-script",

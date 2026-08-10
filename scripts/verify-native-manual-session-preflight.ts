@@ -770,6 +770,7 @@ assert.deepEqual(
   nextActionsReport.recommendedSession.recommendedConnectedDeviceSequence,
   [
     "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
+    "npm run test:native-target-signal",
     "npm run test:native-unblocker",
     "npm run test:native-target-signal",
     "npm run test:native-manual-session-script",

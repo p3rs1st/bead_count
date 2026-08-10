@@ -16123,6 +16123,7 @@ assert.deepEqual(
   nativeManualSessionPreflightReport.sessionCommands.recommendedConnectedDeviceSequence,
   [
     nativeTargetWaitCommand,
+    "npm run test:native-target-signal",
     "npm run test:native-unblocker",
     "npm run test:native-target-signal",
     "npm run test:native-manual-session-script",
@@ -19679,6 +19680,7 @@ assert.deepEqual(
   nativeManualNextActionsReport.recommendedSession.recommendedConnectedDeviceSequence,
   [
     nativeTargetWaitCommand,
+    "npm run test:native-target-signal",
     "npm run test:native-unblocker",
     "npm run test:native-target-signal",
     "npm run test:native-manual-session-script",
@@ -23545,6 +23547,7 @@ assert.deepEqual(
   nativeManualBlockerSummary.recommendedSession.recommendedConnectedDeviceSequence,
   [
     nativeTargetWaitCommand,
+    "npm run test:native-target-signal",
     "npm run test:native-unblocker",
     "npm run test:native-target-signal",
     "npm run test:native-manual-session-script",
@@ -25951,7 +25954,7 @@ assert.equal(
 );
 assert.equal(
   nativeManualTargetSignalIntakeAudit.unblockSequence.length,
-  nativeManualTargetSignalIntakeAudit.canRepeatBlockedNativeAttempts ? 4 : 5,
+  nativeManualTargetSignalIntakeAudit.canRepeatBlockedNativeAttempts ? 4 : 6,
   "native manual target signal intake audit must expose the structured target-signal unblock sequence and post-signal native/manual gate",
 );
 assert.equal(
@@ -25961,6 +25964,13 @@ assert.equal(
     : "wait-for-native-target",
   "native manual target signal intake audit must start with the currently required unblock step",
 );
+if (!nativeManualTargetSignalIntakeAudit.canRepeatBlockedNativeAttempts) {
+  assert.equal(
+    nativeManualTargetSignalIntakeAudit.unblockSequence[1].id,
+    "refresh-target-signal",
+    "blocked native manual target signal intake must refresh the lightweight target signal immediately after the wait helper observes a signal",
+  );
+}
 assert(
   nativeManualTargetSignalIntakeAudit.canRepeatBlockedNativeAttempts
     ? nativeManualTargetSignalIntakeAudit.unblockSequence.every((step) => step.executableNow)

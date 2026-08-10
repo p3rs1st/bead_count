@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-10T01:41:58.673Z",
+  "generatedAt": "2026-08-10T01:53:39.978Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "5163a62beab4770b7c3d9b47778b2d6e47b6a71f05fea5b3946239806d993cc0"
+      "sha256": "f4db36a5e257f1eb60ed6ee0c946183c90f46528e6bb6d1ca8f55c7c5885b9d4"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -19,7 +19,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "22b38e875ab6bd891c8cdb375d1f10cc4480f0eb36a151068cf8e41210ce1d6d"
+      "sha256": "0983003829fdf858e6a7f5cd0a8aca39b87e06d2b2bfe9c5c5e477c1db65819b"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -95,7 +95,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "a0a005ac640f0712016b5fc1fe9bcbfc75acc662c32d0c3d1b7d2d79b744d524"
+      "sha256": "02026bc0c1b5f632e52c662a2265b60ca0f5f6fb1def415289a1861b309caf83"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -103,7 +103,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "ace894c6035d96fd0a17f54f4f1e36aa6e23515128065abbf609e52238757067"
+      "sha256": "68527a94d83db991bfe19ddea859fe2b33453a35d43ae97afefff1632f59b2a5"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -111,7 +111,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "cd4c0ba904606862b755a280d8af2f965d6e862faa4540d777db0b7f3dc97dbe"
+      "sha256": "16ea3e5dfcb20115375fca144382f910edd4323b46e15e9263980acb3e91adb8"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -263,6 +263,13 @@
         "executableNow": false
       },
       {
+        "id": "refresh-target-signal",
+        "action": "After the bounded wait helper observes a target signal, refresh the lightweight target-signal report.",
+        "command": "npm run test:native-target-signal",
+        "evidence": "docs/test-cases/native-target-signal-report.json",
+        "executableNow": false
+      },
+      {
         "id": "refresh-native-unblocker",
         "action": "After a target signal appears, refresh the full native unblocker gate.",
         "command": "npm run test:native-unblocker",
@@ -348,6 +355,7 @@
     ],
     "recommendedConnectedDeviceSequence": [
       "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
+      "npm run test:native-target-signal",
       "npm run test:native-unblocker",
       "npm run test:native-target-signal",
       "npm run test:native-manual-session-script",
