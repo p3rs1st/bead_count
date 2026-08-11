@@ -780,7 +780,9 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
     handlerSnippets: [
       "const addAccount = async () => {\n    if (isActionBlockedByBusy())",
       "await runBusy('保存账号', async () =>",
+      "await setBusyStage('检查账号');",
       "if (await accountNameExistsResponsive(stateRef.current?.accounts ?? [], nextName))",
+      "await setBusyStage('保存账号');",
       "const hasAccountNameInput = Boolean(trimmedAccountName);",
       "const isAccountCreateDisabled = !hasAccountNameInput || isBusy;",
       "const accountCreateAccessibilityLabel = isBusy\n    ? '创建账号并切换，保存中'\n    : hasAccountNameInput\n      ? '创建账号并切换'\n      : '创建账号并切换，待名称';",
@@ -835,7 +837,9 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
     handlerSnippets: [
       "const saveRenameAccount = async () => {\n    if (isActionBlockedByBusy())",
       "await runBusy('保存账号', async () =>",
+      "await setBusyStage('检查账号');",
       "if (await accountNameExistsResponsive(stateRef.current?.accounts ?? [], nextName, accountId))",
+      "await setBusyStage('保存账号');",
       "const hasEditingAccountNameInput = Boolean(trimmedEditingAccountName);",
       "const isRenameSaveDisabled = !hasEditingAccountNameInput || isBusy;",
       "const renameSaveAccessibilityLabel = isBusy\n                ? '保存重命名账号，保存中'\n                : hasEditingAccountNameInput\n                  ? '保存重命名账号'\n                  : '保存重命名账号，待名称';",
@@ -865,6 +869,8 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
     handlerSnippets: [
       "const confirmDeleteAccount = async () => {\n    if (isActionBlockedByBusy())",
       "await runBusy('保存账号', async () =>",
+      "await setBusyStage('整理删除');",
+      "await setBusyStage('保存账号');",
       "const accountDeleteConfirmActionText = isBusy ? '保存中' : '删除账号';",
       "const accountDeleteConfirmAccessibilityLabel = isBusy ? '确认删除账号，保存中' : '确认删除账号';",
       "const dialogCancelActionText = '取消';",

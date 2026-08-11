@@ -2119,7 +2119,7 @@ const busyProtectedActionCoverage = [
   {
     id: "account-mutating-actions",
     action: "account switch, rename, delete, and create",
-    busyLabels: ["保存账号", "整理账号", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
+    busyLabels: ["保存账号", "整理账号", "检查账号", "整理删除", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "创建并切换",
     completionFeedback: "账号已创建",
     sourceChecks: [
@@ -2211,6 +2211,8 @@ const busyProtectedActionCoverage = [
       "disabled={isAccountCreateDisabled}",
       "{accountCreateActionText}",
       "const nextName = trimmedAccountName;",
+      "await setBusyStage('检查账号');",
+      "await setBusyStage('保存账号');",
       "const clearAccountNameInput = () => {",
       "const accountNameClearAccessibilityLabel = hasAccountNameInput ? isBusy ? '清空新账号名称，处理中' : '清空新账号名称' : '新账号名称暂无内容可清空';",
       "const accountNameClearAccessibilityHint = hasAccountNameInput ? busyClearAccessibilityHint(inputClearAccessibilityHint, '新账号名称输入') : '当前没有可清空的新账号名称输入。';",
@@ -2285,6 +2287,7 @@ const busyProtectedActionCoverage = [
       "当前账号仍为 ${deleteAccountNextActiveName}。",
       "const nextActiveAccount = remainingAccounts.find((item) => item.id === nextActiveAccountId);",
       "const deleteCompletionText = current.activeAccountId === account.id && nextActiveAccount\n        ? `${deleteAccountDataLossText} 已切换到 ${nextActiveAccount.name}。`\n        : deleteAccountDataLossText;",
+      "await setBusyStage('整理删除');",
       "notifyAccountSaveStarted('账号删除', `${account.name} 将被删除，${deleteCompletionText}`);",
       "const account = createAccount(nextName);",
       "notify('账号已创建', `${account.name} · ${describeAccountData(emptyAccountData())}`);",

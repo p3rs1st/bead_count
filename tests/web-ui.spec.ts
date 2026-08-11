@@ -2451,8 +2451,10 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(createAndSwitchAccountButton).toHaveAttribute("aria-disabled", "true");
   await newAccountNameInput.fill("新账号");
   await expect(createAndSwitchAccountButton).not.toHaveAttribute("aria-disabled", "true");
+  await page.evaluate(() => window.localStorage.setItem("bead-count/test-busy-stage-delay-ms", "450"));
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-save-delay-ms", "600"));
   await createAndSwitchAccountButton.click();
+  await expect(page.getByLabel("正在处理：检查账号")).toBeVisible();
   await expect(page.getByLabel("正在处理：保存账号")).toBeVisible();
   await expect(operationNotice(page)).toContainText("账号创建已开始");
   await expect(operationNotice(page)).toContainText("新账号 将创建为空账号并切换为当前账号");
@@ -2468,6 +2470,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(operationNotice(page)).toContainText("账号已创建");
   await expect(operationNotice(page)).toContainText("新账号 · 0 色、0 个拼豆、0 张图纸、0 个图纸用量");
   await expect(page.getByLabel("正在处理：保存账号")).toHaveCount(0);
+  await page.evaluate(() => window.localStorage.removeItem("bead-count/test-busy-stage-delay-ms"));
   await page.evaluate(() => window.localStorage.removeItem("bead-count/test-save-delay-ms"));
   await expect(page.getByText("新账号 · 0 色 · 0 个")).toBeVisible();
   await expect(singleMardInput).toHaveValue("");
@@ -3060,7 +3063,9 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(saveRenameAccountButton).not.toHaveAttribute("aria-disabled", "true");
   await expect(saveRenameAccountButton).toHaveAttribute("aria-label", "保存重命名账号");
   await expect(saveRenameAccountButton).toContainText("保存");
+  await page.evaluate(() => window.localStorage.setItem("bead-count/test-busy-stage-delay-ms", "450"));
   await saveRenameAccountButton.click();
+  await expect(page.getByLabel("正在处理：检查账号")).toBeVisible();
   await expect(operationNotice(page)).toContainText("账号重命名已开始");
   await expect(operationNotice(page)).toContainText("备用账号 将保存为 旅行备用，只会修改账号名称");
   await expect(operationNotice(page)).toContainText("正在保存账号数据，保存完成前不要重复操作，完成或失败都会提示。");
@@ -3084,6 +3089,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(operationNotice(page)).toContainText("账号已重命名");
   await expect(operationNotice(page)).toContainText("备用账号 → 旅行备用");
   await expect(page.getByLabel("正在处理：保存账号")).toHaveCount(0);
+  await page.evaluate(() => window.localStorage.removeItem("bead-count/test-busy-stage-delay-ms"));
   await expect(page.getByLabel("旅行备用 切换账号")).toBeVisible();
   await expect(page.getByText("备用账号", { exact: true })).toHaveCount(0);
 
@@ -3143,7 +3149,9 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(page.getByLabel("旅行备用 切换账号")).toBeVisible();
   await page.getByLabel("旅行备用 删除").click();
   await expect(page.getByLabel("删除账号确认对话框")).toBeVisible();
+  await page.evaluate(() => window.localStorage.setItem("bead-count/test-busy-stage-delay-ms", "450"));
   await page.getByLabel("确认删除账号").click();
+  await expect(page.getByLabel("正在处理：整理删除")).toBeVisible();
   await expect(operationNotice(page)).toContainText("账号删除已开始");
   await expect(operationNotice(page)).toContainText("旅行备用 将被删除，将删除 1 色库存、7 个拼豆、0 张图纸和 0 个图纸用量。");
   await expect(operationNotice(page)).toContainText("正在保存账号数据，保存完成前不要重复操作，完成或失败都会提示。");
@@ -3161,6 +3169,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(page.getByLabel("正在处理：保存账号")).toHaveCount(0);
   await expect(page.getByLabel("旅行备用 切换账号")).toHaveCount(0);
   await expect(page.getByText("主账号 · 2 色 · 180 个")).toBeVisible();
+  await page.evaluate(() => window.localStorage.removeItem("bead-count/test-busy-stage-delay-ms"));
   await page.evaluate(() => window.localStorage.removeItem("bead-count/test-save-delay-ms"));
 
   await page.getByLabel("达标账号 删除").click();

@@ -3440,6 +3440,13 @@ function AppContent() {
     }
   };
 
+  const setBusyStage = async (label: string) => {
+    busyRef.current = label;
+    setBusy(label);
+    await waitForUiPaint();
+    await waitForBusyStageDelayForTesting();
+  };
+
   const applyInventoryDeltas = async (deltas: BeadDelta[], title = '库存已更新', detail?: string) => {
     if (!deltas.length) {
       notify(
@@ -4849,11 +4856,13 @@ function AppContent() {
       return;
     }
     await runBusy('保存账号', async () => {
+      await setBusyStage('检查账号');
       if (await accountNameExistsResponsive(stateRef.current?.accounts ?? [], nextName)) {
         notify('无法创建账号', '已存在同名账号。', 'error');
         return;
       }
       const account = createAccount(nextName);
+      await setBusyStage('保存账号');
       notifyAccountSaveStarted('账号创建', `${account.name} 将创建为空账号并切换为当前账号`);
       await updateState((current) => ({
         activeAccountId: account.id,
@@ -4982,10 +4991,12 @@ function AppContent() {
       return;
     }
     await runBusy('保存账号', async () => {
+      await setBusyStage('检查账号');
       if (await accountNameExistsResponsive(stateRef.current?.accounts ?? [], nextName, accountId)) {
         notify('无法重命名', '已存在同名账号。', 'error');
         return;
       }
+      await setBusyStage('保存账号');
       notifyAccountSaveStarted('账号重命名', `${account.name} 将保存为 ${nextName}，只会修改账号名称`);
       await updateState((current) => ({
         ...current,
@@ -5041,11 +5052,13 @@ function AppContent() {
       return;
     }
     await runBusy('保存账号', async () => {
+      await setBusyStage('整理删除');
       const { remainingAccounts, nextActiveAccountId, nextActiveAccount } =
         await buildAccountDeletePlanResponsive(current.accounts, account.id, current.activeAccountId);
       const deleteCompletionText = current.activeAccountId === account.id && nextActiveAccount
         ? `${deleteAccountDataLossText} 已切换到 ${nextActiveAccount.name}。`
         : deleteAccountDataLossText;
+      await setBusyStage('保存账号');
       notifyAccountSaveStarted('账号删除', `${account.name} 将被删除，${deleteCompletionText}`);
       await updateState((current) => {
         const nextDataByAccount = { ...current.dataByAccount };
