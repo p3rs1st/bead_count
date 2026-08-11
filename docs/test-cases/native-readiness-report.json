@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-11T13:54:36.833Z",
+  "generatedAt": "2026-08-11T14:11:36.495Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-readiness.ts",
@@ -19,11 +19,11 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "3c11d6c97591d4324c0fcb82323237753e6b8c7c96eade29217b452c4207b313"
+      "sha256": "2226dfa0095efddae27ca137d5ffcbb9d296d6074ffd4f02ef1a2e373a1c20bd"
     },
     {
       "file": "docs/test-cases/android-emulator-probe-report.json",
-      "sha256": "b8ff65ced3d3601d0bbf34eba259d9d989f5495375afbf5e30e9778b1a0551fd"
+      "sha256": "ffbc54d205b144395b4678f7c09cd91adce479f643bcc175c9e487916e350c38"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -31,7 +31,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "faecb316a4e824424f4ee329cee41709f3fba2520d5a4e2727386f635e07c85c"
+      "sha256": "5091dcf545c40d9b7ad9eb72ed52237d081870079abdc0869bcde79fccd98bcd"
     },
     {
       "file": "docs/test-cases/native-manual-result-candidate-init-report.json",
@@ -39,7 +39,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "af77b4b25a7588dc217161dd0f4649c8dabe6309bba1c107187d4ecf840efeda"
+      "sha256": "3f58da29dfa60adfd2a8bf5464606b78ebac9fd6cfa26ccc030bb953a1f863d8"
     }
   ],
   "automatedNativeReady": false,
@@ -777,7 +777,7 @@
       {
         "id": "native-pattern-generated-grid",
         "category": "native-pattern-import",
-        "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+        "readyForResultEntry": "missing_evidence_files",
         "currentFingerprint": "efbad01b0e0e05087df62c0153da52dc415b163fc3de2858f2ee672017eae568",
         "staleEvidenceCount": 3,
         "currentEvidenceCount": 0,
@@ -789,7 +789,7 @@
         "nextCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
         "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
         "candidateCheckStatus": "blocked_missing_evidence_files",
-        "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+        "candidateBlockedWhileCaseReports": "missing_evidence_files",
         "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-pattern-generated-grid until every listed capture artifact exists and manual observations for docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt are complete."
       },
       {
