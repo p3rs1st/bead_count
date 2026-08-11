@@ -7571,7 +7571,7 @@ function AppContent() {
                       accessibilityRole="button"
                       accessibilityState={{ disabled: isBusy, busy: isBusy }}
                       accessibilityLabel={isBusy ? `${bead.editAccessibilityLabel}，处理中` : bead.editAccessibilityLabel}
-                      accessibilityHint={bead.editAccessibilityHint}
+                      accessibilityHint={busyPatternCardActionAccessibilityHint(bead.editAccessibilityHint)}
                       onPress={() => editPatternBeadInventory(bead.mard, bead.coco)}
                     >
                       <Text

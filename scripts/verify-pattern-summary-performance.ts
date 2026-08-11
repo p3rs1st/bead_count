@@ -361,7 +361,7 @@ assertIncludes(appSource, "await runBusy('准备明细', async () =>", "responsi
 assertIncludes(appSource, "onPress={() => fillShortageToBatch(selectedPattern, selectedPatternDetail.shortage)}", "selected pattern shortage reuse");
 assertIncludes(appSource, "{bead.stockText}", "selected pattern detail row UI");
 assertIncludes(appSource, "accessibilityLabel={isBusy ? `${bead.editAccessibilityLabel}，处理中` : bead.editAccessibilityLabel}", "selected pattern detail row UI");
-assertIncludes(appSource, "accessibilityHint={bead.editAccessibilityHint}", "selected pattern detail row UI");
+assertIncludes(appSource, "accessibilityHint={busyPatternCardActionAccessibilityHint(bead.editAccessibilityHint)}", "selected pattern detail row UI");
 assertIncludes(appSource, "pressed && !isShowMorePatternDetailRowsDisabled && styles.compactSecondaryButtonPressed", "windowed selected pattern detail disabled states");
 assertIncludes(appSource, "disabled={isShowMorePatternDetailRowsDisabled}", "windowed selected pattern detail disabled states");
 assertIncludes(appSource, "accessibilityState={{ disabled: isShowMorePatternDetailRowsDisabled, busy: isBusy }}", "windowed selected pattern detail disabled states");
