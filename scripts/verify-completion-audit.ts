@@ -3783,7 +3783,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["准备明细", "准备扣减", "保存图纸", "整理缺口", "整理筛选缺口", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "accessibilityLabel={patternDeleteAccessibilityLabel}",
     completionFeedback: "图纸已删除",
-    sourceCheckCount: 374,
+    sourceCheckCount: 375,
   },
   {
     id: "account-mutating-actions",
@@ -4136,7 +4136,7 @@ const expectedLowStockTargetValidationEvidence = [
     requirement: "pattern search result cards explain whether the match came from the pattern name or a recognized color",
     reports: ["desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
     checkedItem: "pattern search result cards show the matched pattern name or color source",
-    sourceCheckCount: 20,
+    sourceCheckCount: 21,
     absentSourceCheckCount: 4,
     reportCount: 2,
   },
@@ -4746,7 +4746,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "export-and-pattern-action-feedback",
-    sourceCheckCount: 384,
+    sourceCheckCount: 387,
     reportEvidenceCount: 4,
     reportCount: 8,
     checkedItemCount: 152,

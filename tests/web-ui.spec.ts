@@ -3731,9 +3731,17 @@ test("pattern recognition can be rerun without deleting the pattern", async ({ p
   await expect(operationNotice(page)).toContainText("库存充足图纸 已开始后台识别");
   await expect(operationNotice(page)).toContainText("会优先读取色号用量栏，无法可信读取时按格取色统计");
   await expect(operationNotice(page)).toContainText("识别只统计 图纸账号 的图纸用量，不会扣减库存；完成或失败都会提示。");
+  const recognizingRerunRecognitionButton = patternActionButton(page, "库存充足图纸", "重新识别");
+  await expect(recognizingRerunRecognitionButton).toHaveAttribute("aria-disabled", "true");
+  await expect(recognizingRerunRecognitionButton).toHaveAttribute("aria-label", "库存充足图纸 重新识别，识别中");
+  await expect(recognizingRerunRecognitionButton).toContainText("识别中");
   await expect(patternActionButton(page, "库存充足图纸", "明细")).toHaveAttribute("aria-label", "库存充足图纸 明细，处理中");
   await expect(patternActionButton(page, "库存充足图纸", "扣减")).toHaveAttribute("aria-label", "库存充足图纸 扣减，处理中");
   await expect(patternActionButton(page, "库存充足图纸", "导出")).toHaveAttribute("aria-label", "库存充足图纸 导出，处理中");
+  const savingRerunRecognitionButton = patternActionButton(page, "库存充足图纸", "重新识别");
+  await expect(savingRerunRecognitionButton).toHaveAttribute("aria-disabled", "true");
+  await expect(savingRerunRecognitionButton).toHaveAttribute("aria-label", "库存充足图纸 重新识别，保存中");
+  await expect(savingRerunRecognitionButton).toContainText("保存中");
   await expect(page.getByLabel("正在处理：保存识别结果")).toBeVisible();
   await expect(operationNotice(page)).toContainText("库存充足图纸 重新识别成功");
   await expect(operationNotice(page)).toContainText("识别方式：色号栏");

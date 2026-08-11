@@ -2419,14 +2419,15 @@ function AppContent() {
       const patternDeductedReasonText = canRollback ? '该图纸已扣减库存，可回退；再次扣减或重新识别需先回退。' : '';
       const patternInspectActionText = canInspect ? '明细' : pattern.recognitionStatus === 'success' ? '无明细' : '待识别';
       const patternZoomActionText = pattern.imageUri ? '放大' : '无图片';
-      const patternRerunActionText = pattern.status === 'deducted' ? '已扣减' : pattern.imageUri ? '重识别' : '无图片';
+      const patternRerunBusyActionText = busy === '保存识别结果' ? '保存中' : '识别中';
+      const patternRerunActionText = isBusy ? patternRerunBusyActionText : pattern.status === 'deducted' ? '已扣减' : pattern.imageUri ? '重识别' : '无图片';
       const patternDeductActionText = pattern.status === 'deducted' ? '已扣减' : canInspect ? '扣减' : pattern.recognitionStatus === 'success' ? '无用量' : '待识别';
       const patternRollbackActionText = pattern.status === 'deducted' ? '回退' : '无需回退';
       const patternExportActionText = canInspect ? '导出' : pattern.recognitionStatus === 'success' ? '无用量' : '待识别';
       const patternDeleteActionText = '删除';
       const patternInspectAccessibilityLabel = isBusy ? `${pattern.name} 明细，处理中` : canInspect ? `${pattern.name} 明细` : `${pattern.name} 明细，${patternInspectActionText}`;
       const patternZoomAccessibilityLabel = isBusy ? `${pattern.name} 放大，处理中` : pattern.imageUri ? `${pattern.name} 放大` : `${pattern.name} 放大，无图片`;
-      const patternRerunAccessibilityLabel = isBusy ? `${pattern.name} 重新识别，处理中` : canRerunRecognition ? `${pattern.name} 重新识别` : `${pattern.name} 重新识别，${patternRerunActionText}`;
+      const patternRerunAccessibilityLabel = isBusy ? `${pattern.name} 重新识别，${patternRerunBusyActionText}` : canRerunRecognition ? `${pattern.name} 重新识别` : `${pattern.name} 重新识别，${patternRerunActionText}`;
       const patternDeductAccessibilityLabel = isBusy ? `${pattern.name} 扣减，处理中` : canDeduct ? `${pattern.name} 扣减` : `${pattern.name} 扣减，${patternDeductActionText}`;
       const patternRollbackAccessibilityLabel = isBusy ? `${pattern.name} 回退，处理中` : canRollback ? `${pattern.name} 回退` : `${pattern.name} 回退，无需回退`;
       const patternExportAccessibilityLabel = isBusy ? `${pattern.name} 导出，处理中` : canInspect ? `${pattern.name} 导出` : `${pattern.name} 导出，${patternExportActionText}`;
@@ -2510,6 +2511,7 @@ function AppContent() {
     normalizedPatternCocoSearch,
     normalizedPatternMardSearch,
     normalizedPatternNameSearch,
+    busy,
     isBusy,
     visiblePatterns,
   ]);

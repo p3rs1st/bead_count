@@ -416,7 +416,8 @@ assertIncludes(appSource, "const patternUnavailableReasonText = !canInspect && p
 assertIncludes(appSource, "const patternMissingImageReasonText = canInspect && !pattern.imageUri ? '图纸图片未恢复，仍可查看用量和扣减库存。' : '';", "memoized pattern card unavailable labels");
 assertIncludes(appSource, "const patternInspectActionText = canInspect ? '明细' : pattern.recognitionStatus === 'success' ? '无明细' : '待识别';", "memoized pattern card action labels");
 assertIncludes(appSource, "const patternZoomActionText = pattern.imageUri ? '放大' : '无图片';", "memoized pattern card action labels");
-assertIncludes(appSource, "const patternRerunActionText = pattern.status === 'deducted' ? '已扣减' : pattern.imageUri ? '重识别' : '无图片';", "memoized pattern card action labels");
+assertIncludes(appSource, "const patternRerunBusyActionText = busy === '保存识别结果' ? '保存中' : '识别中';", "memoized pattern card action labels");
+assertIncludes(appSource, "const patternRerunActionText = isBusy ? patternRerunBusyActionText : pattern.status === 'deducted' ? '已扣减' : pattern.imageUri ? '重识别' : '无图片';", "memoized pattern card action labels");
 assertIncludes(appSource, "const patternDeductActionText = pattern.status === 'deducted' ? '已扣减' : canInspect ? '扣减' : pattern.recognitionStatus === 'success' ? '无用量' : '待识别';", "memoized pattern card action labels");
 assertIncludes(appSource, "const patternRollbackActionText = pattern.status === 'deducted' ? '回退' : '无需回退';", "memoized pattern card action labels");
 assertIncludes(appSource, "const patternExportActionText = canInspect ? '导出' : pattern.recognitionStatus === 'success' ? '无用量' : '待识别';", "memoized pattern card action labels");
@@ -429,7 +430,7 @@ assertIncludes(appSource, "const busyPatternCardActionAccessibilityHint = (hint:
 assertIncludes(appSource, "const patternInspectAccessibilityHint = canInspect\n        ? `会打开 ${pattern.name} 明细，查看 ${patternCardUsageText}用量和${patternCardStockText}状态；不会扣减或修改库存。`\n        : '识别成功且有用量明细后才能查看图纸明细。';", "memoized pattern card accessibility hints");
 assertIncludes(appSource, "const patternZoomAccessibilityLabel = isBusy ? `${pattern.name} 放大，处理中` : pattern.imageUri ? `${pattern.name} 放大` : `${pattern.name} 放大，无图片`;", "memoized pattern card accessibility labels");
 assertIncludes(appSource, "const patternZoomAccessibilityHint = pattern.imageUri\n        ? `会打开 ${pattern.name} 全屏图纸，可双指缩放或拖动查看细节；当前 ${patternCardUsageText}用量，${patternCardStockText}；不会修改图纸或库存。`\n        : '需要保留图纸图片后才能打开全屏查看。';", "memoized pattern card accessibility hints");
-assertIncludes(appSource, "const patternRerunAccessibilityLabel = isBusy ? `${pattern.name} 重新识别，处理中` : canRerunRecognition ? `${pattern.name} 重新识别` : `${pattern.name} 重新识别，${patternRerunActionText}`;", "memoized pattern card accessibility labels");
+assertIncludes(appSource, "const patternRerunAccessibilityLabel = isBusy ? `${pattern.name} 重新识别，${patternRerunBusyActionText}` : canRerunRecognition ? `${pattern.name} 重新识别` : `${pattern.name} 重新识别，${patternRerunActionText}`;", "memoized pattern card accessibility labels");
 assertIncludes(appSource, "const patternDeductAccessibilityLabel = isBusy ? `${pattern.name} 扣减，处理中` : canDeduct ? `${pattern.name} 扣减` : `${pattern.name} 扣减，${patternDeductActionText}`;", "memoized pattern card accessibility labels");
 assertIncludes(appSource, "const patternRollbackAccessibilityLabel = isBusy ? `${pattern.name} 回退，处理中` : canRollback ? `${pattern.name} 回退` : `${pattern.name} 回退，无需回退`;", "memoized pattern card accessibility labels");
 assertIncludes(appSource, "const patternExportAccessibilityLabel = isBusy ? `${pattern.name} 导出，处理中` : canInspect ? `${pattern.name} 导出` : `${pattern.name} 导出，${patternExportActionText}`;", "memoized pattern card accessibility labels");
@@ -473,7 +474,7 @@ assertIncludes(appSource, "const stockStatusText = cardSummary.shortageCount && 
 assertIncludes(appSource, "statusMetaText,", "memoized pattern card rows");
 assertIncludes(appSource, "stockStatusText,", "memoized pattern card rows");
 assertIncludes(appSource, "}, [\n    activeInventoryCountMap,\n    hasPatternSearch,", "memoized pattern card rows");
-assertIncludes(appSource, "isBusy,\n    visiblePatterns,", "memoized pattern card rows");
+assertIncludes(appSource, "busy,\n    isBusy,\n    visiblePatterns,", "memoized pattern card rows");
 assertIncludes(appSource, "visiblePatterns,\n  ]);", "memoized pattern card rows");
 assertIncludes(appSource, "{visiblePatternCards.map(({", "memoized pattern card row render");
 assertIncludes(appSource, "isInspectDisabled,", "memoized pattern card row render");
