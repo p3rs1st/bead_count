@@ -3067,10 +3067,10 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(busySaveRenameAccountButton).toHaveAttribute("aria-disabled", "true");
   await expect(busySaveRenameAccountButton).toHaveAttribute("aria-label", "保存重命名账号，保存中");
   await expect(busySaveRenameAccountButton).toContainText("保存中");
-  await expect(page.getByLabel("临时账号 重命名，保存中")).toHaveAttribute("aria-disabled", "true");
-  await expect(page.getByLabel("临时账号 重命名，保存中")).toContainText("保存中");
-  await expect(page.getByLabel("临时账号 删除，保存中")).toHaveAttribute("aria-disabled", "true");
-  await expect(page.getByLabel("临时账号 删除，保存中")).toContainText("保存中");
+  await expect(page.getByLabel("临时账号 重命名，处理中")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("临时账号 重命名，处理中")).toContainText("处理中");
+  await expect(page.getByLabel("临时账号 删除，处理中")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("临时账号 删除，处理中")).toContainText("处理中");
   const busyRenameCancelButton = page.getByLabel(/^取消重命名账号/);
   await expect(busyRenameCancelButton).toHaveAttribute("aria-disabled", "true");
   await expect(busyRenameCancelButton).toHaveAttribute("aria-label", "取消重命名账号，处理中");

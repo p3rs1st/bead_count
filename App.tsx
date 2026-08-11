@@ -3230,15 +3230,15 @@ function AppContent() {
         : '当前账号卡片没有需要填入批量输入的补货数量，不会修改库存数量。';
       const isAccountRenameDisabled = isBusy;
       const isAccountDeleteDisabled = isOnlyAccount || isBusy;
-      const accountRenameActionText = isBusy ? '保存中' : '重命名';
-      const accountDeleteActionText = isBusy ? '保存中' : isOnlyAccount ? '需保留' : '删除';
-      const accountRenameAccessibilityLabel = isBusy ? `${account.name} 重命名，保存中` : `${account.name} 重命名`;
+      const accountRenameActionText = isBusy ? '处理中' : '重命名';
+      const accountDeleteActionText = isBusy ? '处理中' : isOnlyAccount ? '需保留' : '删除';
+      const accountRenameAccessibilityLabel = isBusy ? `${account.name} 重命名，处理中` : `${account.name} 重命名`;
       const accountRenameAccessibilityHint = busyAccountActionAccessibilityHint(
         `会进入 ${account.name} 的重命名编辑；该账号包含 ${accountSummaryHint}；保存前不会修改账号名称、库存或图纸，也不会切换账号或影响账号数据。`,
         '进入账号重命名',
       );
       const accountDeleteAccessibilityLabel = isBusy
-        ? `${account.name} 删除，保存中`
+        ? `${account.name} 删除，处理中`
         : isOnlyAccount
           ? `${account.name} 删除，需保留`
           : `${account.name} 删除`;
