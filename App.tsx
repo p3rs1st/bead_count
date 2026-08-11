@@ -3225,6 +3225,9 @@ function AppContent() {
         : accountLowStock.replenish > 0
           ? `${account.name} 从账号卡片填入低库存补货到批量输入`
           : `${account.name} 从账号卡片填入低库存补货到批量输入，无需补货`;
+      const accountLowStockFillAccessibilityHint = accountLowStock.replenish > 0
+        ? `会从 ${account.name} 账号卡片把 ${accountLowStock.count} 色低库存建议补货填入批量输入，补到 ${lowStockTarget} 个共需 ${accountLowStock.replenish} 个；仅更新批量输入，库存数量未改变；批量应用后该账号库存 ${accountTotalBeads + accountLowStock.replenish} 个。`
+        : '当前账号卡片没有需要填入批量输入的补货数量，不会修改库存数量。';
       const isAccountRenameDisabled = isBusy;
       const isAccountDeleteDisabled = isOnlyAccount || isBusy;
       const accountRenameActionText = isBusy ? '保存中' : '重命名';
@@ -3258,6 +3261,7 @@ function AppContent() {
         accountLowStockText,
         accountLowStockFillText,
         accountLowStockFillAccessibilityLabel,
+        accountLowStockFillAccessibilityHint,
         accountMainStatusText,
         searchMatchText,
         isActiveAccount,
@@ -6943,6 +6947,7 @@ function AppContent() {
               accountLowStockText,
               accountLowStockFillText,
               accountLowStockFillAccessibilityLabel,
+              accountLowStockFillAccessibilityHint,
               accountMainStatusText,
               searchMatchText: accountSearchMatchText,
               isActiveAccount,
@@ -7155,7 +7160,7 @@ function AppContent() {
                               isAccountLowStockFillDisabled && styles.disabledButton,
                             ]}
                             accessibilityLabel={accountLowStockFillAccessibilityLabel}
-                            accessibilityHint={busyBatchFillAccessibilityHint(lowStockBatchFillAccessibilityHint)}
+                            accessibilityHint={busyBatchFillAccessibilityHint(accountLowStockFillAccessibilityHint)}
                             disabled={isAccountLowStockFillDisabled}
                             accessibilityRole="button"
                             accessibilityState={{ disabled: isAccountLowStockFillDisabled, busy: isBusy }}
