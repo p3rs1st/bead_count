@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-11T17:29:27.603Z",
+  "generatedAt": "2026-08-11T18:05:09.520Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "ce6c63293439c5f25d014f9776b9752ab297da96721a197013267d54797733f7"
+      "sha256": "c56266f979bc3ad86d40e78970e05dd3da004fbab7868ffa1a539ae4639873c1"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -16,7 +16,7 @@
     },
     {
       "file": "src/lib/files.ts",
-      "sha256": "2a8e19cf24aa8fa52ffaffe231286854e3b21ae7b7394a9afc2880d57e4f10a9"
+      "sha256": "d68af22dc77238bc64acadc62046c193df29aff55c757d80a72d0c049370716a"
     },
     {
       "file": "src/lib/storage.ts",
@@ -30,7 +30,7 @@
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1575,
+    "sourceCheckCount": 1577,
     "reportReferenceCount": 104,
     "checkedItemCount": 510
   },
@@ -416,7 +416,7 @@
     {
       "id": "account-backup-feedback",
       "requirement": "Full-account backup import and export expose staged busy phases with visible completion or friendly failure notices.",
-      "sourceCheckCount": 66,
+      "sourceCheckCount": 68,
       "reportEvidence": [
         {
           "reports": [

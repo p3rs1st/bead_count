@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-11T17:50:11.420Z",
+  "generatedAt": "2026-08-11T18:14:35.172Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "24d0207124253a72e19ad34520ae664ffd613549591492ceaaa8eaf9fa57fed7"
+      "sha256": "12d540ee2650cdb049e6eadf82e6adfa875cb28f25d108a44b1c090067a59f23"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -23,7 +23,7 @@
     },
     {
       "file": "src/lib/files.ts",
-      "sha256": "2a8e19cf24aa8fa52ffaffe231286854e3b21ae7b7394a9afc2880d57e4f10a9"
+      "sha256": "d68af22dc77238bc64acadc62046c193df29aff55c757d80a72d0c049370716a"
     },
     {
       "file": "src/lib/storage.ts",
@@ -39,7 +39,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 33694,
+      "bytes": 32840,
       "width": 1280,
       "height": 900
     },
@@ -55,7 +55,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions.png",
       "project": "desktop",
       "view": "direct-actions",
-      "bytes": 37107,
+      "bytes": 35352,
       "width": 1280,
       "height": 900
     },
@@ -63,7 +63,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 37136,
+      "bytes": 36449,
       "width": 1280,
       "height": 900
     },
@@ -71,7 +71,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 35205,
+      "bytes": 34334,
       "width": 1280,
       "height": 900
     },
@@ -79,7 +79,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 33066,
+      "bytes": 31938,
       "width": 1280,
       "height": 900
     },
@@ -119,7 +119,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 70296,
+      "bytes": 67232,
       "width": 1081,
       "height": 1999
     },
@@ -135,7 +135,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions.png",
       "project": "mobile",
       "view": "direct-actions",
-      "bytes": 81694,
+      "bytes": 71983,
       "width": 1081,
       "height": 1999
     },
@@ -143,7 +143,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 89658,
+      "bytes": 84564,
       "width": 1081,
       "height": 1999
     },
@@ -151,7 +151,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 81859,
+      "bytes": 78760,
       "width": 1081,
       "height": 1999
     },
@@ -175,7 +175,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-rerun.png",
       "project": "mobile",
       "view": "pattern-rerun",
-      "bytes": 79999,
+      "bytes": 76695,
       "width": 1081,
       "height": 1999
     },
@@ -1164,7 +1164,7 @@
         ],
         "disabledControl": "导出完整数据备份",
         "completionFeedback": "导出完整数据备份完成",
-        "sourceCheckCount": 32
+        "sourceCheckCount": 35
       },
       {
         "id": "backup-import",
@@ -1458,7 +1458,7 @@
         "id": "backup-zip",
         "operation": "backup zip creation and parsing yield between heavy zip steps",
         "sourceFile": "src/lib/files.ts",
-        "sourceCheckCount": 18
+        "sourceCheckCount": 20
       },
       {
         "id": "backup-restore",

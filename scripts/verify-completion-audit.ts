@@ -3756,7 +3756,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["导出数据", "打包备份", "准备备份文件", "保存备份", "分享备份"],
     disabledControl: "导出完整数据备份",
     completionFeedback: "导出完整数据备份完成",
-    sourceCheckCount: 32,
+    sourceCheckCount: 35,
   },
   {
     id: "backup-import",
@@ -4015,7 +4015,7 @@ const expectedFileTaskResponsivenessEvidence = [
     id: "backup-zip",
     operation: "backup zip creation and parsing yield between heavy zip steps",
     sourceFile: "src/lib/files.ts",
-    sourceCheckCount: 18,
+    sourceCheckCount: 20,
   },
   {
     id: "backup-restore",
@@ -4736,7 +4736,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "account-backup-feedback",
-    sourceCheckCount: 66,
+    sourceCheckCount: 68,
     reportEvidenceCount: 3,
     reportCount: 6,
     checkedItemCount: 36,

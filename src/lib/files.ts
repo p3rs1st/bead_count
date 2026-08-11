@@ -368,42 +368,44 @@ export const createBackupZipBase64 = async (
   if (patternCount) {
     await onProgress?.(`打包图纸 0/${patternCount}`);
   }
-  for (const [patternIndex, pattern] of data.patterns.entries()) {
+  let packedPatternCount = 0;
+  for (const pattern of data.patterns) {
     await waitForFileTaskYield();
-    if (patternCount) {
-      await onProgress?.(`打包图纸 ${patternIndex + 1}/${patternCount}`);
-    }
-    if (!pattern.imageUri && !readPatternImageBase64) {
-      continue;
-    }
     const patternImageUri = pattern.imageUri;
-    let image: { fileName: string; base64: string } | null = null;
-    try {
-      image = readPatternImageBase64
-        ? await readPatternImageBase64(pattern)
-        : patternImageUri
-          ? await (async () => {
-            const dataUriBase64 = dataUriImageBase64(patternImageUri);
-            if (dataUriBase64) {
+    if (patternImageUri || readPatternImageBase64) {
+      let image: { fileName: string; base64: string } | null = null;
+      try {
+        image = readPatternImageBase64
+          ? await readPatternImageBase64(pattern)
+          : patternImageUri
+            ? await (async () => {
+              const dataUriBase64 = dataUriImageBase64(patternImageUri);
+              if (dataUriBase64) {
+                return {
+                  base64: dataUriBase64,
+                  fileName: `${pattern.id}.jpg`,
+                };
+              }
+              const { readFileAsBase64 } = await loadStorage();
               return {
-                base64: dataUriBase64,
-                fileName: `${pattern.id}.jpg`,
+                base64: await readFileAsBase64(patternImageUri),
+                fileName: `${pattern.id}.${patternImageUri.split(".").pop()?.split("?")[0] || "jpg"}`,
               };
-            }
-            const { readFileAsBase64 } = await loadStorage();
-            return {
-              base64: await readFileAsBase64(patternImageUri),
-              fileName: `${pattern.id}.${patternImageUri.split(".").pop()?.split("?")[0] || "jpg"}`,
-            };
-          })()
-          : null;
-    } catch {
-      image = null;
+            })()
+            : null;
+      } catch {
+        image = null;
+      }
+      if (image) {
+        const fileName = `patterns/${safeBackupPatternImageFileName(image.fileName, pattern.id)}`;
+        patternImages[pattern.id] = fileName;
+        zip.file(fileName, image.base64, { base64: true, ...zipFileOptions });
+      }
+      await waitForFileTaskYield();
     }
-    if (image) {
-      const fileName = `patterns/${safeBackupPatternImageFileName(image.fileName, pattern.id)}`;
-      patternImages[pattern.id] = fileName;
-      zip.file(fileName, image.base64, { base64: true, ...zipFileOptions });
+    packedPatternCount += 1;
+    if (patternCount) {
+      await onProgress?.(`打包图纸 ${packedPatternCount}/${patternCount}`);
     }
   }
   await waitForFileTaskYield();
