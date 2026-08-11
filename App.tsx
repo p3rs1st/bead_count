@@ -2167,6 +2167,7 @@ function AppContent() {
   const busyPatternCardActionAccessibilityHint = (hint: string) => isBusy ? `${hint}当前正在处理操作，完成前不能操作该图纸。` : hint;
   const busyAccountActionAccessibilityHint = (hint: string, action: string) => isBusy ? `${hint}当前正在处理操作，完成前不能${action}。` : hint;
   const busyFileActionAccessibilityHint = (hint: string, action: string) => isBusy ? `${hint}当前正在处理操作，完成前不能${action}。` : hint;
+  const busyConfirmActionAccessibilityHint = (hint: string, action: string) => isBusy ? `${hint}当前正在处理操作，完成前不能${action}。` : hint;
   const busyDismissAccessibilityHint = (hint: string) => isBusy ? `${hint}当前正在处理操作，完成前不能关闭或取消此面板。` : hint;
   const busyClearAccessibilityHint = (hint: string, target = '此输入内容') => isBusy ? `${hint}当前正在处理操作，完成前不能清空或重置${target}。` : hint;
   const inventoryFilterCounts = activeInventorySummary.filterCounts;
@@ -3012,11 +3013,17 @@ function AppContent() {
       : '确认扣减图纸库存';
   const patternDeductConfirmAccessibilityHint = patternActionShortageCount
     ? '库存不足时普通扣减不可用，可先补齐缺口或使用强制扣减。'
-    : appendCompletionFeedbackHint('会按该图纸用量扣减当前账号库存，并把图纸标记为已扣减。');
+    : busyConfirmActionAccessibilityHint(
+      appendCompletionFeedbackHint('会按该图纸用量扣减当前账号库存，并把图纸标记为已扣减。'),
+      '重复确认扣减',
+    );
   const patternForceDeductAccessibilityLabel = isBusy
     ? '强制扣减图纸库存到零，保存中'
     : '强制扣减图纸库存到零，数量强制扣减';
-  const patternForceDeductAccessibilityHint = appendCompletionFeedbackHint('库存不足时也会扣减该图纸用量，缺货颜色会扣到零，并把图纸标记为已扣减。');
+  const patternForceDeductAccessibilityHint = busyConfirmActionAccessibilityHint(
+    appendCompletionFeedbackHint('库存不足时也会扣减该图纸用量，缺货颜色会扣到零，并把图纸标记为已扣减。'),
+    '重复强制扣减',
+  );
   const isPatternRollbackConfirmDisabled = !rollbackPatternTarget || isBusy;
   const isPatternDeleteConfirmDisabled = !deletePatternTarget || isBusy;
   const dialogCancelActionText = isBusy ? '处理中' : '取消';
@@ -3032,8 +3039,14 @@ function AppContent() {
   const patternDeleteConfirmActionText = isBusy ? '保存中' : '删除';
   const patternRollbackConfirmAccessibilityLabel = isBusy ? '确认回退图纸库存，保存中' : '确认回退图纸库存';
   const patternDeleteConfirmAccessibilityLabel = isBusy ? '确认删除图纸，保存中' : '确认删除图纸';
-  const patternRollbackConfirmAccessibilityHint = appendCompletionFeedbackHint(rollbackPatternImpactText || '会恢复该图纸上次实际扣减的库存。');
-  const patternDeleteConfirmAccessibilityHint = appendCompletionFeedbackHint(deletePatternImpactText || '会删除图纸记录，库存数量不会扣减或回退，已扣减图纸删除后也不会自动恢复库存。');
+  const patternRollbackConfirmAccessibilityHint = busyConfirmActionAccessibilityHint(
+    appendCompletionFeedbackHint(rollbackPatternImpactText || '会恢复该图纸上次实际扣减的库存。'),
+    '重复确认回退',
+  );
+  const patternDeleteConfirmAccessibilityHint = busyConfirmActionAccessibilityHint(
+    appendCompletionFeedbackHint(deletePatternImpactText || '会删除图纸记录，库存数量不会扣减或回退，已扣减图纸删除后也不会自动恢复库存。'),
+    '重复确认删除图纸',
+  );
   const isPatternSearchClearDisabled = !hasPatternSearch || isBusy;
   const patternNameClearActionText = hasPatternNameInput ? isBusy ? '处理中' : '清空' : '无内容';
   const patternSearchClearActionText = hasPatternSearch ? isBusy ? '处理中' : '清空' : '无内容';
@@ -3287,7 +3300,10 @@ function AppContent() {
     ? `确认删除「${deleteAccountTarget.name}」？该账号的库存和图纸记录会一并删除。`
     : '';
   const deleteAccountDialogAccessibilityHint = [deleteAccountConfirmText, deleteAccountImpactText].filter(Boolean).join(' ');
-  const accountDeleteConfirmAccessibilityHint = appendCompletionFeedbackHint(deleteAccountImpactText || '会删除该账号的库存和图纸记录。');
+  const accountDeleteConfirmAccessibilityHint = busyConfirmActionAccessibilityHint(
+    appendCompletionFeedbackHint(deleteAccountImpactText || '会删除该账号的库存和图纸记录。'),
+    '重复确认删除账号',
+  );
   const accountSummaryText = state
     ? hasAccountSearch
       ? `当前搜索：${accountSearchTerm} · ${filteredAccounts.length} / ${state.accounts.length} 个账号`
@@ -6953,7 +6969,10 @@ function AppContent() {
                   ? '保存重命名账号'
                   : '保存重命名账号，待名称';
               const renameSaveAccessibilityHint = hasEditingAccountNameInput
-                ? appendCompletionFeedbackHint('只会保存当前账号名称，库存数量和图纸不会被修改。')
+                ? busyConfirmActionAccessibilityHint(
+                  appendCompletionFeedbackHint('只会保存当前账号名称，库存数量和图纸不会被修改。'),
+                  '重复保存账号名称',
+                )
                 : '输入新的账号名称后才能保存。';
               return (
                 <View
