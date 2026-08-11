@@ -2165,6 +2165,7 @@ function AppContent() {
   const busyInputAccessibilityHint = (hint: string) => isBusy ? `${hint}当前正在处理操作，完成前不能编辑此输入内容。` : hint;
   const busyBatchFillAccessibilityHint = (hint: string) => isBusy ? `${hint}当前正在处理操作，完成前不能填入或修改批量输入。` : hint;
   const busyPatternCardActionAccessibilityHint = (hint: string) => isBusy ? `${hint}当前正在处理操作，完成前不能操作该图纸。` : hint;
+  const busyDismissAccessibilityHint = (hint: string) => isBusy ? `${hint}当前正在处理操作，完成前不能关闭或取消此面板。` : hint;
   const inventoryFilterCounts = activeInventorySummary.filterCounts;
   const activePatternSummary = useMemo(
     () => summarizePatternsFromMap(activeData.patterns, activeInventoryCountMap),
@@ -2958,7 +2959,7 @@ function AppContent() {
   const selectedPatternZoomAccessibilityHint = '会打开全屏图纸，可双指缩放或拖动查看细节；不会修改图纸或库存。';
   const selectedPatternCloseActionText = isBusy ? '处理中' : '关闭';
   const selectedPatternCloseAccessibilityLabel = isBusy ? '关闭图纸明细，处理中' : '关闭图纸明细';
-  const selectedPatternCloseAccessibilityHint = '只会关闭图纸明细并返回图纸列表，不会修改图纸或库存。';
+  const selectedPatternCloseAccessibilityHint = busyDismissAccessibilityHint('只会关闭图纸明细并返回图纸列表，不会修改图纸或库存。');
   const selectedPatternShortageFillActionText = isBusy ? '生成中' : '补齐该图纸缺口';
   const selectedPatternZoomActionText = isBusy ? '处理中' : '打开全屏';
   const selectedPatternEditActionText = isBusy ? '处理中' : '编辑';
@@ -2976,7 +2977,7 @@ function AppContent() {
   const zoomedPatternModalAccessibilityHint = '双指缩放或拖动查看图纸细节，关闭后返回图纸明细';
   const zoomedPatternCloseActionText = isBusy ? '处理中' : '关闭';
   const zoomedPatternCloseAccessibilityLabel = isBusy ? '关闭全屏图纸，处理中' : '关闭全屏图纸';
-  const zoomedPatternCloseAccessibilityHint = '只会关闭全屏图纸并返回图纸明细，不会修改图纸或库存。';
+  const zoomedPatternCloseAccessibilityHint = busyDismissAccessibilityHint('只会关闭全屏图纸并返回图纸明细，不会修改图纸或库存。');
   const patternActionShortage = patternActionData?.shortage ?? [];
   const patternActionShortagePreviewRows = patternActionData?.shortagePreviewRows ?? [];
   const patternActionShortageCount = patternActionData?.shortageCount ?? 0;
@@ -3014,10 +3015,10 @@ function AppContent() {
   const patternRollbackCancelAccessibilityLabel = isBusy ? '取消回退图纸，处理中' : '取消回退图纸';
   const patternDeleteCancelAccessibilityLabel = isBusy ? '取消删除图纸，处理中' : '取消删除图纸';
   const accountDeleteCancelAccessibilityLabel = isBusy ? '取消删除账号，处理中' : '取消删除账号';
-  const patternActionCancelAccessibilityHint = '只会关闭扣减确认，不会修改库存或图纸状态。';
-  const patternRollbackCancelAccessibilityHint = '只会关闭回退确认，不会恢复库存或修改图纸状态。';
-  const patternDeleteCancelAccessibilityHint = '只会关闭删除确认，不会删除图纸或修改库存。';
-  const accountDeleteCancelAccessibilityHint = '只会关闭删除确认，不会删除账号、切换账号或修改账号数据。';
+  const patternActionCancelAccessibilityHint = busyDismissAccessibilityHint('只会关闭扣减确认，不会修改库存或图纸状态。');
+  const patternRollbackCancelAccessibilityHint = busyDismissAccessibilityHint('只会关闭回退确认，不会恢复库存或修改图纸状态。');
+  const patternDeleteCancelAccessibilityHint = busyDismissAccessibilityHint('只会关闭删除确认，不会删除图纸或修改库存。');
+  const accountDeleteCancelAccessibilityHint = busyDismissAccessibilityHint('只会关闭删除确认，不会删除账号、切换账号或修改账号数据。');
   const patternRollbackConfirmActionText = isBusy ? '保存中' : '回退';
   const patternDeleteConfirmActionText = isBusy ? '保存中' : '删除';
   const patternRollbackConfirmAccessibilityLabel = isBusy ? '确认回退图纸库存，保存中' : '确认回退图纸库存';
@@ -6915,7 +6916,7 @@ function AppContent() {
               const renameInputAccessibilityHint = '输入内容只会作为待保存账号名称，点击保存后才会修改账号名称。';
               const renameCancelActionText = isBusy ? '处理中' : '取消';
               const renameCancelAccessibilityLabel = isBusy ? '取消重命名账号，处理中' : '取消重命名账号';
-              const renameCancelAccessibilityHint = '只会退出重命名编辑，不会保存账号名称。';
+              const renameCancelAccessibilityHint = busyDismissAccessibilityHint('只会退出重命名编辑，不会保存账号名称。');
               const renameSaveActionText = isBusy ? '保存中' : hasEditingAccountNameInput ? '保存' : '待名称';
               const renameSaveAccessibilityLabel = isBusy
                 ? '保存重命名账号，保存中'
