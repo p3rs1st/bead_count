@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-11T14:30:12.645Z",
+  "generatedAt": "2026-08-11T16:20:01.162Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-target-wait.ts",
-      "sha256": "95c56381a3a62713762a821f07b6864f7f866976ce90e35db468e3f3ff296349"
+      "sha256": "159223a517557c9b1a73b5ebceb0aa873f367b84250b9ffe80aadc9167ff6212"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/wait-native-target-signal.ts",
-      "sha256": "460a32ec9f59e2f5f5ad0ce6b040645efa6c8c7874a29d824ed3140c2511e9db"
+      "sha256": "366f0ecc8c5fbc2cf800e8ac8f8cbcde5568c290252bac722512579ab12a9dff"
     }
   ],
   "passed": true,
@@ -30,6 +30,7 @@
     "stdoutTail": [
       "> bead_count@1.0.0 native-target-wait",
       "> tsx scripts/wait-native-target-signal.ts",
+      "Native target wait progress: attempt=1/1, onlineAdb=0, devKvm=false, accel=false, signal=false",
       "Native target wait still_blocked: attempts=1, onlineAdb=0, devKvm=false, accel=false."
     ],
     "stderrTail": [],
@@ -44,6 +45,7 @@
     "stdoutTail": [
       "> bead_count@1.0.0 native-target-wait",
       "> tsx scripts/wait-native-target-signal.ts",
+      "Native target wait progress: attempt=1/1, onlineAdb=0, devKvm=false, accel=false, signal=false",
       "Native target wait still_blocked: attempts=1, onlineAdb=0, devKvm=false, accel=false; preserved existing still_blocked report with attempts=120."
     ],
     "stderrTail": [],
@@ -67,10 +69,10 @@
     ],
     "stderrTail": [
       "AssertionError [ERR_ASSERTION]: NATIVE_TARGET_WAIT_ATTEMPTS must be between 1 and 120",
-      "    at readPositiveInteger (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:113:3)",
-      "    at run (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:188:23)",
-      "    at assert (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:279:1)",
-      "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:282:2)",
+      "    at readPositiveInteger (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:115:3)",
+      "    at run (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:190:23)",
+      "    at assert (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:283:1)",
+      "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:286:2)",
       "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
       "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
       "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
@@ -93,10 +95,10 @@
     ],
     "stderrTail": [
       "AssertionError [ERR_ASSERTION]: NATIVE_TARGET_WAIT_INTERVAL_SECONDS must be a positive integer",
-      "    at readPositiveInteger (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:111:3)",
-      "    at run (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:189:27)",
-      "    at assert (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:279:1)",
-      "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:282:2)",
+      "    at readPositiveInteger (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:113:3)",
+      "    at run (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:191:27)",
+      "    at assert (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:283:1)",
+      "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:286:2)",
       "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
       "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
       "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
@@ -113,6 +115,7 @@
   },
   "assertions": [
     "native target wait helper can be exercised in bounded single-probe mode without overwriting the saved wait evidence",
+    "native target wait helper prints visible progress for each probe",
     "default single-probe wait preserves stronger saved wait evidence while refreshing metadata snapshots",
     "single-probe verifier output is explicitly separated from the recommended 120-attempt native target wait command",
     "wait report status follows adb or hardware-accelerated emulator availability",

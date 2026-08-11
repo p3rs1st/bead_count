@@ -86,6 +86,12 @@ try {
     NATIVE_TARGET_WAIT_REPORT_PATH: VERIFIER_WAIT_REPORT_PATH,
   });
   assert.equal(singleProbe.status, 0, `native target wait single probe must pass: ${singleProbe.stderr}`);
+  assert(
+    /Native target wait progress: attempt=1\/1, onlineAdb=\d+, devKvm=(?:true|false), accel=(?:true|false), signal=(?:true|false)/.test(
+      singleProbe.stdout,
+    ),
+    "native target wait single probe must print visible progress",
+  );
   assert(existsSync(VERIFIER_WAIT_REPORT_PATH), "native target wait verifier temp report must be generated");
   assert(existsSync(WAIT_REPORT_PATH), "native target wait report must be generated");
 
@@ -132,6 +138,12 @@ try {
     NATIVE_TARGET_WAIT_INTERVAL_SECONDS: "1",
   });
   assert.equal(defaultSingleProbe.status, 0, `native target wait default single probe must pass: ${defaultSingleProbe.stderr}`);
+  assert(
+    /Native target wait progress: attempt=1\/1, onlineAdb=\d+, devKvm=(?:true|false), accel=(?:true|false), signal=(?:true|false)/.test(
+      defaultSingleProbe.stdout,
+    ),
+    "native target wait default single probe must print visible progress even when preserving saved evidence",
+  );
   assert(
     defaultSingleProbe.stdout.includes("preserved existing") ||
       waitReportBeforeDefaultSingleProbe.status === "native_target_signal_available",
@@ -257,6 +269,7 @@ try {
     },
     assertions: [
       "native target wait helper can be exercised in bounded single-probe mode without overwriting the saved wait evidence",
+      "native target wait helper prints visible progress for each probe",
       "default single-probe wait preserves stronger saved wait evidence while refreshing metadata snapshots",
       "single-probe verifier output is explicitly separated from the recommended 120-attempt native target wait command",
       "wait report status follows adb or hardware-accelerated emulator availability",

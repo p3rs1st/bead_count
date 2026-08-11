@@ -102,6 +102,8 @@ const parseAdbDevices = (stdoutTail: string[]) => {
     return { serial, state, raw: line };
   });
 };
+const formatProbeProgress = (attemptIndex: number, maxAttempts: number, result: ProbeResult) =>
+  `Native target wait progress: attempt=${attemptIndex + 1}/${maxAttempts}, onlineAdb=${result.adb.onlineDeviceCount}, devKvm=${result.acceleration.devKvmExists}, accel=${result.acceleration.hardwareAcceleratedEmulatorAvailable}, signal=${result.localTargetSignalAvailable}`;
 
 const readPositiveInteger = (name: string, fallback: number, max: number) => {
   const rawValue = process.env[name];
@@ -192,9 +194,11 @@ const run = async () => {
   for (let attemptIndex = 0; attemptIndex < maxAttempts; attemptIndex += 1) {
     const result = probe();
     attempts.push(result);
+    console.log(formatProbeProgress(attemptIndex, maxAttempts, result));
     if (result.localTargetSignalAvailable || attemptIndex === maxAttempts - 1) {
       break;
     }
+    console.log(`Native target wait sleeping: nextAttempt=${attemptIndex + 2}/${maxAttempts}, seconds=${intervalSeconds}`);
     await sleep(intervalSeconds * 1000);
   }
 
