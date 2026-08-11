@@ -2961,7 +2961,7 @@ function AppContent() {
   ].filter(Boolean).join('，');
   const selectedPatternShortageFillLabel = `${selectedPatternName} 从明细填入缺口到批量输入`;
   const selectedPatternZoomLabel = `${selectedPatternName} 打开全屏`;
-  const selectedPatternShortageFillAccessibilityLabel = isBusy ? `${selectedPatternShortageFillLabel}，生成中` : selectedPatternShortageFillLabel;
+  const selectedPatternShortageFillAccessibilityLabel = isBusy ? `${selectedPatternShortageFillLabel}，处理中` : selectedPatternShortageFillLabel;
   const selectedPatternShortageFillAccessibilityHint = selectedPatternDetail?.shortageCount
     ? `会把 ${selectedPatternDetail.shortageCount} 色图纸缺口填入批量输入，共缺 ${selectedPatternDetail.missingTotal} 个；仅更新批量输入，库存数量未改变；批量应用后当前账号库存 ${selectedPatternDetail.afterRefillTotal} 个。`
     : unavailableBatchInputAccessibilityHint;
@@ -2970,7 +2970,7 @@ function AppContent() {
   const selectedPatternCloseActionText = isBusy ? '处理中' : '关闭';
   const selectedPatternCloseAccessibilityLabel = isBusy ? '关闭图纸明细，处理中' : '关闭图纸明细';
   const selectedPatternCloseAccessibilityHint = busyDismissAccessibilityHint('只会关闭图纸明细并返回图纸列表，不会修改图纸或库存。');
-  const selectedPatternShortageFillActionText = isBusy ? '生成中' : '补齐该图纸缺口';
+  const selectedPatternShortageFillActionText = isBusy ? '处理中' : '补齐该图纸缺口';
   const selectedPatternZoomActionText = isBusy ? '处理中' : '打开全屏';
   const selectedPatternEditActionText = isBusy ? '处理中' : '编辑';
   const zoomedPatternTitleText = zoomedPattern?.name ?? '';
@@ -2999,8 +2999,8 @@ function AppContent() {
   const isPatternShortageFillDisabled = !patternAction || isBusy;
   const isPatternDeductConfirmDisabled = patternActionShortageCount > 0 || !patternAction || isBusy;
   const isPatternForceDeductDisabled = !patternAction || isBusy;
-  const patternShortageFillActionText = isBusy ? '生成中' : '补齐缺口';
-  const patternShortageFillAccessibilityLabel = isBusy ? '填入图纸缺口到批量输入，生成中' : '填入图纸缺口到批量输入';
+  const patternShortageFillActionText = isBusy ? '处理中' : '补齐缺口';
+  const patternShortageFillAccessibilityLabel = isBusy ? '填入图纸缺口到批量输入，处理中' : '填入图纸缺口到批量输入';
   const patternShortageFillAccessibilityHint = patternActionShortageCount
     ? `会把 ${patternActionShortageCount} 色图纸缺口填入批量输入，共缺 ${patternActionData?.shortageTotal ?? 0} 个；仅更新批量输入，库存数量未改变；批量应用后当前账号库存 ${patternActionData?.afterRefillTotal ?? totalBeads} 个。`
     : unavailableBatchInputAccessibilityHint;

@@ -4992,8 +4992,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(busyPatternDetailCloseButton).toContainText("处理中");
   const busyPatternShortageFillButton = page.getByLabel(/^库存不足图纸 从明细填入缺口到批量输入/);
   await expect(busyPatternShortageFillButton).toHaveAttribute("aria-disabled", "true");
-  await expect(busyPatternShortageFillButton).toHaveAttribute("aria-label", "库存不足图纸 从明细填入缺口到批量输入，生成中");
-  await expect(busyPatternShortageFillButton).toContainText("生成中");
+  await expect(busyPatternShortageFillButton).toHaveAttribute("aria-label", "库存不足图纸 从明细填入缺口到批量输入，处理中");
+  await expect(busyPatternShortageFillButton).toContainText("处理中");
   const busyPatternZoomButton = page.getByLabel(/^库存不足图纸 打开全屏/);
   await expect(busyPatternZoomButton).toHaveAttribute("aria-disabled", "true");
   await expect(busyPatternZoomButton).toHaveAttribute("aria-label", "库存不足图纸 打开全屏，处理中");
@@ -5181,8 +5181,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(busyForceDeductButton).toContainText("保存中");
   const busyPatternDialogShortageFillButton = page.getByLabel(/^填入图纸缺口到批量输入/);
   await expect(busyPatternDialogShortageFillButton).toHaveAttribute("aria-disabled", "true");
-  await expect(busyPatternDialogShortageFillButton).toHaveAttribute("aria-label", "填入图纸缺口到批量输入，生成中");
-  await expect(busyPatternDialogShortageFillButton).toContainText("生成中");
+  await expect(busyPatternDialogShortageFillButton).toHaveAttribute("aria-label", "填入图纸缺口到批量输入，处理中");
+  await expect(busyPatternDialogShortageFillButton).toContainText("处理中");
   await expect(page.getByRole("button", { name: "确认扣减图纸库存" })).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByText("识别成功 · 按格取色 · 1 色 · 已扣减")).toBeVisible();
   await expect(page.getByLabel("库存不足图纸 已扣影响摘要")).toContainText("已扣 6 个 · M C5 / C H07 扣 6");
