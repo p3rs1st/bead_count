@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-11T20:37:15.327Z",
+  "generatedAt": "2026-08-11T21:10:15.908Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "fa11ec9002fc19ad9d4ba28b8dcd7aea2a4eeb0f8a933818907701b935586ed4"
+      "sha256": "6cbb7b6a49ed5c139304dcbf25115da9a08efe45564a7ccb8d8cdfb46c645ab5"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "ff5414848e3a5ff9e2da19a318a87e45e9b730e96151c429daa9b8446aec2ad2"
+      "sha256": "48dc7ab2906cbff4da1ec221140af08768dafe57e26bd5647a92008c0e845a9a"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "946dacd61bc31675d9f8477070d457d42da137272a9293cd6577950866c89b5e"
+      "sha256": "e34a7e5c4398a9ef2f1f2fea82aa9193aa8dde1f2cbddc6fd938354cb25b85e8"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -55,7 +55,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions.png",
       "project": "desktop",
       "view": "direct-actions",
-      "bytes": 35352,
+      "bytes": 35357,
       "width": 1280,
       "height": 900
     },
@@ -63,7 +63,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 36449,
+      "bytes": 36618,
       "width": 1280,
       "height": 900
     },
@@ -71,7 +71,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 34332,
+      "bytes": 34334,
       "width": 1280,
       "height": 900
     },
@@ -143,7 +143,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 84564,
+      "bytes": 83659,
       "width": 1081,
       "height": 1999
     },
@@ -183,7 +183,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 449928,
+      "bytes": 452642,
       "width": 1081,
       "height": 1999
     },
@@ -251,7 +251,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import-report.json",
       "project": "desktop",
       "kind": "pattern-import-report",
-      "checkedCount": 25,
+      "checkedCount": 26,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -261,7 +261,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-rerun-report.json",
       "project": "desktop",
       "kind": "pattern-rerun-report",
-      "checkedCount": 16,
+      "checkedCount": 17,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -271,7 +271,7 @@
       "file": "docs/test-cases/ui/desktop-failed-pattern-rerun-report.json",
       "project": "desktop",
       "kind": "failed-pattern-rerun-report",
-      "checkedCount": 14,
+      "checkedCount": 15,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -401,7 +401,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-import-report.json",
       "project": "mobile",
       "kind": "pattern-import-report",
-      "checkedCount": 25,
+      "checkedCount": 26,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -411,7 +411,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-rerun-report.json",
       "project": "mobile",
       "kind": "pattern-rerun-report",
-      "checkedCount": 16,
+      "checkedCount": 17,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -421,7 +421,7 @@
       "file": "docs/test-cases/ui/mobile-failed-pattern-rerun-report.json",
       "project": "mobile",
       "kind": "failed-pattern-rerun-report",
-      "checkedCount": 14,
+      "checkedCount": 15,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -878,6 +878,7 @@
           "pattern re-recognition button recovers after save failure",
           "pattern re-recognition succeeds after save failure retry",
           "pattern re-recognition shows busy progress and an in-list recognition progress row",
+          "pattern re-recognition shows a save-recognition-result busy phase before completion",
           "pattern re-recognition start notice explains background recognition, account scope, and no inventory deduction",
           "recognizing pattern action buttons explain pending recognition",
           "pattern re-recognition completion notice summarizes recognized color count",
@@ -902,6 +903,7 @@
           "failed pattern keeps detail and deduct disabled before recovery",
           "failed pattern exposes a re-recognition recovery action",
           "failed pattern re-recognition shows busy progress and an in-list recognition progress row",
+          "failed pattern re-recognition shows a save-recognition-result busy phase before completion",
           "failed pattern re-recognition start notice explains account-scoped background recognition",
           "failed pattern recovery completion notice shows recognition method",
           "failed pattern recovery completion notice summarizes recognized color and bead totals",
@@ -924,6 +926,7 @@
           "visible completion notice after pattern image import",
           "pattern import completion notice shows recognition method",
           "pattern import completion notice summarizes recognized color and bead totals",
+          "pattern import shows a save-recognition-result busy phase before completion",
           "legend-usage recognition note states the labeled color table took priority over grid-color estimation",
           "pattern import target hint explains active-account pattern isolation"
         ]
@@ -1114,15 +1117,16 @@
       },
       {
         "id": "pattern-import",
-        "action": "pattern image selection, preparation, and recognition",
+        "action": "pattern image selection, preparation, recognition, and save-result persistence",
         "busyLabels": [
           "选择图纸",
           "准备图纸",
-          "识别图纸"
+          "识别图纸",
+          "保存识别结果"
         ],
         "disabledControl": "选择图片并识别",
         "completionFeedback": "识别成功",
-        "sourceCheckCount": 41
+        "sourceCheckCount": 42
       },
       {
         "id": "inventory-export",
@@ -1309,7 +1313,7 @@
           "pattern name clear button is disabled while image selection is pending",
           "pattern search clear button is disabled while image selection is pending",
           "pattern import button is disabled while the file picker is pending",
-          "pattern import button explains selection, preparation, and recognition busy phases",
+          "pattern import button explains selection, preparation, recognition, and save-result busy phases",
           "pattern import button is disabled during image preparation",
           "pattern import busy state is checked through the explicit image-recognition action label",
           "pattern import shows recognition busy live region after fixture selection",
@@ -1337,7 +1341,7 @@
           "Excel import shows parsing and save busy phases after fixture selection",
           "backup import shows parsing sanitize restore and save busy phases after fixture selection",
           "backup import restore phase exposes restored pattern count progress",
-          "pattern import shows preparation and recognition busy phases after fixture selection"
+          "pattern import shows preparation recognition and save-result busy phases after fixture selection"
         ],
         "reportCount": 2
       }

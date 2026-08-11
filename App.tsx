@@ -3074,7 +3074,7 @@ function AppContent() {
   const isBackupExportDisabled = isBusy;
   const isBackupImportDisabled = isBusy;
   const excelImportActionText = busy === '选择 Excel' ? '选择中' : busy === '解析 Excel' || busy === '保存库存' ? '导入中' : '从 Excel 导入增删记录';
-  const patternImportActionText = busy === '选择图纸' ? '选择中' : busy === '准备图纸' ? '准备中' : busy === '识别图纸' ? '识别中' : '选择图片并识别';
+  const patternImportActionText = busy === '选择图纸' ? '选择中' : busy === '准备图纸' ? '准备中' : busy === '识别图纸' ? '识别中' : busy === '保存识别结果' ? '保存中' : '选择图片并识别';
   const inventoryExportActionText = inventoryExportBusyLabels.has(busy) ? '导出中' : '导出库存 Excel';
   const isBackupExportProgressBusy = backupExportBusyLabels.has(busy) || busy.startsWith(backupExportPatternProgressLabelPrefix);
   const backupExportActionText = isBackupExportProgressBusy ? '导出中' : '导出完整数据备份';
@@ -4152,6 +4152,7 @@ function AppContent() {
         : await recognizePatternImage(recognitionImageUri || imageUri);
       const recognitionMethod = recognitionMethodLabel(recognition.method);
       const recognizedBeadTotal = totalPatternBeadRows(recognition.beads);
+      await setBusyStage('保存识别结果');
       const currentAccountData = stateRef.current?.dataByAccount[accountId] ?? emptyAccountData();
       const nextPatterns = await replacePatternByIdResponsive(currentAccountData.patterns, patternId, (item) => ({
         ...item,
@@ -4480,6 +4481,7 @@ function AppContent() {
       const recognition = await recognizeStoredPatternImage(pattern.imageUri);
       const recognitionMethod = recognitionMethodLabel(recognition.method);
       const recognizedBeadTotal = totalPatternBeadRows(recognition.beads);
+      await setBusyStage('保存识别结果');
       const latestAccountData = stateRef.current?.dataByAccount[accountId] ?? emptyAccountData();
       const successPatterns = await replacePatternByIdResponsive(latestAccountData.patterns, pattern.id, (item) => ({
         ...item,

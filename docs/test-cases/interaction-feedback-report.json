@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-11T20:19:30.950Z",
+  "generatedAt": "2026-08-11T20:55:36.231Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "05aaed9546359528d4d558e842f01eba010acac6e7662c8e818f83462af73867"
+      "sha256": "0d3076a28255964d29bbbf16552b308105e2fad0c41e9c5b11cafb7538cb120b"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "ff5414848e3a5ff9e2da19a318a87e45e9b730e96151c429daa9b8446aec2ad2"
+      "sha256": "48dc7ab2906cbff4da1ec221140af08768dafe57e26bd5647a92008c0e845a9a"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,15 +24,15 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "946dacd61bc31675d9f8477070d457d42da137272a9293cd6577950866c89b5e"
+      "sha256": "e34a7e5c4398a9ef2f1f2fea82aa9193aa8dde1f2cbddc6fd938354cb25b85e8"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1613,
+    "sourceCheckCount": 1616,
     "reportReferenceCount": 104,
-    "checkedItemCount": 510
+    "checkedItemCount": 514
   },
   "contracts": [
     {
@@ -61,7 +61,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 325,
+      "sourceCheckCount": 326,
       "reportEvidence": [
         {
           "reports": [
@@ -342,8 +342,8 @@
     },
     {
       "id": "pattern-import-feedback",
-      "requirement": "Pattern import exposes selection, preparation, and recognition busy phases with success or failure notices without mutating active account data on failures.",
-      "sourceCheckCount": 62,
+      "requirement": "Pattern import exposes selection, preparation, recognition, and save-result busy phases with success or failure notices without mutating active account data on failures.",
+      "sourceCheckCount": 63,
       "reportEvidence": [
         {
           "reports": [
@@ -354,6 +354,7 @@
             "visible completion notice after pattern image import",
             "pattern import completion notice shows recognition method",
             "pattern import completion notice summarizes recognized color and bead totals",
+            "pattern import shows a save-recognition-result busy phase before completion",
             "pattern name input can be cleared before import",
             "pattern name clear also clears stale failure panel",
             "pattern import save failure preserves name and leaves no pattern record",
@@ -393,13 +394,13 @@
           "checkedItems": [
             "pattern import shows busy live region before image selection completes",
             "pattern import selection start notice explains account scope and cancellation safety",
-            "pattern import shows preparation and recognition busy phases after fixture selection",
+            "pattern import shows preparation recognition and save-result busy phases after fixture selection",
             "pattern name input is read-only while image selection is pending",
             "pattern search input is read-only while image selection is pending",
             "pattern name clear button is disabled while image selection is pending",
             "pattern search clear button is disabled while image selection is pending",
             "pattern import button is disabled while the file picker is pending",
-            "pattern import button explains selection, preparation, and recognition busy phases",
+            "pattern import button explains selection, preparation, recognition, and save-result busy phases",
             "pattern import button is disabled during image preparation",
             "pattern import shows recognition busy live region after fixture selection",
             "pattern import start notice explains account-scoped background recognition before completion",
@@ -849,7 +850,7 @@
     {
       "id": "pattern-import",
       "label": "选择图纸图片并识别",
-      "sourceCheckCount": 13,
+      "sourceCheckCount": 14,
       "reportEvidence": [
         {
           "reports": [
@@ -868,7 +869,8 @@
           ],
           "checkedItems": [
             "pattern import shows busy live region before image selection completes",
-            "pattern import shows preparation and recognition busy phases after fixture selection",
+            "pattern import shows preparation recognition and save-result busy phases after fixture selection",
+            "pattern import button explains selection, preparation, recognition, and save-result busy phases",
             "pattern import start notice explains account-scoped background recognition before completion"
           ],
           "reportCount": 2
@@ -978,6 +980,7 @@
             "pattern re-recognition button recovers after save failure",
             "pattern re-recognition succeeds after save failure retry",
             "pattern re-recognition shows busy progress and an in-list recognition progress row",
+            "pattern re-recognition shows a save-recognition-result busy phase before completion",
             "pattern re-recognition start notice explains background recognition, account scope, and no inventory deduction",
             "recognizing pattern action buttons explain pending recognition",
             "pattern re-recognition completion notice summarizes recognized color count",
@@ -996,6 +999,7 @@
             "failed pattern keeps detail and deduct disabled before recovery",
             "failed pattern exposes a re-recognition recovery action",
             "failed pattern re-recognition shows busy progress and an in-list recognition progress row",
+            "failed pattern re-recognition shows a save-recognition-result busy phase before completion",
             "failed pattern re-recognition start notice explains account-scoped background recognition",
             "failed pattern recovery completion notice shows recognition method",
             "failed pattern recovery completion notice summarizes recognized color and bead totals",

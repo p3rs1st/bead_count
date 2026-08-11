@@ -1194,6 +1194,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await restoreBrowserDownload(page);
   const inventoryDownloadPromise = page.waitForEvent("download");
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-file-stage-delay-ms", "450"));
+  await page.evaluate(() => window.localStorage.setItem("bead-count/test-busy-stage-delay-ms", "1200"));
   await inventoryExportButton.click();
   await expect(operationNotice(page)).toContainText("库存导出已开始");
   await expect(operationNotice(page)).toContainText("主账号 的库存 Excel 已开始生成，包含 3 色、195 个拼豆");
@@ -1211,6 +1212,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await expect(page.getByLabel("正在处理：准备库存文件")).toBeVisible();
   const inventoryDownload = await inventoryDownloadPromise;
   await page.evaluate(() => window.localStorage.removeItem("bead-count/test-file-stage-delay-ms"));
+  await page.evaluate(() => window.localStorage.removeItem("bead-count/test-busy-stage-delay-ms"));
   expect(inventoryDownload.suggestedFilename()).toMatch(/^bead_inventory_\d+\.xlsx$/);
   const inventoryDownloadPath = await inventoryDownload.path();
   expect(inventoryDownloadPath).toBeTruthy();
@@ -3476,11 +3478,13 @@ test("pattern image import recognizes a local file from the web picker", async (
   await restoreStateSave(page);
 
   const fileChooserPromise = page.waitForEvent("filechooser");
+  await page.evaluate(() => window.localStorage.setItem("bead-count/test-busy-stage-delay-ms", "450"));
   await page.getByRole("button", { name: "选择图纸图片并识别" }).click();
   const fileChooser = await fileChooserPromise;
   await fileChooser.setFiles(GENERATED_LEGEND_PATTERN_PATH);
 
-  await expect(page.getByText("Web 导入图纸")).toBeVisible();
+  await expect(page.getByLabel("正在处理：保存识别结果")).toBeVisible();
+  await expect(page.getByText("Web 导入图纸", { exact: true })).toBeVisible();
   await expect(page.getByText("识别成功 · 色号栏 · 5 色 · 未扣减")).toBeVisible();
   await expect(operationNotice(page)).toContainText("Web 导入图纸 识别成功");
   await expect(operationNotice(page)).toContainText("识别方式：色号栏");
@@ -3526,6 +3530,7 @@ test("pattern image import recognizes a local file from the web picker", async (
   await expect(operationNotice(page)).toContainText("识别方式：色号栏");
   await expect(operationNotice(page)).toContainText("识别到 5 种颜色、32 个图纸用量。");
   await expect(page.getByText("图片加载失败")).toHaveCount(0);
+  await page.evaluate(() => window.localStorage.removeItem("bead-count/test-busy-stage-delay-ms"));
 
   await page.screenshot({
     path: path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-pattern-import.png`),
@@ -3551,6 +3556,7 @@ test("pattern image import recognizes a local file from the web picker", async (
         "visible completion notice after pattern image import",
         "pattern import completion notice shows recognition method",
         "pattern import completion notice summarizes recognized color and bead totals",
+        "pattern import shows a save-recognition-result busy phase before completion",
         "pattern import save failure preserves name and leaves no pattern record",
         "pattern import save failure preserves active account data snapshot",
         "pattern import button recovers after save failure",
@@ -3691,6 +3697,7 @@ test("pattern recognition can be rerun without deleting the pattern", async ({ p
   await expect(rerunRecognitionButton).not.toHaveAttribute("aria-disabled", "true");
   const beforePatternRerunFailure = await snapshotActiveAccountData(page);
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-file-stage-delay-ms", "450"));
+  await page.evaluate(() => window.localStorage.setItem("bead-count/test-busy-stage-delay-ms", "450"));
   await failNextStateSave(page, "模拟图纸重新识别保存失败");
   await rerunRecognitionButton.click();
   await expect(page.getByLabel("库存充足图纸 正在识别色号用量")).toBeVisible();
@@ -3715,6 +3722,7 @@ test("pattern recognition can be rerun without deleting the pattern", async ({ p
   await expect(patternActionButton(page, "库存充足图纸", "明细")).toHaveAttribute("aria-label", "库存充足图纸 明细，处理中");
   await expect(patternActionButton(page, "库存充足图纸", "扣减")).toHaveAttribute("aria-label", "库存充足图纸 扣减，处理中");
   await expect(patternActionButton(page, "库存充足图纸", "导出")).toHaveAttribute("aria-label", "库存充足图纸 导出，处理中");
+  await expect(page.getByLabel("正在处理：保存识别结果")).toBeVisible();
   await expect(operationNotice(page)).toContainText("库存充足图纸 重新识别成功");
   await expect(operationNotice(page)).toContainText("识别方式：色号栏");
   await expect(operationNotice(page)).toContainText("识别到 5 种颜色、32 个图纸用量。");
@@ -3737,6 +3745,7 @@ test("pattern recognition can be rerun without deleting the pattern", async ({ p
   await rerunRecognitionButton.click({ force: true });
   await expect(operationNotice(page)).not.toContainText("重新识别成功");
   await page.evaluate(() => window.localStorage.removeItem("bead-count/test-file-stage-delay-ms"));
+  await page.evaluate(() => window.localStorage.removeItem("bead-count/test-busy-stage-delay-ms"));
   await page.evaluate(() => window.localStorage.removeItem("bead-count/test-save-delay-ms"));
 
   await page.screenshot({
@@ -3757,6 +3766,7 @@ test("pattern recognition can be rerun without deleting the pattern", async ({ p
         "pattern re-recognition button recovers after save failure",
         "pattern re-recognition succeeds after save failure retry",
         "pattern re-recognition shows busy progress and an in-list recognition progress row",
+        "pattern re-recognition shows a save-recognition-result busy phase before completion",
         "pattern re-recognition start notice explains background recognition, account scope, and no inventory deduction",
         "recognizing pattern action buttons explain pending recognition",
         "pattern re-recognition completion notice summarizes recognized color count",
@@ -3794,6 +3804,7 @@ test("failed pattern recognition can recover through re-recognition", async ({ p
   await expect(page.getByLabel("当前图纸筛选摘要")).toContainText("当前筛选：识别异常 · 1 张 · 总用量 0 个");
 
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-file-stage-delay-ms", "450"));
+  await page.evaluate(() => window.localStorage.setItem("bead-count/test-busy-stage-delay-ms", "450"));
   await patternActionButton(page, "待恢复失败图纸", "重新识别").click();
   await expect(page.getByLabel("正在处理：识别图纸")).toBeVisible();
   await expect(page.getByLabel("待恢复失败图纸 正在识别色号用量")).toBeVisible();
@@ -3804,6 +3815,7 @@ test("failed pattern recognition can recover through re-recognition", async ({ p
   await expect(patternActionButton(page, "待恢复失败图纸", "明细")).toContainText("待识别");
   await expect(patternActionButton(page, "待恢复失败图纸", "扣减")).toHaveAttribute("aria-label", "待恢复失败图纸 扣减，处理中");
   await expect(patternActionButton(page, "待恢复失败图纸", "扣减")).toContainText("待识别");
+  await expect(page.getByLabel("正在处理：保存识别结果")).toBeVisible();
   await expect(operationNotice(page)).toContainText("待恢复失败图纸 重新识别成功");
   await expect(operationNotice(page)).toContainText("识别方式：色号栏");
   await expect(operationNotice(page)).toContainText("识别到 5 种颜色、32 个图纸用量。");
@@ -3830,6 +3842,7 @@ test("failed pattern recognition can recover through re-recognition", async ({ p
   await expect(page.getByText("待恢复失败图纸 重新识别成功。已优先读取图纸色号用量栏；未使用豆子颜色估算。")).toBeVisible();
   await page.getByLabel("关闭图纸明细").click();
   await page.evaluate(() => window.localStorage.removeItem("bead-count/test-file-stage-delay-ms"));
+  await page.evaluate(() => window.localStorage.removeItem("bead-count/test-busy-stage-delay-ms"));
 
   await page.screenshot({
     path: path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-failed-pattern-rerun.png`),
@@ -3847,6 +3860,7 @@ test("failed pattern recognition can recover through re-recognition", async ({ p
         "failed pattern keeps detail and deduct disabled before recovery",
         "failed pattern exposes a re-recognition recovery action",
         "failed pattern re-recognition shows busy progress and an in-list recognition progress row",
+        "failed pattern re-recognition shows a save-recognition-result busy phase before completion",
         "failed pattern re-recognition start notice explains account-scoped background recognition",
         "failed pattern recovery completion notice shows recognition method",
         "failed pattern recovery completion notice summarizes recognized color and bead totals",
@@ -4162,6 +4176,7 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByLabel("应用批量库存")).toContainText("批量应用");
   await expect(getBatchResetButton(page)).toContainText("重置");
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-file-stage-delay-ms", "450"));
+  await page.evaluate(() => window.localStorage.setItem("bead-count/test-busy-stage-delay-ms", "450"));
 
   const excelChooserPromise = page.waitForEvent("filechooser");
   await excelImportButton.click();
@@ -4366,6 +4381,7 @@ test("busy states disable long-action controls before file selection completes",
   await expect(operationNotice(page)).toContainText("图纸识别已开始");
   await expect(operationNotice(page)).toContainText("Busy 图纸 已开始后台识别");
   await expect(operationNotice(page)).toContainText("识别只统计 主账号 的图纸用量，不会扣减库存；完成或失败都会提示。");
+  await expect(page.getByRole("button", { name: "选择图纸图片并识别，保存中" })).toBeVisible();
   await expect(operationNotice(page)).toContainText("Busy 图纸 识别成功");
   await expect(page.getByText("识别成功 · 色号栏 · 5 色 · 未扣减")).toBeVisible();
   await page.getByRole("textbox", { name: "图纸名称" }).fill("取消图纸");
@@ -4381,6 +4397,7 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByText("取消图纸")).toHaveCount(0);
   await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforePatternCancel);
   await page.evaluate(() => window.localStorage.removeItem("bead-count/test-file-stage-delay-ms"));
+  await page.evaluate(() => window.localStorage.removeItem("bead-count/test-busy-stage-delay-ms"));
 
   writeFileSync(
     path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-busy-interactions-report.json`),
@@ -4456,7 +4473,7 @@ test("busy states disable long-action controls before file selection completes",
         "pattern name clear button is disabled while image selection is pending",
         "pattern search clear button is disabled while image selection is pending",
         "pattern import button is disabled while the file picker is pending",
-        "pattern import button explains selection, preparation, and recognition busy phases",
+        "pattern import button explains selection, preparation, recognition, and save-result busy phases",
         "pattern import button is disabled during image preparation",
         "pattern import busy state is checked through the explicit image-recognition action label",
         "pattern import shows recognition busy live region after fixture selection",
@@ -4484,7 +4501,7 @@ test("busy states disable long-action controls before file selection completes",
         "Excel import shows parsing and save busy phases after fixture selection",
         "backup import shows parsing sanitize restore and save busy phases after fixture selection",
         "backup import restore phase exposes restored pattern count progress",
-        "pattern import shows preparation and recognition busy phases after fixture selection",
+        "pattern import shows preparation recognition and save-result busy phases after fixture selection",
       ],
       dialogMessages,
     }, null, 2)}\n`,
