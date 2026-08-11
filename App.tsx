@@ -2966,7 +2966,7 @@ function AppContent() {
     ? `会把 ${selectedPatternDetail.shortageCount} 色图纸缺口填入批量输入，共缺 ${selectedPatternDetail.missingTotal} 个；仅更新批量输入，库存数量未改变；批量应用后当前账号库存 ${selectedPatternDetail.afterRefillTotal} 个。`
     : unavailableBatchInputAccessibilityHint;
   const selectedPatternZoomAccessibilityLabel = isBusy ? `${selectedPatternZoomLabel}，处理中` : selectedPatternZoomLabel;
-  const selectedPatternZoomAccessibilityHint = '会打开全屏图纸，可双指缩放或拖动查看细节；不会修改图纸或库存。';
+  const selectedPatternZoomAccessibilityHint = busyPatternCardActionAccessibilityHint('会打开全屏图纸，可双指缩放或拖动查看细节；不会修改图纸或库存。');
   const selectedPatternCloseActionText = isBusy ? '处理中' : '关闭';
   const selectedPatternCloseAccessibilityLabel = isBusy ? '关闭图纸明细，处理中' : '关闭图纸明细';
   const selectedPatternCloseAccessibilityHint = busyDismissAccessibilityHint('只会关闭图纸明细并返回图纸列表，不会修改图纸或库存。');

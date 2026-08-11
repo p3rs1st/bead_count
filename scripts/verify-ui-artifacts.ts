@@ -2015,7 +2015,7 @@ const busyProtectedActionCoverage = [
       "const selectedPatternShortageFillAccessibilityLabel = isBusy ? `${selectedPatternShortageFillLabel}，生成中` : selectedPatternShortageFillLabel;",
       "const selectedPatternShortageFillAccessibilityHint = selectedPatternDetail?.shortageCount\n    ? `会把 ${selectedPatternDetail.shortageCount} 色图纸缺口填入批量输入，共缺 ${selectedPatternDetail.missingTotal} 个；仅更新批量输入，库存数量未改变；批量应用后当前账号库存 ${selectedPatternDetail.afterRefillTotal} 个。`\n    : unavailableBatchInputAccessibilityHint;",
       "const selectedPatternZoomAccessibilityLabel = isBusy ? `${selectedPatternZoomLabel}，处理中` : selectedPatternZoomLabel;",
-      "const selectedPatternZoomAccessibilityHint = '会打开全屏图纸，可双指缩放或拖动查看细节；不会修改图纸或库存。';",
+      "const selectedPatternZoomAccessibilityHint = busyPatternCardActionAccessibilityHint('会打开全屏图纸，可双指缩放或拖动查看细节；不会修改图纸或库存。');",
       "{selectedPatternCloseActionText}",
       "{selectedPatternShortageFillActionText}",
       "{selectedPatternZoomActionText}",

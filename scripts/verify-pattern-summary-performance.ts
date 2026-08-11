@@ -316,7 +316,7 @@ assertIncludes(appSource, "const selectedPatternShortageFillLabel = `${selectedP
 assertIncludes(appSource, "const selectedPatternZoomLabel = `${selectedPatternName} 打开全屏`;", "precomputed selected pattern detail header copy");
 assertIncludes(appSource, "const selectedPatternShortageFillAccessibilityLabel = isBusy ? `${selectedPatternShortageFillLabel}，生成中` : selectedPatternShortageFillLabel;", "precomputed selected pattern detail header copy");
 assertIncludes(appSource, "const selectedPatternZoomAccessibilityLabel = isBusy ? `${selectedPatternZoomLabel}，处理中` : selectedPatternZoomLabel;", "precomputed selected pattern detail header copy");
-assertIncludes(appSource, "const selectedPatternZoomAccessibilityHint = '会打开全屏图纸，可双指缩放或拖动查看细节；不会修改图纸或库存。';", "precomputed selected pattern detail header copy");
+assertIncludes(appSource, "const selectedPatternZoomAccessibilityHint = busyPatternCardActionAccessibilityHint('会打开全屏图纸，可双指缩放或拖动查看细节；不会修改图纸或库存。');", "precomputed selected pattern detail header copy");
 assertIncludes(appSource, "{patternDetailUsageText}", "selected pattern detail summary UI");
 assertIncludes(appSource, "{patternDetailStockStatusText}", "selected pattern detail summary UI");
 assertIncludes(appSource, "{patternDetailAfterRefillText}", "selected pattern detail summary UI");
