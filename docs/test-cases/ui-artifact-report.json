@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-11T07:01:00.819Z",
+  "generatedAt": "2026-08-11T07:25:06.059Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "ac0402e9cf050c8ceb5046b7dc3b204cd68841547a1bcb83a43431d6e1f1cc2a"
+      "sha256": "fcbeaf5b59f2f6a7f309e7603c4f31d8ffade89b1003e0906cd35f41062c4c34"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "0701942b7f7594cdb8d1f0d7c97f4028561a51c95446af283f3fc6333b2bab6a"
+      "sha256": "3dc3c87569ef1578e3796311dfd8a9db623a47c2310597d8ff3ae6c04fcef7a1"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "12b6cbab0d93fe36fafe190dafed7a2d3fe2fcbc2eac5e9553d6f65a1276340b"
+      "sha256": "766bc1a3298ba1cfe2ce05c911a05d5ac7922fa9e333eb05072e0941cdb45653"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -39,7 +39,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 32840,
+      "bytes": 33694,
       "width": 1280,
       "height": 900
     },
@@ -47,7 +47,7 @@
       "file": "docs/test-cases/ui/desktop-accounts.png",
       "project": "desktop",
       "view": "accounts",
-      "bytes": 35223,
+      "bytes": 36085,
       "width": 1280,
       "height": 900
     },
@@ -55,7 +55,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions.png",
       "project": "desktop",
       "view": "direct-actions",
-      "bytes": 35352,
+      "bytes": 35357,
       "width": 1280,
       "height": 900
     },
@@ -63,7 +63,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 37136,
+      "bytes": 36449,
       "width": 1280,
       "height": 900
     },
@@ -71,7 +71,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 34334,
+      "bytes": 34332,
       "width": 1280,
       "height": 900
     },
@@ -79,7 +79,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31922,
+      "bytes": 31938,
       "width": 1280,
       "height": 900
     },
@@ -87,7 +87,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 27285,
+      "bytes": 27280,
       "width": 1280,
       "height": 900
     },
@@ -95,7 +95,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-rerun.png",
       "project": "desktop",
       "view": "pattern-rerun",
-      "bytes": 38162,
+      "bytes": 38157,
       "width": 1280,
       "height": 900
     },
@@ -103,7 +103,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 126925,
+      "bytes": 123194,
       "width": 1280,
       "height": 900
     },
@@ -111,7 +111,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 26744,
+      "bytes": 26739,
       "width": 1280,
       "height": 900
     },
@@ -119,7 +119,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 67232,
+      "bytes": 70296,
       "width": 1081,
       "height": 1999
     },
@@ -143,7 +143,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 84564,
+      "bytes": 84973,
       "width": 1081,
       "height": 1999
     },
@@ -311,7 +311,7 @@
       "file": "docs/test-cases/ui/desktop-busy-interactions-report.json",
       "project": "desktop",
       "kind": "busy-interactions-report",
-      "checkedCount": 96,
+      "checkedCount": 98,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -461,7 +461,7 @@
       "file": "docs/test-cases/ui/mobile-busy-interactions-report.json",
       "project": "mobile",
       "kind": "busy-interactions-report",
-      "checkedCount": 96,
+      "checkedCount": 98,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -1275,6 +1275,7 @@
           "batch reset button is disabled while a file action is pending",
           "inventory filters are disabled while a file action is pending",
           "inventory shortage filter button is disabled while a file action is pending",
+          "busy inventory filters keep their label and count context",
           "busy inventory filters do not change the active inventory list",
           "bottom tabs are disabled while a long action is pending",
           "pattern tab is disabled while a long action is pending",
@@ -1311,6 +1312,7 @@
           "pattern filters are disabled while image selection is pending",
           "filtered pattern shortage fill button is disabled while image selection is pending",
           "pattern anomaly filter button is disabled while image selection is pending",
+          "busy pattern filters keep their label and count context",
           "busy pattern anomaly filter does not change the active pattern list",
           "busy pattern filters do not change the active pattern list",
           "notice dismissal is disabled while a long action is pending",

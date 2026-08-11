@@ -2305,7 +2305,7 @@ function AppContent() {
   const collapseInventoryText = `收起到 ${inventoryListInitialVisibleCount} 色`;
   const showMoreInventoryActionText = isBusy ? '处理中' : showMoreInventoryText;
   const collapseInventoryActionText = isBusy ? '处理中' : collapseInventoryText;
-  const inventoryFilterActionText = (label: string, count: number) => isBusy ? '处理中' : `${label} ${count}`;
+  const inventoryFilterActionText = (label: string, count: number) => `${label} ${count}`;
   const hasCustomInventoryListView = inventoryFilter !== 'all' || hasInventorySearch;
   const isInventoryListViewResetDisabled = !hasCustomInventoryListView || isBusy;
   const inventoryListViewResetActionText = hasCustomInventoryListView ? isBusy ? '处理中' : '恢复全部' : '已全部';
@@ -2528,7 +2528,7 @@ function AppContent() {
   const collapsePatternsText = `收起到 ${patternListInitialVisibleCount} 张`;
   const showMorePatternsActionText = isBusy ? '处理中' : showMorePatternsText;
   const collapsePatternsActionText = isBusy ? '处理中' : collapsePatternsText;
-  const patternFilterActionText = (label: string, count: number) => isBusy ? '处理中' : `${label} ${count}`;
+  const patternFilterActionText = (label: string, count: number) => `${label} ${count}`;
   const hasCustomPatternListView = patternFilter !== 'all' || hasPatternSearch;
   const isPatternListViewResetDisabled = !hasCustomPatternListView || isBusy;
   const patternListViewResetActionText = hasCustomPatternListView ? isBusy ? '处理中' : '恢复全部' : '已全部';

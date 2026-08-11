@@ -4209,7 +4209,8 @@ test("busy states disable long-action controls before file selection completes",
   await expect(getBatchResetButton(page)).toHaveAttribute("aria-label", "重置批量输入，处理中");
   await expect(getBatchResetButton(page)).toContainText("处理中");
   await expect(page.getByRole("button", { name: "显示缺货颜色" })).toHaveAttribute("aria-disabled", "true");
-  await expect(page.getByRole("button", { name: "显示缺货颜色" })).toContainText("处理中");
+  await expect(page.getByRole("button", { name: "显示全部库存" })).toContainText("全部 4");
+  await expect(page.getByRole("button", { name: "显示缺货颜色" })).toContainText("缺货 0");
   await page.getByRole("button", { name: "显示缺货颜色" }).click({ force: true });
   await expect(page.getByText("当前筛选下没有库存。")).toHaveCount(0);
   await expect(page.getByRole("button", { name: /切换到图纸页/ })).toHaveAttribute("aria-disabled", "true");
@@ -4335,7 +4336,8 @@ test("busy states disable long-action controls before file selection completes",
   await expect(busyFilteredPatternShortageFillButton).toHaveAttribute("aria-label", "填入当前筛选图纸合并缺口到批量输入，处理中");
   await expect(busyFilteredPatternShortageFillButton).toContainText("处理中");
   await expect(page.getByRole("button", { name: "显示识别异常图纸" })).toHaveAttribute("aria-disabled", "true");
-  await expect(page.getByRole("button", { name: "显示识别异常图纸" })).toContainText("处理中");
+  await expect(page.getByRole("button", { name: "显示全部图纸" })).toContainText("全部 2");
+  await expect(page.getByRole("button", { name: "显示识别异常图纸" })).toContainText("识别异常 0");
   await page.getByRole("button", { name: "显示识别异常图纸" }).click({ force: true });
   await expect(page.getByLabel("图纸空结果提示")).toHaveCount(0);
   await (await patternChooserPromise).setFiles(GENERATED_LEGEND_PATTERN_PATH);
@@ -4413,6 +4415,7 @@ test("busy states disable long-action controls before file selection completes",
         "batch reset button is disabled while a file action is pending",
         "inventory filters are disabled while a file action is pending",
         "inventory shortage filter button is disabled while a file action is pending",
+        "busy inventory filters keep their label and count context",
         "busy inventory filters do not change the active inventory list",
         "bottom tabs are disabled while a long action is pending",
         "pattern tab is disabled while a long action is pending",
@@ -4449,6 +4452,7 @@ test("busy states disable long-action controls before file selection completes",
         "pattern filters are disabled while image selection is pending",
         "filtered pattern shortage fill button is disabled while image selection is pending",
         "pattern anomaly filter button is disabled while image selection is pending",
+        "busy pattern filters keep their label and count context",
         "busy pattern anomaly filter does not change the active pattern list",
         "busy pattern filters do not change the active pattern list",
         "notice dismissal is disabled while a long action is pending",
