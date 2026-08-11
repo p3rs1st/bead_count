@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-11T07:25:06.059Z",
+  "generatedAt": "2026-08-11T07:48:27.137Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "fcbeaf5b59f2f6a7f309e7603c4f31d8ffade89b1003e0906cd35f41062c4c34"
+      "sha256": "b726ca0fcde8aaa4819bfeee05a5ca82354c4b8f7a4104c20485279824c67c2f"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "3dc3c87569ef1578e3796311dfd8a9db623a47c2310597d8ff3ae6c04fcef7a1"
+      "sha256": "00eb7bbcb4ec1714a6723c240b737054a5a00bc768660065308eb4c1a228568e"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "766bc1a3298ba1cfe2ce05c911a05d5ac7922fa9e333eb05072e0941cdb45653"
+      "sha256": "235950fafe66a3433ddbb1d882a3583dd6eddbe87076734902ab5aeca83b2a8e"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -1401,7 +1401,7 @@
       },
       {
         "id": "windowed-list-busy-action-labels",
-        "requirement": "windowed inventory, pattern, pattern-detail, and account list controls replace static paging text with visible busy text while global actions are running and show notices after display-only expand/collapse actions",
+        "requirement": "windowed inventory, pattern, pattern-detail, and account list controls keep visible paging range text while global actions are running and show notices after display-only expand/collapse actions",
         "sourceCheckCount": 63
       },
       {

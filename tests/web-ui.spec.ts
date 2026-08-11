@@ -53,24 +53,24 @@ const WEB_INCOMPLETE_BACKUP_PATH = path.join(UI_ARTIFACT_DIR, "web-incomplete-ba
 const WEB_INVALID_PATTERN_PATH = path.join(UI_ARTIFACT_DIR, "invalid-pattern.txt");
 const WINDOWED_LIST_CHECKED_ITEMS = [
   "inventory window shows initial mounted count and hidden color summary",
-  "inventory show-more control exposes busy text and processing aria label",
+  "inventory show-more control keeps range text and processing aria label",
   "inventory show-more expands hidden rows without changing inventory",
-  "inventory collapse control exposes busy text and processing aria label",
+  "inventory collapse control keeps range text and processing aria label",
   "inventory collapse hides extra rows without changing inventory",
   "pattern list window shows initial mounted count and hidden pattern summary",
-  "pattern list show-more control exposes busy text and processing aria label",
+  "pattern list show-more control keeps range text and processing aria label",
   "pattern list show-more expands hidden rows without changing patterns or inventory",
   "pattern detail window shows initial mounted count and hidden color summary",
-  "pattern detail show-more control exposes busy text and processing aria label",
+  "pattern detail show-more control keeps range text and processing aria label",
   "pattern detail show-more expands hidden rows without changing patterns or inventory",
-  "pattern detail collapse control exposes busy text and processing aria label",
+  "pattern detail collapse control keeps range text and processing aria label",
   "pattern detail collapse hides extra rows without changing patterns or inventory",
-  "pattern list collapse control exposes busy text and processing aria label",
+  "pattern list collapse control keeps range text and processing aria label",
   "pattern list collapse hides extra rows without changing patterns or inventory",
   "account list window shows initial mounted count and hidden account summary",
-  "account show-more control exposes busy text and processing aria label",
+  "account show-more control keeps range text and processing aria label",
   "account show-more expands hidden rows without switching accounts",
-  "account collapse control exposes busy text and processing aria label",
+  "account collapse control keeps range text and processing aria label",
   "account collapse hides extra rows without switching accounts",
 ] as const;
 const TEST_PATTERN_IMAGE_URI = `data:image/jpeg;base64,${readFileSync(
@@ -1431,7 +1431,7 @@ test("long inventory and pattern lists render in expandable windows", async ({ p
   await expect(page.getByLabel("正在处理：选择 Excel")).toBeVisible();
   await expect(showMoreInventoryButton).toHaveAttribute("aria-disabled", "true");
   await expect(showMoreInventoryButton).toHaveAttribute("aria-label", "显示更多库存，剩余 12 色，处理中");
-  await expect(showMoreInventoryButton).toContainText("处理中");
+  await expect(showMoreInventoryButton).toContainText("显示更多 12 色");
   await (await excelChooserForInventoryShowMorePromise).setFiles([]);
   await expect(page.getByLabel("正在处理：选择 Excel")).toHaveCount(0);
   await expect(showMoreInventoryButton).toHaveAttribute("aria-label", "显示更多库存，剩余 12 色");
@@ -1448,7 +1448,7 @@ test("long inventory and pattern lists render in expandable windows", async ({ p
   await expect(page.getByLabel("正在处理：选择 Excel")).toBeVisible();
   await expect(collapseInventoryButton).toHaveAttribute("aria-disabled", "true");
   await expect(collapseInventoryButton).toHaveAttribute("aria-label", "收起库存列表，当前显示 60 色，收起到 48 色，处理中");
-  await expect(collapseInventoryButton).toContainText("处理中");
+  await expect(collapseInventoryButton).toContainText("收起到 48 色");
   await (await excelChooserForInventoryCollapsePromise).setFiles([]);
   await expect(page.getByLabel("正在处理：选择 Excel")).toHaveCount(0);
   await expect(collapseInventoryButton).toHaveAttribute("aria-label", "收起库存列表，当前显示 60 色，收起到 48 色");
@@ -1474,7 +1474,7 @@ test("long inventory and pattern lists render in expandable windows", async ({ p
   await expect(page.getByLabel("正在处理：选择图纸")).toBeVisible();
   await expect(showMorePatternsButton).toHaveAttribute("aria-disabled", "true");
   await expect(showMorePatternsButton).toHaveAttribute("aria-label", "显示更多图纸，剩余 3 张，处理中");
-  await expect(showMorePatternsButton).toContainText("处理中");
+  await expect(showMorePatternsButton).toContainText("显示更多 3 张");
   await (await patternChooserForShowMorePromise).setFiles([]);
   await expect(page.getByLabel("正在处理：选择图纸")).toHaveCount(0);
   await expect(showMorePatternsButton).toHaveAttribute("aria-label", "显示更多图纸，剩余 3 张");
@@ -1501,7 +1501,7 @@ test("long inventory and pattern lists render in expandable windows", async ({ p
   await expect(page.getByLabel("正在处理：保存图纸")).toBeVisible();
   await expect(showMorePatternDetailButton).toHaveAttribute("aria-disabled", "true");
   await expect(showMorePatternDetailButton).toHaveAttribute("aria-label", "显示更多图纸明细，剩余 6 色，处理中");
-  await expect(showMorePatternDetailButton).toContainText("处理中");
+  await expect(showMorePatternDetailButton).toContainText("显示更多 6 色");
   await expect(operationNotice(page)).toContainText("已扣减");
   await page.evaluate(() => window.localStorage.removeItem("bead-count/test-save-delay-ms"));
   await expect(page.getByLabel("图纸明细对话框")).toHaveCount(0);
@@ -1537,7 +1537,7 @@ test("long inventory and pattern lists render in expandable windows", async ({ p
   await expect(page.getByLabel("正在处理：保存图纸")).toBeVisible();
   await expect(collapsePatternDetailButton).toHaveAttribute("aria-disabled", "true");
   await expect(collapsePatternDetailButton).toHaveAttribute("aria-label", "收起图纸明细，当前显示 30 色，收起到 24 色，处理中");
-  await expect(collapsePatternDetailButton).toContainText("处理中");
+  await expect(collapsePatternDetailButton).toContainText("收起到 24 色");
   await expect(operationNotice(page)).toContainText("已扣减");
   await page.evaluate(() => window.localStorage.removeItem("bead-count/test-save-delay-ms"));
   await expect(page.getByLabel("图纸明细对话框")).toHaveCount(0);
@@ -1548,7 +1548,7 @@ test("long inventory and pattern lists render in expandable windows", async ({ p
   await expect(page.getByLabel("正在处理：选择图纸")).toBeVisible();
   await expect(collapsePatternsButton).toHaveAttribute("aria-disabled", "true");
   await expect(collapsePatternsButton).toHaveAttribute("aria-label", "收起图纸列表，当前显示 13 张，收起到 10 张，处理中");
-  await expect(collapsePatternsButton).toContainText("处理中");
+  await expect(collapsePatternsButton).toContainText("收起到 10 张");
   await (await patternChooserForCollapsePromise).setFiles([]);
   await expect(page.getByLabel("正在处理：选择图纸")).toHaveCount(0);
   await expect(collapsePatternsButton).toHaveAttribute("aria-label", "收起图纸列表，当前显示 13 张，收起到 10 张");
@@ -1575,7 +1575,7 @@ test("long inventory and pattern lists render in expandable windows", async ({ p
   const showMoreAccountsButton = page.getByRole("button", { name: "显示更多账号，剩余 3 个" });
   await expect(showMoreAccountsButton).toHaveAttribute("aria-disabled", "true");
   await expect(showMoreAccountsButton).toHaveAttribute("aria-label", "显示更多账号，剩余 3 个，处理中");
-  await expect(showMoreAccountsButton).toContainText("处理中");
+  await expect(showMoreAccountsButton).toContainText("显示更多 3 个");
   await expect(operationNotice(page)).toContainText("账号已创建");
   await page.evaluate(() => window.localStorage.removeItem("bead-count/test-save-delay-ms"));
   await page.getByText("账号", { exact: true }).click();
@@ -1598,7 +1598,7 @@ test("long inventory and pattern lists render in expandable windows", async ({ p
   const collapseAccountsButton = page.getByRole("button", { name: "收起账号列表，当前显示 15 个，收起到 12 个" });
   await expect(collapseAccountsButton).toHaveAttribute("aria-disabled", "true");
   await expect(collapseAccountsButton).toHaveAttribute("aria-label", "收起账号列表，当前显示 15 个，收起到 12 个，处理中");
-  await expect(collapseAccountsButton).toContainText("处理中");
+  await expect(collapseAccountsButton).toContainText("收起到 12 个");
   await expect(operationNotice(page)).toContainText("账号已重命名");
   await page.evaluate(() => window.localStorage.removeItem("bead-count/test-save-delay-ms"));
   await expect(accountDisplayControls).toContainText("已显示 15 / 15 个账号");

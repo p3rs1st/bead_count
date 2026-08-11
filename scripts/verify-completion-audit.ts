@@ -3956,7 +3956,7 @@ const expectedAccessibilityStateEvidence = [
   },
   {
     id: "windowed-list-busy-action-labels",
-    requirement: "windowed inventory, pattern, pattern-detail, and account list controls replace static paging text with visible busy text while global actions are running and show notices after display-only expand/collapse actions",
+    requirement: "windowed inventory, pattern, pattern-detail, and account list controls keep visible paging range text while global actions are running and show notices after display-only expand/collapse actions",
     sourceCheckCount: 63,
   },
   {

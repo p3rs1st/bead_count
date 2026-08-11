@@ -2303,8 +2303,8 @@ function AppContent() {
   );
   const showMoreInventoryText = `显示更多 ${Math.min(inventoryListVisibleBatchSize, hiddenFilteredInventoryCount)} 色`;
   const collapseInventoryText = `收起到 ${inventoryListInitialVisibleCount} 色`;
-  const showMoreInventoryActionText = isBusy ? '处理中' : showMoreInventoryText;
-  const collapseInventoryActionText = isBusy ? '处理中' : collapseInventoryText;
+  const showMoreInventoryActionText = showMoreInventoryText;
+  const collapseInventoryActionText = collapseInventoryText;
   const inventoryFilterActionText = (label: string, count: number) => `${label} ${count}`;
   const hasCustomInventoryListView = inventoryFilter !== 'all' || hasInventorySearch;
   const isInventoryListViewResetDisabled = !hasCustomInventoryListView || isBusy;
@@ -2526,8 +2526,8 @@ function AppContent() {
   );
   const showMorePatternsText = `显示更多 ${Math.min(patternListVisibleBatchSize, hiddenFilteredPatternCount)} 张`;
   const collapsePatternsText = `收起到 ${patternListInitialVisibleCount} 张`;
-  const showMorePatternsActionText = isBusy ? '处理中' : showMorePatternsText;
-  const collapsePatternsActionText = isBusy ? '处理中' : collapsePatternsText;
+  const showMorePatternsActionText = showMorePatternsText;
+  const collapsePatternsActionText = collapsePatternsText;
   const patternFilterActionText = (label: string, count: number) => `${label} ${count}`;
   const hasCustomPatternListView = patternFilter !== 'all' || hasPatternSearch;
   const isPatternListViewResetDisabled = !hasCustomPatternListView || isBusy;
@@ -2912,8 +2912,8 @@ function AppContent() {
     : '';
   const showMorePatternDetailText = `显示更多 ${Math.min(patternDetailVisibleBatchSize, hiddenSelectedPatternRowCount)} 色`;
   const collapsePatternDetailText = `收起到 ${patternDetailInitialVisibleCount} 色`;
-  const showMorePatternDetailActionText = isBusy ? '处理中' : showMorePatternDetailText;
-  const collapsePatternDetailActionText = isBusy ? '处理中' : collapsePatternDetailText;
+  const showMorePatternDetailActionText = showMorePatternDetailText;
+  const collapsePatternDetailActionText = collapsePatternDetailText;
   const showMorePatternDetailAccessibilityLabel = `显示更多图纸明细，剩余 ${hiddenSelectedPatternRowCount} 色`;
   const collapsePatternDetailAccessibilityLabel = `收起图纸明细，当前显示 ${visibleSelectedPatternRows.length} 色，收起到 ${patternDetailInitialVisibleCount} 色`;
   const showMorePatternDetailAccessibilityHint = busyListRangeAccessibilityHint('只展开当前图纸明细显示范围，不会修改图纸或库存。', '图纸明细');
@@ -3323,8 +3323,8 @@ function AppContent() {
   );
   const showMoreAccountsText = `显示更多 ${Math.min(accountListVisibleBatchSize, hiddenFilteredAccountCount)} 个`;
   const collapseAccountsText = `收起到 ${accountListInitialVisibleCount} 个`;
-  const showMoreAccountsActionText = isBusy ? '处理中' : showMoreAccountsText;
-  const collapseAccountsActionText = isBusy ? '处理中' : collapseAccountsText;
+  const showMoreAccountsActionText = showMoreAccountsText;
+  const collapseAccountsActionText = collapseAccountsText;
   const showMoreAccountsAccessibilityLabel = `显示更多账号，剩余 ${hiddenFilteredAccountCount} 个`;
   const collapseAccountsAccessibilityLabel = `收起账号列表，当前显示 ${visibleAccounts.length} 个，收起到 ${accountListInitialVisibleCount} 个`;
   const showMoreAccountsAccessibilityHint = busyListRangeAccessibilityHint('只展开当前账号列表显示范围，不会切换、重命名或删除账号。', '账号列表');

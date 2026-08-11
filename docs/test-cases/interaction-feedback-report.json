@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-11T07:13:40.238Z",
+  "generatedAt": "2026-08-11T07:48:27.081Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "655c12abead275f551e407f838b5a61039cb6e6dfdaf4f21d29896e7143735d3"
+      "sha256": "406e80dcf4cbe14bd08e1b830a6edef4d6116abc09caa1dae72fff84a9161a21"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "3dc3c87569ef1578e3796311dfd8a9db623a47c2310597d8ff3ae6c04fcef7a1"
+      "sha256": "00eb7bbcb4ec1714a6723c240b737054a5a00bc768660065308eb4c1a228568e"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,7 +24,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "766bc1a3298ba1cfe2ce05c911a05d5ac7922fa9e333eb05072e0941cdb45653"
+      "sha256": "235950fafe66a3433ddbb1d882a3583dd6eddbe87076734902ab5aeca83b2a8e"
     }
   ],
   "summary": {
@@ -86,7 +86,7 @@
     },
     {
       "id": "windowed-list-busy-label-feedback",
-      "requirement": "Windowed list paging controls show visible busy text while unrelated long-running actions temporarily disable them, and show a notice after display-only expand/collapse actions complete.",
+      "requirement": "Windowed list paging controls keep visible range text while unrelated long-running actions temporarily disable them, and show a notice after display-only expand/collapse actions complete.",
       "sourceCheckCount": 94,
       "reportEvidence": [
         {
@@ -96,24 +96,24 @@
           ],
           "checkedItems": [
             "inventory window shows initial mounted count and hidden color summary",
-            "inventory show-more control exposes busy text and processing aria label",
+            "inventory show-more control keeps range text and processing aria label",
             "inventory show-more expands hidden rows without changing inventory",
-            "inventory collapse control exposes busy text and processing aria label",
+            "inventory collapse control keeps range text and processing aria label",
             "inventory collapse hides extra rows without changing inventory",
             "pattern list window shows initial mounted count and hidden pattern summary",
-            "pattern list show-more control exposes busy text and processing aria label",
+            "pattern list show-more control keeps range text and processing aria label",
             "pattern list show-more expands hidden rows without changing patterns or inventory",
             "pattern detail window shows initial mounted count and hidden color summary",
-            "pattern detail show-more control exposes busy text and processing aria label",
+            "pattern detail show-more control keeps range text and processing aria label",
             "pattern detail show-more expands hidden rows without changing patterns or inventory",
-            "pattern detail collapse control exposes busy text and processing aria label",
+            "pattern detail collapse control keeps range text and processing aria label",
             "pattern detail collapse hides extra rows without changing patterns or inventory",
-            "pattern list collapse control exposes busy text and processing aria label",
+            "pattern list collapse control keeps range text and processing aria label",
             "pattern list collapse hides extra rows without changing patterns or inventory",
             "account list window shows initial mounted count and hidden account summary",
-            "account show-more control exposes busy text and processing aria label",
+            "account show-more control keeps range text and processing aria label",
             "account show-more expands hidden rows without switching accounts",
-            "account collapse control exposes busy text and processing aria label",
+            "account collapse control keeps range text and processing aria label",
             "account collapse hides extra rows without switching accounts"
           ],
           "reportCount": 2

@@ -297,8 +297,8 @@ assertExcludes(appSource, "const canResetInventoryListView = inventoryFilter !==
 assertExcludes(appSource, "const isInventoryListViewResetDisabled = !canResetInventoryListView || isBusy;", "raw inventory window reset state");
 assertIncludes(appSource, "const showMoreInventoryText = `显示更多 ${Math.min(inventoryListVisibleBatchSize, hiddenFilteredInventoryCount)} 色`;", "inventory window show-more label");
 assertIncludes(appSource, "const collapseInventoryText = `收起到 ${inventoryListInitialVisibleCount} 色`;", "inventory window collapse label");
-assertIncludes(appSource, "const showMoreInventoryActionText = isBusy ? '处理中' : showMoreInventoryText;", "inventory window busy action labels");
-assertIncludes(appSource, "const collapseInventoryActionText = isBusy ? '处理中' : collapseInventoryText;", "inventory window busy action labels");
+assertIncludes(appSource, "const showMoreInventoryActionText = showMoreInventoryText;", "inventory window keeps range action labels");
+assertIncludes(appSource, "const collapseInventoryActionText = collapseInventoryText;", "inventory window keeps range action labels");
 assertIncludes(appSource, "const collapseInventoryAccessibilityLabel = `收起库存列表，当前显示 ${visibleInventory.length} 色，收起到 ${inventoryListInitialVisibleCount} 色`;", "inventory window collapse accessibility label");
 assertIncludes(appSource, "const showMoreInventoryAccessibilityHint = busyListRangeAccessibilityHint('只展开当前库存列表显示范围，不会修改库存数量。', '库存列表');", "inventory window accessibility hints");
 assertIncludes(appSource, "const collapseInventoryAccessibilityHint = busyListRangeAccessibilityHint('只收起当前库存列表显示范围，不会修改库存数量。', '库存列表');", "inventory window accessibility hints");
