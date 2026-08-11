@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-11T14:11:36.495Z",
+  "generatedAt": "2026-08-11T14:37:30.592Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-readiness.ts",
@@ -777,7 +777,7 @@
       {
         "id": "native-pattern-generated-grid",
         "category": "native-pattern-import",
-        "readyForResultEntry": "missing_evidence_files",
+        "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
         "currentFingerprint": "efbad01b0e0e05087df62c0153da52dc415b163fc3de2858f2ee672017eae568",
         "staleEvidenceCount": 3,
         "currentEvidenceCount": 0,
@@ -789,7 +789,7 @@
         "nextCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
         "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
         "candidateCheckStatus": "blocked_missing_evidence_files",
-        "candidateBlockedWhileCaseReports": "missing_evidence_files",
+        "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
         "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-pattern-generated-grid until every listed capture artifact exists and manual observations for docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt are complete."
       },
       {
