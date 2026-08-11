@@ -3786,7 +3786,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存账号", "整理账号", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "创建并切换",
     completionFeedback: "账号已创建",
-    sourceCheckCount: 200,
+    sourceCheckCount: 201,
   },
 ];
 const expectedBusyInteractionReportEvidence = [
@@ -3975,12 +3975,12 @@ const expectedAccessibilityStateEvidence = [
   {
     id: "inventory-filter-labels",
     requirement: "inventory filter controls expose natural action labels without repeated wording",
-    sourceCheckCount: 24,
+    sourceCheckCount: 25,
   },
   {
     id: "pattern-filter-labels",
     requirement: "pattern filter controls expose natural action labels without repeated wording",
-    sourceCheckCount: 26,
+    sourceCheckCount: 27,
   },
   {
     id: "query-result-live-region",
@@ -4711,7 +4711,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "inventory-feedback",
-    sourceCheckCount: 218,
+    sourceCheckCount: 219,
     reportEvidenceCount: 2,
     reportCount: 4,
     checkedItemCount: 61,
@@ -4725,7 +4725,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "pattern-import-feedback",
-    sourceCheckCount: 61,
+    sourceCheckCount: 62,
     reportEvidenceCount: 3,
     reportCount: 6,
     checkedItemCount: 38,
@@ -4739,7 +4739,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "export-and-pattern-action-feedback",
-    sourceCheckCount: 365,
+    sourceCheckCount: 366,
     reportEvidenceCount: 4,
     reportCount: 8,
     checkedItemCount: 152,

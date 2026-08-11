@@ -2307,9 +2307,12 @@ function AppContent() {
   const isInventoryListViewResetDisabled = !hasCustomInventoryListView || isBusy;
   const inventoryListViewResetActionText = hasCustomInventoryListView ? isBusy ? '处理中' : '恢复全部' : '已全部';
   const inventoryListViewResetAccessibilityLabel = hasCustomInventoryListView ? isBusy ? '恢复全部库存筛选和搜索，处理中' : '恢复全部库存筛选和搜索' : '库存已显示全部筛选和搜索';
-  const inventoryListViewResetAccessibilityHint = hasCustomInventoryListView
+  const inventoryListViewResetBaseAccessibilityHint = hasCustomInventoryListView
     ? `会清空库存搜索并切回全部筛选，恢复后显示 ${activeData.inventory.length} 色库存；不会修改库存数量。`
     : `当前已显示全部库存，共 ${activeData.inventory.length} 色；不会修改库存数量。`;
+  const inventoryListViewResetAccessibilityHint = hasCustomInventoryListView
+    ? busyClearAccessibilityHint(inventoryListViewResetBaseAccessibilityHint, '库存筛选和搜索')
+    : inventoryListViewResetBaseAccessibilityHint;
   const inventoryCellStatusText = isBusy ? '处理中' : '';
   const showMoreInventoryAccessibilityLabel = `显示更多库存，剩余 ${hiddenFilteredInventoryCount} 色`;
   const collapseInventoryAccessibilityLabel = `收起库存列表，当前显示 ${visibleInventory.length} 色，收起到 ${inventoryListInitialVisibleCount} 色`;
@@ -2527,9 +2530,12 @@ function AppContent() {
   const isPatternListViewResetDisabled = !hasCustomPatternListView || isBusy;
   const patternListViewResetActionText = hasCustomPatternListView ? isBusy ? '处理中' : '恢复全部' : '已全部';
   const patternListViewResetAccessibilityLabel = hasCustomPatternListView ? isBusy ? '恢复全部图纸筛选和搜索，处理中' : '恢复全部图纸筛选和搜索' : '图纸已显示全部筛选和搜索';
-  const patternListViewResetAccessibilityHint = hasCustomPatternListView
+  const patternListViewResetBaseAccessibilityHint = hasCustomPatternListView
     ? `会清空图纸搜索并切回全部筛选，恢复后显示 ${activeData.patterns.length} 张图纸；不会修改图纸或库存。`
     : `当前已显示全部图纸，共 ${activeData.patterns.length} 张；不会修改图纸或库存。`;
+  const patternListViewResetAccessibilityHint = hasCustomPatternListView
+    ? busyClearAccessibilityHint(patternListViewResetBaseAccessibilityHint, '图纸筛选和搜索')
+    : patternListViewResetBaseAccessibilityHint;
   const showMorePatternsAccessibilityLabel = `显示更多图纸，剩余 ${hiddenFilteredPatternCount} 张`;
   const collapsePatternsAccessibilityLabel = `收起图纸列表，当前显示 ${visiblePatterns.length} 张，收起到 ${patternListInitialVisibleCount} 张`;
   const showMorePatternsAccessibilityHint = busyListRangeAccessibilityHint('只展开当前图纸列表显示范围，不会修改图纸或库存。', '图纸列表');
@@ -3110,9 +3116,12 @@ function AppContent() {
   const accountSearchScopeHintText = '可按账号名称、库存 MARD/COCO 色号或图纸名称搜索，只筛选列表，不会切换或修改账号。';
   const accountSearchClearAccessibilityHint = hasAccountSearch ? busyClearAccessibilityHint(inputClearAccessibilityHint, '账号搜索输入') : '当前没有可清空的账号搜索输入。';
   const accountSearchRestoreAccessibilityLabel = hasAccountSearch ? isBusy ? '恢复全部账号搜索，处理中' : '恢复全部账号搜索' : '账号已显示全部搜索结果';
-  const accountSearchRestoreAccessibilityHint = hasAccountSearch
+  const accountSearchRestoreBaseAccessibilityHint = hasAccountSearch
     ? `会清空账号搜索，恢复后显示 ${state?.accounts.length ?? 0} 个账号；不会切换账号或修改账号数据。`
     : `当前已显示全部账号，共 ${state?.accounts.length ?? 0} 个；不会切换账号或修改账号数据。`;
+  const accountSearchRestoreAccessibilityHint = hasAccountSearch
+    ? busyClearAccessibilityHint(accountSearchRestoreBaseAccessibilityHint, '账号搜索')
+    : accountSearchRestoreBaseAccessibilityHint;
   const accountNameInputAccessibilityHint = '输入内容只会作为待创建账号名称，点击创建并切换后才会新增账号。';
   const accountNameClearAccessibilityLabel = hasAccountNameInput ? isBusy ? '清空新账号名称，处理中' : '清空新账号名称' : '新账号名称暂无内容可清空';
   const accountNameClearAccessibilityHint = hasAccountNameInput ? busyClearAccessibilityHint(inputClearAccessibilityHint, '新账号名称输入') : '当前没有可清空的新账号名称输入。';
