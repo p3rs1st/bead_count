@@ -90,6 +90,23 @@ const finalSnapshotCommands = [
   "test:native-manual-execution-queue-negative",
   "test:web-run-report",
   "test:local-audit",
+] as const;
+
+// local-audit intentionally regenerates several native/manual reports. Settle
+// the reports that snapshot those regenerated artifacts before the final audit.
+const postLocalSnapshotCommands = [
+  "test:native-device-evidence",
+  "test:native-manual-capture-commands",
+  "test:native-manual-next-actions",
+  "test:native-manual-result-entry-checklist",
+  "test:native-manual-session-script",
+  "test:native-manual-session-preflight",
+  "test:native-manual-session-preflight-negative",
+  "test:native-readiness",
+  "test:native-manual-runbook",
+  "test:native-manual-handoff",
+  "test:native-target-handoff-consistency",
+  "test:native-manual-execution-queue-negative",
   "test:completion-audit",
 ] as const;
 
@@ -98,7 +115,7 @@ const readJson = <T>(relativePath: string): T =>
 
 const startedAt = Date.now();
 
-const commands = [...guardrailCommands, ...finalSnapshotCommands] as const;
+const commands = [...guardrailCommands, ...finalSnapshotCommands, ...postLocalSnapshotCommands] as const;
 
 for (const scriptName of commands) {
   console.log(`\n> npm run ${scriptName}`);

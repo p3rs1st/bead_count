@@ -90,28 +90,40 @@ const readStringArrayConst = (name: string) => {
 
 const guardrailCommands = readStringArrayConst("guardrailCommands");
 const finalSnapshotCommands = readStringArrayConst("finalSnapshotCommands");
-const allCommands = [...guardrailCommands, ...finalSnapshotCommands];
+const postLocalSnapshotCommands = readStringArrayConst("postLocalSnapshotCommands");
+const allCommands = [...guardrailCommands, ...finalSnapshotCommands, ...postLocalSnapshotCommands];
 const indexInFinal = (scriptName: string) => finalSnapshotCommands.indexOf(scriptName);
 const assertBeforeInFinal = (producer: string, consumer: string) => {
   assert(indexInFinal(producer) >= 0, `${producer} must be present in final snapshot commands`);
   assert(indexInFinal(consumer) >= 0, `${consumer} must be present in final snapshot commands`);
   assert(indexInFinal(producer) < indexInFinal(consumer), `${producer} must run before ${consumer}`);
 };
+const indexInPostLocal = (scriptName: string) => postLocalSnapshotCommands.indexOf(scriptName);
+const assertBeforeInPostLocal = (producer: string, consumer: string) => {
+  assert(indexInPostLocal(producer) >= 0, `${producer} must be present in post-local snapshot commands`);
+  assert(indexInPostLocal(consumer) >= 0, `${consumer} must be present in post-local snapshot commands`);
+  assert(indexInPostLocal(producer) < indexInPostLocal(consumer), `${producer} must run before ${consumer} after local audit`);
+};
 
 assert.equal(
-  finalSnapshotCommands[finalSnapshotCommands.length - 1],
+  postLocalSnapshotCommands[postLocalSnapshotCommands.length - 1],
   "test:completion-audit",
   "completion audit must be the final refresh step",
 );
 assert.equal(
-  finalSnapshotCommands[finalSnapshotCommands.length - 2],
+  finalSnapshotCommands[finalSnapshotCommands.length - 1],
   "test:local-audit",
-  "local audit must be refreshed immediately before completion audit",
+  "local audit must be refreshed before post-local sourceSnapshot settling",
 );
 assert.equal(
-  finalSnapshotCommands[finalSnapshotCommands.length - 3],
+  finalSnapshotCommands[finalSnapshotCommands.length - 2],
   "test:web-run-report",
   "Web UI run report must be refreshed before local and completion audits",
+);
+assert(postLocalSnapshotCommands.length > 1, "post-local snapshot settling commands must run before completion audit");
+assert(
+  !finalSnapshotCommands.includes("test:completion-audit"),
+  "completion audit must run after post-local sourceSnapshot consumers are rebuilt",
 );
 assert(guardrailCommands.includes("test:native-result-readiness-negative"), "readiness negative guardrail must run before final rebuild");
 assert(guardrailCommands.includes("test:native-result-apply-negative"), "apply negative guardrail must run before final rebuild");
@@ -159,7 +171,25 @@ assertBeforeInFinal("test:native-manual-execution-queue", "test:native-manual-ha
 assertBeforeInFinal("test:native-manual-handoff", "test:native-manual-execution-queue-negative");
 assertBeforeInFinal("test:native-manual-execution-queue-negative", "test:web-run-report");
 assertBeforeInFinal("test:web-run-report", "test:local-audit");
-assertBeforeInFinal("test:local-audit", "test:completion-audit");
+assertBeforeInPostLocal("test:native-device-evidence", "test:native-manual-next-actions");
+assertBeforeInPostLocal("test:native-manual-capture-commands", "test:native-manual-next-actions");
+assertBeforeInPostLocal("test:native-manual-next-actions", "test:native-manual-result-entry-checklist");
+assertBeforeInPostLocal("test:native-manual-next-actions", "test:native-manual-session-script");
+assertBeforeInPostLocal("test:native-manual-next-actions", "test:native-manual-session-preflight");
+assertBeforeInPostLocal("test:native-manual-result-entry-checklist", "test:native-manual-session-script");
+assertBeforeInPostLocal("test:native-manual-result-entry-checklist", "test:native-readiness");
+assertBeforeInPostLocal("test:native-manual-session-script", "test:native-manual-session-preflight");
+assertBeforeInPostLocal("test:native-device-evidence", "test:native-manual-session-preflight");
+assertBeforeInPostLocal("test:native-manual-capture-commands", "test:native-manual-session-preflight");
+assertBeforeInPostLocal("test:native-manual-session-preflight", "test:native-manual-session-preflight-negative");
+assertBeforeInPostLocal("test:native-manual-session-preflight", "test:native-manual-runbook");
+assertBeforeInPostLocal("test:native-manual-session-preflight", "test:native-manual-handoff");
+assertBeforeInPostLocal("test:native-manual-next-actions", "test:native-manual-runbook");
+assertBeforeInPostLocal("test:native-manual-next-actions", "test:native-manual-handoff");
+assertBeforeInPostLocal("test:native-manual-handoff", "test:native-target-handoff-consistency");
+assertBeforeInPostLocal("test:native-manual-handoff", "test:native-manual-execution-queue-negative");
+assertBeforeInPostLocal("test:native-target-handoff-consistency", "test:completion-audit");
+assertBeforeInPostLocal("test:native-manual-execution-queue-negative", "test:completion-audit");
 
 const duplicateCommands = allCommands.filter((command, index) => allCommands.indexOf(command) !== index);
 const allowedDuplicateCommands = new Set([
@@ -167,6 +197,18 @@ const allowedDuplicateCommands = new Set([
   "test:native-result-draft",
   "test:native-unblocker",
   "test:native-manual-execution-queue",
+  "test:native-device-evidence",
+  "test:native-manual-capture-commands",
+  "test:native-manual-next-actions",
+  "test:native-manual-result-entry-checklist",
+  "test:native-manual-session-script",
+  "test:native-manual-session-preflight",
+  "test:native-manual-session-preflight-negative",
+  "test:native-readiness",
+  "test:native-manual-runbook",
+  "test:native-manual-handoff",
+  "test:native-target-handoff-consistency",
+  "test:native-manual-execution-queue-negative",
   "test:native-result-candidate-init-verify",
   "test:native-result-readiness",
   "test:native-result-apply",
@@ -220,6 +262,7 @@ let report = {
   },
   guardrailCommandCount: guardrailCommands.length,
   finalSnapshotCommandCount: finalSnapshotCommands.length,
+  postLocalSnapshotCommandCount: postLocalSnapshotCommands.length,
   totalCommandCount: allCommands.length,
   assertions: [
     "guardrail commands run before final sourceSnapshot rebuild",
@@ -234,8 +277,11 @@ let report = {
     "native device evidence is rebuilt after case-capture and execution-queue producers",
     "execution queue is rebuilt before capture-command, queue-preflight, notes-template, candidate-init, readiness, next-actions, result-entry, and handoff consumers",
     "clean-state, next-actions, result-entry, session-script, preflight, handoff, and queue-negative run in dependency order",
+    "local audit is followed by a post-local sourceSnapshot settling chain before completion audit",
+    "post-local native device evidence and capture commands are rebuilt before next-actions and preflight consumers",
+    "post-local next-actions, result-entry, session-script, preflight, handoff, handoff-consistency, and queue-negative reports are rebuilt in dependency order",
     "Web UI run report is refreshed after native/manual sourceSnapshot producers and before local audit",
-    "local audit is refreshed immediately before completion audit",
+    "local audit is refreshed before post-local sourceSnapshot settling",
     "completion audit is the final command",
     "package.json exposes separate commands for running and verifying the native/manual audit refresh sequence",
     "native/manual refresh summary prints completion audit source snapshot and completion claim mismatch counts",
