@@ -2165,6 +2165,7 @@ function AppContent() {
   const busyInputAccessibilityHint = (hint: string) => isBusy ? `${hint}当前正在处理操作，完成前不能编辑此输入内容。` : hint;
   const busyBatchFillAccessibilityHint = (hint: string) => isBusy ? `${hint}当前正在处理操作，完成前不能填入或修改批量输入。` : hint;
   const busyPatternCardActionAccessibilityHint = (hint: string) => isBusy ? `${hint}当前正在处理操作，完成前不能操作该图纸。` : hint;
+  const busyAccountActionAccessibilityHint = (hint: string, action: string) => isBusy ? `${hint}当前正在处理操作，完成前不能${action}。` : hint;
   const busyDismissAccessibilityHint = (hint: string) => isBusy ? `${hint}当前正在处理操作，完成前不能关闭或取消此面板。` : hint;
   const busyClearAccessibilityHint = (hint: string, target = '此输入内容') => isBusy ? `${hint}当前正在处理操作，完成前不能清空或重置${target}。` : hint;
   const inventoryFilterCounts = activeInventorySummary.filterCounts;
@@ -3182,9 +3183,13 @@ function AppContent() {
       const isActiveAccount = account.id === state.activeAccountId;
       const accountMainBaseAccessibilityLabel = isActiveAccount ? `${account.name} 当前账号，重新选择` : `${account.name} 切换账号`;
       const accountMainAccessibilityLabel = `${accountMainBaseAccessibilityLabel}${isBusy ? '，处理中' : ''}，${accountSummaryHint}`;
-      const accountMainAccessibilityHint = isActiveAccount
+      const accountMainBaseAccessibilityHint = isActiveAccount
         ? `会重新整理 ${account.name} 的账号摘要；该账号包含 ${accountSummaryHint}；不会切换账号或修改库存、图纸，完成或失败都会提示。`
         : `会切换到 ${account.name}；该账号包含 ${accountSummaryHint}；不会合并或修改任何账号数据，完成或失败都会提示。`;
+      const accountMainAccessibilityHint = busyAccountActionAccessibilityHint(
+        accountMainBaseAccessibilityHint,
+        isActiveAccount ? '重新整理账号摘要' : '切换账号',
+      );
       const accountMetaText = `${accountData.inventory.length} 色 · ${accountTotalBeads} 个 · ${accountData.patterns.length} 张图纸${accountData.patterns.length ? ` · 图纸用量 ${accountPatternSummary.beadTotal} 个` : ''}`;
       const accountPatternMetaText = `可开工 ${accountPatternSummary.ready} 张 · 需补货 ${accountPatternSummary.shortage} 张 · 已扣减 ${accountPatternSummary.deducted} 张`;
       const accountLowStockText = accountLowStock.count
@@ -3206,15 +3211,19 @@ function AppContent() {
       const accountRenameActionText = isBusy ? '保存中' : '重命名';
       const accountDeleteActionText = isBusy ? '保存中' : isOnlyAccount ? '需保留' : '删除';
       const accountRenameAccessibilityLabel = isBusy ? `${account.name} 重命名，保存中` : `${account.name} 重命名`;
-      const accountRenameAccessibilityHint = `会进入 ${account.name} 的重命名编辑；该账号包含 ${accountSummaryHint}；保存前不会修改账号名称、库存或图纸，也不会切换账号或影响账号数据。`;
+      const accountRenameAccessibilityHint = busyAccountActionAccessibilityHint(
+        `会进入 ${account.name} 的重命名编辑；该账号包含 ${accountSummaryHint}；保存前不会修改账号名称、库存或图纸，也不会切换账号或影响账号数据。`,
+        '进入账号重命名',
+      );
       const accountDeleteAccessibilityLabel = isBusy
         ? `${account.name} 删除，保存中`
         : isOnlyAccount
           ? `${account.name} 删除，需保留`
           : `${account.name} 删除`;
-      const accountDeleteAccessibilityHint = isOnlyAccount
+      const accountDeleteBaseAccessibilityHint = isOnlyAccount
         ? '至少保留一个账号，当前账号不能删除。'
         : `会先打开 ${account.name} 删除确认；该账号包含 ${accountSummaryHint}；确认前不会删除账号或账号数据。`;
+      const accountDeleteAccessibilityHint = busyAccountActionAccessibilityHint(accountDeleteBaseAccessibilityHint, '打开账号删除确认');
       return {
         account,
         accountData,
@@ -3608,9 +3617,10 @@ function AppContent() {
   const singleClearActionText = hasSingleEditInput ? isBusy ? '处理中' : '清空' : '无内容';
   const singleClearAccessibilityLabel = hasSingleEditInput ? isBusy ? '清空单色编辑，处理中' : '清空单色编辑' : '单色编辑暂无内容可清空';
   const singleClearAccessibilityHint = hasSingleEditInput ? busyClearAccessibilityHint(inputClearAccessibilityHint, '单色编辑输入') : '当前没有可清空的单色编辑输入。';
-  const accountCreateAccessibilityHint = hasAccountNameInput
+  const accountCreateBaseAccessibilityHint = hasAccountNameInput
     ? appendCompletionFeedbackHint('会新增一个空账号并立即切换到该账号，新账号初始为 0 色库存、0 张图纸；现有账号库存和图纸不会被修改。')
     : '输入账号名称后才能创建并切换。';
+  const accountCreateAccessibilityHint = busyAccountActionAccessibilityHint(accountCreateBaseAccessibilityHint, '创建或切换账号');
   const batchApplyActionText = hasBatchInput
     ? isBusy
       ? '处理中'
