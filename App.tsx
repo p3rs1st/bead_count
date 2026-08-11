@@ -2123,7 +2123,7 @@ function AppContent() {
       ? integerLowStockTarget
       : defaultLowStockTarget;
   const hasCustomLowStockTarget = hasLowStockTargetInput && trimmedLowStockTargetText !== String(defaultLowStockTarget);
-  const lowStockTargetResetActionText = hasCustomLowStockTarget ? isBusy ? '处理中' : '重置' : '已默认';
+  const lowStockTargetResetActionText = hasCustomLowStockTarget ? '重置' : '已默认';
   const lowStockTargetDefaultHintText = `补货目标需填写正整数，已按默认 ${defaultLowStockTarget} 个统计；填正整数后才会更新预警和补货建议。`;
   const lowStockTargetEmptyHintText = `未填写补货目标，当前按默认 ${defaultLowStockTarget} 个统计；输入正整数后会立即更新预警和补货建议。`;
   const lowStockTargetHelperText = lowStockTargetInputInvalid ? lowStockTargetDefaultHintText : hasLowStockTargetInput ? '' : lowStockTargetEmptyHintText;
@@ -3582,9 +3582,9 @@ function AppContent() {
   const isQueryReplenishDisabled = !queryColor || queryReplenishAmount <= 0 || isBusy;
   const isQueryPatternDemandFillDisabled = !queryColor || !queryPatternDemand?.combinedMissing || isBusy;
   const isQueryClearDisabled = !hasQueryInput || isBusy;
-  const queryEditActionText = queryColor ? isBusy ? '处理中' : '编辑' : '待查询';
-  const queryReplenishFillText = !queryColor ? '待查询' : queryReplenishAmount <= 0 ? '无需补货' : isBusy ? '处理中' : '补齐';
-  const queryPatternDemandFillText = !queryColor ? '待查询' : !queryPatternDemand?.combinedMissing ? '无需补图纸' : isBusy ? '处理中' : '补图纸';
+  const queryEditActionText = queryColor ? '编辑' : '待查询';
+  const queryReplenishFillText = !queryColor ? '待查询' : queryReplenishAmount <= 0 ? '无需补货' : '补齐';
+  const queryPatternDemandFillText = !queryColor ? '待查询' : !queryPatternDemand?.combinedMissing ? '无需补图纸' : '补图纸';
   const queryEditAccessibilityLabel = queryColor ? isBusy ? '编辑查询颜色，处理中' : '编辑查询颜色' : '编辑查询颜色，待查询';
   const queryEditAccessibilityHint = queryColor
     ? busyInputAccessibilityHint(`会把 ${displayCode(queryColor.mard, queryColor.coco)} 填入单色编辑，当前库存 ${queryInventoryCount} 个；不会立即修改库存，检查数量后点应用保存。`)
@@ -3617,7 +3617,7 @@ function AppContent() {
     : hasQueryInput
       ? `${queryInputSummary || '当前输入未匹配色号'}，无法判断库存或图纸需求；不会修改库存、图纸或账号数据。`
       : '输入 MARD 或 COCO 后会显示当前库存和图纸需求；查询本身不会修改库存、图纸或账号数据。';
-  const queryClearActionText = hasQueryInput ? isBusy ? '处理中' : '清空' : '无内容';
+  const queryClearActionText = hasQueryInput ? '清空' : '无内容';
   const queryClearAccessibilityLabel = hasQueryInput ? isBusy ? '清空查询颜色，处理中' : '清空查询颜色' : '查询颜色暂无内容可清空';
   const queryClearAccessibilityHint = hasQueryInput ? busyClearAccessibilityHint(inputClearAccessibilityHint, '查询输入') : '当前没有可清空的查询输入。';
   const collectionFillActionText = (label: string) => label;
@@ -3635,7 +3635,7 @@ function AppContent() {
     : '';
   const appendBatchReplacementNotice = (message: string) => `${message}${batchReplacementNoticeText}`;
   const batchPrefillNoInventoryChangeText = '仅更新批量输入，库存数量未改变；批量应用后才会补齐库存。';
-  const singleApplyActionText = hasSingleEditInput ? isBusy ? '处理中' : '应用' : '待输入';
+  const singleApplyActionText = hasSingleEditInput ? '应用' : '待输入';
   const singleApplyAccessibilityLabel = hasSingleEditInput ? isBusy ? '应用单色库存，处理中' : '应用单色库存' : '应用单色库存，待输入';
   const singleApplyAccessibilityHint = hasSingleEditInput
     ? busyConfirmActionAccessibilityHint(
@@ -3643,7 +3643,7 @@ function AppContent() {
       '重复应用单色库存',
     )
     : '填写 MARD 或 COCO，并填写非 0 整数数量后才能应用。';
-  const singleClearActionText = hasSingleEditInput ? isBusy ? '处理中' : '清空' : '无内容';
+  const singleClearActionText = hasSingleEditInput ? '清空' : '无内容';
   const singleClearAccessibilityLabel = hasSingleEditInput ? isBusy ? '清空单色编辑，处理中' : '清空单色编辑' : '单色编辑暂无内容可清空';
   const singleClearAccessibilityHint = hasSingleEditInput ? busyClearAccessibilityHint(inputClearAccessibilityHint, '单色编辑输入') : '当前没有可清空的单色编辑输入。';
   const accountCreateBaseAccessibilityHint = hasAccountNameInput
@@ -3651,9 +3651,7 @@ function AppContent() {
     : '输入账号名称后才能创建并切换。';
   const accountCreateAccessibilityHint = busyAccountActionAccessibilityHint(accountCreateBaseAccessibilityHint, '创建或切换账号');
   const batchApplyActionText = hasBatchInput
-    ? isBusy
-      ? '处理中'
-      : !batchPreview.invalidSharedAmount && batchPreview.hasMoreLines
+    ? !batchPreview.invalidSharedAmount && batchPreview.hasMoreLines
         ? '完整解析并应用'
         : '批量应用'
     : '待输入';
@@ -3664,7 +3662,7 @@ function AppContent() {
       '重复应用批量库存',
     )
     : '填写批量颜色或共享数量后才能应用。';
-  const batchResetActionText = hasBatchInput ? isBusy ? '处理中' : '重置' : '无内容';
+  const batchResetActionText = hasBatchInput ? '重置' : '无内容';
   const batchResetAccessibilityLabel = hasBatchInput ? isBusy ? '重置批量输入，处理中' : '重置批量输入' : '批量输入暂无内容可重置';
   const batchResetAccessibilityHint = hasBatchInput ? busyClearAccessibilityHint(inputClearAccessibilityHint, '批量输入') : '当前没有可重置的批量输入。';
   const isLowStockReplenishmentDisabled = !hasLowStockReplenishment || isBusy;
@@ -3683,7 +3681,7 @@ function AppContent() {
     ? busyClearAccessibilityHint(lowStockTargetResetBaseAccessibilityHint, '补货目标')
     : lowStockTargetResetBaseAccessibilityHint;
   const isInventorySearchClearDisabled = !hasInventorySearch || isBusy;
-  const inventorySearchClearActionText = hasInventorySearch ? isBusy ? '处理中' : '清空' : '无内容';
+  const inventorySearchClearActionText = hasInventorySearch ? '清空' : '无内容';
   const inventorySearchClearAccessibilityLabel = hasInventorySearch ? isBusy ? '清空库存搜索，处理中' : '清空库存搜索' : '库存搜索暂无内容可清空';
   const inventorySearchInputAccessibilityHint = '按 MARD 或 COCO 色号筛选当前库存列表，只改变显示结果，不会修改库存数量。';
   const inventorySearchScopeHintText = '可按 MARD 或 COCO 色号搜索当前库存，并可和缺货、低库存、充足筛选叠加；不会修改库存数量。';
