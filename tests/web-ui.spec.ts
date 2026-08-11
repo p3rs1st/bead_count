@@ -1205,8 +1205,8 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await expect(inventoryExportButton).toHaveAttribute("aria-label", "导出当前账号库存 Excel，导出中");
   await expect(inventoryExportButton).toContainText("导出中");
   await expect(backupExportButton).toHaveAttribute("aria-disabled", "true");
-  await expect(backupExportButton).toHaveAttribute("aria-label", "导出当前账号完整数据备份，处理中");
-  await expect(backupExportButton).toContainText("处理中");
+  await expect(backupExportButton).toHaveAttribute("aria-label", "导出当前账号完整数据备份，导出完整数据备份");
+  await expect(backupExportButton).toContainText("导出完整数据备份");
   await expect(page.getByRole("button", { name: /导入完整数据备份到当前账号/ })).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("正在处理：准备库存文件")).toBeVisible();
   const inventoryDownload = await inventoryDownloadPromise;
@@ -1240,8 +1240,8 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await expect(backupExportButton).toHaveAttribute("aria-label", "导出当前账号完整数据备份，导出中");
   await expect(backupExportButton).toContainText("导出中");
   await expect(inventoryExportButton).toHaveAttribute("aria-disabled", "true");
-  await expect(inventoryExportButton).toHaveAttribute("aria-label", "导出当前账号库存 Excel，处理中");
-  await expect(inventoryExportButton).toContainText("处理中");
+  await expect(inventoryExportButton).toHaveAttribute("aria-label", "导出当前账号库存 Excel，导出库存 Excel");
+  await expect(inventoryExportButton).toContainText("导出库存 Excel");
   await expect(page.getByRole("button", { name: /导入完整数据备份到当前账号/ })).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("正在处理：准备备份文件")).toBeVisible();
   const backupDownload = await backupDownloadPromise;
@@ -4260,11 +4260,11 @@ test("busy states disable long-action controls before file selection completes",
   await expect(backupImportButton).toHaveAttribute("aria-label", "导入完整数据备份到当前账号，选择中");
   await expect(backupImportButton).toContainText("选择中");
   await expect(inventoryExportButton).toHaveAttribute("aria-disabled", "true");
-  await expect(inventoryExportButton).toHaveAttribute("aria-label", "导出当前账号库存 Excel，处理中");
-  await expect(inventoryExportButton).toContainText("处理中");
+  await expect(inventoryExportButton).toHaveAttribute("aria-label", "导出当前账号库存 Excel，导出库存 Excel");
+  await expect(inventoryExportButton).toContainText("导出库存 Excel");
   await expect(backupExportButton).toHaveAttribute("aria-disabled", "true");
-  await expect(backupExportButton).toHaveAttribute("aria-label", "导出当前账号完整数据备份，处理中");
-  await expect(backupExportButton).toContainText("处理中");
+  await expect(backupExportButton).toHaveAttribute("aria-label", "导出当前账号完整数据备份，导出完整数据备份");
+  await expect(backupExportButton).toContainText("导出完整数据备份");
   await expect(dataLowStockFillButton).toHaveAttribute("aria-disabled", "true");
   await expect(dataLowStockFillButton).toHaveAttribute("aria-label", "从数据概览填入低库存补货到批量输入，处理中");
   await expect(dataLowStockFillButton).toContainText("填入补货");
