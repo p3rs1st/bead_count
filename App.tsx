@@ -3237,9 +3237,10 @@ function AppContent() {
         : '当前账号卡片没有需要填入批量输入的补货数量，不会修改库存数量。';
       const isAccountRenameDisabled = isBusy;
       const isAccountDeleteDisabled = isOnlyAccount || isBusy;
-      const accountRenameActionText = '重命名';
+      const accountRenameBusyActionText = busy === '检查账号' ? '检查中' : busy === '保存账号' ? '保存中' : '处理中';
+      const accountRenameActionText = isBusy ? accountRenameBusyActionText : '重命名';
       const accountDeleteActionText = isOnlyAccount ? '需保留' : '删除';
-      const accountRenameAccessibilityLabel = isBusy ? `${account.name} 重命名，处理中` : `${account.name} 重命名`;
+      const accountRenameAccessibilityLabel = isBusy ? `${account.name} 重命名，${accountRenameBusyActionText}` : `${account.name} 重命名`;
       const accountRenameAccessibilityHint = busyAccountActionAccessibilityHint(
         `会进入 ${account.name} 的重命名编辑；该账号包含 ${accountSummaryHint}；保存前不会修改账号名称、库存或图纸，也不会切换账号或影响账号数据。`,
         '进入账号重命名',
@@ -3285,7 +3286,7 @@ function AppContent() {
         accountDeleteAccessibilityHint,
       };
     });
-  }, [state, visibleAccounts, lowStockTarget, isBusy]);
+  }, [state, visibleAccounts, lowStockTarget, busy, isBusy]);
   const deleteAccountData = useMemo(() => {
     if (!state || !deleteAccountTarget) {
       return undefined;

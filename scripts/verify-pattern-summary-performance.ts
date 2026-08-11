@@ -605,7 +605,7 @@ assertExcludes(appSource, "patternActionPreview.rows.length - patternActionPrevi
 assertExcludes(appSource, "patternActionShortage.slice(0, patternActionShortagePreviewLimit)", "full pattern action shortage preview rows");
 assertExcludes(appSource, "{patternActionShortage.length ? (", "render-time pattern action shortage length");
 assertExcludes(appSource, "{displayCode(item.bead.mard, item.bead.coco)} 缺 {item.missing}", "render-time pattern action shortage label");
-assertIncludes(appSource, "}, [state, visibleAccounts, lowStockTarget, isBusy]);", "account list summary");
+assertIncludes(appSource, "}, [state, visibleAccounts, lowStockTarget, busy, isBusy]);", "account list summary");
 assertIncludes(appSource, "const deleteAccountData = useMemo(() => {\n    if (!state || !deleteAccountTarget) {\n      return undefined;\n    }\n    return state.dataByAccount[deleteAccountTarget.id] ?? emptyAccountData();\n  }, [deleteAccountTarget, state]);", "delete account target summary");
 assertIncludes(appSource, "const deleteAccountSummary = useMemo(\n    () => deleteAccountData ? summarizeAccountCardData(deleteAccountData, lowStockTarget) : undefined,\n    [deleteAccountData, lowStockTarget],\n  );", "delete account target summary");
 assertIncludes(appSource, "const deleteAccountDataLossText = deleteAccountData && deleteAccountSummary\n    ? formatAccountDeleteDataLossText(deleteAccountData, deleteAccountSummary)\n    : '';", "delete account target summary");
