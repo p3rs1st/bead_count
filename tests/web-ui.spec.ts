@@ -4987,8 +4987,9 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("图纸明细对话框")).toBeVisible();
   await page.getByLabel("库存充足图纸 扣减").click({ force: true });
   await expect(page.getByLabel("图纸扣减对话框")).toBeVisible();
+  await page.evaluate(() => window.localStorage.setItem("bead-count/test-busy-stage-delay-ms", "450"));
   await deductButton.click();
-  await expect(page.getByLabel("正在处理：保存图纸")).toBeVisible();
+  await expect(page.getByLabel("正在处理：计算扣减")).toBeVisible();
   const busyPatternDeductConfirmButton = page.getByLabel(/^确认扣减图纸库存/);
   await expect(busyPatternDeductConfirmButton).toHaveAttribute("aria-disabled", "true");
   await expect(busyPatternDeductConfirmButton).toHaveAttribute("aria-label", "确认扣减图纸库存，保存中");
@@ -5128,7 +5129,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await enoughPatternRollbackButton.click();
   await expect(page.getByLabel("回退图纸确认对话框")).toBeVisible();
   await confirmRollbackPatternButton.click();
-  await expect(page.getByLabel("正在处理：保存图纸")).toBeVisible();
+  await expect(page.getByLabel("正在处理：计算回退")).toBeVisible();
   const busyRollbackConfirmButton = page.getByLabel(/^确认回退图纸库存/);
   await expect(busyRollbackConfirmButton).toHaveAttribute("aria-disabled", "true");
   await expect(busyRollbackConfirmButton).toHaveAttribute("aria-label", "确认回退图纸库存，保存中");
@@ -5180,7 +5181,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByRole("button", { name: "强制扣减图纸库存到零" })).toHaveAttribute("aria-label", "强制扣减图纸库存到零，数量强制扣减");
   await expect(page.getByRole("button", { name: "强制扣减图纸库存到零" })).toContainText("数量强制扣减");
   await page.getByRole("button", { name: "强制扣减图纸库存到零" }).click();
-  await expect(page.getByLabel("正在处理：保存图纸")).toBeVisible();
+  await expect(page.getByLabel("正在处理：计算扣减")).toBeVisible();
   const busyForceDeductButton = page.getByLabel(/^强制扣减图纸库存到零/);
   await expect(busyForceDeductButton).toHaveAttribute("aria-disabled", "true");
   await expect(busyForceDeductButton).toHaveAttribute("aria-label", "强制扣减图纸库存到零，保存中");
@@ -5212,7 +5213,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("回退图纸确认对话框")).toBeVisible();
   await expect(page.getByText("将恢复该图纸上次实际扣减的库存，预计恢复 1 色、6 个拼豆。")).toBeVisible();
   await page.getByRole("button", { name: "确认回退图纸库存" }).click();
-  await expect(page.getByLabel("正在处理：保存图纸")).toBeVisible();
+  await expect(page.getByLabel("正在处理：计算回退")).toBeVisible();
   await expect(page.getByText("识别成功 · 按格取色 · 1 色 · 未扣减")).toBeVisible();
   await expect(page.getByLabel("回退图纸确认对话框")).toHaveCount(0);
   await expect(page.getByLabel("库存不足图纸 已扣影响摘要")).toHaveCount(0);
@@ -5220,6 +5221,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(operationNotice(page)).toContainText("已回退图纸");
   await expect(operationNotice(page)).toContainText("已回退 1 色、6 个拼豆。");
   await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
+  await page.evaluate(() => window.localStorage.removeItem("bead-count/test-busy-stage-delay-ms"));
   await page.getByText("库存", { exact: true }).click();
   await expect(page.getByText("图纸账号 · 3 色 · 76 个")).toBeVisible();
   await getQueryClearButton(page).click();

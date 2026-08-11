@@ -440,6 +440,8 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "notify('图纸扣减已取消', `${patternName} 保持未扣减，图纸和库存未改变。`, 'info');",
       "const deductPattern = async (pattern: Pattern, force: boolean) => {\n    if (isActionBlockedByBusy())",
       "await runBusy('保存图纸', async () =>",
+      "busyRef.current = '计算扣减';\n      setBusy('计算扣减');",
+      "busyRef.current = '保存图纸';\n      setBusy('保存图纸');",
     ],
     reportEvidence: [
       {
@@ -565,6 +567,8 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "const rollbackPattern = async (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
       "notify('图纸回退已取消', `${patternName} 保持已扣减，图纸和库存未改变。`, 'info');",
       "await runBusy('保存图纸', async () =>",
+      "busyRef.current = '计算回退';\n      setBusy('计算回退');",
+      "busyRef.current = '保存图纸';\n      setBusy('保存图纸');",
       "onPress={() => rollbackPatternTarget && rollbackPattern(rollbackPatternTarget)}",
     ],
     reportEvidence: [

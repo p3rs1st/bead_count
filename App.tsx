@@ -4249,6 +4249,10 @@ function AppContent() {
       return;
     }
     await runBusy('保存图纸', async () => {
+      busyRef.current = '计算扣减';
+      setBusy('计算扣减');
+      await waitForUiPaint();
+      await waitForBusyStageDelayForTesting();
       let deductedDeltas: BeadDelta[] = [];
       const currentData = stateRef.current?.dataByAccount[stateRef.current.activeAccountId] ?? emptyAccountData();
       deductedDeltas = await buildPatternDeductDeltasResponsive(pattern, currentData.inventory, force);
@@ -4258,6 +4262,10 @@ function AppContent() {
         status: 'deducted',
         deductedDeltas,
       }));
+      busyRef.current = '保存图纸';
+      setBusy('保存图纸');
+      await waitForUiPaint();
+      await waitForBusyStageDelayForTesting();
       await updateActiveData((data) => {
         return {
           inventory: nextInventory,
@@ -4324,6 +4332,10 @@ function AppContent() {
       return;
     }
     await runBusy('保存图纸', async () => {
+      busyRef.current = '计算回退';
+      setBusy('计算回退');
+      await waitForUiPaint();
+      await waitForBusyStageDelayForTesting();
       const rollbackDeltas = await patternRollbackDeltasResponsive(pattern);
       const currentData = stateRef.current?.dataByAccount[stateRef.current.activeAccountId] ?? emptyAccountData();
       const nextInventory = await applyDeltasResponsive(currentData.inventory, rollbackDeltas);
@@ -4332,6 +4344,10 @@ function AppContent() {
         status: 'available',
         deductedDeltas: undefined,
       }));
+      busyRef.current = '保存图纸';
+      setBusy('保存图纸');
+      await waitForUiPaint();
+      await waitForBusyStageDelayForTesting();
       await updateActiveData((data) => ({
         inventory: nextInventory,
         patterns: nextPatterns,
