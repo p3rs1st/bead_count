@@ -2459,6 +2459,10 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-save-delay-ms", "600"));
   await createAndSwitchAccountButton.click();
   await expect(page.getByLabel("正在处理：检查账号")).toBeVisible();
+  const checkingCreateAndSwitchAccountButton = page.getByLabel(/^创建账号并切换/);
+  await expect(checkingCreateAndSwitchAccountButton).toHaveAttribute("aria-disabled", "true");
+  await expect(checkingCreateAndSwitchAccountButton).toHaveAttribute("aria-label", "创建账号并切换，检查中");
+  await expect(checkingCreateAndSwitchAccountButton).toContainText("检查中");
   await expect(page.getByLabel("正在处理：保存账号")).toBeVisible();
   await expect(operationNotice(page)).toContainText("账号创建已开始");
   await expect(operationNotice(page)).toContainText("新账号 将创建为空账号并切换为当前账号");
@@ -3070,6 +3074,10 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-busy-stage-delay-ms", "450"));
   await saveRenameAccountButton.click();
   await expect(page.getByLabel("正在处理：检查账号")).toBeVisible();
+  const checkingSaveRenameAccountButton = page.getByLabel(/^保存重命名账号/);
+  await expect(checkingSaveRenameAccountButton).toHaveAttribute("aria-disabled", "true");
+  await expect(checkingSaveRenameAccountButton).toHaveAttribute("aria-label", "保存重命名账号，检查中");
+  await expect(checkingSaveRenameAccountButton).toContainText("检查中");
   await expect(operationNotice(page)).toContainText("账号重命名已开始");
   await expect(operationNotice(page)).toContainText("备用账号 将保存为 旅行备用，只会修改账号名称");
   await expect(operationNotice(page)).toContainText("正在保存账号数据，保存完成前不要重复操作，完成或失败都会提示。");

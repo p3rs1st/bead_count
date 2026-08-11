@@ -3149,9 +3149,10 @@ function AppContent() {
   const accountNameClearAccessibilityLabel = hasAccountNameInput ? isBusy ? '清空新账号名称，处理中' : '清空新账号名称' : '新账号名称暂无内容可清空';
   const accountNameClearAccessibilityHint = hasAccountNameInput ? busyClearAccessibilityHint(inputClearAccessibilityHint, '新账号名称输入') : '当前没有可清空的新账号名称输入。';
   const isAccountCreateDisabled = !hasAccountNameInput || isBusy;
-  const accountCreateActionText = isBusy ? '保存中' : hasAccountNameInput ? '创建并切换' : '待名称';
+  const accountCreateBusyActionText = busy === '检查账号' ? '检查中' : '保存中';
+  const accountCreateActionText = isBusy ? accountCreateBusyActionText : hasAccountNameInput ? '创建并切换' : '待名称';
   const accountCreateAccessibilityLabel = isBusy
-    ? '创建账号并切换，保存中'
+    ? `创建账号并切换，${accountCreateBusyActionText}`
     : hasAccountNameInput
       ? '创建账号并切换'
       : '创建账号并切换，待名称';
@@ -7019,9 +7020,10 @@ function AppContent() {
               const renameCancelActionText = '取消';
               const renameCancelAccessibilityLabel = isBusy ? '取消重命名账号，处理中' : '取消重命名账号';
               const renameCancelAccessibilityHint = busyDismissAccessibilityHint('只会退出重命名编辑，不会保存账号名称。');
-              const renameSaveActionText = isBusy ? '保存中' : hasEditingAccountNameInput ? '保存' : '待名称';
+              const renameSaveBusyActionText = busy === '检查账号' ? '检查中' : '保存中';
+              const renameSaveActionText = isBusy ? renameSaveBusyActionText : hasEditingAccountNameInput ? '保存' : '待名称';
               const renameSaveAccessibilityLabel = isBusy
-                ? '保存重命名账号，保存中'
+                ? `保存重命名账号，${renameSaveBusyActionText}`
                 : hasEditingAccountNameInput
                   ? '保存重命名账号'
                   : '保存重命名账号，待名称';
