@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-11T08:29:16.944Z",
+  "generatedAt": "2026-08-11T08:58:47.950Z",
   "passed": true,
   "sourceSnapshots": [
     {
@@ -8,7 +8,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "ba7c0cddc3da467570a67b38699ca895581128c201a579d164848e66268ae8ff"
+      "sha256": "36908d02a084b39c7c61ea888a78fd2676cf289fce86cdfdeb682d779de3db60"
     },
     {
       "file": "index.ts",
@@ -68,7 +68,7 @@
   "appSourceFreshness": {
     "currentAppSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "9bae1a161f65e2d7862be1459dbd1349de95e91604d22f2c4ae20be594a5cf0e",
+      "value": "e469ecb1c8a99d10d8ddfdf74a30675f5dcbe2182eef4637cd6371905356fca9",
       "files": [
         "App.tsx",
         "app.json",
@@ -191,14 +191,14 @@
           "signal": null,
           "stdoutTail": [
             "HTTP/1.1 307 Temporary Redirect",
-            "Date: Tue, 11 Aug 2026 08:28:55 GMT",
+            "Date: Tue, 11 Aug 2026 08:58:26 GMT",
             "Content-Type: text/html; charset=UTF-8",
             "Content-Length: 169",
             "Connection: keep-alive",
             "Location: https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
             "Strict-Transport-Security: max-age=31536000; includeSubDomains; preload",
             "Server: cloudflare",
-            "CF-RAY: a295dea019502283-LAX"
+            "CF-RAY: a29609dadd7e33ad-LAX"
           ],
           "stderrTail": []
         },
@@ -208,13 +208,13 @@
           "exitCode": 28,
           "signal": null,
           "stdoutTail": [
-            "http_code=302",
-            "url_effective=https://release-assets.githubusercontent.com/...redacted...",
-            "remote_ip=20.205.243.166",
-            "time_total=11.109894"
+            "http_code=307",
+            "url_effective=https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
+            "remote_ip=104.16.73.101",
+            "time_total=10.812359"
           ],
           "stderrTail": [
-            "curl: (28) Failed to connect to release-assets.githubusercontent.com port 443 after 10000 ms: Timeout was reached"
+            "curl: (28) Failed to connect to github.com port 443 after 10000 ms: Timeout was reached"
           ]
         },
         "githubReleaseProbe": {

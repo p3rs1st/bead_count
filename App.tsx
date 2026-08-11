@@ -3218,7 +3218,7 @@ function AppContent() {
         : '';
       const accountLowStockFillText = accountLowStock.replenish > 0 ? isBusy ? '处理中' : '补货' : '无需补货';
       const isAccountMainDisabled = isBusy;
-      const accountMainStatusText = isBusy ? '处理中' : isActiveAccount ? '当前' : '';
+      const accountMainStatusText = isActiveAccount ? '当前' : '';
       const isAccountLowStockFillDisabled = accountLowStock.replenish <= 0 || isBusy;
       const accountLowStockFillAccessibilityLabel = isBusy
         ? `${account.name} 从账号卡片填入低库存补货到批量输入，处理中`

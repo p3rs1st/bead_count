@@ -2110,7 +2110,7 @@ const busyProtectedActionCoverage = [
     sourceChecks: [
       "const isAccountMainDisabled = isBusy;",
       "const accountLowStockFillText = accountLowStock.replenish > 0 ? isBusy ? '处理中' : '补货' : '无需补货';",
-      "const accountMainStatusText = isBusy ? '处理中' : isActiveAccount ? '当前' : '';",
+      "const accountMainStatusText = isActiveAccount ? '当前' : '';",
       "const isAccountLowStockFillDisabled = accountLowStock.replenish <= 0 || isBusy;",
       "const accountLowStockFillAccessibilityLabel = isBusy\n        ? `${account.name} 从账号卡片填入低库存补货到批量输入，处理中`\n        : accountLowStock.replenish > 0\n          ? `${account.name} 从账号卡片填入低库存补货到批量输入`\n          : `${account.name} 从账号卡片填入低库存补货到批量输入，无需补货`;",
       "const isAccountRenameDisabled = isBusy;",
