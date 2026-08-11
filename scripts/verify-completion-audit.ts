@@ -3780,7 +3780,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["准备明细", "准备扣减", "保存图纸", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "accessibilityLabel={patternDeleteAccessibilityLabel}",
     completionFeedback: "图纸已删除",
-    sourceCheckCount: 365,
+    sourceCheckCount: 369,
   },
   {
     id: "account-mutating-actions",
@@ -4680,7 +4680,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "busy-runner-contract",
-    sourceCheckCount: 313,
+    sourceCheckCount: 315,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 10,
@@ -4813,7 +4813,7 @@ const expectedLongActionEntryPointEvidence = [
   { id: "pattern-rollback", label: "图纸回退", sourceCheckCount: 21, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 10 },
   { id: "pattern-export", label: "图纸导出", sourceCheckCount: 11, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 6 },
   { id: "pattern-delete-entry", label: "图纸删除入口", sourceCheckCount: 9, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 3 },
-  { id: "pattern-delete-confirm", label: "确认删除图纸", sourceCheckCount: 11, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 6 },
+  { id: "pattern-delete-confirm", label: "确认删除图纸", sourceCheckCount: 13, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 6 },
   { id: "inventory-export", label: "导出当前账号库存 Excel", sourceCheckCount: 16, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 5 },
   { id: "backup-export", label: "导出当前账号完整数据备份", sourceCheckCount: 17, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 5 },
   { id: "backup-import", label: "导入完整数据备份到当前账号", sourceCheckCount: 18, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 5 },

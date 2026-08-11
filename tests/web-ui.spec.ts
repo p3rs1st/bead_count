@@ -5325,8 +5325,9 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("库存不足图纸 删除")).toBeVisible();
   await page.getByLabel("库存不足图纸 删除").click();
   await expect(page.getByLabel("删除图纸确认对话框")).toBeVisible();
+  await page.evaluate(() => window.localStorage.setItem("bead-count/test-busy-stage-delay-ms", "450"));
   await deletePatternButton.click();
-  await expect(page.getByLabel("正在处理：保存图纸")).toBeVisible();
+  await expect(page.getByLabel("正在处理：计算删除")).toBeVisible();
   const busyDeletePatternButton = page.getByLabel(/^确认删除图纸/);
   await expect(busyDeletePatternButton).toHaveAttribute("aria-disabled", "true");
   await expect(busyDeletePatternButton).toHaveAttribute("aria-label", "确认删除图纸，保存中");
@@ -5339,6 +5340,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(operationNotice(page)).toContainText("库存不足图纸 · 已删除 1 色、10 个图纸用量，库存未改变。");
   await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
   await expect(page.getByLabel("库存不足图纸 删除")).toHaveCount(0);
+  await page.evaluate(() => window.localStorage.removeItem("bead-count/test-busy-stage-delay-ms"));
   await page.evaluate(() => window.localStorage.removeItem("bead-count/test-save-delay-ms"));
 
   await page.evaluate(({ storageKey, state }) => {

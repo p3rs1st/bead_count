@@ -4582,8 +4582,17 @@ function AppContent() {
       return;
     }
     await runBusy('保存图纸', async () => {
+      busyRef.current = '计算删除';
+      setBusy('计算删除');
+      await waitForUiPaint();
+      await waitForBusyStageDelayForTesting();
       const currentData = stateRef.current?.dataByAccount[stateRef.current.activeAccountId] ?? emptyAccountData();
       const nextPatterns = await removePatternByIdResponsive(currentData.patterns, pattern.id);
+      const patternTotal = await totalPatternsBeadsResponsive([pattern]);
+      busyRef.current = '保存图纸';
+      setBusy('保存图纸');
+      await waitForUiPaint();
+      await waitForBusyStageDelayForTesting();
       await updateActiveData((data) => ({
         ...data,
         patterns: nextPatterns,
@@ -4599,7 +4608,6 @@ function AppContent() {
         return current;
       });
       setZoomedPattern((current) => current?.id === pattern.id ? null : current);
-      const patternTotal = await totalPatternsBeadsResponsive([pattern]);
       notify('图纸已删除', `${pattern.name} · 已删除 ${pattern.beads.length} 色、${patternTotal} 个图纸用量，库存未改变。`);
     });
   };

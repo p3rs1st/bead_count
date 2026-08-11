@@ -648,6 +648,8 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
     handlerSnippets: [
       "const confirmDeletePattern = async (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
       "await runBusy('保存图纸', async () =>",
+      "busyRef.current = '计算删除';\n      setBusy('计算删除');",
+      "busyRef.current = '保存图纸';\n      setBusy('保存图纸');",
       "const patternDeleteConfirmActionText = isBusy ? '保存中' : '删除';",
       "const patternDeleteConfirmAccessibilityLabel = isBusy ? '确认删除图纸，保存中' : '确认删除图纸';",
       "const dialogCancelActionText = '取消';",
