@@ -1391,7 +1391,7 @@ const busyProtectedActionCoverage = [
   {
     id: "inventory-mutating-actions",
     action: "single and batch inventory edits",
-    busyLabels: ["保存库存", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
+    busyLabels: ["保存库存", "整理色卡", "整理补货", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "批量应用",
     completionFeedback: "库存已更新",
     sourceChecks: [
@@ -1533,6 +1533,7 @@ const busyProtectedActionCoverage = [
       "accessibilityHint={busyBatchFillAccessibilityHint(collectionFillAccessibilityHint(collection.label, collection.colors.length))}",
       "pressed && !isBusy && styles.collectionChipPressed",
       "await runBusy('填入色卡', async () =>",
+      "await setBusyStage('整理色卡');",
       "const batchCodes = await buildCollectionBatchInputResponsive(collection.colors);",
       "closeColorSuggestionMenu();\n      setBatchCodes(batchCodes);\n      setBatchDelta('');",
       "closeColorSuggestionMenu();\n    setBatchCodes('');\n    setBatchDelta('');",
@@ -1576,6 +1577,7 @@ const busyProtectedActionCoverage = [
       "{item.countText}",
       "const buildLowStockBatchInputResponsive = async (rows: AccountData['inventory'], target: number) =>",
       "await runBusy('生成补库存', async () =>",
+      "await setBusyStage('整理补货');",
       "const batchCodes = await buildLowStockBatchInputResponsive(lowStockRows, lowStockTarget);",
       "closeColorSuggestionMenu();\n      setBatchCodes(batchCodes);\n      setBatchDelta('');\n      setTab('inventory');",
       "notify('已生成补库存记录', appendBatchReplacementNotice(`已填入 ${lowStockRows.length} 种低库存颜色，补到 ${lowStockTarget} 个共需 ${lowStockReplenishTotal} 个。${batchPrefillNoInventoryChangeText} 批量应用后当前账号库存 ${totalBeads + lowStockReplenishTotal} 个。`), 'info');",
@@ -1741,7 +1743,7 @@ const busyProtectedActionCoverage = [
   {
     id: "pattern-mutating-actions",
     action: "pattern deduct, rollback, and delete",
-    busyLabels: ["准备明细", "准备扣减", "保存图纸", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
+    busyLabels: ["准备明细", "准备扣减", "保存图纸", "整理缺口", "整理筛选缺口", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "accessibilityLabel={patternDeleteAccessibilityLabel}",
     completionFeedback: "图纸已删除",
     sourceChecks: [
@@ -1992,6 +1994,7 @@ const busyProtectedActionCoverage = [
       "notify('需要确认缺口'",
       "const buildPatternShortageBatchInputResponsive = async (shortage: PatternShortageRows) =>",
       "await runBusy('生成缺口', async () =>",
+      "await setBusyStage('整理缺口');",
       "const { batchCodes, shortageTotal } = await buildPatternShortageBatchInputResponsive(shortage);",
       "notify('已填入缺口', appendBatchReplacementNotice(`${pattern.name} · 已生成 ${shortage.length} 种、共 ${shortageTotal} 个缺少拼豆的批量补库存记录。${batchPrefillNoInventoryChangeText} 批量应用后当前账号库存 ${totalBeads + shortageTotal} 个。`), 'info');",
       "notify('已填入图纸缺口', appendBatchReplacementNotice(`${displayCode(queryColor.mard, queryColor.coco)} 按当前未扣减图纸还缺 ${combinedMissing} 个。${batchPrefillNoInventoryChangeText} 批量应用后当前账号库存 ${totalBeads + combinedMissing} 个。`), 'info');",
@@ -2008,6 +2011,7 @@ const busyProtectedActionCoverage = [
       "appendBatchReplacementNotice(`${activePatternFilterLabel}${hasPatternSearch ? ` · ${patternSearchLabel}` : ''} · ${filteredPatternCombinedShortage.activePatternCount} 张可制作图纸，已生成 ${shortageBatch.colorCount} 色、共 ${shortageBatch.shortageTotal} 个缺少拼豆的批量补库存记录。${batchPrefillNoInventoryChangeText} 批量应用后当前账号库存 ${totalBeads + shortageBatch.shortageTotal} 个。`)",
       "const buildCombinedPatternShortageBatchInputResponsive = async (",
       "await runBusy('生成筛选缺口', async () =>",
+      "await setBusyStage('整理筛选缺口');",
       "const shortageBatch = await buildCombinedPatternShortageBatchInputResponsive(filteredPatterns, activeInventoryCountMap);",
       "setBatchCodes(shortageBatch.batchCodes);",
       "appendBatchReplacementNotice(`${activePatternFilterLabel}",

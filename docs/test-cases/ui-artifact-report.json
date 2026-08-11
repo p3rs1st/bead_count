@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-11T20:09:20.013Z",
+  "generatedAt": "2026-08-11T20:37:15.327Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "d91a3c27ae1622cce3a3a539cb95b91b317e15a63291e623764bcbce5fe535d5"
+      "sha256": "fa11ec9002fc19ad9d4ba28b8dcd7aea2a4eeb0f8a933818907701b935586ed4"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "6e65c25e4b58b96fd0bfa7b50e88f6696ae148733eacbcdf4ea0d5ddabcbb8f2"
+      "sha256": "ff5414848e3a5ff9e2da19a318a87e45e9b730e96151c429daa9b8446aec2ad2"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "30d1fd8f02537de1f0333ecf178b35e017cdd9a8c5c78598dd4e82bf28de1401"
+      "sha256": "946dacd61bc31675d9f8477070d457d42da137272a9293cd6577950866c89b5e"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -63,7 +63,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 36976,
+      "bytes": 36449,
       "width": 1280,
       "height": 900
     },
@@ -71,7 +71,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 34334,
+      "bytes": 34332,
       "width": 1280,
       "height": 900
     },
@@ -79,7 +79,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 33784,
+      "bytes": 33070,
       "width": 1280,
       "height": 900
     },
@@ -143,7 +143,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 83659,
+      "bytes": 84564,
       "width": 1081,
       "height": 1999
     },
@@ -1143,6 +1143,8 @@
         "action": "single and batch inventory edits",
         "busyLabels": [
           "保存库存",
+          "整理色卡",
+          "整理补货",
           "选择 Excel",
           "选择备份",
           "选择图纸",
@@ -1150,7 +1152,7 @@
         ],
         "disabledControl": "批量应用",
         "completionFeedback": "库存已更新",
-        "sourceCheckCount": 224
+        "sourceCheckCount": 226
       },
       {
         "id": "backup-export",
@@ -1200,6 +1202,8 @@
           "准备明细",
           "准备扣减",
           "保存图纸",
+          "整理缺口",
+          "整理筛选缺口",
           "选择 Excel",
           "选择备份",
           "选择图纸",
@@ -1207,7 +1211,7 @@
         ],
         "disabledControl": "accessibilityLabel={patternDeleteAccessibilityLabel}",
         "completionFeedback": "图纸已删除",
-        "sourceCheckCount": 369
+        "sourceCheckCount": 371
       },
       {
         "id": "account-mutating-actions",

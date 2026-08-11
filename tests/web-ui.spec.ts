@@ -2028,6 +2028,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-busy-stage-delay-ms", "450"));
   await fillLowStockToBatchButton.click();
   await expect(page.getByLabel("正在处理：生成补库存")).toBeVisible();
+  await expect(page.getByLabel("正在处理：整理补货")).toBeVisible();
   await expect(operationNotice(page)).toContainText("低库存补货生成已开始");
   await expect(operationNotice(page)).toContainText("2 种低库存颜色正在按补货目标 12 个整理到批量输入");
   await expect(operationNotice(page)).toContainText("只会生成批量输入草稿，不会修改库存、图纸或账号数据，完成或失败都会提示。");
@@ -2145,6 +2146,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-busy-stage-delay-ms", "450"));
   await page.getByLabel("填入MARD/COCO 221色到批量输入").click();
   await expect(page.getByLabel("正在处理：填入色卡")).toBeVisible();
+  await expect(page.getByLabel("正在处理：整理色卡")).toBeVisible();
   await expect(operationNotice(page)).toContainText("色卡填入已开始");
   await expect(operationNotice(page)).toContainText("MARD/COCO 221色 的 221 种颜色正在整理到批量输入");
   await expect(operationNotice(page)).toContainText("只会生成批量输入草稿，不会修改库存、图纸或账号数据，完成或失败都会提示。");
@@ -4782,6 +4784,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-busy-stage-delay-ms", "450"));
   await fillFilteredPatternShortageButton.click();
   await expect(page.getByLabel("正在处理：生成筛选缺口")).toBeVisible();
+  await expect(page.getByLabel("正在处理：整理筛选缺口")).toBeVisible();
   await expect(operationNotice(page)).toContainText("筛选图纸缺口生成已开始");
   await expect(operationNotice(page)).toContainText("1 张可制作图纸的合并缺口正在整理到批量输入");
   await expect(operationNotice(page)).toContainText("只会生成批量输入草稿，不会修改库存、图纸或账号数据，完成或失败都会提示。");
@@ -4903,6 +4906,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-busy-stage-delay-ms", "450"));
   await page.getByLabel("库存不足图纸 从明细填入缺口到批量输入").click();
   await expect(page.getByLabel("正在处理：生成缺口")).toBeVisible();
+  await expect(page.getByLabel("正在处理：整理缺口")).toBeVisible();
   await expect(operationNotice(page)).toContainText("图纸缺口生成已开始");
   await expect(operationNotice(page)).toContainText("库存不足图纸 的 1 种缺口正在整理到批量输入");
   await expect(operationNotice(page)).toContainText("只会生成批量输入草稿，不会修改库存、图纸或账号数据，完成或失败都会提示。");

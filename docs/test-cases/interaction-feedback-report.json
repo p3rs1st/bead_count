@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-11T19:50:42.191Z",
+  "generatedAt": "2026-08-11T20:19:30.950Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "df9f44478bd59ab6ed1f1b5e0a190b39585aceb40a8de874ac37fd65e454fd42"
+      "sha256": "05aaed9546359528d4d558e842f01eba010acac6e7662c8e818f83462af73867"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "6e65c25e4b58b96fd0bfa7b50e88f6696ae148733eacbcdf4ea0d5ddabcbb8f2"
+      "sha256": "ff5414848e3a5ff9e2da19a318a87e45e9b730e96151c429daa9b8446aec2ad2"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,13 +24,13 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "30d1fd8f02537de1f0333ecf178b35e017cdd9a8c5c78598dd4e82bf28de1401"
+      "sha256": "946dacd61bc31675d9f8477070d457d42da137272a9293cd6577950866c89b5e"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1605,
+    "sourceCheckCount": 1613,
     "reportReferenceCount": 104,
     "checkedItemCount": 510
   },
@@ -61,7 +61,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 321,
+      "sourceCheckCount": 325,
       "reportEvidence": [
         {
           "reports": [
@@ -732,7 +732,7 @@
     {
       "id": "batch-palette-fill",
       "label": "填入常用色卡到批量输入",
-      "sourceCheckCount": 16,
+      "sourceCheckCount": 17,
       "reportEvidence": [
         {
           "reports": [
@@ -751,7 +751,7 @@
     {
       "id": "low-stock-replenishment-fill",
       "label": "填入低库存补货到批量输入",
-      "sourceCheckCount": 15,
+      "sourceCheckCount": 16,
       "reportEvidence": [
         {
           "reports": [
@@ -878,7 +878,7 @@
     {
       "id": "filtered-pattern-shortage-fill",
       "label": "填入当前筛选图纸合并缺口到批量输入",
-      "sourceCheckCount": 16,
+      "sourceCheckCount": 17,
       "reportEvidence": [
         {
           "reports": [
@@ -943,7 +943,7 @@
     {
       "id": "pattern-shortage-fill",
       "label": "填入图纸缺口到批量输入",
-      "sourceCheckCount": 12,
+      "sourceCheckCount": 13,
       "reportEvidence": [
         {
           "reports": [
