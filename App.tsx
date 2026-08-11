@@ -2162,6 +2162,7 @@ function AppContent() {
   const inventoryEditInputAccessibilityHint = '输入内容只会更新预览，不会立即修改库存；检查后点应用保存。';
   const colorQueryInputAccessibilityHint = '输入内容只会查询当前库存和图纸需求，不会修改库存数量。';
   const busyListRangeAccessibilityHint = (hint: string, target: string) => isBusy ? `${hint}当前正在处理操作，完成前不能调整${target}显示范围。` : hint;
+  const busyInputAccessibilityHint = (hint: string) => isBusy ? `${hint}当前正在处理操作，完成前不能编辑此输入内容。` : hint;
   const busyBatchFillAccessibilityHint = (hint: string) => isBusy ? `${hint}当前正在处理操作，完成前不能填入或修改批量输入。` : hint;
   const busyPatternCardActionAccessibilityHint = (hint: string) => isBusy ? `${hint}当前正在处理操作，完成前不能操作该图纸。` : hint;
   const inventoryFilterCounts = activeInventorySummary.filterCounts;
@@ -5100,7 +5101,7 @@ function AppContent() {
                 label="mard"
                 codeKind="mard"
                 accessibilityLabel="单色 MARD 色号"
-                accessibilityHint={inventoryEditInputAccessibilityHint}
+                accessibilityHint={busyInputAccessibilityHint(inventoryEditInputAccessibilityHint)}
                 value={singleMard}
                 options={mardOptions}
                 focused={focusedColorField === 'mard'}
@@ -5113,7 +5114,7 @@ function AppContent() {
                 label="coco"
                 codeKind="coco"
                 accessibilityLabel="单色 COCO 色号"
-                accessibilityHint={inventoryEditInputAccessibilityHint}
+                accessibilityHint={busyInputAccessibilityHint(inventoryEditInputAccessibilityHint)}
                 value={singleCoco}
                 options={cocoOptions}
                 focused={focusedColorField === 'coco'}
@@ -5133,7 +5134,7 @@ function AppContent() {
                 editable={!isBusy}
                 onFocus={closeColorSuggestionMenu}
                 accessibilityLabel="单色增删数量"
-                accessibilityHint={inventoryEditInputAccessibilityHint}
+                accessibilityHint={busyInputAccessibilityHint(inventoryEditInputAccessibilityHint)}
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
                 keyboardType={numericKeyboard}
                 returnKeyType="done"
@@ -5207,7 +5208,7 @@ function AppContent() {
                 label="mard"
                 codeKind="mard"
                 accessibilityLabel="查询 MARD 色号"
-                accessibilityHint={colorQueryInputAccessibilityHint}
+                accessibilityHint={busyInputAccessibilityHint(colorQueryInputAccessibilityHint)}
                 value={queryMard}
                 options={mardOptions}
                 focused={focusedColorField === 'queryMard'}
@@ -5220,7 +5221,7 @@ function AppContent() {
                 label="coco"
                 codeKind="coco"
                 accessibilityLabel="查询 COCO 色号"
-                accessibilityHint={colorQueryInputAccessibilityHint}
+                accessibilityHint={busyInputAccessibilityHint(colorQueryInputAccessibilityHint)}
                 value={queryCoco}
                 options={cocoOptions}
                 focused={focusedColorField === 'queryCoco'}
@@ -5445,7 +5446,7 @@ function AppContent() {
               editable={!isBusy}
               onFocus={closeColorSuggestionMenu}
               accessibilityLabel="批量增删颜色列表"
-              accessibilityHint={inventoryEditInputAccessibilityHint}
+              accessibilityHint={busyInputAccessibilityHint(inventoryEditInputAccessibilityHint)}
               accessibilityState={{ disabled: isBusy, busy: isBusy }}
               autoCapitalize="characters"
               autoCorrect={false}
@@ -5511,7 +5512,7 @@ function AppContent() {
                 editable={!isBusy}
                 onFocus={closeColorSuggestionMenu}
                 accessibilityLabel="批量同增删数量"
-                accessibilityHint={inventoryEditInputAccessibilityHint}
+                accessibilityHint={busyInputAccessibilityHint(inventoryEditInputAccessibilityHint)}
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
                 keyboardType={numericKeyboard}
                 returnKeyType="done"
@@ -5621,7 +5622,7 @@ function AppContent() {
                     editable={!isBusy}
                     onFocus={closeColorSuggestionMenu}
                     accessibilityLabel="低库存补货目标"
-                    accessibilityHint={lowStockTargetInputAccessibilityHint}
+                    accessibilityHint={busyInputAccessibilityHint(lowStockTargetInputAccessibilityHint)}
                     accessibilityState={{ disabled: isBusy, busy: isBusy }}
                     keyboardType={numericKeyboard}
                     returnKeyType="done"
@@ -5762,7 +5763,7 @@ function AppContent() {
                   editable={!isBusy}
                   onFocus={closeColorSuggestionMenu}
                   accessibilityLabel="搜索库存色号"
-                  accessibilityHint={inventorySearchInputAccessibilityHint}
+                  accessibilityHint={busyInputAccessibilityHint(inventorySearchInputAccessibilityHint)}
                   accessibilityState={{ disabled: isBusy, busy: isBusy }}
                   autoCapitalize="characters"
                   autoCorrect={false}
@@ -5987,7 +5988,7 @@ function AppContent() {
                 editable={!isBusy}
                 onFocus={closeColorSuggestionMenu}
                 accessibilityLabel="图纸名称"
-                accessibilityHint={patternNameInputAccessibilityHint}
+                accessibilityHint={busyInputAccessibilityHint(patternNameInputAccessibilityHint)}
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
                 autoCapitalize="none"
                 autoCorrect={false}
@@ -6130,7 +6131,7 @@ function AppContent() {
                   editable={!isBusy}
                   onFocus={closeColorSuggestionMenu}
                   accessibilityLabel="搜索图纸或色号"
-                  accessibilityHint={patternSearchInputAccessibilityHint}
+                  accessibilityHint={busyInputAccessibilityHint(patternSearchInputAccessibilityHint)}
                   accessibilityState={{ disabled: isBusy, busy: isBusy }}
                   autoCapitalize="none"
                   autoCorrect={false}
@@ -6807,7 +6808,7 @@ function AppContent() {
                 editable={!isBusy}
                 onFocus={closeColorSuggestionMenu}
                 accessibilityLabel="搜索账号、库存或图纸"
-                accessibilityHint={accountSearchInputAccessibilityHint}
+                accessibilityHint={busyInputAccessibilityHint(accountSearchInputAccessibilityHint)}
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
                 autoCapitalize="none"
                 autoCorrect={false}
@@ -6941,7 +6942,7 @@ function AppContent() {
                           editable={!isBusy}
                           onFocus={closeColorSuggestionMenu}
                           accessibilityLabel="重命名账号名称"
-                          accessibilityHint={renameInputAccessibilityHint}
+                          accessibilityHint={busyInputAccessibilityHint(renameInputAccessibilityHint)}
                           accessibilityState={{ disabled: isBusy, busy: isBusy }}
                           autoCapitalize="none"
                           autoCorrect={false}
@@ -7264,7 +7265,7 @@ function AppContent() {
                 editable={!isBusy}
                 onFocus={closeColorSuggestionMenu}
                 accessibilityLabel="新账号名称"
-                accessibilityHint={accountNameInputAccessibilityHint}
+                accessibilityHint={busyInputAccessibilityHint(accountNameInputAccessibilityHint)}
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
                 autoCapitalize="none"
                 autoCorrect={false}

@@ -91,6 +91,12 @@ type ColorCodeInputHints = {
   queryHint: string;
 };
 
+type BusyInputAccessibilityHints = {
+  helper: string;
+  textInputLabels: string[];
+  colorCodeInputLabels: string[];
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "text-input-disabled-consistency-report.json");
 const sourceSnapshotPaths = [
@@ -131,6 +137,8 @@ const expectedPatternSearchInputHint = "按图纸名称、MARD 或 COCO 色号�
 const expectedAccountSearchInputHint = "按账号名称、库存色号或图纸内容筛选账号列表，只改变显示结果，不会切换或修改账号。";
 const expectedAccountNameInputHint = "输入内容只会作为待创建账号名称，点击创建并切换后才会新增账号。";
 const expectedRenameInputHint = "输入内容只会作为待保存账号名称，点击保存后才会修改账号名称。";
+const expectedBusyInputAccessibilityHint =
+  "const busyInputAccessibilityHint = (hint: string) => isBusy ? `${hint}当前正在处理操作，完成前不能编辑此输入内容。` : hint;";
 
 const readText = (relativePath: string) => readFileSync(path.join(process.cwd(), relativePath), "utf8");
 const sha256File = (relativePath: string) =>
@@ -358,8 +366,8 @@ assert(
   "low-stock target input must switch its accessibility hint for valid, empty, and invalid target text",
 );
 assert(
-  lowStockTargetBlock.includes("accessibilityHint={lowStockTargetInputAccessibilityHint}"),
-  "low-stock target input must expose its contextual target hint",
+  lowStockTargetBlock.includes("accessibilityHint={busyInputAccessibilityHint(lowStockTargetInputAccessibilityHint)}"),
+  "low-stock target input must expose its contextual target hint and busy edit lockout",
 );
 for (const label of expectedListSearchInputLabels) {
   const searchInputBlock = findTextInputBlockByLabel(label).block;
@@ -397,29 +405,30 @@ assert(appSource.includes(`const patternSearchInputAccessibilityHint = '${expect
 assert(appSource.includes(`const accountSearchInputAccessibilityHint = '${expectedAccountSearchInputHint}';`), "account search input must keep a filter-only hint");
 assert(appSource.includes(`const accountNameInputAccessibilityHint = '${expectedAccountNameInputHint}';`), "new account name input must keep a deferred-create hint");
 assert(appSource.includes(`const renameInputAccessibilityHint = '${expectedRenameInputHint}';`), "rename account input must keep a deferred-save hint");
+assert(appSource.includes(expectedBusyInputAccessibilityHint), "busy-disabled inputs must append a busy edit-lockout accessibility hint");
 assert(
-  findTextInputBlockByLabel("图纸名称").block.includes("accessibilityHint={patternNameInputAccessibilityHint}"),
-  "pattern name input must expose its deferred-create hint",
+  findTextInputBlockByLabel("图纸名称").block.includes("accessibilityHint={busyInputAccessibilityHint(patternNameInputAccessibilityHint)}"),
+  "pattern name input must expose its deferred-create hint and busy edit lockout",
 );
 assert(
-  findTextInputBlockByLabel("搜索库存色号").block.includes("accessibilityHint={inventorySearchInputAccessibilityHint}"),
-  "inventory search input must expose its filter-only hint",
+  findTextInputBlockByLabel("搜索库存色号").block.includes("accessibilityHint={busyInputAccessibilityHint(inventorySearchInputAccessibilityHint)}"),
+  "inventory search input must expose its filter-only hint and busy edit lockout",
 );
 assert(
-  findTextInputBlockByLabel("搜索图纸或色号").block.includes("accessibilityHint={patternSearchInputAccessibilityHint}"),
-  "pattern search input must expose its filter-only hint",
+  findTextInputBlockByLabel("搜索图纸或色号").block.includes("accessibilityHint={busyInputAccessibilityHint(patternSearchInputAccessibilityHint)}"),
+  "pattern search input must expose its filter-only hint and busy edit lockout",
 );
 assert(
-  findTextInputBlockByLabel("搜索账号、库存或图纸").block.includes("accessibilityHint={accountSearchInputAccessibilityHint}"),
-  "account search input must expose its filter-only hint",
+  findTextInputBlockByLabel("搜索账号、库存或图纸").block.includes("accessibilityHint={busyInputAccessibilityHint(accountSearchInputAccessibilityHint)}"),
+  "account search input must expose its filter-only hint and busy edit lockout",
 );
 assert(
-  findTextInputBlockByLabel("新账号名称").block.includes("accessibilityHint={accountNameInputAccessibilityHint}"),
-  "new account name input must expose its deferred-create hint",
+  findTextInputBlockByLabel("新账号名称").block.includes("accessibilityHint={busyInputAccessibilityHint(accountNameInputAccessibilityHint)}"),
+  "new account name input must expose its deferred-create hint and busy edit lockout",
 );
 assert(
-  findTextInputBlockByLabel("重命名账号名称").block.includes("accessibilityHint={renameInputAccessibilityHint}"),
-  "rename account input must expose its deferred-save hint",
+  findTextInputBlockByLabel("重命名账号名称").block.includes("accessibilityHint={busyInputAccessibilityHint(renameInputAccessibilityHint)}"),
+  "rename account input must expose its deferred-save hint and busy edit lockout",
 );
 for (const { label, onSubmitEditing } of expectedSubmitShortcuts) {
   const shortcutInputBlock = findTextInputBlockByLabel(label).block;
@@ -431,24 +440,24 @@ for (const { label, onSubmitEditing } of expectedSubmitShortcuts) {
 for (const label of expectedInventoryEditInputHintLabels) {
   const editInputBlock = findTextInputBlockByLabel(label).block;
   assert(
-    editInputBlock.includes("accessibilityHint={inventoryEditInputAccessibilityHint}"),
-    `${label} must explain that typing only updates the preview until apply`,
+    editInputBlock.includes("accessibilityHint={busyInputAccessibilityHint(inventoryEditInputAccessibilityHint)}"),
+    `${label} must explain that typing only updates the preview until apply and busy blocks editing`,
   );
 }
 for (const label of expectedColorCodeInventoryEditInputHintLabels) {
   const editInputBlock = colorCodeInputBlocks.find(({ block }) => block.includes(`accessibilityLabel="${label}"`))?.block;
   assert(editInputBlock, `missing ColorCodeInput with accessibilityLabel="${label}"`);
   assert(
-    editInputBlock.includes("accessibilityHint={inventoryEditInputAccessibilityHint}"),
-    `${label} must explain that selecting a color only updates the preview until apply`,
+    editInputBlock.includes("accessibilityHint={busyInputAccessibilityHint(inventoryEditInputAccessibilityHint)}"),
+    `${label} must explain that selecting a color only updates the preview until apply and busy blocks editing`,
   );
 }
 for (const label of expectedColorCodeQueryInputHintLabels) {
   const queryInputBlock = colorCodeInputBlocks.find(({ block }) => block.includes(`accessibilityLabel="${label}"`))?.block;
   assert(queryInputBlock, `missing ColorCodeInput with accessibilityLabel="${label}"`);
   assert(
-    queryInputBlock.includes("accessibilityHint={colorQueryInputAccessibilityHint}"),
-    `${label} must explain that querying does not modify inventory`,
+    queryInputBlock.includes("accessibilityHint={busyInputAccessibilityHint(colorQueryInputAccessibilityHint)}"),
+    `${label} must explain that querying does not modify inventory and busy blocks editing`,
   );
 }
 assert.deepEqual(issues, [], "TextInput disabled-state consistency issues were found");
@@ -513,6 +522,23 @@ const colorCodeInputHints: ColorCodeInputHints = {
   queryInputLabels: [...expectedColorCodeQueryInputHintLabels],
   queryHint: expectedColorQueryInputHint,
 };
+const busyInputAccessibilityHints: BusyInputAccessibilityHints = {
+  helper: "当前正在处理操作，完成前不能编辑此输入内容。",
+  textInputLabels: [
+    ...expectedInventoryEditInputHintLabels,
+    "低库存补货目标",
+    "图纸名称",
+    "搜索库存色号",
+    "搜索图纸或色号",
+    "搜索账号、库存或图纸",
+    "新账号名称",
+    "重命名账号名称",
+  ],
+  colorCodeInputLabels: [
+    ...expectedColorCodeInventoryEditInputHintLabels,
+    ...expectedColorCodeQueryInputHintLabels,
+  ],
+};
 
 let report = {
   generatedAt: new Date().toISOString(),
@@ -553,6 +579,7 @@ let report = {
   passiveDoneDismiss,
   inventoryEditInputHints,
   colorCodeInputHints,
+  busyInputAccessibilityHints,
   assertions: [
     "busy-disabled TextInput controls share the same visual disabled style",
     "busy-disabled TextInput controls become non-editable with the same condition",
@@ -576,6 +603,7 @@ let report = {
     "code-only search auto-capitalizes bead codes while mixed name/code search preserves user-typed case",
     "all TextInput placeholders use a shared readable color and compact low-stock target placeholder",
     "low-stock target input explains valid and invalid target changes before replenishment suggestions update",
+    "busy-disabled inputs append an accessibility hint explaining that current work must finish before editing",
     "passive done inputs dismiss the mobile keyboard without triggering another action",
     "inventory edit inputs explain that typing updates previews and does not save until apply",
     "ColorCodeInput controls explain whether color entry edits inventory preview or only queries stock",

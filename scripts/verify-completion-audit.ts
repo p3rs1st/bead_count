@@ -1349,6 +1349,7 @@ const expectedTextInputDisabledConsistencyAssertions = [
   "code-only search auto-capitalizes bead codes while mixed name/code search preserves user-typed case",
   "all TextInput placeholders use a shared readable color and compact low-stock target placeholder",
   "low-stock target input explains valid and invalid target changes before replenishment suggestions update",
+  "busy-disabled inputs append an accessibility hint explaining that current work must finish before editing",
   "passive done inputs dismiss the mobile keyboard without triggering another action",
   "inventory edit inputs explain that typing updates previews and does not save until apply",
   "ColorCodeInput controls explain whether color entry edits inventory preview or only queries stock",
@@ -4064,7 +4065,7 @@ const expectedLowStockTargetValidationEvidence = [
       "empty low stock replenishment target explains default-value fallback",
       "fractional low stock replenishment target shows default-value hint",
     ],
-    sourceCheckCount: 40,
+    sourceCheckCount: 41,
     reportCount: 2,
   },
   {
@@ -5628,6 +5629,11 @@ const textInputDisabledConsistencyReport = JSON.parse(readText("docs/test-cases/
     inventoryEditInputLabels: string[];
     queryInputLabels: string[];
     queryHint: string;
+  };
+  busyInputAccessibilityHints: {
+    helper: string;
+    textInputLabels: string[];
+    colorCodeInputLabels: string[];
   };
   assertions: string[];
   limitation: string;
@@ -10666,6 +10672,26 @@ assert.deepEqual(
     queryHint: "输入内容只会查询当前库存和图纸需求，不会修改库存数量。",
   },
   "TextInput disabled-state consistency report must pin ColorCodeInput hint semantics",
+);
+assert.deepEqual(
+  textInputDisabledConsistencyReport.busyInputAccessibilityHints,
+  {
+    helper: "当前正在处理操作，完成前不能编辑此输入内容。",
+    textInputLabels: [
+      "单色增删数量",
+      "批量增删颜色列表",
+      "批量同增删数量",
+      "低库存补货目标",
+      "图纸名称",
+      "搜索库存色号",
+      "搜索图纸或色号",
+      "搜索账号、库存或图纸",
+      "新账号名称",
+      "重命名账号名称",
+    ],
+    colorCodeInputLabels: ["单色 MARD 色号", "单色 COCO 色号", "查询 MARD 色号", "查询 COCO 色号"],
+  },
+  "TextInput disabled-state consistency report must pin busy edit-lockout accessibility hint coverage",
 );
 assert.deepEqual(
   textInputDisabledConsistencyReport.assertions,
@@ -31716,6 +31742,7 @@ let report = {
       passiveDoneDismiss: textInputDisabledConsistencyReport.passiveDoneDismiss,
       inventoryEditInputHints: textInputDisabledConsistencyReport.inventoryEditInputHints,
       colorCodeInputHints: textInputDisabledConsistencyReport.colorCodeInputHints,
+      busyInputAccessibilityHints: textInputDisabledConsistencyReport.busyInputAccessibilityHints,
       assertions: textInputDisabledConsistencyReport.assertions,
       limitation: textInputDisabledConsistencyReport.limitation,
     },
