@@ -2224,7 +2224,7 @@ function AppContent() {
     return {
       ...item,
       selected,
-      metaLabel: isBusy ? '处理中' : summary.label,
+      metaLabel: summary.label,
       accessibilityLabel: isBusy
         ? `切换到${item.label}页，${summary.accessibilityLabel}，处理中`
         : `切换到${item.label}页，${summary.accessibilityLabel}`,

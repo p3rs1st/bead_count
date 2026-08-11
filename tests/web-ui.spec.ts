@@ -2388,7 +2388,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByRole("button", { name: /创建账号并切换，保存中/ })).toContainText("保存中");
   await expect(page.getByRole("button", { name: /切换到库存页/ })).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("button", { name: /切换到库存页.*处理中/ })).toHaveAttribute("aria-label", /处理中$/);
-  await expect(page.getByRole("button", { name: /切换到库存页/ })).toContainText("处理中");
+  await expect(page.getByRole("button", { name: /切换到库存页/ })).toContainText("3 色");
   await expect(operationNotice(page)).toContainText("已在当前账号");
   await expect(operationNotice(page)).toContainText("默认账号 · 3 色、45 个拼豆、0 张图纸、0 个图纸用量");
   await expect(operationNotice(page)).toContainText("账号数据未改变。");
@@ -4215,7 +4215,7 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByText("当前筛选下没有库存。")).toHaveCount(0);
   await expect(page.getByRole("button", { name: /切换到图纸页/ })).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("button", { name: /切换到图纸页.*处理中/ })).toHaveAttribute("aria-label", /处理中$/);
-  await expect(page.getByRole("button", { name: /切换到图纸页/ })).toContainText("处理中");
+  await expect(page.getByRole("button", { name: /切换到图纸页/ })).toContainText("缺 1");
   await page.getByRole("button", { name: /切换到图纸页/ }).click({ force: true });
   await expect(page.getByText("单色增删")).toBeVisible();
   await expect(page.getByText("选择图片并识别")).toHaveCount(0);
@@ -4269,10 +4269,10 @@ test("busy states disable long-action controls before file selection completes",
   await expect(dataLowStockFillButton).toContainText("处理中");
   await expect(page.getByRole("button", { name: /切换到图纸页/ })).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("button", { name: /切换到图纸页.*处理中/ })).toHaveAttribute("aria-label", /处理中$/);
-  await expect(page.getByRole("button", { name: /切换到图纸页/ })).toContainText("处理中");
+  await expect(page.getByRole("button", { name: /切换到图纸页/ })).toContainText("缺 1");
   await expect(page.getByRole("button", { name: /切换到账号页/ })).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("button", { name: /切换到账号页.*处理中/ })).toHaveAttribute("aria-label", /处理中$/);
-  await expect(page.getByRole("button", { name: /切换到账号页/ })).toContainText("处理中");
+  await expect(page.getByRole("button", { name: /切换到账号页/ })).toContainText("2 个");
   await page.getByRole("button", { name: /切换到图纸页/ }).click({ force: true });
   await expect(page.getByText("导入导出")).toBeVisible();
   await expect(page.getByText("选择图片并识别")).toHaveCount(0);
