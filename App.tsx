@@ -2166,6 +2166,7 @@ function AppContent() {
   const busyBatchFillAccessibilityHint = (hint: string) => isBusy ? `${hint}当前正在处理操作，完成前不能填入或修改批量输入。` : hint;
   const busyPatternCardActionAccessibilityHint = (hint: string) => isBusy ? `${hint}当前正在处理操作，完成前不能操作该图纸。` : hint;
   const busyAccountActionAccessibilityHint = (hint: string, action: string) => isBusy ? `${hint}当前正在处理操作，完成前不能${action}。` : hint;
+  const busyFileActionAccessibilityHint = (hint: string, action: string) => isBusy ? `${hint}当前正在处理操作，完成前不能${action}。` : hint;
   const busyDismissAccessibilityHint = (hint: string) => isBusy ? `${hint}当前正在处理操作，完成前不能关闭或取消此面板。` : hint;
   const busyClearAccessibilityHint = (hint: string, target = '此输入内容') => isBusy ? `${hint}当前正在处理操作，完成前不能清空或重置${target}。` : hint;
   const inventoryFilterCounts = activeInventorySummary.filterCounts;
@@ -3071,11 +3072,16 @@ function AppContent() {
   const inventoryExportAccessibilityLabel = isBusy ? `导出当前账号库存 Excel，${inventoryExportActionText}` : '导出当前账号库存 Excel';
   const backupExportAccessibilityLabel = isBusy ? `导出当前账号完整数据备份，${backupExportActionText}` : '导出当前账号完整数据备份';
   const backupImportAccessibilityLabel = isBusy ? `导入完整数据备份到当前账号，${backupImportActionText}` : '导入完整数据备份到当前账号';
-  const excelImportAccessibilityHint = `会打开文件选择器，并把 Excel 增删记录应用到当前账号：${activeAccount?.name ?? '当前账号'}；正数增加、负数扣减，其他账号不会被修改，完成或失败都会提示。`;
-  const patternImportAccessibilityHint = `会打开图片选择器，以 ${trimmedPatternName || '图片文件名'} 新增图纸并在后台识别用量；不会立即扣减库存，完成或失败都会提示。`;
-  const inventoryExportAccessibilityHint = `会导出 ${activeAccount?.name ?? '当前账号'} 的库存 Excel，适合补货核对；不会修改库存、图纸或账号数据，完成或失败都会提示。`;
-  const backupExportAccessibilityHint = `会导出 ${activeAccount?.name ?? '当前账号'} 的完整备份，包含库存、图纸记录和图片；不会修改账号数据，完成或失败都会提示。`;
-  const backupImportAccessibilityHint = `会打开文件选择器，并把完整备份合并到当前账号：${activeAccount?.name ?? '当前账号'}；其他账号不会被覆盖，同色库存按数量累加，图纸会新增到列表顶部，完成或失败都会提示。`;
+  const excelImportBaseAccessibilityHint = `会打开文件选择器，并把 Excel 增删记录应用到当前账号：${activeAccount?.name ?? '当前账号'}；正数增加、负数扣减，其他账号不会被修改，完成或失败都会提示。`;
+  const excelImportAccessibilityHint = busyFileActionAccessibilityHint(excelImportBaseAccessibilityHint, '再次导入 Excel');
+  const patternImportBaseAccessibilityHint = `会打开图片选择器，以 ${trimmedPatternName || '图片文件名'} 新增图纸并在后台识别用量；不会立即扣减库存，完成或失败都会提示。`;
+  const patternImportAccessibilityHint = busyFileActionAccessibilityHint(patternImportBaseAccessibilityHint, '选择或识别新图纸');
+  const inventoryExportBaseAccessibilityHint = `会导出 ${activeAccount?.name ?? '当前账号'} 的库存 Excel，适合补货核对；不会修改库存、图纸或账号数据，完成或失败都会提示。`;
+  const inventoryExportAccessibilityHint = busyFileActionAccessibilityHint(inventoryExportBaseAccessibilityHint, '再次导出库存');
+  const backupExportBaseAccessibilityHint = `会导出 ${activeAccount?.name ?? '当前账号'} 的完整备份，包含库存、图纸记录和图片；不会修改账号数据，完成或失败都会提示。`;
+  const backupExportAccessibilityHint = busyFileActionAccessibilityHint(backupExportBaseAccessibilityHint, '再次导出完整备份');
+  const backupImportBaseAccessibilityHint = `会打开文件选择器，并把完整备份合并到当前账号：${activeAccount?.name ?? '当前账号'}；其他账号不会被覆盖，同色库存按数量累加，图纸会新增到列表顶部，完成或失败都会提示。`;
+  const backupImportAccessibilityHint = busyFileActionAccessibilityHint(backupImportBaseAccessibilityHint, '再次导入完整备份');
   const dataLowStockFillActionText = hasLowStockReplenishment ? isBusy ? '处理中' : '填入补货' : '无需补货';
   const dataLowStockFillAccessibilityLabel = isBusy
     ? '从数据概览填入低库存补货到批量输入，处理中'

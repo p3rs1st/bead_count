@@ -3722,7 +3722,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["选择 Excel", "解析 Excel", "保存库存"],
     disabledControl: "从 Excel 导入增删记录",
     completionFeedback: "Excel 已导入",
-    sourceCheckCount: 50,
+    sourceCheckCount: 52,
   },
   {
     id: "pattern-import",
@@ -3730,7 +3730,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["选择图纸", "准备图纸", "识别图纸"],
     disabledControl: "选择图片并识别",
     completionFeedback: "识别成功",
-    sourceCheckCount: 40,
+    sourceCheckCount: 41,
   },
   {
     id: "inventory-export",
@@ -3738,7 +3738,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["导出库存", "生成库存表", "准备库存文件", "保存库存文件", "分享库存文件"],
     disabledControl: "导出库存 Excel",
     completionFeedback: "导出库存 Excel 完成",
-    sourceCheckCount: 22,
+    sourceCheckCount: 23,
   },
   {
     id: "inventory-mutating-actions",
@@ -3754,7 +3754,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["导出数据", "打包备份", "准备备份文件", "保存备份", "分享备份"],
     disabledControl: "导出完整数据备份",
     completionFeedback: "导出完整数据备份完成",
-    sourceCheckCount: 31,
+    sourceCheckCount: 32,
   },
   {
     id: "backup-import",
@@ -3762,7 +3762,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["选择备份", "解析备份", "还原图纸", "保存数据"],
     disabledControl: "导入完整数据到当前账号",
     completionFeedback: "数据已导入",
-    sourceCheckCount: 37,
+    sourceCheckCount: 38,
   },
   {
     id: "pattern-export",
@@ -4676,7 +4676,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "busy-runner-contract",
-    sourceCheckCount: 297,
+    sourceCheckCount: 303,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 10,
@@ -4792,8 +4792,8 @@ const expectedLongActionEntryPointEvidence = [
     reportCount: 2,
     checkedItemCount: 3,
   },
-  { id: "excel-import", label: "导入 Excel 库存增删记录", sourceCheckCount: 12, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 4 },
-  { id: "pattern-import", label: "选择图纸图片并识别", sourceCheckCount: 12, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 4 },
+  { id: "excel-import", label: "导入 Excel 库存增删记录", sourceCheckCount: 14, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 4 },
+  { id: "pattern-import", label: "选择图纸图片并识别", sourceCheckCount: 13, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 4 },
   {
     id: "filtered-pattern-shortage-fill",
     label: "填入当前筛选图纸合并缺口到批量输入",
@@ -4810,9 +4810,9 @@ const expectedLongActionEntryPointEvidence = [
   { id: "pattern-export", label: "图纸导出", sourceCheckCount: 11, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 6 },
   { id: "pattern-delete-entry", label: "图纸删除入口", sourceCheckCount: 9, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 3 },
   { id: "pattern-delete-confirm", label: "确认删除图纸", sourceCheckCount: 11, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 6 },
-  { id: "inventory-export", label: "导出当前账号库存 Excel", sourceCheckCount: 15, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 5 },
-  { id: "backup-export", label: "导出当前账号完整数据备份", sourceCheckCount: 16, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 5 },
-  { id: "backup-import", label: "导入完整数据备份到当前账号", sourceCheckCount: 17, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 5 },
+  { id: "inventory-export", label: "导出当前账号库存 Excel", sourceCheckCount: 16, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 5 },
+  { id: "backup-export", label: "导出当前账号完整数据备份", sourceCheckCount: 17, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 5 },
+  { id: "backup-import", label: "导入完整数据备份到当前账号", sourceCheckCount: 18, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 5 },
   { id: "account-create", label: "创建账号并切换", sourceCheckCount: 13, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 3 },
   { id: "account-switch", label: "切换账号", sourceCheckCount: 10, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 7 },
   { id: "account-rename-save", label: "保存重命名账号", sourceCheckCount: 12, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 6 },

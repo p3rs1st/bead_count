@@ -287,7 +287,9 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "notifyImportStarted('Excel 导入', `${activeAccountName} 的库存增删记录已开始解析，只会应用到当前账号库存`);",
       "busyRef.current = '保存库存';\n      setBusy('保存库存');",
       "const excelImportAccessibilityLabel = isBusy ? `导入 Excel 库存增删记录，${excelImportActionText}` : '导入 Excel 库存增删记录';",
-      "const excelImportAccessibilityHint = `会打开文件选择器，并把 Excel 增删记录应用到当前账号：${activeAccount?.name ?? '当前账号'}；正数增加、负数扣减，其他账号不会被修改，完成或失败都会提示。`;",
+      "const busyFileActionAccessibilityHint = (hint: string, action: string) => isBusy ? `${hint}当前正在处理操作，完成前不能${action}。` : hint;",
+      "const excelImportBaseAccessibilityHint = `会打开文件选择器，并把 Excel 增删记录应用到当前账号：${activeAccount?.name ?? '当前账号'}；正数增加、负数扣减，其他账号不会被修改，完成或失败都会提示。`;",
+      "const excelImportAccessibilityHint = busyFileActionAccessibilityHint(excelImportBaseAccessibilityHint, '再次导入 Excel');",
       "accessibilityHint={excelImportAccessibilityHint}",
     ],
     reportEvidence: [
@@ -317,7 +319,8 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "busyRef.current = '识别图纸';\n      setBusy('识别图纸');",
       "notifyPatternRecognitionStarted(patternDisplayName, activeAccountName);",
       "const patternImportAccessibilityLabel = isBusy ? `选择图纸图片并识别，${patternImportActionText}` : '选择图纸图片并识别';",
-      "const patternImportAccessibilityHint = `会打开图片选择器，以 ${trimmedPatternName || '图片文件名'} 新增图纸并在后台识别用量；不会立即扣减库存，完成或失败都会提示。`;",
+      "const patternImportBaseAccessibilityHint = `会打开图片选择器，以 ${trimmedPatternName || '图片文件名'} 新增图纸并在后台识别用量；不会立即扣减库存，完成或失败都会提示。`;",
+      "const patternImportAccessibilityHint = busyFileActionAccessibilityHint(patternImportBaseAccessibilityHint, '选择或识别新图纸');",
       "accessibilityHint={patternImportAccessibilityHint}",
     ],
     reportEvidence: [
@@ -672,7 +675,8 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "disabled={isInventoryExportDisabled}",
       "accessibilityState={{ disabled: isInventoryExportDisabled, busy: isBusy }}",
       "const inventoryExportAccessibilityLabel = isBusy ? `导出当前账号库存 Excel，${inventoryExportActionText}` : '导出当前账号库存 Excel';",
-      "const inventoryExportAccessibilityHint = `会导出 ${activeAccount?.name ?? '当前账号'} 的库存 Excel，适合补货核对；不会修改库存、图纸或账号数据，完成或失败都会提示。`;",
+      "const inventoryExportBaseAccessibilityHint = `会导出 ${activeAccount?.name ?? '当前账号'} 的库存 Excel，适合补货核对；不会修改库存、图纸或账号数据，完成或失败都会提示。`;",
+      "const inventoryExportAccessibilityHint = busyFileActionAccessibilityHint(inventoryExportBaseAccessibilityHint, '再次导出库存');",
       "accessibilityHint={inventoryExportAccessibilityHint}",
     ],
     reportEvidence: [
@@ -704,7 +708,8 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "disabled={isBackupExportDisabled}",
       "accessibilityState={{ disabled: isBackupExportDisabled, busy: isBusy }}",
       "const backupExportAccessibilityLabel = isBusy ? `导出当前账号完整数据备份，${backupExportActionText}` : '导出当前账号完整数据备份';",
-      "const backupExportAccessibilityHint = `会导出 ${activeAccount?.name ?? '当前账号'} 的完整备份，包含库存、图纸记录和图片；不会修改账号数据，完成或失败都会提示。`;",
+      "const backupExportBaseAccessibilityHint = `会导出 ${activeAccount?.name ?? '当前账号'} 的完整备份，包含库存、图纸记录和图片；不会修改账号数据，完成或失败都会提示。`;",
+      "const backupExportAccessibilityHint = busyFileActionAccessibilityHint(backupExportBaseAccessibilityHint, '再次导出完整备份');",
       "accessibilityHint={backupExportAccessibilityHint}",
     ],
     reportEvidence: [
@@ -737,7 +742,8 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "disabled={isBackupImportDisabled}",
       "accessibilityState={{ disabled: isBackupImportDisabled, busy: isBusy }}",
       "const backupImportAccessibilityLabel = isBusy ? `导入完整数据备份到当前账号，${backupImportActionText}` : '导入完整数据备份到当前账号';",
-      "const backupImportAccessibilityHint = `会打开文件选择器，并把完整备份合并到当前账号：${activeAccount?.name ?? '当前账号'}；其他账号不会被覆盖，同色库存按数量累加，图纸会新增到列表顶部，完成或失败都会提示。`;",
+      "const backupImportBaseAccessibilityHint = `会打开文件选择器，并把完整备份合并到当前账号：${activeAccount?.name ?? '当前账号'}；其他账号不会被覆盖，同色库存按数量累加，图纸会新增到列表顶部，完成或失败都会提示。`;",
+      "const backupImportAccessibilityHint = busyFileActionAccessibilityHint(backupImportBaseAccessibilityHint, '再次导入完整备份');",
       "accessibilityHint={backupImportAccessibilityHint}",
     ],
     reportEvidence: [
