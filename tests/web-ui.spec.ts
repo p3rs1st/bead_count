@@ -2873,7 +2873,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(activeAccountCard).toContainText("当前");
   await expect(activeAccountLowStockFillButton).toHaveAttribute("aria-disabled", "true");
   await expect(activeAccountLowStockFillButton).toHaveAttribute("aria-label", "临时账号 从账号卡片填入低库存补货到批量输入，处理中");
-  await expect(activeAccountLowStockFillButton).toContainText("处理中");
+  await expect(activeAccountLowStockFillButton).toContainText("补货");
   await expect(operationNotice(page)).toContainText("账号已重命名");
   await expect(operationNotice(page)).toContainText("备用账号 → 忙碌备用");
   await expect(page.getByLabel("正在处理：保存账号")).toHaveCount(0);
@@ -3069,9 +3069,9 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(busySaveRenameAccountButton).toHaveAttribute("aria-label", "保存重命名账号，保存中");
   await expect(busySaveRenameAccountButton).toContainText("保存中");
   await expect(page.getByLabel("临时账号 重命名，处理中")).toHaveAttribute("aria-disabled", "true");
-  await expect(page.getByLabel("临时账号 重命名，处理中")).toContainText("处理中");
+  await expect(page.getByLabel("临时账号 重命名，处理中")).toContainText("重命名");
   await expect(page.getByLabel("临时账号 删除，处理中")).toHaveAttribute("aria-disabled", "true");
-  await expect(page.getByLabel("临时账号 删除，处理中")).toContainText("处理中");
+  await expect(page.getByLabel("临时账号 删除，处理中")).toContainText("删除");
   const busyRenameCancelButton = page.getByLabel(/^取消重命名账号/);
   await expect(busyRenameCancelButton).toHaveAttribute("aria-disabled", "true");
   await expect(busyRenameCancelButton).toHaveAttribute("aria-label", "取消重命名账号，处理中");
