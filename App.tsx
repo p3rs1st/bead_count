@@ -1975,7 +1975,7 @@ function AppContent() {
   const busyRef = useRef('');
   const isBusy = Boolean(busy);
   const noticeAccessibilityHint = notice ? [notice.title, notice.message].filter(Boolean).join('：') : '';
-  const noticeCloseActionText = isBusy ? '处理中' : '关闭';
+  const noticeCloseActionText = '关闭';
   const noticeCloseAccessibilityLabel = isBusy ? '关闭操作通知，处理中' : '关闭操作通知';
   const noticeCloseAccessibilityHint = isBusy
     ? '当前操作还在处理中，完成前不能关闭通知；完成或失败都会提示结果。'

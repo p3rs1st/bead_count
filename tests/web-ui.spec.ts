@@ -4329,7 +4329,7 @@ test("busy states disable long-action controls before file selection completes",
   const busyNoticeCloseButton = page.getByLabel(/^关闭操作通知/);
   await expect(busyNoticeCloseButton).toHaveAttribute("aria-disabled", "true");
   await expect(busyNoticeCloseButton).toHaveAttribute("aria-label", "关闭操作通知，处理中");
-  await expect(busyNoticeCloseButton).toContainText("处理中");
+  await expect(busyNoticeCloseButton).toContainText("关闭");
   await busyNoticeCloseButton.click({ force: true });
   await expect(operationNotice(page)).toBeVisible();
   const busyFilteredPatternShortageFillButton = page.getByLabel(/^填入当前筛选图纸合并缺口到批量输入/);
