@@ -240,7 +240,7 @@ assertIncludes(appSource, "const isShowMorePatternsDisabled = isBusy;", "precomp
 assertIncludes(appSource, "const isCollapsePatternsDisabled = isBusy;", "precomputed pattern window disabled states");
 assertIncludes(appSource, "const hasCustomPatternListView = patternFilter !== 'all' || hasPatternSearch;", "precomputed pattern window reset state");
 assertIncludes(appSource, "const isPatternListViewResetDisabled = !hasCustomPatternListView || isBusy;", "precomputed pattern window reset state");
-assertIncludes(appSource, "const patternListViewResetActionText = hasCustomPatternListView ? isBusy ? '处理中' : '恢复全部' : '已全部';", "pattern window reset action labels");
+assertIncludes(appSource, "const patternListViewResetActionText = hasCustomPatternListView ? '恢复全部' : '已全部';", "pattern window reset action labels");
 assertExcludes(appSource, "const canResetPatternListView = patternFilter !== 'all' || hasPatternSearch;", "raw pattern window reset state");
 assertExcludes(appSource, "const isPatternListViewResetDisabled = !canResetPatternListView || isBusy;", "raw pattern window reset state");
 assertIncludes(appSource, "const zoomedPatternBeadTotal = useMemo(", "memoized zoom subtitle totals");

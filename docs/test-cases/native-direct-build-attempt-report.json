@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-11T11:12:28.526Z",
+  "generatedAt": "2026-08-11T11:32:35.774Z",
   "passed": true,
   "sourceSnapshots": [
     {
@@ -8,7 +8,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "ab94f246a4ddcf06b15a0f894bbd813937a93e31dda35f613762523871e31320"
+      "sha256": "14d9b3a696d0adf07a89b9eb95cd1b009568cb0dfbd35a68e436b418a1cb742a"
     },
     {
       "file": "index.ts",
@@ -68,7 +68,7 @@
   "appSourceFreshness": {
     "currentAppSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "84aff290dff4cc1f0caf312f09b9e05177f71a56bef3f6ff05f5dcafd14a9519",
+      "value": "6b430d8189301225facda0631bd5dfb85aa3969722d98acb7690167eb3587b19",
       "files": [
         "App.tsx",
         "app.json",
@@ -191,14 +191,14 @@
           "signal": null,
           "stdoutTail": [
             "HTTP/1.1 307 Temporary Redirect",
-            "Date: Tue, 11 Aug 2026 11:12:03 GMT",
+            "Date: Tue, 11 Aug 2026 11:32:14 GMT",
             "Content-Type: text/html; charset=UTF-8",
             "Content-Length: 169",
             "Connection: keep-alive",
             "Location: https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
             "Strict-Transport-Security: max-age=31536000; includeSubDomains; preload",
             "Server: cloudflare",
-            "CF-RAY: a296cd953d53d7ab-LAX"
+            "CF-RAY: a296eb268e5c8e47-LAX"
           ],
           "stderrTail": []
         },
@@ -210,11 +210,11 @@
           "stdoutTail": [
             "http_code=307",
             "url_effective=https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
-            "remote_ip=2606:4700::6810:4865",
-            "time_total=15.005173"
+            "remote_ip=104.16.72.101",
+            "time_total=11.144730"
           ],
           "stderrTail": [
-            "curl: (28) Failed to connect to github.com port 443 after 10001 ms: Timeout was reached"
+            "curl: (28) Connection timeout after 10000 ms"
           ]
         },
         "githubReleaseProbe": {

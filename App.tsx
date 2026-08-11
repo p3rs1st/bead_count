@@ -2147,7 +2147,7 @@ function AppContent() {
   const lowStockReplenishText = activeInventorySummary.lowStockReplenishText;
   const hiddenLowStockText = activeInventorySummary.hiddenLowStockText;
   const lowStockEmptyText = activeInventorySummary.lowStockEmptyText;
-  const lowStockReplenishmentActionText = hasLowStockReplenishment ? isBusy ? '处理中' : `补到 ${lowStockTarget} 个` : '无需补货';
+  const lowStockReplenishmentActionText = hasLowStockReplenishment ? `补到 ${lowStockTarget} 个` : '无需补货';
   const lowStockReplenishmentAccessibilityLabel = isBusy
     ? '填入低库存补货到批量输入，处理中'
     : hasLowStockReplenishment
@@ -2308,7 +2308,7 @@ function AppContent() {
   const inventoryFilterActionText = (label: string, count: number) => `${label} ${count}`;
   const hasCustomInventoryListView = inventoryFilter !== 'all' || hasInventorySearch;
   const isInventoryListViewResetDisabled = !hasCustomInventoryListView || isBusy;
-  const inventoryListViewResetActionText = hasCustomInventoryListView ? isBusy ? '处理中' : '恢复全部' : '已全部';
+  const inventoryListViewResetActionText = hasCustomInventoryListView ? '恢复全部' : '已全部';
   const inventoryListViewResetAccessibilityLabel = hasCustomInventoryListView ? isBusy ? '恢复全部库存筛选和搜索，处理中' : '恢复全部库存筛选和搜索' : '库存已显示全部筛选和搜索';
   const inventoryListViewResetBaseAccessibilityHint = hasCustomInventoryListView
     ? `会清空库存搜索并切回全部筛选，恢复后显示 ${activeData.inventory.length} 色库存；不会修改库存数量。`
@@ -2531,7 +2531,7 @@ function AppContent() {
   const patternFilterActionText = (label: string, count: number) => `${label} ${count}`;
   const hasCustomPatternListView = patternFilter !== 'all' || hasPatternSearch;
   const isPatternListViewResetDisabled = !hasCustomPatternListView || isBusy;
-  const patternListViewResetActionText = hasCustomPatternListView ? isBusy ? '处理中' : '恢复全部' : '已全部';
+  const patternListViewResetActionText = hasCustomPatternListView ? '恢复全部' : '已全部';
   const patternListViewResetAccessibilityLabel = hasCustomPatternListView ? isBusy ? '恢复全部图纸筛选和搜索，处理中' : '恢复全部图纸筛选和搜索' : '图纸已显示全部筛选和搜索';
   const patternListViewResetBaseAccessibilityHint = hasCustomPatternListView
     ? `会清空图纸搜索并切回全部筛选，恢复后显示 ${activeData.patterns.length} 张图纸；不会修改图纸或库存。`
@@ -2970,9 +2970,9 @@ function AppContent() {
   const selectedPatternCloseActionText = '关闭';
   const selectedPatternCloseAccessibilityLabel = isBusy ? '关闭图纸明细，处理中' : '关闭图纸明细';
   const selectedPatternCloseAccessibilityHint = busyDismissAccessibilityHint('只会关闭图纸明细并返回图纸列表，不会修改图纸或库存。');
-  const selectedPatternShortageFillActionText = isBusy ? '处理中' : '补齐该图纸缺口';
-  const selectedPatternZoomActionText = isBusy ? '处理中' : '打开全屏';
-  const selectedPatternEditActionText = isBusy ? '处理中' : '编辑';
+  const selectedPatternShortageFillActionText = '补齐该图纸缺口';
+  const selectedPatternZoomActionText = '打开全屏';
+  const selectedPatternEditActionText = '编辑';
   const zoomedPatternTitleText = zoomedPattern?.name ?? '';
   const zoomedPatternBeadTotal = useMemo(
     () => zoomedPattern ? totalPatternBeads(zoomedPattern) : 0,
@@ -2999,7 +2999,7 @@ function AppContent() {
   const isPatternShortageFillDisabled = !patternAction || isBusy;
   const isPatternDeductConfirmDisabled = patternActionShortageCount > 0 || !patternAction || isBusy;
   const isPatternForceDeductDisabled = !patternAction || isBusy;
-  const patternShortageFillActionText = isBusy ? '处理中' : '补齐缺口';
+  const patternShortageFillActionText = '补齐缺口';
   const patternShortageFillAccessibilityLabel = isBusy ? '填入图纸缺口到批量输入，处理中' : '填入图纸缺口到批量输入';
   const patternShortageFillAccessibilityHint = patternActionShortageCount
     ? `会把 ${patternActionShortageCount} 色图纸缺口填入批量输入，共缺 ${patternActionData?.shortageTotal ?? 0} 个；仅更新批量输入，库存数量未改变；批量应用后当前账号库存 ${patternActionData?.afterRefillTotal ?? totalBeads} 个。`
@@ -3059,7 +3059,7 @@ function AppContent() {
   const patternSearchClearAccessibilityHint = hasPatternSearch ? busyClearAccessibilityHint(inputClearAccessibilityHint, '图纸搜索输入') : '当前没有可清空的图纸搜索输入。';
   const isFilteredPatternShortageFillDisabled = !filteredPatternCombinedShortage.colorCount || isBusy;
   const filteredPatternShortageFillText = filteredPatternCombinedShortage.colorCount
-    ? isBusy ? '处理中' : '补齐当前筛选缺口'
+    ? '补齐当前筛选缺口'
     : '当前筛选无需补货';
   const filteredPatternShortageFillAccessibilityLabel = isBusy
     ? '填入当前筛选图纸合并缺口到批量输入，处理中'
@@ -3095,7 +3095,7 @@ function AppContent() {
   const backupExportAccessibilityHint = busyFileActionAccessibilityHint(backupExportBaseAccessibilityHint, '再次导出完整备份');
   const backupImportBaseAccessibilityHint = `会打开文件选择器，并把完整备份合并到当前账号：${activeAccount?.name ?? '当前账号'}；其他账号不会被覆盖，同色库存按数量累加，图纸会新增到列表顶部，完成或失败都会提示。`;
   const backupImportAccessibilityHint = busyFileActionAccessibilityHint(backupImportBaseAccessibilityHint, '再次导入完整备份');
-  const dataLowStockFillActionText = hasLowStockReplenishment ? isBusy ? '处理中' : '填入补货' : '无需补货';
+  const dataLowStockFillActionText = hasLowStockReplenishment ? '填入补货' : '无需补货';
   const dataLowStockFillAccessibilityLabel = isBusy
     ? '从数据概览填入低库存补货到批量输入，处理中'
     : hasLowStockReplenishment
@@ -3620,7 +3620,7 @@ function AppContent() {
   const queryClearActionText = hasQueryInput ? isBusy ? '处理中' : '清空' : '无内容';
   const queryClearAccessibilityLabel = hasQueryInput ? isBusy ? '清空查询颜色，处理中' : '清空查询颜色' : '查询颜色暂无内容可清空';
   const queryClearAccessibilityHint = hasQueryInput ? busyClearAccessibilityHint(inputClearAccessibilityHint, '查询输入') : '当前没有可清空的查询输入。';
-  const collectionFillActionText = (label: string) => isBusy ? '处理中' : label;
+  const collectionFillActionText = (label: string) => label;
   const collectionFillAccessibilityLabel = (label: string) => isBusy ? `填入${label}到批量输入，处理中` : `填入${label}到批量输入`;
   const collectionFillAccessibilityHint = (label: string, colorCount: number) => `会把 ${label} 的 ${colorCount} 种颜色填入批量输入，共享数量会清空；仅更新批量输入，库存数量未改变；批量应用后才会修改库存。`;
   const isBatchActionDisabled = !hasBatchInput || isBusy;

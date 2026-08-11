@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-11T11:08:30.645Z",
+  "generatedAt": "2026-08-11T11:28:39.573Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "9debf4d5fc0c985ac07f0b4d38b847b78eb42e417b1030868ac1def83c7e706e"
+      "sha256": "409b9d61fdafdeb032d6c307c13fd348140cf02edb673d6ffca036c1a2a3f32c"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "ab94f246a4ddcf06b15a0f894bbd813937a93e31dda35f613762523871e31320"
+      "sha256": "14d9b3a696d0adf07a89b9eb95cd1b009568cb0dfbd35a68e436b418a1cb742a"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,13 +24,13 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "619c13c99ebcfdcd6c76aa5b883cb8b965763ba0d915aabdda0b6271e6b709a3"
+      "sha256": "5b5e76d7991ba6077f1c7dfa6c01ce906fcf21eb8a824757289ef188d9e5751d"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1573,
+    "sourceCheckCount": 1574,
     "reportReferenceCount": 104,
     "checkedItemCount": 510
   },
@@ -61,7 +61,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 306,
+      "sourceCheckCount": 307,
       "reportEvidence": [
         {
           "reports": [
