@@ -108,7 +108,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "const describeInventoryDeltaRecordCountResponsive = async (deltas: BeadDelta[]) =>",
       "const recordCountText = await describeInventoryDeltaRecordCountResponsive(deltas);",
       "const singleApplyAccessibilityLabel = hasSingleEditInput ? isBusy ? '应用单色库存，处理中' : '应用单色库存' : '应用单色库存，待输入';",
-      "const singleApplyAccessibilityHint = hasSingleEditInput\n    ? appendCompletionFeedbackHint('会按当前单色编辑数量更新库存，库存不会扣到负数。')\n    : '填写 MARD 或 COCO，并填写非 0 整数数量后才能应用。';",
+      "const singleApplyAccessibilityHint = hasSingleEditInput\n    ? busyConfirmActionAccessibilityHint(\n      appendCompletionFeedbackHint('会按当前单色编辑数量更新库存，库存不会扣到负数。'),\n      '重复应用单色库存',\n    )\n    : '填写 MARD 或 COCO，并填写非 0 整数数量后才能应用。';",
       "accessibilityHint={singleApplyAccessibilityHint}",
     ],
     reportEvidence: [
@@ -141,7 +141,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "const preview = await buildBatchPreviewResponsive(batchCodes, batchDelta);",
       "notifyInventorySaveStarted('批量库存保存', `已完成完整解析，将应用 ${recordCountText} 的批量库存变化`);",
       "const batchApplyAccessibilityLabel = hasBatchInput ? isBusy ? '应用批量库存，处理中' : '应用批量库存' : '应用批量库存，待输入';",
-      "const batchApplyAccessibilityHint = hasBatchInput\n    ? appendCompletionFeedbackHint('会完整解析批量输入并更新库存，库存不会扣到负数。')\n    : '填写批量颜色或共享数量后才能应用。';",
+      "const batchApplyAccessibilityHint = hasBatchInput\n    ? busyConfirmActionAccessibilityHint(\n      appendCompletionFeedbackHint('会完整解析批量输入并更新库存，库存不会扣到负数。'),\n      '重复应用批量库存',\n    )\n    : '填写批量颜色或共享数量后才能应用。';",
       "accessibilityHint={batchApplyAccessibilityHint}",
     ],
     reportEvidence: [
