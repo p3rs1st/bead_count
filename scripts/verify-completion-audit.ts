@@ -4121,7 +4121,7 @@ const expectedLowStockTargetValidationEvidence = [
     requirement: "inventory search result swatches explain whether the match came from the MARD or COCO code",
     reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
     checkedItem: "inventory search result swatches show the matched MARD or COCO source",
-    sourceCheckCount: 22,
+    sourceCheckCount: 23,
     reportCount: 2,
   },
   {

@@ -2286,7 +2286,7 @@ function AppContent() {
       const mardLabel = normalizeMardCode(item.mard) || '-';
       const cocoLabel = normalizeCocoCode(item.coco) || '-';
       const accessibilityLabel = `${codeLabel} 当前库存 ${item.count}${inventorySearchMatchText ? `，${inventorySearchMatchText}` : ''}，选择编辑`;
-      const accessibilityHint = `会把 ${codeLabel} 填入单色编辑，当前库存 ${item.count} 个；不会立即修改库存，检查数量后点应用保存。`;
+      const accessibilityHint = busyInputAccessibilityHint(`会把 ${codeLabel} 填入单色编辑，当前库存 ${item.count} 个；不会立即修改库存，检查数量后点应用保存。`);
       return { item, backgroundColor, textColor, inventorySearchMatchText, codeLabel, mardLabel, cocoLabel, accessibilityLabel, accessibilityHint };
     });
   }, [hasInventorySearch, normalizedInventoryCocoSearch, normalizedInventoryMardSearch, visibleInventory]);

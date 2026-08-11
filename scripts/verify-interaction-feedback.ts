@@ -1386,7 +1386,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "primaryButtonPressed: {\n    backgroundColor: '#0D47A1'" },
       { file: "App.tsx", snippet: "compactSecondaryButtonPressed: {\n    borderColor: '#1565C0',\n    backgroundColor: '#F0F6FF'" },
       { file: "App.tsx", snippet: "collectionChipPressed: {\n    borderColor: '#1565C0',\n    backgroundColor: '#F0F6FF'" },
-      { file: "App.tsx", snippet: "const accessibilityHint = `会把 ${codeLabel} 填入单色编辑，当前库存 ${item.count} 个；不会立即修改库存，检查数量后点应用保存。`;" },
+      { file: "App.tsx", snippet: "const accessibilityHint = busyInputAccessibilityHint(`会把 ${codeLabel} 填入单色编辑，当前库存 ${item.count} 个；不会立即修改库存，检查数量后点应用保存。`);" },
       { file: "App.tsx", snippet: "accessibilityHint={accessibilityHint}" },
       { file: "App.tsx", snippet: "const inventoryCellStatusText = isBusy ? '处理中' : '';" },
       { file: "App.tsx", snippet: "style={({ pressed }) => [\n                        styles.inventoryCell," },
