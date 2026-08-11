@@ -327,8 +327,11 @@ assert(
 );
 assert(
   [
-    "const patternDeductConfirmAccessibilityLabel = isBusy\n    ? '确认扣减图纸库存，保存中'\n    : patternActionShortageCount\n      ? '确认扣减图纸库存，先补缺口'\n      : '确认扣减图纸库存';",
-    "const patternForceDeductAccessibilityLabel = isBusy\n    ? '强制扣减图纸库存到零，保存中'\n    : '强制扣减图纸库存到零，数量强制扣减';",
+    "const patternDeductBusyActionText = busy === '计算扣减' ? '计算中' : '保存中';",
+    "const patternRollbackBusyActionText = busy === '计算回退' ? '计算中' : '保存中';",
+    "const patternDeleteBusyActionText = busy === '计算删除' ? '计算中' : '保存中';",
+    "const patternDeductConfirmAccessibilityLabel = isBusy\n    ? `确认扣减图纸库存，${patternDeductBusyActionText}`\n    : patternActionShortageCount\n      ? '确认扣减图纸库存，先补缺口'\n      : '确认扣减图纸库存';",
+    "const patternForceDeductAccessibilityLabel = isBusy\n    ? `强制扣减图纸库存到零，${patternDeductBusyActionText}`\n    : '强制扣减图纸库存到零，数量强制扣减';",
     "const appendCompletionFeedbackHint = (text: string) => `${text}完成或失败都会提示。`;",
     "const busyConfirmActionAccessibilityHint = (hint: string, action: string) => isBusy ? `${hint}当前正在处理操作，完成前不能${action}。` : hint;",
     "const singleApplyAccessibilityHint = hasSingleEditInput\n    ? busyConfirmActionAccessibilityHint(\n      appendCompletionFeedbackHint('会按当前单色编辑数量更新库存，库存不会扣到负数。'),\n      '重复应用单色库存',\n    )\n    : '填写 MARD 或 COCO，并填写非 0 整数数量后才能应用。';",
@@ -336,8 +339,8 @@ assert(
     "const patternDeductConfirmAccessibilityHint = patternActionShortageCount\n    ? '库存不足时普通扣减不可用，可先补齐缺口或使用强制扣减。'\n    : busyConfirmActionAccessibilityHint(",
     "busyConfirmActionAccessibilityHint(\n      appendCompletionFeedbackHint('会按该图纸用量扣减当前账号库存，并把图纸标记为已扣减。'),\n      '重复确认扣减',\n    );",
     "const patternForceDeductAccessibilityHint = busyConfirmActionAccessibilityHint(\n    appendCompletionFeedbackHint('库存不足时也会扣减该图纸用量，缺货颜色会扣到零，并把图纸标记为已扣减。'),\n    '重复强制扣减',\n  );",
-    "const patternRollbackConfirmAccessibilityLabel = isBusy ? '确认回退图纸库存，保存中' : '确认回退图纸库存';",
-    "const patternDeleteConfirmAccessibilityLabel = isBusy ? '确认删除图纸，保存中' : '确认删除图纸';",
+    "const patternRollbackConfirmAccessibilityLabel = isBusy ? `确认回退图纸库存，${patternRollbackBusyActionText}` : '确认回退图纸库存';",
+    "const patternDeleteConfirmAccessibilityLabel = isBusy ? `确认删除图纸，${patternDeleteBusyActionText}` : '确认删除图纸';",
     "const accountDeleteConfirmAccessibilityLabel = isBusy ? '确认删除账号，保存中' : '确认删除账号';",
     "const patternRollbackConfirmAccessibilityHint = busyConfirmActionAccessibilityHint(\n    appendCompletionFeedbackHint(rollbackPatternImpactText || '会恢复该图纸上次实际扣减的库存。'),\n    '重复确认回退',\n  );",
     "const patternDeleteConfirmAccessibilityHint = busyConfirmActionAccessibilityHint(\n    appendCompletionFeedbackHint(deletePatternImpactText || '会删除图纸记录，库存数量不会扣减或回退，已扣减图纸删除后也不会自动恢复库存。'),\n    '重复确认删除图纸',\n  );",

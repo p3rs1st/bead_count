@@ -5022,7 +5022,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("正在处理：计算扣减")).toBeVisible();
   const busyPatternDeductConfirmButton = page.getByLabel(/^确认扣减图纸库存/);
   await expect(busyPatternDeductConfirmButton).toHaveAttribute("aria-disabled", "true");
-  await expect(busyPatternDeductConfirmButton).toHaveAttribute("aria-label", "确认扣减图纸库存，保存中");
+  await expect(busyPatternDeductConfirmButton).toHaveAttribute("aria-label", "确认扣减图纸库存，计算中");
+  await expect(busyPatternDeductConfirmButton).toContainText("计算中");
   const busyPatternDetailCloseButton = page.getByLabel(/^关闭图纸明细/);
   await expect(busyPatternDetailCloseButton).toHaveAttribute("aria-disabled", "true");
   await expect(busyPatternDetailCloseButton).toHaveAttribute("aria-label", "关闭图纸明细，处理中");
@@ -5162,8 +5163,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("正在处理：计算回退")).toBeVisible();
   const busyRollbackConfirmButton = page.getByLabel(/^确认回退图纸库存/);
   await expect(busyRollbackConfirmButton).toHaveAttribute("aria-disabled", "true");
-  await expect(busyRollbackConfirmButton).toHaveAttribute("aria-label", "确认回退图纸库存，保存中");
-  await expect(busyRollbackConfirmButton).toContainText("保存中");
+  await expect(busyRollbackConfirmButton).toHaveAttribute("aria-label", "确认回退图纸库存，计算中");
+  await expect(busyRollbackConfirmButton).toContainText("计算中");
   const busyRollbackCancelButton = page.getByLabel(/^取消回退图纸/);
   await expect(busyRollbackCancelButton).toHaveAttribute("aria-disabled", "true");
   await expect(busyRollbackCancelButton).toHaveAttribute("aria-label", "取消回退图纸，处理中");
@@ -5214,8 +5215,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("正在处理：计算扣减")).toBeVisible();
   const busyForceDeductButton = page.getByLabel(/^强制扣减图纸库存到零/);
   await expect(busyForceDeductButton).toHaveAttribute("aria-disabled", "true");
-  await expect(busyForceDeductButton).toHaveAttribute("aria-label", "强制扣减图纸库存到零，保存中");
-  await expect(busyForceDeductButton).toContainText("保存中");
+  await expect(busyForceDeductButton).toHaveAttribute("aria-label", "强制扣减图纸库存到零，计算中");
+  await expect(busyForceDeductButton).toContainText("计算中");
   const busyPatternDialogShortageFillButton = page.getByLabel(/^填入图纸缺口到批量输入/);
   await expect(busyPatternDialogShortageFillButton).toHaveAttribute("aria-disabled", "true");
   await expect(busyPatternDialogShortageFillButton).toHaveAttribute("aria-label", "填入图纸缺口到批量输入，处理中");
@@ -5360,8 +5361,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("正在处理：计算删除")).toBeVisible();
   const busyDeletePatternButton = page.getByLabel(/^确认删除图纸/);
   await expect(busyDeletePatternButton).toHaveAttribute("aria-disabled", "true");
-  await expect(busyDeletePatternButton).toHaveAttribute("aria-label", "确认删除图纸，保存中");
-  await expect(busyDeletePatternButton).toContainText("保存中");
+  await expect(busyDeletePatternButton).toHaveAttribute("aria-label", "确认删除图纸，计算中");
+  await expect(busyDeletePatternButton).toContainText("计算中");
   const busyPatternDeleteCancelButton = page.getByLabel(/^取消删除图纸/);
   await expect(busyPatternDeleteCancelButton).toHaveAttribute("aria-disabled", "true");
   await expect(busyPatternDeleteCancelButton).toHaveAttribute("aria-label", "取消删除图纸，处理中");
