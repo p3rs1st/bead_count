@@ -4735,9 +4735,7 @@ function AppContent() {
         await updateBackupImportRestoreProgress(0);
         await waitForFileStageDelayForTesting();
       }
-      for (const [patternIndex, pattern] of imported.patterns.entries()) {
-        await updateBackupImportRestoreProgress(patternIndex + 1);
-        await waitForFileStageDelayForTesting();
+      for (const pattern of imported.patterns) {
         const restoredPatternId = createEntityId('pattern');
         const zipPath = manifest.patternImages?.[pattern.id];
         if (!zipPath) {
@@ -4746,6 +4744,8 @@ function AppContent() {
             skippedPatternImageCount += 1;
           }
           restoredPatterns.push({ ...pattern, id: restoredPatternId, imageUri: dataUriImage });
+          await updateBackupImportRestoreProgress(restoredPatterns.length);
+          await waitForFileStageDelayForTesting();
           continue;
         }
         await waitForBackupImageRestoreYield();
@@ -4754,6 +4754,8 @@ function AppContent() {
         if (!base64) {
           skippedPatternImageCount += 1;
           restoredPatterns.push({ ...pattern, id: restoredPatternId, imageUri: undefined });
+          await updateBackupImportRestoreProgress(restoredPatterns.length);
+          await waitForFileStageDelayForTesting();
           continue;
         }
         const fileName = zipPath.split('/').pop() || `${pattern.id}.jpg`;
@@ -4777,6 +4779,8 @@ function AppContent() {
           skippedPatternImageCount += 1;
           restoredPatterns.push({ ...pattern, id: restoredPatternId, imageUri: undefined });
         }
+        await updateBackupImportRestoreProgress(restoredPatterns.length);
+        await waitForFileStageDelayForTesting();
       }
       busyRef.current = '保存数据';
       setBusy('保存数据');

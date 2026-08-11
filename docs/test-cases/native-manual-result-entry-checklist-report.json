@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-11T17:08:54.627Z",
+  "generatedAt": "2026-08-11T18:01:17.339Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-entry-checklist.ts",
@@ -35,31 +35,31 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "b9e8cd66be90a5572880a0d02368930f381901581e1ea882e704e7c9874fa8db"
+      "sha256": "565b23e5fa5ec6661cb4fbcbd7741bcee93096fa5921ed17c52aa943e0adf344"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "d036a9481e74aca217c249e64022501ba2c7238d988854de3799bcffc53fa561"
+      "sha256": "3d3548e0133ec611c685f1eceae18ed593dcb1346d3d3baafd58c7edb71ae63e"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "052d1ad715688a21ce7f457891e1b0ad8ea75cc6e993a2a96f84af9450c6046a"
+      "sha256": "f535f437d5afa41c827b1ed8a070570c7d5e8e8e2a35e18f0ae87c6a98263464"
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
-      "sha256": "21ab5c95cedad5385c2a57144cbb13859074925c275352b26d487807c216cae9"
+      "sha256": "9459397be39f9ab0b34b8e9fff4dfc79789b31d4d676e0164f38774946c94585"
     },
     {
       "file": "docs/test-cases/native-manual-result-readiness-report.json",
-      "sha256": "ab9b5218e64182b2f1bf91a415ea2e6b5e8a05a0f38cbd813fd8b4d32a448970"
+      "sha256": "c203a5b42fbda0405f4031d890f7bf69d030b02916cc866e9ef4d3e6fa5f1d56"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "3067d98fdc7b963181f1ea11c81d70a20164b2685031cb67acbe110f84ef468b"
+      "sha256": "119fde8cc344a7ca999458d4b4a41d6560c366ab6941e26fc33f731d43e277f1"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "fa2a323b3c40b383b791fec7e9a31b1ae4fe9abaee81700f713fa6b00fe1fa3c"
+      "sha256": "7e7bbf6fec5606a32eb07d143b31742765755e7c6500d7ae84de0ae6a76c71e0"
     }
   ],
   "passed": true,
@@ -78,7 +78,7 @@
   },
   "appSourceFingerprint": {
     "algorithm": "sha256",
-    "value": "a14546e69358bf86a479f84e5b79af77ebf09b294e5a8e68fff68a296a02a620",
+    "value": "37cbc044a256c7a6eb306896f132c2bc414eaee7bc46806f14ce44d220d5f9b6",
     "sourceReport": "docs/test-cases/manual-native-plan-report.json",
     "files": [
       "App.tsx",
@@ -98,7 +98,7 @@
     "path": "docs/test-cases/manual-native-plan-report.json",
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "a14546e69358bf86a479f84e5b79af77ebf09b294e5a8e68fff68a296a02a620",
+      "value": "37cbc044a256c7a6eb306896f132c2bc414eaee7bc46806f14ce44d220d5f9b6",
       "files": [
         "App.tsx",
         "app.json",
@@ -219,7 +219,7 @@
       "Set summary.testedBy to include each executed result tester exactly; separate multiple testers with commas, semicolons, or new lines.",
       "Set summary.executionWindow to an ISO timestamp range that contains every executedAt value.",
       "Set summary.environments to include each executed result environment exactly.",
-      "Every passed summary environment and result environment must include App source fingerprint: a14546e69358bf86a479f84e5b79af77ebf09b294e5a8e68fff68a296a02a620 (current value from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).",
+      "Every passed summary environment and result environment must include App source fingerprint: 37cbc044a256c7a6eb306896f132c2bc414eaee7bc46806f14ce44d220d5f9b6 (current value from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).",
       "Keep summary.completionClaim concrete and free of blocked, pending, no-device, or no-evidence language when claiming passed."
     ],
     "requiredFieldsToUpdate": [
@@ -835,7 +835,7 @@
           "invalidArtifactDetails": [
             {
               "artifact": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint a14546e69358bf86a479f84e5b79af77ebf09b294e5a8e68fff68a296a02a620"
+              "reason": "capture provenance must include current App source fingerprint 37cbc044a256c7a6eb306896f132c2bc414eaee7bc46806f14ce44d220d5f9b6"
             }
           ],
           "expectedArtifactCount": 7,
@@ -872,7 +872,7 @@
           "invalidArtifactDetails": [
             {
               "artifact": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint a14546e69358bf86a479f84e5b79af77ebf09b294e5a8e68fff68a296a02a620"
+              "reason": "capture provenance must include current App source fingerprint 37cbc044a256c7a6eb306896f132c2bc414eaee7bc46806f14ce44d220d5f9b6"
             }
           ],
           "expectedArtifactCount": 7,
@@ -888,7 +888,7 @@
         "Reviewed evidence files must list every candidate evidence path for this case, including base device evidence, queue artifacts, and the canonical notes file.",
         "Reviewed evidence files must not list undeclared files, templates, draft reports, or narrative-only references.",
         "Each -capture-provenance.txt file must record the matching Case, Capture label, Selected adb serial, package, App source fingerprint, captured media path, and non-completion Boundary text.",
-        "Environment or notes must include app package com.anonymous.bead_count and App source fingerprint: a14546e69358bf86a479f84e5b79af77ebf09b294e5a8e68fff68a296a02a620 (current value from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).",
+        "Environment or notes must include app package com.anonymous.bead_count and App source fingerprint: 37cbc044a256c7a6eb306896f132c2bc414eaee7bc46806f14ce44d220d5f9b6 (current value from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).",
         "Canonical notes must include App source fingerprint files: App.tsx, app.json, package.json, package-lock.json, tsconfig.json, src/lib/files.ts, src/lib/inventory.ts, src/lib/palette.ts, src/lib/patternRecognition.ts, src/lib/storage.ts, src/lib/types.ts (current file list from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).",
         "Candidate captureCommands must match the queue commands exactly before running readiness.",
         "Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, invalid capture provenance, and thin notes."
@@ -1048,7 +1048,7 @@
           "invalidArtifactDetails": [
             {
               "artifact": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint a14546e69358bf86a479f84e5b79af77ebf09b294e5a8e68fff68a296a02a620"
+              "reason": "capture provenance must include current App source fingerprint 37cbc044a256c7a6eb306896f132c2bc414eaee7bc46806f14ce44d220d5f9b6"
             }
           ],
           "expectedArtifactCount": 7,
@@ -1085,7 +1085,7 @@
           "invalidArtifactDetails": [
             {
               "artifact": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint a14546e69358bf86a479f84e5b79af77ebf09b294e5a8e68fff68a296a02a620"
+              "reason": "capture provenance must include current App source fingerprint 37cbc044a256c7a6eb306896f132c2bc414eaee7bc46806f14ce44d220d5f9b6"
             }
           ],
           "expectedArtifactCount": 7,
@@ -1101,7 +1101,7 @@
         "Reviewed evidence files must list every candidate evidence path for this case, including base device evidence, queue artifacts, and the canonical notes file.",
         "Reviewed evidence files must not list undeclared files, templates, draft reports, or narrative-only references.",
         "Each -capture-provenance.txt file must record the matching Case, Capture label, Selected adb serial, package, App source fingerprint, captured media path, and non-completion Boundary text.",
-        "Environment or notes must include app package com.anonymous.bead_count and App source fingerprint: a14546e69358bf86a479f84e5b79af77ebf09b294e5a8e68fff68a296a02a620 (current value from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).",
+        "Environment or notes must include app package com.anonymous.bead_count and App source fingerprint: 37cbc044a256c7a6eb306896f132c2bc414eaee7bc46806f14ce44d220d5f9b6 (current value from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).",
         "Canonical notes must include App source fingerprint files: App.tsx, app.json, package.json, package-lock.json, tsconfig.json, src/lib/files.ts, src/lib/inventory.ts, src/lib/palette.ts, src/lib/patternRecognition.ts, src/lib/storage.ts, src/lib/types.ts (current file list from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).",
         "Candidate captureCommands must match the queue commands exactly before running readiness.",
         "Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, invalid capture provenance, and thin notes."
@@ -1300,7 +1300,7 @@
           "invalidArtifactDetails": [
             {
               "artifact": "docs/test-cases/native-device-evidence/native-excel-import-before-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint a14546e69358bf86a479f84e5b79af77ebf09b294e5a8e68fff68a296a02a620"
+              "reason": "capture provenance must include current App source fingerprint 37cbc044a256c7a6eb306896f132c2bc414eaee7bc46806f14ce44d220d5f9b6"
             }
           ],
           "expectedArtifactCount": 7,
@@ -1337,7 +1337,7 @@
           "invalidArtifactDetails": [
             {
               "artifact": "docs/test-cases/native-device-evidence/native-excel-import-after-main-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint a14546e69358bf86a479f84e5b79af77ebf09b294e5a8e68fff68a296a02a620"
+              "reason": "capture provenance must include current App source fingerprint 37cbc044a256c7a6eb306896f132c2bc414eaee7bc46806f14ce44d220d5f9b6"
             }
           ],
           "expectedArtifactCount": 7,
@@ -1374,7 +1374,7 @@
           "invalidArtifactDetails": [
             {
               "artifact": "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint a14546e69358bf86a479f84e5b79af77ebf09b294e5a8e68fff68a296a02a620"
+              "reason": "capture provenance must include current App source fingerprint 37cbc044a256c7a6eb306896f132c2bc414eaee7bc46806f14ce44d220d5f9b6"
             }
           ],
           "expectedArtifactCount": 7,
@@ -1411,7 +1411,7 @@
           "invalidArtifactDetails": [
             {
               "artifact": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint a14546e69358bf86a479f84e5b79af77ebf09b294e5a8e68fff68a296a02a620"
+              "reason": "capture provenance must include current App source fingerprint 37cbc044a256c7a6eb306896f132c2bc414eaee7bc46806f14ce44d220d5f9b6"
             }
           ],
           "expectedArtifactCount": 7,
@@ -1427,7 +1427,7 @@
         "Reviewed evidence files must list every candidate evidence path for this case, including base device evidence, queue artifacts, and the canonical notes file.",
         "Reviewed evidence files must not list undeclared files, templates, draft reports, or narrative-only references.",
         "Each -capture-provenance.txt file must record the matching Case, Capture label, Selected adb serial, package, App source fingerprint, captured media path, and non-completion Boundary text.",
-        "Environment or notes must include app package com.anonymous.bead_count and App source fingerprint: a14546e69358bf86a479f84e5b79af77ebf09b294e5a8e68fff68a296a02a620 (current value from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).",
+        "Environment or notes must include app package com.anonymous.bead_count and App source fingerprint: 37cbc044a256c7a6eb306896f132c2bc414eaee7bc46806f14ce44d220d5f9b6 (current value from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).",
         "Canonical notes must include App source fingerprint files: App.tsx, app.json, package.json, package-lock.json, tsconfig.json, src/lib/files.ts, src/lib/inventory.ts, src/lib/palette.ts, src/lib/patternRecognition.ts, src/lib/storage.ts, src/lib/types.ts (current file list from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).",
         "Candidate captureCommands must match the queue commands exactly before running readiness.",
         "Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, invalid capture provenance, and thin notes."
@@ -1724,7 +1724,7 @@
           "invalidArtifactDetails": [
             {
               "artifact": "docs/test-cases/native-device-evidence/native-backup-import-before-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint a14546e69358bf86a479f84e5b79af77ebf09b294e5a8e68fff68a296a02a620"
+              "reason": "capture provenance must include current App source fingerprint 37cbc044a256c7a6eb306896f132c2bc414eaee7bc46806f14ce44d220d5f9b6"
             }
           ],
           "expectedArtifactCount": 7,
@@ -1761,7 +1761,7 @@
           "invalidArtifactDetails": [
             {
               "artifact": "docs/test-cases/native-device-evidence/native-backup-import-after-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint a14546e69358bf86a479f84e5b79af77ebf09b294e5a8e68fff68a296a02a620"
+              "reason": "capture provenance must include current App source fingerprint 37cbc044a256c7a6eb306896f132c2bc414eaee7bc46806f14ce44d220d5f9b6"
             }
           ],
           "expectedArtifactCount": 7,
@@ -1798,7 +1798,7 @@
           "invalidArtifactDetails": [
             {
               "artifact": "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint a14546e69358bf86a479f84e5b79af77ebf09b294e5a8e68fff68a296a02a620"
+              "reason": "capture provenance must include current App source fingerprint 37cbc044a256c7a6eb306896f132c2bc414eaee7bc46806f14ce44d220d5f9b6"
             }
           ],
           "expectedArtifactCount": 7,
@@ -1835,7 +1835,7 @@
           "invalidArtifactDetails": [
             {
               "artifact": "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint a14546e69358bf86a479f84e5b79af77ebf09b294e5a8e68fff68a296a02a620"
+              "reason": "capture provenance must include current App source fingerprint 37cbc044a256c7a6eb306896f132c2bc414eaee7bc46806f14ce44d220d5f9b6"
             }
           ],
           "expectedArtifactCount": 7,
@@ -1872,7 +1872,7 @@
           "invalidArtifactDetails": [
             {
               "artifact": "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint a14546e69358bf86a479f84e5b79af77ebf09b294e5a8e68fff68a296a02a620"
+              "reason": "capture provenance must include current App source fingerprint 37cbc044a256c7a6eb306896f132c2bc414eaee7bc46806f14ce44d220d5f9b6"
             }
           ],
           "expectedArtifactCount": 7,
@@ -1909,7 +1909,7 @@
           "invalidArtifactDetails": [
             {
               "artifact": "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint a14546e69358bf86a479f84e5b79af77ebf09b294e5a8e68fff68a296a02a620"
+              "reason": "capture provenance must include current App source fingerprint 37cbc044a256c7a6eb306896f132c2bc414eaee7bc46806f14ce44d220d5f9b6"
             }
           ],
           "expectedArtifactCount": 7,
@@ -1946,7 +1946,7 @@
           "invalidArtifactDetails": [
             {
               "artifact": "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint a14546e69358bf86a479f84e5b79af77ebf09b294e5a8e68fff68a296a02a620"
+              "reason": "capture provenance must include current App source fingerprint 37cbc044a256c7a6eb306896f132c2bc414eaee7bc46806f14ce44d220d5f9b6"
             }
           ],
           "expectedArtifactCount": 7,
@@ -1983,7 +1983,7 @@
           "invalidArtifactDetails": [
             {
               "artifact": "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint a14546e69358bf86a479f84e5b79af77ebf09b294e5a8e68fff68a296a02a620"
+              "reason": "capture provenance must include current App source fingerprint 37cbc044a256c7a6eb306896f132c2bc414eaee7bc46806f14ce44d220d5f9b6"
             }
           ],
           "expectedArtifactCount": 7,
@@ -2020,7 +2020,7 @@
           "invalidArtifactDetails": [
             {
               "artifact": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint a14546e69358bf86a479f84e5b79af77ebf09b294e5a8e68fff68a296a02a620"
+              "reason": "capture provenance must include current App source fingerprint 37cbc044a256c7a6eb306896f132c2bc414eaee7bc46806f14ce44d220d5f9b6"
             }
           ],
           "expectedArtifactCount": 7,
@@ -2036,7 +2036,7 @@
         "Reviewed evidence files must list every candidate evidence path for this case, including base device evidence, queue artifacts, and the canonical notes file.",
         "Reviewed evidence files must not list undeclared files, templates, draft reports, or narrative-only references.",
         "Each -capture-provenance.txt file must record the matching Case, Capture label, Selected adb serial, package, App source fingerprint, captured media path, and non-completion Boundary text.",
-        "Environment or notes must include app package com.anonymous.bead_count and App source fingerprint: a14546e69358bf86a479f84e5b79af77ebf09b294e5a8e68fff68a296a02a620 (current value from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).",
+        "Environment or notes must include app package com.anonymous.bead_count and App source fingerprint: 37cbc044a256c7a6eb306896f132c2bc414eaee7bc46806f14ce44d220d5f9b6 (current value from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).",
         "Canonical notes must include App source fingerprint files: App.tsx, app.json, package.json, package-lock.json, tsconfig.json, src/lib/files.ts, src/lib/inventory.ts, src/lib/palette.ts, src/lib/patternRecognition.ts, src/lib/storage.ts, src/lib/types.ts (current file list from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).",
         "Candidate captureCommands must match the queue commands exactly before running readiness.",
         "Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, invalid capture provenance, and thin notes."
@@ -2228,7 +2228,7 @@
           "invalidArtifactDetails": [
             {
               "artifact": "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint a14546e69358bf86a479f84e5b79af77ebf09b294e5a8e68fff68a296a02a620"
+              "reason": "capture provenance must include current App source fingerprint 37cbc044a256c7a6eb306896f132c2bc414eaee7bc46806f14ce44d220d5f9b6"
             }
           ],
           "expectedArtifactCount": 7,
@@ -2265,7 +2265,7 @@
           "invalidArtifactDetails": [
             {
               "artifact": "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint a14546e69358bf86a479f84e5b79af77ebf09b294e5a8e68fff68a296a02a620"
+              "reason": "capture provenance must include current App source fingerprint 37cbc044a256c7a6eb306896f132c2bc414eaee7bc46806f14ce44d220d5f9b6"
             }
           ],
           "expectedArtifactCount": 7,
@@ -2302,7 +2302,7 @@
           "invalidArtifactDetails": [
             {
               "artifact": "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint a14546e69358bf86a479f84e5b79af77ebf09b294e5a8e68fff68a296a02a620"
+              "reason": "capture provenance must include current App source fingerprint 37cbc044a256c7a6eb306896f132c2bc414eaee7bc46806f14ce44d220d5f9b6"
             }
           ],
           "expectedArtifactCount": 7,
@@ -2339,7 +2339,7 @@
           "invalidArtifactDetails": [
             {
               "artifact": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint a14546e69358bf86a479f84e5b79af77ebf09b294e5a8e68fff68a296a02a620"
+              "reason": "capture provenance must include current App source fingerprint 37cbc044a256c7a6eb306896f132c2bc414eaee7bc46806f14ce44d220d5f9b6"
             }
           ],
           "expectedArtifactCount": 7,
@@ -2355,7 +2355,7 @@
         "Reviewed evidence files must list every candidate evidence path for this case, including base device evidence, queue artifacts, and the canonical notes file.",
         "Reviewed evidence files must not list undeclared files, templates, draft reports, or narrative-only references.",
         "Each -capture-provenance.txt file must record the matching Case, Capture label, Selected adb serial, package, App source fingerprint, captured media path, and non-completion Boundary text.",
-        "Environment or notes must include app package com.anonymous.bead_count and App source fingerprint: a14546e69358bf86a479f84e5b79af77ebf09b294e5a8e68fff68a296a02a620 (current value from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).",
+        "Environment or notes must include app package com.anonymous.bead_count and App source fingerprint: 37cbc044a256c7a6eb306896f132c2bc414eaee7bc46806f14ce44d220d5f9b6 (current value from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).",
         "Canonical notes must include App source fingerprint files: App.tsx, app.json, package.json, package-lock.json, tsconfig.json, src/lib/files.ts, src/lib/inventory.ts, src/lib/palette.ts, src/lib/patternRecognition.ts, src/lib/storage.ts, src/lib/types.ts (current file list from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).",
         "Candidate captureCommands must match the queue commands exactly before running readiness.",
         "Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, invalid capture provenance, and thin notes."
@@ -2540,7 +2540,7 @@
           "invalidArtifactDetails": [
             {
               "artifact": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint a14546e69358bf86a479f84e5b79af77ebf09b294e5a8e68fff68a296a02a620"
+              "reason": "capture provenance must include current App source fingerprint 37cbc044a256c7a6eb306896f132c2bc414eaee7bc46806f14ce44d220d5f9b6"
             }
           ],
           "expectedArtifactCount": 8,
@@ -2579,7 +2579,7 @@
           "invalidArtifactDetails": [
             {
               "artifact": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint a14546e69358bf86a479f84e5b79af77ebf09b294e5a8e68fff68a296a02a620"
+              "reason": "capture provenance must include current App source fingerprint 37cbc044a256c7a6eb306896f132c2bc414eaee7bc46806f14ce44d220d5f9b6"
             }
           ],
           "expectedArtifactCount": 8,
@@ -2618,7 +2618,7 @@
           "invalidArtifactDetails": [
             {
               "artifact": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint a14546e69358bf86a479f84e5b79af77ebf09b294e5a8e68fff68a296a02a620"
+              "reason": "capture provenance must include current App source fingerprint 37cbc044a256c7a6eb306896f132c2bc414eaee7bc46806f14ce44d220d5f9b6"
             }
           ],
           "expectedArtifactCount": 8,
@@ -2634,7 +2634,7 @@
         "Reviewed evidence files must list every candidate evidence path for this case, including base device evidence, queue artifacts, and the canonical notes file.",
         "Reviewed evidence files must not list undeclared files, templates, draft reports, or narrative-only references.",
         "Each -capture-provenance.txt file must record the matching Case, Capture label, Selected adb serial, package, App source fingerprint, captured media path, and non-completion Boundary text.",
-        "Environment or notes must include app package com.anonymous.bead_count and App source fingerprint: a14546e69358bf86a479f84e5b79af77ebf09b294e5a8e68fff68a296a02a620 (current value from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).",
+        "Environment or notes must include app package com.anonymous.bead_count and App source fingerprint: 37cbc044a256c7a6eb306896f132c2bc414eaee7bc46806f14ce44d220d5f9b6 (current value from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).",
         "Canonical notes must include App source fingerprint files: App.tsx, app.json, package.json, package-lock.json, tsconfig.json, src/lib/files.ts, src/lib/inventory.ts, src/lib/palette.ts, src/lib/patternRecognition.ts, src/lib/storage.ts, src/lib/types.ts (current file list from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).",
         "Candidate captureCommands must match the queue commands exactly before running readiness.",
         "Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, invalid capture provenance, and thin notes."
@@ -2835,7 +2835,7 @@
           "invalidArtifactDetails": [
             {
               "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint a14546e69358bf86a479f84e5b79af77ebf09b294e5a8e68fff68a296a02a620"
+              "reason": "capture provenance must include current App source fingerprint 37cbc044a256c7a6eb306896f132c2bc414eaee7bc46806f14ce44d220d5f9b6"
             }
           ],
           "expectedArtifactCount": 7,
@@ -2872,7 +2872,7 @@
           "invalidArtifactDetails": [
             {
               "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint a14546e69358bf86a479f84e5b79af77ebf09b294e5a8e68fff68a296a02a620"
+              "reason": "capture provenance must include current App source fingerprint 37cbc044a256c7a6eb306896f132c2bc414eaee7bc46806f14ce44d220d5f9b6"
             }
           ],
           "expectedArtifactCount": 7,
@@ -2909,7 +2909,7 @@
           "invalidArtifactDetails": [
             {
               "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint a14546e69358bf86a479f84e5b79af77ebf09b294e5a8e68fff68a296a02a620"
+              "reason": "capture provenance must include current App source fingerprint 37cbc044a256c7a6eb306896f132c2bc414eaee7bc46806f14ce44d220d5f9b6"
             }
           ],
           "expectedArtifactCount": 7,
@@ -2946,7 +2946,7 @@
           "invalidArtifactDetails": [
             {
               "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint a14546e69358bf86a479f84e5b79af77ebf09b294e5a8e68fff68a296a02a620"
+              "reason": "capture provenance must include current App source fingerprint 37cbc044a256c7a6eb306896f132c2bc414eaee7bc46806f14ce44d220d5f9b6"
             }
           ],
           "expectedArtifactCount": 7,
@@ -2962,7 +2962,7 @@
         "Reviewed evidence files must list every candidate evidence path for this case, including base device evidence, queue artifacts, and the canonical notes file.",
         "Reviewed evidence files must not list undeclared files, templates, draft reports, or narrative-only references.",
         "Each -capture-provenance.txt file must record the matching Case, Capture label, Selected adb serial, package, App source fingerprint, captured media path, and non-completion Boundary text.",
-        "Environment or notes must include app package com.anonymous.bead_count and App source fingerprint: a14546e69358bf86a479f84e5b79af77ebf09b294e5a8e68fff68a296a02a620 (current value from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).",
+        "Environment or notes must include app package com.anonymous.bead_count and App source fingerprint: 37cbc044a256c7a6eb306896f132c2bc414eaee7bc46806f14ce44d220d5f9b6 (current value from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).",
         "Canonical notes must include App source fingerprint files: App.tsx, app.json, package.json, package-lock.json, tsconfig.json, src/lib/files.ts, src/lib/inventory.ts, src/lib/palette.ts, src/lib/patternRecognition.ts, src/lib/storage.ts, src/lib/types.ts (current file list from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).",
         "Candidate captureCommands must match the queue commands exactly before running readiness.",
         "Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, invalid capture provenance, and thin notes."
@@ -3140,7 +3140,7 @@
           "invalidArtifactDetails": [
             {
               "artifact": "docs/test-cases/native-device-evidence/native-visual-review-inventory-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint a14546e69358bf86a479f84e5b79af77ebf09b294e5a8e68fff68a296a02a620"
+              "reason": "capture provenance must include current App source fingerprint 37cbc044a256c7a6eb306896f132c2bc414eaee7bc46806f14ce44d220d5f9b6"
             }
           ],
           "expectedArtifactCount": 7,
@@ -3177,7 +3177,7 @@
           "invalidArtifactDetails": [
             {
               "artifact": "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint a14546e69358bf86a479f84e5b79af77ebf09b294e5a8e68fff68a296a02a620"
+              "reason": "capture provenance must include current App source fingerprint 37cbc044a256c7a6eb306896f132c2bc414eaee7bc46806f14ce44d220d5f9b6"
             }
           ],
           "expectedArtifactCount": 7,
@@ -3214,7 +3214,7 @@
           "invalidArtifactDetails": [
             {
               "artifact": "docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint a14546e69358bf86a479f84e5b79af77ebf09b294e5a8e68fff68a296a02a620"
+              "reason": "capture provenance must include current App source fingerprint 37cbc044a256c7a6eb306896f132c2bc414eaee7bc46806f14ce44d220d5f9b6"
             }
           ],
           "expectedArtifactCount": 7,
@@ -3230,7 +3230,7 @@
         "Reviewed evidence files must list every candidate evidence path for this case, including base device evidence, queue artifacts, and the canonical notes file.",
         "Reviewed evidence files must not list undeclared files, templates, draft reports, or narrative-only references.",
         "Each -capture-provenance.txt file must record the matching Case, Capture label, Selected adb serial, package, App source fingerprint, captured media path, and non-completion Boundary text.",
-        "Environment or notes must include app package com.anonymous.bead_count and App source fingerprint: a14546e69358bf86a479f84e5b79af77ebf09b294e5a8e68fff68a296a02a620 (current value from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).",
+        "Environment or notes must include app package com.anonymous.bead_count and App source fingerprint: 37cbc044a256c7a6eb306896f132c2bc414eaee7bc46806f14ce44d220d5f9b6 (current value from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).",
         "Canonical notes must include App source fingerprint files: App.tsx, app.json, package.json, package-lock.json, tsconfig.json, src/lib/files.ts, src/lib/inventory.ts, src/lib/palette.ts, src/lib/patternRecognition.ts, src/lib/storage.ts, src/lib/types.ts (current file list from docs/test-cases/manual-native-plan-report.json; verify before readiness/apply).",
         "Candidate captureCommands must match the queue commands exactly before running readiness.",
         "Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, invalid capture provenance, and thin notes."

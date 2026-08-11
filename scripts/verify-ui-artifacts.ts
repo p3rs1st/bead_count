@@ -2669,8 +2669,7 @@ const fileTaskResponsivenessCoverage = [
       "const restoredPatterns: Pattern[] = [];",
       "const importedPatternCount = imported.patterns.length;",
       "await updateBackupImportRestoreProgress(0);",
-      "for (const [patternIndex, pattern] of imported.patterns.entries())",
-      "await updateBackupImportRestoreProgress(patternIndex + 1);",
+      "for (const pattern of imported.patterns)",
       "const restoredPatternId = createEntityId('pattern');",
       "await waitForUiPaint();",
       "await waitForBackupImageRestoreYield();",
@@ -2678,6 +2677,7 @@ const fileTaskResponsivenessCoverage = [
       "const dataUri = `data:${imageMimeFromFileName(fileName)};base64,${base64}`;",
       "const imagePath = await writePatternImageBase64(fileName, base64);",
       "restoredPatterns.push({ ...pattern, id: restoredPatternId, imageUri });",
+      "await updateBackupImportRestoreProgress(restoredPatterns.length);",
     ],
   },
   {
