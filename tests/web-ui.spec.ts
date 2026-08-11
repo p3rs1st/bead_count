@@ -4994,7 +4994,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   const busyPatternDetailCloseButton = page.getByLabel(/^关闭图纸明细/);
   await expect(busyPatternDetailCloseButton).toHaveAttribute("aria-disabled", "true");
   await expect(busyPatternDetailCloseButton).toHaveAttribute("aria-label", "关闭图纸明细，处理中");
-  await expect(busyPatternDetailCloseButton).toContainText("处理中");
+  await expect(busyPatternDetailCloseButton).toContainText("关闭");
   const busyPatternShortageFillButton = page.getByLabel(/^库存不足图纸 从明细填入缺口到批量输入/);
   await expect(busyPatternShortageFillButton).toHaveAttribute("aria-disabled", "true");
   await expect(busyPatternShortageFillButton).toHaveAttribute("aria-label", "库存不足图纸 从明细填入缺口到批量输入，处理中");

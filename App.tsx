@@ -2967,7 +2967,7 @@ function AppContent() {
     : unavailableBatchInputAccessibilityHint;
   const selectedPatternZoomAccessibilityLabel = isBusy ? `${selectedPatternZoomLabel}，处理中` : selectedPatternZoomLabel;
   const selectedPatternZoomAccessibilityHint = busyPatternCardActionAccessibilityHint('会打开全屏图纸，可双指缩放或拖动查看细节；不会修改图纸或库存。');
-  const selectedPatternCloseActionText = isBusy ? '处理中' : '关闭';
+  const selectedPatternCloseActionText = '关闭';
   const selectedPatternCloseAccessibilityLabel = isBusy ? '关闭图纸明细，处理中' : '关闭图纸明细';
   const selectedPatternCloseAccessibilityHint = busyDismissAccessibilityHint('只会关闭图纸明细并返回图纸列表，不会修改图纸或库存。');
   const selectedPatternShortageFillActionText = isBusy ? '处理中' : '补齐该图纸缺口';
@@ -2985,7 +2985,7 @@ function AppContent() {
     [zoomedPattern, zoomedPatternBeadTotal],
   );
   const zoomedPatternModalAccessibilityHint = '双指缩放或拖动查看图纸细节，关闭后返回图纸明细';
-  const zoomedPatternCloseActionText = isBusy ? '处理中' : '关闭';
+  const zoomedPatternCloseActionText = '关闭';
   const zoomedPatternCloseAccessibilityLabel = isBusy ? '关闭全屏图纸，处理中' : '关闭全屏图纸';
   const zoomedPatternCloseAccessibilityHint = busyDismissAccessibilityHint('只会关闭全屏图纸并返回图纸明细，不会修改图纸或库存。');
   const patternActionShortage = patternActionData?.shortage ?? [];
