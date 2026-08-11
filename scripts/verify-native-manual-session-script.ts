@@ -422,6 +422,7 @@ const assertions = [
   "generated session shell prints every case completion blocker coverage in plan mode",
   "generated session shell prints the current app source fingerprint and fingerprint files in plan mode",
   "generated session shell prints current device-readiness blocker statuses in plan mode",
+  "generated session shell prints generated-report and live adb online-device counts in plan mode",
   "generated session shell prints the native rerun gate in plan mode",
   "generated session shell prints the capture provenance checklist in plan mode",
   "generated session shell bootstraps Android SDK platform-tools onto PATH before device phases",
@@ -1114,9 +1115,28 @@ const sessionLines = [
   "NODE",
   "}",
   "",
+  "print_current_adb_state() {",
+  "  if ! command -v adb >/dev/null 2>&1; then",
+  "    echo \"Live adb online devices: unavailable (adb not on PATH)\"",
+  "    return 0",
+  "  fi",
+  "  local adb_output",
+  "  if ! adb_output=\"$(adb devices -l 2>/dev/null)\"; then",
+  "    echo \"Live adb online devices: unavailable (adb devices failed)\"",
+  "    return 0",
+  "  fi",
+  "  local online_count",
+  "  online_count=\"$(printf '%s\\n' \"$adb_output\" | awk 'NR > 1 && $2 == \"device\" { count += 1 } END { print count + 0 }')\"",
+  "  echo \"Live adb online devices: $online_count\"",
+  "  if [[ \"$online_count\" != \"0\" ]]; then",
+  "    printf '%s\\n' \"$adb_output\" | awk 'NR > 1 && $2 == \"device\" { print \"  - \" $0 }'",
+  "  fi",
+  "}",
+  "",
   "print_plan() {",
   `  echo "Native/manual status: ${nextActionsReport.status}"`,
-  `  echo "Current online adb devices: ${nextActionsReport.currentBlockers.onlineDeviceCount}"`,
+  `  echo "Generated report online adb devices: ${nextActionsReport.currentBlockers.onlineDeviceCount}"`,
+  "  print_current_adb_state",
   `  echo "Missing evidence files: ${nextActionsReport.totals.missingEvidence}"`,
   '  echo "Missing evidence file paths:"',
   ...(nextActionsReport.totals.missingEvidenceFiles.length
@@ -1444,6 +1464,8 @@ assert.equal(dryRun.status, 0, `session script plan dry-run must pass: ${dryRun.
 const planSummaryLines = outputLines(dryRun.stdout);
 assert(
   dryRun.stdout.includes("Native/manual status: missing_native_manual_evidence") &&
+    dryRun.stdout.includes(`Generated report online adb devices: ${nextActionsReport.currentBlockers.onlineDeviceCount}`) &&
+    /Live adb online devices: (?:\d+|unavailable \()/.test(dryRun.stdout) &&
     dryRun.stdout.includes("Missing evidence file paths:") &&
     nextActionsReport.totals.missingEvidenceFiles.every((evidence) =>
       dryRun.stdout.includes(`  - ${evidence.path} (${evidence.caseId}, ${evidence.kind})`),

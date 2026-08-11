@@ -211,9 +211,28 @@ process.exit(1);
 NODE
 }
 
+print_current_adb_state() {
+  if ! command -v adb >/dev/null 2>&1; then
+    echo "Live adb online devices: unavailable (adb not on PATH)"
+    return 0
+  fi
+  local adb_output
+  if ! adb_output="$(adb devices -l 2>/dev/null)"; then
+    echo "Live adb online devices: unavailable (adb devices failed)"
+    return 0
+  fi
+  local online_count
+  online_count="$(printf '%s\n' "$adb_output" | awk 'NR > 1 && $2 == "device" { count += 1 } END { print count + 0 }')"
+  echo "Live adb online devices: $online_count"
+  if [[ "$online_count" != "0" ]]; then
+    printf '%s\n' "$adb_output" | awk 'NR > 1 && $2 == "device" { print "  - " $0 }'
+  fi
+}
+
 print_plan() {
   echo "Native/manual status: missing_native_manual_evidence"
-  echo "Current online adb devices: 0"
+  echo "Generated report online adb devices: 0"
+  print_current_adb_state
   echo "Missing evidence files: 1"
   echo "Missing evidence file paths:"
   echo '  - docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt (native-zoom-gesture, notes)'

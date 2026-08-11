@@ -2330,6 +2330,7 @@ const expectedNativeManualSessionScriptAssertions = [
   "generated session shell prints every case completion blocker coverage in plan mode",
   "generated session shell prints the current app source fingerprint and fingerprint files in plan mode",
   "generated session shell prints current device-readiness blocker statuses in plan mode",
+  "generated session shell prints generated-report and live adb online-device counts in plan mode",
   "generated session shell prints the native rerun gate in plan mode",
   "generated session shell prints the capture provenance checklist in plan mode",
   "generated session shell bootstraps Android SDK platform-tools onto PATH before device phases",
@@ -16641,6 +16642,9 @@ assert(
     nativeManualSessionScript.includes("Rerun npm run test:native-manual-session-preflight after prepare.") &&
     nativeManualSessionScript.includes("Do not run blocked emulator/package-reuse attempts again until the native target signal changes.") &&
     nativeManualSessionScript.includes("must not be treated as completion evidence") &&
+    nativeManualSessionScript.includes("Generated report online adb devices:") &&
+    nativeManualSessionScript.includes("Live adb online devices:") &&
+    nativeManualSessionScript.includes("adb devices -l") &&
     nativeManualSessionScript.includes(nativeManualCaptureCommandsReport.script.file) &&
     nativeManualSessionScript.includes("run_candidate_command") &&
     nativeManualSessionScript.includes("require_finalization_candidate") &&
