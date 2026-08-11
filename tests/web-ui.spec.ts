@@ -3164,6 +3164,10 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-busy-stage-delay-ms", "450"));
   await page.getByLabel("确认删除账号").click();
   await expect(page.getByLabel("正在处理：整理删除")).toBeVisible();
+  const organizingAccountDeleteConfirmButton = page.getByLabel(/^确认删除账号/);
+  await expect(organizingAccountDeleteConfirmButton).toHaveAttribute("aria-disabled", "true");
+  await expect(organizingAccountDeleteConfirmButton).toHaveAttribute("aria-label", "确认删除账号，整理中");
+  await expect(organizingAccountDeleteConfirmButton).toContainText("整理中");
   await expect(operationNotice(page)).toContainText("账号删除已开始");
   await expect(operationNotice(page)).toContainText("旅行备用 将被删除，将删除 1 色库存、7 个拼豆、0 张图纸和 0 个图纸用量。");
   await expect(operationNotice(page)).toContainText("正在保存账号数据，保存完成前不要重复操作，完成或失败都会提示。");

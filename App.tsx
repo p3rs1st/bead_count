@@ -3116,8 +3116,9 @@ function AppContent() {
     return remainingAccounts[0]?.name ?? "";
   }, [activeAccountName, deleteAccountTarget, state]);
   const isAccountDeleteConfirmDisabled = !deleteAccountTarget || isBusy;
-  const accountDeleteConfirmActionText = isBusy ? '保存中' : '删除账号';
-  const accountDeleteConfirmAccessibilityLabel = isBusy ? '确认删除账号，保存中' : '确认删除账号';
+  const accountDeleteConfirmBusyActionText = busy === '整理删除' ? '整理中' : '保存中';
+  const accountDeleteConfirmActionText = isBusy ? accountDeleteConfirmBusyActionText : '删除账号';
+  const accountDeleteConfirmAccessibilityLabel = isBusy ? `确认删除账号，${accountDeleteConfirmBusyActionText}` : '确认删除账号';
   const accountSearchTerm = accountSearch.trim();
   const normalizedAccountNameSearch = accountSearchTerm.toLowerCase();
   const normalizedAccountMardSearch = normalizeMardCode(accountSearchTerm);
