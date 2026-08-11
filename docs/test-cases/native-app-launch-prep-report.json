@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-11T13:00:11.916Z",
+  "generatedAt": "2026-08-11T13:48:52.466Z",
   "sourceSnapshots": [
     {
       "file": "scripts/prepare-native-app-launch.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
-      "sha256": "c24dda25d5dd086c0d01a59bba89d97bb90bf44b143bc15cb1952cbafc089351"
+      "sha256": "95c06b42fd6c74369116ff5a58977795c75b7164a6a20def8d12c91be1f3f281"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "9049246079c8d47f20d150e6efef33573751c54cc99088f93957e499f00b147a"
+      "sha256": "a50dd064df56f8e885501fc78e372e5d5ad3f96d7c9f031c9bea1e1a06b25f72"
     }
   ],
   "passed": true,
@@ -35,10 +35,10 @@
     "path": "/tmp/bead_count_prebuild_1786338261/android/app/build/outputs/apk/release/app-release.apk",
     "source": "native-direct-build-attempt-report",
     "present": true,
-    "bytes": 71852747,
+    "bytes": 71865103,
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "b138f6e1ec32eecf5a01a2a6e4d727212e3a34c4c31ddfdf71c831aabc1993e5",
+      "value": "efbad01b0e0e05087df62c0153da52dc415b163fc3de2858f2ee672017eae568",
       "files": [
         "App.tsx",
         "app.json",
@@ -70,8 +70,8 @@
         "src/lib/types.ts"
       ]
     },
-    "matchesCurrentSource": false,
-    "rebuildRequired": true
+    "matchesCurrentSource": true,
+    "rebuildRequired": false
   },
   "adb": {
     "adbExists": true,
@@ -94,7 +94,7 @@
   "status": "blocked",
   "assessment": {
     "launchReady": false,
-    "result": "apk_stale_for_native_app_launch",
-    "reason": "APK at /tmp/bead_count_prebuild_1786338261/android/app/build/outputs/apk/release/app-release.apk was built from app source fingerprint b138f6e1ec32eecf5a01a2a6e4d727212e3a34c4c31ddfdf71c831aabc1993e5, but the current workspace fingerprint is efbad01b0e0e05087df62c0153da52dc415b163fc3de2858f2ee672017eae568. Rebuild the native APK from current sources before adb install or provide a separately verified APK_PATH."
+    "result": "no_adb_device_online_for_native_app_launch",
+    "reason": "No adb device is currently online, so the APK cannot be installed or foregrounded from this workstation."
   }
 }
