@@ -54,11 +54,13 @@ const checks: ResponsivenessCheck[] = [
   },
   {
     id: "legend-component-yields",
-    requirement: "Legend OCR component discovery yields during row scanning and large connected-component flood fills.",
+    requirement: "Legend OCR component discovery and label parsing yield during row scanning, large connected-component flood fills, and per-label OCR work.",
     snippets: [
       "const buildComponents = async (",
       "if (y > 0 && y % 40 === 0) {\n      await yieldToUI();\n    }",
       "if (head > 0 && head % 2500 === 0) {\n          await yieldToUI();\n        }",
+      "for (let boxIndex = 0; boxIndex < boxes.length; boxIndex += 1) {",
+      "if (boxIndex > 0) {\n      await yieldToUI();\n    }",
     ],
   },
   {

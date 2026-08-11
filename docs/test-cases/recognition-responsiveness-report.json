@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-11T16:20:24.322Z",
+  "generatedAt": "2026-08-11T16:33:52.389Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-recognition-responsiveness.ts",
-      "sha256": "ad8b77297ca9d3d8081dec070a8018d329db6996dd12c4e73f92e6908bb8618f"
+      "sha256": "2a3a68d17238bd99bfb8accba3077ea9cae1c5b313210ab21e909a86461f04c3"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "src/lib/patternRecognition.ts",
-      "sha256": "c80570682d662e00e2e32c932fc140d9f580beb4cf7b5a84072374629e117877"
+      "sha256": "976478124dca847789d22f2e4c181eefe541231f82a9ee7991dfae878fc4d3cf"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "docs/test-cases/core-report.json",
-      "sha256": "88e267a958a0eabc87d84ed342ce48a45fa442bb161297830416013db8df86be"
+      "sha256": "2fb358405d36a0b6521134082b4f0deeb6d3d763f75aa828d39a4a2ba1540809"
     }
   ],
   "checks": [
@@ -36,8 +36,8 @@
     },
     {
       "id": "legend-component-yields",
-      "requirement": "Legend OCR component discovery yields during row scanning and large connected-component flood fills.",
-      "snippetCount": 3
+      "requirement": "Legend OCR component discovery and label parsing yield during row scanning, large connected-component flood fills, and per-label OCR work.",
+      "snippetCount": 5
     },
     {
       "id": "grid-cell-yields",

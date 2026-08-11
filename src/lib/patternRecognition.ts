@@ -1222,7 +1222,11 @@ const recognizeLegendUsage = async (image: ReturnType<typeof decodeJpegPixels>):
   const matches = new Map<string, PatternBead & { confidence: number }>();
   let parsedCount = 0;
 
-  for (const box of boxes) {
+  for (let boxIndex = 0; boxIndex < boxes.length; boxIndex += 1) {
+    if (boxIndex > 0) {
+      await yieldToUI();
+    }
+    const box = boxes[boxIndex];
     const code = await parseMardCodeFromLabel(image, box);
     const count = await parseCountFromLabel(image, box);
     if (!code || !count) {

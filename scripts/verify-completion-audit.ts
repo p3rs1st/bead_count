@@ -1584,8 +1584,8 @@ const expectedRecognitionResponsivenessMatrix = {
     snippetCount: 3,
   },
   "legend-component-yields": {
-    requirement: "Legend OCR component discovery yields during row scanning and large connected-component flood fills.",
-    snippetCount: 3,
+    requirement: "Legend OCR component discovery and label parsing yield during row scanning, large connected-component flood fills, and per-label OCR work.",
+    snippetCount: 5,
   },
   "grid-cell-yields": {
     requirement: "Grid-cell recognition yields while sampling rows and matching many cell colors in large bead grids.",
