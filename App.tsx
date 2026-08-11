@@ -1978,7 +1978,7 @@ function AppContent() {
   const noticeCloseActionText = isBusy ? '处理中' : '关闭';
   const noticeCloseAccessibilityLabel = isBusy ? '关闭操作通知，处理中' : '关闭操作通知';
   const noticeCloseAccessibilityHint = isBusy
-    ? '当前操作还在处理中，关闭通知不会取消操作；完成或失败都会提示结果。'
+    ? '当前操作还在处理中，完成前不能关闭通知；完成或失败都会提示结果。'
     : '只会关闭当前提示，不会修改库存、图纸或账号数据。';
   const isActionBusy = () => Boolean(busyRef.current || busy);
   const resetPatternDetailWindow = () => {

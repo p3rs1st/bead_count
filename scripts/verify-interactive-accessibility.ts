@@ -286,10 +286,10 @@ assert(
 );
 assert(
   appSource.includes("const noticeCloseAccessibilityLabel = isBusy ? '关闭操作通知，处理中' : '关闭操作通知';") &&
-    appSource.includes("const noticeCloseAccessibilityHint = isBusy\n    ? '当前操作还在处理中，关闭通知不会取消操作；完成或失败都会提示结果。'\n    : '只会关闭当前提示，不会修改库存、图纸或账号数据。';") &&
+    appSource.includes("const noticeCloseAccessibilityHint = isBusy\n    ? '当前操作还在处理中，完成前不能关闭通知；完成或失败都会提示结果。'\n    : '只会关闭当前提示，不会修改库存、图纸或账号数据。';") &&
     appSource.includes("accessibilityLabel={noticeCloseAccessibilityLabel}") &&
     appSource.includes("accessibilityHint={noticeCloseAccessibilityHint}"),
-  "busy notice close button must expose the processing reason and non-canceling impact in its accessibility metadata",
+  "busy notice close button must expose the processing reason and blocked close state in its accessibility metadata",
 );
 assert(
   [
