@@ -2166,6 +2166,7 @@ function AppContent() {
   const busyBatchFillAccessibilityHint = (hint: string) => isBusy ? `${hint}当前正在处理操作，完成前不能填入或修改批量输入。` : hint;
   const busyPatternCardActionAccessibilityHint = (hint: string) => isBusy ? `${hint}当前正在处理操作，完成前不能操作该图纸。` : hint;
   const busyDismissAccessibilityHint = (hint: string) => isBusy ? `${hint}当前正在处理操作，完成前不能关闭或取消此面板。` : hint;
+  const busyClearAccessibilityHint = (hint: string, target = '此输入内容') => isBusy ? `${hint}当前正在处理操作，完成前不能清空或重置${target}。` : hint;
   const inventoryFilterCounts = activeInventorySummary.filterCounts;
   const activePatternSummary = useMemo(
     () => summarizePatternsFromMap(activeData.patterns, activeInventoryCountMap),
@@ -3033,8 +3034,8 @@ function AppContent() {
   const patternNameInputAccessibilityHint = '输入内容只会作为待导入图纸名称，选择图片并识别后才会新增图纸。';
   const patternSearchInputAccessibilityHint = '按图纸名称、MARD 或 COCO 色号筛选图纸列表，只改变显示结果，不会修改图纸或库存。';
   const patternSearchScopeHintText = '可按图纸名称、MARD 或 COCO 色号搜索图纸，并可和全部、充足、缺口、已扣减筛选叠加；不会修改图纸或库存。';
-  const patternNameClearAccessibilityHint = hasPatternNameInput ? inputClearAccessibilityHint : '当前没有可清空的图纸名称输入。';
-  const patternSearchClearAccessibilityHint = hasPatternSearch ? inputClearAccessibilityHint : '当前没有可清空的图纸搜索输入。';
+  const patternNameClearAccessibilityHint = hasPatternNameInput ? busyClearAccessibilityHint(inputClearAccessibilityHint, '图纸名称输入') : '当前没有可清空的图纸名称输入。';
+  const patternSearchClearAccessibilityHint = hasPatternSearch ? busyClearAccessibilityHint(inputClearAccessibilityHint, '图纸搜索输入') : '当前没有可清空的图纸搜索输入。';
   const isFilteredPatternShortageFillDisabled = !filteredPatternCombinedShortage.colorCount || isBusy;
   const filteredPatternShortageFillText = filteredPatternCombinedShortage.colorCount
     ? isBusy ? '处理中' : '补齐当前筛选缺口'
@@ -3107,14 +3108,14 @@ function AppContent() {
   const accountSearchClearAccessibilityLabel = hasAccountSearch ? isBusy ? '清空账号搜索，处理中' : '清空账号搜索' : '账号搜索暂无内容可清空';
   const accountSearchInputAccessibilityHint = '按账号名称、库存色号或图纸内容筛选账号列表，只改变显示结果，不会切换或修改账号。';
   const accountSearchScopeHintText = '可按账号名称、库存 MARD/COCO 色号或图纸名称搜索，只筛选列表，不会切换或修改账号。';
-  const accountSearchClearAccessibilityHint = hasAccountSearch ? inputClearAccessibilityHint : '当前没有可清空的账号搜索输入。';
+  const accountSearchClearAccessibilityHint = hasAccountSearch ? busyClearAccessibilityHint(inputClearAccessibilityHint, '账号搜索输入') : '当前没有可清空的账号搜索输入。';
   const accountSearchRestoreAccessibilityLabel = hasAccountSearch ? isBusy ? '恢复全部账号搜索，处理中' : '恢复全部账号搜索' : '账号已显示全部搜索结果';
   const accountSearchRestoreAccessibilityHint = hasAccountSearch
     ? `会清空账号搜索，恢复后显示 ${state?.accounts.length ?? 0} 个账号；不会切换账号或修改账号数据。`
     : `当前已显示全部账号，共 ${state?.accounts.length ?? 0} 个；不会切换账号或修改账号数据。`;
   const accountNameInputAccessibilityHint = '输入内容只会作为待创建账号名称，点击创建并切换后才会新增账号。';
   const accountNameClearAccessibilityLabel = hasAccountNameInput ? isBusy ? '清空新账号名称，处理中' : '清空新账号名称' : '新账号名称暂无内容可清空';
-  const accountNameClearAccessibilityHint = hasAccountNameInput ? inputClearAccessibilityHint : '当前没有可清空的新账号名称输入。';
+  const accountNameClearAccessibilityHint = hasAccountNameInput ? busyClearAccessibilityHint(inputClearAccessibilityHint, '新账号名称输入') : '当前没有可清空的新账号名称输入。';
   const isAccountCreateDisabled = !hasAccountNameInput || isBusy;
   const accountCreateActionText = isBusy ? '保存中' : hasAccountNameInput ? '创建并切换' : '待名称';
   const accountCreateAccessibilityLabel = isBusy
@@ -3574,7 +3575,7 @@ function AppContent() {
       : '输入 MARD 或 COCO 后会显示当前库存和图纸需求；查询本身不会修改库存、图纸或账号数据。';
   const queryClearActionText = hasQueryInput ? isBusy ? '处理中' : '清空' : '无内容';
   const queryClearAccessibilityLabel = hasQueryInput ? isBusy ? '清空查询颜色，处理中' : '清空查询颜色' : '查询颜色暂无内容可清空';
-  const queryClearAccessibilityHint = hasQueryInput ? inputClearAccessibilityHint : '当前没有可清空的查询输入。';
+  const queryClearAccessibilityHint = hasQueryInput ? busyClearAccessibilityHint(inputClearAccessibilityHint, '查询输入') : '当前没有可清空的查询输入。';
   const collectionFillActionText = (label: string) => isBusy ? '处理中' : label;
   const collectionFillAccessibilityLabel = (label: string) => isBusy ? `填入${label}到批量输入，处理中` : `填入${label}到批量输入`;
   const collectionFillAccessibilityHint = (label: string, colorCount: number) => `会把 ${label} 的 ${colorCount} 种颜色填入批量输入，共享数量会清空；仅更新批量输入，库存数量未改变；批量应用后才会修改库存。`;
@@ -3597,7 +3598,7 @@ function AppContent() {
     : '填写 MARD 或 COCO，并填写非 0 整数数量后才能应用。';
   const singleClearActionText = hasSingleEditInput ? isBusy ? '处理中' : '清空' : '无内容';
   const singleClearAccessibilityLabel = hasSingleEditInput ? isBusy ? '清空单色编辑，处理中' : '清空单色编辑' : '单色编辑暂无内容可清空';
-  const singleClearAccessibilityHint = hasSingleEditInput ? inputClearAccessibilityHint : '当前没有可清空的单色编辑输入。';
+  const singleClearAccessibilityHint = hasSingleEditInput ? busyClearAccessibilityHint(inputClearAccessibilityHint, '单色编辑输入') : '当前没有可清空的单色编辑输入。';
   const accountCreateAccessibilityHint = hasAccountNameInput
     ? appendCompletionFeedbackHint('会新增一个空账号并立即切换到该账号，新账号初始为 0 色库存、0 张图纸；现有账号库存和图纸不会被修改。')
     : '输入账号名称后才能创建并切换。';
@@ -3614,7 +3615,7 @@ function AppContent() {
     : '填写批量颜色或共享数量后才能应用。';
   const batchResetActionText = hasBatchInput ? isBusy ? '处理中' : '重置' : '无内容';
   const batchResetAccessibilityLabel = hasBatchInput ? isBusy ? '重置批量输入，处理中' : '重置批量输入' : '批量输入暂无内容可重置';
-  const batchResetAccessibilityHint = hasBatchInput ? inputClearAccessibilityHint : '当前没有可重置的批量输入。';
+  const batchResetAccessibilityHint = hasBatchInput ? busyClearAccessibilityHint(inputClearAccessibilityHint, '批量输入') : '当前没有可重置的批量输入。';
   const isLowStockReplenishmentDisabled = !hasLowStockReplenishment || isBusy;
   const isLowStockTargetResetDisabled = !hasCustomLowStockTarget || isBusy;
   const lowStockTargetResetAccessibilityLabel = hasCustomLowStockTarget
@@ -3622,17 +3623,20 @@ function AppContent() {
       ? lowStockTargetInputInvalid ? '重置无效补货目标，处理中' : '重置补货目标，处理中'
       : lowStockTargetInputInvalid ? '重置无效补货目标' : '重置补货目标'
     : '补货目标已是默认值';
-  const lowStockTargetResetAccessibilityHint = hasCustomLowStockTarget
+  const lowStockTargetResetBaseAccessibilityHint = hasCustomLowStockTarget
     ? lowStockTargetInputInvalid
       ? `会清除无效补货目标输入，并恢复为默认 ${defaultLowStockTarget} 个统计；不会修改库存数量。`
       : `只会把补货目标恢复为默认 ${defaultLowStockTarget} 个，不会修改库存数量。`
     : `当前补货目标已经是默认 ${defaultLowStockTarget} 个。`;
+  const lowStockTargetResetAccessibilityHint = hasCustomLowStockTarget
+    ? busyClearAccessibilityHint(lowStockTargetResetBaseAccessibilityHint, '补货目标')
+    : lowStockTargetResetBaseAccessibilityHint;
   const isInventorySearchClearDisabled = !hasInventorySearch || isBusy;
   const inventorySearchClearActionText = hasInventorySearch ? isBusy ? '处理中' : '清空' : '无内容';
   const inventorySearchClearAccessibilityLabel = hasInventorySearch ? isBusy ? '清空库存搜索，处理中' : '清空库存搜索' : '库存搜索暂无内容可清空';
   const inventorySearchInputAccessibilityHint = '按 MARD 或 COCO 色号筛选当前库存列表，只改变显示结果，不会修改库存数量。';
   const inventorySearchScopeHintText = '可按 MARD 或 COCO 色号搜索当前库存，并可和缺货、低库存、充足筛选叠加；不会修改库存数量。';
-  const inventorySearchClearAccessibilityHint = hasInventorySearch ? inputClearAccessibilityHint : '当前没有可清空的库存搜索输入。';
+  const inventorySearchClearAccessibilityHint = hasInventorySearch ? busyClearAccessibilityHint(inputClearAccessibilityHint, '库存搜索输入') : '当前没有可清空的库存搜索输入。';
 
   const onBatchApply = async () => {
     if (isActionBlockedByBusy()) {
@@ -6912,7 +6916,7 @@ function AppContent() {
               const isRenameSaveDisabled = !hasEditingAccountNameInput || isBusy;
               const renameClearActionText = hasEditingAccountNameInput ? isBusy ? '处理中' : '清空' : '无内容';
               const renameClearAccessibilityLabel = hasEditingAccountNameInput ? isBusy ? '清空重命名账号名称，处理中' : '清空重命名账号名称' : '重命名账号名称暂无内容可清空';
-              const renameClearAccessibilityHint = hasEditingAccountNameInput ? inputClearAccessibilityHint : '当前没有可清空的重命名账号名称输入。';
+              const renameClearAccessibilityHint = hasEditingAccountNameInput ? busyClearAccessibilityHint(inputClearAccessibilityHint, '重命名账号名称输入') : '当前没有可清空的重命名账号名称输入。';
               const renameInputAccessibilityHint = '输入内容只会作为待保存账号名称，点击保存后才会修改账号名称。';
               const renameCancelActionText = isBusy ? '处理中' : '取消';
               const renameCancelAccessibilityLabel = isBusy ? '取消重命名账号，处理中' : '取消重命名账号';
