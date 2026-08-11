@@ -1543,7 +1543,7 @@ const busyProtectedActionCoverage = [
       "notify('已填入查询颜色', appendBatchReplacementNotice(`${displayCode(queryColor.mard, queryColor.coco)} 需补 ${queryReplenishAmount} 个。${batchPrefillNoInventoryChangeText} 批量应用后当前账号库存 ${totalBeads + queryReplenishAmount} 个。`), 'info');",
       "{queryEditActionText}",
       "const queryEditAccessibilityLabel = queryColor ? isBusy ? '编辑查询颜色，处理中' : '编辑查询颜色' : '编辑查询颜色，待查询';",
-      "const queryEditAccessibilityHint = queryColor\n    ? `会把 ${displayCode(queryColor.mard, queryColor.coco)} 填入单色编辑，当前库存 ${queryInventoryCount} 个；不会立即修改库存，检查数量后点应用保存。`\n    : '先查询到有效 MARD 或 COCO 色号后才能编辑。';",
+      "const queryEditAccessibilityHint = queryColor\n    ? busyInputAccessibilityHint(`会把 ${displayCode(queryColor.mard, queryColor.coco)} 填入单色编辑，当前库存 ${queryInventoryCount} 个；不会立即修改库存，检查数量后点应用保存。`)\n    : '先查询到有效 MARD 或 COCO 色号后才能编辑。';",
       "accessibilityLabel={queryEditAccessibilityLabel}",
       "accessibilityHint={queryEditAccessibilityHint}",
       "{queryReplenishFillText}",
