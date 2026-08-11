@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-11T13:09:17.863Z",
+  "generatedAt": "2026-08-11T13:22:27.588Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-clean-state.ts",
-      "sha256": "73011a4044d370a260650ee5a6625710df89a2b5704f7743d1a32291e501477e"
+      "sha256": "93cf64b61748454ad00eeaca5eccd8dd9cc28bd1a71afcff944b2eed5c72987e"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -43,25 +43,33 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-readiness-report.json",
-      "sha256": "d32503a83bfe6955355182f251394792e0cb9e16b65b1aefedc57398a053ac3b"
+      "sha256": "3d83cd0ec4440ff96c38496c8b93d1248222afebdee9058642598af1fcb212f6"
     },
     {
       "file": "docs/test-cases/native-manual-result-readiness-negative-report.json",
-      "sha256": "99ffd2d161ebbe9f4f89d3757ee1fcb0a838f401ca9315fd453f93cee5835230"
+      "sha256": "52d5d979cdcba417a74e0114bc5751413c9ecd2796cfb33548dfb52868d83863"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "853bc47d30b2b405118a5168bfcd0d701811901d8c347203b1178197f6e7f3c1"
+      "sha256": "bf7d51cf9caf4b0046c29d7610233a5ef87473694a7a4978ef1cbee05beff78a"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
-      "sha256": "97eaebd0bf4e8fa70c180c551423a191b409ee74c891bf87c39445d21a42ea65"
+      "sha256": "46ceadafdd257725d3386d0cbfe9df5328a0868f5df383c7c552d5e9158bd1fc"
     }
   ],
   "passed": true,
   "defaultCandidate": {
     "path": "docs/test-cases/manual-native-results.completed-candidate.json",
     "exists": false
+  },
+  "liveResults": {
+    "path": "docs/test-cases/manual-native-results.json",
+    "bytes": 61306,
+    "sha256": "e5019a8bdcf21e51109b81b7ededec830659ba0797858455b822974037bdccd2",
+    "gitHeadSha256": "e5019a8bdcf21e51109b81b7ededec830659ba0797858455b822974037bdccd2",
+    "matchesGitHead": true,
+    "protectedUntilCompletedCandidateApply": true
   },
   "knownTempEntries": [
     {
@@ -131,6 +139,7 @@
     "no docs/test-cases .tmp-* entries remain after guardrail runs",
     "no transient manual-native-results.json.tmp-* apply files remain under docs/test-cases after guardrail runs",
     "forbidden native/manual evidence note files are absent until real execution creates them",
+    "the protected live native/manual results file matches the tracked git HEAD copy",
     "readiness remains a no-op and not ready for apply without a tester candidate",
     "apply remains a no-op and does not update manual-native-results.json without a tester candidate",
     "candidate init, readiness negative, and apply negative guardrail reports passed before this clean-state report"

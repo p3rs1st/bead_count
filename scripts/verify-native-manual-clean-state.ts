@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -60,6 +61,8 @@ type NegativeReport = {
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-clean-state-report.json");
+const LIVE_RESULTS_RELATIVE_PATH = "docs/test-cases/manual-native-results.json";
+const LIVE_RESULTS_PATH = path.join(process.cwd(), LIVE_RESULTS_RELATIVE_PATH);
 const DEFAULT_CANDIDATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.completed-candidate.json");
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-clean-state.ts",
@@ -92,6 +95,7 @@ const assertions = [
   "no docs/test-cases .tmp-* entries remain after guardrail runs",
   "no transient manual-native-results.json.tmp-* apply files remain under docs/test-cases after guardrail runs",
   "forbidden native/manual evidence note files are absent until real execution creates them",
+  "the protected live native/manual results file matches the tracked git HEAD copy",
   "readiness remains a no-op and not ready for apply without a tester candidate",
   "apply remains a no-op and does not update manual-native-results.json without a tester candidate",
   "candidate init, readiness negative, and apply negative guardrail reports passed before this clean-state report",
@@ -99,6 +103,7 @@ const assertions = [
 
 const sha256RepoFile = (relativePath: string) =>
   createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
+const sha256Buffer = (buffer: Buffer) => createHash("sha256").update(buffer).digest("hex");
 const repoRelative = (absolutePath: string) => path.relative(process.cwd(), absolutePath);
 const readJson = <T>(relativePath: string) => JSON.parse(readFileSync(path.join(process.cwd(), relativePath), "utf8")) as T;
 const buildSourceSnapshots = () =>
@@ -108,6 +113,15 @@ const buildSourceSnapshots = () =>
   }));
 const entryIsResidualTemp = (entryName: string) =>
   entryName.startsWith(".tmp-") || /^manual-native-results\.json\.tmp-\d+$/.test(entryName);
+const readGitHeadFile = (relativePath: string) => {
+  const result = spawnSync("git", ["show", `HEAD:${relativePath}`], {
+    cwd: process.cwd(),
+    encoding: "buffer",
+    maxBuffer: 1024 * 1024 * 4,
+  });
+  assert.equal(result.status, 0, `git HEAD copy must be readable for protected native/manual file: ${relativePath}`);
+  return result.stdout;
+};
 const walkDirEntries = (directory: string): Array<{ absolutePath: string; name: string; isDirectory: boolean; isFile: boolean }> =>
   readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
     const absolutePath = path.join(directory, entry.name);
@@ -129,6 +143,10 @@ const readinessNegativeReport = readJson<NegativeReport>("docs/test-cases/native
 const applyReport = readJson<ApplyReport>("docs/test-cases/native-manual-result-apply-report.json");
 const applyNegativeReport = readJson<NegativeReport>("docs/test-cases/native-manual-result-apply-negative-report.json");
 
+const liveResultsBuffer = readFileSync(LIVE_RESULTS_PATH);
+const liveResultsGitHeadBuffer = readGitHeadFile(LIVE_RESULTS_RELATIVE_PATH);
+const liveResultsSha256 = sha256Buffer(liveResultsBuffer);
+const liveResultsGitHeadSha256 = sha256Buffer(liveResultsGitHeadBuffer);
 const defaultCandidateExists = existsSync(DEFAULT_CANDIDATE_PATH);
 const knownTempEntries = knownNativeManualTempEntries.map((relativePath) => ({
   path: relativePath,
@@ -162,6 +180,11 @@ assert.deepEqual(
   forbiddenEvidenceEntries.filter((entry) => entry.exists),
   [],
   "forbidden native/manual evidence note files must not exist until real execution creates them",
+);
+assert.equal(
+  liveResultsSha256,
+  liveResultsGitHeadSha256,
+  "protected live manual-native-results.json must match git HEAD; use the completed-candidate apply flow and commit real native/manual results intentionally",
 );
 assert.deepEqual(residualTempEntries, [], "native/manual clean state must not leave temp entries under docs/test-cases");
 assert.equal(candidateInitReport.passed, true, "candidate init report must pass before clean-state verification");
@@ -200,6 +223,14 @@ let report = {
   defaultCandidate: {
     path: repoRelative(DEFAULT_CANDIDATE_PATH),
     exists: defaultCandidateExists,
+  },
+  liveResults: {
+    path: LIVE_RESULTS_RELATIVE_PATH,
+    bytes: liveResultsBuffer.length,
+    sha256: liveResultsSha256,
+    gitHeadSha256: liveResultsGitHeadSha256,
+    matchesGitHead: liveResultsSha256 === liveResultsGitHeadSha256,
+    protectedUntilCompletedCandidateApply: true,
   },
   knownTempEntries,
   forbiddenEvidenceEntries,

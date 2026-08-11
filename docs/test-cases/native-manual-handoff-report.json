@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-11T13:11:47.021Z",
+  "generatedAt": "2026-08-11T13:29:23.766Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
@@ -19,7 +19,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "0b3ef050a7674832f9e31037c38d9ddae9dda375458d18c975c2b438f4941bd9"
+      "sha256": "70f36555f60f6515ab80d45355a05724e8c2ae0ed4627789f2027647c26ceee1"
     },
     {
       "file": "scripts/verify-native-target-handoff-consistency.ts",
@@ -99,7 +99,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "b2691d9d2666f2352ecd6d094dcd3cb395683f0f373720f58565b17763e12c1a"
+      "sha256": "3c11d6c97591d4324c0fcb82323237753e6b8c7c96eade29217b452c4207b313"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -107,7 +107,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "0375ce1f79280ba86f56a55fbd7bc8a1d0620e65175f34dfb935c066e3943d1a"
+      "sha256": "f52126e54eabc071a0bb4fc5b73bc52c3458045e12cc6f2dba395d3d345e2d17"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -115,7 +115,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "09f389efdc4e6cfacfec8a26015c16bc829dd3fff4887b38f765027958682b54"
+      "sha256": "5147bc08dd2c89b2dbc732d10d1be555d68ba296aa68f3777e2ecbf8eb6d255a"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -2244,7 +2244,7 @@
   },
   "caseEvidenceCapture": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
-    "result": "no_case_selected_for_native_case_capture",
+    "result": "native_rerun_gate_closed_for_case_capture",
     "manualCasesStillRequired": true,
     "commandExamples": {
       "native-pattern-generated-grid": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
