@@ -1772,9 +1772,9 @@ test("single and batch inventory edits plus account creation work from UI contro
     };
   }, STORAGE_KEY);
   await page.getByLabel("应用批量库存").click();
-  await expect(operationNotice(page)).toContainText("保存库存");
+  await expect(operationNotice(page)).toContainText("应用批量库存");
   await expect(operationNotice(page)).toContainText("模拟批量保存失败");
-  await expect(page.getByLabel("正在处理：保存库存")).toHaveCount(0);
+  await expect(page.getByLabel("正在处理：应用批量库存")).toHaveCount(0);
   await expect(batchCodesInput(page)).toHaveValue("B2 F08\nC5 H07");
   await expect(batchDeltaInput(page)).toHaveValue("10");
   await expect(batchCodesInput(page)).toBeEditable();
@@ -1794,14 +1794,15 @@ test("single and batch inventory edits plus account creation work from UI contro
     expect(operationNotice(page)).toContainText("解析完成后会保存当前账号库存"),
   ]);
   await page.getByLabel("应用批量库存").click();
-  await expect(page.getByLabel("正在处理：保存库存")).toBeVisible();
+  await expect(page.getByLabel("正在处理：解析批量输入")).toBeVisible();
   await expect(operationNotice(page)).toContainText("批量库存保存已开始");
   await batchParsingNoticePromise;
+  await expect(page.getByLabel("正在处理：应用批量库存")).toBeVisible();
   await expect(operationNotice(page)).toContainText("已完成完整解析，将应用 2 种拼豆 的批量库存变化");
   await expect(operationNotice(page)).toContainText("正在保存当前账号库存，保存完成前不要重复操作，完成或失败都会提示。");
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
   await expect(operationNotice(page)).toContainText("批量库存已更新");
-  await expect(page.getByLabel("正在处理：保存库存")).toHaveCount(0);
+  await expect(page.getByLabel("正在处理：应用批量库存")).toHaveCount(0);
   await page.evaluate(() => {
     window.localStorage.removeItem("bead-count/test-busy-stage-delay-ms");
     window.localStorage.removeItem("bead-count/test-save-delay-ms");

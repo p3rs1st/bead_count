@@ -3694,6 +3694,8 @@ function AppContent() {
     await runBusy(
       '保存库存',
       async () => {
+        busyRef.current = '解析批量输入';
+        setBusy('解析批量输入');
         notifyInventorySaveStarted('批量库存保存', '正在完整解析批量输入，解析完成后会保存当前账号库存', true);
         await waitForUiPaint();
         await waitForBusyStageDelayForTesting();
@@ -3702,6 +3704,10 @@ function AppContent() {
         const ignoredDetail = preview.ignored
           ? `已忽略 ${preview.ignored} 行${preview.firstIgnoredLine ? `，首行：${preview.firstIgnoredLine}` : ''}。`
           : '';
+        busyRef.current = '应用批量库存';
+        setBusy('应用批量库存');
+        await waitForUiPaint();
+        await waitForBusyStageDelayForTesting();
         if (!preview.deltas.length) {
           await applyInventoryDeltas(preview.deltas, '批量库存已更新', `${invalidSharedAmountDetail}${ignoredDetail}`);
           return;

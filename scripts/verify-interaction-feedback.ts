@@ -137,8 +137,10 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
     handlerSnippets: [
       "const onBatchApply = async () => {\n    if (isActionBlockedByBusy())",
       "await runBusy(\n      '保存库存',",
+      "busyRef.current = '解析批量输入';\n        setBusy('解析批量输入');",
       "notifyInventorySaveStarted('批量库存保存', '正在完整解析批量输入，解析完成后会保存当前账号库存', true);",
       "const preview = await buildBatchPreviewResponsive(batchCodes, batchDelta);",
+      "busyRef.current = '应用批量库存';\n        setBusy('应用批量库存');",
       "notifyInventorySaveStarted('批量库存保存', `已完成完整解析，将应用 ${recordCountText} 的批量库存变化`);",
       "const batchApplyAccessibilityLabel = hasBatchInput ? isBusy ? '应用批量库存，处理中' : '应用批量库存' : '应用批量库存，待输入';",
       "const batchApplyAccessibilityHint = hasBatchInput\n    ? busyConfirmActionAccessibilityHint(\n      appendCompletionFeedbackHint('会完整解析批量输入并更新库存，库存不会扣到负数。'),\n      '重复应用批量库存',\n    )\n    : '填写批量颜色或共享数量后才能应用。';",
