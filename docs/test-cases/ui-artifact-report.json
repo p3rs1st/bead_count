@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-11T06:37:48.499Z",
+  "generatedAt": "2026-08-11T07:01:00.819Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "ce980671674e1eaa6dd105fbf70da6da7ba856c5dbfbb1e8632151676b077309"
+      "sha256": "ac0402e9cf050c8ceb5046b7dc3b204cd68841547a1bcb83a43431d6e1f1cc2a"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -15,7 +15,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "2a26f50b53ceb96bd931923f4d5ee7031536d712623416fc54c2bd985223ec95"
+      "sha256": "12b6cbab0d93fe36fafe190dafed7a2d3fe2fcbc2eac5e9553d6f65a1276340b"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -103,7 +103,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 123194,
+      "bytes": 126925,
       "width": 1280,
       "height": 900
     },
@@ -1969,7 +1969,7 @@
           "pattern detail inventory edit button is disabled while local persistence is pending",
           "pattern detail inventory edit button explains global busy state during pattern save",
           "pattern detail shortage fill button is disabled while local persistence is pending",
-          "pattern detail shortage fill button explains generation busy state during pattern save",
+          "pattern detail shortage fill button explains global busy state during pattern save",
           "pattern rollback button is disabled while local persistence is pending",
           "pattern rollback button explains global busy state during pattern save",
           "pattern export button is disabled while local persistence is pending",

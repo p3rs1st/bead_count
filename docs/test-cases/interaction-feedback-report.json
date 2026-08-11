@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-11T06:34:17.769Z",
+  "generatedAt": "2026-08-11T06:51:48.246Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "fa23fa8def5e01619f9d03eb2370b2c32a27c9db2f72294ec73ade3ec869b9cc"
+      "sha256": "f53b26a72747b6d59fa61b37e2b4a10ad7bbcd4988844eb2e39cba53f4d7055e"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -24,7 +24,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "2a26f50b53ceb96bd931923f4d5ee7031536d712623416fc54c2bd985223ec95"
+      "sha256": "12b6cbab0d93fe36fafe190dafed7a2d3fe2fcbc2eac5e9553d6f65a1276340b"
     }
   ],
   "summary": {
@@ -167,7 +167,7 @@
             "pattern detail inventory edit button is disabled while local persistence is pending",
             "pattern detail inventory edit button explains global busy state during pattern save",
             "pattern detail shortage fill button is disabled while local persistence is pending",
-            "pattern detail shortage fill button explains generation busy state during pattern save",
+            "pattern detail shortage fill button explains global busy state during pattern save",
             "pattern rollback button is disabled while local persistence is pending",
             "pattern rollback button explains global busy state during pattern save",
             "pattern export button is disabled while local persistence is pending",
@@ -569,7 +569,7 @@
             "pattern detail inventory edit button is disabled while local persistence is pending",
             "pattern detail inventory edit button explains global busy state during pattern save",
             "pattern detail shortage fill button is disabled while local persistence is pending",
-            "pattern detail shortage fill button explains generation busy state during pattern save",
+            "pattern detail shortage fill button explains global busy state during pattern save",
             "pattern rollback button is disabled while local persistence is pending",
             "pattern rollback button explains global busy state during pattern save",
             "pattern export button is disabled while local persistence is pending",
