@@ -3075,7 +3075,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   const busyRenameCancelButton = page.getByLabel(/^取消重命名账号/);
   await expect(busyRenameCancelButton).toHaveAttribute("aria-disabled", "true");
   await expect(busyRenameCancelButton).toHaveAttribute("aria-label", "取消重命名账号，处理中");
-  await expect(busyRenameCancelButton).toContainText("处理中");
+  await expect(busyRenameCancelButton).toContainText("取消");
   await expect(renameAccountClearButton).toHaveAttribute("aria-disabled", "true");
   await expect(renameAccountClearButton).toHaveAttribute("aria-label", "清空重命名账号名称，处理中");
   await expect(renameAccountClearButton).toContainText("处理中");
@@ -3154,7 +3154,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   const busyAccountDeleteCancelButton = page.getByLabel(/^取消删除账号/);
   await expect(busyAccountDeleteCancelButton).toHaveAttribute("aria-disabled", "true");
   await expect(busyAccountDeleteCancelButton).toHaveAttribute("aria-label", "取消删除账号，处理中");
-  await expect(busyAccountDeleteCancelButton).toContainText("处理中");
+  await expect(busyAccountDeleteCancelButton).toContainText("取消");
   await expect(operationNotice(page)).toContainText("账号已删除");
   await expect(operationNotice(page)).toContainText("旅行备用 · 将删除 1 色库存、7 个拼豆、0 张图纸和 0 个图纸用量。");
   await expect(page.getByLabel("正在处理：保存账号")).toHaveCount(0);
@@ -5010,7 +5010,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   const busyPatternActionCancelButton = page.getByLabel(/^取消图纸扣减/);
   await expect(busyPatternActionCancelButton).toHaveAttribute("aria-disabled", "true");
   await expect(busyPatternActionCancelButton).toHaveAttribute("aria-label", "取消图纸扣减，处理中");
-  await expect(busyPatternActionCancelButton).toContainText("处理中");
+  await expect(busyPatternActionCancelButton).toContainText("取消");
   await expect(patternActionButton(page, "库存充足图纸", "明细")).toHaveAttribute("aria-disabled", "true");
   await expect(patternActionButton(page, "库存充足图纸", "明细")).toHaveAttribute("aria-label", "库存充足图纸 明细，处理中");
   await expect(patternActionButton(page, "库存充足图纸", "明细")).toContainText("处理中");
@@ -5135,7 +5135,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   const busyRollbackCancelButton = page.getByLabel(/^取消回退图纸/);
   await expect(busyRollbackCancelButton).toHaveAttribute("aria-disabled", "true");
   await expect(busyRollbackCancelButton).toHaveAttribute("aria-label", "取消回退图纸，处理中");
-  await expect(busyRollbackCancelButton).toContainText("处理中");
+  await expect(busyRollbackCancelButton).toContainText("取消");
   await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 未扣减")).toBeVisible();
   await expect(page.getByLabel("回退图纸确认对话框")).toHaveCount(0);
   await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
@@ -5331,7 +5331,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   const busyPatternDeleteCancelButton = page.getByLabel(/^取消删除图纸/);
   await expect(busyPatternDeleteCancelButton).toHaveAttribute("aria-disabled", "true");
   await expect(busyPatternDeleteCancelButton).toHaveAttribute("aria-label", "取消删除图纸，处理中");
-  await expect(busyPatternDeleteCancelButton).toContainText("处理中");
+  await expect(busyPatternDeleteCancelButton).toContainText("取消");
   await expect(operationNotice(page)).toContainText("图纸已删除");
   await expect(operationNotice(page)).toContainText("库存不足图纸 · 已删除 1 色、10 个图纸用量，库存未改变。");
   await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);

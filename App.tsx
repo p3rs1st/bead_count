@@ -3026,7 +3026,7 @@ function AppContent() {
   );
   const isPatternRollbackConfirmDisabled = !rollbackPatternTarget || isBusy;
   const isPatternDeleteConfirmDisabled = !deletePatternTarget || isBusy;
-  const dialogCancelActionText = isBusy ? '处理中' : '取消';
+  const dialogCancelActionText = '取消';
   const patternActionCancelAccessibilityLabel = isBusy ? '取消图纸扣减，处理中' : '取消图纸扣减';
   const patternRollbackCancelAccessibilityLabel = isBusy ? '取消回退图纸，处理中' : '取消回退图纸';
   const patternDeleteCancelAccessibilityLabel = isBusy ? '取消删除图纸，处理中' : '取消删除图纸';
@@ -6970,7 +6970,7 @@ function AppContent() {
               const renameClearAccessibilityLabel = hasEditingAccountNameInput ? isBusy ? '清空重命名账号名称，处理中' : '清空重命名账号名称' : '重命名账号名称暂无内容可清空';
               const renameClearAccessibilityHint = hasEditingAccountNameInput ? busyClearAccessibilityHint(inputClearAccessibilityHint, '重命名账号名称输入') : '当前没有可清空的重命名账号名称输入。';
               const renameInputAccessibilityHint = '输入内容只会作为待保存账号名称，点击保存后才会修改账号名称。';
-              const renameCancelActionText = isBusy ? '处理中' : '取消';
+              const renameCancelActionText = '取消';
               const renameCancelAccessibilityLabel = isBusy ? '取消重命名账号，处理中' : '取消重命名账号';
               const renameCancelAccessibilityHint = busyDismissAccessibilityHint('只会退出重命名编辑，不会保存账号名称。');
               const renameSaveActionText = isBusy ? '保存中' : hasEditingAccountNameInput ? '保存' : '待名称';
