@@ -201,11 +201,11 @@ assertExcludes(appSource, "canShowMoreAccounts", "account list window state nami
 assertExcludes(appSource, "canCollapseAccounts", "account list window state naming");
 assertIncludes(appSource, "const isShowMoreAccountsDisabled = isBusy;", "account list windowing disabled states");
 assertIncludes(appSource, "const isCollapseAccountsDisabled = isBusy;", "account list windowing disabled states");
-assertIncludes(appSource, "const accountSearchClearActionText = hasAccountSearch ? isBusy ? '处理中' : '清空' : '无内容';", "empty account clear action labels");
+assertIncludes(appSource, "const accountSearchClearActionText = hasAccountSearch ? '清空' : '无内容';", "empty account clear action labels");
 assertIncludes(appSource, "const hasAccountNameInput = Boolean(trimmedAccountName);", "precomputed account name input");
 assertIncludes(appSource, "const isAccountNameClearDisabled = !hasAccountNameInput || isBusy;", "precomputed account name input");
 assertIncludes(appSource, "const isAccountCreateDisabled = !hasAccountNameInput || isBusy;", "precomputed account name input");
-assertIncludes(appSource, "const accountNameClearActionText = hasAccountNameInput ? isBusy ? '处理中' : '清空' : '无内容';", "empty account clear action labels");
+assertIncludes(appSource, "const accountNameClearActionText = hasAccountNameInput ? '清空' : '无内容';", "empty account clear action labels");
 assertIncludes(appSource, "const accountCreateActionText = isBusy ? '保存中' : hasAccountNameInput ? '创建并切换' : '待名称';", "empty account clear action labels");
 assertIncludes(appSource, "const showMoreAccountsText = `显示更多 ${Math.min(accountListVisibleBatchSize, hiddenFilteredAccountCount)} 个`;", "account list show-more label");
 assertIncludes(appSource, "const collapseAccountsText = `收起到 ${accountListInitialVisibleCount} 个`;", "account list collapse label");
@@ -286,7 +286,7 @@ assertIncludes(appSource, "const nextName = trimmedAccountName;", "precomputed a
 assertIncludes(appSource, "const nextName = trimmedEditingAccountName;", "precomputed rename account input");
 assertIncludes(appSource, "const isRenameClearDisabled = !hasEditingAccountNameInput || isBusy;", "precomputed rename account input");
 assertIncludes(appSource, "const isRenameSaveDisabled = !hasEditingAccountNameInput || isBusy;", "precomputed rename account input");
-assertIncludes(appSource, "const renameClearActionText = hasEditingAccountNameInput ? isBusy ? '处理中' : '清空' : '无内容';", "empty account clear action labels");
+assertIncludes(appSource, "const renameClearActionText = hasEditingAccountNameInput ? '清空' : '无内容';", "empty account clear action labels");
 assertIncludes(appSource, "const renameSaveActionText = isBusy ? '保存中' : hasEditingAccountNameInput ? '保存' : '待名称';", "empty account clear action labels");
 assertExcludes(appSource, "const nextName = editingAccountName.trim();", "repeated rename account trim");
 assertExcludes(appSource, "const isAccountCreateDisabled = isAccountNameClearDisabled;", "coupled account create disabled states");

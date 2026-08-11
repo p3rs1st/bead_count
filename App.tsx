@@ -3048,8 +3048,8 @@ function AppContent() {
     '重复确认删除图纸',
   );
   const isPatternSearchClearDisabled = !hasPatternSearch || isBusy;
-  const patternNameClearActionText = hasPatternNameInput ? isBusy ? '处理中' : '清空' : '无内容';
-  const patternSearchClearActionText = hasPatternSearch ? isBusy ? '处理中' : '清空' : '无内容';
+  const patternNameClearActionText = hasPatternNameInput ? '清空' : '无内容';
+  const patternSearchClearActionText = hasPatternSearch ? '清空' : '无内容';
   const patternNameClearAccessibilityLabel = hasPatternNameInput ? isBusy ? '清空图纸名称，处理中' : '清空图纸名称' : '图纸名称暂无内容可清空';
   const patternSearchClearAccessibilityLabel = hasPatternSearch ? isBusy ? '清空图纸搜索，处理中' : '清空图纸搜索' : '图纸搜索暂无内容可清空';
   const patternNameInputAccessibilityHint = '输入内容只会作为待导入图纸名称，选择图片并识别后才会新增图纸。';
@@ -3128,9 +3128,9 @@ function AppContent() {
   const hasAccountNameInput = Boolean(trimmedAccountName);
   const hasEditingAccountNameInput = Boolean(trimmedEditingAccountName);
   const isAccountNameClearDisabled = !hasAccountNameInput || isBusy;
-  const accountSearchClearActionText = hasAccountSearch ? isBusy ? '处理中' : '清空' : '无内容';
-  const accountSearchRestoreActionText = hasAccountSearch ? isBusy ? '处理中' : '恢复全部' : '已全部';
-  const accountNameClearActionText = hasAccountNameInput ? isBusy ? '处理中' : '清空' : '无内容';
+  const accountSearchClearActionText = hasAccountSearch ? '清空' : '无内容';
+  const accountSearchRestoreActionText = hasAccountSearch ? '恢复全部' : '已全部';
+  const accountNameClearActionText = hasAccountNameInput ? '清空' : '无内容';
   const accountSearchClearAccessibilityLabel = hasAccountSearch ? isBusy ? '清空账号搜索，处理中' : '清空账号搜索' : '账号搜索暂无内容可清空';
   const accountSearchInputAccessibilityHint = '按账号名称、库存色号或图纸内容筛选账号列表，只改变显示结果，不会切换或修改账号。';
   const accountSearchScopeHintText = '可按账号名称、库存 MARD/COCO 色号或图纸名称搜索，只筛选列表，不会切换或修改账号。';
@@ -6964,7 +6964,7 @@ function AppContent() {
               const isEditing = editingAccountId === account.id;
               const isRenameClearDisabled = !hasEditingAccountNameInput || isBusy;
               const isRenameSaveDisabled = !hasEditingAccountNameInput || isBusy;
-              const renameClearActionText = hasEditingAccountNameInput ? isBusy ? '处理中' : '清空' : '无内容';
+              const renameClearActionText = hasEditingAccountNameInput ? '清空' : '无内容';
               const renameClearAccessibilityLabel = hasEditingAccountNameInput ? isBusy ? '清空重命名账号名称，处理中' : '清空重命名账号名称' : '重命名账号名称暂无内容可清空';
               const renameClearAccessibilityHint = hasEditingAccountNameInput ? busyClearAccessibilityHint(inputClearAccessibilityHint, '重命名账号名称输入') : '当前没有可清空的重命名账号名称输入。';
               const renameInputAccessibilityHint = '输入内容只会作为待保存账号名称，点击保存后才会修改账号名称。';
