@@ -5085,7 +5085,7 @@ function AppContent() {
       notify('无法删除账号', '至少需要保留一个账号。', 'error');
       return;
     }
-    await runBusy('保存账号', async () => {
+    await runBusy('整理删除', async () => {
       await setBusyStage('整理删除');
       const { remainingAccounts, nextActiveAccountId, nextActiveAccount } =
         await buildAccountDeletePlanResponsive(current.accounts, account.id, current.activeAccountId);
@@ -5094,16 +5094,21 @@ function AppContent() {
         : deleteAccountDataLossText;
       await setBusyStage('保存账号');
       notifyAccountSaveStarted('账号删除', `${account.name} 将被删除，${deleteCompletionText}`);
-      await updateState((current) => {
-        const nextDataByAccount = { ...current.dataByAccount };
-        delete nextDataByAccount[account.id];
-        return {
-          ...current,
-          activeAccountId: nextActiveAccountId,
-          accounts: remainingAccounts,
-          dataByAccount: nextDataByAccount,
-        };
-      });
+      const nextDataByAccount = { ...current.dataByAccount };
+      delete nextDataByAccount[account.id];
+      const nextState = {
+        ...current,
+        activeAccountId: nextActiveAccountId,
+        accounts: remainingAccounts,
+        dataByAccount: nextDataByAccount,
+      };
+      const saveDelay = getSaveDelayForTesting();
+      if (saveDelay) {
+        await new Promise((resolve) => setTimeout(resolve, saveDelay));
+      }
+      await saveState(nextState);
+      stateRef.current = nextState;
+      setState(nextState);
       if (editingAccountId === account.id) {
         setEditingAccountId(null);
         setEditingAccountName('');

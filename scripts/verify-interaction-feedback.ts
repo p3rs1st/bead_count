@@ -898,7 +898,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
     onPressSnippet: "onPress={confirmDeleteAccount}",
     handlerSnippets: [
       "const confirmDeleteAccount = async () => {\n    if (isActionBlockedByBusy())",
-      "await runBusy('保存账号', async () =>",
+      "await runBusy('整理删除', async () =>",
       "await setBusyStage('整理删除');",
       "await setBusyStage('保存账号');",
       "const accountDeleteConfirmBusyActionText = busy === '整理删除' ? '整理中' : '保存中';",

@@ -2360,7 +2360,7 @@ const busyProtectedActionCoverage = [
       "accessibilityHint={accountDeleteConfirmAccessibilityHint}",
       "const closeDeleteAccountDialog = () => {\n    if (isActionBlockedByBusy())",
       "onRequestClose={closeDeleteAccountDialog}",
-      "await runBusy('保存账号'",
+      "await runBusy('整理删除'",
       "await runBusy('整理账号', async () =>",
       "if (isActionBlockedByBusy()) {\n      return;\n    }\n    const current = stateRef.current;",
       "const describeAccountData = (data: AccountData) =>",
