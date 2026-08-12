@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-12T01:30:06.002Z",
+  "generatedAt": "2026-08-12T02:03:21.711Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "a7a1d31c39cf4225e31c8dd35d8d3a3f2ca642785f87d38fac0cc0d14785ef4a"
+      "sha256": "4732dd5683c7ae3e7ebc259e0e9155623f2d8db92e76277e5a32b55192139d8b"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "637456ee6a633a3e480de11da3cd97961d78d5026b034d4c04edb711fc542d5e"
+      "sha256": "b556125aac17e38f70dd5501c4bb1a99c093579ab0e49837613c8fe1b56f4abc"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,13 +24,13 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "dcbc28807ed06d8fda3c6c5f8837ffbaf111759b7b311c167a3e86ee2a803319"
+      "sha256": "a2340bcfb3368c1c2bac8cf0e2a97d1234946804b2d1a523bab8b601edab6f04"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1655,
+    "sourceCheckCount": 1665,
     "reportReferenceCount": 104,
     "checkedItemCount": 514
   },
@@ -61,7 +61,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 335,
+      "sourceCheckCount": 339,
       "reportEvidence": [
         {
           "reports": [
@@ -219,7 +219,7 @@
     {
       "id": "inventory-feedback",
       "requirement": "Single and batch inventory edits validate input, run under busy state, disable controls, and show success or error notices without mutating active account data on failed saves.",
-      "sourceCheckCount": 219,
+      "sourceCheckCount": 221,
       "reportEvidence": [
         {
           "reports": [
@@ -752,7 +752,7 @@
     {
       "id": "low-stock-replenishment-fill",
       "label": "填入低库存补货到批量输入",
-      "sourceCheckCount": 16,
+      "sourceCheckCount": 18,
       "reportEvidence": [
         {
           "reports": [
@@ -773,7 +773,7 @@
     {
       "id": "data-overview-low-stock-fill",
       "label": "从数据概览填入低库存补货到批量输入",
-      "sourceCheckCount": 12,
+      "sourceCheckCount": 14,
       "reportEvidence": [
         {
           "reports": [

@@ -139,7 +139,7 @@ assertIncludes(appSource, "const accountMainAccessibilityHint = busyAccountActio
 assertIncludes(appSource, "const accountMetaText = `${accountData.inventory.length} 色 · ${accountTotalBeads} 个 · ${accountData.patterns.length} 张图纸", "memoized account card rows");
 assertIncludes(appSource, "const accountPatternMetaText = `可开工 ${accountPatternSummary.ready} 张 · 需补货 ${accountPatternSummary.shortage} 张 · 已扣减 ${accountPatternSummary.deducted} 张`;", "memoized account card rows");
 assertIncludes(appSource, "const accountLowStockText = accountLowStock.count", "memoized account card rows");
-assertIncludes(appSource, "const accountLowStockFillText = accountLowStock.replenish > 0 ? '补货' : '无需补货';", "memoized account card rows");
+assertIncludes(appSource, "const accountLowStockFillText = isBusy ? lowStockBatchFillBusyActionText : accountLowStock.replenish > 0 ? '补货' : '无需补货';", "memoized account card rows");
 assertIncludes(appSource, "const accountRenameBusyActionText = busy === '检查账号' ? '检查中' : busy === '保存账号' ? '保存中' : '处理中';", "memoized account card rows");
 assertIncludes(appSource, "const accountRenameActionText = isBusy ? accountRenameBusyActionText : '重命名';", "memoized account card rows");
 assertIncludes(appSource, "const accountDeleteBusyActionText = busy === '整理删除' ? '整理中' : busy === '保存账号' ? '保存中' : '处理中';", "memoized account card rows");

@@ -4080,7 +4080,7 @@ const expectedLowStockTargetValidationEvidence = [
     requirement: "threshold colors that already meet the replenishment target keep the replenishment action visible but disabled with no zero-replenishment copy",
     reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
     checkedItem: "low stock warning keeps replenishment action visible and disabled when every threshold color is already at target",
-    sourceCheckCount: 35,
+    sourceCheckCount: 36,
     reportCount: 2,
   },
   {
@@ -4683,7 +4683,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "busy-runner-contract",
-    sourceCheckCount: 335,
+    sourceCheckCount: 339,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 10,
@@ -4718,7 +4718,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "inventory-feedback",
-    sourceCheckCount: 219,
+    sourceCheckCount: 221,
     reportEvidenceCount: 2,
     reportCount: 4,
     checkedItemCount: 62,
@@ -4782,11 +4782,11 @@ const expectedLongActionEntryPointEvidence = [
   { id: "single-inventory-apply", label: "应用单色库存", sourceCheckCount: 12, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 5 },
   { id: "batch-inventory-apply", label: "应用批量库存", sourceCheckCount: 14, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 3 },
   { id: "batch-palette-fill", label: "填入常用色卡到批量输入", sourceCheckCount: 17, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 3 },
-  { id: "low-stock-replenishment-fill", label: "填入低库存补货到批量输入", sourceCheckCount: 16, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 5 },
+  { id: "low-stock-replenishment-fill", label: "填入低库存补货到批量输入", sourceCheckCount: 18, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 5 },
   {
     id: "data-overview-low-stock-fill",
     label: "从数据概览填入低库存补货到批量输入",
-    sourceCheckCount: 12,
+    sourceCheckCount: 14,
     reportEvidenceCount: 2,
     reportCount: 4,
     checkedItemCount: 4,

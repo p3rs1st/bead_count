@@ -2148,9 +2148,10 @@ function AppContent() {
   const lowStockReplenishText = activeInventorySummary.lowStockReplenishText;
   const hiddenLowStockText = activeInventorySummary.hiddenLowStockText;
   const lowStockEmptyText = activeInventorySummary.lowStockEmptyText;
-  const lowStockReplenishmentActionText = hasLowStockReplenishment ? `补到 ${lowStockTarget} 个` : '无需补货';
+  const lowStockBatchFillBusyActionText = busy === '整理补货' ? '整理中' : '处理中';
+  const lowStockReplenishmentActionText = isBusy ? lowStockBatchFillBusyActionText : hasLowStockReplenishment ? `补到 ${lowStockTarget} 个` : '无需补货';
   const lowStockReplenishmentAccessibilityLabel = isBusy
-    ? '填入低库存补货到批量输入，处理中'
+    ? `填入低库存补货到批量输入，${lowStockBatchFillBusyActionText}`
     : hasLowStockReplenishment
       ? '填入低库存补货到批量输入'
       : '填入低库存补货到批量输入，无需补货';
@@ -3109,9 +3110,9 @@ function AppContent() {
   const backupExportAccessibilityHint = busyFileActionAccessibilityHint(backupExportBaseAccessibilityHint, '再次导出完整备份');
   const backupImportBaseAccessibilityHint = `会打开文件选择器，并把完整备份合并到当前账号：${activeAccount?.name ?? '当前账号'}；其他账号不会被覆盖，同色库存按数量累加，图纸会新增到列表顶部，完成或失败都会提示。`;
   const backupImportAccessibilityHint = busyFileActionAccessibilityHint(backupImportBaseAccessibilityHint, '再次导入完整备份');
-  const dataLowStockFillActionText = hasLowStockReplenishment ? '填入补货' : '无需补货';
+  const dataLowStockFillActionText = isBusy ? lowStockBatchFillBusyActionText : hasLowStockReplenishment ? '填入补货' : '无需补货';
   const dataLowStockFillAccessibilityLabel = isBusy
-    ? '从数据概览填入低库存补货到批量输入，处理中'
+    ? `从数据概览填入低库存补货到批量输入，${lowStockBatchFillBusyActionText}`
     : hasLowStockReplenishment
       ? '从数据概览填入低库存补货到批量输入'
       : '从数据概览填入低库存补货到批量输入，无需补货';
@@ -3231,14 +3232,14 @@ function AppContent() {
           ? `低库存 ${accountLowStock.count} 色 · 补到 ${lowStockTarget} 个还需 ${accountLowStock.replenish} 个`
           : `低库存 ${accountLowStock.count} 色 · 均已达到补货目标`
         : '';
-      const accountLowStockFillText = accountLowStock.replenish > 0 ? '补货' : '无需补货';
+      const accountLowStockFillText = isBusy ? lowStockBatchFillBusyActionText : accountLowStock.replenish > 0 ? '补货' : '无需补货';
       const isAccountMainDisabled = isBusy;
       const accountMainBusyActionText = busy === '整理账号' ? '整理中' : busy === '保存账号' ? '保存中' : '处理中';
       const accountMainStatusText = isBusy ? accountMainBusyActionText : isActiveAccount ? '当前' : '';
       const accountMainAccessibilityLabel = `${accountMainBaseAccessibilityLabel}${isBusy ? `，${accountMainBusyActionText}` : ''}，${accountSummaryHint}`;
       const isAccountLowStockFillDisabled = accountLowStock.replenish <= 0 || isBusy;
       const accountLowStockFillAccessibilityLabel = isBusy
-        ? `${account.name} 从账号卡片填入低库存补货到批量输入，处理中`
+        ? `${account.name} 从账号卡片填入低库存补货到批量输入，${lowStockBatchFillBusyActionText}`
         : accountLowStock.replenish > 0
           ? `${account.name} 从账号卡片填入低库存补货到批量输入`
           : `${account.name} 从账号卡片填入低库存补货到批量输入，无需补货`;

@@ -2031,6 +2031,8 @@ test("single and batch inventory edits plus account creation work from UI contro
   await fillLowStockToBatchButton.click();
   await expect(page.getByLabel("正在处理：生成补库存")).toBeVisible();
   await expect(page.getByLabel("正在处理：整理补货")).toBeVisible();
+  await expect(fillLowStockToBatchButton).toHaveAttribute("aria-label", "填入低库存补货到批量输入，整理中");
+  await expect(fillLowStockToBatchButton).toContainText("整理中");
   await expect(operationNotice(page)).toContainText("低库存补货生成已开始");
   await expect(operationNotice(page)).toContainText("2 种低库存颜色正在按补货目标 12 个整理到批量输入");
   await expect(operationNotice(page)).toContainText("只会生成批量输入草稿，不会修改库存、图纸或账号数据，完成或失败都会提示。");
@@ -2887,7 +2889,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(activeAccountCard).toContainText("保存中");
   await expect(activeAccountLowStockFillButton).toHaveAttribute("aria-disabled", "true");
   await expect(activeAccountLowStockFillButton).toHaveAttribute("aria-label", "临时账号 从账号卡片填入低库存补货到批量输入，处理中");
-  await expect(activeAccountLowStockFillButton).toContainText("补货");
+  await expect(activeAccountLowStockFillButton).toContainText("处理中");
   await expect(operationNotice(page)).toContainText("账号已重命名");
   await expect(operationNotice(page)).toContainText("备用账号 → 忙碌备用");
   await expect(page.getByLabel("正在处理：保存账号")).toHaveCount(0);
@@ -4250,7 +4252,7 @@ test("busy states disable long-action controls before file selection completes",
   const busyLowStockReplenishmentButton = page.getByLabel(/^填入低库存补货到批量输入/);
   await expect(busyLowStockReplenishmentButton).toHaveAttribute("aria-disabled", "true");
   await expect(busyLowStockReplenishmentButton).toHaveAttribute("aria-label", "填入低库存补货到批量输入，处理中");
-  await expect(busyLowStockReplenishmentButton).toContainText("补到 12 个");
+  await expect(busyLowStockReplenishmentButton).toContainText("处理中");
   const busyPaletteFillButton = page.getByLabel(/^填入MARD\/COCO 221色到批量输入/);
   await expect(busyPaletteFillButton).toHaveAttribute("aria-disabled", "true");
   await expect(busyPaletteFillButton).toHaveAttribute("aria-label", "填入MARD/COCO 221色到批量输入，处理中");
@@ -4302,6 +4304,7 @@ test("busy states disable long-action controls before file selection completes",
   const inventoryExportButton = page.getByRole("button", { name: "导出当前账号库存 Excel" });
   const backupExportButton = page.getByRole("button", { name: "导出当前账号完整数据备份" });
   const dataLowStockFillButton = page.getByRole("button", { name: "从数据概览填入低库存补货到批量输入" });
+  await expect(dataLowStockFillButton).toContainText("填入补货");
   const backupChooserPromise = page.waitForEvent("filechooser");
   await backupImportButton.click();
   await expect(page.getByLabel("正在处理：选择备份")).toBeVisible();
@@ -4316,7 +4319,7 @@ test("busy states disable long-action controls before file selection completes",
   await expect(backupExportButton).toContainText("导出完整数据备份");
   await expect(dataLowStockFillButton).toHaveAttribute("aria-disabled", "true");
   await expect(dataLowStockFillButton).toHaveAttribute("aria-label", "从数据概览填入低库存补货到批量输入，处理中");
-  await expect(dataLowStockFillButton).toContainText("填入补货");
+  await expect(dataLowStockFillButton).toContainText("处理中");
   await expect(page.getByRole("button", { name: /切换到图纸页/ })).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("button", { name: /切换到图纸页.*处理中/ })).toHaveAttribute("aria-label", /处理中$/);
   await expect(page.getByRole("button", { name: /切换到图纸页/ })).toContainText("缺 1");
