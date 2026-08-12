@@ -76,6 +76,7 @@ npm run test:native-manual-execution-queue
 npm run test:native-manual-capture-commands
 npm run test:native-manual-next-actions
 npm run test:native-manual-session-script
+npm run native-manual-session
 npm run native-manual-post-signal-check
 npm run test:native-manual-session-preflight
 npm run test:native-manual-session-preflight-negative

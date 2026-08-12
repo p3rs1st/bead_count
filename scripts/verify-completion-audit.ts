@@ -2335,6 +2335,7 @@ const expectedNativeManualSessionScriptAssertions = [
   "generated session shell prints the capture provenance checklist in plan mode",
   "generated session shell bootstraps Android SDK platform-tools onto PATH before device phases",
   "generated session shell keeps manual-native-results.json and completion-evidence boundaries explicit",
+  "package.json exposes a plan-only native/manual session entry that runs the generated shell without RUN_NATIVE_SESSION",
 ] as const;
 const expectedNativeManualSessionPreflightSourceSnapshotFiles = [
   "scripts/verify-native-manual-session-preflight.ts",
@@ -4992,6 +4993,11 @@ assert.equal(
   packageJson.scripts["test:native-manual-audit-refresh"],
   "tsx scripts/verify-native-manual-audit-refresh.ts",
   "package.json must expose the native/manual audit refresh verifier as an npm script",
+);
+assert.equal(
+  packageJson.scripts["native-manual-session"],
+  "bash docs/test-cases/native-manual-device-session.sh",
+  "package.json must expose a short plan-only entry for the generated native/manual session helper",
 );
 assert.equal(
   packageJson.scripts["native-manual-post-signal-check"],
@@ -16218,6 +16224,7 @@ assert.deepEqual(
 assert.deepEqual(
   nativeManualSessionScriptReport.dryRunChecks.map((check) => ({ name: check.name, exitCode: check.exitCode })),
   [
+    { name: "npm-native-manual-session", exitCode: 0 },
     { name: "plan", exitCode: 0 },
     { name: "capture-dry-run", exitCode: 0 },
     { name: "stale-source-capture-dry-run", exitCode: 0 },

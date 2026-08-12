@@ -431,6 +431,7 @@ const assertions = [
   "generated session shell prints the capture provenance checklist in plan mode",
   "generated session shell bootstraps Android SDK platform-tools onto PATH before device phases",
   "generated session shell keeps manual-native-results.json and completion-evidence boundaries explicit",
+  "package.json exposes a plan-only native/manual session entry that runs the generated shell without RUN_NATIVE_SESSION",
 ] as const;
 
 const sha256Text = (text: string) => createHash("sha256").update(text).digest("hex");
@@ -584,6 +585,11 @@ assert(
 assert.equal(preparePhase.phase, "prepare-device", "session script prepare phase changed");
 assert.equal(capturePhase.phase, "capture-evidence", "session script capture phase changed");
 assert.equal(finalizationPhase.phase, "record-and-apply-results", "session script finalization phase changed");
+assert.equal(
+  packageJson.scripts["native-manual-session"],
+  "bash docs/test-cases/native-manual-device-session.sh",
+  "session script requires a short plan-only npm entry for the generated native/manual session helper",
+);
 assert.equal(
   packageJson.scripts["native-manual-post-signal-check"],
   "NATIVE_SESSION_PHASE=post-signal-check RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
@@ -1485,6 +1491,20 @@ chmodSync(SESSION_SCRIPT_PATH, 0o755);
 
 const dryRun = runSessionScript();
 assert.equal(dryRun.status, 0, `session script plan dry-run must pass: ${dryRun.stderr}`);
+const npmSessionDryRun = spawnSync(process.platform === "win32" ? "npm.cmd" : "npm", ["run", "native-manual-session"], {
+  cwd: process.cwd(),
+  encoding: "utf8",
+  timeout: 30000,
+  env: { ...process.env, RUN_NATIVE_SESSION: "0" },
+});
+assert.equal(npmSessionDryRun.status, 0, `native-manual-session npm dry-run must pass: ${npmSessionDryRun.stderr}`);
+assert(
+  npmSessionDryRun.stdout.includes("Native/manual status: missing_native_manual_evidence") &&
+    npmSessionDryRun.stdout.includes("Connected-device quick start:") &&
+    npmSessionDryRun.stdout.includes("Finalization handoff:") &&
+    !npmSessionDryRun.stdout.includes("[dry-run] npm run test:native-device-evidence"),
+  "native-manual-session npm entry must print the default plan without executing device phases",
+);
 const planSummaryLines = outputLines(dryRun.stdout);
 assert(
   dryRun.stdout.includes("Native/manual status: missing_native_manual_evidence") &&
@@ -2200,6 +2220,12 @@ let report = {
     missingEvidenceFileCount: nextActionsReport.totals.missingEvidenceFiles.length,
   },
   dryRunChecks: [
+    {
+      name: "npm-native-manual-session",
+      exitCode: npmSessionDryRun.status,
+      stdoutTail: outputTail(npmSessionDryRun.stdout),
+      stderrTail: outputTail(npmSessionDryRun.stderr),
+    },
     {
       name: "plan",
       exitCode: dryRun.status,

@@ -9,52 +9,9 @@ Tester: TODO
 Executed at: TODO ISO timestamp, for example 2026-07-30T10:15:00+08:00
 Environment: TODO Android device or stable emulator model, Android OS version, SDK level, adb serial, and app package com.anonymous.bead_count
 App build/source revision: TODO APK variant or source commit used for this native/manual run
-App source fingerprint: 2a24409a86114ae4b41d967d4e2203872bf01de1e5ed6c78f1121af7ed38426d (current value from docs/test-cases/manual-native-plan-report.json; verify before execution)
+App source fingerprint: 142612efef7ff394706a5d4b8c7cc2f81bb40f2760c066e27c820c832e039b6a (current value from docs/test-cases/manual-native-plan-report.json; verify before execution)
 App source fingerprint files: App.tsx, app.json, package.json, package-lock.json, tsconfig.json, src/lib/files.ts, src/lib/inventory.ts, src/lib/palette.ts, src/lib/patternRecognition.ts, src/lib/storage.ts, src/lib/types.ts (current file list from docs/test-cases/manual-native-plan-report.json; verify before execution)
 Evidence reviewed: TODO summary of the screenshots, UI hierarchy XML, status files, videos, gfxinfo, and logs used for this result
-
-Representative capture command:
-- CASE_ID=native-zoom-gesture CAPTURE_LABEL=pinch-zoomed npm run test:native-case-evidence
-
-All capture commands for this case:
-- CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence
-- CASE_ID=native-zoom-gesture CAPTURE_LABEL=pinch-zoomed npm run test:native-case-evidence
-- CASE_ID=native-zoom-gesture CAPTURE_LABEL=dragged-zoomed npm run test:native-case-evidence
-- CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-closed npm run test:native-case-evidence
-
-Expected capture artifacts by label:
-- viewer-open:
-  - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open.png
-  - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-screenshot-status.txt
-  - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt
-  - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-focus.txt
-  - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-activity-top.txt
-  - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-ui.xml
-  - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-ui-hierarchy-status.txt
-- pinch-zoomed:
-  - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed.png
-  - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-screenshot-status.txt
-  - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt
-  - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-focus.txt
-  - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-activity-top.txt
-  - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-ui.xml
-  - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-ui-hierarchy-status.txt
-- dragged-zoomed:
-  - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed.png
-  - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-screenshot-status.txt
-  - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt
-  - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-focus.txt
-  - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-activity-top.txt
-  - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-ui.xml
-  - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-ui-hierarchy-status.txt
-- viewer-closed:
-  - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed.png
-  - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-screenshot-status.txt
-  - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt
-  - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-focus.txt
-  - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-activity-top.txt
-  - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui.xml
-  - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui-hierarchy-status.txt
 
 Reviewed evidence files:
 - TODO: replace each checklist item below with `- <path>` after reviewing the file; readiness only accepts non-TODO reviewed evidence paths.
@@ -93,14 +50,6 @@ Reviewed evidence files:
 - TODO: review docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui.xml
 - TODO: review docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui-hierarchy-status.txt
 - TODO: review docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt
-
-Completion blockers covered when passed:
-- 方便使用：常用流程可快捷完成且状态清晰
-- UI 符合现代审美且可读
-- 多次测试并保证功能正确性
-- 测试所有功能
-- 测试所有 UI
-- 测试用例尽可能覆盖
 
 Result entry guidance:
 - Notes template: docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt
@@ -174,6 +123,61 @@ Result entry guidance:
   - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-activity-top.txt
   - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-ui.xml
   - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-ui-hierarchy-status.txt
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed.png
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-focus.txt
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-activity-top.txt
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui.xml
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui-hierarchy-status.txt
+- Do not mark this case passed from the base device evidence report alone.
+
+Completion blockers covered when passed:
+- 方便使用：常用流程可快捷完成且状态清晰
+- UI 符合现代审美且可读
+- 多次测试并保证功能正确性
+- 测试所有功能
+- 测试所有 UI
+- 测试用例尽可能覆盖
+
+Representative capture command:
+- CASE_ID=native-zoom-gesture CAPTURE_LABEL=pinch-zoomed npm run test:native-case-evidence
+
+All capture commands for this case:
+- CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence
+- CASE_ID=native-zoom-gesture CAPTURE_LABEL=pinch-zoomed npm run test:native-case-evidence
+- CASE_ID=native-zoom-gesture CAPTURE_LABEL=dragged-zoomed npm run test:native-case-evidence
+- CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-closed npm run test:native-case-evidence
+
+Next capture command:
+- CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence
+
+Expected capture artifacts by label:
+- viewer-open:
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open.png
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-focus.txt
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-activity-top.txt
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-ui.xml
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-ui-hierarchy-status.txt
+- pinch-zoomed:
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed.png
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-focus.txt
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-activity-top.txt
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-ui.xml
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-ui-hierarchy-status.txt
+- dragged-zoomed:
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed.png
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-focus.txt
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-activity-top.txt
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-ui.xml
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-ui-hierarchy-status.txt
+- viewer-closed:
   - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed.png
   - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-screenshot-status.txt
   - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt
