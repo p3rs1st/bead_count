@@ -3751,7 +3751,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存库存", "整理色卡", "整理补货", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "批量应用",
     completionFeedback: "库存已更新",
-    sourceCheckCount: 226,
+    sourceCheckCount: 227,
   },
   {
     id: "backup-export",
@@ -4683,7 +4683,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "busy-runner-contract",
-    sourceCheckCount: 341,
+    sourceCheckCount: 342,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 10,
@@ -4781,7 +4781,7 @@ const expectedLongActionEntryPointIds = [
 const expectedLongActionEntryPointEvidence = [
   { id: "single-inventory-apply", label: "应用单色库存", sourceCheckCount: 12, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 5 },
   { id: "batch-inventory-apply", label: "应用批量库存", sourceCheckCount: 14, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 3 },
-  { id: "batch-palette-fill", label: "填入常用色卡到批量输入", sourceCheckCount: 17, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 3 },
+  { id: "batch-palette-fill", label: "填入常用色卡到批量输入", sourceCheckCount: 18, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 3 },
   { id: "low-stock-replenishment-fill", label: "填入低库存补货到批量输入", sourceCheckCount: 18, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 5 },
   {
     id: "data-overview-low-stock-fill",
