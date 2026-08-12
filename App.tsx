@@ -3684,12 +3684,10 @@ function AppContent() {
     ? appendCompletionFeedbackHint('会新增一个空账号并立即切换到该账号，新账号初始为 0 色库存、0 张图纸；现有账号库存和图纸不会被修改。')
     : '输入账号名称后才能创建并切换。';
   const accountCreateAccessibilityHint = busyAccountActionAccessibilityHint(accountCreateBaseAccessibilityHint, '创建或切换账号');
-  const batchApplyActionText = hasBatchInput
-    ? !batchPreview.invalidSharedAmount && batchPreview.hasMoreLines
-        ? '完整解析并应用'
-        : '批量应用'
-    : '待输入';
-  const batchApplyAccessibilityLabel = hasBatchInput ? isBusy ? '应用批量库存，处理中' : '应用批量库存' : '应用批量库存，待输入';
+  const batchApplyBusyActionText = busy === '解析批量输入' ? '解析中' : busy === '应用批量库存' ? '应用中' : '处理中';
+  const batchApplyIdleActionText = !batchPreview.invalidSharedAmount && batchPreview.hasMoreLines ? '完整解析并应用' : '批量应用';
+  const batchApplyActionText = hasBatchInput ? isBusy ? batchApplyBusyActionText : batchApplyIdleActionText : '待输入';
+  const batchApplyAccessibilityLabel = hasBatchInput ? isBusy ? `应用批量库存，${batchApplyBusyActionText}` : '应用批量库存' : '应用批量库存，待输入';
   const batchApplyAccessibilityHint = hasBatchInput
     ? busyConfirmActionAccessibilityHint(
       appendCompletionFeedbackHint('会完整解析批量输入并更新库存，库存不会扣到负数。'),

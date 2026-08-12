@@ -267,7 +267,9 @@ assertIncludes(appSource, "const queryClearActionText = hasQueryInput ? '清空'
 assertIncludes(appSource, "const isBatchActionDisabled = !hasBatchInput || isBusy;", "precomputed inventory disabled states");
 assertIncludes(appSource, "const singleApplyActionText = hasSingleEditInput ? '应用' : '待输入';", "empty inventory action labels");
 assertIncludes(appSource, "const singleClearActionText = hasSingleEditInput ? '清空' : '无内容';", "empty inventory action labels");
-assertIncludes(appSource, "const batchApplyActionText = hasBatchInput\n    ? !batchPreview.invalidSharedAmount && batchPreview.hasMoreLines\n        ? '完整解析并应用'\n        : '批量应用'\n    : '待输入';", "empty inventory action labels");
+assertIncludes(appSource, "const batchApplyBusyActionText = busy === '解析批量输入' ? '解析中' : busy === '应用批量库存' ? '应用中' : '处理中';", "empty inventory action labels");
+assertIncludes(appSource, "const batchApplyIdleActionText = !batchPreview.invalidSharedAmount && batchPreview.hasMoreLines ? '完整解析并应用' : '批量应用';", "empty inventory action labels");
+assertIncludes(appSource, "const batchApplyActionText = hasBatchInput ? isBusy ? batchApplyBusyActionText : batchApplyIdleActionText : '待输入';", "empty inventory action labels");
 assertIncludes(appSource, "const batchResetActionText = hasBatchInput ? '重置' : '无内容';", "empty inventory action labels");
 assertIncludes(appSource, "const trimmedLowStockTargetText = lowStockTargetText.trim();", "precomputed low stock target input");
 assertIncludes(appSource, "const parsedLowStockTarget = Number(trimmedLowStockTargetText);", "precomputed low stock target input");
