@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-12T06:51:09.279Z",
+  "generatedAt": "2026-08-12T07:24:06.343Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "816f4487ebbfebafb1944f793e5a38549913a994bca1ddd67e3d19739122db06"
+      "sha256": "38ff65e65ad9ca9f4c2da76cedf9a9035dca83184c9af22c58de8791ad47ef76"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "fb9bb8b723cb658a239d5b1f6dbbbc89458cb2c85e1d7bd748ea3d139acc8f13"
+      "sha256": "3cfa8702c19c3d9f97aa7e442125b0412c0fba6139e57c88f8dfff648c8a341c"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "635df00374f626fab62d0eb0357290f3d36915488bc69487e1f7cea071d0bba4"
+      "sha256": "20b781fc28630bf46432d57dfc9fdcb4c3e87e14d952c45de06010f3b731fa58"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -63,7 +63,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 36976,
+      "bytes": 36313,
       "width": 1280,
       "height": 900
     },
@@ -79,7 +79,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 33777,
+      "bytes": 33070,
       "width": 1280,
       "height": 900
     },
@@ -95,7 +95,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-rerun.png",
       "project": "desktop",
       "view": "pattern-rerun",
-      "bytes": 37869,
+      "bytes": 38157,
       "width": 1280,
       "height": 900
     },
@@ -103,7 +103,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 126925,
+      "bytes": 123194,
       "width": 1280,
       "height": 900
     },
@@ -143,7 +143,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 84359,
+      "bytes": 83686,
       "width": 1081,
       "height": 1999
     },
@@ -1147,6 +1147,7 @@
         "action": "single and batch inventory edits",
         "busyLabels": [
           "保存库存",
+          "生成色卡",
           "整理色卡",
           "生成补库存",
           "整理补货",

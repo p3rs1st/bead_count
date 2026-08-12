@@ -1398,7 +1398,7 @@ const busyProtectedActionCoverage = [
   {
     id: "inventory-mutating-actions",
     action: "single and batch inventory edits",
-    busyLabels: ["保存库存", "整理色卡", "生成补库存", "整理补货", "生成查询补货", "整理查询补货", "生成查询缺口", "整理查询缺口", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
+    busyLabels: ["保存库存", "生成色卡", "整理色卡", "生成补库存", "整理补货", "生成查询补货", "整理查询补货", "生成查询缺口", "整理查询缺口", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "批量应用",
     completionFeedback: "库存已更新",
     sourceChecks: [
@@ -1532,7 +1532,7 @@ const busyProtectedActionCoverage = [
       "{item.label} 当前 {item.current} · {item.impactText}",
       "{batchPreview.hiddenImpactSummaryText}",
       "const buildCollectionBatchInputResponsive = async (colors: typeof COLOR_COLLECTIONS[number]['colors']) =>",
-      "const collectionFillBusyActionText = busy === '整理色卡' ? '整理中' : '处理中';",
+      "const collectionFillBusyActionText = busy === '生成色卡' ? '生成中' : busy === '整理色卡' ? '整理中' : '处理中';",
       "const collectionFillActionText = (label: string) => isBusy ? collectionFillBusyActionText : label;",
       "const collectionFillAccessibilityLabel = (label: string) => isBusy ? `填入${label}到批量输入，${collectionFillBusyActionText}` : `填入${label}到批量输入`;",
       "const batchInputOnlyAccessibilityHint = '只会把内容填入批量输入，仅更新批量输入，库存数量未改变；批量应用后才会修改库存。';",
@@ -1543,7 +1543,7 @@ const busyProtectedActionCoverage = [
       "accessibilityLabel={collectionFillAccessibilityLabel(collection.label)}",
       "accessibilityHint={busyBatchFillAccessibilityHint(collectionFillAccessibilityHint(collection.label, collection.colors.length))}",
       "pressed && !isBusy && styles.collectionChipPressed",
-      "await runBusy('填入色卡', async () =>",
+      "await runBusy('生成色卡', async () =>",
       "await setBusyStage('整理色卡');",
       "const batchCodes = await buildCollectionBatchInputResponsive(collection.colors);",
       "closeColorSuggestionMenu();\n      setBatchCodes(batchCodes);\n      setBatchDelta('');",

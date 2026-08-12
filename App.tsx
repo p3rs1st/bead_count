@@ -3655,7 +3655,7 @@ function AppContent() {
   const queryClearActionText = hasQueryInput ? '清空' : '无内容';
   const queryClearAccessibilityLabel = hasQueryInput ? isBusy ? '清空查询颜色，处理中' : '清空查询颜色' : '查询颜色暂无内容可清空';
   const queryClearAccessibilityHint = hasQueryInput ? busyClearAccessibilityHint(inputClearAccessibilityHint, '查询输入') : '当前没有可清空的查询输入。';
-  const collectionFillBusyActionText = busy === '整理色卡' ? '整理中' : '处理中';
+  const collectionFillBusyActionText = busy === '生成色卡' ? '生成中' : busy === '整理色卡' ? '整理中' : '处理中';
   const collectionFillActionText = (label: string) => isBusy ? collectionFillBusyActionText : label;
   const collectionFillAccessibilityLabel = (label: string) => isBusy ? `填入${label}到批量输入，${collectionFillBusyActionText}` : `填入${label}到批量输入`;
   const collectionFillAccessibilityHint = (label: string, colorCount: number) => `会把 ${label} 的 ${colorCount} 种颜色填入批量输入，共享数量会清空；仅更新批量输入，库存数量未改变；批量应用后才会修改库存。`;
@@ -3877,8 +3877,8 @@ function AppContent() {
       notify('无法填入色卡', '没有找到对应的色卡集合，请重新选择。', 'error');
       return;
     }
-    await runBusy('填入色卡', async () => {
-      notifyBatchDraftGenerationStarted('色卡填入', `${collection.label} 的 ${collection.colors.length} 种颜色正在整理到批量输入`);
+    await runBusy('生成色卡', async () => {
+      notifyBatchDraftGenerationStarted('色卡填入', `${collection.label} 的 ${collection.colors.length} 种颜色正在生成批量输入草稿`);
       await setBusyStage('整理色卡');
       const batchCodes = await buildCollectionBatchInputResponsive(collection.colors);
       closeColorSuggestionMenu();
