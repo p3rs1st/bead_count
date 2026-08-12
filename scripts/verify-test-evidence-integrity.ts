@@ -166,8 +166,11 @@ const sourceSnapshotPaths = [
   "scripts/verify-test-evidence-integrity.ts",
   STABLE_GENERATED_REPORT_SOURCE_PATH,
   "scripts/verify-readme-entrypoint.ts",
+  "scripts/verify-native-manual-blocker-action-matrix.ts",
   "README.md",
   "docs/test-cases/readme-entrypoint-report.json",
+  "docs/test-cases/native-manual-blocker-action-matrix.json",
+  "docs/test-cases/native-manual-blocker-action-matrix.md",
   ...DOWNLOADED_PATTERN_FIXTURE_SPECS.map((fixture) => fixture.metadataPath),
 ] as const;
 const allowedEmptyEvidenceFiles = [
@@ -192,9 +195,9 @@ const allowedInvalidSignatureEvidenceFileSet = new Set<string>(allowedInvalidSig
 const expectedCountsByExtension = {
   ".err": 10,
   ".jpg": 9,
-  ".json": 99,
+  ".json": 100,
   ".log": 8,
-  ".md": 9,
+  ".md": 10,
   ".pid": 8,
   ".png": 72,
   ".sh": 2,

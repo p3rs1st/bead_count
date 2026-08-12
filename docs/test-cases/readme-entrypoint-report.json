@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-12T22:47:19.423Z",
+  "generatedAt": "2026-08-12T22:58:10.544Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-readme-entrypoint.ts",
-      "sha256": "9fcfe409d60b1f08eada14103728b6bc67f22acc1e050c8fae264a7a92fed9e5"
+      "sha256": "0cab4ce2ecdcb25bcb05bc63009096a62f8d0a208ccce9d33145fb976f0bca68"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "README.md",
-      "sha256": "f16105317dfd9e4d6b0054bf51dca7d8657ffec14a2a29c62e66f1017a6b3395"
+      "sha256": "5a01ecda9506b93ef2c808633d912e6a37731a7e3f3c98b8a6309f5ee89f71f7"
     },
     {
       "file": "package.json",
-      "sha256": "6569ae6d658474933733abae54ead33505b0e281936fff83af75b1878cb600ec"
+      "sha256": "33b713f837805da1fed19952d43c8bfacbcca23ae28ed980d1e7ffd9ef029042"
     }
   ],
   "passed": true,
@@ -39,6 +39,7 @@
     "npm run test:wireless-adb-target",
     "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
     "npm run test:native-manual-session-script",
+    "npm run test:native-manual-blocker-action-matrix",
     "npm run native-manual-post-signal-check",
     "npm run native-manual-session"
   ],
@@ -55,6 +56,7 @@
     "docs/test-cases/native-manual-session-preflight-report.json",
     "docs/test-cases/native-manual-handoff.md",
     "docs/test-cases/native-manual-runbook.md",
+    "docs/test-cases/native-manual-blocker-action-matrix.md",
     "docs/test-cases/native-manual-result-entry-checklist.md",
     "docs/test-cases/manual-native-results.json"
   ],

@@ -119,6 +119,7 @@ const sourceSnapshotPaths = [
   "scripts/verify-native-manual-clean-state.ts",
   "scripts/verify-native-manual-runbook.ts",
   "scripts/verify-native-manual-handoff.ts",
+  "scripts/verify-native-manual-blocker-action-matrix.ts",
   "scripts/refresh-native-manual-audit-evidence.ts",
   "scripts/verify-native-manual-audit-refresh.ts",
   "scripts/verify-android-emulator-probe.ts",
@@ -810,6 +811,16 @@ const steps: Step[] = [
     purpose:
       "Verify native target signal, connected-device handoff, and completion-audit next-step guidance stay synchronized.",
     requiredArtifacts: ["docs/test-cases/native-target-handoff-consistency-report.json"],
+  },
+  {
+    id: "native-manual-blocker-action-matrix",
+    command: "npm run test:native-manual-blocker-action-matrix",
+    purpose:
+      "Extract the completion-audit native/manual blocker action matrix into focused JSON and Markdown command guidance.",
+    requiredArtifacts: [
+      "docs/test-cases/native-manual-blocker-action-matrix.json",
+      "docs/test-cases/native-manual-blocker-action-matrix.md",
+    ],
   },
   {
     id: "native-manual-execution-queue-negative",

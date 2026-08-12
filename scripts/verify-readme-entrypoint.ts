@@ -64,6 +64,7 @@ const requiredCommands = [
   "npm run test:wireless-adb-target",
   nativeTargetWaitCommand,
   "npm run test:native-manual-session-script",
+  "npm run test:native-manual-blocker-action-matrix",
   "npm run native-manual-post-signal-check",
   "npm run native-manual-session",
 ] as const;
@@ -81,6 +82,7 @@ const requiredReferences = [
   "docs/test-cases/native-manual-session-preflight-report.json",
   "docs/test-cases/native-manual-handoff.md",
   "docs/test-cases/native-manual-runbook.md",
+  "docs/test-cases/native-manual-blocker-action-matrix.md",
   "docs/test-cases/native-manual-result-entry-checklist.md",
   "docs/test-cases/manual-native-results.json",
 ] as const;
@@ -109,6 +111,10 @@ assert(
     `maps ${completionAudit.nativeManualBlockerActionMatrix.rowCount} blocker rows to ${completionAudit.nativeManualBlockerActionMatrix.uniqueNativeCaseCount} required native cases, ${completionAudit.nativeManualBlockerActionMatrix.caseReferenceCount} case references, and ${completionAudit.nativeManualBlockerActionMatrix.finalizationCommandCount} finalization commands`,
   ),
   "README native/manual blocker action matrix counts must match completion audit",
+);
+assert(
+  readme.includes("docs/test-cases/native-manual-blocker-action-matrix.md"),
+  "README must point to the standalone native/manual blocker action matrix guide",
 );
 assert.equal(
   completionAudit.nativeManualBlockerActionMatrix.rowCount,

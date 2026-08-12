@@ -2009,6 +2009,7 @@ const expectedLocalAuditSourceSnapshotFiles = [
   "scripts/verify-native-manual-clean-state.ts",
   "scripts/verify-native-manual-runbook.ts",
   "scripts/verify-native-manual-handoff.ts",
+  "scripts/verify-native-manual-blocker-action-matrix.ts",
   "scripts/refresh-native-manual-audit-evidence.ts",
   "scripts/verify-native-manual-audit-refresh.ts",
   "scripts/verify-android-emulator-probe.ts",
@@ -2089,6 +2090,7 @@ const expectedLocalAuditSteps = [
   { id: "native-manual-session-preflight-negative-final", command: "npm run test:native-manual-session-preflight-negative" },
   { id: "native-manual-handoff-final", command: "npm run test:native-manual-handoff" },
   { id: "native-target-handoff-consistency", command: "npm run test:native-target-handoff-consistency" },
+  { id: "native-manual-blocker-action-matrix", command: "npm run test:native-manual-blocker-action-matrix" },
   { id: "native-manual-execution-queue-negative", command: "npm run test:native-manual-execution-queue-negative" },
   { id: "native-manual-audit-refresh", command: "npm run test:native-manual-audit-refresh" },
   { id: "native-case-evidence-queue-preflight", command: "npm run test:native-case-evidence-queue-preflight" },
@@ -2126,17 +2128,20 @@ const expectedTestEvidenceIntegritySourceSnapshotFiles = [
   "scripts/verify-test-evidence-integrity.ts",
   "scripts/stableGeneratedReport.ts",
   "scripts/verify-readme-entrypoint.ts",
+  "scripts/verify-native-manual-blocker-action-matrix.ts",
   "README.md",
   "docs/test-cases/readme-entrypoint-report.json",
+  "docs/test-cases/native-manual-blocker-action-matrix.json",
+  "docs/test-cases/native-manual-blocker-action-matrix.md",
   "docs/test-cases/patterns/pixelbeads-cute-cat.json",
   "docs/test-cases/patterns/pixelbeads-spongebob.json",
 ] as const;
 const expectedTestEvidenceCountsByExtension = {
   ".err": 10,
   ".jpg": 9,
-  ".json": 99,
+  ".json": 100,
   ".log": 8,
-  ".md": 9,
+  ".md": 10,
   ".mp4": 1,
   ".pid": 8,
   ".png": 72,
@@ -9180,6 +9185,7 @@ assert.deepEqual(
     "npm run test:wireless-adb-target",
     nativeTargetWaitCommand,
     "npm run test:native-manual-session-script",
+    "npm run test:native-manual-blocker-action-matrix",
     "npm run native-manual-post-signal-check",
     "npm run native-manual-session",
   ],
@@ -9190,7 +9196,8 @@ assert(
     readmeEntrypointReport.checkedReferences.includes("docs/test-cases/manual-native-results.json") &&
     readmeEntrypointReport.checkedReferences.includes(nativeTargetWaitEvidence) &&
     readmeEntrypointReport.checkedReferences.includes("docs/test-cases/native-manual-device-session.sh") &&
-    readmeEntrypointReport.checkedReferences.includes("docs/test-cases/native-manual-session-preflight-report.json"),
+    readmeEntrypointReport.checkedReferences.includes("docs/test-cases/native-manual-session-preflight-report.json") &&
+    readmeEntrypointReport.checkedReferences.includes("docs/test-cases/native-manual-blocker-action-matrix.md"),
   "README entrypoint report must keep native/manual handoff, wait evidence, session gate, and canonical results references visible",
 );
 assert.equal(

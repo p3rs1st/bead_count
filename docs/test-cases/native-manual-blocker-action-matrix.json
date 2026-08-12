@@ -1,0 +1,1129 @@
+{
+  "generatedAt": "2026-08-12T23:21:54.208Z",
+  "passed": true,
+  "sourceSnapshots": [
+    {
+      "file": "scripts/verify-native-manual-blocker-action-matrix.ts",
+      "sha256": "2e1058075aa81b84a06f1beffdfed19857d4f4195876280ff529eac87ce186ac"
+    },
+    {
+      "file": "scripts/stableGeneratedReport.ts",
+      "sha256": "b202cd62a1c44d638a264aa2b6f17f8d37f529a79fe6fa3db8655a5fd85471d3"
+    },
+    {
+      "file": "docs/test-cases/completion-audit-report.json",
+      "sha256": "402296e26c7884ba15b7e63e8e800330775cb361353273f72aaecde44cc72443"
+    }
+  ],
+  "completionAudit": {
+    "file": "docs/test-cases/completion-audit-report.json",
+    "completionAchieved": false,
+    "blockerCount": 9,
+    "nextRequiredGate": "native-target-signal"
+  },
+  "matrix": {
+    "status": "missing_native_manual_evidence",
+    "blockerCount": 9,
+    "rowCount": 9,
+    "caseReferenceCount": 47,
+    "blockedCaseReferenceCount": 47,
+    "readyCaseReferenceCount": 0,
+    "uniqueNativeCaseCount": 8,
+    "uniqueCaptureCommandCount": 8,
+    "finalizationCommandCount": 7,
+    "finalizationFirstCommand": "npm run test:native-target-signal",
+    "finalizationLastCommand": "npm run test:completion-audit",
+    "finalizationOrderedCommands": [
+      "npm run test:native-target-signal",
+      "npm run test:native-manual-session-preflight",
+      "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+      "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+      "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+      "npm run test:completion-audit"
+    ],
+    "rows": [
+      {
+        "requirement": "方便使用：常用流程可快捷完成且状态清晰",
+        "status": "partial",
+        "gateClosed": true,
+        "nativeCaseIds": [
+          "native-pattern-generated-grid",
+          "native-pattern-downloaded-webp",
+          "native-excel-import",
+          "native-backup-import",
+          "native-export-share-sheets",
+          "native-runtime-responsiveness",
+          "native-zoom-gesture",
+          "human-visual-review"
+        ],
+        "caseCount": 8,
+        "blockedCaseCount": 8,
+        "readyCaseCount": 0,
+        "firstBlockedCaseId": "native-pattern-generated-grid",
+        "firstCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+        "captureCommandCount": 8,
+        "candidateReadinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+        "candidateApplyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+        "finalizationCommandCount": 7,
+        "finalizationFirstCommand": "npm run test:native-target-signal",
+        "finalizationLastCommand": "npm run test:completion-audit",
+        "blockedUntil": "native target signal, session preflight, real capture evidence, completed candidate readiness, candidate apply, and zero-blocker completion audit all pass",
+        "cases": [
+          {
+            "caseId": "native-pattern-generated-grid",
+            "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+            "candidateCheckStatus": "blocked_missing_evidence_files",
+            "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstMissingCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
+            "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+            "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+            "completionBlockersCoveredWhenPassed": [
+              "方便使用：常用流程可快捷完成且状态清晰",
+              "导入拼豆图纸并自动识别数量",
+              "多次测试并保证功能正确性",
+              "测试所有功能",
+              "测试所有 UI",
+              "测试用例尽可能覆盖"
+            ]
+          },
+          {
+            "caseId": "native-pattern-downloaded-webp",
+            "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+            "candidateCheckStatus": "blocked_missing_evidence_files",
+            "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstMissingCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
+            "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+            "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+            "completionBlockersCoveredWhenPassed": [
+              "方便使用：常用流程可快捷完成且状态清晰",
+              "导入拼豆图纸并自动识别数量",
+              "多次测试并保证功能正确性",
+              "测试所有功能",
+              "测试所有 UI",
+              "测试用例尽可能覆盖"
+            ]
+          },
+          {
+            "caseId": "native-excel-import",
+            "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+            "candidateCheckStatus": "blocked_missing_evidence_files",
+            "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstMissingCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
+            "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+            "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+            "completionBlockersCoveredWhenPassed": [
+              "方便使用：常用流程可快捷完成且状态清晰",
+              "多次测试并保证功能正确性",
+              "测试所有功能",
+              "测试所有 UI",
+              "测试用例尽可能覆盖"
+            ]
+          },
+          {
+            "caseId": "native-backup-import",
+            "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+            "candidateCheckStatus": "blocked_missing_evidence_files",
+            "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstMissingCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+            "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+            "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+            "completionBlockersCoveredWhenPassed": [
+              "方便使用：常用流程可快捷完成且状态清晰",
+              "支持导入导出账号内容",
+              "多次测试并保证功能正确性",
+              "测试所有功能",
+              "测试所有 UI",
+              "测试用例尽可能覆盖"
+            ]
+          },
+          {
+            "caseId": "native-export-share-sheets",
+            "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+            "candidateCheckStatus": "blocked_missing_evidence_files",
+            "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstMissingCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
+            "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+            "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+            "completionBlockersCoveredWhenPassed": [
+              "方便使用：常用流程可快捷完成且状态清晰",
+              "支持导入导出账号内容",
+              "多次测试并保证功能正确性",
+              "测试所有功能",
+              "测试所有 UI",
+              "测试用例尽可能覆盖"
+            ]
+          },
+          {
+            "caseId": "native-runtime-responsiveness",
+            "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+            "candidateCheckStatus": "blocked_missing_evidence_files",
+            "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstMissingCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
+            "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+            "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+            "completionBlockersCoveredWhenPassed": [
+              "方便使用：常用流程可快捷完成且状态清晰",
+              "使用功能按钮时不能无提示卡住，长操作完成时提示",
+              "多次测试并保证功能正确性",
+              "测试所有功能",
+              "测试所有 UI",
+              "测试用例尽可能覆盖"
+            ]
+          },
+          {
+            "caseId": "native-zoom-gesture",
+            "readyForResultEntry": "missing_evidence_files",
+            "candidateCheckStatus": "blocked_missing_evidence_files",
+            "candidateBlockedWhileCaseReports": "missing_evidence_files",
+            "firstMissingCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+            "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+            "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+            "completionBlockersCoveredWhenPassed": [
+              "方便使用：常用流程可快捷完成且状态清晰",
+              "UI 符合现代审美且可读",
+              "多次测试并保证功能正确性",
+              "测试所有功能",
+              "测试所有 UI",
+              "测试用例尽可能覆盖"
+            ]
+          },
+          {
+            "caseId": "human-visual-review",
+            "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+            "candidateCheckStatus": "blocked_missing_evidence_files",
+            "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstMissingCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
+            "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+            "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+            "completionBlockersCoveredWhenPassed": [
+              "方便使用：常用流程可快捷完成且状态清晰",
+              "UI 符合现代审美且可读",
+              "多次测试并保证功能正确性",
+              "测试所有功能",
+              "测试所有 UI",
+              "测试用例尽可能覆盖"
+            ]
+          }
+        ]
+      },
+      {
+        "requirement": "导入拼豆图纸并自动识别数量",
+        "status": "partial",
+        "gateClosed": true,
+        "nativeCaseIds": [
+          "native-pattern-generated-grid",
+          "native-pattern-downloaded-webp"
+        ],
+        "caseCount": 2,
+        "blockedCaseCount": 2,
+        "readyCaseCount": 0,
+        "firstBlockedCaseId": "native-pattern-generated-grid",
+        "firstCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+        "captureCommandCount": 2,
+        "candidateReadinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+        "candidateApplyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+        "finalizationCommandCount": 7,
+        "finalizationFirstCommand": "npm run test:native-target-signal",
+        "finalizationLastCommand": "npm run test:completion-audit",
+        "blockedUntil": "native target signal, session preflight, real capture evidence, completed candidate readiness, candidate apply, and zero-blocker completion audit all pass",
+        "cases": [
+          {
+            "caseId": "native-pattern-generated-grid",
+            "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+            "candidateCheckStatus": "blocked_missing_evidence_files",
+            "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstMissingCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
+            "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+            "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+            "completionBlockersCoveredWhenPassed": [
+              "方便使用：常用流程可快捷完成且状态清晰",
+              "导入拼豆图纸并自动识别数量",
+              "多次测试并保证功能正确性",
+              "测试所有功能",
+              "测试所有 UI",
+              "测试用例尽可能覆盖"
+            ]
+          },
+          {
+            "caseId": "native-pattern-downloaded-webp",
+            "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+            "candidateCheckStatus": "blocked_missing_evidence_files",
+            "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstMissingCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
+            "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+            "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+            "completionBlockersCoveredWhenPassed": [
+              "方便使用：常用流程可快捷完成且状态清晰",
+              "导入拼豆图纸并自动识别数量",
+              "多次测试并保证功能正确性",
+              "测试所有功能",
+              "测试所有 UI",
+              "测试用例尽可能覆盖"
+            ]
+          }
+        ]
+      },
+      {
+        "requirement": "支持导入导出账号内容",
+        "status": "partial",
+        "gateClosed": true,
+        "nativeCaseIds": [
+          "native-backup-import",
+          "native-export-share-sheets"
+        ],
+        "caseCount": 2,
+        "blockedCaseCount": 2,
+        "readyCaseCount": 0,
+        "firstBlockedCaseId": "native-backup-import",
+        "firstCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+        "captureCommandCount": 2,
+        "candidateReadinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+        "candidateApplyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+        "finalizationCommandCount": 7,
+        "finalizationFirstCommand": "npm run test:native-target-signal",
+        "finalizationLastCommand": "npm run test:completion-audit",
+        "blockedUntil": "native target signal, session preflight, real capture evidence, completed candidate readiness, candidate apply, and zero-blocker completion audit all pass",
+        "cases": [
+          {
+            "caseId": "native-backup-import",
+            "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+            "candidateCheckStatus": "blocked_missing_evidence_files",
+            "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstMissingCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+            "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+            "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+            "completionBlockersCoveredWhenPassed": [
+              "方便使用：常用流程可快捷完成且状态清晰",
+              "支持导入导出账号内容",
+              "多次测试并保证功能正确性",
+              "测试所有功能",
+              "测试所有 UI",
+              "测试用例尽可能覆盖"
+            ]
+          },
+          {
+            "caseId": "native-export-share-sheets",
+            "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+            "candidateCheckStatus": "blocked_missing_evidence_files",
+            "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstMissingCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
+            "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+            "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+            "completionBlockersCoveredWhenPassed": [
+              "方便使用：常用流程可快捷完成且状态清晰",
+              "支持导入导出账号内容",
+              "多次测试并保证功能正确性",
+              "测试所有功能",
+              "测试所有 UI",
+              "测试用例尽可能覆盖"
+            ]
+          }
+        ]
+      },
+      {
+        "requirement": "使用功能按钮时不能无提示卡住，长操作完成时提示",
+        "status": "partial",
+        "gateClosed": true,
+        "nativeCaseIds": [
+          "native-runtime-responsiveness"
+        ],
+        "caseCount": 1,
+        "blockedCaseCount": 1,
+        "readyCaseCount": 0,
+        "firstBlockedCaseId": "native-runtime-responsiveness",
+        "firstCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
+        "captureCommandCount": 1,
+        "candidateReadinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+        "candidateApplyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+        "finalizationCommandCount": 7,
+        "finalizationFirstCommand": "npm run test:native-target-signal",
+        "finalizationLastCommand": "npm run test:completion-audit",
+        "blockedUntil": "native target signal, session preflight, real capture evidence, completed candidate readiness, candidate apply, and zero-blocker completion audit all pass",
+        "cases": [
+          {
+            "caseId": "native-runtime-responsiveness",
+            "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+            "candidateCheckStatus": "blocked_missing_evidence_files",
+            "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstMissingCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
+            "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+            "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+            "completionBlockersCoveredWhenPassed": [
+              "方便使用：常用流程可快捷完成且状态清晰",
+              "使用功能按钮时不能无提示卡住，长操作完成时提示",
+              "多次测试并保证功能正确性",
+              "测试所有功能",
+              "测试所有 UI",
+              "测试用例尽可能覆盖"
+            ]
+          }
+        ]
+      },
+      {
+        "requirement": "UI 符合现代审美且可读",
+        "status": "partial",
+        "gateClosed": true,
+        "nativeCaseIds": [
+          "native-zoom-gesture",
+          "human-visual-review"
+        ],
+        "caseCount": 2,
+        "blockedCaseCount": 2,
+        "readyCaseCount": 0,
+        "firstBlockedCaseId": "native-zoom-gesture",
+        "firstCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+        "captureCommandCount": 2,
+        "candidateReadinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+        "candidateApplyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+        "finalizationCommandCount": 7,
+        "finalizationFirstCommand": "npm run test:native-target-signal",
+        "finalizationLastCommand": "npm run test:completion-audit",
+        "blockedUntil": "native target signal, session preflight, real capture evidence, completed candidate readiness, candidate apply, and zero-blocker completion audit all pass",
+        "cases": [
+          {
+            "caseId": "native-zoom-gesture",
+            "readyForResultEntry": "missing_evidence_files",
+            "candidateCheckStatus": "blocked_missing_evidence_files",
+            "candidateBlockedWhileCaseReports": "missing_evidence_files",
+            "firstMissingCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+            "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+            "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+            "completionBlockersCoveredWhenPassed": [
+              "方便使用：常用流程可快捷完成且状态清晰",
+              "UI 符合现代审美且可读",
+              "多次测试并保证功能正确性",
+              "测试所有功能",
+              "测试所有 UI",
+              "测试用例尽可能覆盖"
+            ]
+          },
+          {
+            "caseId": "human-visual-review",
+            "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+            "candidateCheckStatus": "blocked_missing_evidence_files",
+            "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstMissingCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
+            "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+            "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+            "completionBlockersCoveredWhenPassed": [
+              "方便使用：常用流程可快捷完成且状态清晰",
+              "UI 符合现代审美且可读",
+              "多次测试并保证功能正确性",
+              "测试所有功能",
+              "测试所有 UI",
+              "测试用例尽可能覆盖"
+            ]
+          }
+        ]
+      },
+      {
+        "requirement": "多次测试并保证功能正确性",
+        "status": "partial",
+        "gateClosed": true,
+        "nativeCaseIds": [
+          "native-pattern-generated-grid",
+          "native-pattern-downloaded-webp",
+          "native-excel-import",
+          "native-backup-import",
+          "native-export-share-sheets",
+          "native-runtime-responsiveness",
+          "native-zoom-gesture",
+          "human-visual-review"
+        ],
+        "caseCount": 8,
+        "blockedCaseCount": 8,
+        "readyCaseCount": 0,
+        "firstBlockedCaseId": "native-pattern-generated-grid",
+        "firstCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+        "captureCommandCount": 8,
+        "candidateReadinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+        "candidateApplyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+        "finalizationCommandCount": 7,
+        "finalizationFirstCommand": "npm run test:native-target-signal",
+        "finalizationLastCommand": "npm run test:completion-audit",
+        "blockedUntil": "native target signal, session preflight, real capture evidence, completed candidate readiness, candidate apply, and zero-blocker completion audit all pass",
+        "cases": [
+          {
+            "caseId": "native-pattern-generated-grid",
+            "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+            "candidateCheckStatus": "blocked_missing_evidence_files",
+            "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstMissingCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
+            "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+            "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+            "completionBlockersCoveredWhenPassed": [
+              "方便使用：常用流程可快捷完成且状态清晰",
+              "导入拼豆图纸并自动识别数量",
+              "多次测试并保证功能正确性",
+              "测试所有功能",
+              "测试所有 UI",
+              "测试用例尽可能覆盖"
+            ]
+          },
+          {
+            "caseId": "native-pattern-downloaded-webp",
+            "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+            "candidateCheckStatus": "blocked_missing_evidence_files",
+            "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstMissingCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
+            "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+            "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+            "completionBlockersCoveredWhenPassed": [
+              "方便使用：常用流程可快捷完成且状态清晰",
+              "导入拼豆图纸并自动识别数量",
+              "多次测试并保证功能正确性",
+              "测试所有功能",
+              "测试所有 UI",
+              "测试用例尽可能覆盖"
+            ]
+          },
+          {
+            "caseId": "native-excel-import",
+            "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+            "candidateCheckStatus": "blocked_missing_evidence_files",
+            "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstMissingCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
+            "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+            "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+            "completionBlockersCoveredWhenPassed": [
+              "方便使用：常用流程可快捷完成且状态清晰",
+              "多次测试并保证功能正确性",
+              "测试所有功能",
+              "测试所有 UI",
+              "测试用例尽可能覆盖"
+            ]
+          },
+          {
+            "caseId": "native-backup-import",
+            "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+            "candidateCheckStatus": "blocked_missing_evidence_files",
+            "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstMissingCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+            "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+            "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+            "completionBlockersCoveredWhenPassed": [
+              "方便使用：常用流程可快捷完成且状态清晰",
+              "支持导入导出账号内容",
+              "多次测试并保证功能正确性",
+              "测试所有功能",
+              "测试所有 UI",
+              "测试用例尽可能覆盖"
+            ]
+          },
+          {
+            "caseId": "native-export-share-sheets",
+            "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+            "candidateCheckStatus": "blocked_missing_evidence_files",
+            "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstMissingCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
+            "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+            "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+            "completionBlockersCoveredWhenPassed": [
+              "方便使用：常用流程可快捷完成且状态清晰",
+              "支持导入导出账号内容",
+              "多次测试并保证功能正确性",
+              "测试所有功能",
+              "测试所有 UI",
+              "测试用例尽可能覆盖"
+            ]
+          },
+          {
+            "caseId": "native-runtime-responsiveness",
+            "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+            "candidateCheckStatus": "blocked_missing_evidence_files",
+            "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstMissingCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
+            "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+            "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+            "completionBlockersCoveredWhenPassed": [
+              "方便使用：常用流程可快捷完成且状态清晰",
+              "使用功能按钮时不能无提示卡住，长操作完成时提示",
+              "多次测试并保证功能正确性",
+              "测试所有功能",
+              "测试所有 UI",
+              "测试用例尽可能覆盖"
+            ]
+          },
+          {
+            "caseId": "native-zoom-gesture",
+            "readyForResultEntry": "missing_evidence_files",
+            "candidateCheckStatus": "blocked_missing_evidence_files",
+            "candidateBlockedWhileCaseReports": "missing_evidence_files",
+            "firstMissingCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+            "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+            "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+            "completionBlockersCoveredWhenPassed": [
+              "方便使用：常用流程可快捷完成且状态清晰",
+              "UI 符合现代审美且可读",
+              "多次测试并保证功能正确性",
+              "测试所有功能",
+              "测试所有 UI",
+              "测试用例尽可能覆盖"
+            ]
+          },
+          {
+            "caseId": "human-visual-review",
+            "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+            "candidateCheckStatus": "blocked_missing_evidence_files",
+            "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstMissingCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
+            "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+            "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+            "completionBlockersCoveredWhenPassed": [
+              "方便使用：常用流程可快捷完成且状态清晰",
+              "UI 符合现代审美且可读",
+              "多次测试并保证功能正确性",
+              "测试所有功能",
+              "测试所有 UI",
+              "测试用例尽可能覆盖"
+            ]
+          }
+        ]
+      },
+      {
+        "requirement": "测试所有功能",
+        "status": "partial",
+        "gateClosed": true,
+        "nativeCaseIds": [
+          "native-pattern-generated-grid",
+          "native-pattern-downloaded-webp",
+          "native-excel-import",
+          "native-backup-import",
+          "native-export-share-sheets",
+          "native-runtime-responsiveness",
+          "native-zoom-gesture",
+          "human-visual-review"
+        ],
+        "caseCount": 8,
+        "blockedCaseCount": 8,
+        "readyCaseCount": 0,
+        "firstBlockedCaseId": "native-pattern-generated-grid",
+        "firstCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+        "captureCommandCount": 8,
+        "candidateReadinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+        "candidateApplyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+        "finalizationCommandCount": 7,
+        "finalizationFirstCommand": "npm run test:native-target-signal",
+        "finalizationLastCommand": "npm run test:completion-audit",
+        "blockedUntil": "native target signal, session preflight, real capture evidence, completed candidate readiness, candidate apply, and zero-blocker completion audit all pass",
+        "cases": [
+          {
+            "caseId": "native-pattern-generated-grid",
+            "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+            "candidateCheckStatus": "blocked_missing_evidence_files",
+            "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstMissingCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
+            "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+            "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+            "completionBlockersCoveredWhenPassed": [
+              "方便使用：常用流程可快捷完成且状态清晰",
+              "导入拼豆图纸并自动识别数量",
+              "多次测试并保证功能正确性",
+              "测试所有功能",
+              "测试所有 UI",
+              "测试用例尽可能覆盖"
+            ]
+          },
+          {
+            "caseId": "native-pattern-downloaded-webp",
+            "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+            "candidateCheckStatus": "blocked_missing_evidence_files",
+            "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstMissingCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
+            "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+            "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+            "completionBlockersCoveredWhenPassed": [
+              "方便使用：常用流程可快捷完成且状态清晰",
+              "导入拼豆图纸并自动识别数量",
+              "多次测试并保证功能正确性",
+              "测试所有功能",
+              "测试所有 UI",
+              "测试用例尽可能覆盖"
+            ]
+          },
+          {
+            "caseId": "native-excel-import",
+            "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+            "candidateCheckStatus": "blocked_missing_evidence_files",
+            "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstMissingCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
+            "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+            "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+            "completionBlockersCoveredWhenPassed": [
+              "方便使用：常用流程可快捷完成且状态清晰",
+              "多次测试并保证功能正确性",
+              "测试所有功能",
+              "测试所有 UI",
+              "测试用例尽可能覆盖"
+            ]
+          },
+          {
+            "caseId": "native-backup-import",
+            "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+            "candidateCheckStatus": "blocked_missing_evidence_files",
+            "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstMissingCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+            "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+            "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+            "completionBlockersCoveredWhenPassed": [
+              "方便使用：常用流程可快捷完成且状态清晰",
+              "支持导入导出账号内容",
+              "多次测试并保证功能正确性",
+              "测试所有功能",
+              "测试所有 UI",
+              "测试用例尽可能覆盖"
+            ]
+          },
+          {
+            "caseId": "native-export-share-sheets",
+            "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+            "candidateCheckStatus": "blocked_missing_evidence_files",
+            "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstMissingCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
+            "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+            "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+            "completionBlockersCoveredWhenPassed": [
+              "方便使用：常用流程可快捷完成且状态清晰",
+              "支持导入导出账号内容",
+              "多次测试并保证功能正确性",
+              "测试所有功能",
+              "测试所有 UI",
+              "测试用例尽可能覆盖"
+            ]
+          },
+          {
+            "caseId": "native-runtime-responsiveness",
+            "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+            "candidateCheckStatus": "blocked_missing_evidence_files",
+            "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstMissingCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
+            "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+            "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+            "completionBlockersCoveredWhenPassed": [
+              "方便使用：常用流程可快捷完成且状态清晰",
+              "使用功能按钮时不能无提示卡住，长操作完成时提示",
+              "多次测试并保证功能正确性",
+              "测试所有功能",
+              "测试所有 UI",
+              "测试用例尽可能覆盖"
+            ]
+          },
+          {
+            "caseId": "native-zoom-gesture",
+            "readyForResultEntry": "missing_evidence_files",
+            "candidateCheckStatus": "blocked_missing_evidence_files",
+            "candidateBlockedWhileCaseReports": "missing_evidence_files",
+            "firstMissingCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+            "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+            "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+            "completionBlockersCoveredWhenPassed": [
+              "方便使用：常用流程可快捷完成且状态清晰",
+              "UI 符合现代审美且可读",
+              "多次测试并保证功能正确性",
+              "测试所有功能",
+              "测试所有 UI",
+              "测试用例尽可能覆盖"
+            ]
+          },
+          {
+            "caseId": "human-visual-review",
+            "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+            "candidateCheckStatus": "blocked_missing_evidence_files",
+            "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstMissingCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
+            "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+            "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+            "completionBlockersCoveredWhenPassed": [
+              "方便使用：常用流程可快捷完成且状态清晰",
+              "UI 符合现代审美且可读",
+              "多次测试并保证功能正确性",
+              "测试所有功能",
+              "测试所有 UI",
+              "测试用例尽可能覆盖"
+            ]
+          }
+        ]
+      },
+      {
+        "requirement": "测试所有 UI",
+        "status": "partial",
+        "gateClosed": true,
+        "nativeCaseIds": [
+          "native-pattern-generated-grid",
+          "native-pattern-downloaded-webp",
+          "native-excel-import",
+          "native-backup-import",
+          "native-export-share-sheets",
+          "native-runtime-responsiveness",
+          "native-zoom-gesture",
+          "human-visual-review"
+        ],
+        "caseCount": 8,
+        "blockedCaseCount": 8,
+        "readyCaseCount": 0,
+        "firstBlockedCaseId": "native-pattern-generated-grid",
+        "firstCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+        "captureCommandCount": 8,
+        "candidateReadinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+        "candidateApplyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+        "finalizationCommandCount": 7,
+        "finalizationFirstCommand": "npm run test:native-target-signal",
+        "finalizationLastCommand": "npm run test:completion-audit",
+        "blockedUntil": "native target signal, session preflight, real capture evidence, completed candidate readiness, candidate apply, and zero-blocker completion audit all pass",
+        "cases": [
+          {
+            "caseId": "native-pattern-generated-grid",
+            "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+            "candidateCheckStatus": "blocked_missing_evidence_files",
+            "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstMissingCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
+            "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+            "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+            "completionBlockersCoveredWhenPassed": [
+              "方便使用：常用流程可快捷完成且状态清晰",
+              "导入拼豆图纸并自动识别数量",
+              "多次测试并保证功能正确性",
+              "测试所有功能",
+              "测试所有 UI",
+              "测试用例尽可能覆盖"
+            ]
+          },
+          {
+            "caseId": "native-pattern-downloaded-webp",
+            "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+            "candidateCheckStatus": "blocked_missing_evidence_files",
+            "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstMissingCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
+            "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+            "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+            "completionBlockersCoveredWhenPassed": [
+              "方便使用：常用流程可快捷完成且状态清晰",
+              "导入拼豆图纸并自动识别数量",
+              "多次测试并保证功能正确性",
+              "测试所有功能",
+              "测试所有 UI",
+              "测试用例尽可能覆盖"
+            ]
+          },
+          {
+            "caseId": "native-excel-import",
+            "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+            "candidateCheckStatus": "blocked_missing_evidence_files",
+            "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstMissingCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
+            "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+            "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+            "completionBlockersCoveredWhenPassed": [
+              "方便使用：常用流程可快捷完成且状态清晰",
+              "多次测试并保证功能正确性",
+              "测试所有功能",
+              "测试所有 UI",
+              "测试用例尽可能覆盖"
+            ]
+          },
+          {
+            "caseId": "native-backup-import",
+            "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+            "candidateCheckStatus": "blocked_missing_evidence_files",
+            "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstMissingCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+            "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+            "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+            "completionBlockersCoveredWhenPassed": [
+              "方便使用：常用流程可快捷完成且状态清晰",
+              "支持导入导出账号内容",
+              "多次测试并保证功能正确性",
+              "测试所有功能",
+              "测试所有 UI",
+              "测试用例尽可能覆盖"
+            ]
+          },
+          {
+            "caseId": "native-export-share-sheets",
+            "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+            "candidateCheckStatus": "blocked_missing_evidence_files",
+            "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstMissingCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
+            "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+            "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+            "completionBlockersCoveredWhenPassed": [
+              "方便使用：常用流程可快捷完成且状态清晰",
+              "支持导入导出账号内容",
+              "多次测试并保证功能正确性",
+              "测试所有功能",
+              "测试所有 UI",
+              "测试用例尽可能覆盖"
+            ]
+          },
+          {
+            "caseId": "native-runtime-responsiveness",
+            "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+            "candidateCheckStatus": "blocked_missing_evidence_files",
+            "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstMissingCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
+            "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+            "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+            "completionBlockersCoveredWhenPassed": [
+              "方便使用：常用流程可快捷完成且状态清晰",
+              "使用功能按钮时不能无提示卡住，长操作完成时提示",
+              "多次测试并保证功能正确性",
+              "测试所有功能",
+              "测试所有 UI",
+              "测试用例尽可能覆盖"
+            ]
+          },
+          {
+            "caseId": "native-zoom-gesture",
+            "readyForResultEntry": "missing_evidence_files",
+            "candidateCheckStatus": "blocked_missing_evidence_files",
+            "candidateBlockedWhileCaseReports": "missing_evidence_files",
+            "firstMissingCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+            "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+            "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+            "completionBlockersCoveredWhenPassed": [
+              "方便使用：常用流程可快捷完成且状态清晰",
+              "UI 符合现代审美且可读",
+              "多次测试并保证功能正确性",
+              "测试所有功能",
+              "测试所有 UI",
+              "测试用例尽可能覆盖"
+            ]
+          },
+          {
+            "caseId": "human-visual-review",
+            "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+            "candidateCheckStatus": "blocked_missing_evidence_files",
+            "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstMissingCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
+            "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+            "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+            "completionBlockersCoveredWhenPassed": [
+              "方便使用：常用流程可快捷完成且状态清晰",
+              "UI 符合现代审美且可读",
+              "多次测试并保证功能正确性",
+              "测试所有功能",
+              "测试所有 UI",
+              "测试用例尽可能覆盖"
+            ]
+          }
+        ]
+      },
+      {
+        "requirement": "测试用例尽可能覆盖",
+        "status": "partial",
+        "gateClosed": true,
+        "nativeCaseIds": [
+          "native-pattern-generated-grid",
+          "native-pattern-downloaded-webp",
+          "native-excel-import",
+          "native-backup-import",
+          "native-export-share-sheets",
+          "native-runtime-responsiveness",
+          "native-zoom-gesture",
+          "human-visual-review"
+        ],
+        "caseCount": 8,
+        "blockedCaseCount": 8,
+        "readyCaseCount": 0,
+        "firstBlockedCaseId": "native-pattern-generated-grid",
+        "firstCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+        "captureCommandCount": 8,
+        "candidateReadinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+        "candidateApplyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+        "finalizationCommandCount": 7,
+        "finalizationFirstCommand": "npm run test:native-target-signal",
+        "finalizationLastCommand": "npm run test:completion-audit",
+        "blockedUntil": "native target signal, session preflight, real capture evidence, completed candidate readiness, candidate apply, and zero-blocker completion audit all pass",
+        "cases": [
+          {
+            "caseId": "native-pattern-generated-grid",
+            "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+            "candidateCheckStatus": "blocked_missing_evidence_files",
+            "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstMissingCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
+            "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+            "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+            "completionBlockersCoveredWhenPassed": [
+              "方便使用：常用流程可快捷完成且状态清晰",
+              "导入拼豆图纸并自动识别数量",
+              "多次测试并保证功能正确性",
+              "测试所有功能",
+              "测试所有 UI",
+              "测试用例尽可能覆盖"
+            ]
+          },
+          {
+            "caseId": "native-pattern-downloaded-webp",
+            "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+            "candidateCheckStatus": "blocked_missing_evidence_files",
+            "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstMissingCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
+            "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+            "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+            "completionBlockersCoveredWhenPassed": [
+              "方便使用：常用流程可快捷完成且状态清晰",
+              "导入拼豆图纸并自动识别数量",
+              "多次测试并保证功能正确性",
+              "测试所有功能",
+              "测试所有 UI",
+              "测试用例尽可能覆盖"
+            ]
+          },
+          {
+            "caseId": "native-excel-import",
+            "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+            "candidateCheckStatus": "blocked_missing_evidence_files",
+            "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstMissingCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
+            "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+            "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+            "completionBlockersCoveredWhenPassed": [
+              "方便使用：常用流程可快捷完成且状态清晰",
+              "多次测试并保证功能正确性",
+              "测试所有功能",
+              "测试所有 UI",
+              "测试用例尽可能覆盖"
+            ]
+          },
+          {
+            "caseId": "native-backup-import",
+            "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+            "candidateCheckStatus": "blocked_missing_evidence_files",
+            "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstMissingCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+            "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+            "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+            "completionBlockersCoveredWhenPassed": [
+              "方便使用：常用流程可快捷完成且状态清晰",
+              "支持导入导出账号内容",
+              "多次测试并保证功能正确性",
+              "测试所有功能",
+              "测试所有 UI",
+              "测试用例尽可能覆盖"
+            ]
+          },
+          {
+            "caseId": "native-export-share-sheets",
+            "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+            "candidateCheckStatus": "blocked_missing_evidence_files",
+            "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstMissingCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
+            "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+            "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+            "completionBlockersCoveredWhenPassed": [
+              "方便使用：常用流程可快捷完成且状态清晰",
+              "支持导入导出账号内容",
+              "多次测试并保证功能正确性",
+              "测试所有功能",
+              "测试所有 UI",
+              "测试用例尽可能覆盖"
+            ]
+          },
+          {
+            "caseId": "native-runtime-responsiveness",
+            "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+            "candidateCheckStatus": "blocked_missing_evidence_files",
+            "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstMissingCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
+            "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+            "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+            "completionBlockersCoveredWhenPassed": [
+              "方便使用：常用流程可快捷完成且状态清晰",
+              "使用功能按钮时不能无提示卡住，长操作完成时提示",
+              "多次测试并保证功能正确性",
+              "测试所有功能",
+              "测试所有 UI",
+              "测试用例尽可能覆盖"
+            ]
+          },
+          {
+            "caseId": "native-zoom-gesture",
+            "readyForResultEntry": "missing_evidence_files",
+            "candidateCheckStatus": "blocked_missing_evidence_files",
+            "candidateBlockedWhileCaseReports": "missing_evidence_files",
+            "firstMissingCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+            "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+            "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+            "completionBlockersCoveredWhenPassed": [
+              "方便使用：常用流程可快捷完成且状态清晰",
+              "UI 符合现代审美且可读",
+              "多次测试并保证功能正确性",
+              "测试所有功能",
+              "测试所有 UI",
+              "测试用例尽可能覆盖"
+            ]
+          },
+          {
+            "caseId": "human-visual-review",
+            "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+            "candidateCheckStatus": "blocked_missing_evidence_files",
+            "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstMissingCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
+            "canonicalNotesFile": "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
+            "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+            "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+            "completionBlockersCoveredWhenPassed": [
+              "方便使用：常用流程可快捷完成且状态清晰",
+              "UI 符合现代审美且可读",
+              "多次测试并保证功能正确性",
+              "测试所有功能",
+              "测试所有 UI",
+              "测试用例尽可能覆盖"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "completionBoundary": {
+    "isCompletionEvidence": false,
+    "reason": "This standalone matrix only extracts command guidance from the completion audit. It does not execute native/manual workflows or replace real device evidence."
+  }
+}
