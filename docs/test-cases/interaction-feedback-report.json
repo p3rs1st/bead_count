@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-12T02:03:21.711Z",
+  "generatedAt": "2026-08-12T03:00:42.423Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "4732dd5683c7ae3e7ebc259e0e9155623f2d8db92e76277e5a32b55192139d8b"
+      "sha256": "701a111c9040b4afef383157a3506529fb976f02d110cc76b45d8d33bee7d825"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "b556125aac17e38f70dd5501c4bb1a99c093579ab0e49837613c8fe1b56f4abc"
+      "sha256": "3c7e53252d58e2da10252e80bcd8a0da8ba11ab89a0491fa7771c2e8bb58a50d"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,13 +24,13 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "a2340bcfb3368c1c2bac8cf0e2a97d1234946804b2d1a523bab8b601edab6f04"
+      "sha256": "402b5ba5b5850591cd55eee259dc39209c60a307eb99bf033bc7461b128b4058"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1665,
+    "sourceCheckCount": 1671,
     "reportReferenceCount": 104,
     "checkedItemCount": 514
   },
@@ -61,7 +61,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 339,
+      "sourceCheckCount": 341,
       "reportEvidence": [
         {
           "reports": [
@@ -487,7 +487,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback without mutating active account data on failed saves or downloads.",
-      "sourceCheckCount": 398,
+      "sourceCheckCount": 400,
       "reportEvidence": [
         {
           "reports": [
@@ -921,7 +921,7 @@
     {
       "id": "pattern-deduct-entry",
       "label": "图纸扣减入口",
-      "sourceCheckCount": 44,
+      "sourceCheckCount": 45,
       "reportEvidence": [
         {
           "reports": [
@@ -1019,7 +1019,7 @@
     {
       "id": "pattern-rollback",
       "label": "图纸回退",
-      "sourceCheckCount": 22,
+      "sourceCheckCount": 23,
       "reportEvidence": [
         {
           "reports": [

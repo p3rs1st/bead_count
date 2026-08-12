@@ -60,6 +60,7 @@ const guardrailCommands = [
 const finalSnapshotCommands = [
   "test:native-result-draft",
   "test:manual-plan",
+  "test:native-direct-build-attempt",
   "test:native-launch-attempt",
   "test:native-unblocker",
   "test:native-target-signal",

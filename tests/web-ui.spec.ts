@@ -3838,7 +3838,7 @@ test("failed pattern recognition can recover through re-recognition", async ({ p
   await expect(patternActionButton(page, "待恢复失败图纸", "明细")).toHaveAttribute("aria-label", "待恢复失败图纸 明细，处理中");
   await expect(patternActionButton(page, "待恢复失败图纸", "明细")).toContainText("待识别");
   await expect(patternActionButton(page, "待恢复失败图纸", "扣减")).toHaveAttribute("aria-label", "待恢复失败图纸 扣减，处理中");
-  await expect(patternActionButton(page, "待恢复失败图纸", "扣减")).toContainText("待识别");
+  await expect(patternActionButton(page, "待恢复失败图纸", "扣减")).toContainText("处理中");
   await expect(page.getByLabel("正在处理：保存识别结果")).toBeVisible();
   await expect(operationNotice(page)).toContainText("待恢复失败图纸 重新识别成功");
   await expect(operationNotice(page)).toContainText("识别方式：色号栏");
@@ -5075,9 +5075,12 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(patternActionButton(page, "库存充足图纸", "放大")).toHaveAttribute("aria-disabled", "true");
   await expect(patternActionButton(page, "库存充足图纸", "放大")).toHaveAttribute("aria-label", "库存充足图纸 放大，处理中");
   await expect(patternActionButton(page, "库存充足图纸", "放大")).toContainText("放大");
+  await expect(patternActionButton(page, "库存充足图纸", "扣减")).toHaveAttribute("aria-disabled", "true");
+  await expect(patternActionButton(page, "库存充足图纸", "扣减")).toHaveAttribute("aria-label", "库存充足图纸 扣减，计算中");
+  await expect(patternActionButton(page, "库存充足图纸", "扣减")).toContainText("计算中");
   await expect(patternActionButton(page, "库存充足图纸", "回退")).toHaveAttribute("aria-disabled", "true");
-  await expect(patternActionButton(page, "库存充足图纸", "回退")).toHaveAttribute("aria-label", "库存充足图纸 回退，处理中");
-  await expect(patternActionButton(page, "库存充足图纸", "回退")).toContainText("回退");
+  await expect(patternActionButton(page, "库存充足图纸", "回退")).toHaveAttribute("aria-label", /库存充足图纸 回退，(处理中|保存中)/);
+  await expect(patternActionButton(page, "库存充足图纸", "回退")).toContainText(/处理中|保存中/);
   await expect(patternActionButton(page, "库存充足图纸", "导出")).toHaveAttribute("aria-disabled", "true");
   await expect(patternActionButton(page, "库存充足图纸", "导出")).toHaveAttribute("aria-label", "库存充足图纸 导出，处理中");
   await expect(patternActionButton(page, "库存充足图纸", "导出")).toContainText("导出");
@@ -5191,6 +5194,9 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(busyRollbackCancelButton).toHaveAttribute("aria-disabled", "true");
   await expect(busyRollbackCancelButton).toHaveAttribute("aria-label", "取消回退图纸，处理中");
   await expect(busyRollbackCancelButton).toContainText("取消");
+  await expect(patternActionButton(page, "库存充足图纸", "回退")).toHaveAttribute("aria-disabled", "true");
+  await expect(patternActionButton(page, "库存充足图纸", "回退")).toHaveAttribute("aria-label", "库存充足图纸 回退，计算中");
+  await expect(patternActionButton(page, "库存充足图纸", "回退")).toContainText("计算中");
   await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 未扣减")).toBeVisible();
   await expect(page.getByLabel("回退图纸确认对话框")).toHaveCount(0);
   await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
