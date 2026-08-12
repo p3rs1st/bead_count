@@ -25140,6 +25140,39 @@ type NativeManualBlockerClosureAudit = {
   blockers: NativeManualBlockerClosureAuditItem[];
 };
 
+type NativeManualBlockerActionMatrixCase = {
+  caseId: string;
+  readyForResultEntry: string;
+  candidateCheckStatus: string;
+  candidateBlockedWhileCaseReports: string;
+  firstMissingCaptureCommand: string;
+  canonicalNotesFile: string;
+  readinessCommand: string;
+  applyCommand: string;
+  completionBlockersCoveredWhenPassed: string[];
+};
+
+type NativeManualBlockerActionMatrixRow = {
+  requirement: string;
+  status: ChecklistItem["status"];
+  gap?: string;
+  gateClosed: boolean;
+  nativeCaseIds: string[];
+  caseCount: number;
+  blockedCaseCount: number;
+  readyCaseCount: number;
+  firstBlockedCaseId: string;
+  firstCaptureCommand: string;
+  captureCommandCount: number;
+  candidateReadinessCommand: string;
+  candidateApplyCommand: string;
+  finalizationCommandCount: number;
+  finalizationFirstCommand: string;
+  finalizationLastCommand: string;
+  blockedUntil: string;
+  cases: NativeManualBlockerActionMatrixCase[];
+};
+
 type NativeManualCompletionBlockerGateMatrix = {
   status: string;
   blockerCount: number;
@@ -28066,6 +28099,162 @@ for (const row of nativeManualBlockerClosureSequenceSummary.rows) {
     }
   }
 }
+const nativeManualBlockerActionFinalizationCommandSequence = [
+  "npm run test:native-target-signal",
+  nativeManualNextActionsReport.recommendedSession.preflightCommand,
+  nextActionCapturePhase.interactiveExecutionCommand,
+  "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+  "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+  "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+  "npm run test:completion-audit",
+];
+const nativeManualBlockerActionFinalizationCommandSummary = {
+  commandCount: nativeManualBlockerActionFinalizationCommandSequence.length,
+  firstCommand: nativeManualBlockerActionFinalizationCommandSequence[0],
+  lastCommand: nativeManualBlockerActionFinalizationCommandSequence[nativeManualBlockerActionFinalizationCommandSequence.length - 1],
+  orderedCommands: nativeManualBlockerActionFinalizationCommandSequence,
+};
+const nativeManualBlockerActionMatrixRows: NativeManualBlockerActionMatrixRow[] =
+  nativeManualBlockerClosureAudit.blockers.map((blocker) => {
+    const actionCases = blocker.nativeCaseIds.map((caseId) => {
+      const readinessCase = nativeManualNextActionReadinessByCaseId.get(caseId);
+      assert(readinessCase, `${blocker.requirement} action matrix references unknown readiness case ${caseId}`);
+      return {
+        caseId,
+        readyForResultEntry: readinessCase.readyForResultEntry,
+        candidateCheckStatus: readinessCase.candidateCheckStatus,
+        candidateBlockedWhileCaseReports: readinessCase.candidateBlockedWhileCaseReports,
+        firstMissingCaptureCommand: readinessCase.firstMissingCaptureCommand,
+        canonicalNotesFile: readinessCase.canonicalNotesFile,
+        readinessCommand: readinessCase.readinessCommand,
+        applyCommand: readinessCase.applyCommand,
+        completionBlockersCoveredWhenPassed: readinessCase.completionBlockersCoveredWhenPassed,
+      };
+    });
+    return {
+      requirement: blocker.requirement,
+      status: blocker.status,
+      gap: blocker.gap,
+      gateClosed: blocker.gateClosed,
+      nativeCaseIds: blocker.nativeCaseIds,
+      caseCount: blocker.caseCount,
+      blockedCaseCount: blocker.blockedCaseCount,
+      readyCaseCount: blocker.readyCaseCount,
+      firstBlockedCaseId: actionCases.find((manualCase) => manualCase.readyForResultEntry !== "ready")?.caseId ?? "None",
+      firstCaptureCommand: actionCases[0]?.firstMissingCaptureCommand ?? "None",
+      captureCommandCount: blocker.nextCaptureCommands.length,
+      candidateReadinessCommand: blocker.candidateReadinessCommands[0] ?? "None",
+      candidateApplyCommand: blocker.candidateApplyCommands[0] ?? "None",
+      finalizationCommandCount: nativeManualBlockerActionFinalizationCommandSummary.commandCount,
+      finalizationFirstCommand: nativeManualBlockerActionFinalizationCommandSummary.firstCommand,
+      finalizationLastCommand: nativeManualBlockerActionFinalizationCommandSummary.lastCommand,
+      blockedUntil:
+        "native target signal, session preflight, real capture evidence, completed candidate readiness, candidate apply, and zero-blocker completion audit all pass",
+      cases: actionCases,
+    };
+  });
+const nativeManualBlockerActionMatrix = {
+  status: nativeManualBlockerClosureAudit.status,
+  blockerCount: nativeManualBlockerClosureAudit.blockerCount,
+  rowCount: nativeManualBlockerActionMatrixRows.length,
+  caseReferenceCount: nativeManualBlockerActionMatrixRows.reduce((total, row) => total + row.caseCount, 0),
+  blockedCaseReferenceCount: nativeManualBlockerActionMatrixRows.reduce((total, row) => total + row.blockedCaseCount, 0),
+  readyCaseReferenceCount: nativeManualBlockerActionMatrixRows.reduce((total, row) => total + row.readyCaseCount, 0),
+  uniqueNativeCaseCount: uniqueStrings(nativeManualBlockerActionMatrixRows.flatMap((row) => row.nativeCaseIds)).length,
+  uniqueCaptureCommandCount: uniqueStrings(
+    nativeManualBlockerActionMatrixRows.flatMap((row) => row.cases.map((manualCase) => manualCase.firstMissingCaptureCommand)),
+  ).length,
+  finalizationCommandCount: nativeManualBlockerActionFinalizationCommandSummary.commandCount,
+  finalizationFirstCommand: nativeManualBlockerActionFinalizationCommandSummary.firstCommand,
+  finalizationLastCommand: nativeManualBlockerActionFinalizationCommandSummary.lastCommand,
+  finalizationOrderedCommands: nativeManualBlockerActionFinalizationCommandSummary.orderedCommands,
+  rows: nativeManualBlockerActionMatrixRows,
+};
+assert.deepEqual(
+  nativeManualBlockerActionMatrix.rows.map((row) => row.requirement),
+  nativeManualBlockerClosureAudit.blockers.map((blocker) => blocker.requirement),
+  "native manual blocker action matrix must preserve blocker order",
+);
+assert.equal(
+  nativeManualBlockerActionMatrix.rowCount,
+  nativeManualBlockerActionMatrix.blockerCount,
+  "native manual blocker action matrix row count must mirror blocker count",
+);
+assert.equal(
+  nativeManualBlockerActionMatrix.caseReferenceCount,
+  nativeManualBlockerClosureAudit.totalCaseReferences,
+  "native manual blocker action matrix case references must add up to closure audit",
+);
+assert.equal(
+  nativeManualBlockerActionMatrix.blockedCaseReferenceCount,
+  nativeManualBlockerClosureAudit.blockers.reduce((total, blocker) => total + blocker.blockedCaseCount, 0),
+  "native manual blocker action matrix blocked case references must add up",
+);
+assert.equal(
+  nativeManualBlockerActionMatrix.readyCaseReferenceCount,
+  nativeManualBlockerClosureAudit.blockers.reduce((total, blocker) => total + blocker.readyCaseCount, 0),
+  "native manual blocker action matrix ready case references must add up",
+);
+assert.equal(
+  nativeManualBlockerActionMatrix.finalizationCommandCount,
+  7,
+  "native manual blocker action matrix finalization command count must expose the full native/manual exit sequence",
+);
+for (const row of nativeManualBlockerActionMatrix.rows) {
+  const closureItem = nativeManualBlockerClosureAudit.blockers.find((blocker) => blocker.requirement === row.requirement);
+  assert(closureItem, `${row.requirement} action matrix references unknown closure blocker`);
+  assert.equal(row.gateClosed, true, `${row.requirement} action matrix must remain gated before native/manual completion`);
+  assert.equal(row.caseCount, row.cases.length, `${row.requirement} action matrix case count mismatch`);
+  assert.deepEqual(row.nativeCaseIds, row.cases.map((manualCase) => manualCase.caseId), `${row.requirement} action matrix case order mismatch`);
+  assert.deepEqual(row.nativeCaseIds, closureItem.nativeCaseIds, `${row.requirement} action matrix closure case ids mismatch`);
+  assert.equal(
+    row.captureCommandCount,
+    closureItem.nextCaptureCommands.length,
+    `${row.requirement} action matrix capture command count mismatch`,
+  );
+  assert.equal(
+    row.firstCaptureCommand,
+    row.cases[0]?.firstMissingCaptureCommand ?? "None",
+    `${row.requirement} action matrix first capture command mismatch`,
+  );
+  assert.equal(
+    row.candidateReadinessCommand,
+    closureItem.candidateReadinessCommands[0] ?? "None",
+    `${row.requirement} action matrix candidate readiness command mismatch`,
+  );
+  assert.equal(
+    row.candidateApplyCommand,
+    closureItem.candidateApplyCommands[0] ?? "None",
+    `${row.requirement} action matrix candidate apply command mismatch`,
+  );
+  assert(row.blockedUntil.includes("zero-blocker completion audit"), `${row.requirement} action matrix must name final audit boundary`);
+  assert(row.cases.length > 0, `${row.requirement} action matrix must expose at least one native case`);
+  assertKnownExecutionCommand(row.firstCaptureCommand, `${row.requirement} action matrix first capture command`);
+  assertKnownExecutionCommand(row.candidateReadinessCommand, `${row.requirement} action matrix readiness command`);
+  assertKnownExecutionCommand(row.candidateApplyCommand, `${row.requirement} action matrix apply command`);
+  for (const manualCase of row.cases) {
+    const readinessCase = nativeManualNextActionReadinessByCaseId.get(manualCase.caseId);
+    assert(readinessCase, `${manualCase.caseId} action matrix references unknown readiness case`);
+    assert.equal(
+      manualCase.completionBlockersCoveredWhenPassed.includes(row.requirement),
+      true,
+      `${manualCase.caseId} action matrix must show it covers ${row.requirement}`,
+    );
+    assert.equal(
+      manualCase.firstMissingCaptureCommand,
+      readinessCase.firstMissingCaptureCommand,
+      `${manualCase.caseId} action matrix capture command mismatch`,
+    );
+    assert.equal(
+      manualCase.canonicalNotesFile,
+      readinessCase.canonicalNotesFile,
+      `${manualCase.caseId} action matrix canonical notes mismatch`,
+    );
+    assertKnownExecutionCommand(manualCase.firstMissingCaptureCommand, `${manualCase.caseId} action matrix capture command`);
+    assertKnownExecutionCommand(manualCase.readinessCommand, `${manualCase.caseId} action matrix readiness command`);
+    assertKnownExecutionCommand(manualCase.applyCommand, `${manualCase.caseId} action matrix apply command`);
+  }
+}
 const objectiveCompletionSummary = {
   completionAchieved: blockerCount === 0,
   deliverables: {
@@ -28108,6 +28297,7 @@ const objectiveCompletionSummary = {
     nextActionReadinessAudit: nativeManualNextActionReadinessAudit,
     blockerClosureAudit: nativeManualBlockerClosureAudit,
     completionBlockerGateMatrix: nativeManualCompletionBlockerGateMatrix,
+    blockerActionMatrix: nativeManualBlockerActionMatrix,
     appSourceFreshnessAudit: nativeManualAppSourceFreshnessAudit,
     missingRequiredEvidence: nativeManualExecutionQueueReport.totals.missingRequiredEvidence,
     missingRequiredSteps: nativeManualExecutionQueueReport.totals.missingRequiredSteps,
@@ -28143,6 +28333,7 @@ const completionEvidenceBoundaryAuditBase = {
   },
   blockerCommandSummary: nativeManualBlockerCommandSummary,
   blockerClosureSequenceSummary: nativeManualBlockerClosureSequenceSummary,
+  blockerActionMatrix: nativeManualBlockerActionMatrix,
   nativeTargetSignalSummary: nativeManualTargetSignalSummary,
   evidenceBoundary: nativeManualResultEntryChecklistReport.completionBoundary,
   defaultCompletedCandidate: {
@@ -28925,6 +29116,16 @@ assert.deepEqual(
   nativeManualFinalizationSequenceAudit.commandSequenceSummary.orderedCommands,
   nativeManualFinalizationSequenceAudit.steps.map((step) => step.command),
   "native manual finalization command sequence must preserve ordered step commands",
+);
+assert.deepEqual(
+  nativeManualBlockerActionMatrix.finalizationOrderedCommands,
+  nativeManualFinalizationSequenceAudit.commandSequenceSummary.orderedCommands,
+  "native manual blocker action matrix finalization commands must mirror finalization sequence",
+);
+assert.equal(
+  nativeManualBlockerActionMatrix.finalizationCommandCount,
+  nativeManualFinalizationSequenceAudit.stepCount,
+  "native manual blocker action matrix finalization command count must mirror finalization sequence",
 );
 assert.deepEqual(
   nativeManualFinalizationSequenceAudit.firstBlockedStep,
@@ -31724,6 +31925,7 @@ let report = {
   nativeManualNextActionReadinessAudit,
   nativeManualBlockerClosureAudit,
   nativeManualCompletionBlockerGateMatrix,
+  nativeManualBlockerActionMatrix,
   nativeManualAppSourceFreshnessAudit,
   nativeManualFinalizationSequenceAudit,
   evidenceIntegrityGuardrailAudit,
@@ -32612,6 +32814,28 @@ const completionAuditMarkdown = [
     `    - Blocking signals: ${category.blockingSignals.join(", ")}`,
   ]),
   "",
+  "## Native Manual Blocker Action Matrix",
+  "",
+  `- Status: ${nativeManualBlockerActionMatrix.status}`,
+  `- Blocker rows: ${nativeManualBlockerActionMatrix.rowCount}/${nativeManualBlockerActionMatrix.blockerCount}`,
+  `- Case references: ${nativeManualBlockerActionMatrix.blockedCaseReferenceCount}/${nativeManualBlockerActionMatrix.caseReferenceCount} blocked`,
+  `- Unique native cases: ${nativeManualBlockerActionMatrix.uniqueNativeCaseCount}`,
+  `- Unique first capture commands: ${nativeManualBlockerActionMatrix.uniqueCaptureCommandCount}`,
+  `- Finalization commands: ${nativeManualBlockerActionMatrix.finalizationCommandCount}`,
+  `- Finalization first command: \`${nativeManualBlockerActionMatrix.finalizationFirstCommand}\``,
+  `- Finalization last command: \`${nativeManualBlockerActionMatrix.finalizationLastCommand}\``,
+  "- Finalization command sequence:",
+  formatMarkdownCommandSequence(nativeManualBlockerActionMatrix.finalizationOrderedCommands),
+  "- Blocker action rows:",
+  ...nativeManualBlockerActionMatrix.rows.flatMap((row) => [
+    `  - ${row.requirement}: status=${row.status}; cases=${row.blockedCaseCount}/${row.caseCount} blocked; firstBlocked=${row.firstBlockedCaseId}`,
+    `    - First capture: \`${row.firstCaptureCommand}\``,
+    `    - Candidate readiness: \`${row.candidateReadinessCommand}\``,
+    `    - Candidate apply: \`${row.candidateApplyCommand}\``,
+    `    - Blocked until: ${row.blockedUntil}`,
+    `    - Native cases: ${row.nativeCaseIds.join(", ")}`,
+  ]),
+  "",
   "## Objective Traceability Matrix",
   "",
   `- Source phrases traced: ${objectiveTraceability.length}`,
@@ -33227,6 +33451,7 @@ assert(
     completionAuditMarkdown.includes("## Local Evidence Coverage") &&
     completionAuditMarkdown.includes("## Verified Artifact Paths") &&
     completionAuditMarkdown.includes("## Remaining Blocker Overview") &&
+    completionAuditMarkdown.includes("## Native Manual Blocker Action Matrix") &&
     completionAuditMarkdown.includes("## Objective Traceability Matrix") &&
     completionAuditMarkdown.includes("## Exit Criteria Unblock Plan") &&
     completionAuditMarkdown.includes("## Exit Criteria Closure Trace") &&
@@ -33307,9 +33532,46 @@ assertMarkdownCommandSequence(
   nativeManualBlockerSummary.recommendedSession.recommendedConnectedDeviceSequence,
   "connected-device markdown sequence",
 );
+assertMarkdownCommandSequence(
+  "- Finalization command sequence:",
+  nativeManualBlockerActionMatrix.finalizationOrderedCommands,
+  "native manual blocker action matrix finalization markdown sequence",
+);
 assert(
   verificationCommandsAfterNewSignal.every((command) => completionAuditMarkdown.includes(`  - \`${command}\``)),
   "completion audit markdown summary must expose the full post-signal verification sequence",
+);
+assert(
+  completionAuditMarkdown.includes(`- Status: ${nativeManualBlockerActionMatrix.status}`) &&
+    completionAuditMarkdown.includes(
+      `- Blocker rows: ${nativeManualBlockerActionMatrix.rowCount}/${nativeManualBlockerActionMatrix.blockerCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Case references: ${nativeManualBlockerActionMatrix.blockedCaseReferenceCount}/${nativeManualBlockerActionMatrix.caseReferenceCount} blocked`,
+    ) &&
+    completionAuditMarkdown.includes(`- Unique native cases: ${nativeManualBlockerActionMatrix.uniqueNativeCaseCount}`) &&
+    completionAuditMarkdown.includes(
+      `- Unique first capture commands: ${nativeManualBlockerActionMatrix.uniqueCaptureCommandCount}`,
+    ) &&
+    completionAuditMarkdown.includes(`- Finalization commands: ${nativeManualBlockerActionMatrix.finalizationCommandCount}`) &&
+    completionAuditMarkdown.includes(
+      `- Finalization first command: \`${nativeManualBlockerActionMatrix.finalizationFirstCommand}\``,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Finalization last command: \`${nativeManualBlockerActionMatrix.finalizationLastCommand}\``,
+    ) &&
+    nativeManualBlockerActionMatrix.rows.every(
+      (row) =>
+        completionAuditMarkdown.includes(
+          `  - ${row.requirement}: status=${row.status}; cases=${row.blockedCaseCount}/${row.caseCount} blocked; firstBlocked=${row.firstBlockedCaseId}`,
+        ) &&
+        completionAuditMarkdown.includes(`    - First capture: \`${row.firstCaptureCommand}\``) &&
+        completionAuditMarkdown.includes(`    - Candidate readiness: \`${row.candidateReadinessCommand}\``) &&
+        completionAuditMarkdown.includes(`    - Candidate apply: \`${row.candidateApplyCommand}\``) &&
+        completionAuditMarkdown.includes(`    - Blocked until: ${row.blockedUntil}`) &&
+        completionAuditMarkdown.includes(`    - Native cases: ${row.nativeCaseIds.join(", ")}`),
+    ),
+  "completion audit markdown summary must expose native/manual blocker action matrix commands",
 );
 assert(
   completionAuditMarkdown.includes(`- Status: ${finalCompletionDecisionAudit.status}`) &&
