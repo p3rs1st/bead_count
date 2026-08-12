@@ -9169,6 +9169,7 @@ assert.deepEqual(
     "npm run test:native-unblocker",
     "npm run test:native-host-capability",
     "npm run test:wireless-adb-target",
+    "npm run native-manual-session",
   ],
   "README entrypoint report command list changed unexpectedly",
 );

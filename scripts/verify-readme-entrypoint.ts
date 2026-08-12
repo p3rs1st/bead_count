@@ -53,6 +53,7 @@ const requiredCommands = [
   "npm run test:native-unblocker",
   "npm run test:native-host-capability",
   "npm run test:wireless-adb-target",
+  "npm run native-manual-session",
 ] as const;
 
 const requiredReferences = [
