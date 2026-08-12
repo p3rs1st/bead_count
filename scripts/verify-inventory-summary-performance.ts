@@ -265,7 +265,8 @@ assertIncludes(appSource, "const queryReplenishFillText = !queryColor ? '待查�
 assertIncludes(appSource, "const queryPatternDemandFillText = !queryColor ? '待查询' : !queryPatternDemand?.combinedMissing ? '无需补图纸' : '补图纸';", "empty query action labels");
 assertIncludes(appSource, "const queryClearActionText = hasQueryInput ? '清空' : '无内容';", "empty query action labels");
 assertIncludes(appSource, "const isBatchActionDisabled = !hasBatchInput || isBusy;", "precomputed inventory disabled states");
-assertIncludes(appSource, "const singleApplyActionText = hasSingleEditInput ? '应用' : '待输入';", "empty inventory action labels");
+assertIncludes(appSource, "const singleApplyBusyActionText = busy === '保存库存' ? '保存中' : '处理中';", "empty inventory action labels");
+assertIncludes(appSource, "const singleApplyActionText = hasSingleEditInput ? isBusy ? singleApplyBusyActionText : '应用' : '待输入';", "empty inventory action labels");
 assertIncludes(appSource, "const singleClearActionText = hasSingleEditInput ? '清空' : '无内容';", "empty inventory action labels");
 assertIncludes(appSource, "const batchApplyBusyActionText = busy === '解析批量输入' ? '解析中' : busy === '应用批量库存' ? '应用中' : '处理中';", "empty inventory action labels");
 assertIncludes(appSource, "const batchApplyIdleActionText = !batchPreview.invalidSharedAmount && batchPreview.hasMoreLines ? '完整解析并应用' : '批量应用';", "empty inventory action labels");

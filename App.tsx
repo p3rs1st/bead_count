@@ -3669,8 +3669,9 @@ function AppContent() {
     : '';
   const appendBatchReplacementNotice = (message: string) => `${message}${batchReplacementNoticeText}`;
   const batchPrefillNoInventoryChangeText = '仅更新批量输入，库存数量未改变；批量应用后才会补齐库存。';
-  const singleApplyActionText = hasSingleEditInput ? '应用' : '待输入';
-  const singleApplyAccessibilityLabel = hasSingleEditInput ? isBusy ? '应用单色库存，处理中' : '应用单色库存' : '应用单色库存，待输入';
+  const singleApplyBusyActionText = busy === '保存库存' ? '保存中' : '处理中';
+  const singleApplyActionText = hasSingleEditInput ? isBusy ? singleApplyBusyActionText : '应用' : '待输入';
+  const singleApplyAccessibilityLabel = hasSingleEditInput ? isBusy ? `应用单色库存，${singleApplyBusyActionText}` : '应用单色库存' : '应用单色库存，待输入';
   const singleApplyAccessibilityHint = hasSingleEditInput
     ? busyConfirmActionAccessibilityHint(
       appendCompletionFeedbackHint('会按当前单色编辑数量更新库存，库存不会扣到负数。'),

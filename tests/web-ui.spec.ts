@@ -1700,6 +1700,8 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-save-delay-ms", "600"));
   await page.getByLabel("应用单色库存").click();
   await expect(page.getByLabel("正在处理：保存库存")).toBeVisible();
+  await expect(page.getByLabel(/^应用单色库存/)).toHaveAttribute("aria-label", "应用单色库存，保存中");
+  await expect(page.getByLabel(/^应用单色库存/)).toContainText("保存中");
   await expect(operationNotice(page)).toContainText("单色库存保存已开始");
   await expect(operationNotice(page)).toContainText("将应用 M F2 / C C02 的库存变化 +25");
   await expect(operationNotice(page)).toContainText("正在保存当前账号库存，保存完成前不要重复操作，完成或失败都会提示。");
@@ -4226,7 +4228,7 @@ test("busy states disable long-action controls before file selection completes",
   const busySingleApplyButton = page.getByLabel(/^应用单色库存/);
   await expect(busySingleApplyButton).toHaveAttribute("aria-disabled", "true");
   await expect(busySingleApplyButton).toHaveAttribute("aria-label", "应用单色库存，处理中");
-  await expect(busySingleApplyButton).toContainText("应用");
+  await expect(busySingleApplyButton).toContainText("处理中");
   await expect(getSingleClearButton(page)).toHaveAttribute("aria-disabled", "true");
   await expect(getSingleClearButton(page)).toHaveAttribute("aria-label", "清空单色编辑，处理中");
   await expect(getSingleClearButton(page)).toContainText("清空");
