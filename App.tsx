@@ -3466,10 +3466,18 @@ function AppContent() {
     }
   };
 
-  const setBusyStage = async (label: string) => {
+  const setBusyStage = async (
+    label: string,
+    options: { delay?: 'busy' | 'file'; afterSet?: () => void } = {},
+  ) => {
     busyRef.current = label;
     setBusy(label);
+    options.afterSet?.();
     await waitForUiPaint();
+    if (options.delay === 'file') {
+      await waitForFileStageDelayForTesting();
+      return;
+    }
     await waitForBusyStageDelayForTesting();
   };
 
@@ -4055,11 +4063,10 @@ function AppContent() {
             notifyFileSelectionCanceled('Excel 导入');
             return null;
           }
-          busyRef.current = '解析 Excel';
-          setBusy('解析 Excel');
-          notifyImportStarted('Excel 导入', `${activeAccountName} 的库存增删记录已开始解析，只会应用到当前账号库存`);
-          await waitForUiPaint();
-          await waitForFileStageDelayForTesting();
+          await setBusyStage('解析 Excel', {
+            delay: 'file',
+            afterSet: () => notifyImportStarted('Excel 导入', `${activeAccountName} 的库存增删记录已开始解析，只会应用到当前账号库存`),
+          });
           return parseExcelDeltasBase64Responsive(browserFile.base64);
         })()
         : await (async () => {
@@ -4077,20 +4084,16 @@ function AppContent() {
             notifyFileSelectionCanceled('Excel 导入');
             return null;
           }
-          busyRef.current = '解析 Excel';
-          setBusy('解析 Excel');
-          notifyImportStarted('Excel 导入', `${activeAccountName} 的库存增删记录已开始解析，只会应用到当前账号库存`);
-          await waitForUiPaint();
-          await waitForFileStageDelayForTesting();
+          await setBusyStage('解析 Excel', {
+            delay: 'file',
+            afterSet: () => notifyImportStarted('Excel 导入', `${activeAccountName} 的库存增删记录已开始解析，只会应用到当前账号库存`),
+          });
           return parseExcelDeltas(firstPickedAsset(file.assets, 'Excel 导入').uri);
         })();
       if (!deltas) {
         return;
       }
-      busyRef.current = '保存库存';
-      setBusy('保存库存');
-      await waitForUiPaint();
-      await waitForFileStageDelayForTesting();
+      await setBusyStage('保存库存', { delay: 'file' });
       await applyInventoryDeltas(deltas, 'Excel 已导入');
     });
   };
@@ -4680,12 +4683,7 @@ function AppContent() {
       async () => {
         notifyExportStarted('完整备份导出', `${activeAccount.name} 的完整备份已开始生成，包含库存、图纸记录和图片`);
         const { buildBackupZip } = await loadFileTools();
-        await buildBackupZip(activeAccount, activeData, async (label) => {
-          busyRef.current = label;
-          setBusy(label);
-          await waitForUiPaint();
-          await waitForFileStageDelayForTesting();
-        });
+        await buildBackupZip(activeAccount, activeData, (label) => setBusyStage(label, { delay: 'file' }));
         const exportSummary = await summarizeAccountDataResponsive(activeData);
         notify('导出完整数据备份完成', `已导出 ${exportSummary.message}，账号数据未改变。`);
       },
@@ -4701,12 +4699,7 @@ function AppContent() {
       async () => {
         notifyExportStarted('库存导出', `${activeAccountName} 的库存 Excel 已开始生成，包含 ${activeData.inventory.length} 色、${totalBeads} 个拼豆`);
         const { exportInventoryExcel } = await loadFileTools();
-        await exportInventoryExcel(activeData, async (label) => {
-          busyRef.current = label;
-          setBusy(label);
-          await waitForUiPaint();
-          await waitForFileStageDelayForTesting();
-        });
+        await exportInventoryExcel(activeData, (label) => setBusyStage(label, { delay: 'file' }));
       },
       {
         kind: 'success',
@@ -4725,12 +4718,7 @@ function AppContent() {
       async () => {
         notifyExportStarted('图纸导出', `${pattern.name} 的图纸 Excel 已开始生成，包含 ${pattern.beads.length} 色用量`);
         const { exportPatternExcel } = await loadFileTools();
-        await exportPatternExcel(pattern, async (label) => {
-          busyRef.current = label;
-          setBusy(label);
-          await waitForUiPaint();
-          await waitForFileStageDelayForTesting();
-        });
+        await exportPatternExcel(pattern, (label) => setBusyStage(label, { delay: 'file' }));
         const patternTotal = await totalPatternsBeadsResponsive([pattern]);
         notify('导出图纸 Excel 完成', `${pattern.name} · ${pattern.beads.length} 色、${patternTotal} 个图纸用量，库存未改变。`);
       },
@@ -4750,11 +4738,10 @@ function AppContent() {
           notifyFileSelectionCanceled('完整备份导入');
           return;
         }
-        busyRef.current = '解析备份';
-        setBusy('解析备份');
-        notifyImportStarted('完整备份导入', `${activeAccountName} 的完整备份已开始解析，只会合并到当前账号`);
-        await waitForUiPaint();
-        await waitForFileStageDelayForTesting();
+        await setBusyStage('解析备份', {
+          delay: 'file',
+          afterSet: () => notifyImportStarted('完整备份导入', `${activeAccountName} 的完整备份已开始解析，只会合并到当前账号`),
+        });
         parsedBackup = await parseBackupZipBase64(backupFile.base64);
       } else {
         const DocumentPicker = await loadDocumentPicker();
@@ -4768,21 +4755,17 @@ function AppContent() {
           notifyFileSelectionCanceled('完整备份导入');
           return;
         }
-        busyRef.current = '解析备份';
-        setBusy('解析备份');
-        notifyImportStarted('完整备份导入', `${activeAccountName} 的完整备份已开始解析，只会合并到当前账号`);
-        await waitForUiPaint();
-        await waitForFileStageDelayForTesting();
+        await setBusyStage('解析备份', {
+          delay: 'file',
+          afterSet: () => notifyImportStarted('完整备份导入', `${activeAccountName} 的完整备份已开始解析，只会合并到当前账号`),
+        });
         parsedBackup = await parseBackupZip(firstPickedAsset(file.assets, '完整备份导入').uri);
       }
       if (!parsedBackup) {
         return;
       }
       const { manifest, zip } = parsedBackup;
-      busyRef.current = '整理备份';
-      setBusy('整理备份');
-      await waitForUiPaint();
-      await waitForFileStageDelayForTesting();
+      await setBusyStage('整理备份', { delay: 'file' });
       const imported = await sanitizeImportedDataResponsive(manifest.data);
       const restoredPatterns: Pattern[] = [];
       let skippedPatternImageCount = 0;
@@ -4847,10 +4830,7 @@ function AppContent() {
         await updateBackupImportRestoreProgress(restoredPatterns.length);
         await waitForFileStageDelayForTesting();
       }
-      busyRef.current = '保存数据';
-      setBusy('保存数据');
-      await waitForUiPaint();
-      await waitForFileStageDelayForTesting();
+      await setBusyStage('保存数据', { delay: 'file' });
       let mergedInventory: AccountData['inventory'] = [];
       let mergedPatterns: Pattern[] = [];
       const currentData = stateRef.current?.dataByAccount[stateRef.current.activeAccountId] ?? emptyAccountData();

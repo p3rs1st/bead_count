@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-12T08:04:12.193Z",
+  "generatedAt": "2026-08-12T08:13:10.871Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "b4e046e3df88472da407a2ef886aa024e93da500278110b68290f180094a8457"
+      "sha256": "8d4eb95774b3d9ac5efa3e8d4a8a2525283fb3efa704497954cc5f44362b1b3f"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "a9ec5eb970caeceae7b19a475d14eb8dda5172fdae67502d0b36aeb10e129335"
+      "sha256": "e3d04fd8a0f786b243fd3385ce9279512ab12b4c1708e78c4e98ca28febe2f3f"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -71,7 +71,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 34334,
+      "bytes": 34332,
       "width": 1280,
       "height": 900
     },
@@ -1113,7 +1113,7 @@
         ],
         "disabledControl": "从 Excel 导入增删记录",
         "completionFeedback": "Excel 已导入",
-        "sourceCheckCount": 52
+        "sourceCheckCount": 53
       },
       {
         "id": "pattern-import",
@@ -1176,7 +1176,7 @@
         ],
         "disabledControl": "导出完整数据备份",
         "completionFeedback": "导出完整数据备份完成",
-        "sourceCheckCount": 35
+        "sourceCheckCount": 34
       },
       {
         "id": "backup-import",
@@ -1482,7 +1482,7 @@
         "id": "backup-restore",
         "operation": "backup import sanitizes rows and restores pattern images sequentially with UI yields",
         "sourceFile": "App.tsx",
-        "sourceCheckCount": 17
+        "sourceCheckCount": 16
       },
       {
         "id": "backup-sanitize",

@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-12T08:03:19.309Z",
+  "generatedAt": "2026-08-12T08:11:55.907Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "eb1769798dca1354ca368bc14a696a2b2a7f44f724e6dd8b27ee33127627406a"
+      "sha256": "589843d4f74299bb1d93575a98a921a6e2108951e4ab3741293f4810345166f1"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "a9ec5eb970caeceae7b19a475d14eb8dda5172fdae67502d0b36aeb10e129335"
+      "sha256": "e3d04fd8a0f786b243fd3385ce9279512ab12b4c1708e78c4e98ca28febe2f3f"
     },
     {
       "file": "src/lib/files.ts",
@@ -30,7 +30,7 @@
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1713,
+    "sourceCheckCount": 1717,
     "reportReferenceCount": 104,
     "checkedItemCount": 514
   },
@@ -61,7 +61,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 356,
+      "sourceCheckCount": 358,
       "reportEvidence": [
         {
           "reports": [
@@ -306,7 +306,7 @@
     {
       "id": "excel-import-feedback",
       "requirement": "Excel import exposes selection, parsing, and save busy phases with success, cancellation, or parse failure feedback.",
-      "sourceCheckCount": 23,
+      "sourceCheckCount": 24,
       "reportEvidence": [
         {
           "reports": [
@@ -417,7 +417,7 @@
     {
       "id": "account-backup-feedback",
       "requirement": "Full-account backup import and export expose staged busy phases with visible completion or friendly failure notices.",
-      "sourceCheckCount": 68,
+      "sourceCheckCount": 67,
       "reportEvidence": [
         {
           "reports": [
@@ -821,7 +821,7 @@
     {
       "id": "excel-import",
       "label": "导入 Excel 库存增删记录",
-      "sourceCheckCount": 14,
+      "sourceCheckCount": 15,
       "reportEvidence": [
         {
           "reports": [
@@ -1150,7 +1150,7 @@
     {
       "id": "backup-import",
       "label": "导入完整数据备份到当前账号",
-      "sourceCheckCount": 18,
+      "sourceCheckCount": 19,
       "reportEvidence": [
         {
           "reports": [
