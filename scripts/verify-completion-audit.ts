@@ -25409,6 +25409,12 @@ type NativeManualFinalizationSequenceAudit = {
   recommendedSessionPreflightCommand: string;
   guardedAllInOneCommand: string;
   finalizationHandoff: NativeManualRecommendedSession["finalizationHandoff"];
+  commandSequenceSummary: {
+    commandCount: number;
+    firstCommand: string;
+    lastCommand: string;
+    orderedCommands: string[];
+  };
   steps: NativeManualFinalizationSequenceStep[];
 };
 
@@ -28586,6 +28592,7 @@ const nativeManualFinalizationSequenceSteps: NativeManualFinalizationSequenceSte
 );
 const firstBlockedFinalizationStep = nativeManualFinalizationSequenceSteps.find((step) => step.status === "blocked");
 assert(firstBlockedFinalizationStep, "native manual finalization sequence must have a blocked first step before completion");
+const nativeManualFinalizationCommandSequence = nativeManualFinalizationSequenceSteps.map((step) => step.command);
 const nativeManualFinalizationSequenceAudit: NativeManualFinalizationSequenceAudit = {
   status: firstBlockedFinalizationStep ? "blocked" : "ready",
   stepCount: nativeManualFinalizationSequenceSteps.length,
@@ -28604,6 +28611,12 @@ const nativeManualFinalizationSequenceAudit: NativeManualFinalizationSequenceAud
   recommendedSessionPreflightCommand: nativeManualNextActionsReport.recommendedSession.preflightCommand,
   guardedAllInOneCommand: nativeManualNextActionsReport.recommendedSession.guardedAllInOneCommand,
   finalizationHandoff: nativeManualFinalizationHandoff,
+  commandSequenceSummary: {
+    commandCount: nativeManualFinalizationCommandSequence.length,
+    firstCommand: nativeManualFinalizationCommandSequence[0],
+    lastCommand: nativeManualFinalizationCommandSequence[nativeManualFinalizationCommandSequence.length - 1],
+    orderedCommands: nativeManualFinalizationCommandSequence,
+  },
   steps: nativeManualFinalizationSequenceSteps,
 };
 const exitCriterionCoverageFromPlan = (plan: ExitCriterionUnblockPlan): DeliverableExitCriterionCoverage => ({
@@ -28892,6 +28905,26 @@ assert.deepEqual(
   nativeManualFinalizationSequenceAudit.steps.map((step) => step.order),
   nativeManualFinalizationSequenceAudit.steps.map((_, index) => index + 1),
   "native manual finalization sequence order must be contiguous",
+);
+assert.equal(
+  nativeManualFinalizationSequenceAudit.commandSequenceSummary.commandCount,
+  nativeManualFinalizationSequenceAudit.stepCount,
+  "native manual finalization command sequence count must mirror finalization steps",
+);
+assert.equal(
+  nativeManualFinalizationSequenceAudit.commandSequenceSummary.firstCommand,
+  nativeManualFinalizationSequenceAudit.steps[0].command,
+  "native manual finalization command sequence first command must mirror the first step",
+);
+assert.equal(
+  nativeManualFinalizationSequenceAudit.commandSequenceSummary.lastCommand,
+  nativeManualFinalizationSequenceAudit.steps[nativeManualFinalizationSequenceAudit.steps.length - 1].command,
+  "native manual finalization command sequence last command must mirror the final step",
+);
+assert.deepEqual(
+  nativeManualFinalizationSequenceAudit.commandSequenceSummary.orderedCommands,
+  nativeManualFinalizationSequenceAudit.steps.map((step) => step.command),
+  "native manual finalization command sequence must preserve ordered step commands",
 );
 assert.deepEqual(
   nativeManualFinalizationSequenceAudit.firstBlockedStep,
@@ -32666,6 +32699,11 @@ const completionAuditMarkdown = [
   `- Live result path: \`${nativeManualFinalizationSequenceAudit.liveResultPath}\``,
   `- Recommended preflight: \`${nativeManualFinalizationSequenceAudit.recommendedSessionPreflightCommand}\``,
   `- Guarded all-in-one: \`${nativeManualFinalizationSequenceAudit.guardedAllInOneCommand}\``,
+  `- Ordered command count: ${nativeManualFinalizationSequenceAudit.commandSequenceSummary.commandCount}`,
+  `- First ordered command: \`${nativeManualFinalizationSequenceAudit.commandSequenceSummary.firstCommand}\``,
+  `- Last ordered command: \`${nativeManualFinalizationSequenceAudit.commandSequenceSummary.lastCommand}\``,
+  "- Ordered command sequence:",
+  formatMarkdownCommandSequence(nativeManualFinalizationSequenceAudit.commandSequenceSummary.orderedCommands),
   `- Finalization candidate placeholder: \`${nativeManualFinalizationSequenceAudit.finalizationHandoff.candidatePathPlaceholder}\``,
   `- Finalization candidate init: \`${nativeManualFinalizationSequenceAudit.finalizationHandoff.candidateInitializationCommand}\``,
   `- Finalization candidate readiness: \`${nativeManualFinalizationSequenceAudit.finalizationHandoff.candidateReadinessCommand}\``,
@@ -33561,6 +33599,18 @@ assert(
       `- Recommended preflight: \`${nativeManualFinalizationSequenceAudit.recommendedSessionPreflightCommand}\``,
     ) &&
     completionAuditMarkdown.includes(`- Guarded all-in-one: \`${nativeManualFinalizationSequenceAudit.guardedAllInOneCommand}\``) &&
+    completionAuditMarkdown.includes(
+      `- Ordered command count: ${nativeManualFinalizationSequenceAudit.commandSequenceSummary.commandCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- First ordered command: \`${nativeManualFinalizationSequenceAudit.commandSequenceSummary.firstCommand}\``,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Last ordered command: \`${nativeManualFinalizationSequenceAudit.commandSequenceSummary.lastCommand}\``,
+    ) &&
+    nativeManualFinalizationSequenceAudit.commandSequenceSummary.orderedCommands.every((command) =>
+      completionAuditMarkdown.includes(`  - \`${command}\``),
+    ) &&
     completionAuditMarkdown.includes(
       `- Finalization candidate placeholder: \`${nativeManualFinalizationSequenceAudit.finalizationHandoff.candidatePathPlaceholder}\``,
     ) &&

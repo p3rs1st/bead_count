@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-12T22:36:52.128Z",
+  "generatedAt": "2026-08-12T22:40:05.810Z",
   "sourceSnapshots": [
     {
       "file": "App.tsx",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "343401371c4ac32d730dcbaf40387090eb73e535a08d468df0d274c034741a09"
+      "sha256": "d06bf7e5ce79d34af0254027b1a312eff667696ea7fcf8b1d89d68c94b7856d2"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -315,7 +315,7 @@
     },
     {
       "file": "docs/test-cases/test-evidence-integrity-report.json",
-      "sha256": "f8dca9f9a33eec660c9d929b68e22cfe4de9027b89a3a5904e561746ebe17cf9"
+      "sha256": "335cbace5e48b26ee039ce6d54aeb9e95425d39aeda7d0b74e2a38c9d97e15e1"
     },
     {
       "file": "docs/test-cases/disabled-state-consistency-report.json",
@@ -367,7 +367,7 @@
     },
     {
       "file": "docs/test-cases/native-target-handoff-consistency-report.json",
-      "sha256": "436969278f007334e11896ebb1f932c42472463d3e330d3a92f78a7d479b30fb"
+      "sha256": "a8bf8afbbff88091b4418b3bc23580ff01d43e5275b35964e93434e9d38d5059"
     },
     {
       "file": "docs/test-cases/native-target-signal-wait-report.json",
@@ -427,11 +427,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-handoff.md",
-      "sha256": "235dd2fa9c3f64ec460b6f4f0264b47d7b08848d8fe64cb5b258347a6528b85f"
+      "sha256": "bc0542f84c8e5c96a552050b8affec6d1d89ac8a0938f13323ce2d7abf824011"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "35743b2c4dc553720e60e638a823fed752d748136a8f786f342761ef7574d172"
+      "sha256": "fc157770d70f170b3008d6ef5115fa0b1a1f59e0c995cc947031183e83ffe808"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
@@ -451,7 +451,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-negative-report.json",
-      "sha256": "2d8ace5ee4402fcaca657345a84eccd6293b4a8d45cd0344b9728b047afaa41f"
+      "sha256": "f781d21a90737b466a4eb4787db80cf44b925fdf36a8154813612b90fc514d26"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
@@ -7518,6 +7518,20 @@
         "completionEvidenceRequiresZeroBlockerAudit": true
       }
     },
+    "commandSequenceSummary": {
+      "commandCount": 7,
+      "firstCommand": "npm run test:native-target-signal",
+      "lastCommand": "npm run test:completion-audit",
+      "orderedCommands": [
+        "npm run test:native-target-signal",
+        "npm run test:native-manual-session-preflight",
+        "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
+        "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+        "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+        "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+        "npm run test:completion-audit"
+      ]
+    },
     "steps": [
       {
         "order": 1,
@@ -7769,7 +7783,7 @@
     },
     "savedEvidenceIntegrity": {
       "fileCount": 727,
-      "totalBytes": 33304759,
+      "totalBytes": 33306224,
       "downloadedPatternFormat": "webp",
       "downloadedPatternTotalBeads": 680,
       "downloadedPatternColorCount": 15,
@@ -13108,6 +13122,20 @@
           "applyRequiredBeforeCompletionAudit": true,
           "completionEvidenceRequiresZeroBlockerAudit": true
         }
+      },
+      "commandSequenceSummary": {
+        "commandCount": 7,
+        "firstCommand": "npm run test:native-target-signal",
+        "lastCommand": "npm run test:completion-audit",
+        "orderedCommands": [
+          "npm run test:native-target-signal",
+          "npm run test:native-manual-session-preflight",
+          "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
+          "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+          "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+          "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+          "npm run test:completion-audit"
+        ]
       },
       "steps": [
         {
@@ -29554,7 +29582,7 @@
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "343401371c4ac32d730dcbaf40387090eb73e535a08d468df0d274c034741a09"
+          "sha256": "d06bf7e5ce79d34af0254027b1a312eff667696ea7fcf8b1d89d68c94b7856d2"
         },
         {
           "file": "scripts/verify-native-target-handoff-consistency.ts",
@@ -29806,7 +29834,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "35743b2c4dc553720e60e638a823fed752d748136a8f786f342761ef7574d172"
+          "sha256": "fc157770d70f170b3008d6ef5115fa0b1a1f59e0c995cc947031183e83ffe808"
         },
         {
           "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -30490,11 +30518,11 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "35743b2c4dc553720e60e638a823fed752d748136a8f786f342761ef7574d172"
+          "sha256": "fc157770d70f170b3008d6ef5115fa0b1a1f59e0c995cc947031183e83ffe808"
         },
         {
           "file": "docs/test-cases/native-manual-handoff.md",
-          "sha256": "235dd2fa9c3f64ec460b6f4f0264b47d7b08848d8fe64cb5b258347a6528b85f"
+          "sha256": "bc0542f84c8e5c96a552050b8affec6d1d89ac8a0938f13323ce2d7abf824011"
         },
         {
           "file": "docs/verification.md",
@@ -31914,7 +31942,7 @@
         ".jpg": 9,
         ".webp": 2
       },
-      "totalBytes": 33304759,
+      "totalBytes": 33306224,
       "allowedEmptyFileCount": 12,
       "allowedInvalidSignatureFiles": [
         "docs/test-cases/ui/web-invalid-backup.zip"
@@ -33005,7 +33033,7 @@
         "candidateSkeleton": "88ffaa6d7c5be2c25622a6d8a7f9381068e375484d234f014a6ffbcbbc15f654",
         "draftReport": "42d0d5565333d41e0d22cb403ef4b1b89166b493ce6db7f75fee77c9b45f25d8",
         "evidenceGapsReport": "9fdc3fe0fea1eb02673815eab33e282e34f4f02d423d12bc8f98fe0d266941a9",
-        "handoffReport": "35743b2c4dc553720e60e638a823fed752d748136a8f786f342761ef7574d172"
+        "handoffReport": "fc157770d70f170b3008d6ef5115fa0b1a1f59e0c995cc947031183e83ffe808"
       }
     },
     "nativeManualExecutionQueueNegativeLimitation": "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence, incomplete capture manifests fail queue generation, duplicated upstream capture commands are rejected before result entry, and malformed upstream capture labels are rejected before result entry. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",
