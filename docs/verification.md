@@ -518,6 +518,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Exposes a deliverable-to-exit-criteria coverage matrix that maps each concrete deliverable to the blocked completion gates still preventing final completion.
    - Exposes a prompt-to-exit-criteria coverage matrix that maps each explicit objective phrase to the blocked completion gates still preventing final completion.
    - Exposes a native/manual finalization sequence audit that pins the ordered path from target signal through session preflight, capture artifacts, completed-candidate init, readiness, apply, and zero-blocker completion audit.
+   - Exposes `nativeManualBlockerActionMatrix`, currently 9 blocker rows, 8 unique native cases, 47 blocker-to-case references, and 7 finalization commands, so each remaining blocker points to the exact capture, candidate-readiness, candidate-apply, and final audit commands needed after a real native target is available.
    - Saves `docs/test-cases/completion-audit-report.json` plus `docs/test-cases/completion-audit-summary.md`, a generated Markdown view of the same objective status, prompt-to-artifact checklist, remaining blocker groups, connected-device sequence, and completion boundary.
 
 ## Manual/UI Test Plan

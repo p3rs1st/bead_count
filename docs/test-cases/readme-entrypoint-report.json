@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-12T22:27:11.432Z",
+  "generatedAt": "2026-08-12T22:47:19.423Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-readme-entrypoint.ts",
-      "sha256": "86befedc67bce2d1e34c7870786a18da25a26187ecb312196a794f4abd57bf6b"
+      "sha256": "9fcfe409d60b1f08eada14103728b6bc67f22acc1e050c8fae264a7a92fed9e5"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "README.md",
-      "sha256": "19bdb3df6381fe19d21bcac57efb559a9edfec312372ee14aab640ceb521cda0"
+      "sha256": "f16105317dfd9e4d6b0054bf51dca7d8657ffec14a2a29c62e66f1017a6b3395"
     },
     {
       "file": "package.json",
@@ -65,6 +65,13 @@
     "Final completion requires real native/manual capture artifacts",
     "Do not edit it directly."
   ],
+  "nativeManualBlockerActionMatrix": {
+    "rowCount": 9,
+    "blockerCount": 9,
+    "uniqueNativeCaseCount": 8,
+    "caseReferenceCount": 47,
+    "finalizationCommandCount": 7
+  },
   "completionBoundary": {
     "isCompletionEvidence": false,
     "reason": "This verifier checks that the root README points to current gates and artifacts. It does not execute native/manual workflows or replace completion-audit evidence."

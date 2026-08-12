@@ -12,6 +12,13 @@ type CompletionAuditReport = {
     command: string;
     evidence: string;
   };
+  nativeManualBlockerActionMatrix: {
+    rowCount: number;
+    blockerCount: number;
+    uniqueNativeCaseCount: number;
+    caseReferenceCount: number;
+    finalizationCommandCount: number;
+  };
 };
 
 type PackageJson = {
@@ -97,6 +104,17 @@ assert(
   readme.includes(`currently reports ${completionAudit.blockerCount} blocker groups`),
   "README blocker count must match completion audit",
 );
+assert(
+  readme.includes(
+    `maps ${completionAudit.nativeManualBlockerActionMatrix.rowCount} blocker rows to ${completionAudit.nativeManualBlockerActionMatrix.uniqueNativeCaseCount} required native cases, ${completionAudit.nativeManualBlockerActionMatrix.caseReferenceCount} case references, and ${completionAudit.nativeManualBlockerActionMatrix.finalizationCommandCount} finalization commands`,
+  ),
+  "README native/manual blocker action matrix counts must match completion audit",
+);
+assert.equal(
+  completionAudit.nativeManualBlockerActionMatrix.rowCount,
+  completionAudit.nativeManualBlockerActionMatrix.blockerCount,
+  "README verifier requires action matrix rows to mirror blocker rows",
+);
 assert.equal(completionAudit.completionAchieved, false, "README verifier currently expects an incomplete audit state");
 assert(
   readme.includes("Completion is not achieved yet."),
@@ -139,6 +157,13 @@ let report = {
   checkedCommands: [...requiredCommands],
   checkedReferences: [...requiredReferences],
   checkedBoundaryPhrases: [...requiredPhrases],
+  nativeManualBlockerActionMatrix: {
+    rowCount: completionAudit.nativeManualBlockerActionMatrix.rowCount,
+    blockerCount: completionAudit.nativeManualBlockerActionMatrix.blockerCount,
+    uniqueNativeCaseCount: completionAudit.nativeManualBlockerActionMatrix.uniqueNativeCaseCount,
+    caseReferenceCount: completionAudit.nativeManualBlockerActionMatrix.caseReferenceCount,
+    finalizationCommandCount: completionAudit.nativeManualBlockerActionMatrix.finalizationCommandCount,
+  },
   completionBoundary: {
     isCompletionEvidence: false,
     reason:
