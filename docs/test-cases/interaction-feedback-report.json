@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-12T00:59:52.081Z",
+  "generatedAt": "2026-08-12T01:30:06.002Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "e30b7b645c0b8199e04129851ba89914ca9992f9869e2a8a1cf597c330c74198"
+      "sha256": "a7a1d31c39cf4225e31c8dd35d8d3a3f2ca642785f87d38fac0cc0d14785ef4a"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "64c7868b0a8860db9c839cdb67390608641b7298458771fdd597bac207849106"
+      "sha256": "637456ee6a633a3e480de11da3cd97961d78d5026b034d4c04edb711fc542d5e"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,13 +24,13 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "d9005461577597b047cda351c9f89b76c9350563c90f915d7419eca1cc2c35cb"
+      "sha256": "dcbc28807ed06d8fda3c6c5f8837ffbaf111759b7b311c167a3e86ee2a803319"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1651,
+    "sourceCheckCount": 1655,
     "reportReferenceCount": 104,
     "checkedItemCount": 514
   },
@@ -61,7 +61,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 334,
+      "sourceCheckCount": 335,
       "reportEvidence": [
         {
           "reports": [
@@ -487,7 +487,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback without mutating active account data on failed saves or downloads.",
-      "sourceCheckCount": 395,
+      "sourceCheckCount": 398,
       "reportEvidence": [
         {
           "reports": [

@@ -131,7 +131,9 @@ assertIncludes(appSource, "return visibleAccounts.map(({ account, searchMatchTex
 assertIncludes(appSource, "const accountCardSummary = summarizeAccountCardData(accountData, lowStockTarget);", "memoized account card rows");
 assertIncludes(appSource, "const accountSummaryHint = `${accountData.inventory.length} 色，${accountTotalBeads} 个库存", "memoized account card rows");
 assertIncludes(appSource, "const accountMainBaseAccessibilityLabel = isActiveAccount ? `${account.name} 当前账号，重新选择` : `${account.name} 切换账号`;", "memoized account card rows");
-assertIncludes(appSource, "const accountMainAccessibilityLabel = `${accountMainBaseAccessibilityLabel}${isBusy ? '，处理中' : ''}，${accountSummaryHint}`;", "memoized account card rows");
+assertIncludes(appSource, "const accountMainBusyActionText = busy === '整理账号' ? '整理中' : busy === '保存账号' ? '保存中' : '处理中';", "memoized account card rows");
+assertIncludes(appSource, "const accountMainStatusText = isBusy ? accountMainBusyActionText : isActiveAccount ? '当前' : '';", "memoized account card rows");
+assertIncludes(appSource, "const accountMainAccessibilityLabel = `${accountMainBaseAccessibilityLabel}${isBusy ? `，${accountMainBusyActionText}` : ''}，${accountSummaryHint}`;", "memoized account card rows");
 assertIncludes(appSource, "const accountMainBaseAccessibilityHint = isActiveAccount\n        ? `会重新整理 ${account.name} 的账号摘要；该账号包含 ${accountSummaryHint}；不会切换账号或修改库存、图纸，完成或失败都会提示。`\n        : `会切换到 ${account.name}；该账号包含 ${accountSummaryHint}；不会合并或修改任何账号数据，完成或失败都会提示。`;", "memoized account card rows");
 assertIncludes(appSource, "const accountMainAccessibilityHint = busyAccountActionAccessibilityHint(\n        accountMainBaseAccessibilityHint,\n        isActiveAccount ? '重新整理账号摘要' : '切换账号',\n      );", "memoized account card rows");
 assertIncludes(appSource, "const accountMetaText = `${accountData.inventory.length} 色 · ${accountTotalBeads} 个 · ${accountData.patterns.length} 张图纸", "memoized account card rows");

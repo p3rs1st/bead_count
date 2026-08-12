@@ -3791,7 +3791,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存账号", "整理账号", "检查账号", "整理删除", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "创建并切换",
     completionFeedback: "账号已创建",
-    sourceCheckCount: 213,
+    sourceCheckCount: 214,
   },
 ];
 const expectedBusyInteractionReportEvidence = [
@@ -4683,7 +4683,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "busy-runner-contract",
-    sourceCheckCount: 334,
+    sourceCheckCount: 335,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 10,
@@ -4746,7 +4746,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "export-and-pattern-action-feedback",
-    sourceCheckCount: 395,
+    sourceCheckCount: 398,
     reportEvidenceCount: 4,
     reportCount: 8,
     checkedItemCount: 152,

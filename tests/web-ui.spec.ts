@@ -2386,8 +2386,8 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByLabel("正在处理：整理账号")).toBeVisible();
   await expect(page.getByLabel("正在处理：整理账号")).toHaveAttribute("role", "progressbar");
   await expect(page.getByLabel("默认账号 当前账号，重新选择")).toHaveAttribute("aria-disabled", "true");
-  await expect(page.getByLabel("默认账号 当前账号，重新选择")).toHaveAttribute("aria-label", /默认账号 当前账号，重新选择，处理中/);
-  await expect(page.getByLabel("默认账号 当前账号，重新选择")).toContainText("当前");
+  await expect(page.getByLabel("默认账号 当前账号，重新选择")).toHaveAttribute("aria-label", /默认账号 当前账号，重新选择，整理中/);
+  await expect(page.getByLabel("默认账号 当前账号，重新选择")).toContainText("整理中");
   await expect(page.getByRole("textbox", { name: "新账号名称" })).toHaveAttribute("readonly", "");
   await expect(page.getByRole("button", { name: /创建账号并切换/ })).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("button", { name: /创建账号并切换，保存中/ })).toContainText("保存中");
@@ -2562,10 +2562,11 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(operationNotice(page)).toContainText("将切换到 默认账号，切换会清空当前页面草稿但不会合并或修改任何账号库存、图纸数据");
   await expect(operationNotice(page)).toContainText("正在保存账号数据，保存完成前不要重复操作，完成或失败都会提示。");
   await expect(page.getByLabel("默认账号 当前账号，重新选择")).toHaveAttribute("aria-disabled", "true");
-  await expect(page.getByLabel("默认账号 当前账号，重新选择")).toHaveAttribute("aria-label", /默认账号 当前账号，重新选择，处理中/);
-  await expect(page.getByLabel("默认账号 当前账号，重新选择")).toContainText("当前");
+  await expect(page.getByLabel("默认账号 当前账号，重新选择")).toHaveAttribute("aria-label", /默认账号 当前账号，重新选择，保存中/);
+  await expect(page.getByLabel("默认账号 当前账号，重新选择")).toContainText("保存中");
   await expect(page.getByLabel("新账号 切换账号")).toHaveAttribute("aria-disabled", "true");
-  await expect(page.getByLabel("新账号 切换账号")).toHaveAttribute("aria-label", /新账号 切换账号，处理中/);
+  await expect(page.getByLabel("新账号 切换账号")).toHaveAttribute("aria-label", /新账号 切换账号，保存中/);
+  await expect(page.getByLabel("新账号 切换账号")).toContainText("保存中");
   await expect(operationNotice(page)).toContainText("账号已切换");
   await expect(operationNotice(page)).toContainText("默认账号 · 3 色、45 个拼豆、1 张图纸、85 个图纸用量");
   await expect(page.getByLabel("正在处理：保存账号")).toHaveCount(0);
@@ -2860,6 +2861,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(page.getByText("临时账号 · 2 色 · 11 个")).toBeVisible();
   const activeAccountCard = page.getByLabel("临时账号 当前账号，重新选择");
   const activeAccountLowStockFillButton = page.getByLabel("临时账号 从账号卡片填入低库存补货到批量输入");
+  await expect(activeAccountCard).toContainText("当前");
   await expect(activeAccountLowStockFillButton).not.toHaveAttribute("aria-disabled", "true");
   await expect(activeAccountLowStockFillButton).toContainText("补货");
   await accountSearchInput.fill("账号");
@@ -2881,8 +2883,8 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(restoreAccountSearchButton).toHaveAttribute("aria-label", "恢复全部账号搜索，处理中");
   await expect(restoreAccountSearchButton).toContainText("恢复全部");
   await expect(activeAccountCard).toHaveAttribute("aria-disabled", "true");
-  await expect(activeAccountCard).toHaveAttribute("aria-label", /临时账号 当前账号，重新选择，处理中/);
-  await expect(activeAccountCard).toContainText("当前");
+  await expect(activeAccountCard).toHaveAttribute("aria-label", /临时账号 当前账号，重新选择，保存中/);
+  await expect(activeAccountCard).toContainText("保存中");
   await expect(activeAccountLowStockFillButton).toHaveAttribute("aria-disabled", "true");
   await expect(activeAccountLowStockFillButton).toHaveAttribute("aria-label", "临时账号 从账号卡片填入低库存补货到批量输入，处理中");
   await expect(activeAccountLowStockFillButton).toContainText("补货");

@@ -3217,7 +3217,6 @@ function AppContent() {
       const accountSummaryHint = `${accountData.inventory.length} 色，${accountTotalBeads} 个库存，${accountData.patterns.length} 张图纸${accountData.patterns.length ? `，图纸用量 ${accountPatternSummary.beadTotal} 个，可开工 ${accountPatternSummary.ready} 张，需补货 ${accountPatternSummary.shortage} 张，已扣减 ${accountPatternSummary.deducted} 张` : ''}${accountLowStock.count ? `，低库存 ${accountLowStock.count} 色` : ''}`;
       const isActiveAccount = account.id === state.activeAccountId;
       const accountMainBaseAccessibilityLabel = isActiveAccount ? `${account.name} 当前账号，重新选择` : `${account.name} 切换账号`;
-      const accountMainAccessibilityLabel = `${accountMainBaseAccessibilityLabel}${isBusy ? '，处理中' : ''}，${accountSummaryHint}`;
       const accountMainBaseAccessibilityHint = isActiveAccount
         ? `会重新整理 ${account.name} 的账号摘要；该账号包含 ${accountSummaryHint}；不会切换账号或修改库存、图纸，完成或失败都会提示。`
         : `会切换到 ${account.name}；该账号包含 ${accountSummaryHint}；不会合并或修改任何账号数据，完成或失败都会提示。`;
@@ -3234,7 +3233,9 @@ function AppContent() {
         : '';
       const accountLowStockFillText = accountLowStock.replenish > 0 ? '补货' : '无需补货';
       const isAccountMainDisabled = isBusy;
-      const accountMainStatusText = isActiveAccount ? '当前' : '';
+      const accountMainBusyActionText = busy === '整理账号' ? '整理中' : busy === '保存账号' ? '保存中' : '处理中';
+      const accountMainStatusText = isBusy ? accountMainBusyActionText : isActiveAccount ? '当前' : '';
+      const accountMainAccessibilityLabel = `${accountMainBaseAccessibilityLabel}${isBusy ? `，${accountMainBusyActionText}` : ''}，${accountSummaryHint}`;
       const isAccountLowStockFillDisabled = accountLowStock.replenish <= 0 || isBusy;
       const accountLowStockFillAccessibilityLabel = isBusy
         ? `${account.name} 从账号卡片填入低库存补货到批量输入，处理中`
