@@ -314,7 +314,8 @@ assertIncludes(appSource, "const selectedPatternStatusText = selectedPattern", "
 assertIncludes(appSource, "const selectedPatternNoteText = selectedPattern?.recognition.note ?? '';", "precomputed selected pattern detail header copy");
 assertIncludes(appSource, "const selectedPatternShortageFillLabel = `${selectedPatternName} 从明细填入缺口到批量输入`;", "precomputed selected pattern detail header copy");
 assertIncludes(appSource, "const selectedPatternZoomLabel = `${selectedPatternName} 打开全屏`;", "precomputed selected pattern detail header copy");
-assertIncludes(appSource, "const selectedPatternShortageFillAccessibilityLabel = isBusy ? `${selectedPatternShortageFillLabel}，处理中` : selectedPatternShortageFillLabel;", "precomputed selected pattern detail header copy");
+assertIncludes(appSource, "const patternShortageFillBusyActionText = busy === '整理缺口' ? '整理中' : '处理中';", "precomputed selected pattern detail header copy");
+assertIncludes(appSource, "const selectedPatternShortageFillAccessibilityLabel = isBusy ? `${selectedPatternShortageFillLabel}，${patternShortageFillBusyActionText}` : selectedPatternShortageFillLabel;", "precomputed selected pattern detail header copy");
 assertIncludes(appSource, "const selectedPatternZoomAccessibilityLabel = isBusy ? `${selectedPatternZoomLabel}，处理中` : selectedPatternZoomLabel;", "precomputed selected pattern detail header copy");
 assertIncludes(appSource, "const selectedPatternZoomAccessibilityHint = busyPatternCardActionAccessibilityHint('会打开全屏图纸，可双指缩放或拖动查看细节；不会修改图纸或库存。');", "precomputed selected pattern detail header copy");
 assertIncludes(appSource, "{patternDetailUsageText}", "selected pattern detail summary UI");

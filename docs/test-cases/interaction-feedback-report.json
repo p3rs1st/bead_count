@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-12T03:18:12.720Z",
+  "generatedAt": "2026-08-12T04:15:28.806Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "e6c2ea34b749fa9db4c66a8af4733def2203ff3daf65fa1271bedbb345edd60f"
+      "sha256": "4763fa2f43e040a04a8f523b488197f4ac496551d536c655eb9f741b148a9e96"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "25b284d0b5e34fd083095bf30fbade512686491af355717b070bd67a99780019"
+      "sha256": "3965b906321dc9d7151e710ce33383df0ddee3d79cb74cf71496e79a5aa53ef4"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,13 +24,13 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "197c8c3c77718a5585e75516ff6c4000bfa5d5af2c6b2f30a68cbf1b2afee06c"
+      "sha256": "7a0f57808e05c61c98918d528d2d7e372f76b06daa699639065ec14932d45ee2"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1673,
+    "sourceCheckCount": 1682,
     "reportReferenceCount": 104,
     "checkedItemCount": 514
   },
@@ -61,7 +61,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 342,
+      "sourceCheckCount": 346,
       "reportEvidence": [
         {
           "reports": [
@@ -487,7 +487,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback without mutating active account data on failed saves or downloads.",
-      "sourceCheckCount": 400,
+      "sourceCheckCount": 401,
       "reportEvidence": [
         {
           "reports": [
@@ -880,7 +880,7 @@
     {
       "id": "filtered-pattern-shortage-fill",
       "label": "填入当前筛选图纸合并缺口到批量输入",
-      "sourceCheckCount": 17,
+      "sourceCheckCount": 18,
       "reportEvidence": [
         {
           "reports": [
@@ -921,7 +921,7 @@
     {
       "id": "pattern-deduct-entry",
       "label": "图纸扣减入口",
-      "sourceCheckCount": 45,
+      "sourceCheckCount": 46,
       "reportEvidence": [
         {
           "reports": [
@@ -945,7 +945,7 @@
     {
       "id": "pattern-shortage-fill",
       "label": "填入图纸缺口到批量输入",
-      "sourceCheckCount": 13,
+      "sourceCheckCount": 15,
       "reportEvidence": [
         {
           "reports": [

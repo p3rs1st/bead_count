@@ -4391,7 +4391,7 @@ test("busy states disable long-action controls before file selection completes",
   const busyFilteredPatternShortageFillButton = page.getByLabel(/^填入当前筛选图纸合并缺口到批量输入/);
   await expect(busyFilteredPatternShortageFillButton).toHaveAttribute("aria-disabled", "true");
   await expect(busyFilteredPatternShortageFillButton).toHaveAttribute("aria-label", "填入当前筛选图纸合并缺口到批量输入，处理中");
-  await expect(busyFilteredPatternShortageFillButton).toContainText("补齐当前筛选缺口");
+  await expect(busyFilteredPatternShortageFillButton).toContainText("处理中");
   await expect(page.getByRole("button", { name: "显示识别异常图纸" })).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("button", { name: "显示全部图纸" })).toContainText("全部 2");
   await expect(page.getByRole("button", { name: "显示识别异常图纸" })).toContainText("识别异常 0");
@@ -4831,6 +4831,9 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await fillFilteredPatternShortageButton.click();
   await expect(page.getByLabel("正在处理：生成筛选缺口")).toBeVisible();
   await expect(page.getByLabel("正在处理：整理筛选缺口")).toBeVisible();
+  await expect(fillFilteredPatternShortageButton).toHaveAttribute("aria-disabled", "true");
+  await expect(fillFilteredPatternShortageButton).toHaveAttribute("aria-label", "填入当前筛选图纸合并缺口到批量输入，整理中");
+  await expect(fillFilteredPatternShortageButton).toContainText("整理中");
   await expect(operationNotice(page)).toContainText("筛选图纸缺口生成已开始");
   await expect(operationNotice(page)).toContainText("1 张可制作图纸的合并缺口正在整理到批量输入");
   await expect(operationNotice(page)).toContainText("只会生成批量输入草稿，不会修改库存、图纸或账号数据，完成或失败都会提示。");
@@ -4953,6 +4956,10 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.getByLabel("库存不足图纸 从明细填入缺口到批量输入").click();
   await expect(page.getByLabel("正在处理：生成缺口")).toBeVisible();
   await expect(page.getByLabel("正在处理：整理缺口")).toBeVisible();
+  const organizingPatternDetailShortageFillButton = page.getByLabel(/^库存不足图纸 从明细填入缺口到批量输入/);
+  await expect(organizingPatternDetailShortageFillButton).toHaveAttribute("aria-disabled", "true");
+  await expect(organizingPatternDetailShortageFillButton).toHaveAttribute("aria-label", "库存不足图纸 从明细填入缺口到批量输入，整理中");
+  await expect(organizingPatternDetailShortageFillButton).toContainText("整理中");
   await expect(operationNotice(page)).toContainText("图纸缺口生成已开始");
   await expect(operationNotice(page)).toContainText("库存不足图纸 的 1 种缺口正在整理到批量输入");
   await expect(operationNotice(page)).toContainText("只会生成批量输入草稿，不会修改库存、图纸或账号数据，完成或失败都会提示。");
@@ -5060,7 +5067,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   const busyPatternShortageFillButton = page.getByLabel(/^库存不足图纸 从明细填入缺口到批量输入/);
   await expect(busyPatternShortageFillButton).toHaveAttribute("aria-disabled", "true");
   await expect(busyPatternShortageFillButton).toHaveAttribute("aria-label", "库存不足图纸 从明细填入缺口到批量输入，处理中");
-  await expect(busyPatternShortageFillButton).toContainText("补齐该图纸缺口");
+  await expect(busyPatternShortageFillButton).toContainText("处理中");
   const busyPatternZoomButton = page.getByLabel(/^库存不足图纸 打开全屏/);
   await expect(busyPatternZoomButton).toHaveAttribute("aria-disabled", "true");
   await expect(busyPatternZoomButton).toHaveAttribute("aria-label", "库存不足图纸 打开全屏，处理中");
@@ -5252,7 +5259,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   const busyPatternDialogShortageFillButton = page.getByLabel(/^填入图纸缺口到批量输入/);
   await expect(busyPatternDialogShortageFillButton).toHaveAttribute("aria-disabled", "true");
   await expect(busyPatternDialogShortageFillButton).toHaveAttribute("aria-label", "填入图纸缺口到批量输入，处理中");
-  await expect(busyPatternDialogShortageFillButton).toContainText("补齐缺口");
+  await expect(busyPatternDialogShortageFillButton).toContainText("处理中");
   await expect(page.getByRole("button", { name: "确认扣减图纸库存" })).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByText("识别成功 · 按格取色 · 1 色 · 已扣减")).toBeVisible();
   await expect(page.getByLabel("库存不足图纸 已扣影响摘要")).toContainText("已扣 6 个 · M C5 / C H07 扣 6");
