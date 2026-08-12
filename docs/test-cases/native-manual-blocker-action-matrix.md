@@ -1,6 +1,6 @@
 # Native Manual Blocker Action Matrix
 
-Generated: 2026-08-12T23:21:54.208Z
+Generated: 2026-08-12T23:24:57.829Z
 
 This file is generated from `docs/test-cases/completion-audit-report.json` and is not completion evidence.
 
@@ -22,6 +22,97 @@ This file is generated from `docs/test-cases/completion-audit-report.json` and i
   - `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
   - `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
   - `npm run test:completion-audit`
+
+## Native Case Action Index
+
+- native-pattern-generated-grid
+  - Blocking requirements: 多次测试并保证功能正确性; 导入拼豆图纸并自动识别数量; 方便使用：常用流程可快捷完成且状态清晰; 测试所有 UI; 测试所有功能; 测试用例尽可能覆盖
+  - Capture commands:
+    - `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
+  - Canonical notes file: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt`
+  - Readiness: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
+  - Apply: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
+  - Result-entry statuses: stale_app_source_evidence_needs_recapture
+  - Candidate checks: blocked_missing_evidence_files
+  - Case report blockers: stale_app_source_evidence_needs_recapture
+  - Blocked until: native target signal, session preflight, real capture evidence, completed candidate readiness, candidate apply, and zero-blocker completion audit all pass
+- native-pattern-downloaded-webp
+  - Blocking requirements: 多次测试并保证功能正确性; 导入拼豆图纸并自动识别数量; 方便使用：常用流程可快捷完成且状态清晰; 测试所有 UI; 测试所有功能; 测试用例尽可能覆盖
+  - Capture commands:
+    - `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence`
+  - Canonical notes file: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt`
+  - Readiness: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
+  - Apply: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
+  - Result-entry statuses: stale_app_source_evidence_needs_recapture
+  - Candidate checks: blocked_missing_evidence_files
+  - Case report blockers: stale_app_source_evidence_needs_recapture
+  - Blocked until: native target signal, session preflight, real capture evidence, completed candidate readiness, candidate apply, and zero-blocker completion audit all pass
+- native-excel-import
+  - Blocking requirements: 多次测试并保证功能正确性; 方便使用：常用流程可快捷完成且状态清晰; 测试所有 UI; 测试所有功能; 测试用例尽可能覆盖
+  - Capture commands:
+    - `CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence`
+  - Canonical notes file: `docs/test-cases/native-device-evidence/native-excel-import-notes.txt`
+  - Readiness: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
+  - Apply: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
+  - Result-entry statuses: stale_app_source_evidence_needs_recapture
+  - Candidate checks: blocked_missing_evidence_files
+  - Case report blockers: stale_app_source_evidence_needs_recapture
+  - Blocked until: native target signal, session preflight, real capture evidence, completed candidate readiness, candidate apply, and zero-blocker completion audit all pass
+- native-backup-import
+  - Blocking requirements: 多次测试并保证功能正确性; 支持导入导出账号内容; 方便使用：常用流程可快捷完成且状态清晰; 测试所有 UI; 测试所有功能; 测试用例尽可能覆盖
+  - Capture commands:
+    - `CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence`
+  - Canonical notes file: `docs/test-cases/native-device-evidence/native-backup-import-notes.txt`
+  - Readiness: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
+  - Apply: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
+  - Result-entry statuses: stale_app_source_evidence_needs_recapture
+  - Candidate checks: blocked_missing_evidence_files
+  - Case report blockers: stale_app_source_evidence_needs_recapture
+  - Blocked until: native target signal, session preflight, real capture evidence, completed candidate readiness, candidate apply, and zero-blocker completion audit all pass
+- native-export-share-sheets
+  - Blocking requirements: 多次测试并保证功能正确性; 支持导入导出账号内容; 方便使用：常用流程可快捷完成且状态清晰; 测试所有 UI; 测试所有功能; 测试用例尽可能覆盖
+  - Capture commands:
+    - `CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence`
+  - Canonical notes file: `docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt`
+  - Readiness: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
+  - Apply: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
+  - Result-entry statuses: stale_app_source_evidence_needs_recapture
+  - Candidate checks: blocked_missing_evidence_files
+  - Case report blockers: stale_app_source_evidence_needs_recapture
+  - Blocked until: native target signal, session preflight, real capture evidence, completed candidate readiness, candidate apply, and zero-blocker completion audit all pass
+- native-runtime-responsiveness
+  - Blocking requirements: 使用功能按钮时不能无提示卡住，长操作完成时提示; 多次测试并保证功能正确性; 方便使用：常用流程可快捷完成且状态清晰; 测试所有 UI; 测试所有功能; 测试用例尽可能覆盖
+  - Capture commands:
+    - `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence`
+  - Canonical notes file: `docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt`
+  - Readiness: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
+  - Apply: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
+  - Result-entry statuses: stale_app_source_evidence_needs_recapture
+  - Candidate checks: blocked_missing_evidence_files
+  - Case report blockers: stale_app_source_evidence_needs_recapture
+  - Blocked until: native target signal, session preflight, real capture evidence, completed candidate readiness, candidate apply, and zero-blocker completion audit all pass
+- native-zoom-gesture
+  - Blocking requirements: UI 符合现代审美且可读; 多次测试并保证功能正确性; 方便使用：常用流程可快捷完成且状态清晰; 测试所有 UI; 测试所有功能; 测试用例尽可能覆盖
+  - Capture commands:
+    - `CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence`
+  - Canonical notes file: `docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt`
+  - Readiness: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
+  - Apply: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
+  - Result-entry statuses: missing_evidence_files
+  - Candidate checks: blocked_missing_evidence_files
+  - Case report blockers: missing_evidence_files
+  - Blocked until: native target signal, session preflight, real capture evidence, completed candidate readiness, candidate apply, and zero-blocker completion audit all pass
+- human-visual-review
+  - Blocking requirements: UI 符合现代审美且可读; 多次测试并保证功能正确性; 方便使用：常用流程可快捷完成且状态清晰; 测试所有 UI; 测试所有功能; 测试用例尽可能覆盖
+  - Capture commands:
+    - `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence`
+  - Canonical notes file: `docs/test-cases/native-device-evidence/human-visual-review-notes.txt`
+  - Readiness: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
+  - Apply: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
+  - Result-entry statuses: stale_app_source_evidence_needs_recapture
+  - Candidate checks: blocked_missing_evidence_files
+  - Case report blockers: stale_app_source_evidence_needs_recapture
+  - Blocked until: native target signal, session preflight, real capture evidence, completed candidate readiness, candidate apply, and zero-blocker completion audit all pass
 
 ## Blocker Rows
 

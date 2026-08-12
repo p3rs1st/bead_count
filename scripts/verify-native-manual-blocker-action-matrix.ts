@@ -52,6 +52,19 @@ type BlockerActionMatrix = {
   rows: BlockerActionMatrixRow[];
 };
 
+type NativeCaseActionIndexEntry = {
+  caseId: string;
+  blockerRequirements: string[];
+  captureCommands: string[];
+  canonicalNotesFile: string;
+  readinessCommand: string;
+  applyCommand: string;
+  readyForResultEntryStatuses: string[];
+  candidateCheckStatuses: string[];
+  candidateBlockedWhileCaseReports: string[];
+  blockedUntil: string;
+};
+
 type CompletionAuditReport = {
   completionAchieved: boolean;
   blockerCount: number;
@@ -91,11 +104,13 @@ const buildSourceSnapshots = () =>
     file: relativePath,
     sha256: sha256File(relativePath),
   }));
+const uniqueSorted = (values: readonly string[]) => [...new Set(values)].sort((left, right) => left.localeCompare(right));
 const assertUnique = (label: string, values: readonly string[]) => {
   const duplicates = values.filter((value, index) => values.indexOf(value) !== index);
   assert.deepEqual([...new Set(duplicates)], [], `${label} must not contain duplicates`);
 };
 const formatCommandSequence = (commands: readonly string[]) => commands.map((command) => `  - \`${command}\``).join("\n");
+const formatNestedCommandSequence = (commands: readonly string[]) => commands.map((command) => `    - \`${command}\``).join("\n");
 
 const completionAudit = readJson<CompletionAuditReport>(COMPLETION_AUDIT_PATH);
 const matrix = completionAudit.nativeManualBlockerActionMatrix;
@@ -126,6 +141,39 @@ assert.equal(
   "matrix case references must add up from rows",
 );
 
+const nativeCaseActionIndex = uniqueCaseIds.map((caseId): NativeCaseActionIndexEntry => {
+  const rowsForCase = matrix.rows.filter((row) => row.cases.some((manualCase) => manualCase.caseId === caseId));
+  const casesForCase = rowsForCase.flatMap((row) => row.cases.filter((manualCase) => manualCase.caseId === caseId));
+  const canonicalNotesFiles = uniqueSorted(casesForCase.map((manualCase) => manualCase.canonicalNotesFile));
+  const readinessCommands = uniqueSorted(casesForCase.map((manualCase) => manualCase.readinessCommand));
+  const applyCommands = uniqueSorted(casesForCase.map((manualCase) => manualCase.applyCommand));
+  const blockedUntilValues = uniqueSorted(rowsForCase.map((row) => row.blockedUntil));
+
+  assert.equal(canonicalNotesFiles.length, 1, `${caseId} must have exactly one canonical notes file`);
+  assert.equal(readinessCommands.length, 1, `${caseId} must have exactly one readiness command`);
+  assert.equal(applyCommands.length, 1, `${caseId} must have exactly one apply command`);
+  assert.equal(blockedUntilValues.length, 1, `${caseId} must have exactly one blocked-until boundary`);
+
+  return {
+    caseId,
+    blockerRequirements: uniqueSorted(rowsForCase.map((row) => row.requirement)),
+    captureCommands: uniqueSorted(casesForCase.map((manualCase) => manualCase.firstMissingCaptureCommand)),
+    canonicalNotesFile: canonicalNotesFiles[0],
+    readinessCommand: readinessCommands[0],
+    applyCommand: applyCommands[0],
+    readyForResultEntryStatuses: uniqueSorted(casesForCase.map((manualCase) => manualCase.readyForResultEntry)),
+    candidateCheckStatuses: uniqueSorted(casesForCase.map((manualCase) => manualCase.candidateCheckStatus)),
+    candidateBlockedWhileCaseReports: uniqueSorted(casesForCase.map((manualCase) => manualCase.candidateBlockedWhileCaseReports)),
+    blockedUntil: blockedUntilValues[0],
+  };
+});
+assert.equal(nativeCaseActionIndex.length, matrix.uniqueNativeCaseCount, "native case action index must cover every unique native case");
+assert.equal(
+  nativeCaseActionIndex.reduce((total, entry) => total + entry.captureCommands.length, 0),
+  matrix.uniqueCaptureCommandCount,
+  "native case action index capture command count must match the matrix",
+);
+
 for (const row of matrix.rows) {
   assert.equal(row.gateClosed, true, `${row.requirement} must remain gate-closed until real native evidence exists`);
   assert.equal(row.caseCount, row.cases.length, `${row.requirement} case count mismatch`);
@@ -153,6 +201,22 @@ const output = {
   generatedAt: new Date().toISOString(),
   passed: true,
   sourceSnapshots: buildSourceSnapshots(),
+  summary: {
+    completionAchieved: completionAudit.completionAchieved,
+    status: matrix.status,
+    blockerCount: completionAudit.blockerCount,
+    rowCount: matrix.rowCount,
+    caseReferenceCount: matrix.caseReferenceCount,
+    blockedCaseReferenceCount: matrix.blockedCaseReferenceCount,
+    readyCaseReferenceCount: matrix.readyCaseReferenceCount,
+    uniqueNativeCaseCount: matrix.uniqueNativeCaseCount,
+    uniqueCaptureCommandCount: matrix.uniqueCaptureCommandCount,
+    finalizationCommandCount: matrix.finalizationCommandCount,
+    nextRequiredGate: completionAudit.nextRequiredGate.id,
+    nextRequiredCommand: completionAudit.nextRequiredGate.command,
+    finalizationFirstCommand: matrix.finalizationFirstCommand,
+    finalizationLastCommand: matrix.finalizationLastCommand,
+  },
   completionAudit: {
     file: COMPLETION_AUDIT_PATH,
     completionAchieved: completionAudit.completionAchieved,
@@ -160,6 +224,7 @@ const output = {
     nextRequiredGate: completionAudit.nextRequiredGate.id,
   },
   matrix,
+  nativeCaseActionIndex,
   completionBoundary: {
     isCompletionEvidence: false,
     reason:
@@ -186,6 +251,22 @@ const markdown = [
   "## Finalization Commands",
   "",
   formatCommandSequence(matrix.finalizationOrderedCommands),
+  "",
+  "## Native Case Action Index",
+  "",
+  ...nativeCaseActionIndex.flatMap((entry) => [
+    `- ${entry.caseId}`,
+    `  - Blocking requirements: ${entry.blockerRequirements.join("; ")}`,
+    `  - Capture commands:`,
+    formatNestedCommandSequence(entry.captureCommands),
+    `  - Canonical notes file: \`${entry.canonicalNotesFile}\``,
+    `  - Readiness: \`${entry.readinessCommand}\``,
+    `  - Apply: \`${entry.applyCommand}\``,
+    `  - Result-entry statuses: ${entry.readyForResultEntryStatuses.join(", ")}`,
+    `  - Candidate checks: ${entry.candidateCheckStatuses.join(", ")}`,
+    `  - Case report blockers: ${entry.candidateBlockedWhileCaseReports.join(", ")}`,
+    `  - Blocked until: ${entry.blockedUntil}`,
+  ]),
   "",
   "## Blocker Rows",
   "",

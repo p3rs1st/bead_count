@@ -116,6 +116,10 @@ assert(
   readme.includes("docs/test-cases/native-manual-blocker-action-matrix.md"),
   "README must point to the standalone native/manual blocker action matrix guide",
 );
+assert(
+  readme.includes("per-native-case action index") || readme.includes("per-case execution index"),
+  "README must describe the standalone native/manual blocker guide as a per-case execution index",
+);
 assert.equal(
   completionAudit.nativeManualBlockerActionMatrix.rowCount,
   completionAudit.nativeManualBlockerActionMatrix.blockerCount,
