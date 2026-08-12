@@ -9178,14 +9178,20 @@ assert.deepEqual(
     "npm run test:native-unblocker",
     "npm run test:native-host-capability",
     "npm run test:wireless-adb-target",
+    nativeTargetWaitCommand,
+    "npm run test:native-manual-session-script",
+    "npm run native-manual-post-signal-check",
     "npm run native-manual-session",
   ],
   "README entrypoint report command list changed unexpectedly",
 );
 assert(
   readmeEntrypointReport.checkedReferences.includes("docs/test-cases/native-manual-handoff.md") &&
-    readmeEntrypointReport.checkedReferences.includes("docs/test-cases/manual-native-results.json"),
-  "README entrypoint report must keep native/manual handoff and canonical results references visible",
+    readmeEntrypointReport.checkedReferences.includes("docs/test-cases/manual-native-results.json") &&
+    readmeEntrypointReport.checkedReferences.includes(nativeTargetWaitEvidence) &&
+    readmeEntrypointReport.checkedReferences.includes("docs/test-cases/native-manual-device-session.sh") &&
+    readmeEntrypointReport.checkedReferences.includes("docs/test-cases/native-manual-session-preflight-report.json"),
+  "README entrypoint report must keep native/manual handoff, wait evidence, session gate, and canonical results references visible",
 );
 assert.equal(
   readmeEntrypointReport.completionBoundary.isCompletionEvidence,

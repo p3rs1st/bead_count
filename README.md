@@ -41,17 +41,24 @@ npm run test:completion-audit
 Native/manual target gate:
 
 ```bash
-npm run test:native-target-signal
-npm run test:native-unblocker
 npm run test:native-host-capability
 npm run test:wireless-adb-target
+NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait
+npm run test:native-target-signal
+npm run test:native-unblocker
+npm run test:native-target-signal
+npm run test:native-manual-session-script
+npm run native-manual-post-signal-check
 npm run native-manual-session
 ```
 
 After a real device, KVM-capable host, or stable simulator is available, follow:
 
 - `docs/test-cases/native-target-signal.md`
+- `docs/test-cases/native-target-signal-wait-report.json`
 - `docs/test-cases/native-target-gate.md`
+- `docs/test-cases/native-manual-device-session.sh`
+- `docs/test-cases/native-manual-session-preflight-report.json`
 - `docs/test-cases/native-manual-handoff.md`
 - `docs/test-cases/native-manual-runbook.md`
 - `docs/test-cases/native-manual-result-entry-checklist.md`

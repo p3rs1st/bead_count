@@ -42,6 +42,8 @@ const readme = readText(README_PATH);
 const completionAudit = readJson<CompletionAuditReport>(COMPLETION_AUDIT_PATH);
 const packageJson = readJson<PackageJson>("package.json");
 
+const nativeTargetWaitCommand =
+  "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait";
 const requiredCommands = [
   "npm run web",
   "npm run typecheck",
@@ -53,6 +55,9 @@ const requiredCommands = [
   "npm run test:native-unblocker",
   "npm run test:native-host-capability",
   "npm run test:wireless-adb-target",
+  nativeTargetWaitCommand,
+  "npm run test:native-manual-session-script",
+  "npm run native-manual-post-signal-check",
   "npm run native-manual-session",
 ] as const;
 
@@ -63,7 +68,10 @@ const requiredReferences = [
   "docs/test-cases/web-ui-run-report.json",
   "docs/test-cases/manual-native-plan.json",
   "docs/test-cases/native-target-signal.md",
+  "docs/test-cases/native-target-signal-wait-report.json",
   "docs/test-cases/native-target-gate.md",
+  "docs/test-cases/native-manual-device-session.sh",
+  "docs/test-cases/native-manual-session-preflight-report.json",
   "docs/test-cases/native-manual-handoff.md",
   "docs/test-cases/native-manual-runbook.md",
   "docs/test-cases/native-manual-result-entry-checklist.md",
@@ -105,7 +113,7 @@ for (const phrase of requiredPhrases) {
 
 for (const command of requiredCommands) {
   assert(readme.includes(command), `README is missing command: ${command}`);
-  const scriptName = /^npm run ([^\s]+)$/.exec(command)?.[1];
+  const scriptName = /(?:^|\s)npm run ([^\s]+)$/.exec(command)?.[1];
   if (scriptName) {
     assert(packageJson.scripts[scriptName], `README command must exist in package.json scripts: ${command}`);
   }

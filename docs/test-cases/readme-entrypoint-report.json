@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-12T21:46:46.524Z",
+  "generatedAt": "2026-08-12T22:27:11.432Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-readme-entrypoint.ts",
-      "sha256": "9f5b72e2e82c7979af6edd6d00ecd18cac60853b545220c25ad9581fa189318c"
+      "sha256": "86befedc67bce2d1e34c7870786a18da25a26187ecb312196a794f4abd57bf6b"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "README.md",
-      "sha256": "8dc6fa20def722d4ab8441a5b7690dc5c454c33164930d53be65898dd422fb8a"
+      "sha256": "19bdb3df6381fe19d21bcac57efb559a9edfec312372ee14aab640ceb521cda0"
     },
     {
       "file": "package.json",
@@ -37,6 +37,9 @@
     "npm run test:native-unblocker",
     "npm run test:native-host-capability",
     "npm run test:wireless-adb-target",
+    "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
+    "npm run test:native-manual-session-script",
+    "npm run native-manual-post-signal-check",
     "npm run native-manual-session"
   ],
   "checkedReferences": [
@@ -46,7 +49,10 @@
     "docs/test-cases/web-ui-run-report.json",
     "docs/test-cases/manual-native-plan.json",
     "docs/test-cases/native-target-signal.md",
+    "docs/test-cases/native-target-signal-wait-report.json",
     "docs/test-cases/native-target-gate.md",
+    "docs/test-cases/native-manual-device-session.sh",
+    "docs/test-cases/native-manual-session-preflight-report.json",
     "docs/test-cases/native-manual-handoff.md",
     "docs/test-cases/native-manual-runbook.md",
     "docs/test-cases/native-manual-result-entry-checklist.md",
