@@ -4114,10 +4114,7 @@ function AppContent() {
             notifyFileSelectionCanceled('图纸导入');
             return;
           }
-          busyRef.current = '准备图纸';
-          setBusy('准备图纸');
-          await waitForUiPaint();
-          await waitForFileStageDelayForTesting();
+          await setBusyStage('准备图纸', { delay: 'file' });
           const jpegImage = browserFile.mimeType === 'image/jpeg'
             ? { base64: browserFile.base64, dataUri: browserFile.dataUri }
             : await browserImageToJpeg(browserFile.dataUri);
@@ -4136,10 +4133,7 @@ function AppContent() {
             notifyFileSelectionCanceled('图纸导入');
             return;
           }
-          busyRef.current = '准备图纸';
-          setBusy('准备图纸');
-          await waitForUiPaint();
-          await waitForFileStageDelayForTesting();
+          await setBusyStage('准备图纸', { delay: 'file' });
           const asset = firstPickedAsset(result.assets, '图纸导入');
           const { copyPatternImage } = await loadPatternStorageTools();
           const ext = extensionFromFileName(asset.uri, 'jpg');
@@ -4174,10 +4168,7 @@ function AppContent() {
           patterns: [pendingPattern, ...data.patterns],
         }));
         setPatternName('');
-        busyRef.current = '识别图纸';
-        setBusy('识别图纸');
-        await waitForUiPaint();
-        await waitForFileStageDelayForTesting();
+        await setBusyStage('识别图纸', { delay: 'file' });
         notifyPatternRecognitionStarted(patternDisplayName, activeAccountName);
         const { recognizePatternImage, recognizePatternImageBase64 } = await loadRecognitionTools();
         const recognition = recognitionBase64
