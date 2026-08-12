@@ -25960,6 +25960,7 @@ const nativeManualCommandCoverageAuditCases: NativeManualCommandCoverageAuditCas
       mirrorsResultEntryChecklist: true,
     };
   });
+const nativeManualConnectedDeviceSequence = nativeManualBlockerSummary.recommendedSession.recommendedConnectedDeviceSequence;
 const nativeManualCommandCoverageSummary = {
   caseCount: nativeManualCommandCoverageAuditCases.length,
   preparationCommandCount: nativeManualExecutionQueueReport.preparationCommands.length,
@@ -25971,6 +25972,9 @@ const nativeManualCommandCoverageSummary = {
   readinessCommandCount: uniqueStrings(nativeManualCommandCoverageAuditCases.map((item) => item.readinessCommand)).length,
   applyCommandCount: uniqueStrings(nativeManualCommandCoverageAuditCases.map((item) => item.applyCommand)).length,
   finalizationCommandCount: nativeManualExecutionQueueReport.finalizationCommands.length,
+  connectedDeviceSequenceCommandCount: nativeManualConnectedDeviceSequence.length,
+  connectedDeviceSequenceFirstCommand: nativeManualConnectedDeviceSequence[0],
+  connectedDeviceSequenceLastCommand: nativeManualConnectedDeviceSequence[nativeManualConnectedDeviceSequence.length - 1],
   totalCommandReferenceCount:
     nativeManualExecutionQueueReport.preparationCommands.length +
     nativeManualExecutionQueueReport.allCaptureCommands.length +
@@ -26040,6 +26044,9 @@ assert.deepEqual(
     readinessCommandCount: 1,
     applyCommandCount: 1,
     finalizationCommandCount: nativeManualExecutionQueueReport.finalizationCommands.length,
+    connectedDeviceSequenceCommandCount: nativeManualBlockerSummary.recommendedSession.recommendedConnectedDeviceSequence.length,
+    connectedDeviceSequenceFirstCommand: nativeTargetWaitCommand,
+    connectedDeviceSequenceLastCommand: "npm run test:completion-audit",
     totalCommandReferenceCount:
       nativeManualExecutionQueueReport.preparationCommands.length +
       nativeManualExecutionQueueReport.totals.captureCommandCount +
@@ -26048,6 +26055,23 @@ assert.deepEqual(
     commandMatrixComplete: true,
   },
   "native manual command coverage summary must add up to execution queue and result-entry commands",
+);
+assert.equal(
+  nativeManualCommandCoverageSummary.connectedDeviceSequenceCommandCount,
+  nativeManualBlockerSummary.recommendedSession.recommendedConnectedDeviceSequence.length,
+  "native manual command coverage summary must count the connected-device sequence",
+);
+assert.equal(
+  nativeManualCommandCoverageSummary.connectedDeviceSequenceFirstCommand,
+  nativeManualBlockerSummary.recommendedSession.recommendedConnectedDeviceSequence[0],
+  "native manual command coverage summary first connected-device command must mirror handoff",
+);
+assert.equal(
+  nativeManualCommandCoverageSummary.connectedDeviceSequenceLastCommand,
+  nativeManualBlockerSummary.recommendedSession.recommendedConnectedDeviceSequence[
+    nativeManualBlockerSummary.recommendedSession.recommendedConnectedDeviceSequence.length - 1
+  ],
+  "native manual command coverage summary last connected-device command must mirror handoff",
 );
 for (const command of [
   ...nativeManualCommandCoverageAudit.preparationCommands,
@@ -32919,6 +32943,9 @@ const completionAuditMarkdown = [
   `  - Not-ready capture commands: ${nativeManualCommandCoverageSummary.notReadyCaptureCommandCount}`,
   `  - Candidate init/readiness/apply commands: ${nativeManualCommandCoverageSummary.initializationCommandCount}/${nativeManualCommandCoverageSummary.readinessCommandCount}/${nativeManualCommandCoverageSummary.applyCommandCount}`,
   `  - Finalization commands: ${nativeManualCommandCoverageSummary.finalizationCommandCount}`,
+  `  - Connected-device sequence commands: ${nativeManualCommandCoverageSummary.connectedDeviceSequenceCommandCount}`,
+  `  - Connected-device first command: \`${nativeManualCommandCoverageSummary.connectedDeviceSequenceFirstCommand}\``,
+  `  - Connected-device last command: \`${nativeManualCommandCoverageSummary.connectedDeviceSequenceLastCommand}\``,
   `  - Total command references: ${nativeManualCommandCoverageSummary.totalCommandReferenceCount}`,
   `  - Command matrix complete: ${nativeManualCommandCoverageSummary.commandMatrixComplete}`,
   "- Command coverage rows:",
@@ -34108,6 +34135,15 @@ assert(
     ) &&
     completionAuditMarkdown.includes(
       `  - Finalization commands: ${nativeManualCommandCoverageSummary.finalizationCommandCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Connected-device sequence commands: ${nativeManualCommandCoverageSummary.connectedDeviceSequenceCommandCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Connected-device first command: \`${nativeManualCommandCoverageSummary.connectedDeviceSequenceFirstCommand}\``,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Connected-device last command: \`${nativeManualCommandCoverageSummary.connectedDeviceSequenceLastCommand}\``,
     ) &&
     completionAuditMarkdown.includes(
       `  - Total command references: ${nativeManualCommandCoverageSummary.totalCommandReferenceCount}`,
