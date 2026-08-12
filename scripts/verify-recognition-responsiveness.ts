@@ -108,7 +108,7 @@ const checks: ResponsivenessCheck[] = [
     id: "app-recognition-phase-feedback",
     requirement: "The app exposes a visible recognition phase while async image recognition is running.",
     snippets: [
-      "busyRef.current = '识别图纸';\n      setBusy('识别图纸');",
+      "await setBusyStage('识别图纸', { delay: 'file' });",
       "recognitionStatus: 'recognizing'",
       "note: '图纸已加入管理，正在识别色号用量。'",
       "notify(`${patternDisplayName} 识别成功`, `识别方式：${recognitionMethod} · 识别到 ${recognition.beads.length} 种颜色、${recognizedBeadTotal} 个图纸用量。`);",

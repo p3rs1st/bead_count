@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-12T07:20:22.217Z",
+  "generatedAt": "2026-08-12T08:29:15.805Z",
   "sourceSnapshots": [
     {
       "file": "scripts/prepare-native-app-launch.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
-      "sha256": "a7eaa18d0eb66fb5328bb768d9c9b537bf0a4f4ea4ac516bb17c3f2e712532a1"
+      "sha256": "828bd4d383cc2180a2f789450514dab5917e838725f223efc7b3e0c884b836f4"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
@@ -55,7 +55,7 @@
     },
     "currentAppSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "ff77e44694f3ea826b56796e63dc8612bf6d919e2409cd903cad204ee710dc61",
+      "value": "d633bf375aca04691605b638e36f20eb1467c2b05517359b234e3498934cfbaf",
       "files": [
         "App.tsx",
         "app.json",
@@ -95,6 +95,6 @@
   "assessment": {
     "launchReady": false,
     "result": "apk_stale_for_native_app_launch",
-    "reason": "APK at /tmp/bead_count_prebuild_1786338261/android/app/build/outputs/apk/release/app-release.apk was built from app source fingerprint 3d978eb15ef25d95574b4810c92884171282090b34dcd7749352b7af5c9ec75f, but the current workspace fingerprint is ff77e44694f3ea826b56796e63dc8612bf6d919e2409cd903cad204ee710dc61. Rebuild the native APK from current sources before adb install or provide a separately verified APK_PATH."
+    "reason": "APK at /tmp/bead_count_prebuild_1786338261/android/app/build/outputs/apk/release/app-release.apk was built from app source fingerprint 3d978eb15ef25d95574b4810c92884171282090b34dcd7749352b7af5c9ec75f, but the current workspace fingerprint is d633bf375aca04691605b638e36f20eb1467c2b05517359b234e3498934cfbaf. Rebuild the native APK from current sources before adb install or provide a separately verified APK_PATH."
   }
 }

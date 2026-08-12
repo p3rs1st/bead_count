@@ -174,7 +174,7 @@ const checks = [
       /parseBackupZipBase64[\s\S]*?await waitForFileTaskYield\(\)[\s\S]*?JSZip\.loadAsync/.test(filesSource) &&
       /sanitizeImportedDataWithRowYield[\s\S]*?importedInventory\.length[\s\S]*?index % fileTaskRowYieldInterval === 0[\s\S]*?importedPatterns\.length[\s\S]*?sanitizePattern/.test(filesSource) &&
       /sanitizeImportedDataResponsive[\s\S]*?return sanitizeImportedDataWithRowYield\(imported\)/.test(filesSource) &&
-      /onImportBackup[\s\S]*?busyRef\.current = '整理备份'[\s\S]*?sanitizeImportedDataResponsive\(manifest\.data\)/.test(appSource) &&
+      /onImportBackup[\s\S]*?await setBusyStage\('整理备份', \{ delay: 'file' \}\)[\s\S]*?sanitizeImportedDataResponsive\(manifest\.data\)/.test(appSource) &&
       /const waitForInventoryTaskYield = \(\) => new Promise<void>\(\(resolve\) => setTimeout\(resolve, 0\)\)/.test(inventorySource) &&
       /applyDeltasResponsive[\s\S]*?sanitizeInventoryResponsive\(inventory\)[\s\S]*?deltas\.length[\s\S]*?await waitForInventoryTaskYield\(\)/.test(inventorySource) &&
       /buildPatternDeductDeltasResponsive[\s\S]*?sortPatternBeadsByMard\(pattern\.beads\)[\s\S]*?await waitForInventoryTaskYield\(\)/.test(inventorySource) &&
@@ -190,7 +190,7 @@ const checks = [
       /summarizeAccountDataResponsive[\s\S]*?await totalInventoryBeadsResponsive\(data\.inventory\)[\s\S]*?await totalPatternsBeadsResponsive\(data\.patterns\)/.test(appSource) &&
       /mergeBackupImportPatternsResponsive[\s\S]*?backupImportMergeYieldInterval[\s\S]*?mergedPatternTotal[\s\S]*?await waitForBackupImportMergeYield\(\)/.test(appSource) &&
       /onExportBackup[\s\S]*?await buildBackupZip\(activeAccount, activeData[\s\S]*?await summarizeAccountDataResponsive\(activeData\)[\s\S]*?notify\('导出完整数据备份完成'/.test(appSource) &&
-      /onExportPattern[\s\S]*?await exportPatternExcel\(pattern, async \(label\) =>[\s\S]*?const patternTotal = await totalPatternsBeadsResponsive\(\[pattern\]\)[\s\S]*?notify\('导出图纸 Excel 完成'/.test(appSource) &&
+      /onExportPattern[\s\S]*?await exportPatternExcel\(pattern, \(label\) => setBusyStage\(label, \{ delay: 'file' \}\)\)[\s\S]*?const patternTotal = await totalPatternsBeadsResponsive\(\[pattern\]\)[\s\S]*?notify\('导出图纸 Excel 完成'/.test(appSource) &&
       /switchAccount[\s\S]*?await runBusy\('整理账号'[\s\S]*?await summarizeAccountDataResponsive\(currentData\)[\s\S]*?await runBusy\('保存账号'[\s\S]*?await summarizeAccountDataResponsive\(targetData\)/.test(appSource) &&
       /onImportBackup[\s\S]*?await buildImportedInventoryDeltasResponsive\(imported\.inventory\)[\s\S]*?await mergeBackupImportPatternsResponsive\(restoredPatterns, currentData\.patterns\)[\s\S]*?await totalInventoryBeadsResponsive\(mergedInventory\)/.test(appSource) &&
       /const waitForPatternListTaskYield = \(\) => new Promise<void>\(\(resolve\) => setTimeout\(resolve, 0\)\)/.test(appSource) &&
