@@ -3874,6 +3874,7 @@ test("failed pattern recognition can recover through re-recognition", async ({ p
 
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-file-stage-delay-ms", "450"));
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-busy-stage-delay-ms", "450"));
+  await page.evaluate(() => window.localStorage.setItem("bead-count/test-save-delay-ms", "450"));
   await patternActionButton(page, "待恢复失败图纸", "重新识别").click();
   await expect(page.getByLabel("正在处理：识别图纸")).toBeVisible();
   await expect(page.getByLabel("待恢复失败图纸 正在识别色号用量")).toBeVisible();
@@ -3912,6 +3913,7 @@ test("failed pattern recognition can recover through re-recognition", async ({ p
   await page.getByLabel("关闭图纸明细").click();
   await page.evaluate(() => window.localStorage.removeItem("bead-count/test-file-stage-delay-ms"));
   await page.evaluate(() => window.localStorage.removeItem("bead-count/test-busy-stage-delay-ms"));
+  await page.evaluate(() => window.localStorage.removeItem("bead-count/test-save-delay-ms"));
 
   await page.screenshot({
     path: path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-failed-pattern-rerun.png`),
