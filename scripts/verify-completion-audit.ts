@@ -3748,7 +3748,7 @@ const expectedBusyProtectedActionEvidence = [
   {
     id: "inventory-mutating-actions",
     action: "single and batch inventory edits",
-    busyLabels: ["保存库存", "整理色卡", "整理补货", "生成查询补货", "整理查询补货", "生成查询缺口", "整理查询缺口", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
+    busyLabels: ["保存库存", "整理色卡", "生成补库存", "整理补货", "生成查询补货", "整理查询补货", "生成查询缺口", "整理查询缺口", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "批量应用",
     completionFeedback: "库存已更新",
     sourceCheckCount: 242,
@@ -3780,7 +3780,7 @@ const expectedBusyProtectedActionEvidence = [
   {
     id: "pattern-mutating-actions",
     action: "pattern deduct, rollback, and delete",
-    busyLabels: ["准备明细", "准备扣减", "保存图纸", "整理缺口", "整理筛选缺口", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
+    busyLabels: ["准备明细", "准备扣减", "保存图纸", "生成缺口", "整理缺口", "生成筛选缺口", "整理筛选缺口", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "accessibilityLabel={patternDeleteAccessibilityLabel}",
     completionFeedback: "图纸已删除",
     sourceCheckCount: 381,

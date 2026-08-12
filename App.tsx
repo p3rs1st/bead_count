@@ -2148,7 +2148,7 @@ function AppContent() {
   const lowStockReplenishText = activeInventorySummary.lowStockReplenishText;
   const hiddenLowStockText = activeInventorySummary.hiddenLowStockText;
   const lowStockEmptyText = activeInventorySummary.lowStockEmptyText;
-  const lowStockBatchFillBusyActionText = busy === '整理补货' ? '整理中' : '处理中';
+  const lowStockBatchFillBusyActionText = busy === '生成补库存' ? '生成中' : busy === '整理补货' ? '整理中' : '处理中';
   const lowStockReplenishmentActionText = isBusy ? lowStockBatchFillBusyActionText : hasLowStockReplenishment ? `补到 ${lowStockTarget} 个` : '无需补货';
   const lowStockReplenishmentAccessibilityLabel = isBusy
     ? `填入低库存补货到批量输入，${lowStockBatchFillBusyActionText}`
@@ -2975,7 +2975,7 @@ function AppContent() {
   ].filter(Boolean).join('，');
   const selectedPatternShortageFillLabel = `${selectedPatternName} 从明细填入缺口到批量输入`;
   const selectedPatternZoomLabel = `${selectedPatternName} 打开全屏`;
-  const patternShortageFillBusyActionText = busy === '整理缺口' ? '整理中' : '处理中';
+  const patternShortageFillBusyActionText = busy === '生成缺口' ? '生成中' : busy === '整理缺口' ? '整理中' : '处理中';
   const selectedPatternShortageFillAccessibilityLabel = isBusy ? `${selectedPatternShortageFillLabel}，${patternShortageFillBusyActionText}` : selectedPatternShortageFillLabel;
   const selectedPatternShortageFillAccessibilityHint = selectedPatternDetail?.shortageCount
     ? `会把 ${selectedPatternDetail.shortageCount} 色图纸缺口填入批量输入，共缺 ${selectedPatternDetail.missingTotal} 个；仅更新批量输入，库存数量未改变；批量应用后当前账号库存 ${selectedPatternDetail.afterRefillTotal} 个。`
@@ -3076,7 +3076,7 @@ function AppContent() {
   const patternNameClearAccessibilityHint = hasPatternNameInput ? busyClearAccessibilityHint(inputClearAccessibilityHint, '图纸名称输入') : '当前没有可清空的图纸名称输入。';
   const patternSearchClearAccessibilityHint = hasPatternSearch ? busyClearAccessibilityHint(inputClearAccessibilityHint, '图纸搜索输入') : '当前没有可清空的图纸搜索输入。';
   const isFilteredPatternShortageFillDisabled = !filteredPatternCombinedShortage.colorCount || isBusy;
-  const filteredPatternShortageFillBusyActionText = busy === '整理筛选缺口' ? '整理中' : '处理中';
+  const filteredPatternShortageFillBusyActionText = busy === '生成筛选缺口' ? '生成中' : busy === '整理筛选缺口' ? '整理中' : '处理中';
   const filteredPatternShortageFillText = isBusy
     ? filteredPatternShortageFillBusyActionText
     : filteredPatternCombinedShortage.colorCount
@@ -3616,8 +3616,8 @@ function AppContent() {
   const isQueryPatternDemandFillDisabled = !queryColor || !queryPatternDemand?.combinedMissing || isBusy;
   const isQueryClearDisabled = !hasQueryInput || isBusy;
   const queryEditActionText = queryColor ? '编辑' : '待查询';
-  const queryReplenishBusyActionText = busy === '整理查询补货' ? '整理中' : '处理中';
-  const queryPatternDemandFillBusyActionText = busy === '整理查询缺口' ? '整理中' : '处理中';
+  const queryReplenishBusyActionText = busy === '生成查询补货' ? '生成中' : busy === '整理查询补货' ? '整理中' : '处理中';
+  const queryPatternDemandFillBusyActionText = busy === '生成查询缺口' ? '生成中' : busy === '整理查询缺口' ? '整理中' : '处理中';
   const queryReplenishFillText = !queryColor ? '待查询' : queryReplenishAmount <= 0 ? '无需补货' : isBusy ? queryReplenishBusyActionText : '补齐';
   const queryPatternDemandFillText = !queryColor ? '待查询' : !queryPatternDemand?.combinedMissing ? '无需补图纸' : isBusy ? queryPatternDemandFillBusyActionText : '补图纸';
   const queryEditAccessibilityLabel = queryColor ? isBusy ? '编辑查询颜色，处理中' : '编辑查询颜色' : '编辑查询颜色，待查询';

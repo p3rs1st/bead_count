@@ -2036,6 +2036,8 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-busy-stage-delay-ms", "450"));
   await fillLowStockToBatchButton.click();
   await expect(page.getByLabel("正在处理：生成补库存")).toBeVisible();
+  await expect(fillLowStockToBatchButton).toHaveAttribute("aria-label", "填入低库存补货到批量输入，生成中");
+  await expect(fillLowStockToBatchButton).toContainText("生成中");
   await expect(page.getByLabel("正在处理：整理补货")).toBeVisible();
   await expect(fillLowStockToBatchButton).toHaveAttribute("aria-label", "填入低库存补货到批量输入，整理中");
   await expect(fillLowStockToBatchButton).toContainText("整理中");
@@ -2081,6 +2083,9 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-busy-stage-delay-ms", "450"));
   await page.getByLabel("补齐查询颜色").click();
   await expect(page.getByLabel("正在处理：生成查询补货")).toBeVisible();
+  const generatingQueryReplenishButton = page.getByLabel(/^补齐查询颜色/);
+  await expect(generatingQueryReplenishButton).toHaveAttribute("aria-label", "补齐查询颜色，生成中");
+  await expect(generatingQueryReplenishButton).toContainText("生成中");
   await expect(page.getByLabel("正在处理：整理查询补货")).toBeVisible();
   const organizingQueryReplenishButton = page.getByLabel(/^补齐查询颜色/);
   await expect(organizingQueryReplenishButton).toHaveAttribute("aria-label", "补齐查询颜色，整理中");
@@ -2629,6 +2634,9 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-busy-stage-delay-ms", "450"));
   await page.getByLabel("填入查询颜色图纸缺口到批量输入").click();
   await expect(page.getByLabel("正在处理：生成查询缺口")).toBeVisible();
+  const generatingQueryPatternDemandButton = page.getByLabel(/^填入查询颜色图纸缺口到批量输入/);
+  await expect(generatingQueryPatternDemandButton).toHaveAttribute("aria-label", "填入查询颜色图纸缺口到批量输入，生成中");
+  await expect(generatingQueryPatternDemandButton).toContainText("生成中");
   await expect(page.getByLabel("正在处理：整理查询缺口")).toBeVisible();
   const organizingQueryPatternDemandButton = page.getByLabel(/^填入查询颜色图纸缺口到批量输入/);
   await expect(organizingQueryPatternDemandButton).toHaveAttribute("aria-label", "填入查询颜色图纸缺口到批量输入，整理中");
@@ -4856,6 +4864,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-busy-stage-delay-ms", "450"));
   await fillFilteredPatternShortageButton.click();
   await expect(page.getByLabel("正在处理：生成筛选缺口")).toBeVisible();
+  await expect(fillFilteredPatternShortageButton).toHaveAttribute("aria-label", "填入当前筛选图纸合并缺口到批量输入，生成中");
+  await expect(fillFilteredPatternShortageButton).toContainText("生成中");
   await expect(page.getByLabel("正在处理：整理筛选缺口")).toBeVisible();
   await expect(fillFilteredPatternShortageButton).toHaveAttribute("aria-disabled", "true");
   await expect(fillFilteredPatternShortageButton).toHaveAttribute("aria-label", "填入当前筛选图纸合并缺口到批量输入，整理中");
@@ -4981,6 +4991,10 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-busy-stage-delay-ms", "450"));
   await page.getByLabel("库存不足图纸 从明细填入缺口到批量输入").click();
   await expect(page.getByLabel("正在处理：生成缺口")).toBeVisible();
+  const generatingPatternDetailShortageFillButton = page.getByLabel(/^库存不足图纸 从明细填入缺口到批量输入/);
+  await expect(generatingPatternDetailShortageFillButton).toHaveAttribute("aria-disabled", "true");
+  await expect(generatingPatternDetailShortageFillButton).toHaveAttribute("aria-label", "库存不足图纸 从明细填入缺口到批量输入，生成中");
+  await expect(generatingPatternDetailShortageFillButton).toContainText("生成中");
   await expect(page.getByLabel("正在处理：整理缺口")).toBeVisible();
   const organizingPatternDetailShortageFillButton = page.getByLabel(/^库存不足图纸 从明细填入缺口到批量输入/);
   await expect(organizingPatternDetailShortageFillButton).toHaveAttribute("aria-disabled", "true");

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-12T06:17:43.623Z",
+  "generatedAt": "2026-08-12T06:51:09.279Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "dd211d2951b28c433b5d221e8cd068cfd38522ac48379ed0eff68ae7879c75f7"
+      "sha256": "816f4487ebbfebafb1944f793e5a38549913a994bca1ddd67e3d19739122db06"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "75adb5012bb9f60fb2b447e58e3e131dfafb39daa5678a64496fb7a166e24e7e"
+      "sha256": "fb9bb8b723cb658a239d5b1f6dbbbc89458cb2c85e1d7bd748ea3d139acc8f13"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "a710cb6cfad68ce076b929302c9f274dc96e294d9d6c3ecc2e69c256cd42b2ce"
+      "sha256": "635df00374f626fab62d0eb0357290f3d36915488bc69487e1f7cea071d0bba4"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -63,7 +63,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 36573,
+      "bytes": 36976,
       "width": 1280,
       "height": 900
     },
@@ -79,7 +79,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 33070,
+      "bytes": 33777,
       "width": 1280,
       "height": 900
     },
@@ -95,7 +95,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-rerun.png",
       "project": "desktop",
       "view": "pattern-rerun",
-      "bytes": 38157,
+      "bytes": 37869,
       "width": 1280,
       "height": 900
     },
@@ -103,7 +103,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 123194,
+      "bytes": 126925,
       "width": 1280,
       "height": 900
     },
@@ -143,7 +143,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 84564,
+      "bytes": 84359,
       "width": 1081,
       "height": 1999
     },
@@ -159,7 +159,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions.png",
       "project": "mobile",
       "view": "pattern-actions",
-      "bytes": 71548,
+      "bytes": 73441,
       "width": 1081,
       "height": 1999
     },
@@ -175,7 +175,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-rerun.png",
       "project": "mobile",
       "view": "pattern-rerun",
-      "bytes": 76695,
+      "bytes": 79793,
       "width": 1081,
       "height": 1999
     },
@@ -183,7 +183,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 449928,
+      "bytes": 452642,
       "width": 1081,
       "height": 1999
     },
@@ -1148,6 +1148,7 @@
         "busyLabels": [
           "保存库存",
           "整理色卡",
+          "生成补库存",
           "整理补货",
           "生成查询补货",
           "整理查询补货",
@@ -1210,7 +1211,9 @@
           "准备明细",
           "准备扣减",
           "保存图纸",
+          "生成缺口",
           "整理缺口",
+          "生成筛选缺口",
           "整理筛选缺口",
           "选择 Excel",
           "选择备份",
