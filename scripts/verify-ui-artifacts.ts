@@ -2004,6 +2004,7 @@ const busyProtectedActionCoverage = [
       "const requestDeletePattern = (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
       "onPress={() => requestDeletePattern(pattern)}",
       "const rerunPatternRecognition = async (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
+      "await runBusy('识别图纸', async () =>",
       "onPress={() => rerunPatternRecognition(pattern)}",
       "notify(`${pattern.name} 重新识别成功`",
       "if (isActionBlockedByBusy()) {\n      return;\n    }\n    if (!canDeductPattern(pattern))",

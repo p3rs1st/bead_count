@@ -4485,6 +4485,7 @@ function AppContent() {
       notify('无法重新识别图纸', '该图纸没有可用图片，请重新导入图片。', 'error');
       return;
     }
+    const patternImageUri = pattern.imageUri;
     if (pattern.status === 'deducted') {
       notify('无法重新识别图纸', '该图纸已经扣减过，请先回退库存后再重新识别。', 'error');
       return;
@@ -4494,56 +4495,52 @@ function AppContent() {
       notify('无法重新识别图纸', '当前没有可用账号，请先创建或切换账号。', 'error');
       return;
     }
-    let markedRecognizing = false;
-    try {
-      busyRef.current = '识别图纸';
-      setBusy('识别图纸');
-      await waitForUiPaint();
-      const currentAccountData = stateRef.current?.dataByAccount[accountId] ?? emptyAccountData();
-      const recognizingPatterns = await replacePatternByIdResponsive(currentAccountData.patterns, pattern.id, (item) => ({
-        ...item,
-        recognitionStatus: 'recognizing',
-        recognition: {
-          ...item.recognition,
-          confidence: 'low',
-          note: '正在重新识别色号用量，原结果会在失败时保留。',
-        },
-      }));
-      replaceAccountPatternsLocally(accountId, recognizingPatterns);
-      markedRecognizing = true;
-      await waitForUiPaint();
-      notifyPatternRecognitionStarted(pattern.name, activeAccountName, true);
-      await waitForFileStageDelayForTesting();
-      const recognition = await recognizeStoredPatternImage(pattern.imageUri);
-      const recognitionMethod = recognitionMethodLabel(recognition.method);
-      const recognizedBeadTotal = totalPatternBeadRows(recognition.beads);
-      await setBusyStage('保存识别结果');
-      const latestAccountData = stateRef.current?.dataByAccount[accountId] ?? emptyAccountData();
-      const successPatterns = await replacePatternByIdResponsive(latestAccountData.patterns, pattern.id, (item) => ({
-        ...item,
-        beads: recognition.beads,
-        recognitionStatus: 'success',
-        recognition: {
-          method: recognition.method,
-          confidence: recognition.confidence,
-          note: `${item.name} 重新识别成功。${recognition.note}`,
-        },
-      }));
-      await replaceAccountPatternsAndSave(accountId, successPatterns);
-      notify(`${pattern.name} 重新识别成功`, `识别方式：${recognitionMethod} · 识别到 ${recognition.beads.length} 种颜色、${recognizedBeadTotal} 个图纸用量。`);
-    } catch (error) {
-      const message = error instanceof Error ? error.message : String(error);
-      setPatternError(message);
-      notify('图纸重新识别失败', `${message}。已保留「${pattern.name}」原有识别结果和库存数量，可检查图片后再次点重识别。`, 'error');
-      if (markedRecognizing) {
+    await runBusy('识别图纸', async () => {
+      let markedRecognizing = false;
+      try {
         const currentAccountData = stateRef.current?.dataByAccount[accountId] ?? emptyAccountData();
-        const restoredPatterns = await replacePatternByIdResponsive(currentAccountData.patterns, pattern.id, () => pattern);
-        replaceAccountPatternsLocally(accountId, restoredPatterns);
+        const recognizingPatterns = await replacePatternByIdResponsive(currentAccountData.patterns, pattern.id, (item) => ({
+          ...item,
+          recognitionStatus: 'recognizing',
+          recognition: {
+            ...item.recognition,
+            confidence: 'low',
+            note: '正在重新识别色号用量，原结果会在失败时保留。',
+          },
+        }));
+        replaceAccountPatternsLocally(accountId, recognizingPatterns);
+        markedRecognizing = true;
+        await waitForUiPaint();
+        notifyPatternRecognitionStarted(pattern.name, activeAccountName, true);
+        await waitForFileStageDelayForTesting();
+        const recognition = await recognizeStoredPatternImage(patternImageUri);
+        const recognitionMethod = recognitionMethodLabel(recognition.method);
+        const recognizedBeadTotal = totalPatternBeadRows(recognition.beads);
+        await setBusyStage('保存识别结果');
+        const latestAccountData = stateRef.current?.dataByAccount[accountId] ?? emptyAccountData();
+        const successPatterns = await replacePatternByIdResponsive(latestAccountData.patterns, pattern.id, (item) => ({
+          ...item,
+          beads: recognition.beads,
+          recognitionStatus: 'success',
+          recognition: {
+            method: recognition.method,
+            confidence: recognition.confidence,
+            note: `${item.name} 重新识别成功。${recognition.note}`,
+          },
+        }));
+        await replaceAccountPatternsAndSave(accountId, successPatterns);
+        notify(`${pattern.name} 重新识别成功`, `识别方式：${recognitionMethod} · 识别到 ${recognition.beads.length} 种颜色、${recognizedBeadTotal} 个图纸用量。`);
+      } catch (error) {
+        const message = error instanceof Error ? error.message : String(error);
+        setPatternError(message);
+        notify('图纸重新识别失败', `${message}。已保留「${pattern.name}」原有识别结果和库存数量，可检查图片后再次点重识别。`, 'error');
+        if (markedRecognizing) {
+          const currentAccountData = stateRef.current?.dataByAccount[accountId] ?? emptyAccountData();
+          const restoredPatterns = await replacePatternByIdResponsive(currentAccountData.patterns, pattern.id, () => pattern);
+          replaceAccountPatternsLocally(accountId, restoredPatterns);
+        }
       }
-    } finally {
-      busyRef.current = '';
-      setBusy('');
-    }
+    });
   };
 
   const openSelectedPattern = async (pattern: Pattern) => {

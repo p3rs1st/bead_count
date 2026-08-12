@@ -515,7 +515,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
     onPressSnippet: "onPress={() => rerunPatternRecognition(pattern)}",
     handlerSnippets: [
       "const rerunPatternRecognition = async (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
-      "busyRef.current = '识别图纸';\n      setBusy('识别图纸');",
+      "await runBusy('识别图纸', async () =>",
       "const recognizingPatterns = await replacePatternByIdResponsive(currentAccountData.patterns, pattern.id",
       "replaceAccountPatternsLocally(accountId, recognizingPatterns);",
       "const successPatterns = await replacePatternByIdResponsive(latestAccountData.patterns, pattern.id",
