@@ -3727,7 +3727,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["选择 Excel", "解析 Excel", "保存库存"],
     disabledControl: "从 Excel 导入增删记录",
     completionFeedback: "Excel 已导入",
-    sourceCheckCount: 52,
+    sourceCheckCount: 53,
   },
   {
     id: "pattern-import",
@@ -3735,7 +3735,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["选择图纸", "准备图纸", "识别图纸", "保存识别结果"],
     disabledControl: "选择图片并识别",
     completionFeedback: "识别成功",
-    sourceCheckCount: 42,
+    sourceCheckCount: 40,
   },
   {
     id: "inventory-export",
@@ -3751,7 +3751,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存库存", "生成色卡", "整理色卡", "生成补库存", "整理补货", "生成查询补货", "整理查询补货", "生成查询缺口", "整理查询缺口", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "批量应用",
     completionFeedback: "库存已更新",
-    sourceCheckCount: 242,
+    sourceCheckCount: 241,
   },
   {
     id: "backup-export",
@@ -3759,7 +3759,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["导出数据", "打包备份", "准备备份文件", "保存备份", "分享备份"],
     disabledControl: "导出完整数据备份",
     completionFeedback: "导出完整数据备份完成",
-    sourceCheckCount: 35,
+    sourceCheckCount: 34,
   },
   {
     id: "backup-import",
@@ -3783,7 +3783,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["准备明细", "准备扣减", "保存图纸", "生成缺口", "整理缺口", "生成筛选缺口", "整理筛选缺口", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "accessibilityLabel={patternDeleteAccessibilityLabel}",
     completionFeedback: "图纸已删除",
-    sourceCheckCount: 381,
+    sourceCheckCount: 378,
   },
   {
     id: "account-mutating-actions",
@@ -4024,7 +4024,7 @@ const expectedFileTaskResponsivenessEvidence = [
     id: "backup-restore",
     operation: "backup import sanitizes rows and restores pattern images sequentially with UI yields",
     sourceFile: "App.tsx",
-    sourceCheckCount: 17,
+    sourceCheckCount: 16,
   },
   {
     id: "backup-sanitize",
@@ -4683,7 +4683,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "busy-runner-contract",
-    sourceCheckCount: 354,
+    sourceCheckCount: 356,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 10,
@@ -4725,7 +4725,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "excel-import-feedback",
-    sourceCheckCount: 23,
+    sourceCheckCount: 24,
     reportEvidenceCount: 2,
     reportCount: 4,
     checkedItemCount: 12,
@@ -4739,7 +4739,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "account-backup-feedback",
-    sourceCheckCount: 68,
+    sourceCheckCount: 67,
     reportEvidenceCount: 3,
     reportCount: 6,
     checkedItemCount: 36,
@@ -4799,7 +4799,7 @@ const expectedLongActionEntryPointEvidence = [
     reportCount: 2,
     checkedItemCount: 3,
   },
-  { id: "excel-import", label: "导入 Excel 库存增删记录", sourceCheckCount: 14, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 4 },
+  { id: "excel-import", label: "导入 Excel 库存增删记录", sourceCheckCount: 15, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 4 },
   { id: "pattern-import", label: "选择图纸图片并识别", sourceCheckCount: 14, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 5 },
   {
     id: "filtered-pattern-shortage-fill",
@@ -4819,7 +4819,7 @@ const expectedLongActionEntryPointEvidence = [
   { id: "pattern-delete-confirm", label: "确认删除图纸", sourceCheckCount: 14, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 6 },
   { id: "inventory-export", label: "导出当前账号库存 Excel", sourceCheckCount: 16, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 5 },
   { id: "backup-export", label: "导出当前账号完整数据备份", sourceCheckCount: 17, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 5 },
-  { id: "backup-import", label: "导入完整数据备份到当前账号", sourceCheckCount: 18, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 5 },
+  { id: "backup-import", label: "导入完整数据备份到当前账号", sourceCheckCount: 19, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 5 },
   { id: "account-create", label: "创建账号并切换", sourceCheckCount: 17, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 3 },
   { id: "account-switch", label: "切换账号", sourceCheckCount: 10, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 7 },
   { id: "account-rename-save", label: "保存重命名账号", sourceCheckCount: 17, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 6 },
