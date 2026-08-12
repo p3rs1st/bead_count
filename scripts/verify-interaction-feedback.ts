@@ -461,8 +461,8 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "notify('图纸扣减已取消', `${patternName} 保持未扣减，图纸和库存未改变。`, 'info');",
       "const deductPattern = async (pattern: Pattern, force: boolean) => {\n    if (isActionBlockedByBusy())",
       "await runBusy('保存图纸', async () =>",
-      "busyRef.current = '计算扣减';\n      setBusy('计算扣减');",
-      "busyRef.current = '保存图纸';\n      setBusy('保存图纸');",
+      "await setBusyStage('计算扣减');",
+      "await setBusyStage('保存图纸');",
     ],
     reportEvidence: [
       {
@@ -595,8 +595,8 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "const rollbackPattern = async (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
       "notify('图纸回退已取消', `${patternName} 保持已扣减，图纸和库存未改变。`, 'info');",
       "await runBusy('保存图纸', async () =>",
-      "busyRef.current = '计算回退';\n      setBusy('计算回退');",
-      "busyRef.current = '保存图纸';\n      setBusy('保存图纸');",
+      "await setBusyStage('计算回退');",
+      "await setBusyStage('保存图纸');",
       "onPress={() => rollbackPatternTarget && rollbackPattern(rollbackPatternTarget)}",
     ],
     reportEvidence: [
@@ -676,8 +676,8 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
     handlerSnippets: [
       "const confirmDeletePattern = async (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
       "await runBusy('保存图纸', async () =>",
-      "busyRef.current = '计算删除';\n      setBusy('计算删除');",
-      "busyRef.current = '保存图纸';\n      setBusy('保存图纸');",
+      "await setBusyStage('计算删除');",
+      "await setBusyStage('保存图纸');",
       "const patternDeleteBusyActionText = busy === '计算删除' ? '计算中' : '保存中';",
       "const patternDeleteConfirmActionText = isBusy ? patternDeleteBusyActionText : '删除';",
       "const patternDeleteConfirmAccessibilityLabel = isBusy ? `确认删除图纸，${patternDeleteBusyActionText}` : '确认删除图纸';",
