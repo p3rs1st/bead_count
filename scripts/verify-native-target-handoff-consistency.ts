@@ -140,6 +140,7 @@ const HANDOFF_REPORT_PATH = "docs/test-cases/native-manual-handoff-report.json";
 const HANDOFF_MARKDOWN_PATH = "docs/test-cases/native-manual-handoff.md";
 const COMPLETION_AUDIT_REPORT_PATH = "docs/test-cases/completion-audit-report.json";
 const COMPLETION_AUDIT_SUMMARY_PATH = "docs/test-cases/completion-audit-summary.md";
+const VERIFICATION_DOC_PATH = "docs/verification.md";
 const NATIVE_TARGET_WAIT_COMMAND =
   "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait";
 const NATIVE_TARGET_WAIT_EVIDENCE = "docs/test-cases/native-target-signal-wait-report.json";
@@ -150,6 +151,7 @@ const sourceSnapshotPaths = [
   TARGET_SIGNAL_MARKDOWN_PATH,
   HANDOFF_REPORT_PATH,
   HANDOFF_MARKDOWN_PATH,
+  VERIFICATION_DOC_PATH,
 ] as const;
 
 const repoPath = (relativePath: string) => path.join(process.cwd(), relativePath);
@@ -179,6 +181,7 @@ const handoffReport = readJson<NativeManualHandoffReport>(HANDOFF_REPORT_PATH);
 const handoffMarkdown = readText(HANDOFF_MARKDOWN_PATH);
 const completionAuditReport = readJson<CompletionAuditReport>(COMPLETION_AUDIT_REPORT_PATH);
 const completionAuditSummary = readText(COMPLETION_AUDIT_SUMMARY_PATH);
+const verificationDoc = readText(VERIFICATION_DOC_PATH);
 const canonicalRerunGate = targetSignalReport.rerunGate;
 const targetUnblockCommands = commandsFromSteps(targetSignalReport.unblockSequence);
 const handoffUnblockCommands = commandsFromSteps(handoffReport.connectTarget.unblockSequence);
@@ -310,6 +313,22 @@ assertIncludesAll("completion audit summary", completionAuditSummary, [
 ]);
 assertIncludesAll("completion audit summary post-signal commands", completionAuditSummary, commonPostSignalEntryCommands);
 assertIncludesAll("completion audit summary acceptable signals", completionAuditSummary, canonicalRerunGate.acceptableNewSignals);
+assertIncludesAll("verification doc native target handoff", verificationDoc, [
+  "npm run test:native-host-capability",
+  "npm run test:wireless-adb-target",
+  "npm run native-target-wait",
+  "npm run test:native-target-wait",
+  "npm run test:native-target-signal",
+  "npm run test:native-manual-session-script",
+  "npm run native-manual-session",
+  "npm run native-manual-post-signal-check",
+  "npm run test:native-manual-session-preflight",
+  "npm run test:native-manual-session-preflight-negative",
+  "docs/test-cases/native-target-signal-report.json",
+  "docs/test-cases/native-target-signal-wait-report.json",
+  "does not install or launch the app",
+  "does not replace native picker, share-sheet, gesture, responsiveness, or visual-review evidence",
+]);
 
 const consistencyChecks = {
   rerunGateMatches: true,
@@ -318,6 +337,7 @@ const consistencyChecks = {
   postSignalEntrySequenceMatches: true,
   handoffSequenceIncludesCapture: true,
   candidateFinalizationGuarded: true,
+  verificationDocMirrorsHandoff: true,
   markdownMirrorsJson: true,
   completionBoundaryBlocked: true,
   nextCaptureStillRequiresRecapture: true,

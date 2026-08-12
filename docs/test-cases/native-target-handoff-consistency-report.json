@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-12T22:13:16.328Z",
+  "generatedAt": "2026-08-12T22:22:49.556Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-target-handoff-consistency.ts",
-      "sha256": "953606cd579c9bd1eced4f2a47b91345916a77f9fbaf70c133c901d95485ad04"
+      "sha256": "ca356f1dc8ed4ab155751e3905e51a9a4ea205b2265181c5389436426882f016"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -19,11 +19,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "3a1e465b5afeb4c7a278afa855f54fad1b22a62727be374b2c7511cb8d6ce889"
+      "sha256": "554990e08c029d9d8efc0b9cc6d19c15ba49352971597fa73575cb886275bda3"
     },
     {
       "file": "docs/test-cases/native-manual-handoff.md",
-      "sha256": "95ecf793ab358e431306891a66a3f01e6bf27d83aab06a28574ef2621849f1f5"
+      "sha256": "28ab287a1d08a0c33ebb8ebfce70cd8fca7590083730cdb99b59ab744e5c8be1"
+    },
+    {
+      "file": "docs/verification.md",
+      "sha256": "45003f93fd535f955991aed83e565223ae2afe63fe546a33ef55bd34319413e8"
     }
   ],
   "passed": true,
@@ -35,6 +39,7 @@
     "postSignalEntrySequenceMatches": true,
     "handoffSequenceIncludesCapture": true,
     "candidateFinalizationGuarded": true,
+    "verificationDocMirrorsHandoff": true,
     "markdownMirrorsJson": true,
     "completionBoundaryBlocked": true,
     "nextCaptureStillRequiresRecapture": true

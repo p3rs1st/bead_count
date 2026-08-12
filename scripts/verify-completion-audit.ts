@@ -12179,6 +12179,7 @@ assertSourceSnapshotsCurrent(
     "docs/test-cases/native-target-signal.md",
     "docs/test-cases/native-manual-handoff-report.json",
     "docs/test-cases/native-manual-handoff.md",
+    "docs/verification.md",
   ],
 );
 assert.equal(nativeTargetHandoffConsistencyReport.passed, true, "native target handoff consistency report must pass");
