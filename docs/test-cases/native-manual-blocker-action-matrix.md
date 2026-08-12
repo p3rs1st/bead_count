@@ -1,6 +1,6 @@
 # Native Manual Blocker Action Matrix
 
-Generated: 2026-08-12T23:34:07.462Z
+Generated: 2026-08-12T23:50:46.523Z
 
 This file is generated from `docs/test-cases/completion-audit-report.json` and is not completion evidence.
 
@@ -46,6 +46,10 @@ This file is generated from `docs/test-cases/completion-audit-report.json` and i
 - Instruction: Present native/manual files with stale App source fingerprints cannot be used as completion evidence. Recapture these cases on a connected target and keep the generated provenance plus canonical notes on the current fingerprint.
 - Completion evidence: false
 - Boundary: The recapture plan groups commands for future connected-device execution only. Completion still requires real capture artifacts, completed notes, readiness, apply, and a zero-blocker completion audit.
+- Cross-report consistency checks: 3
+  - docs/test-cases/native-manual-next-actions-report.json: stale-source shortcut and shortcut-excluded guidance match this matrix
+  - docs/test-cases/native-manual-handoff-report.json: stale-source shortcut and shortcut-excluded guidance match this matrix
+  - docs/test-cases/native-manual-session-script-report.json: stale-source shortcut and shortcut-excluded guidance match this matrix
 
 ## Native Case Action Index
 

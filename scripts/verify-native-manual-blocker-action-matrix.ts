@@ -142,14 +142,31 @@ type CompletionAuditReport = {
   };
 };
 
+type RecaptureGuidanceReport = {
+  recommendedSession?: {
+    staleSourceOnlyCapture?: StaleSourceOnlyCapture;
+    shortcutExcludedCapture?: ShortcutExcludedCapture;
+  };
+  script?: {
+    staleSourceOnlyCapture?: StaleSourceOnlyCapture;
+    shortcutExcludedCapture?: ShortcutExcludedCapture;
+  };
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const COMPLETION_AUDIT_PATH = "docs/test-cases/completion-audit-report.json";
+const NEXT_ACTIONS_REPORT_PATH = "docs/test-cases/native-manual-next-actions-report.json";
+const HANDOFF_REPORT_PATH = "docs/test-cases/native-manual-handoff-report.json";
+const SESSION_SCRIPT_REPORT_PATH = "docs/test-cases/native-manual-session-script-report.json";
 const OUTPUT_JSON_PATH = path.join(ARTIFACT_DIR, "native-manual-blocker-action-matrix.json");
 const OUTPUT_MARKDOWN_PATH = path.join(ARTIFACT_DIR, "native-manual-blocker-action-matrix.md");
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-blocker-action-matrix.ts",
   "scripts/stableGeneratedReport.ts",
   COMPLETION_AUDIT_PATH,
+  NEXT_ACTIONS_REPORT_PATH,
+  HANDOFF_REPORT_PATH,
+  SESSION_SCRIPT_REPORT_PATH,
 ] as const;
 
 const repoPath = (relativePath: string) => path.join(process.cwd(), relativePath);
@@ -170,6 +187,9 @@ const formatCommandSequence = (commands: readonly string[]) => commands.map((com
 const formatNestedCommandSequence = (commands: readonly string[]) => commands.map((command) => `    - \`${command}\``).join("\n");
 
 const completionAudit = readJson<CompletionAuditReport>(COMPLETION_AUDIT_PATH);
+const nextActionsReport = readJson<RecaptureGuidanceReport>(NEXT_ACTIONS_REPORT_PATH);
+const handoffReport = readJson<RecaptureGuidanceReport>(HANDOFF_REPORT_PATH);
+const sessionScriptReport = readJson<RecaptureGuidanceReport>(SESSION_SCRIPT_REPORT_PATH);
 const matrix = completionAudit.nativeManualBlockerActionMatrix;
 const finalizationSummary = completionAudit.nativeManualFinalizationSequenceAudit.commandSequenceSummary;
 const blockerSummary = completionAudit.nativeManualBlockerSummary;
@@ -287,6 +307,40 @@ for (const excludedCase of recapturePlan.shortcutExcluded.cases) {
   assert(excludedCase.canonicalNotesFile.endsWith(`${excludedCase.caseId}-notes.txt`));
 }
 
+const recaptureConsistencyChecks = [
+  {
+    file: NEXT_ACTIONS_REPORT_PATH,
+    staleSourceOnlyCapture: nextActionsReport.recommendedSession?.staleSourceOnlyCapture,
+    shortcutExcludedCapture: nextActionsReport.recommendedSession?.shortcutExcludedCapture,
+  },
+  {
+    file: HANDOFF_REPORT_PATH,
+    staleSourceOnlyCapture: handoffReport.recommendedSession?.staleSourceOnlyCapture,
+    shortcutExcludedCapture: handoffReport.recommendedSession?.shortcutExcludedCapture,
+  },
+  {
+    file: SESSION_SCRIPT_REPORT_PATH,
+    staleSourceOnlyCapture: sessionScriptReport.script?.staleSourceOnlyCapture,
+    shortcutExcludedCapture: sessionScriptReport.script?.shortcutExcludedCapture,
+  },
+].map((check) => {
+  assert.deepEqual(
+    check.staleSourceOnlyCapture,
+    recapturePlan.staleSourceOnly,
+    `${check.file} stale-source-only recapture guidance must match standalone action matrix`,
+  );
+  assert.deepEqual(
+    check.shortcutExcludedCapture,
+    recapturePlan.shortcutExcluded,
+    `${check.file} shortcut-excluded recapture guidance must match standalone action matrix`,
+  );
+  return {
+    file: check.file,
+    staleSourceOnlyCaptureMatches: true,
+    shortcutExcludedCaptureMatches: true,
+  };
+});
+
 for (const row of matrix.rows) {
   assert.equal(row.gateClosed, true, `${row.requirement} must remain gate-closed until real native evidence exists`);
   assert.equal(row.caseCount, row.cases.length, `${row.requirement} case count mismatch`);
@@ -339,6 +393,10 @@ const output = {
   matrix,
   nativeCaseActionIndex,
   recapturePlan,
+  recaptureConsistency: {
+    checkedReportCount: recaptureConsistencyChecks.length,
+    reports: recaptureConsistencyChecks,
+  },
   completionBoundary: {
     isCompletionEvidence: false,
     reason:
@@ -391,6 +449,11 @@ const markdown = [
   `- Instruction: ${recapturePlan.instruction}`,
   `- Completion evidence: ${recapturePlan.completionBoundary.isCompletionEvidence}`,
   `- Boundary: ${recapturePlan.completionBoundary.reason}`,
+  `- Cross-report consistency checks: ${recaptureConsistencyChecks.length}`,
+  ...recaptureConsistencyChecks.map(
+    (check) =>
+      `  - ${check.file}: stale-source shortcut and shortcut-excluded guidance match this matrix`,
+  ),
   "",
   "## Native Case Action Index",
   "",

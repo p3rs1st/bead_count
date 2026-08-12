@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-12T23:34:07.462Z",
+  "generatedAt": "2026-08-12T23:50:46.523Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-blocker-action-matrix.ts",
-      "sha256": "d41d02694c76065cb415b490c468f61605cf9e86d5ffca541fe6881e89664688"
+      "sha256": "0a7c448adc77f0216f969df8518e52f2fc6ee09551db3850aae826f3efcab91a"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,19 @@
     },
     {
       "file": "docs/test-cases/completion-audit-report.json",
-      "sha256": "085f03466b04e3d8ee62755dee88ed218670666d1534649a74b96d13a75ebca1"
+      "sha256": "1333510496a8efe44b5a88d265b33e78b9e560a88db3fb7f725ebc1066513843"
+    },
+    {
+      "file": "docs/test-cases/native-manual-next-actions-report.json",
+      "sha256": "b796dc9a87429dc30628c48184043ff44b470d82475a51115b73b42c72bf0a4e"
+    },
+    {
+      "file": "docs/test-cases/native-manual-handoff-report.json",
+      "sha256": "800167156b439337ac8050de41cdd2fb99859d84c24b88b3e5b573bb0dcc906a"
+    },
+    {
+      "file": "docs/test-cases/native-manual-session-script-report.json",
+      "sha256": "6118cbc737a99ba531eb14257fa5ba5749a421bd71b754bc2f841856d25eea4d"
     }
   ],
   "summary": {
@@ -1431,6 +1443,26 @@
       "isCompletionEvidence": false,
       "reason": "The recapture plan groups commands for future connected-device execution only. Completion still requires real capture artifacts, completed notes, readiness, apply, and a zero-blocker completion audit."
     }
+  },
+  "recaptureConsistency": {
+    "checkedReportCount": 3,
+    "reports": [
+      {
+        "file": "docs/test-cases/native-manual-next-actions-report.json",
+        "staleSourceOnlyCaptureMatches": true,
+        "shortcutExcludedCaptureMatches": true
+      },
+      {
+        "file": "docs/test-cases/native-manual-handoff-report.json",
+        "staleSourceOnlyCaptureMatches": true,
+        "shortcutExcludedCaptureMatches": true
+      },
+      {
+        "file": "docs/test-cases/native-manual-session-script-report.json",
+        "staleSourceOnlyCaptureMatches": true,
+        "shortcutExcludedCaptureMatches": true
+      }
+    ]
   },
   "completionBoundary": {
     "isCompletionEvidence": false,
