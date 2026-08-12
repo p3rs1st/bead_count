@@ -4102,150 +4102,147 @@ function AppContent() {
     setPatternError('');
     let importedPatternId = '';
     let importedPatternAccountId = '';
-    try {
-      busyRef.current = '选择图纸';
-      setBusy('选择图纸');
-      notifyPatternImageSelectionStarted(activeAccountName);
-      await waitForUiPaint();
-      let imageUri = '';
-      let assetFileName = '';
-      let recognitionBase64 = '';
-      let recognitionImageUri = '';
-      if (isWeb) {
-        const browserFile = await pickBrowserFileAsBase64('image/*');
-        if (!browserFile) {
-          notifyFileSelectionCanceled('图纸导入');
+    await runBusy('选择图纸', async () => {
+      try {
+        notifyPatternImageSelectionStarted(activeAccountName);
+        await waitForUiPaint();
+        let imageUri = '';
+        let assetFileName = '';
+        let recognitionBase64 = '';
+        let recognitionImageUri = '';
+        if (isWeb) {
+          const browserFile = await pickBrowserFileAsBase64('image/*');
+          if (!browserFile) {
+            notifyFileSelectionCanceled('图纸导入');
+            return;
+          }
+          busyRef.current = '准备图纸';
+          setBusy('准备图纸');
+          await waitForUiPaint();
+          await waitForFileStageDelayForTesting();
+          const jpegImage = browserFile.mimeType === 'image/jpeg'
+            ? { base64: browserFile.base64, dataUri: browserFile.dataUri }
+            : await browserImageToJpeg(browserFile.dataUri);
+          imageUri = jpegImage.dataUri;
+          assetFileName = browserFile.fileName;
+          recognitionBase64 = jpegImage.base64;
+        } else {
+          const ImagePicker = await loadImagePicker();
+          const result = await ImagePicker.launchImageLibraryAsync({
+            mediaTypes: 'images',
+            allowsEditing: false,
+            base64: true,
+            quality: 1,
+          });
+          if (result.canceled) {
+            notifyFileSelectionCanceled('图纸导入');
+            return;
+          }
+          busyRef.current = '准备图纸';
+          setBusy('准备图纸');
+          await waitForUiPaint();
+          await waitForFileStageDelayForTesting();
+          const asset = firstPickedAsset(result.assets, '图纸导入');
+          const { copyPatternImage } = await loadPatternStorageTools();
+          const ext = extensionFromFileName(asset.uri, 'jpg');
+          imageUri = await copyPatternImage(asset.uri, ext);
+          recognitionImageUri = imageUri;
+          assetFileName = asset.fileName ?? '';
+        }
+        const accountId = state?.activeAccountId;
+        if (!accountId) {
+          notify('无法导入图纸', '当前没有可用账号，请先创建或切换账号。', 'error');
           return;
         }
-        busyRef.current = '准备图纸';
-        setBusy('准备图纸');
-        await waitForUiPaint();
-        await waitForFileStageDelayForTesting();
-        const jpegImage = browserFile.mimeType === 'image/jpeg'
-          ? { base64: browserFile.base64, dataUri: browserFile.dataUri }
-          : await browserImageToJpeg(browserFile.dataUri);
-        imageUri = jpegImage.dataUri;
-        assetFileName = browserFile.fileName;
-        recognitionBase64 = jpegImage.base64;
-      } else {
-        const ImagePicker = await loadImagePicker();
-        const result = await ImagePicker.launchImageLibraryAsync({
-          mediaTypes: 'images',
-          allowsEditing: false,
-          base64: true,
-          quality: 1,
-        });
-        if (result.canceled) {
-          notifyFileSelectionCanceled('图纸导入');
-          return;
-        }
-        busyRef.current = '准备图纸';
-        setBusy('准备图纸');
-        await waitForUiPaint();
-        await waitForFileStageDelayForTesting();
-        const asset = firstPickedAsset(result.assets, '图纸导入');
-        const { copyPatternImage } = await loadPatternStorageTools();
-        const ext = extensionFromFileName(asset.uri, 'jpg');
-        imageUri = await copyPatternImage(asset.uri, ext);
-        recognitionImageUri = imageUri;
-        assetFileName = asset.fileName ?? '';
-      }
-      const accountId = state?.activeAccountId;
-      if (!accountId) {
-        notify('无法导入图纸', '当前没有可用账号，请先创建或切换账号。', 'error');
-        return;
-      }
-      importedPatternAccountId = accountId;
-      const patternId = createEntityId('pattern');
-      importedPatternId = patternId;
-      const patternDisplayName = trimmedPatternName || assetFileName || `图纸 ${activeData.patterns.length + 1}`;
-      const pendingPattern: Pattern = {
-        id: patternId,
-        name: patternDisplayName,
-        imageUri,
-        importedAt: new Date().toISOString(),
-        beads: [],
-        status: 'available',
-        recognitionStatus: 'recognizing',
-        recognition: {
-          confidence: 'low',
-          note: '图纸已加入管理，正在识别色号用量。',
-        },
-      };
-      await updateActiveData((data) => ({
-        ...data,
-        patterns: [pendingPattern, ...data.patterns],
-      }));
-      setPatternName('');
-      busyRef.current = '识别图纸';
-      setBusy('识别图纸');
-      await waitForUiPaint();
-      notifyPatternRecognitionStarted(patternDisplayName, activeAccountName);
-      await waitForFileStageDelayForTesting();
-      const { recognizePatternImage, recognizePatternImageBase64 } = await loadRecognitionTools();
-      const recognition = recognitionBase64
-        ? await recognizePatternImageBase64(recognitionBase64)
-        : await recognizePatternImage(recognitionImageUri || imageUri);
-      const recognitionMethod = recognitionMethodLabel(recognition.method);
-      const recognizedBeadTotal = totalPatternBeadRows(recognition.beads);
-      await setBusyStage('保存识别结果');
-      const currentAccountData = stateRef.current?.dataByAccount[accountId] ?? emptyAccountData();
-      const nextPatterns = await replacePatternByIdResponsive(currentAccountData.patterns, patternId, (item) => ({
-        ...item,
-        beads: recognition.beads,
-        recognitionStatus: 'success',
-        recognition: {
-          method: recognition.method,
-          confidence: recognition.confidence,
-          note: `${item.name} 识别成功。${recognition.note}`,
-        },
-      }));
-      await updateState((current) => {
-        const accountData = current.dataByAccount[accountId] ?? emptyAccountData();
-        return {
-          ...current,
-          dataByAccount: {
-            ...current.dataByAccount,
-            [accountId]: {
-              ...accountData,
-              patterns: nextPatterns,
-            },
+        importedPatternAccountId = accountId;
+        const patternId = createEntityId('pattern');
+        importedPatternId = patternId;
+        const patternDisplayName = trimmedPatternName || assetFileName || `图纸 ${activeData.patterns.length + 1}`;
+        const pendingPattern: Pattern = {
+          id: patternId,
+          name: patternDisplayName,
+          imageUri,
+          importedAt: new Date().toISOString(),
+          beads: [],
+          status: 'available',
+          recognitionStatus: 'recognizing',
+          recognition: {
+            confidence: 'low',
+            note: '图纸已加入管理，正在识别色号用量。',
           },
         };
-      });
-      notify(`${patternDisplayName} 识别成功`, `识别方式：${recognitionMethod} · 识别到 ${recognition.beads.length} 种颜色、${recognizedBeadTotal} 个图纸用量。`);
-    } catch (error) {
-      const message = error instanceof Error ? error.message : String(error);
-      setPatternError(message);
-      notify('图纸识别失败', message, 'error');
-      if (importedPatternId && importedPatternAccountId) {
-        const currentData = stateRef.current?.dataByAccount[importedPatternAccountId] ?? emptyAccountData();
-        const nextPatterns = await replacePatternByIdResponsive(currentData.patterns, importedPatternId, (item) => ({
+        await updateActiveData((data) => ({
+          ...data,
+          patterns: [pendingPattern, ...data.patterns],
+        }));
+        setPatternName('');
+        busyRef.current = '识别图纸';
+        setBusy('识别图纸');
+        await waitForUiPaint();
+        await waitForFileStageDelayForTesting();
+        notifyPatternRecognitionStarted(patternDisplayName, activeAccountName);
+        const { recognizePatternImage, recognizePatternImageBase64 } = await loadRecognitionTools();
+        const recognition = recognitionBase64
+          ? await recognizePatternImageBase64(recognitionBase64)
+          : await recognizePatternImage(recognitionImageUri || imageUri);
+        const recognitionMethod = recognitionMethodLabel(recognition.method);
+        const recognizedBeadTotal = totalPatternBeadRows(recognition.beads);
+        await setBusyStage('保存识别结果');
+        const currentAccountData = stateRef.current?.dataByAccount[accountId] ?? emptyAccountData();
+        const nextPatterns = await replacePatternByIdResponsive(currentAccountData.patterns, patternId, (item) => ({
           ...item,
-          recognitionStatus: 'failed',
+          beads: recognition.beads,
+          recognitionStatus: 'success',
           recognition: {
-            ...item.recognition,
-            note: `${item.name} 识别失败。${message}`,
+            method: recognition.method,
+            confidence: recognition.confidence,
+            note: `${item.name} 识别成功。${recognition.note}`,
           },
         }));
         await updateState((current) => {
-          const accountData = current.dataByAccount[importedPatternAccountId] ?? emptyAccountData();
+          const accountData = current.dataByAccount[accountId] ?? emptyAccountData();
           return {
             ...current,
             dataByAccount: {
               ...current.dataByAccount,
-              [importedPatternAccountId]: {
+              [accountId]: {
                 ...accountData,
                 patterns: nextPatterns,
               },
             },
           };
         });
+        notify(`${patternDisplayName} 识别成功`, `识别方式：${recognitionMethod} · 识别到 ${recognition.beads.length} 种颜色、${recognizedBeadTotal} 个图纸用量。`);
+      } catch (error) {
+        const message = error instanceof Error ? error.message : String(error);
+        setPatternError(message);
+        notify('图纸识别失败', message, 'error');
+        if (importedPatternId && importedPatternAccountId) {
+          const currentData = stateRef.current?.dataByAccount[importedPatternAccountId] ?? emptyAccountData();
+          const nextPatterns = await replacePatternByIdResponsive(currentData.patterns, importedPatternId, (item) => ({
+            ...item,
+            recognitionStatus: 'failed',
+            recognition: {
+              ...item.recognition,
+              note: `${item.name} 识别失败。${message}`,
+            },
+          }));
+          await updateState((current) => {
+            const accountData = current.dataByAccount[importedPatternAccountId] ?? emptyAccountData();
+            return {
+              ...current,
+              dataByAccount: {
+                ...current.dataByAccount,
+                [importedPatternAccountId]: {
+                  ...accountData,
+                  patterns: nextPatterns,
+                },
+              },
+            };
+          });
+        }
       }
-    } finally {
-      busyRef.current = '';
-      setBusy('');
-    }
+    });
   };
   const updatePatternNameInput = (value: string) => {
     clearErrorNoticeOnInputChange();

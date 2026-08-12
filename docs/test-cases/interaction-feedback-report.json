@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-12T07:57:00.865Z",
+  "generatedAt": "2026-08-12T08:03:19.309Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "96c38dce01a0abe2742b4b51b84889bdbf205322e7bd01c0c952079035a31c47"
+      "sha256": "eb1769798dca1354ca368bc14a696a2b2a7f44f724e6dd8b27ee33127627406a"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "4aa9aa57c2cfefa037f6e51ba8f482d5fb959d8889c3d31ababa172561d21193"
+      "sha256": "a9ec5eb970caeceae7b19a475d14eb8dda5172fdae67502d0b36aeb10e129335"
     },
     {
       "file": "src/lib/files.ts",
@@ -30,7 +30,7 @@
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1707,
+    "sourceCheckCount": 1713,
     "reportReferenceCount": 104,
     "checkedItemCount": 514
   },
@@ -61,7 +61,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 354,
+      "sourceCheckCount": 356,
       "reportEvidence": [
         {
           "reports": [
@@ -343,7 +343,7 @@
     {
       "id": "pattern-import-feedback",
       "requirement": "Pattern import exposes selection, preparation, recognition, and save-result busy phases with success or failure notices without mutating active account data on failures.",
-      "sourceCheckCount": 63,
+      "sourceCheckCount": 65,
       "reportEvidence": [
         {
           "reports": [
@@ -850,7 +850,7 @@
     {
       "id": "pattern-import",
       "label": "选择图纸图片并识别",
-      "sourceCheckCount": 14,
+      "sourceCheckCount": 16,
       "reportEvidence": [
         {
           "reports": [
