@@ -5310,8 +5310,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByText("图纸账号 · 完成或失败都会提示结果，期间请留在当前页面。")).toBeVisible();
   const busyPatternExportButton = page.getByLabel(/^库存充足图纸 导出/);
   await expect(busyPatternExportButton).toHaveAttribute("aria-disabled", "true");
-  await expect(busyPatternExportButton).toHaveAttribute("aria-label", "库存充足图纸 导出，处理中");
-  await expect(busyPatternExportButton).toContainText("导出");
+  await expect(busyPatternExportButton).toHaveAttribute("aria-label", "库存充足图纸 导出，生成中");
+  await expect(busyPatternExportButton).toContainText("生成中");
   await expect(page.getByLabel("库存充足图纸 明细")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("库存充足图纸 明细")).toContainText("明细");
   await expect(page.getByLabel(/^库存不足图纸 删除/)).toHaveAttribute("aria-disabled", "true");

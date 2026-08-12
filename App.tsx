@@ -110,6 +110,7 @@ const patternDetailVisibleBatchSize = 24;
 const accountListInitialVisibleCount = 12;
 const accountListVisibleBatchSize = 12;
 const inventoryExportBusyLabels = new Set(['导出库存', '生成库存表', '准备库存文件', '保存库存文件', '分享库存文件']);
+const patternExportBusyLabels = new Set(['导出图纸', '生成图纸表', '准备图纸文件', '保存图纸文件', '分享图纸文件']);
 const backupExportBusyLabels = new Set(['导出数据', '打包备份', '准备备份文件', '保存备份', '分享备份']);
 const backupExportPatternProgressLabelPrefix = '打包图纸 ';
 const backupImportProgressBusyLabels = new Set(['解析备份', '整理备份', '还原图纸', '保存数据']);
@@ -2423,7 +2424,14 @@ function AppContent() {
       const patternRerunActionText = isBusy ? patternRerunBusyActionText : pattern.status === 'deducted' ? '已扣减' : pattern.imageUri ? '重识别' : '无图片';
       const patternDeductActionText = pattern.status === 'deducted' ? '已扣减' : canInspect ? '扣减' : pattern.recognitionStatus === 'success' ? '无用量' : '待识别';
       const patternRollbackActionText = pattern.status === 'deducted' ? '回退' : '无需回退';
-      const patternExportActionText = canInspect ? '导出' : pattern.recognitionStatus === 'success' ? '无用量' : '待识别';
+      const patternExportBusyActionText =
+        busy === '导出图纸' ? '导出中'
+          : busy === '生成图纸表' ? '生成中'
+            : busy === '准备图纸文件' ? '准备中'
+              : busy === '保存图纸文件' ? '保存中'
+                : busy === '分享图纸文件' ? '分享中'
+                  : '导出';
+      const patternExportActionText = isBusy && patternExportBusyLabels.has(busy) ? patternExportBusyActionText : canInspect ? '导出' : pattern.recognitionStatus === 'success' ? '无用量' : '待识别';
       const patternDeleteBusyActionText = busy === '计算删除' ? '计算中' : busy === '保存图纸' ? '保存中' : '处理中';
       const patternDeleteActionText = isBusy ? patternDeleteBusyActionText : '删除';
       const patternInspectAccessibilityLabel = isBusy ? `${pattern.name} 明细，处理中` : canInspect ? `${pattern.name} 明细` : `${pattern.name} 明细，${patternInspectActionText}`;
@@ -2431,7 +2439,7 @@ function AppContent() {
       const patternRerunAccessibilityLabel = isBusy ? `${pattern.name} 重新识别，${patternRerunBusyActionText}` : canRerunRecognition ? `${pattern.name} 重新识别` : `${pattern.name} 重新识别，${patternRerunActionText}`;
       const patternDeductAccessibilityLabel = isBusy ? `${pattern.name} 扣减，处理中` : canDeduct ? `${pattern.name} 扣减` : `${pattern.name} 扣减，${patternDeductActionText}`;
       const patternRollbackAccessibilityLabel = isBusy ? `${pattern.name} 回退，处理中` : canRollback ? `${pattern.name} 回退` : `${pattern.name} 回退，无需回退`;
-      const patternExportAccessibilityLabel = isBusy ? `${pattern.name} 导出，处理中` : canInspect ? `${pattern.name} 导出` : `${pattern.name} 导出，${patternExportActionText}`;
+      const patternExportAccessibilityLabel = isBusy && patternExportBusyLabels.has(busy) ? `${pattern.name} 导出，${patternExportBusyActionText}` : isBusy ? `${pattern.name} 导出，处理中` : canInspect ? `${pattern.name} 导出` : `${pattern.name} 导出，${patternExportActionText}`;
       const patternDeleteAccessibilityLabel = isBusy ? `${pattern.name} 删除，${patternDeleteBusyActionText}` : `${pattern.name} 删除`;
       const patternCardUsageText = `${pattern.beads.length} 色 / ${cardSummary.beadTotal} 个`;
       const patternCardStockText = cardSummary.shortageCount
