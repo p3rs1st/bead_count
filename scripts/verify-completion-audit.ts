@@ -4683,7 +4683,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "busy-runner-contract",
-    sourceCheckCount: 356,
+    sourceCheckCount: 357,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 10,
@@ -4812,7 +4812,7 @@ const expectedLongActionEntryPointEvidence = [
   { id: "pattern-detail-open", label: "打开图纸明细", sourceCheckCount: 10, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 4 },
   { id: "pattern-deduct-entry", label: "图纸扣减入口", sourceCheckCount: 46, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 8 },
   { id: "pattern-shortage-fill", label: "填入图纸缺口到批量输入", sourceCheckCount: 15, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 5 },
-  { id: "pattern-rerun-recognition", label: "图纸重新识别", sourceCheckCount: 18, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 28 },
+  { id: "pattern-rerun-recognition", label: "图纸重新识别", sourceCheckCount: 19, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 28 },
   { id: "pattern-rollback", label: "图纸回退", sourceCheckCount: 23, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 10 },
   { id: "pattern-export", label: "图纸导出", sourceCheckCount: 11, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 6 },
   { id: "pattern-delete-entry", label: "图纸删除入口", sourceCheckCount: 9, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 3 },

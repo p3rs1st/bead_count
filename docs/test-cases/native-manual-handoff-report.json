@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-12T10:54:21.835Z",
+  "generatedAt": "2026-08-12T11:37:30.714Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
@@ -19,7 +19,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "58fddbefce486add6d720c39c377fdb7ed6a511fcf529ba1bbc549c68e765855"
+      "sha256": "e6a7ce8023e36f61b73c00225aedc5b20ee15b47f6ec66d0e5472da1933a6832"
     },
     {
       "file": "scripts/verify-native-target-handoff-consistency.ts",
@@ -99,7 +99,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "2dfbcb688046bf190172793f66d09df8fa23647f24c9d6a3b6cc0a3bb3eb5f6c"
+      "sha256": "bc064685adc2c46e06f718b6bea6da5ed2998a5b05a95142dba59313cc07f208"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -107,15 +107,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "e96c3ca352596072563c091a8763883b1341592faf20e2b2d2b2bc9a774ff18d"
+      "sha256": "e2228c6007df28e683ffd5a2b64f7c0fd397033e54f2e04b4db198f3988aa137"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "6760f167840347c38d760d2a0dac4ac94829be76a382f3fb93a4d8f944903928"
+      "sha256": "fb6364cc9aaeff59111d2e678f112bea4e299a820f17a7e0f4b7adaaf2e1dfe5"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "fd50ad876fcc8669a1458761dfd5092232f769a20ecfbaacbb19dc77feb678fa"
+      "sha256": "ba6406d01dc835e9ad1cf2b480a245a17b5818bd1aebe71f063847e4963344f7"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -2241,7 +2241,7 @@
     "file": "docs/test-cases/native-app-launch-prep-report.json",
     "packageName": "com.anonymous.bead_count",
     "mainActivity": "com.anonymous.bead_count/.MainActivity",
-    "result": "apk_stale_for_native_app_launch",
+    "result": "no_adb_device_online_for_native_app_launch",
     "manualCasesStillRequired": true
   },
   "caseEvidenceCapture": {

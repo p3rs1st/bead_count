@@ -1341,7 +1341,7 @@ const busyProtectedActionCoverage = [
       "await setBusyStage('准备图纸', { delay: 'file' });",
       "const asset = firstPickedAsset(result.assets, '图纸导入');",
       "await setBusyStage('识别图纸', { delay: 'file' });",
-      "await setBusyStage('保存识别结果');",
+      "await setBusyStage('保存识别结果', { delay: 'file' });",
       "const patternImportActionText = busy === '选择图纸' ? '选择中' : busy === '准备图纸' ? '准备中' : busy === '识别图纸' ? '识别中' : busy === '保存识别结果' ? '保存中' : '选择图片并识别';",
       "pressed && !isBusy && styles.primaryButtonPressed",
       "const patternImportAccessibilityLabel = isBusy ? `选择图纸图片并识别，${patternImportActionText}` : '选择图纸图片并识别';",
