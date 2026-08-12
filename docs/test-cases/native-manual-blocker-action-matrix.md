@@ -1,6 +1,6 @@
 # Native Manual Blocker Action Matrix
 
-Generated: 2026-08-12T23:24:57.829Z
+Generated: 2026-08-12T23:34:07.462Z
 
 This file is generated from `docs/test-cases/completion-audit-report.json` and is not completion evidence.
 
@@ -22,6 +22,30 @@ This file is generated from `docs/test-cases/completion-audit-report.json` and i
   - `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
   - `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
   - `npm run test:completion-audit`
+
+## Recapture Plan
+
+- Current app source fingerprint: 17f88c9bc2dfa72d246b524c38f7f6ef47378d50514063dc273493651ed0d1bb
+- Stale evidence files: 38
+- Cases needing current app-source evidence: 8
+- Shortcut gate: `STALE_SOURCE_ONLY=1`
+- Shortcut covers 7 cases: native-pattern-generated-grid, native-pattern-downloaded-webp, native-excel-import, native-backup-import, native-export-share-sheets, native-runtime-responsiveness, human-visual-review
+- Shortcut dry run: `STALE_SOURCE_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh`
+- Shortcut preflight: `STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh`
+- Shortcut interactive: `STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh`
+- Shortcut continuous: `STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh`
+- Shortcut rule: Use STALE_SOURCE_ONLY=1 to limit the capture helper to queue cases whose readyForResultEntry is stale_app_source_evidence_needs_recapture; rerun dry run and preflight before adb-backed capture.
+- Shortcut-excluded cases: 1
+  - native-zoom-gesture: native-zoom-gesture is not covered by STALE_SOURCE_ONLY=1 because readyForResultEntry is missing_evidence_files; run the full capture helper or these filtered commands separately after the shortcut.
+    - Next capture: `CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence`
+    - Filtered dry run: `CAPTURE_CASE_ID=native-zoom-gesture CAPTURE_LABEL_FILTER=viewer-open bash docs/test-cases/native-manual-capture-commands.sh`
+    - Filtered preflight: `CAPTURE_CASE_ID=native-zoom-gesture CAPTURE_LABEL_FILTER=viewer-open RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh`
+    - Filtered interactive: `CAPTURE_CASE_ID=native-zoom-gesture CAPTURE_LABEL_FILTER=viewer-open RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh`
+    - Canonical notes file: `docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt`
+- Shortcut-excluded rule: Do not stop after STALE_SOURCE_ONLY=1 when this list is non-empty; these cases still have invalid capture artifacts but are excluded from the stale-source-only shortcut by a stronger result-entry blocker.
+- Instruction: Present native/manual files with stale App source fingerprints cannot be used as completion evidence. Recapture these cases on a connected target and keep the generated provenance plus canonical notes on the current fingerprint.
+- Completion evidence: false
+- Boundary: The recapture plan groups commands for future connected-device execution only. Completion still requires real capture artifacts, completed notes, readiness, apply, and a zero-blocker completion audit.
 
 ## Native Case Action Index
 

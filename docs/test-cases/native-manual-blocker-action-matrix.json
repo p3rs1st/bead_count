@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-12T23:24:57.829Z",
+  "generatedAt": "2026-08-12T23:34:07.462Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-blocker-action-matrix.ts",
-      "sha256": "e145480e0389a3b080a0999ad1b9a6afeac6e2d1ac77f05f530b2a71ee463208"
+      "sha256": "d41d02694c76065cb415b490c468f61605cf9e86d5ffca541fe6881e89664688"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "docs/test-cases/completion-audit-report.json",
-      "sha256": "7d738ec4d6b1656be2d403fbffb8124da98814d6f628ace2b09a7ea800c2ea89"
+      "sha256": "085f03466b04e3d8ee62755dee88ed218670666d1534649a74b96d13a75ebca1"
     }
   ],
   "summary": {
@@ -1355,6 +1355,83 @@
       "blockedUntil": "native target signal, session preflight, real capture evidence, completed candidate readiness, candidate apply, and zero-blocker completion audit all pass"
     }
   ],
+  "recapturePlan": {
+    "currentFingerprint": "17f88c9bc2dfa72d246b524c38f7f6ef47378d50514063dc273493651ed0d1bb",
+    "staleEvidenceCount": 38,
+    "totalCaseCount": 8,
+    "staleSourceOnly": {
+      "gate": "STALE_SOURCE_ONLY=1",
+      "source": "native-manual-execution-queue case readyForResultEntry",
+      "caseIds": [
+        "native-pattern-generated-grid",
+        "native-pattern-downloaded-webp",
+        "native-excel-import",
+        "native-backup-import",
+        "native-export-share-sheets",
+        "native-runtime-responsiveness",
+        "human-visual-review"
+      ],
+      "caseCount": 7,
+      "commandCount": 27,
+      "dryRunCommand": "STALE_SOURCE_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "executionPreflightCommand": "STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "interactiveExecutionCommand": "STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "continuousExecutionCommand": "STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "rule": "Use STALE_SOURCE_ONLY=1 to limit the capture helper to queue cases whose readyForResultEntry is stale_app_source_evidence_needs_recapture; rerun dry run and preflight before adb-backed capture."
+    },
+    "shortcutExcluded": {
+      "gate": "STALE_SOURCE_ONLY=1",
+      "caseCount": 1,
+      "commandCount": 4,
+      "cases": [
+        {
+          "caseId": "native-zoom-gesture",
+          "readyForResultEntry": "missing_evidence_files",
+          "commandCount": 4,
+          "invalidArtifactCount": 4,
+          "invalidArtifactDetails": [
+            {
+              "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+              "label": "viewer-open",
+              "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint 17f88c9bc2dfa72d246b524c38f7f6ef47378d50514063dc273493651ed0d1bb"
+            },
+            {
+              "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=pinch-zoomed npm run test:native-case-evidence",
+              "label": "pinch-zoomed",
+              "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint 17f88c9bc2dfa72d246b524c38f7f6ef47378d50514063dc273493651ed0d1bb"
+            },
+            {
+              "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=dragged-zoomed npm run test:native-case-evidence",
+              "label": "dragged-zoomed",
+              "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint 17f88c9bc2dfa72d246b524c38f7f6ef47378d50514063dc273493651ed0d1bb"
+            },
+            {
+              "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-closed npm run test:native-case-evidence",
+              "label": "viewer-closed",
+              "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt",
+              "reason": "capture provenance must include current App source fingerprint 17f88c9bc2dfa72d246b524c38f7f6ef47378d50514063dc273493651ed0d1bb"
+            }
+          ],
+          "nextCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+          "filteredDryRunCommand": "CAPTURE_CASE_ID=native-zoom-gesture CAPTURE_LABEL_FILTER=viewer-open bash docs/test-cases/native-manual-capture-commands.sh",
+          "filteredPreflightCommand": "CAPTURE_CASE_ID=native-zoom-gesture CAPTURE_LABEL_FILTER=viewer-open RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
+          "filteredInteractiveCommand": "CAPTURE_CASE_ID=native-zoom-gesture CAPTURE_LABEL_FILTER=viewer-open RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
+          "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+          "notesTemplate": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt",
+          "reason": "native-zoom-gesture is not covered by STALE_SOURCE_ONLY=1 because readyForResultEntry is missing_evidence_files; run the full capture helper or these filtered commands separately after the shortcut."
+        }
+      ],
+      "rule": "Do not stop after STALE_SOURCE_ONLY=1 when this list is non-empty; these cases still have invalid capture artifacts but are excluded from the stale-source-only shortcut by a stronger result-entry blocker."
+    },
+    "instruction": "Present native/manual files with stale App source fingerprints cannot be used as completion evidence. Recapture these cases on a connected target and keep the generated provenance plus canonical notes on the current fingerprint.",
+    "completionBoundary": {
+      "isCompletionEvidence": false,
+      "reason": "The recapture plan groups commands for future connected-device execution only. Completion still requires real capture artifacts, completed notes, readiness, apply, and a zero-blocker completion audit."
+    }
+  },
   "completionBoundary": {
     "isCompletionEvidence": false,
     "reason": "This standalone matrix only extracts command guidance from the completion audit. It does not execute native/manual workflows or replace real device evidence."

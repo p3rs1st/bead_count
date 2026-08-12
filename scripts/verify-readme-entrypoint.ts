@@ -120,6 +120,10 @@ assert(
   readme.includes("per-native-case action index") || readme.includes("per-case execution index"),
   "README must describe the standalone native/manual blocker guide as a per-case execution index",
 );
+assert(
+  readme.includes("stale-source recapture plan"),
+  "README must describe the standalone native/manual blocker guide as a stale-source recapture plan",
+);
 assert.equal(
   completionAudit.nativeManualBlockerActionMatrix.rowCount,
   completionAudit.nativeManualBlockerActionMatrix.blockerCount,

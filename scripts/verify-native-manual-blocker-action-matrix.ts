@@ -65,6 +65,58 @@ type NativeCaseActionIndexEntry = {
   blockedUntil: string;
 };
 
+type StaleSourceOnlyCapture = {
+  gate: string;
+  source: string;
+  caseIds: string[];
+  caseCount: number;
+  commandCount: number;
+  dryRunCommand: string;
+  executionPreflightCommand: string;
+  interactiveExecutionCommand: string;
+  continuousExecutionCommand: string;
+  rule: string;
+};
+
+type ShortcutExcludedCaptureCase = {
+  caseId: string;
+  readyForResultEntry: string;
+  commandCount: number;
+  invalidArtifactCount: number;
+  nextCaptureCommand: string;
+  filteredDryRunCommand: string;
+  filteredPreflightCommand: string;
+  filteredInteractiveCommand: string;
+  canonicalNotesFile: string;
+  notesTemplate: string;
+  reason: string;
+};
+
+type ShortcutExcludedCapture = {
+  gate: string;
+  caseCount: number;
+  commandCount: number;
+  cases: ShortcutExcludedCaptureCase[];
+  rule: string;
+};
+
+type StaleAppSourceRecapture = {
+  sourceReport: string;
+  currentFingerprint: string;
+  caseCount: number;
+  staleSourceOnlyCaseCount: number;
+  nonShortcutCaseCount: number;
+  staleEvidenceCount: number;
+  staleSourceOnlyCaseIds: string[];
+  nonShortcutCases: Array<{
+    caseId: string;
+    readyForResultEntry: string;
+    nextCaptureCommand: string;
+    reason: string;
+  }>;
+  instruction: string;
+};
+
 type CompletionAuditReport = {
   completionAchieved: boolean;
   blockerCount: number;
@@ -82,6 +134,11 @@ type CompletionAuditReport = {
       lastCommand: string;
       orderedCommands: string[];
     };
+  };
+  nativeManualBlockerSummary: {
+    staleAppSourceRecapture: StaleAppSourceRecapture;
+    staleSourceOnlyCapture: StaleSourceOnlyCapture;
+    shortcutExcludedCapture: ShortcutExcludedCapture;
   };
 };
 
@@ -115,6 +172,7 @@ const formatNestedCommandSequence = (commands: readonly string[]) => commands.ma
 const completionAudit = readJson<CompletionAuditReport>(COMPLETION_AUDIT_PATH);
 const matrix = completionAudit.nativeManualBlockerActionMatrix;
 const finalizationSummary = completionAudit.nativeManualFinalizationSequenceAudit.commandSequenceSummary;
+const blockerSummary = completionAudit.nativeManualBlockerSummary;
 
 assert.equal(completionAudit.completionAchieved, false, "standalone blocker action matrix must not imply completion");
 assert.equal(matrix.blockerCount, completionAudit.blockerCount, "matrix blocker count must mirror completion audit");
@@ -174,6 +232,61 @@ assert.equal(
   "native case action index capture command count must match the matrix",
 );
 
+const recapturePlan = {
+  currentFingerprint: blockerSummary.staleAppSourceRecapture.currentFingerprint,
+  staleEvidenceCount: blockerSummary.staleAppSourceRecapture.staleEvidenceCount,
+  totalCaseCount: blockerSummary.staleAppSourceRecapture.caseCount,
+  staleSourceOnly: blockerSummary.staleSourceOnlyCapture,
+  shortcutExcluded: blockerSummary.shortcutExcludedCapture,
+  instruction: blockerSummary.staleAppSourceRecapture.instruction,
+  completionBoundary: {
+    isCompletionEvidence: false,
+    reason:
+      "The recapture plan groups commands for future connected-device execution only. Completion still requires real capture artifacts, completed notes, readiness, apply, and a zero-blocker completion audit.",
+  },
+};
+assert.equal(
+  recapturePlan.staleSourceOnly.caseCount,
+  blockerSummary.staleAppSourceRecapture.staleSourceOnlyCaseCount,
+  "stale-source-only recapture case count must mirror blocker summary",
+);
+assert.equal(
+  recapturePlan.shortcutExcluded.caseCount,
+  blockerSummary.staleAppSourceRecapture.nonShortcutCaseCount,
+  "shortcut-excluded recapture case count must mirror blocker summary",
+);
+assert.deepEqual(
+  recapturePlan.staleSourceOnly.caseIds,
+  blockerSummary.staleAppSourceRecapture.staleSourceOnlyCaseIds,
+  "stale-source-only recapture case ids must mirror blocker summary",
+);
+assert.deepEqual(
+  recapturePlan.shortcutExcluded.cases.map((manualCase) => manualCase.caseId),
+  blockerSummary.staleAppSourceRecapture.nonShortcutCases.map((manualCase) => manualCase.caseId),
+  "shortcut-excluded recapture case ids must mirror blocker summary",
+);
+assert.equal(
+  recapturePlan.staleSourceOnly.caseCount + recapturePlan.shortcutExcluded.caseCount,
+  recapturePlan.totalCaseCount,
+  "recapture plan groups must cover every case needing current app-source evidence",
+);
+assert(recapturePlan.staleSourceOnly.rule.includes("STALE_SOURCE_ONLY=1"), "recapture shortcut rule must name STALE_SOURCE_ONLY=1");
+assert(
+  recapturePlan.shortcutExcluded.rule.includes("Do not stop after STALE_SOURCE_ONLY=1"),
+  "recapture excluded-case rule must warn not to stop after the shortcut",
+);
+for (const excludedCase of recapturePlan.shortcutExcluded.cases) {
+  assert(
+    excludedCase.filteredPreflightCommand.includes(`CAPTURE_CASE_ID=${excludedCase.caseId}`),
+    `${excludedCase.caseId} filtered preflight must target the excluded case`,
+  );
+  assert(
+    excludedCase.filteredInteractiveCommand.includes(`CAPTURE_CASE_ID=${excludedCase.caseId}`),
+    `${excludedCase.caseId} filtered interactive capture must target the excluded case`,
+  );
+  assert(excludedCase.canonicalNotesFile.endsWith(`${excludedCase.caseId}-notes.txt`));
+}
+
 for (const row of matrix.rows) {
   assert.equal(row.gateClosed, true, `${row.requirement} must remain gate-closed until real native evidence exists`);
   assert.equal(row.caseCount, row.cases.length, `${row.requirement} case count mismatch`);
@@ -225,6 +338,7 @@ const output = {
   },
   matrix,
   nativeCaseActionIndex,
+  recapturePlan,
   completionBoundary: {
     isCompletionEvidence: false,
     reason:
@@ -251,6 +365,32 @@ const markdown = [
   "## Finalization Commands",
   "",
   formatCommandSequence(matrix.finalizationOrderedCommands),
+  "",
+  "## Recapture Plan",
+  "",
+  `- Current app source fingerprint: ${recapturePlan.currentFingerprint}`,
+  `- Stale evidence files: ${recapturePlan.staleEvidenceCount}`,
+  `- Cases needing current app-source evidence: ${recapturePlan.totalCaseCount}`,
+  `- Shortcut gate: \`${recapturePlan.staleSourceOnly.gate}\``,
+  `- Shortcut covers ${recapturePlan.staleSourceOnly.caseCount} cases: ${recapturePlan.staleSourceOnly.caseIds.join(", ")}`,
+  `- Shortcut dry run: \`${recapturePlan.staleSourceOnly.dryRunCommand}\``,
+  `- Shortcut preflight: \`${recapturePlan.staleSourceOnly.executionPreflightCommand}\``,
+  `- Shortcut interactive: \`${recapturePlan.staleSourceOnly.interactiveExecutionCommand}\``,
+  `- Shortcut continuous: \`${recapturePlan.staleSourceOnly.continuousExecutionCommand}\``,
+  `- Shortcut rule: ${recapturePlan.staleSourceOnly.rule}`,
+  `- Shortcut-excluded cases: ${recapturePlan.shortcutExcluded.caseCount}`,
+  ...recapturePlan.shortcutExcluded.cases.flatMap((manualCase) => [
+    `  - ${manualCase.caseId}: ${manualCase.reason}`,
+    `    - Next capture: \`${manualCase.nextCaptureCommand}\``,
+    `    - Filtered dry run: \`${manualCase.filteredDryRunCommand}\``,
+    `    - Filtered preflight: \`${manualCase.filteredPreflightCommand}\``,
+    `    - Filtered interactive: \`${manualCase.filteredInteractiveCommand}\``,
+    `    - Canonical notes file: \`${manualCase.canonicalNotesFile}\``,
+  ]),
+  `- Shortcut-excluded rule: ${recapturePlan.shortcutExcluded.rule}`,
+  `- Instruction: ${recapturePlan.instruction}`,
+  `- Completion evidence: ${recapturePlan.completionBoundary.isCompletionEvidence}`,
+  `- Boundary: ${recapturePlan.completionBoundary.reason}`,
   "",
   "## Native Case Action Index",
   "",
