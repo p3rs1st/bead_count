@@ -3678,6 +3678,7 @@ test("real downloaded WebP pattern imports through the web picker", async ({ pag
     expect(recognizedColorCount).toBeLessThanOrEqual(fixture.metadata.expectedSummaryFromSourcePage.colorCount);
     const recognizedBeadTotal = importedPatternSnapshot?.beadTotal ?? 0;
     expect(recognizedBeadTotal).toBeGreaterThan(0);
+    expect(recognizedBeadTotal).toBeLessThanOrEqual(fixture.metadata.expectedSummaryFromSourcePage.totalBeads);
     await expect(operationNotice(page)).toContainText("识别方式：按格取色");
     await expect(operationNotice(page)).toContainText(`识别到 ${recognizedColorCount} 种颜色、${recognizedBeadTotal} 个图纸用量。`);
     await patternActionButton(page, fixture.patternName, "明细").click();

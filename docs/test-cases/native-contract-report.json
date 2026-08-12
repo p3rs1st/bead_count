@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-12T12:23:32.580Z",
+  "generatedAt": "2026-08-12T16:34:40.233Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-contracts.ts",
-      "sha256": "ce7f42880b0d2f9ae302782e9f973a4483d9d4bf71fbc8a6333611026950c055"
+      "sha256": "6cd0e7f8d4dc431dffb488ced7e8eff58e5274bc2e5c051dbfee3a9a1829b3e6"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "2be88f832ef26df79a53386017a7f2d79d9b7de4d7f037be246c9380235a32d3"
+      "sha256": "2fdddbcc0e3c4c28fecdec674952c6b9fe2feffa3f2041a58a09e689130cf333"
     },
     {
       "file": "src/lib/files.ts",
@@ -71,7 +71,7 @@
     {
       "name": "web pattern import bypasses Expo image picker",
       "file": "App.tsx",
-      "assertion": "Web pattern import reads browser images, yields around browser canvas conversion, and recognizes JPEG base64",
+      "assertion": "Web pattern import reads browser images, yields around browser canvas conversion, and recognizes JPEG base64 with a downscaled body image for non-JPEG picker formats",
       "pass": true
     },
     {

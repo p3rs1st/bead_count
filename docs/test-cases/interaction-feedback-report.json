@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-12T10:41:06.911Z",
+  "generatedAt": "2026-08-12T16:54:22.342Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "f6e764eee8076654f936c3d281d1ed7ac27cb260d90afebf61b3883284086ea2"
+      "sha256": "1547a97255146000142f26e486760b8e0d94ad6f499ea9d6825f4948af80c1b3"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "2be88f832ef26df79a53386017a7f2d79d9b7de4d7f037be246c9380235a32d3"
+      "sha256": "2fdddbcc0e3c4c28fecdec674952c6b9fe2feffa3f2041a58a09e689130cf333"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,13 +24,13 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "f47e0b548efe04b9603e6c9d7eca3709d8886c4e61613724a6ad729c77a0d67e"
+      "sha256": "1da46a32438843dcba59eacf97641cdc99d0f6ad1a1d90064d990b5777b294b6"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1713,
+    "sourceCheckCount": 1715,
     "reportReferenceCount": 104,
     "checkedItemCount": 514
   },
@@ -343,7 +343,7 @@
     {
       "id": "pattern-import-feedback",
       "requirement": "Pattern import exposes selection, preparation, recognition, and save-result busy phases with success or failure notices without mutating active account data on failures.",
-      "sourceCheckCount": 63,
+      "sourceCheckCount": 65,
       "reportEvidence": [
         {
           "reports": [

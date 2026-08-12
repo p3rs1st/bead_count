@@ -1793,7 +1793,7 @@ const expectedNativeContractChecks = [
   {
     name: "web pattern import bypasses Expo image picker",
     file: "App.tsx",
-    assertion: "Web pattern import reads browser images, yields around browser canvas conversion, and recognizes JPEG base64",
+    assertion: "Web pattern import reads browser images, yields around browser canvas conversion, and recognizes JPEG base64 with a downscaled body image for non-JPEG picker formats",
     pass: true,
   },
   {
@@ -4733,7 +4733,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "pattern-import-feedback",
-    sourceCheckCount: 63,
+    sourceCheckCount: 65,
     reportEvidenceCount: 3,
     reportCount: 6,
     checkedItemCount: 40,

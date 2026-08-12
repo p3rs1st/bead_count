@@ -1647,7 +1647,7 @@ const pickBrowserFileAsBase64 = (accept: string) =>
     input.click();
   });
 
-const browserImageToJpeg = (dataUri: string) =>
+const browserImageToJpeg = (dataUri: string, targetWidth?: number) =>
   new Promise<{ base64: string; dataUri: string }>((resolve, reject) => {
     const BrowserImage = globalThis.Image;
     if (typeof BrowserImage === 'undefined' || typeof document === 'undefined') {
@@ -1656,16 +1656,19 @@ const browserImageToJpeg = (dataUri: string) =>
     }
     const image = new BrowserImage();
     image.onload = async () => {
+      const sourceWidth = image.naturalWidth || image.width;
+      const sourceHeight = image.naturalHeight || image.height;
+      const scale = targetWidth && sourceWidth > targetWidth ? targetWidth / sourceWidth : 1;
       const canvas = document.createElement('canvas');
-      canvas.width = image.naturalWidth || image.width;
-      canvas.height = image.naturalHeight || image.height;
+      canvas.width = Math.max(1, Math.round(sourceWidth * scale));
+      canvas.height = Math.max(1, Math.round(sourceHeight * scale));
       const context = canvas.getContext('2d');
       if (!context) {
         reject(new Error('无法读取图片内容'));
         return;
       }
       await waitForBrowserImageTaskYield();
-      context.drawImage(image, 0, 0);
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
       await waitForBrowserImageTaskYield();
       const jpegDataUri = canvas.toDataURL('image/jpeg', 0.95);
       await waitForBrowserImageTaskYield();
@@ -4107,6 +4110,7 @@ function AppContent() {
         let imageUri = '';
         let assetFileName = '';
         let recognitionBase64 = '';
+        let recognitionBodyBase64 = '';
         let recognitionImageUri = '';
         if (isWeb) {
           const browserFile = await pickBrowserFileAsBase64('image/*');
@@ -4121,6 +4125,9 @@ function AppContent() {
           imageUri = jpegImage.dataUri;
           assetFileName = browserFile.fileName;
           recognitionBase64 = jpegImage.base64;
+          if (browserFile.mimeType !== 'image/jpeg') {
+            recognitionBodyBase64 = (await browserImageToJpeg(browserFile.dataUri, 720)).base64;
+          }
         } else {
           const ImagePicker = await loadImagePicker();
           const result = await ImagePicker.launchImageLibraryAsync({
@@ -4172,7 +4179,7 @@ function AppContent() {
         notifyPatternRecognitionStarted(patternDisplayName, activeAccountName);
         const { recognizePatternImage, recognizePatternImageBase64 } = await loadRecognitionTools();
         const recognition = recognitionBase64
-          ? await recognizePatternImageBase64(recognitionBase64)
+          ? await recognizePatternImageBase64(recognitionBase64, recognitionBodyBase64 || recognitionBase64)
           : await recognizePatternImage(recognitionImageUri || imageUri);
         const recognitionMethod = recognitionMethodLabel(recognition.method);
         const recognizedBeadTotal = totalPatternBeadRows(recognition.beads);
@@ -4448,7 +4455,8 @@ function AppContent() {
       return recognizePatternImageBase64(dataUri.base64);
     }
     const jpegImage = await browserImageToJpeg(imageUri);
-    return recognizePatternImageBase64(jpegImage.base64);
+    const bodyImage = await browserImageToJpeg(imageUri, 720);
+    return recognizePatternImageBase64(jpegImage.base64, bodyImage.base64);
   };
 
   const rerunPatternRecognition = async (pattern: Pattern) => {
