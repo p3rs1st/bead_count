@@ -1523,6 +1523,14 @@ const expectedVerificationDocCommandSequences = [
     snippet: "npm run test:local-audit\nnpm run test:completion-audit",
   },
 ] as const;
+const expectedVerificationDocNpmCommands = [
+  "npm run test:native-host-capability",
+  "npm run test:wireless-adb-target",
+  "npm run native-target-wait",
+  "npm run test:native-target-wait",
+  "npm run test:native-target-signal",
+  "npm run native-manual-session",
+] as const;
 const expectedVerificationDocStagedFixtures = [
   "web-incomplete-backup.zip",
   "web-missing-pattern-image-backup.zip",
@@ -29853,6 +29861,13 @@ for (const { id, snippet } of expectedVerificationDocSnippets) {
 for (const { id, snippet } of expectedVerificationDocCommandSequences) {
   assert(verificationDoc.includes(snippet), `verification doc is missing required command sequence ${id}`);
 }
+for (const command of expectedVerificationDocNpmCommands) {
+  assert(verificationDoc.includes(command), `verification doc is missing required npm command: ${command}`);
+}
+assert(
+  !verificationDoc.includes("npx tsx scripts/verify-native-host-capability.ts"),
+  "verification doc must use the package.json native host capability entrypoint instead of a direct tsx command",
+);
 assert(
   !verificationDoc.includes("CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=snapshot npm run test:native-case-evidence"),
   "verification doc must not publish the rejected snapshot capture label as a representative command",
