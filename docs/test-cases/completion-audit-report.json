@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-12T19:46:13.811Z",
+  "generatedAt": "2026-08-12T20:14:25.683Z",
   "sourceSnapshots": [
     {
       "file": "App.tsx",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "ed47bf9e500704bdb39b9cb49e8fdeea8bdff6f2ccd5efd939935523e6acbf7f"
+      "sha256": "a4153887c3a3b0e250b542d585183280dc6a9743051f13154831dcfb0c34c180"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -367,7 +367,7 @@
     },
     {
       "file": "docs/test-cases/native-target-handoff-consistency-report.json",
-      "sha256": "cefbbb0ff3d52b97373142a7ada27f0005cb46c75ea658d96fe8950114c9eeab"
+      "sha256": "28d4364ddd1a3dcd51d8b8d1a009b3a574545d2bf5019aca95fc5a8d4b57a050"
     },
     {
       "file": "docs/test-cases/native-target-signal-wait-report.json",
@@ -427,11 +427,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-handoff.md",
-      "sha256": "15970035147b0b5547e78cc7b57baf3bf26c6ad55b1b3c21071a6a9a0ad28fd5"
+      "sha256": "6515b5cc238f792a4bda593c617046687900e07c0b280da61835047be5069512"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "e09d7dde9f65b29d43f874d45f68f4e8d5d552e665af77ee32d23b747915791c"
+      "sha256": "25b5d8ff74f7a9ddac9974aba160c186ab78207fd56c631f78896b826a7f72d9"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
@@ -451,7 +451,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-negative-report.json",
-      "sha256": "f256ccb3b4a4dbb11ab005659fb7d819e1bf22e51cbbd49e2f8e0fb9e75376bc"
+      "sha256": "ecd3b2130c36ae7a94501be85af1a784b1b7374ff04764d5304fa100ff5b0765"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
@@ -7795,7 +7795,7 @@
         "Generated, downloaded, automated, manual, and negative test cases plus commands and result artifacts are saved, broad, and mapped to every objective requirement."
       ],
       "promptChecklistItems": 24,
-      "requiredChecklistRequirements": 18
+      "requiredChecklistRequirements": 19
     },
     "inspectedEvidence": {
       "promptItems": 24,
@@ -8796,13 +8796,13 @@
   "localAuditSteps": 80,
   "promptChecklistCount": 24,
   "checklistSummary": {
-    "total": 18,
-    "covered": 9,
+    "total": 19,
+    "covered": 10,
     "partial": 9,
     "blocked": 0,
-    "evidenceCount": 176,
-    "artifactCount": 115,
-    "commandCount": 71,
+    "evidenceCount": 199,
+    "artifactCount": 128,
+    "commandCount": 77,
     "blockerCount": 9,
     "completionAchieved": false
   },
@@ -8827,13 +8827,13 @@
       "blockedGateCount": 28
     },
     "checklist": {
-      "total": 18,
-      "covered": 9,
+      "total": 19,
+      "covered": 10,
       "partial": 9,
       "blocked": 0,
-      "evidenceCount": 176,
-      "artifactCount": 115,
-      "commandCount": 71,
+      "evidenceCount": 199,
+      "artifactCount": 128,
+      "commandCount": 77,
       "blockerCount": 9,
       "completionAchieved": false
     },
@@ -19000,12 +19000,13 @@
           "测试用例要求尽可能覆盖"
         ],
         "mappedRequirements": [
-          "自行生成并保存测试用例、方式和结果",
+          "自行生成测试用例",
+          "测试用例和测试方式保存下来",
           "多次测试并保证功能正确性",
           "测试所有功能",
           "测试所有 UI",
           "测试用例尽可能覆盖",
-          "部分图纸测试用例来自网上下载"
+          "包含网上下载的拼豆图纸测试用例"
         ],
         "status": "partial",
         "artifacts": [
@@ -21034,7 +21035,7 @@
         "saved-broad-verification"
       ],
       "mappedRequirements": [
-        "自行生成并保存测试用例、方式和结果"
+        "自行生成测试用例"
       ],
       "status": "covered",
       "evidenceArtifacts": [
@@ -22013,7 +22014,7 @@
         "saved-broad-verification"
       ],
       "mappedRequirements": [
-        "自行生成并保存测试用例、方式和结果"
+        "测试用例和测试方式保存下来"
       ],
       "status": "covered",
       "evidenceArtifacts": [
@@ -22064,7 +22065,7 @@
         "saved-broad-verification"
       ],
       "mappedRequirements": [
-        "部分图纸测试用例来自网上下载"
+        "包含网上下载的拼豆图纸测试用例"
       ],
       "status": "covered",
       "evidenceArtifacts": [
@@ -23691,7 +23692,7 @@
     {
       "sourceText": "自行生成测试用例",
       "mappedRequirements": [
-        "自行生成并保存测试用例、方式和结果"
+        "自行生成测试用例"
       ],
       "status": "covered",
       "artifacts": [
@@ -24569,7 +24570,7 @@
     {
       "sourceText": "测试的用例、方式均保存下来",
       "mappedRequirements": [
-        "自行生成并保存测试用例、方式和结果"
+        "测试用例和测试方式保存下来"
       ],
       "status": "covered",
       "artifacts": [
@@ -24600,7 +24601,7 @@
     {
       "sourceText": "部分功能需要从网上下载测试用例，比如拼豆图纸",
       "mappedRequirements": [
-        "部分图纸测试用例来自网上下载"
+        "包含网上下载的拼豆图纸测试用例"
       ],
       "status": "covered",
       "artifacts": [
@@ -25273,7 +25274,59 @@
       "gap": "Native screen review, touch gesture review, and real-device visual judgment still need simulator or device evidence."
     },
     {
-      "requirement": "自行生成并保存测试用例、方式和结果",
+      "requirement": "自行生成测试用例",
+      "evidence": [
+        "scripts/verify-core.ts generates local pattern fixtures",
+        "docs/test-cases/web-ui-run-report.json stores the fresh Playwright Web UI execution summary",
+        "docs/test-cases/local-audit-report.json records the latest locally executable verification sweep",
+        "tests/web-ui.spec.ts generates Web Excel and backup fixtures",
+        "docs/test-cases/ stores generated reports, screenshots, fixtures, and metadata",
+        "docs/test-cases/web-visual-review.json stores Web visual review notes",
+        "docs/test-cases/native-file-helper-report.json stores native-style file URI helper verification",
+        "docs/test-cases/manual-native-plan.json and manual-native-results.template.json store the native/manual verification plan",
+        "docs/test-cases/native-readiness-report.json stores current native validation readiness, native/manual blocker counts, recommended session commands, and completed-candidate gate state",
+        "docs/test-cases/native-bundle-report.json stores Android and iOS native-platform bundle generation evidence",
+        "docs/test-cases/android-emulator-probe-report.json stores Android SDK, AVD, acceleration, adb-online, and boot probe evidence",
+        "docs/test-cases/native-launch-attempt-report.json stores Android API 30 boot-completed Expo launch failure evidence, API 30 direct release install package-service failure evidence, API 35 debug APK ANR evidence, API 35 release APK system-ANR blocker evidence, headless optimized direct-start foreground evidence, headless UI smoke adb-shell blocker evidence, persisted package FallbackHome screenshot evidence, persisted package am-start failure evidence, recommended-port boot-incomplete evidence, and quick screenshot non-usable-UI evidence",
+        "docs/test-cases/native-unblocker-report.json stores the current no-device/no-KVM native unblocker assessment",
+        "docs/test-cases/native-device-evidence-report.json stores the current connected-device evidence collection result",
+        "docs/test-cases/native-app-launch-prep-report.json stores APK install and foreground-launch readiness for a connected adb target",
+        "docs/test-cases/native-case-evidence-capture-report.json stores per-case native screenshot/focus/logcat capture readiness and command examples",
+        "docs/test-cases/native-case-evidence-negative-report.json stores invalid CASE_ID and CAPTURE_LABEL rejection evidence for the native capture helper",
+        "docs/test-cases/native-case-evidence-queue-preflight-report.json stores adb-free parameter preflight evidence for every generated native/manual capture command",
+        "docs/test-cases/native-manual-evidence-gaps-report.json lists present and missing native/manual evidence before result entry",
+        "docs/test-cases/native-manual-handoff-report.json verifies native/manual handoff consistency across the plan, runbook, draft, apply helpers, and audits",
+        "docs/test-cases/native-direct-build-attempt-report.json stores direct prebuild, mirror-based Gradle debug/release build success, embedded release JS bundle, and generated APK evidence",
+        "docs/test-cases/test-evidence-integrity-report.json verifies saved evidence files are non-empty except known zero-output native command captures, parseable, UTF-8 text, and have expected signatures except named negative fixtures",
+        "docs/verification.md lists commands, generated cases, manual plan, and environment notes"
+      ],
+      "artifacts": [
+        "docs/test-cases/local-audit-report.json",
+        "docs/test-cases/web-ui-run-report.json",
+        "docs/test-cases/test-evidence-integrity-report.json",
+        "docs/test-cases/manual-native-plan.json",
+        "docs/test-cases/native-manual-runbook.md",
+        "docs/test-cases/native-manual-evidence-gaps-report.json",
+        "docs/test-cases/native-manual-handoff-report.json",
+        "docs/test-cases/native-app-launch-prep-report.json",
+        "docs/test-cases/native-case-evidence-capture-report.json",
+        "docs/test-cases/native-case-evidence-negative-report.json",
+        "docs/test-cases/native-case-evidence-queue-preflight-report.json",
+        "docs/test-cases/native-direct-build-attempt-report.json",
+        "docs/verification.md"
+      ],
+      "commands": [
+        "npm run test:web-run-report",
+        "npm run test:native-manual-evidence-gaps",
+        "npm run test:native-manual-handoff",
+        "npm run test:test-evidence-integrity",
+        "npm run test:local-audit",
+        "npm run test:completion-audit"
+      ],
+      "status": "covered"
+    },
+    {
+      "requirement": "测试用例和测试方式保存下来",
       "evidence": [
         "scripts/verify-core.ts generates local pattern fixtures",
         "docs/test-cases/web-ui-run-report.json stores the fresh Playwright Web UI execution summary",
@@ -25435,7 +25488,7 @@
       "gap": "Coverage is broad for local, Web, static, and negative-result paths, but native/manual coverage remains missing until a usable target is available."
     },
     {
-      "requirement": "部分图纸测试用例来自网上下载",
+      "requirement": "包含网上下载的拼豆图纸测试用例",
       "evidence": [
         "docs/test-cases/patterns/pixelbeads-cute-cat.webp is a downloaded Pixelbeads fixture",
         "docs/test-cases/patterns/pixelbeads-cute-cat.json stores source page, source image, and expected source summary",
@@ -29489,7 +29542,7 @@
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "ed47bf9e500704bdb39b9cb49e8fdeea8bdff6f2ccd5efd939935523e6acbf7f"
+          "sha256": "a4153887c3a3b0e250b542d585183280dc6a9743051f13154831dcfb0c34c180"
         },
         {
           "file": "scripts/verify-native-target-handoff-consistency.ts",
@@ -29741,7 +29794,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "e09d7dde9f65b29d43f874d45f68f4e8d5d552e665af77ee32d23b747915791c"
+          "sha256": "25b5d8ff74f7a9ddac9974aba160c186ab78207fd56c631f78896b826a7f72d9"
         },
         {
           "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -30425,11 +30478,11 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "e09d7dde9f65b29d43f874d45f68f4e8d5d552e665af77ee32d23b747915791c"
+          "sha256": "25b5d8ff74f7a9ddac9974aba160c186ab78207fd56c631f78896b826a7f72d9"
         },
         {
           "file": "docs/test-cases/native-manual-handoff.md",
-          "sha256": "15970035147b0b5547e78cc7b57baf3bf26c6ad55b1b3c21071a6a9a0ad28fd5"
+          "sha256": "6515b5cc238f792a4bda593c617046687900e07c0b280da61835047be5069512"
         }
       ],
       "nativeHostCapability": [
@@ -32929,7 +32982,7 @@
         "candidateSkeleton": "88ffaa6d7c5be2c25622a6d8a7f9381068e375484d234f014a6ffbcbbc15f654",
         "draftReport": "42d0d5565333d41e0d22cb403ef4b1b89166b493ce6db7f75fee77c9b45f25d8",
         "evidenceGapsReport": "4d239f9670cac8f288a312499cba6f1b2c7cee351d729d1e406229d403b97971",
-        "handoffReport": "e09d7dde9f65b29d43f874d45f68f4e8d5d552e665af77ee32d23b747915791c"
+        "handoffReport": "25b5d8ff74f7a9ddac9974aba160c186ab78207fd56c631f78896b826a7f72d9"
       }
     },
     "nativeManualExecutionQueueNegativeLimitation": "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence, incomplete capture manifests fail queue generation, duplicated upstream capture commands are rejected before result entry, and malformed upstream capture labels are rejected before result entry. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",

@@ -23554,7 +23554,59 @@ const checklist: ChecklistItem[] = [
       : "Native screen review, touch gesture review, and real-device visual judgment still need simulator or device evidence.",
   },
   {
-    requirement: "自行生成并保存测试用例、方式和结果",
+    requirement: "自行生成测试用例",
+    evidence: [
+      "scripts/verify-core.ts generates local pattern fixtures",
+      "docs/test-cases/web-ui-run-report.json stores the fresh Playwright Web UI execution summary",
+      "docs/test-cases/local-audit-report.json records the latest locally executable verification sweep",
+      "tests/web-ui.spec.ts generates Web Excel and backup fixtures",
+      "docs/test-cases/ stores generated reports, screenshots, fixtures, and metadata",
+      "docs/test-cases/web-visual-review.json stores Web visual review notes",
+      "docs/test-cases/native-file-helper-report.json stores native-style file URI helper verification",
+      "docs/test-cases/manual-native-plan.json and manual-native-results.template.json store the native/manual verification plan",
+      "docs/test-cases/native-readiness-report.json stores current native validation readiness, native/manual blocker counts, recommended session commands, and completed-candidate gate state",
+      "docs/test-cases/native-bundle-report.json stores Android and iOS native-platform bundle generation evidence",
+      "docs/test-cases/android-emulator-probe-report.json stores Android SDK, AVD, acceleration, adb-online, and boot probe evidence",
+      "docs/test-cases/native-launch-attempt-report.json stores Android API 30 boot-completed Expo launch failure evidence, API 30 direct release install package-service failure evidence, API 35 debug APK ANR evidence, API 35 release APK system-ANR blocker evidence, headless optimized direct-start foreground evidence, headless UI smoke adb-shell blocker evidence, persisted package FallbackHome screenshot evidence, persisted package am-start failure evidence, recommended-port boot-incomplete evidence, and quick screenshot non-usable-UI evidence",
+      "docs/test-cases/native-unblocker-report.json stores the current no-device/no-KVM native unblocker assessment",
+      "docs/test-cases/native-device-evidence-report.json stores the current connected-device evidence collection result",
+      "docs/test-cases/native-app-launch-prep-report.json stores APK install and foreground-launch readiness for a connected adb target",
+      "docs/test-cases/native-case-evidence-capture-report.json stores per-case native screenshot/focus/logcat capture readiness and command examples",
+      "docs/test-cases/native-case-evidence-negative-report.json stores invalid CASE_ID and CAPTURE_LABEL rejection evidence for the native capture helper",
+      "docs/test-cases/native-case-evidence-queue-preflight-report.json stores adb-free parameter preflight evidence for every generated native/manual capture command",
+      "docs/test-cases/native-manual-evidence-gaps-report.json lists present and missing native/manual evidence before result entry",
+      "docs/test-cases/native-manual-handoff-report.json verifies native/manual handoff consistency across the plan, runbook, draft, apply helpers, and audits",
+      "docs/test-cases/native-direct-build-attempt-report.json stores direct prebuild, mirror-based Gradle debug/release build success, embedded release JS bundle, and generated APK evidence",
+      "docs/test-cases/test-evidence-integrity-report.json verifies saved evidence files are non-empty except known zero-output native command captures, parseable, UTF-8 text, and have expected signatures except named negative fixtures",
+      "docs/verification.md lists commands, generated cases, manual plan, and environment notes",
+    ],
+    artifacts: [
+      "docs/test-cases/local-audit-report.json",
+      "docs/test-cases/web-ui-run-report.json",
+      "docs/test-cases/test-evidence-integrity-report.json",
+      "docs/test-cases/manual-native-plan.json",
+      "docs/test-cases/native-manual-runbook.md",
+      "docs/test-cases/native-manual-evidence-gaps-report.json",
+      "docs/test-cases/native-manual-handoff-report.json",
+      "docs/test-cases/native-app-launch-prep-report.json",
+      "docs/test-cases/native-case-evidence-capture-report.json",
+      "docs/test-cases/native-case-evidence-negative-report.json",
+      "docs/test-cases/native-case-evidence-queue-preflight-report.json",
+      "docs/test-cases/native-direct-build-attempt-report.json",
+      "docs/verification.md",
+    ],
+    commands: [
+      "npm run test:web-run-report",
+      "npm run test:native-manual-evidence-gaps",
+      "npm run test:native-manual-handoff",
+      "npm run test:test-evidence-integrity",
+      "npm run test:local-audit",
+      "npm run test:completion-audit",
+    ],
+    status: "covered",
+  },
+  {
+    requirement: "测试用例和测试方式保存下来",
     evidence: [
       "scripts/verify-core.ts generates local pattern fixtures",
       "docs/test-cases/web-ui-run-report.json stores the fresh Playwright Web UI execution summary",
@@ -23708,7 +23760,7 @@ const checklist: ChecklistItem[] = [
       : "Coverage is broad for local, Web, static, and negative-result paths, but native/manual coverage remains missing until a usable target is available.",
   },
   {
-    requirement: "部分图纸测试用例来自网上下载",
+    requirement: "包含网上下载的拼豆图纸测试用例",
     evidence: [
       "docs/test-cases/patterns/pixelbeads-cute-cat.webp is a downloaded Pixelbeads fixture",
       "docs/test-cases/patterns/pixelbeads-cute-cat.json stores source page, source image, and expected source summary",
@@ -23743,12 +23795,13 @@ const requiredChecklistRequirements = [
   "支持导入导出账号内容",
   "使用功能按钮时不能无提示卡住，长操作完成时提示",
   "UI 符合现代审美且可读",
-  "自行生成并保存测试用例、方式和结果",
+  "自行生成测试用例",
+  "测试用例和测试方式保存下来",
   "多次测试并保证功能正确性",
   "测试所有功能",
   "测试所有 UI",
   "测试用例尽可能覆盖",
-  "部分图纸测试用例来自网上下载",
+  "包含网上下载的拼豆图纸测试用例",
 ];
 const expectedChecklistMatrix = {
   "查看库存数量": {
@@ -23828,7 +23881,13 @@ const expectedChecklistMatrix = {
     artifactCount: 7,
     commandCount: 7,
   },
-  "自行生成并保存测试用例、方式和结果": {
+  "自行生成测试用例": {
+    status: "covered",
+    evidenceCount: 23,
+    artifactCount: 13,
+    commandCount: 6,
+  },
+  "测试用例和测试方式保存下来": {
     status: "covered",
     evidenceCount: 23,
     artifactCount: 13,
@@ -23862,7 +23921,7 @@ const expectedChecklistMatrix = {
     artifactCount: 8,
     commandCount: 7,
   },
-  "部分图纸测试用例来自网上下载": {
+  "包含网上下载的拼豆图纸测试用例": {
     status: "covered",
     evidenceCount: 6,
     artifactCount: 6,
@@ -23967,7 +24026,7 @@ const objectiveTraceabilitySource: Array<{ sourceText: string; mappedRequirement
   },
   {
     sourceText: "自行生成测试用例",
-    mappedRequirements: ["自行生成并保存测试用例、方式和结果"],
+    mappedRequirements: ["自行生成测试用例"],
   },
   {
     sourceText: "多次测试，要求保证功能的正确性",
@@ -23983,11 +24042,11 @@ const objectiveTraceabilitySource: Array<{ sourceText: string; mappedRequirement
   },
   {
     sourceText: "测试的用例、方式均保存下来",
-    mappedRequirements: ["自行生成并保存测试用例、方式和结果"],
+    mappedRequirements: ["测试用例和测试方式保存下来"],
   },
   {
     sourceText: "部分功能需要从网上下载测试用例，比如拼豆图纸",
-    mappedRequirements: ["部分图纸测试用例来自网上下载"],
+    mappedRequirements: ["包含网上下载的拼豆图纸测试用例"],
   },
   {
     sourceText: "测试用例要求尽可能覆盖",
@@ -24678,12 +24737,13 @@ const objectiveDeliverableSource: Array<{
       "测试用例要求尽可能覆盖",
     ],
     mappedRequirements: [
-      "自行生成并保存测试用例、方式和结果",
+      "自行生成测试用例",
+      "测试用例和测试方式保存下来",
       "多次测试并保证功能正确性",
       "测试所有功能",
       "测试所有 UI",
       "测试用例尽可能覆盖",
-      "部分图纸测试用例来自网上下载",
+      "包含网上下载的拼豆图纸测试用例",
     ],
   },
 ];
