@@ -2424,14 +2424,15 @@ function AppContent() {
       const patternDeductActionText = pattern.status === 'deducted' ? '已扣减' : canInspect ? '扣减' : pattern.recognitionStatus === 'success' ? '无用量' : '待识别';
       const patternRollbackActionText = pattern.status === 'deducted' ? '回退' : '无需回退';
       const patternExportActionText = canInspect ? '导出' : pattern.recognitionStatus === 'success' ? '无用量' : '待识别';
-      const patternDeleteActionText = '删除';
+      const patternDeleteBusyActionText = busy === '计算删除' ? '计算中' : busy === '保存图纸' ? '保存中' : '处理中';
+      const patternDeleteActionText = isBusy ? patternDeleteBusyActionText : '删除';
       const patternInspectAccessibilityLabel = isBusy ? `${pattern.name} 明细，处理中` : canInspect ? `${pattern.name} 明细` : `${pattern.name} 明细，${patternInspectActionText}`;
       const patternZoomAccessibilityLabel = isBusy ? `${pattern.name} 放大，处理中` : pattern.imageUri ? `${pattern.name} 放大` : `${pattern.name} 放大，无图片`;
       const patternRerunAccessibilityLabel = isBusy ? `${pattern.name} 重新识别，${patternRerunBusyActionText}` : canRerunRecognition ? `${pattern.name} 重新识别` : `${pattern.name} 重新识别，${patternRerunActionText}`;
       const patternDeductAccessibilityLabel = isBusy ? `${pattern.name} 扣减，处理中` : canDeduct ? `${pattern.name} 扣减` : `${pattern.name} 扣减，${patternDeductActionText}`;
       const patternRollbackAccessibilityLabel = isBusy ? `${pattern.name} 回退，处理中` : canRollback ? `${pattern.name} 回退` : `${pattern.name} 回退，无需回退`;
       const patternExportAccessibilityLabel = isBusy ? `${pattern.name} 导出，处理中` : canInspect ? `${pattern.name} 导出` : `${pattern.name} 导出，${patternExportActionText}`;
-      const patternDeleteAccessibilityLabel = isBusy ? `${pattern.name} 删除，处理中` : `${pattern.name} 删除`;
+      const patternDeleteAccessibilityLabel = isBusy ? `${pattern.name} 删除，${patternDeleteBusyActionText}` : `${pattern.name} 删除`;
       const patternCardUsageText = `${pattern.beads.length} 色 / ${cardSummary.beadTotal} 个`;
       const patternCardStockText = cardSummary.shortageCount
         ? `缺 ${cardSummary.shortageCount} 色 / ${cardSummary.missingTotal} 个`

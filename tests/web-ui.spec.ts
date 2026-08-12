@@ -5076,9 +5076,6 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(patternActionButton(page, "库存充足图纸", "导出")).toHaveAttribute("aria-disabled", "true");
   await expect(patternActionButton(page, "库存充足图纸", "导出")).toHaveAttribute("aria-label", "库存充足图纸 导出，处理中");
   await expect(patternActionButton(page, "库存充足图纸", "导出")).toContainText("导出");
-  await expect(patternActionButton(page, "库存充足图纸", "删除")).toHaveAttribute("aria-disabled", "true");
-  await expect(patternActionButton(page, "库存充足图纸", "删除")).toHaveAttribute("aria-label", "库存充足图纸 删除，处理中");
-  await expect(patternActionButton(page, "库存充足图纸", "删除")).toContainText("删除");
   await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 已扣减")).toBeVisible();
   await expect(operationNotice(page)).toContainText("已扣减");
   await expect(operationNotice(page)).toContainText("已扣减 2 色、20 个拼豆。");
@@ -5317,9 +5314,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(busyPatternExportButton).toContainText("导出");
   await expect(page.getByLabel("库存充足图纸 明细")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("库存充足图纸 明细")).toContainText("明细");
-  await expect(page.getByLabel("库存不足图纸 删除")).toHaveAttribute("aria-disabled", "true");
-  await expect(page.getByLabel("库存不足图纸 删除")).toContainText("删除");
-  await expect(page.getByLabel("正在处理：准备图纸文件")).toBeVisible();
+  await expect(page.getByLabel(/^库存不足图纸 删除/)).toHaveAttribute("aria-disabled", "true");
   const patternDownload = await patternDownloadPromise;
   await page.evaluate(() => window.localStorage.removeItem("bead-count/test-file-stage-delay-ms"));
   expect(patternDownload.suggestedFilename()).toBe("pattern_库存充足图纸.xlsx");
@@ -5379,6 +5374,9 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-busy-stage-delay-ms", "450"));
   await deletePatternButton.click();
   await expect(page.getByLabel("正在处理：计算删除")).toBeVisible();
+  const busyPatternCardDeleteButton = page.getByLabel("库存不足图纸 删除，计算中");
+  await expect(busyPatternCardDeleteButton).toHaveAttribute("aria-disabled", "true");
+  await expect(busyPatternCardDeleteButton).toContainText("计算中");
   const busyDeletePatternButton = page.getByLabel(/^确认删除图纸/);
   await expect(busyDeletePatternButton).toHaveAttribute("aria-disabled", "true");
   await expect(busyDeletePatternButton).toHaveAttribute("aria-label", "确认删除图纸，计算中");

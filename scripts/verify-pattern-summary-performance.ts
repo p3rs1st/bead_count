@@ -421,7 +421,8 @@ assertIncludes(appSource, "const patternRerunActionText = isBusy ? patternRerunB
 assertIncludes(appSource, "const patternDeductActionText = pattern.status === 'deducted' ? '已扣减' : canInspect ? '扣减' : pattern.recognitionStatus === 'success' ? '无用量' : '待识别';", "memoized pattern card action labels");
 assertIncludes(appSource, "const patternRollbackActionText = pattern.status === 'deducted' ? '回退' : '无需回退';", "memoized pattern card action labels");
 assertIncludes(appSource, "const patternExportActionText = canInspect ? '导出' : pattern.recognitionStatus === 'success' ? '无用量' : '待识别';", "memoized pattern card action labels");
-assertIncludes(appSource, "const patternDeleteActionText = '删除';", "memoized pattern card action labels");
+assertIncludes(appSource, "const patternDeleteBusyActionText = busy === '计算删除' ? '计算中' : busy === '保存图纸' ? '保存中' : '处理中';", "memoized pattern card action labels");
+assertIncludes(appSource, "const patternDeleteActionText = isBusy ? patternDeleteBusyActionText : '删除';", "memoized pattern card action labels");
 assertIncludes(appSource, "const patternInspectAccessibilityLabel = isBusy ? `${pattern.name} 明细，处理中` : canInspect ? `${pattern.name} 明细` : `${pattern.name} 明细，${patternInspectActionText}`;", "memoized pattern card accessibility labels");
 assertIncludes(appSource, "const patternCardUsageText = `${pattern.beads.length} 色 / ${cardSummary.beadTotal} 个`;", "memoized pattern card accessibility hint context");
 assertIncludes(appSource, "const patternCardStockText = cardSummary.shortageCount\n        ? `缺 ${cardSummary.shortageCount} 色 / ${cardSummary.missingTotal} 个`\n        : '库存充足';", "memoized pattern card accessibility hint context");
@@ -434,7 +435,7 @@ assertIncludes(appSource, "const patternRerunAccessibilityLabel = isBusy ? `${pa
 assertIncludes(appSource, "const patternDeductAccessibilityLabel = isBusy ? `${pattern.name} 扣减，处理中` : canDeduct ? `${pattern.name} 扣减` : `${pattern.name} 扣减，${patternDeductActionText}`;", "memoized pattern card accessibility labels");
 assertIncludes(appSource, "const patternRollbackAccessibilityLabel = isBusy ? `${pattern.name} 回退，处理中` : canRollback ? `${pattern.name} 回退` : `${pattern.name} 回退，无需回退`;", "memoized pattern card accessibility labels");
 assertIncludes(appSource, "const patternExportAccessibilityLabel = isBusy ? `${pattern.name} 导出，处理中` : canInspect ? `${pattern.name} 导出` : `${pattern.name} 导出，${patternExportActionText}`;", "memoized pattern card accessibility labels");
-assertIncludes(appSource, "const patternDeleteAccessibilityLabel = isBusy ? `${pattern.name} 删除，处理中` : `${pattern.name} 删除`;", "memoized pattern card accessibility labels");
+assertIncludes(appSource, "const patternDeleteAccessibilityLabel = isBusy ? `${pattern.name} 删除，${patternDeleteBusyActionText}` : `${pattern.name} 删除`;", "memoized pattern card accessibility labels");
 assertIncludes(appSource, "canInspect,", "memoized pattern card rows");
 assertIncludes(appSource, "canDeduct,", "memoized pattern card rows");
 assertIncludes(appSource, "canRollback,", "memoized pattern card rows");
