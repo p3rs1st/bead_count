@@ -3536,7 +3536,8 @@ test("pattern image import recognizes a local file from the web picker", async (
   await restoreStateSave(page);
 
   const fileChooserPromise = page.waitForEvent("filechooser");
-  await page.evaluate(() => window.localStorage.setItem("bead-count/test-busy-stage-delay-ms", "450"));
+  await page.evaluate(() => window.localStorage.setItem("bead-count/test-file-stage-delay-ms", "3000"));
+  await page.evaluate(() => window.localStorage.setItem("bead-count/test-busy-stage-delay-ms", "3000"));
   await page.getByRole("button", { name: "选择图纸图片并识别" }).click();
   const fileChooser = await fileChooserPromise;
   await fileChooser.setFiles(GENERATED_LEGEND_PATTERN_PATH);
@@ -3588,6 +3589,7 @@ test("pattern image import recognizes a local file from the web picker", async (
   await expect(operationNotice(page)).toContainText("识别方式：色号栏");
   await expect(operationNotice(page)).toContainText("识别到 5 种颜色、32 个图纸用量。");
   await expect(page.getByText("图片加载失败")).toHaveCount(0);
+  await page.evaluate(() => window.localStorage.removeItem("bead-count/test-file-stage-delay-ms"));
   await page.evaluate(() => window.localStorage.removeItem("bead-count/test-busy-stage-delay-ms"));
 
   await page.screenshot({
@@ -3754,8 +3756,8 @@ test("pattern recognition can be rerun without deleting the pattern", async ({ p
   const rerunRecognitionButton = patternActionButton(page, "库存充足图纸", "重新识别");
   await expect(rerunRecognitionButton).not.toHaveAttribute("aria-disabled", "true");
   const beforePatternRerunFailure = await snapshotActiveAccountData(page);
-  await page.evaluate(() => window.localStorage.setItem("bead-count/test-file-stage-delay-ms", "450"));
-  await page.evaluate(() => window.localStorage.setItem("bead-count/test-busy-stage-delay-ms", "450"));
+  await page.evaluate(() => window.localStorage.setItem("bead-count/test-file-stage-delay-ms", "3000"));
+  await page.evaluate(() => window.localStorage.setItem("bead-count/test-busy-stage-delay-ms", "3000"));
   await failNextStateSave(page, "模拟图纸重新识别保存失败");
   await rerunRecognitionButton.click();
   await expect(page.getByLabel("库存充足图纸 正在识别色号用量")).toBeVisible();

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-12T09:49:08.103Z",
+  "generatedAt": "2026-08-12T10:44:00.830Z",
   "sourceSnapshots": [
     {
       "file": "scripts/prepare-native-app-launch.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
-      "sha256": "fd938ab584b044ff7064648a63a6a5be971c02e47d4bea18b4df993f97586422"
+      "sha256": "79b63e1ad05ae6ecc417295ecc99b2bad4c784f2aa4b4d92aeabcd0647ec9b7b"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "9c5aba8e5c5123819dd32b5bfe391b1b897103a853749325b24e6c2c119a3fc2"
+      "sha256": "622d20288bdbac8dac58cd30bd28cf37ddfa9e746f4ef5a144ce8ccbfbb76e33"
     }
   ],
   "passed": true,
@@ -55,7 +55,7 @@
     },
     "currentAppSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "d633bf375aca04691605b638e36f20eb1467c2b05517359b234e3498934cfbaf",
+      "value": "2a24409a86114ae4b41d967d4e2203872bf01de1e5ed6c78f1121af7ed38426d",
       "files": [
         "App.tsx",
         "app.json",
@@ -70,8 +70,8 @@
         "src/lib/types.ts"
       ]
     },
-    "matchesCurrentSource": true,
-    "rebuildRequired": false
+    "matchesCurrentSource": false,
+    "rebuildRequired": true
   },
   "adb": {
     "adbExists": true,
@@ -94,7 +94,7 @@
   "status": "blocked",
   "assessment": {
     "launchReady": false,
-    "result": "no_adb_device_online_for_native_app_launch",
-    "reason": "No adb device is currently online, so the APK cannot be installed or foregrounded from this workstation."
+    "result": "apk_stale_for_native_app_launch",
+    "reason": "APK at /tmp/bead_count_prebuild_1786338261/android/app/build/outputs/apk/release/app-release.apk was built from app source fingerprint d633bf375aca04691605b638e36f20eb1467c2b05517359b234e3498934cfbaf, but the current workspace fingerprint is 2a24409a86114ae4b41d967d4e2203872bf01de1e5ed6c78f1121af7ed38426d. Rebuild the native APK from current sources before adb install or provide a separately verified APK_PATH."
   }
 }

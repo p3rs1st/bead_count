@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-12T09:59:05.574Z",
+  "generatedAt": "2026-08-12T10:54:21.516Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-preflight-negative.ts",
@@ -27,43 +27,43 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "291336284668021fa3770ecc5425511465a1f80b59071a731f487ec3e42e3578"
+      "sha256": "2dfbcb688046bf190172793f66d09df8fa23647f24c9d6a3b6cc0a3bb3eb5f6c"
     },
     {
       "file": "docs/test-cases/native-manual-device-session.sh",
-      "sha256": "825bb9cea1bc53cf064adf318997ef07375ca23cebbfe341146f7b5a9e83a6eb"
+      "sha256": "f1db3a56c0a6b774857c34da9ee1bb34b8b1eb25a7b5c4ae5fc79ee8d918304d"
     },
     {
       "file": "docs/test-cases/native-manual-session-script-report.json",
-      "sha256": "8230a7c8d6d38a848b4f3d6488f5f2459312183334062efafd3011d653a58629"
+      "sha256": "1a3c35d55e92f7d006545ee7d37780467a22bc0de3545cdf9f99af6f9c2778c5"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "8dd89c52b794d163d66206aab9a09a7315df52483962ef2b1146a195f7f791ea"
+      "sha256": "e96c3ca352596072563c091a8763883b1341592faf20e2b2d2b2bc9a774ff18d"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "213866cc9c4fb8afd6dba690868352f02af0df05e73ed3c33785f3da45c095db"
+      "sha256": "8f403933173ef804928ab5a7673d59de59cd48fed53836d3d4c728a26ccec58c"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "d247c5aeeb4be9d074118d2766d090684450ade98e55013ea9462925075b6ee3"
+      "sha256": "f4ef9ebd80ab59bcce29e7c6cdd649604e0aefb687ccd4218f4453e8826b89ae"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "d5df1de4a5968f0567b20b12466ba1967a66851f6f6ef52039510d3927607e2a"
+      "sha256": "1c5bee6c6e52363fe98b8640fde686f6ccdaa81be2c3ffe385a5de30977d8c36"
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
-      "sha256": "fd938ab584b044ff7064648a63a6a5be971c02e47d4bea18b4df993f97586422"
+      "sha256": "79b63e1ad05ae6ecc417295ecc99b2bad4c784f2aa4b4d92aeabcd0647ec9b7b"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "7ea16fee8800e6fd3b7b577ea642daaaa95323514410ae58ce75e3f7904aa8e3"
+      "sha256": "38d7865ac4b91fc6f1f267804b4604a1101bdf238ae8e39e2958ceb518a742a4"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "d4bfa376a14eba928f892f2ee12ababa6feed2e38144a0fb9d7a4df6e42839f6"
+      "sha256": "fd50ad876fcc8669a1458761dfd5092232f769a20ecfbaacbb19dc77feb678fa"
     }
   ],
   "passed": true,
@@ -267,7 +267,7 @@
         "  },",
         "  expected: {",
         "    algorithm: 'sha256',",
-        "    value: 'd633bf375aca04691605b638e36f20eb1467c2b05517359b234e3498934cfbaf',",
+        "    value: '2a24409a86114ae4b41d967d4e2203872bf01de1e5ed6c78f1121af7ed38426d',",
         "    files: [",
         "      'App.tsx',",
         "      'app.json',",
@@ -303,7 +303,7 @@
         "    triggerUncaughtException(",
         "    ^",
         "AssertionError [ERR_ASSERTION]: direct build APK rebuild flag must follow debug/release source freshness",
-        "true !== false",
+        "false !== true",
         "    at assert (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:1133:8)",
         "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-session-preflight.ts:1549:75)",
         "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
@@ -316,8 +316,8 @@
         "    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:200:7) {",
         "  generatedMessage: false,",
         "  code: 'ERR_ASSERTION',",
-        "  actual: true,",
-        "  expected: false,",
+        "  actual: false,",
+        "  expected: true,",
         "  operator: 'strictEqual'",
         "}",
         "Node.js v22.16.0"
@@ -341,7 +341,7 @@
         "  },",
         "  expected: {",
         "    algorithm: 'sha256',",
-        "    value: 'd633bf375aca04691605b638e36f20eb1467c2b05517359b234e3498934cfbaf',",
+        "    value: '2a24409a86114ae4b41d967d4e2203872bf01de1e5ed6c78f1121af7ed38426d',",
         "    files: [",
         "      'App.tsx',",
         "      'app.json',",
@@ -519,7 +519,7 @@
   },
   "finalPreflight": {
     "exitCode": 0,
-    "status": "blocked_no_adb_device",
+    "status": "blocked_stale_apk_source",
     "manualCasesStillRequired": true
   },
   "assertions": [

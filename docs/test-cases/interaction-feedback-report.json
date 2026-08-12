@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-12T08:23:12.592Z",
+  "generatedAt": "2026-08-12T10:41:06.911Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "9418a4f09ca18eb247632dd5c246d14fc7b70d9688df223909560b3dfdff0ed5"
+      "sha256": "f6e764eee8076654f936c3d281d1ed7ac27cb260d90afebf61b3883284086ea2"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "a8c208457805cec6a53949c46f76124046640c41d0f9b904f7572f200ea505bd"
+      "sha256": "2be88f832ef26df79a53386017a7f2d79d9b7de4d7f037be246c9380235a32d3"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,13 +24,13 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "20b781fc28630bf46432d57dfc9fdcb4c3e87e14d952c45de06010f3b731fa58"
+      "sha256": "f47e0b548efe04b9603e6c9d7eca3709d8886c4e61613724a6ad729c77a0d67e"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1711,
+    "sourceCheckCount": 1713,
     "reportReferenceCount": 104,
     "checkedItemCount": 514
   },
@@ -61,7 +61,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 356,
+      "sourceCheckCount": 357,
       "reportEvidence": [
         {
           "reports": [
@@ -966,7 +966,7 @@
     {
       "id": "pattern-rerun-recognition",
       "label": "图纸重新识别",
-      "sourceCheckCount": 18,
+      "sourceCheckCount": 19,
       "reportEvidence": [
         {
           "reports": [

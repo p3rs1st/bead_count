@@ -4176,7 +4176,7 @@ function AppContent() {
           : await recognizePatternImage(recognitionImageUri || imageUri);
         const recognitionMethod = recognitionMethodLabel(recognition.method);
         const recognizedBeadTotal = totalPatternBeadRows(recognition.beads);
-        await setBusyStage('保存识别结果');
+        await setBusyStage('保存识别结果', { delay: 'file' });
         const currentAccountData = stateRef.current?.dataByAccount[accountId] ?? emptyAccountData();
         const nextPatterns = await replacePatternByIdResponsive(currentAccountData.patterns, patternId, (item) => ({
           ...item,
@@ -4490,7 +4490,7 @@ function AppContent() {
         const recognition = await recognizeStoredPatternImage(patternImageUri);
         const recognitionMethod = recognitionMethodLabel(recognition.method);
         const recognizedBeadTotal = totalPatternBeadRows(recognition.beads);
-        await setBusyStage('保存识别结果');
+        await setBusyStage('保存识别结果', { delay: 'file' });
         const latestAccountData = stateRef.current?.dataByAccount[accountId] ?? emptyAccountData();
         const successPatterns = await replacePatternByIdResponsive(latestAccountData.patterns, pattern.id, (item) => ({
           ...item,
