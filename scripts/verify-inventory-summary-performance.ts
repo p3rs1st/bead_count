@@ -261,8 +261,10 @@ assertExcludes(appSource, "queryMard.trim() ? `MARD ${queryMard.trim()}` : '',",
 assertExcludes(appSource, "queryCoco.trim() ? `COCO ${queryCoco.trim()}` : '',", "repeated query input trim");
 assertIncludes(appSource, "const isQueryClearDisabled = !hasQueryInput || isBusy;", "precomputed inventory disabled states");
 assertIncludes(appSource, "const queryEditActionText = queryColor ? '编辑' : '待查询';", "empty query action labels");
-assertIncludes(appSource, "const queryReplenishFillText = !queryColor ? '待查询' : queryReplenishAmount <= 0 ? '无需补货' : '补齐';", "empty query action labels");
-assertIncludes(appSource, "const queryPatternDemandFillText = !queryColor ? '待查询' : !queryPatternDemand?.combinedMissing ? '无需补图纸' : '补图纸';", "empty query action labels");
+assertIncludes(appSource, "const queryReplenishBusyActionText = busy === '整理查询补货' ? '整理中' : '处理中';", "query fill busy action labels");
+assertIncludes(appSource, "const queryPatternDemandFillBusyActionText = busy === '整理查询缺口' ? '整理中' : '处理中';", "query fill busy action labels");
+assertIncludes(appSource, "const queryReplenishFillText = !queryColor ? '待查询' : queryReplenishAmount <= 0 ? '无需补货' : isBusy ? queryReplenishBusyActionText : '补齐';", "empty query action labels");
+assertIncludes(appSource, "const queryPatternDemandFillText = !queryColor ? '待查询' : !queryPatternDemand?.combinedMissing ? '无需补图纸' : isBusy ? queryPatternDemandFillBusyActionText : '补图纸';", "empty query action labels");
 assertIncludes(appSource, "const queryClearActionText = hasQueryInput ? '清空' : '无内容';", "empty query action labels");
 assertIncludes(appSource, "const isBatchActionDisabled = !hasBatchInput || isBusy;", "precomputed inventory disabled states");
 assertIncludes(appSource, "const singleApplyBusyActionText = busy === '保存库存' ? '保存中' : '处理中';", "empty inventory action labels");
