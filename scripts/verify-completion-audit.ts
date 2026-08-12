@@ -404,6 +404,7 @@ type NativeTargetWaitVerifierReport = {
 
 const nativeTargetWaitCommand =
   "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait";
+const nativeTargetWaitEvidence = "docs/test-cases/native-target-signal-wait-report.json";
 const nativeHostCapabilityCommand = "npm run test:native-host-capability";
 const nativeHostCapabilityEvidence = "docs/test-cases/native-host-capability-report.json";
 
@@ -26915,8 +26916,11 @@ const nativeManualTargetSignalIntakeAudit: NativeManualTargetSignalIntakeAudit =
   ],
   evidenceArtifacts: [
     nativeHostCapabilityEvidence,
+    nativeTargetWaitEvidence,
     "docs/test-cases/native-target-signal-report.json",
     "docs/test-cases/native-unblocker-report.json",
+    "docs/test-cases/native-manual-device-session.sh",
+    "docs/test-cases/native-manual-session-preflight-report.json",
   ],
   currentDiagnosticActions: nativeTargetSignalReport.currentDiagnosticActions,
   unblockSequence: nativeTargetSignalReport.unblockSequence,
@@ -27024,6 +27028,14 @@ assert(
 assert(
   nativeManualTargetSignalIntakeAudit.unblockSequence.every((step) => step.action && step.evidence),
   "native manual target signal intake audit unblock steps must expose action and evidence",
+);
+assert(
+  nativeManualTargetSignalIntakeAudit.unblockSequence.every(
+    (step) =>
+      nativeManualTargetSignalIntakeAudit.evidenceArtifacts.includes(step.evidence) ||
+      nativeManualTargetSignalIntakeAudit.currentDiagnosticActions.some((action) => action.evidence === step.evidence),
+  ),
+  "native manual target signal intake audit top-level evidence artifacts must cover every unblock-step evidence path",
 );
 for (const command of nativeManualTargetSignalIntakeAudit.verificationCommands) {
   assertKnownUnblockCommand(command, "native manual target signal intake audit");
