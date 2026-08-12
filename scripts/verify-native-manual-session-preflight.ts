@@ -38,6 +38,8 @@ type NextActionsRecommendedPhase = {
 type NextActionsConnectPhase = NextActionsRecommendedPhase & {
   phase: "connect-target";
   rerunGate: NativeRerunGate;
+  fallbackAdbCommand: string;
+  diagnosticAdbCommand: string;
 };
 
 type NextActionsCapturePhase = NextActionsRecommendedPhase & {
@@ -177,6 +179,8 @@ type SessionScriptReport = {
     };
     recommendedAdbCommand: string;
     recommendedAdbCommandSource: string;
+    fallbackAdbCommand: string;
+    fallbackAdbCommandSource: string;
     runtimeRerunGate: {
       report: string;
       commandBeforeExecution: string;
@@ -1342,6 +1346,8 @@ let report = {
       androidSdkPathBootstrap: sessionScriptReport.script.androidSdkPathBootstrap,
       recommendedAdbCommand: sessionScriptReport.script.recommendedAdbCommand,
       recommendedAdbCommandSource: sessionScriptReport.script.recommendedAdbCommandSource,
+      fallbackAdbCommand: sessionScriptReport.script.fallbackAdbCommand,
+      fallbackAdbCommandSource: sessionScriptReport.script.fallbackAdbCommandSource,
       appSourceFingerprint: sessionScriptReport.script.appSourceFingerprint,
       prepareCommandCount: sessionScriptReport.commandSummary.prepareCommandCount,
       captureCommandCount: sessionScriptReport.commandSummary.captureCommandCount,

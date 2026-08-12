@@ -753,6 +753,8 @@ const nextActionsReport = readJson<{
       detail: string;
       recommendedAdbCommand: string;
       recommendedAdbCommandSource: string;
+      fallbackAdbCommand: string;
+      fallbackAdbCommandSource: string;
       diagnosticAdbCommand: string;
       hostCapabilityCommand: string;
       hostCapabilityReport: string;
@@ -1211,12 +1213,22 @@ assert.deepEqual(
   {
     recommendedAdbCommand: nextActionsReport.recommendedSequence[0].recommendedAdbCommand,
     recommendedAdbCommandSource: nextActionsReport.recommendedSequence[0].recommendedAdbCommandSource,
+    fallbackAdbCommand: nextActionsReport.recommendedSequence[0].fallbackAdbCommand,
+    fallbackAdbCommandSource: nextActionsReport.recommendedSequence[0].fallbackAdbCommandSource,
+    diagnosticAdbCommand: nextActionsReport.recommendedSequence[0].diagnosticAdbCommand,
   },
   {
     recommendedAdbCommand: "adb",
     recommendedAdbCommandSource: "bootstrapped Android SDK platform-tools PATH",
+    fallbackAdbCommand: nextActionsReport.recommendedSequence[0].diagnosticAdbCommand,
+    fallbackAdbCommandSource: "absolute Android SDK platform-tools path for shells that do not bootstrap PATH",
+    diagnosticAdbCommand: nextActionsReport.recommendedSequence[0].diagnosticAdbCommand,
   },
   "native manual handoff must consume bootstrapped adb guidance from next-actions",
+);
+assert(
+  nextActionsReport.recommendedSequence[0].fallbackAdbCommand.endsWith("/platform-tools/adb"),
+  "native manual handoff fallback adb command must expose the absolute platform-tools adb path",
 );
 assert.deepEqual(
   nextActionsReport.recommendedSession.recommendedConnectedDeviceSequence,
@@ -2861,6 +2873,8 @@ let report = {
     status: nextActionsReport.recommendedSequence[0].status,
     recommendedAdbCommand: nextActionsReport.recommendedSequence[0].recommendedAdbCommand,
     recommendedAdbCommandSource: nextActionsReport.recommendedSequence[0].recommendedAdbCommandSource,
+    fallbackAdbCommand: nextActionsReport.recommendedSequence[0].fallbackAdbCommand,
+    fallbackAdbCommandSource: nextActionsReport.recommendedSequence[0].fallbackAdbCommandSource,
     diagnosticAdbCommand: nextActionsReport.recommendedSequence[0].diagnosticAdbCommand,
     hostCapabilityCommand: nextActionsReport.recommendedSequence[0].hostCapabilityCommand,
     hostCapabilityReport: nextActionsReport.recommendedSequence[0].hostCapabilityReport,
@@ -3028,6 +3042,7 @@ const handoffMarkdown = [
   `- Repeat blocked native attempts: ${report.rerunGate.shouldRepeatBlockedNativeAttempts}`,
   `- Connect target status: ${report.connectTarget.status}`,
   `- Recommended adb command: \`${report.connectTarget.recommendedAdbCommand}\` (${report.connectTarget.recommendedAdbCommandSource})`,
+  `- Fallback adb command: \`${report.connectTarget.fallbackAdbCommand}\` (${report.connectTarget.fallbackAdbCommandSource})`,
   "",
   "Connect target unblock sequence:",
   ...report.connectTarget.unblockSequence.flatMap((step) => [

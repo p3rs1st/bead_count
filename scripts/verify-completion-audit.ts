@@ -6706,6 +6706,8 @@ const nativeManualHandoffReport = JSON.parse(readText("docs/test-cases/native-ma
     status: string;
     recommendedAdbCommand: string;
     recommendedAdbCommandSource: string;
+    fallbackAdbCommand: string;
+    fallbackAdbCommandSource: string;
     diagnosticAdbCommand: string;
     hostCapabilityCommand: string;
     hostCapabilityReport: string;
@@ -7448,6 +7450,8 @@ const nativeManualSessionScriptReport = JSON.parse(
     };
     recommendedAdbCommand: string;
     recommendedAdbCommandSource: string;
+    fallbackAdbCommand: string;
+    fallbackAdbCommandSource: string;
     phases: string[];
     appSourceFingerprint: {
       algorithm: "sha256";
@@ -7788,6 +7792,8 @@ const nativeManualSessionPreflightReport = JSON.parse(
       };
       recommendedAdbCommand: string;
       recommendedAdbCommandSource: string;
+      fallbackAdbCommand: string;
+      fallbackAdbCommandSource: string;
       appSourceFingerprint: {
         algorithm: "sha256";
         value: string;
@@ -8288,6 +8294,8 @@ const nativeManualNextActionsReport = JSON.parse(readText("docs/test-cases/nativ
       detail: string;
       recommendedAdbCommand: string;
       recommendedAdbCommandSource: string;
+      fallbackAdbCommand: string;
+      fallbackAdbCommandSource: string;
       diagnosticAdbCommand: string;
       hostCapabilityCommand: string;
       hostCapabilityReport: string;
@@ -16034,12 +16042,20 @@ assert.deepEqual(
   {
     command: nativeManualSessionScriptReport.script.recommendedAdbCommand,
     source: nativeManualSessionScriptReport.script.recommendedAdbCommandSource,
+    fallback: nativeManualSessionScriptReport.script.fallbackAdbCommand,
+    fallbackSource: nativeManualSessionScriptReport.script.fallbackAdbCommandSource,
   },
   {
     command: "adb",
     source: "bootstrapped Android SDK platform-tools PATH",
+    fallback: nativeManualNextActionsReport.recommendedSequence[0].diagnosticAdbCommand,
+    fallbackSource: "absolute Android SDK platform-tools path for shells that do not bootstrap PATH",
   },
   "native manual session script must recommend adb through the bootstrapped Android SDK PATH",
+);
+assert(
+  nativeManualSessionScriptReport.script.fallbackAdbCommand.endsWith("/platform-tools/adb"),
+  "native manual session script fallback adb command must expose the absolute platform-tools adb path",
 );
 assert.deepEqual(
   nativeManualSessionScriptReport.script.phases,
@@ -16310,6 +16326,9 @@ assert(
   nativeManualSessionScriptReport.planSummaryLines.includes("Native/manual status: missing_native_manual_evidence") &&
     nativeManualSessionScriptReport.planSummaryLines.includes(
       "Recommended adb command: adb (resolved from bootstrapped Android SDK platform-tools PATH)",
+    ) &&
+    nativeManualSessionScriptReport.planSummaryLines.includes(
+      `Fallback adb command: ${nativeManualSessionScriptReport.script.fallbackAdbCommand} (${nativeManualSessionScriptReport.script.fallbackAdbCommandSource})`,
     ) &&
     nativeManualSessionScriptReport.planSummaryLines.includes(
       `Current app source fingerprint (${manualPlanReport.appSourceFingerprint.algorithm}): ${manualPlanReport.appSourceFingerprint.value}`,
@@ -16602,6 +16621,9 @@ assert(
     nativeManualSessionScript.includes('ANDROID_HOME="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"') &&
     nativeManualSessionScript.includes('export PATH="$ANDROID_SDK_ROOT/platform-tools:${PATH:-}"') &&
     nativeManualSessionScript.includes("Recommended adb command: adb (resolved from bootstrapped Android SDK platform-tools PATH)") &&
+    nativeManualSessionScript.includes(
+      `Fallback adb command: ${nativeManualSessionScriptReport.script.fallbackAdbCommand} (${nativeManualSessionScriptReport.script.fallbackAdbCommandSource})`,
+    ) &&
     nativeManualSessionScript.includes(
       `Current app source fingerprint (${manualPlanReport.appSourceFingerprint.algorithm}): ${manualPlanReport.appSourceFingerprint.value}`,
     ) &&
@@ -17104,6 +17126,8 @@ assert.deepEqual(
     androidSdkPathBootstrap: nativeManualSessionScriptReport.script.androidSdkPathBootstrap,
     recommendedAdbCommand: nativeManualSessionScriptReport.script.recommendedAdbCommand,
     recommendedAdbCommandSource: nativeManualSessionScriptReport.script.recommendedAdbCommandSource,
+    fallbackAdbCommand: nativeManualSessionScriptReport.script.fallbackAdbCommand,
+    fallbackAdbCommandSource: nativeManualSessionScriptReport.script.fallbackAdbCommandSource,
     appSourceFingerprint: nativeManualSessionScriptReport.script.appSourceFingerprint,
     prepareCommandCount: nativeManualSessionScriptReport.commandSummary.prepareCommandCount,
     captureCommandCount: nativeManualSessionScriptReport.commandSummary.captureCommandCount,
@@ -20632,6 +20656,16 @@ assert.equal(
   "native manual next-actions connect phase must expose the bootstrapped adb source",
 );
 assert.equal(
+  nextActionConnectPhase.fallbackAdbCommand,
+  nativeUnblockerReport.currentEnvironment.recommendedAdbCommand,
+  "native manual next-actions connect phase must expose the absolute adb fallback command",
+);
+assert.equal(
+  nextActionConnectPhase.fallbackAdbCommandSource,
+  "absolute Android SDK platform-tools path for shells that do not bootstrap PATH",
+  "native manual next-actions connect phase must explain the absolute adb fallback source",
+);
+assert.equal(
   nextActionConnectPhase.diagnosticAdbCommand,
   nativeUnblockerReport.currentEnvironment.recommendedAdbCommand,
   "native manual next-actions connect phase must preserve the diagnostic absolute adb command",
@@ -21576,6 +21610,8 @@ assert.deepEqual(
     status: nativeManualNextActionsReport.recommendedSequence[0].status,
     recommendedAdbCommand: nativeManualNextActionsReport.recommendedSequence[0].recommendedAdbCommand,
     recommendedAdbCommandSource: nativeManualNextActionsReport.recommendedSequence[0].recommendedAdbCommandSource,
+    fallbackAdbCommand: nativeManualNextActionsReport.recommendedSequence[0].fallbackAdbCommand,
+    fallbackAdbCommandSource: nativeManualNextActionsReport.recommendedSequence[0].fallbackAdbCommandSource,
     diagnosticAdbCommand: nativeManualNextActionsReport.recommendedSequence[0].diagnosticAdbCommand,
     hostCapabilityCommand: nativeManualNextActionsReport.recommendedSequence[0].hostCapabilityCommand,
     hostCapabilityReport: nativeManualNextActionsReport.recommendedSequence[0].hostCapabilityReport,

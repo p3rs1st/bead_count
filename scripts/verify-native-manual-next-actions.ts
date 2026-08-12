@@ -317,6 +317,7 @@ const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-next-actions-report.json");
 const RECOMMENDED_ADB_COMMAND = "adb";
 const RECOMMENDED_ADB_COMMAND_SOURCE = "bootstrapped Android SDK platform-tools PATH";
+const FALLBACK_ADB_COMMAND_SOURCE = "absolute Android SDK platform-tools path for shells that do not bootstrap PATH";
 const WIRELESS_ADB_TARGET_REPORT = "docs/test-cases/wireless-adb-target-report.json";
 const WIRELESS_ADB_TARGET_MARKDOWN = "docs/test-cases/wireless-adb-target.md";
 const APP_SOURCE_FINGERPRINT_FILES = [
@@ -1099,6 +1100,8 @@ const recommendedSequence = [
     detail: nativeUnblockerReport.assessment.reason,
     recommendedAdbCommand: RECOMMENDED_ADB_COMMAND,
     recommendedAdbCommandSource: RECOMMENDED_ADB_COMMAND_SOURCE,
+    fallbackAdbCommand: nativeUnblockerReport.currentEnvironment.recommendedAdbCommand,
+    fallbackAdbCommandSource: FALLBACK_ADB_COMMAND_SOURCE,
     diagnosticAdbCommand: nativeUnblockerReport.currentEnvironment.recommendedAdbCommand,
     hostCapabilityCommand: NATIVE_HOST_CAPABILITY_COMMAND,
     hostCapabilityReport: NATIVE_HOST_CAPABILITY_REPORT,
@@ -1157,6 +1160,8 @@ assert.deepEqual(
   {
     recommendedAdbCommand: recommendedSequence[0].recommendedAdbCommand,
     recommendedAdbCommandSource: recommendedSequence[0].recommendedAdbCommandSource,
+    fallbackAdbCommand: recommendedSequence[0].fallbackAdbCommand,
+    fallbackAdbCommandSource: recommendedSequence[0].fallbackAdbCommandSource,
     diagnosticAdbCommand: recommendedSequence[0].diagnosticAdbCommand,
     hostCapabilityCommand: recommendedSequence[0].hostCapabilityCommand,
     hostCapabilityReport: recommendedSequence[0].hostCapabilityReport,
@@ -1165,12 +1170,18 @@ assert.deepEqual(
   {
     recommendedAdbCommand: RECOMMENDED_ADB_COMMAND,
     recommendedAdbCommandSource: RECOMMENDED_ADB_COMMAND_SOURCE,
+    fallbackAdbCommand: nativeUnblockerReport.currentEnvironment.recommendedAdbCommand,
+    fallbackAdbCommandSource: FALLBACK_ADB_COMMAND_SOURCE,
     diagnosticAdbCommand: nativeUnblockerReport.currentEnvironment.recommendedAdbCommand,
     hostCapabilityCommand: NATIVE_HOST_CAPABILITY_COMMAND,
     hostCapabilityReport: NATIVE_HOST_CAPABILITY_REPORT,
     unblockSequence: nativeTargetSignalReport.unblockSequence,
   },
   "connect phase must recommend bootstrapped adb while preserving host diagnostics",
+);
+assert(
+  recommendedSequence[0].fallbackAdbCommand.endsWith("/platform-tools/adb"),
+  "connect phase fallback adb command must expose the absolute platform-tools adb path",
 );
 assert.equal(
   recommendedSequence[0].hostCapabilityCommand,

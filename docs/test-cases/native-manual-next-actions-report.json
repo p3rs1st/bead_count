@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-12T09:01:51.858Z",
+  "generatedAt": "2026-08-12T09:36:51.106Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-next-actions.ts",
-      "sha256": "c944d22285f7942e9844cf206e689b4ad2b955643ee834918f6a71f23a9b7b3c"
+      "sha256": "57a8d4751877fd4b8116d51573ca8bab0033a4df258d815429cf2ed5cc5ccf8c"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -27,27 +27,27 @@
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-      "sha256": "764600f1769b1dfd1118e8404062a0d9becf319a861dc8021b4bfdf44cec8a64"
+      "sha256": "c96189316d550d962c55eabcacec942711039a14934dc2f3cf37c0eb1dda2de0"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "aca56774c39ce24d1b10658b2828a4059eec30702ae1600c704b801701472f21"
+      "sha256": "93f9822d364f976eb42a954e7a38c5f21e09c50927d6b7319c84437ff3f9788f"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "fb519eb888d1fcdb19a5cc13e0db0dd031a27a39e94f2b828284523839f47f29"
+      "sha256": "ee285b33b3029760e64d58be77c21b0b3497be7ef7fdcd09a17aec9bff05b317"
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "8b944ac6794904071312a249f1880780f4b51b132bfbb1fe2bcecdaed0a4d7e0"
+      "sha256": "06101dbeda0bdb1228d9e2d00ba411978367d6ae461af20841a3306f5f5602bb"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "1da08f769c2031265d9e5ff7267842d57eae56988ae85722d0cf2fa3e03c6e4b"
+      "sha256": "f2bd02db61c007a5c2fea9ae089031849d8877db5608e2052d6ffef8fcc6dbda"
     },
     {
       "file": "docs/test-cases/native-target-signal-report.json",
-      "sha256": "305200706cdb96cff4a2db6a8e02985aa77c3fec40652905fbb5f1a23d9790a0"
+      "sha256": "9397401415e91595f6fead1bcd90d058b1f6369ac631794c8f8cfa5073175ffd"
     },
     {
       "file": "docs/test-cases/wireless-adb-target-report.json",
@@ -55,19 +55,19 @@
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "b6b664dc65bdf2612e217fa817208903080d0624594d22eb0ba256fb1b7c245f"
+      "sha256": "28dd501d08c4866ae1f5e1c2de0966ee9db16a909c0175f16a46adbfc005a3d1"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "de6628a727adb9c6735cbfcbe376a40a4bdba457b5aa2038a91ec4a6d74b8423"
+      "sha256": "d3506d90fc68b16011374ed239e7f4c9e249e135f72d4492e5b0405967a6808f"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "04bdc04c37ef2f51e195cfd93575619d1b185fd37a1b221ee35c560047fc8d81"
+      "sha256": "b61bfc724aff370ac9347337019103a659be6088d33075ed2c3c2349cdadd4ee"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "3ddb70050f638980f064f9781d65ca7d5161a05b1281586cce3a133a68ac6021"
+      "sha256": "a8695919abfb276df6f28b63338351b46704ee055b054b772aed89dd5678d1c8"
     }
   ],
   "manualPlanReport": {
@@ -417,6 +417,8 @@
       "detail": "No adb device is online, /dev/kvm is unavailable, emulator acceleration check fails, and prior persisted-package plus quick-capture probes did not produce usable app UI.",
       "recommendedAdbCommand": "adb",
       "recommendedAdbCommandSource": "bootstrapped Android SDK platform-tools PATH",
+      "fallbackAdbCommand": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb",
+      "fallbackAdbCommandSource": "absolute Android SDK platform-tools path for shells that do not bootstrap PATH",
       "diagnosticAdbCommand": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb",
       "hostCapabilityCommand": "npm run test:native-host-capability",
       "hostCapabilityReport": "docs/test-cases/native-host-capability-report.json",

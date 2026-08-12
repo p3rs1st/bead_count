@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-12T09:02:37.804Z",
+  "generatedAt": "2026-08-12T09:36:52.312Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "5ab848a31adfe892626991905d09aa2b27fc91878c9f8c5c0d2eb217a7412fb5"
+      "sha256": "9eec9d7e0af0cdfb40a209bf246c217c6cd6581088a3105fe0e2005bc30f29fb"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -23,19 +23,19 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "8b944ac6794904071312a249f1880780f4b51b132bfbb1fe2bcecdaed0a4d7e0"
+      "sha256": "06101dbeda0bdb1228d9e2d00ba411978367d6ae461af20841a3306f5f5602bb"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "8e3601d0aeef3bf8de06e6cc6c60853c039d2d89972c53e4c7c6ce3c32cb380c"
+      "sha256": "6dc5e67fb20f2bc6a331808a49815e311030ce677db85128ad07ab9b204a0fcc"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "fb519eb888d1fcdb19a5cc13e0db0dd031a27a39e94f2b828284523839f47f29"
+      "sha256": "ee285b33b3029760e64d58be77c21b0b3497be7ef7fdcd09a17aec9bff05b317"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "cafe23df1a73e7303b980fd1719202f5b3277498cd9ef11d1236c6f387a5a49a"
+      "sha256": "10d83afd7090d420936783209f813690344c9db35232d5652a4c2893ec72b380"
     }
   ],
   "passed": true,
@@ -77,8 +77,8 @@
   },
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "ab596bd662b8beedffe996adad159973765cd6fefa127e73c4d04a7ab458b734",
-    "lineCount": 677,
+    "sha256": "825bb9cea1bc53cf064adf318997ef07375ca23cebbfe341146f7b5a9e83a6eb",
+    "lineCount": 678,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
     "phaseVariable": "NATIVE_SESSION_PHASE",
@@ -96,6 +96,8 @@
     },
     "recommendedAdbCommand": "adb",
     "recommendedAdbCommandSource": "bootstrapped Android SDK platform-tools PATH",
+    "fallbackAdbCommand": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb",
+    "fallbackAdbCommandSource": "absolute Android SDK platform-tools path for shells that do not bootstrap PATH",
     "phases": [
       "plan",
       "post-signal-check",
@@ -597,6 +599,7 @@
     "Required cases: 8",
     "Capture commands: 31",
     "Recommended adb command: adb (resolved from bootstrapped Android SDK platform-tools PATH)",
+    "Fallback adb command: /data00/home/liucaiyu/Android/Sdk/platform-tools/adb (absolute Android SDK platform-tools path for shells that do not bootstrap PATH)",
     "Current app source fingerprint (sha256): d633bf375aca04691605b638e36f20eb1467c2b05517359b234e3498934cfbaf",
     "App source fingerprint files: App.tsx, app.json, package.json, package-lock.json, tsconfig.json, src/lib/files.ts, src/lib/inventory.ts, src/lib/palette.ts, src/lib/patternRecognition.ts, src/lib/storage.ts, src/lib/types.ts",
     "Device-readiness blockers: device_evidence=blocked, fixture_staging=blocked, app_launch=blocked",

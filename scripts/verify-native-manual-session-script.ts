@@ -76,6 +76,10 @@ type NextActionsConnectPhase = {
   status: string;
   detail: string;
   recommendedAdbCommand: string;
+  recommendedAdbCommandSource: string;
+  fallbackAdbCommand: string;
+  fallbackAdbCommandSource: string;
+  diagnosticAdbCommand: string;
   rerunGate: NativeRerunGate;
   unblockSequence: Array<{
     id: string;
@@ -547,6 +551,25 @@ assert(
   "session script must preserve current app launch prep state",
 );
 assert.equal(connectPhase.phase, "connect-target", "session script connect phase changed");
+assert.equal(
+  connectPhase.recommendedAdbCommand,
+  "adb",
+  "session script connect phase must keep adb as the command inside the bootstrapped session shell",
+);
+assert.equal(
+  connectPhase.recommendedAdbCommandSource,
+  "bootstrapped Android SDK platform-tools PATH",
+  "session script connect phase must preserve the bootstrapped adb command source",
+);
+assert.equal(
+  connectPhase.fallbackAdbCommand,
+  connectPhase.diagnosticAdbCommand,
+  "session script connect phase fallback adb command must mirror the diagnostic absolute adb command",
+);
+assert(
+  connectPhase.fallbackAdbCommand.endsWith("/platform-tools/adb"),
+  "session script connect phase fallback adb command must expose the absolute platform-tools adb path",
+);
 assert.equal(
   connectPhase.rerunGate.shouldRepeatBlockedNativeAttempts,
   connectPhase.rerunGate.status === "native_target_signal_available",
@@ -1146,7 +1169,8 @@ const sessionLines = [
     : ['  echo "  - None"']),
   `  echo "Required cases: ${nextActionsReport.totals.caseCount}"`,
   `  echo "Capture commands: ${nextActionsReport.totals.captureCommandCount}"`,
-  '  echo "Recommended adb command: adb (resolved from bootstrapped Android SDK platform-tools PATH)"',
+  `  echo "Recommended adb command: ${connectPhase.recommendedAdbCommand} (resolved from ${connectPhase.recommendedAdbCommandSource})"`,
+  `  echo "Fallback adb command: ${connectPhase.fallbackAdbCommand} (${connectPhase.fallbackAdbCommandSource})"`,
   `  echo "Current app source fingerprint (${manualPlanReport.appSourceFingerprint.algorithm}): ${manualPlanReport.appSourceFingerprint.value}"`,
   `  echo "App source fingerprint files: ${manualPlanReport.appSourceFingerprint.files.join(", ")}"`,
   `  echo "Device-readiness blockers: device_evidence=${deviceReadinessSummary.deviceEvidenceStatus}, fixture_staging=${deviceReadinessSummary.fixtureStagingStatus}, app_launch=${deviceReadinessSummary.appLaunchPrepStatus}"`,
@@ -1470,7 +1494,10 @@ assert(
     nextActionsReport.totals.missingEvidenceFiles.every((evidence) =>
       dryRun.stdout.includes(`  - ${evidence.path} (${evidence.caseId}, ${evidence.kind})`),
     ) &&
-    dryRun.stdout.includes("Recommended adb command: adb (resolved from bootstrapped Android SDK platform-tools PATH)") &&
+    dryRun.stdout.includes(
+      `Recommended adb command: ${connectPhase.recommendedAdbCommand} (resolved from ${connectPhase.recommendedAdbCommandSource})`,
+    ) &&
+    dryRun.stdout.includes(`Fallback adb command: ${connectPhase.fallbackAdbCommand} (${connectPhase.fallbackAdbCommandSource})`) &&
     dryRun.stdout.includes("NATIVE_SESSION_PHASE=prepare") &&
     dryRun.stdout.includes("MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json") &&
     dryRun.stdout.includes("Finalization handoff:") &&
@@ -2134,8 +2161,10 @@ let report = {
       behavior:
         "preserve caller-provided ANDROID_SDK_ROOT/ANDROID_HOME when set, otherwise default to the local SDK and prepend platform-tools to PATH if present",
     },
-    recommendedAdbCommand: "adb",
-    recommendedAdbCommandSource: "bootstrapped Android SDK platform-tools PATH",
+    recommendedAdbCommand: connectPhase.recommendedAdbCommand,
+    recommendedAdbCommandSource: connectPhase.recommendedAdbCommandSource,
+    fallbackAdbCommand: connectPhase.fallbackAdbCommand,
+    fallbackAdbCommandSource: connectPhase.fallbackAdbCommandSource,
     phases: [
       "plan",
       "post-signal-check",
