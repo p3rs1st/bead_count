@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-13T13:58:03.904Z",
+  "generatedAt": "2026-08-13T14:33:26.345Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "680ca8bba4e153b3db419eb13cc74b818567100737d12db9c368e42ecbece399"
+      "sha256": "6b82c42e6850b1b56fa9d2d10d987d35e0837a6872436a0e1308bac194c1f8d5"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "e4ae6706fdf0d25e7cb259d6d5aa2e36e766d7ddac144ca4d348d54964b3f92f"
+      "sha256": "e22b84efa5c18d05e34b26a1a8616a119d8cf00af5221ccefaaa76b548002cc3"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,7 +24,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "0075072ed1b60e664a097cde46088a77b7d1c38c6e9b9ae732cfd0ce660ba956"
+      "sha256": "0423d80ed70e11fbd3d6ce6a8c34aea3231a56fac5450eb8442d0393111fa971"
     }
   ],
   "summary": {
@@ -367,7 +367,7 @@
             "pattern import completion notice summarizes recognized color and bead totals",
             "pattern import shows a save-recognition-result busy phase before completion",
             "pattern name input can be cleared before import",
-            "pattern name clear keeps inventory drafts unchanged",
+            "pattern name clear keeps pattern search filters and inventory drafts unchanged",
             "pattern name clear also clears stale failure panel",
             "pattern name clear stale failure path keeps inventory drafts unchanged",
             "pattern import save failure preserves name and leaves no pattern record",

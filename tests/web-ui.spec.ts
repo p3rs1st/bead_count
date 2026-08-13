@@ -3650,7 +3650,7 @@ test("pattern image import recognizes a local file from the web picker", async (
   await expect(patternNameClearButton).toContainText("清空");
   await patternNameClearButton.click();
   await expect(operationNotice(page)).toContainText("图纸名称已清空");
-  await expect(operationNotice(page)).toContainText("已清空待导入图纸名称，已丢弃“临时图纸名称”草稿；只清空待导入图纸名称，图纸、库存和库存输入均未改变。");
+  await expect(operationNotice(page)).toContainText("已清空待导入图纸名称，已丢弃“临时图纸名称”草稿；只清空待导入图纸名称，图纸列表、图纸搜索筛选、库存和库存输入草稿均未改变。");
   await expect(patternNameInput).toHaveValue("");
   await page.getByText("库存", { exact: true }).click();
   await expect(page.getByPlaceholder("mard").first()).toHaveValue("F2");
@@ -3707,6 +3707,12 @@ test("pattern image import recognizes a local file from the web picker", async (
   await expect(page.getByText("M H7 / C B09", { exact: true })).toBeVisible();
 
   await page.getByLabel("关闭图纸明细").click();
+  const patternSearchInput = page.getByRole("textbox", { name: "搜索图纸或色号" });
+  const patternFilterSummary = page.getByLabel("当前图纸筛选摘要");
+  await patternSearchInput.fill("Web 导入图纸");
+  await page.getByRole("button", { name: "显示识别异常图纸" }).click();
+  await expect(patternSearchInput).toHaveValue("Web 导入图纸");
+  await expect(patternFilterSummary).toContainText("当前筛选：识别异常 · 搜索：Web 导入图纸 · 0 张 · 总用量 0 个");
   await patternNameInput.fill("坏图纸");
   const invalidFileChooserPromise = page.waitForEvent("filechooser");
   const beforeInvalidPatternImport = await snapshotActiveAccountData(page);
@@ -3721,9 +3727,14 @@ test("pattern image import recognizes a local file from the web picker", async (
   await expect(patternNameClearButton).not.toHaveAttribute("aria-disabled", "true");
   await patternNameClearButton.click();
   await expect(operationNotice(page)).toContainText("图纸名称已清空");
-  await expect(operationNotice(page)).toContainText("已清空待导入图纸名称，已丢弃“坏图纸”草稿；只清空待导入图纸名称，图纸、库存和库存输入均未改变。");
+  await expect(operationNotice(page)).toContainText("已清空待导入图纸名称，已丢弃“坏图纸”草稿；只清空待导入图纸名称，图纸列表、图纸搜索筛选、库存和库存输入草稿均未改变。");
   await expect(patternNameInput).toHaveValue("");
+  await expect(patternSearchInput).toHaveValue("Web 导入图纸");
+  await expect(patternFilterSummary).toContainText("当前筛选：识别异常 · 搜索：Web 导入图纸 · 0 张 · 总用量 0 个");
   await expect(page.getByText("图片加载失败")).toHaveCount(0);
+  await getPatternResetButton(page).first().click();
+  await expect(patternSearchInput).toHaveValue("");
+  await expect(patternFilterSummary).toContainText("当前筛选：全部 · 1 张 · 总用量 32 个");
   await patternNameInput.fill("重试图纸");
   await expect(page.getByText("图片加载失败")).toHaveCount(0);
   const retryFileChooserPromise = page.waitForEvent("filechooser");
@@ -3760,8 +3771,8 @@ test("pattern image import recognizes a local file from the web picker", async (
         "pattern import flow hint explains background recognition and completion feedback",
         "pattern import target hint explains active-account pattern isolation",
         "pattern name input can be cleared before import",
-        "pattern name clear notice confirms cleared pending name and unchanged pattern data",
-        "pattern name clear keeps inventory drafts unchanged",
+        "pattern name clear notice confirms cleared pending name and preserved pattern search filters",
+        "pattern name clear keeps pattern search filters and inventory drafts unchanged",
         "generated JPEG pattern imports into pattern management",
         "browser base64 recognition completes through the UI",
         "legend-usage recognition note states the labeled color table took priority over grid-color estimation",
