@@ -4867,7 +4867,7 @@ function AppContent() {
     await runBusy('保存账号', async () => {
       await setBusyStage('检查账号');
       if (await accountNameExistsResponsive(stateRef.current?.accounts ?? [], nextName)) {
-        notify('无法创建账号', `已存在名为“${nextName}”的账号；已保留待创建名称草稿，账号列表和当前账号数据未改变。`, 'error');
+        notify('无法创建账号', `已存在名为“${nextName}”的账号；已保留待创建名称草稿，没有新增账号、切换当前账号或修改库存、图纸、账号搜索结果。`, 'error');
         return;
       }
       const account = createAccount(nextName);

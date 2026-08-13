@@ -2322,7 +2322,7 @@ const contracts: FeedbackContract[] = [
       { file: "tests/web-ui.spec.ts", snippet: "account creation save failure preserves active account data snapshot" },
       { file: "tests/web-ui.spec.ts", snippet: "account creation button recovers after save failure" },
       { file: "tests/web-ui.spec.ts", snippet: "account creation succeeds after save failure retry" },
-      { file: "App.tsx", snippet: "notify('无法创建账号', `已存在名为“${nextName}”的账号；已保留待创建名称草稿，账号列表和当前账号数据未改变。`, 'error');" },
+      { file: "App.tsx", snippet: "notify('无法创建账号', `已存在名为“${nextName}”的账号；已保留待创建名称草稿，没有新增账号、切换当前账号或修改库存、图纸、账号搜索结果。`, 'error');" },
       { file: "tests/web-ui.spec.ts", snippet: "duplicate account creation notice keeps pending name draft and unchanged data" },
       { file: "tests/web-ui.spec.ts", snippet: "correcting new account name clears the stale duplicate-name notice" },
       { file: "tests/web-ui.spec.ts", snippet: "new account name input can be cleared after save failure" },

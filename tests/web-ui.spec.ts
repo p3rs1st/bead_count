@@ -3123,7 +3123,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(createAndSwitchAccountButton).toContainText("创建并切换");
   await createAndSwitchAccountButton.click();
   await expect(operationNotice(page)).toContainText("无法创建账号");
-  await expect(operationNotice(page)).toContainText("已存在名为“备用账号”的账号；已保留待创建名称草稿，账号列表和当前账号数据未改变。");
+  await expect(operationNotice(page)).toContainText("已存在名为“备用账号”的账号；已保留待创建名称草稿，没有新增账号、切换当前账号或修改库存、图纸、账号搜索结果。");
   await expect(page.getByText("主账号 · 2 色 · 180 个")).toBeVisible();
   await expect(page.getByLabel("备用账号 切换账号")).toHaveCount(1);
   await page.getByText("库存", { exact: true }).click();

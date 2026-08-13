@@ -2334,7 +2334,7 @@ const busyProtectedActionCoverage = [
       "const accountNameExistsResponsive = async (accounts: AppState['accounts'], name: string, excludeAccountId = '') =>",
       "if (await accountNameExistsResponsive(stateRef.current?.accounts ?? [], nextName))",
       "if (await accountNameExistsResponsive(stateRef.current?.accounts ?? [], nextName, accountId))",
-      "notify('无法创建账号', `已存在名为“${nextName}”的账号；已保留待创建名称草稿，账号列表和当前账号数据未改变。`, 'error');",
+      "notify('无法创建账号', `已存在名为“${nextName}”的账号；已保留待创建名称草稿，没有新增账号、切换当前账号或修改库存、图纸、账号搜索结果。`, 'error');",
       "notify('无法切换账号', '目标账号不存在，请刷新账号列表后重试。', 'error');",
       "notify('无法重命名', '当前没有正在编辑的账号，请重新选择。', 'error');",
       "notify('账号名称未改变', `${account.name} 输入名称与当前名称一致，已关闭重命名编辑；账号名称、库存、图纸、当前账号和账号搜索结果均未改变。`, 'info');",
