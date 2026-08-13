@@ -2372,7 +2372,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(batchCodesInput(page)).toHaveValue("C5 H07 3");
   await expect(batchDeltaInput(page)).toHaveValue("");
   await expect(page.getByLabel("批量预览")).toContainText("将处理 1 种，合计 +3");
-  await batchCodesInput(page).fill("F2 C02 2");
+  await batchCodesInput(page).fill("F2 C02 2\nBAD ROW");
   await expect(page.getByLabel("批量预览")).toContainText("库存总数 45 → 47");
   await page.getByPlaceholder("mard").nth(1).fill("");
   await page.getByPlaceholder("coco").nth(1).fill("");
@@ -2380,6 +2380,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByLabel("补齐查询颜色").click();
   await expect(operationNotice(page)).toContainText("已填入查询颜色");
   await expect(operationNotice(page)).toContainText("已替换原有批量颜色草稿：1 种有效草稿，原本会使库存总数 45 → 47（+2）。");
+  await expect(operationNotice(page)).toContainText("同时丢弃 1 行无效草稿（色号需匹配色卡，数量需为非 0 整数），首行：BAD ROW。");
   await expect(batchCodesInput(page)).toHaveValue("C5 H07 3");
   await expect(batchDeltaInput(page)).toHaveValue("");
   await page.getByPlaceholder("mard").nth(1).fill("");
@@ -2775,6 +2776,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "batch palette shortcut closes pending color suggestions",
         "batch palette shortcut notice summarizes inserted rows without changing inventory",
         "batch palette shortcut notice explains existing batch input replacement",
+        "batch replacement notice reports ignored invalid draft rows",
         "batch reset clears palette rows and amount",
         "batch reset notice confirms cleared rows, amount, and unchanged inventory",
         "batch reset closes pending color suggestions",

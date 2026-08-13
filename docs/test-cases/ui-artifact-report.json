@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-13T04:21:46.699Z",
+  "generatedAt": "2026-08-13T04:44:33.243Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "41b080800823da16465691f3225e3e0bf2e5d2da54fccbfeefe787c0ed87af68"
+      "sha256": "8b4be0fad94731e7f2bf99dc366961e87122cee212d12d034d422e447eac794b"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "0baeb296f10a29203cc02318c5e98c256bd32a313e18c1dc930f283bcb93bd08"
+      "sha256": "40e15123c05798d4547ae15e145af1a1233cdec653d9701782b30ba3fe243beb"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "b9fb96f22369724135c191c376d6ceaefd2f35361054f38c3a943b10370ec1fc"
+      "sha256": "1c872ac680e8c0be24c269e1fc6c2be3ca19b89acdd08200d6d1da3569959a0a"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -63,7 +63,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 36637,
+      "bytes": 37182,
       "width": 1280,
       "height": 900
     },
@@ -79,7 +79,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31938,
+      "bytes": 33777,
       "width": 1280,
       "height": 900
     },
@@ -103,7 +103,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 121909,
+      "bytes": 124828,
       "width": 1280,
       "height": 900
     },
@@ -143,7 +143,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 85287,
+      "bytes": 84340,
       "width": 1081,
       "height": 1999
     },
@@ -211,7 +211,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 165,
+      "checkedCount": 166,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -361,7 +361,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 165,
+      "checkedCount": 166,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -1172,7 +1172,7 @@
         ],
         "disabledControl": "批量应用",
         "completionFeedback": "库存已更新",
-        "sourceCheckCount": 252
+        "sourceCheckCount": 253
       },
       {
         "id": "backup-export",
@@ -1717,6 +1717,7 @@
           "batch palette shortcut closes pending color suggestions",
           "batch palette shortcut notice summarizes inserted rows without changing inventory",
           "batch palette shortcut notice explains existing batch input replacement",
+          "batch replacement notice reports ignored invalid draft rows",
           "batch reset notice confirms cleared rows, amount, and unchanged inventory",
           "batch reset closes pending color suggestions",
           "batch reset is disabled until batch rows or amount are entered",

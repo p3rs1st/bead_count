@@ -3779,7 +3779,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存库存", "生成色卡", "整理色卡", "生成补库存", "整理补货", "生成查询补货", "整理查询补货", "生成查询缺口", "整理查询缺口", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "批量应用",
     completionFeedback: "库存已更新",
-    sourceCheckCount: 252,
+    sourceCheckCount: 253,
   },
   {
     id: "backup-export",
@@ -4249,6 +4249,7 @@ const expectedFeatureEntryEvidence = [
       "batch palette shortcut closes pending color suggestions",
       "batch palette shortcut notice summarizes inserted rows without changing inventory",
       "batch palette shortcut notice explains existing batch input replacement",
+      "batch replacement notice reports ignored invalid draft rows",
       "batch reset notice confirms cleared rows, amount, and unchanged inventory",
       "batch reset closes pending color suggestions",
       "batch reset is disabled until batch rows or amount are entered",
@@ -4748,10 +4749,10 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "inventory-feedback",
-    sourceCheckCount: 243,
+    sourceCheckCount: 245,
     reportEvidenceCount: 2,
     reportCount: 4,
-    checkedItemCount: 65,
+    checkedItemCount: 66,
   },
   {
     id: "excel-import-feedback",

@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-13T04:17:21.075Z",
+  "generatedAt": "2026-08-13T04:51:26.408Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "ce59d2d558d611f982a436638b1e26d1a40b03147367879b33979bdd3c40611b"
+      "sha256": "8239d8ded50f99f7b2a76f27c5d5fb1847c0646221059cc1ca6b71d31fd31780"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "0baeb296f10a29203cc02318c5e98c256bd32a313e18c1dc930f283bcb93bd08"
+      "sha256": "40e15123c05798d4547ae15e145af1a1233cdec653d9701782b30ba3fe243beb"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,15 +24,15 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "b9fb96f22369724135c191c376d6ceaefd2f35361054f38c3a943b10370ec1fc"
+      "sha256": "1c872ac680e8c0be24c269e1fc6c2be3ca19b89acdd08200d6d1da3569959a0a"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1724,
+    "sourceCheckCount": 1726,
     "reportReferenceCount": 104,
-    "checkedItemCount": 517
+    "checkedItemCount": 518
   },
   "contracts": [
     {
@@ -219,7 +219,7 @@
     {
       "id": "inventory-feedback",
       "requirement": "Single and batch inventory edits validate input, run under busy state, disable controls, and show success or error notices without mutating active account data on failed saves.",
-      "sourceCheckCount": 243,
+      "sourceCheckCount": 245,
       "reportEvidence": [
         {
           "reports": [
@@ -255,6 +255,7 @@
             "bottom tab switch closes pending color suggestions",
             "inventory filter switch closes pending color suggestions",
             "batch apply notice reports ignored invalid rows",
+            "batch replacement notice reports ignored invalid draft rows",
             "invalid single inventory edit shows failure notice and preserves inventory",
             "correcting single inventory input clears the stale validation notice",
             "fractional single inventory amount is rejected without changing inventory",

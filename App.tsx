@@ -3691,10 +3691,13 @@ function AppContent() {
   const batchHiddenReplacementText = batchPreview.hasMoreLines ? '后续行未预览但已一并替换。' : '';
   const batchHiddenResetText = batchPreview.hasMoreLines ? '后续行未预览但已一并清空。' : '';
   const batchIgnoredReasonText = describeBatchIgnoredReason(batchPreview.invalidSharedAmount);
+  const batchReplacementIgnoredText = batchPreview.ignored
+    ? `同时丢弃 ${batchPreview.ignored} 行无效草稿（${batchIgnoredReasonText}）${batchPreview.firstIgnoredLine ? `，首行：${batchPreview.firstIgnoredLine}` : ''}。`
+    : '';
   const batchReplacementNoticeText = hasBatchInput
     ? batchPreview.count
-      ? `已替换原有${batchDraftInputText}：${batchPreviewScopeText}${batchPreview.count} 种有效草稿，${batchPreviewTotalEffectText}库存总数 ${batchPreview.previousTotal} → ${batchPreview.nextTotal}（${formatSignedCount(batchPreview.actualTotalDelta)}）。${batchHiddenReplacementText}`
-      : `已替换原有${batchDraftInputText}，${batchPreview.hasMoreLines ? '预览窗口内' : '原草稿'}没有可应用的有效颜色或数量。${batchHiddenReplacementText}`
+      ? `已替换原有${batchDraftInputText}：${batchPreviewScopeText}${batchPreview.count} 种有效草稿，${batchPreviewTotalEffectText}库存总数 ${batchPreview.previousTotal} → ${batchPreview.nextTotal}（${formatSignedCount(batchPreview.actualTotalDelta)}）。${batchReplacementIgnoredText}${batchHiddenReplacementText}`
+      : `已替换原有${batchDraftInputText}，${batchPreview.hasMoreLines ? '预览窗口内' : '原草稿'}没有可应用的有效颜色或数量。${batchReplacementIgnoredText}${batchHiddenReplacementText}`
     : '';
   const appendBatchReplacementNotice = (message: string) => `${message}${batchReplacementNoticeText}`;
   const batchPrefillNoInventoryChangeText = '仅更新批量输入，库存数量未改变；批量应用后才会补齐库存。';
