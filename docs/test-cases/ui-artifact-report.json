@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-13T07:49:25.758Z",
+  "generatedAt": "2026-08-13T08:30:55.678Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "d5151f2a03905a544be57e2e5872e43952b4768df9d26edf1e894d29b3d4eb48"
+      "sha256": "f9825972c1849b900558fdc3c38eb8c920607edf2ea1e01af5bc7b2da781097a"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "a377afb0e00e150a664a2946d8d8ceea432d596e36f674e419c9d265bed661f6"
+      "sha256": "dac7b4e60195d46af8c2537a3249b30cede87e127c1511d0c335bc50322c224f"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "9ad833d62c8f15a6f868d9b2bd08e9e3fc425eabe2e41ad677cf388f88bb3c24"
+      "sha256": "5460f0940751ba312233ee020762d923897ae94a64276adbefbb2a642633bd87"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -63,7 +63,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 37221,
+      "bytes": 37182,
       "width": 1280,
       "height": 900
     },
@@ -79,7 +79,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 33070,
+      "bytes": 33784,
       "width": 1280,
       "height": 900
     },
@@ -211,7 +211,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 169,
+      "checkedCount": 170,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -361,7 +361,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 169,
+      "checkedCount": 170,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -1912,6 +1912,7 @@
           "query result fills single-edit inputs",
           "query clear notice confirms cleared query fields and unchanged inventory",
           "query clear notice summarizes cleared stock and demand context",
+          "query clear notice keeps edit drafts unchanged for matched query drafts",
           "query clear notice explains unmatched cleared query drafts",
           "query clear notice keeps batch draft unchanged for unmatched query drafts",
           "query clear closes pending color suggestions",

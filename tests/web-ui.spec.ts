@@ -1828,10 +1828,20 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(fillLowStockToBatchButton).toContainText("无需补货");
   await expect(fillLowStockToBatchButton).toHaveAttribute("aria-disabled", "true");
   await expect(fillLowStockToBatchButton).toHaveAttribute("aria-label", "填入低库存补货到批量输入，无需补货");
+  await singleMardInput.fill("F2");
+  await singleCocoInput.fill("C02");
+  await replaceInputValue(singleDeltaInput, "5");
+  await batchCodesInput(page).fill("C5 H07 3");
+  await batchDeltaInput(page).fill("");
 
   await getQueryClearButton(page).click();
   await expect(operationNotice(page)).toContainText("查询颜色已清空");
-  await expect(operationNotice(page)).toContainText("已清空查询 MARD/COCO 草稿，已丢弃“M B2 / C F08”；清空前库存 10 个；已达到补货目标，无需补货；未扣减图纸无需补该颜色。库存数量未改变。");
+  await expect(operationNotice(page)).toContainText("已清空查询 MARD/COCO 草稿，已丢弃“M B2 / C F08”；清空前库存 10 个；已达到补货目标，无需补货；未扣减图纸无需补该颜色。只清空查询输入；库存、图纸、单色编辑和批量输入均未改变。");
+  await expect(singleMardInput).toHaveValue("F2");
+  await expect(singleCocoInput).toHaveValue("C02");
+  await expect(singleDeltaInput).toHaveValue("5");
+  await expect(batchCodesInput(page)).toHaveValue("C5 H07 3");
+  await expect(batchDeltaInput(page)).toHaveValue("");
   await expect(page.getByText("请选择或输入 MARD/COCO 色号")).toBeVisible();
   const queryResult = page.getByLabel("查询颜色结果");
   await expect(queryResult).toContainText("请选择或输入 MARD/COCO 色号");
@@ -2845,6 +2855,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "query inputs can be cleared from the result card",
         "query clear notice confirms cleared query fields and unchanged inventory",
         "query clear notice summarizes cleared stock and demand context",
+        "query clear notice keeps edit drafts unchanged for matched query drafts",
         "query clear notice explains unmatched cleared query drafts",
         "query clear notice keeps batch draft unchanged for unmatched query drafts",
         "query clear closes pending color suggestions",

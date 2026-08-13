@@ -188,8 +188,13 @@ assertBeforeInPostLocal("test:native-manual-next-actions", "test:native-manual-r
 assertBeforeInPostLocal("test:native-manual-next-actions", "test:native-manual-handoff");
 assertBeforeInPostLocal("test:native-manual-handoff", "test:native-target-handoff-consistency");
 assertBeforeInPostLocal("test:native-manual-handoff", "test:native-manual-execution-queue-negative");
+assertBeforeInPostLocal("test:native-manual-next-actions", "test:native-manual-blocker-action-matrix");
+assertBeforeInPostLocal("test:native-manual-session-script", "test:native-manual-blocker-action-matrix");
+assertBeforeInPostLocal("test:native-manual-handoff", "test:native-manual-blocker-action-matrix");
 assertBeforeInPostLocal("test:native-target-handoff-consistency", "test:completion-audit");
 assertBeforeInPostLocal("test:native-manual-execution-queue-negative", "test:completion-audit");
+assertBeforeInPostLocal("test:native-manual-blocker-action-matrix", "test:test-evidence-integrity");
+assertBeforeInPostLocal("test:test-evidence-integrity", "test:completion-audit");
 
 const duplicateCommands = allCommands.filter((command, index) => allCommands.indexOf(command) !== index);
 const allowedDuplicateCommands = new Set([
@@ -209,6 +214,8 @@ const allowedDuplicateCommands = new Set([
   "test:native-manual-handoff",
   "test:native-target-handoff-consistency",
   "test:native-manual-execution-queue-negative",
+  "test:native-manual-blocker-action-matrix",
+  "test:test-evidence-integrity",
   "test:native-result-candidate-init-verify",
   "test:native-result-readiness",
   "test:native-result-apply",

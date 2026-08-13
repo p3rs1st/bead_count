@@ -108,6 +108,8 @@ const postLocalSnapshotCommands = [
   "test:native-manual-handoff",
   "test:native-target-handoff-consistency",
   "test:native-manual-execution-queue-negative",
+  "test:native-manual-blocker-action-matrix",
+  "test:test-evidence-integrity",
   "test:completion-audit",
 ] as const;
 

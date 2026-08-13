@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-13T07:45:14.535Z",
+  "generatedAt": "2026-08-13T08:09:49.833Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "516899088656f52db672045067d78170b2989c34fd969ce777314390baaeef72"
+      "sha256": "e91044faac157f0cf683a92cb65376ae1a707a8ef7cd7b14b44272631f502936"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "a377afb0e00e150a664a2946d8d8ceea432d596e36f674e419c9d265bed661f6"
+      "sha256": "dac7b4e60195d46af8c2537a3249b30cede87e127c1511d0c335bc50322c224f"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,7 +24,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "9ad833d62c8f15a6f868d9b2bd08e9e3fc425eabe2e41ad677cf388f88bb3c24"
+      "sha256": "5460f0940751ba312233ee020762d923897ae94a64276adbefbb2a642633bd87"
     }
   ],
   "summary": {
@@ -32,7 +32,7 @@
     "longActionEntryPointCount": 24,
     "sourceCheckCount": 1733,
     "reportReferenceCount": 104,
-    "checkedItemCount": 524
+    "checkedItemCount": 525
   },
   "contracts": [
     {
@@ -268,6 +268,7 @@
             "invalid batch inventory edit notice keeps draft for retry and unchanged inventory",
             "correcting batch inventory input clears the stale validation notice",
             "query clear notice summarizes cleared stock and demand context",
+            "query clear notice keeps edit drafts unchanged for matched query drafts",
             "query clear notice explains unmatched cleared query drafts",
             "query clear notice keeps batch draft unchanged for unmatched query drafts",
             "query clear closes pending color suggestions"
