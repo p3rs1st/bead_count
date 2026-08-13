@@ -2542,7 +2542,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await restoreStateSave(page);
   await newAccountNameClearButton.click();
   await expect(operationNotice(page)).toContainText("新账号名称已清空");
-  await expect(operationNotice(page)).toContainText("已清空待创建账号名称，已丢弃“失败账号”草稿；账号数据未改变。");
+  await expect(operationNotice(page)).toContainText("已清空待创建账号名称，已丢弃“失败账号”草稿；只清空新账号名称，账号数据、账号搜索和库存编辑草稿均未改变。");
   await expect(newAccountNameInput).toHaveValue("");
   await expect(newAccountNameClearButton).toHaveAttribute("aria-disabled", "true");
   await expect(newAccountNameClearButton).toContainText("无内容");
@@ -2864,7 +2864,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "correcting batch inventory input clears the stale validation notice",
         "invalid batch inventory edit preserves editable input without entering save busy state",
         "new account name input can be cleared after save failure",
-        "new account name clear notice confirms cleared pending name and unchanged account data",
+        "new account name clear notice confirms only the pending name is cleared",
         "COCO query through UI",
         "COCO query fills the paired MARD code for edit and replenishment actions",
         "query scope hint explains MARD or COCO lookup and read-only behavior",
@@ -3095,9 +3095,29 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(operationNotice(page)).toContainText("已存在名为“备用账号”的账号；已保留待创建名称草稿，账号列表和当前账号数据未改变。");
   await expect(page.getByText("主账号 · 2 色 · 180 个")).toBeVisible();
   await expect(page.getByLabel("备用账号 切换账号")).toHaveCount(1);
+  await page.getByText("库存", { exact: true }).click();
+  await batchCodesInput(page).fill("C5 H07 5\nF3 C03 4");
+  await batchDeltaInput(page).fill("");
+  await page.getByText("账号", { exact: true }).click();
+  await accountSearchInput.fill("备用");
   await page.getByPlaceholder("新账号名称").fill("备用账号新");
   await expect(operationNotice(page)).toHaveCount(0);
-  await page.getByPlaceholder("新账号名称").fill("");
+  const createAccountNameClearButton = getAccountCreateNameClearButton(page);
+  await expect(createAccountNameClearButton).not.toHaveAttribute("aria-disabled", "true");
+  await expect(createAccountNameClearButton).toContainText("清空");
+  await createAccountNameClearButton.click();
+  await expect(operationNotice(page)).toContainText("新账号名称已清空");
+  await expect(operationNotice(page)).toContainText("已清空待创建账号名称，已丢弃“备用账号新”草稿；只清空新账号名称，账号数据、账号搜索和库存编辑草稿均未改变。");
+  await expect(page.getByPlaceholder("新账号名称")).toHaveValue("");
+  await expect(createAccountNameClearButton).toHaveAttribute("aria-disabled", "true");
+  await expect(createAccountNameClearButton).toContainText("无内容");
+  await expect(accountSearchInput).toHaveValue("备用");
+  await expect(page.getByLabel("当前账号搜索摘要")).toContainText("当前搜索：备用 · 1 / 4 个账号");
+  await page.getByText("库存", { exact: true }).click();
+  await expect(batchCodesInput(page)).toHaveValue("C5 H07 5\nF3 C03 4");
+  await expect(batchDeltaInput(page)).toHaveValue("");
+  await page.getByText("账号", { exact: true }).click();
+  await accountSearchInput.fill("");
 
   await page.getByLabel("临时账号 重命名").click();
   await expect(operationNotice(page)).toContainText("账号重命名待保存");
@@ -3137,6 +3157,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
     return saved.accounts?.map((account) => account.name) ?? [];
   }, STORAGE_KEY)).resolves.toEqual(["主账号", "备用账号", "临时账号", "达标账号"]);
 
+  await accountSearchInput.fill("备用");
   await page.getByLabel("备用账号 重命名").click();
   await page.getByRole("textbox", { name: "重命名账号名称", exact: true }).fill("旅行备用");
   const beforeAccountRenameFailure = await snapshotActiveAccountData(page);
@@ -3164,7 +3185,6 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(renameAccountClearButton).not.toHaveAttribute("aria-disabled", "true");
   await expect(renameAccountClearButton).toContainText("清空");
   await expect(saveRenameAccountButton).not.toHaveAttribute("aria-disabled", "true");
-  await expect(page.getByText("2 色 · 11 个 · 0 张图纸", { exact: true })).toBeVisible();
   await expect(page.getByLabel("旅行备用 切换账号")).toHaveCount(0);
   await expect(page.evaluate((storageKey: string) => {
     const saved = JSON.parse(window.localStorage.getItem(storageKey) ?? "{}") as {
@@ -3179,13 +3199,20 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   });
   await renameAccountClearButton.click();
   await expect(operationNotice(page)).toContainText("重命名账号名称已清空");
-  await expect(operationNotice(page)).toContainText("已清空待重命名账号名称，已丢弃“旅行备用”草稿；账号数据未改变。");
+  await expect(operationNotice(page)).toContainText("已清空待重命名账号名称，已丢弃“旅行备用”草稿；只清空重命名输入，账号数据、账号搜索和库存编辑草稿均未改变。");
   await expect(page.getByRole("textbox", { name: "重命名账号名称", exact: true })).toHaveValue("");
   await expect(renameAccountClearButton).toHaveAttribute("aria-disabled", "true");
   await expect(renameAccountClearButton).toContainText("无内容");
   await expect(saveRenameAccountButton).toHaveAttribute("aria-disabled", "true");
   await expect(saveRenameAccountButton).toHaveAttribute("aria-label", "保存重命名账号，待名称");
   await expect(saveRenameAccountButton).toContainText("待名称");
+  await expect(accountSearchInput).toHaveValue("备用");
+  await expect(page.getByLabel("当前账号搜索摘要")).toContainText("当前搜索：备用 · 1 / 4 个账号");
+  await page.getByText("库存", { exact: true }).click();
+  await expect(batchCodesInput(page)).toHaveValue("C5 H07 5\nF3 C03 4");
+  await expect(batchDeltaInput(page)).toHaveValue("");
+  await page.getByText("账号", { exact: true }).click();
+  await accountSearchInput.fill("");
   await page.getByRole("textbox", { name: "重命名账号名称", exact: true }).fill("旅行备用");
   await expect(renameAccountClearButton).not.toHaveAttribute("aria-disabled", "true");
   await expect(renameAccountClearButton).toContainText("清空");
@@ -3368,6 +3395,8 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "duplicate account creation shows failure notice and preserves account list",
         "duplicate account creation notice keeps pending name draft and unchanged data",
         "correcting new account name clears the stale duplicate-name notice",
+        "new account name clear notice confirms only the pending name is cleared",
+        "new account name clear keeps account search and inventory drafts unchanged",
         "duplicate account rename shows failure notice and preserves account name",
         "duplicate account rename notice keeps rename draft and unchanged data",
         "correcting account rename input clears the stale duplicate-name notice",
@@ -3379,7 +3408,8 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "account rename succeeds after save failure retry",
         "account rename name input can be cleared after save failure",
         "blank account rename keeps save action disabled with a reason label",
-        "account rename clear notice confirms cleared pending name and unchanged account data",
+        "account rename clear notice confirms only the pending name is cleared",
+        "account rename clear keeps account search and inventory drafts unchanged",
         "account rename inline controls expose explicit cancel and save labels",
         "account rename start notice confirms save is required before account data changes",
         "account rename save start notice explains name-only persistence before completion",

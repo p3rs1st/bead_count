@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-13T10:17:25.304Z",
+  "generatedAt": "2026-08-13T10:46:19.293Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "8d8e08e716a88819553c50a07e8070dc0e890f9cad09941aa918b739d12fe55b"
+      "sha256": "ee828e7681dbf3712679e0c5629d8183ca48782b32d20aef69683bce658ff5cd"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "74035af6858d93caa8e874da3dac5ff7d509e2f3c4fb52159644a12be1bc3c9d"
+      "sha256": "4f0cfeface123f9f871bccc17fa5f91c80a3d51f49d82a5a4d11a83b57a9fc4c"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,7 +24,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "ee8b40f59717aa60468fcef3faafdb8e4afa8d5f0cc096a7437a6df7ff1b6764"
+      "sha256": "9130316234b83454a4559013fd7003a8d2d81545d2449f746c584d0800186337"
     }
   ],
   "summary": {
@@ -32,7 +32,7 @@
     "longActionEntryPointCount": 24,
     "sourceCheckCount": 1735,
     "reportReferenceCount": 104,
-    "checkedItemCount": 530
+    "checkedItemCount": 533
   },
   "contracts": [
     {
@@ -621,7 +621,7 @@
             "account creation button recovers after save failure",
             "account creation succeeds after save failure retry",
             "account creation start notice explains empty-account switch and pending save",
-            "new account name clear notice confirms cleared pending name and unchanged account data",
+            "new account name clear notice confirms only the pending name is cleared",
             "account creation completion summarizes empty account totals",
             "account creation controls explain save busy state",
             "account creation button is disabled while local persistence is pending",
@@ -656,11 +656,14 @@
             "account rename succeeds after save failure retry",
             "duplicate account creation notice keeps pending name draft and unchanged data",
             "correcting new account name clears the stale duplicate-name notice",
+            "new account name clear notice confirms only the pending name is cleared",
+            "new account name clear keeps account search and inventory drafts unchanged",
             "duplicate account rename notice keeps rename draft and unchanged data",
             "correcting account rename input clears the stale duplicate-name notice",
             "account rename start notice confirms save is required before account data changes",
             "account rename save start notice explains name-only persistence before completion",
-            "account rename clear notice confirms cleared pending name and unchanged account data",
+            "account rename clear notice confirms only the pending name is cleared",
+            "account rename clear keeps account search and inventory drafts unchanged",
             "account rename cancel notice confirms retained account data",
             "account rename cancel notice reports discarded pending name",
             "account rename clear button explains save busy state",

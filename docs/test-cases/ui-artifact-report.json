@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-13T10:29:02.484Z",
+  "generatedAt": "2026-08-13T10:58:07.782Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "d2d8d2afde3b22bb409e5e753922239a3d03edf679dc41ef5da88781e4e27082"
+      "sha256": "e2c59d45179e806ee152b4f1890d4a7dee94a0ebb504ff6cd627cf6765472c58"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "74035af6858d93caa8e874da3dac5ff7d509e2f3c4fb52159644a12be1bc3c9d"
+      "sha256": "4f0cfeface123f9f871bccc17fa5f91c80a3d51f49d82a5a4d11a83b57a9fc4c"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "ee8b40f59717aa60468fcef3faafdb8e4afa8d5f0cc096a7437a6df7ff1b6764"
+      "sha256": "9130316234b83454a4559013fd7003a8d2d81545d2449f746c584d0800186337"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -71,7 +71,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 34530,
+      "bytes": 34529,
       "width": 1280,
       "height": 900
     },
@@ -183,7 +183,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 448025,
+      "bytes": 449261,
       "width": 1081,
       "height": 1999
     },
@@ -221,7 +221,7 @@
       "file": "docs/test-cases/ui/desktop-account-management-report.json",
       "project": "desktop",
       "kind": "account-management-report",
-      "checkedCount": 78,
+      "checkedCount": 81,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -371,7 +371,7 @@
       "file": "docs/test-cases/ui/mobile-account-management-report.json",
       "project": "mobile",
       "kind": "account-management-report",
-      "checkedCount": 78,
+      "checkedCount": 81,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -1762,7 +1762,7 @@
           "new account name clear button explains save busy state",
           "blank account creation keeps create action disabled with a reason label",
           "new account name input can be cleared after save failure",
-          "new account name clear notice confirms cleared pending name and unchanged account data",
+          "new account name clear notice confirms only the pending name is cleared",
           "account switch save failure keeps active account and transient inputs",
           "account switch button recovers after save failure",
           "account switch succeeds after save failure retry",
@@ -1831,6 +1831,8 @@
           "duplicate account creation shows failure notice and preserves account list",
           "duplicate account creation notice keeps pending name draft and unchanged data",
           "correcting new account name clears the stale duplicate-name notice",
+          "new account name clear notice confirms only the pending name is cleared",
+          "new account name clear keeps account search and inventory drafts unchanged",
           "duplicate account rename shows failure notice and preserves account name",
           "duplicate account rename notice keeps rename draft and unchanged data",
           "correcting account rename input clears the stale duplicate-name notice",
@@ -1842,7 +1844,8 @@
           "account rename succeeds after save failure retry",
           "account rename name input can be cleared after save failure",
           "blank account rename keeps save action disabled with a reason label",
-          "account rename clear notice confirms cleared pending name and unchanged account data",
+          "account rename clear notice confirms only the pending name is cleared",
+          "account rename clear keeps account search and inventory drafts unchanged",
           "account rename inline controls expose explicit cancel and save labels",
           "account rename start notice confirms save is required before account data changes",
           "account rename cancel closes inline editor without renaming the account",
