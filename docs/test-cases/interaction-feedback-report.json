@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-13T11:10:35.792Z",
+  "generatedAt": "2026-08-13T11:34:25.930Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "c2cd45bef690afc9166bb011b5f574aa8e311723acf21199482450074803f47e"
+      "sha256": "620993fdd84a7cc0c2021937ca7f2259ea757d69c64f050dc241d0be9c58d0f8"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "55d08705a41fe689e49e409359b4dde16f6625216c53fdf025db037c848e3e41"
+      "sha256": "ffe33b1a2893927c039ab8d9698e4bf259990c2733e10afe77c3b4908b974375"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,13 +24,13 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "40c596d0f7a903dec9fabcd20e27606df58544cc0933d7c8d0b0d68d6021ac8a"
+      "sha256": "d7c6212cc1f44d6dc0e91bf31f1ee3206e64c2fd7850bd182c014db3b3023876"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1735,
+    "sourceCheckCount": 1736,
     "reportReferenceCount": 104,
     "checkedItemCount": 535
   },
@@ -500,7 +500,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback without mutating active account data on failed saves or downloads.",
-      "sourceCheckCount": 406,
+      "sourceCheckCount": 407,
       "reportEvidence": [
         {
           "reports": [

@@ -3860,7 +3860,7 @@ function AppContent() {
     closeColorSuggestionMenu();
     setAccountSearch('');
     setVisibleAccountCount(accountListInitialVisibleCount);
-    notify('账号搜索已恢复', `${accountSearchRestoreSourceText}，已显示全部 ${state?.accounts.length ?? 0} 个账号，账号数据未改变。`, 'info');
+    notify('账号搜索已恢复', `${accountSearchRestoreSourceText}，已显示全部 ${state?.accounts.length ?? 0} 个账号；只恢复账号搜索视图，账号数据和新账号名称草稿均未改变。`, 'info');
   };
 
   const resetTransientInputs = () => {

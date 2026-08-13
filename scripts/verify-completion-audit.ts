@@ -4349,7 +4349,8 @@ const expectedFeatureEntryEvidence = [
       "account search can be cleared",
       "account search clear notice confirms only search is cleared",
       "account search clear keeps new account name draft unchanged",
-      "account search restore notice confirms account data is unchanged",
+      "account search restore notice confirms only search is restored",
+      "account search restore keeps new account name draft unchanged",
       "blank account creation keeps create action disabled with a reason label",
       "duplicate account creation shows failure notice and preserves account list",
       "duplicate account creation notice keeps pending name draft and unchanged data",
@@ -4793,7 +4794,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "export-and-pattern-action-feedback",
-    sourceCheckCount: 406,
+    sourceCheckCount: 407,
     reportEvidenceCount: 4,
     reportCount: 8,
     checkedItemCount: 160,

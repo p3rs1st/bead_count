@@ -3063,10 +3063,12 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   const accountEmptyRestoreButton = accountEmptyHint.getByRole("button", { name: "恢复全部账号搜索" });
   await expect(accountEmptyRestoreButton).toBeVisible();
   await expect(accountEmptyRestoreButton).toContainText("恢复全部");
+  await page.getByPlaceholder("新账号名称").fill("搜索恢复保留新账号");
   await accountEmptyRestoreButton.click();
   await expect(operationNotice(page)).toContainText("账号搜索已恢复");
-  await expect(operationNotice(page)).toContainText("从“不存在账号”搜索恢复到全部，已显示全部 4 个账号，账号数据未改变。");
+  await expect(operationNotice(page)).toContainText("从“不存在账号”搜索恢复到全部，已显示全部 4 个账号；只恢复账号搜索视图，账号数据和新账号名称草稿均未改变。");
   await expect(accountSearchInput).toHaveValue("");
+  await expect(page.getByPlaceholder("新账号名称")).toHaveValue("搜索恢复保留新账号");
   await expect(page.getByLabel("当前账号搜索摘要")).toContainText("共 4 个账号");
   await expect(restoreAccountSearchButton).toContainText("已全部");
   await page.getByPlaceholder("新账号名称").fill("搜索保留新账号");
@@ -3394,7 +3396,8 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "account search can be cleared",
         "account search clear notice confirms only search is cleared",
         "account search clear keeps new account name draft unchanged",
-        "account search restore notice confirms account data is unchanged",
+        "account search restore notice confirms only search is restored",
+        "account search restore keeps new account name draft unchanged",
         "blank account creation keeps create action disabled with a reason label",
         "duplicate account creation shows failure notice and preserves account list",
         "duplicate account creation notice keeps pending name draft and unchanged data",

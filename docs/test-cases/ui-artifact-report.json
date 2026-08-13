@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-13T11:15:11.874Z",
+  "generatedAt": "2026-08-13T11:39:02.853Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "eea0498a479303a6493a2b71e17041861cd839231c10faecc2eebdfe2bb6d832"
+      "sha256": "8a1f9e0522f957ea1ee3c1f46c2551986042d01cf65fdb94ae7812eed089bf57"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "55d08705a41fe689e49e409359b4dde16f6625216c53fdf025db037c848e3e41"
+      "sha256": "ffe33b1a2893927c039ab8d9698e4bf259990c2733e10afe77c3b4908b974375"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "40c596d0f7a903dec9fabcd20e27606df58544cc0933d7c8d0b0d68d6021ac8a"
+      "sha256": "d7c6212cc1f44d6dc0e91bf31f1ee3206e64c2fd7850bd182c014db3b3023876"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -71,7 +71,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 34530,
+      "bytes": 34529,
       "width": 1280,
       "height": 900
     },
@@ -79,7 +79,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 33777,
+      "bytes": 33070,
       "width": 1280,
       "height": 900
     },
@@ -103,7 +103,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 124828,
+      "bytes": 121909,
       "width": 1280,
       "height": 900
     },
@@ -143,7 +143,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 85732,
+      "bytes": 85287,
       "width": 1081,
       "height": 1999
     },
@@ -221,7 +221,7 @@
       "file": "docs/test-cases/ui/desktop-account-management-report.json",
       "project": "desktop",
       "kind": "account-management-report",
-      "checkedCount": 82,
+      "checkedCount": 83,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -371,7 +371,7 @@
       "file": "docs/test-cases/ui/mobile-account-management-report.json",
       "project": "mobile",
       "kind": "account-management-report",
-      "checkedCount": 82,
+      "checkedCount": 83,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -1827,7 +1827,8 @@
           "account search can be cleared",
           "account search clear notice confirms only search is cleared",
           "account search clear keeps new account name draft unchanged",
-          "account search restore notice confirms account data is unchanged",
+          "account search restore notice confirms only search is restored",
+          "account search restore keeps new account name draft unchanged",
           "blank account creation keeps create action disabled with a reason label",
           "duplicate account creation shows failure notice and preserves account list",
           "duplicate account creation notice keeps pending name draft and unchanged data",
