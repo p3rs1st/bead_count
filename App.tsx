@@ -4025,7 +4025,9 @@ function AppContent() {
     notify(
       '查询颜色已清空',
       discardedQueryText
-        ? `已清空${queryDraftInputText}，已丢弃“${discardedQueryText}”；${queryClearContextText}库存数量未改变。`
+        ? queryColor
+          ? `已清空${queryDraftInputText}，已丢弃“${discardedQueryText}”；${queryClearContextText}库存数量未改变。`
+          : `已清空${queryDraftInputText}，已丢弃“${discardedQueryText}”；原草稿未匹配色卡，库存数量未改变。`
         : `已清空${queryDraftInputText}，库存数量未改变。`,
       'info',
     );

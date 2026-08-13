@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-13T03:49:36.825Z",
+  "generatedAt": "2026-08-13T04:17:21.075Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "9e5a88d0fd64a70ba5ee6836aaf51d6bc9538bf42ff25f51297e171c3770b64c"
+      "sha256": "ce59d2d558d611f982a436638b1e26d1a40b03147367879b33979bdd3c40611b"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "4a76c7281d42c7b3db05b62e2b026f9e2577c2ea615bf7c117aed411e9fa3c7f"
+      "sha256": "0baeb296f10a29203cc02318c5e98c256bd32a313e18c1dc930f283bcb93bd08"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,15 +24,15 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "ea5d651e6aba279ac5f72cbe385c2ebceaec17efcc8cdc5c2c7d00410035dbce"
+      "sha256": "b9fb96f22369724135c191c376d6ceaefd2f35361054f38c3a943b10370ec1fc"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1723,
+    "sourceCheckCount": 1724,
     "reportReferenceCount": 104,
-    "checkedItemCount": 516
+    "checkedItemCount": 517
   },
   "contracts": [
     {
@@ -219,7 +219,7 @@
     {
       "id": "inventory-feedback",
       "requirement": "Single and batch inventory edits validate input, run under busy state, disable controls, and show success or error notices without mutating active account data on failed saves.",
-      "sourceCheckCount": 242,
+      "sourceCheckCount": 243,
       "reportEvidence": [
         {
           "reports": [
@@ -265,6 +265,7 @@
             "invalid batch inventory edit shows actionable failure notice and preserves inventory",
             "correcting batch inventory input clears the stale validation notice",
             "query clear notice summarizes cleared stock and demand context",
+            "query clear notice explains unmatched cleared query drafts",
             "query clear closes pending color suggestions"
           ],
           "reportCount": 2

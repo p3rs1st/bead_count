@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-13T03:54:23.119Z",
+  "generatedAt": "2026-08-13T04:21:46.699Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "2118d5f2d9c876e0c317afff2374b295f41503940a44cec81002d8802a74b640"
+      "sha256": "41b080800823da16465691f3225e3e0bf2e5d2da54fccbfeefe787c0ed87af68"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "4a76c7281d42c7b3db05b62e2b026f9e2577c2ea615bf7c117aed411e9fa3c7f"
+      "sha256": "0baeb296f10a29203cc02318c5e98c256bd32a313e18c1dc930f283bcb93bd08"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "ea5d651e6aba279ac5f72cbe385c2ebceaec17efcc8cdc5c2c7d00410035dbce"
+      "sha256": "b9fb96f22369724135c191c376d6ceaefd2f35361054f38c3a943b10370ec1fc"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -63,7 +63,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 36817,
+      "bytes": 36637,
       "width": 1280,
       "height": 900
     },
@@ -71,7 +71,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 34529,
+      "bytes": 34530,
       "width": 1280,
       "height": 900
     },
@@ -79,7 +79,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 33070,
+      "bytes": 31938,
       "width": 1280,
       "height": 900
     },
@@ -211,7 +211,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 164,
+      "checkedCount": 165,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -361,7 +361,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 164,
+      "checkedCount": 165,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -1172,7 +1172,7 @@
         ],
         "disabledControl": "批量应用",
         "completionFeedback": "库存已更新",
-        "sourceCheckCount": 251
+        "sourceCheckCount": 252
       },
       {
         "id": "backup-export",
@@ -1904,6 +1904,7 @@
           "query result fills single-edit inputs",
           "query clear notice confirms cleared query fields and unchanged inventory",
           "query clear notice summarizes cleared stock and demand context",
+          "query clear notice explains unmatched cleared query drafts",
           "query clear closes pending color suggestions",
           "unknown color query shows an explicit empty state",
           "unknown color query echoes the unmatched user input",
