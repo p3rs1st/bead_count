@@ -73,11 +73,11 @@ const TABS: { key: Tab; label: string }[] = [
   { key: 'accounts', label: '账号' },
 ];
 const PATTERN_FILTERS: { key: PatternFilter; label: string; accessibilityLabel: string; accessibilityHint: string }[] = [
-  { key: 'all', label: '全部', accessibilityLabel: '显示全部图纸', accessibilityHint: '只切换图纸列表筛选，不会修改图纸或库存。' },
-  { key: 'ready', label: '可开工', accessibilityLabel: '显示可开工图纸', accessibilityHint: '只显示当前库存足够制作的图纸，不会扣减库存。' },
-  { key: 'shortage', label: '需补货', accessibilityLabel: '显示需补货图纸', accessibilityHint: '只显示当前库存不足的图纸，不会填入补货或修改库存。' },
-  { key: 'deducted', label: '已扣减', accessibilityLabel: '显示已扣减图纸', accessibilityHint: '只显示已扣减记录，不会回退或再次扣减库存。' },
-  { key: 'attention', label: '识别异常', accessibilityLabel: '显示识别异常图纸', accessibilityHint: '只显示需要处理的识别状态，不会重新识别或删除图纸。' },
+  { key: 'all', label: '全部', accessibilityLabel: '显示全部图纸', accessibilityHint: '只切换图纸列表筛选，不会修改图纸、库存、账号数据或页面草稿。' },
+  { key: 'ready', label: '可开工', accessibilityLabel: '显示可开工图纸', accessibilityHint: '只显示当前库存足够制作的图纸，不会扣减库存、修改图纸、账号数据或页面草稿。' },
+  { key: 'shortage', label: '需补货', accessibilityLabel: '显示需补货图纸', accessibilityHint: '只显示当前库存不足的图纸，不会填入补货、修改库存、图纸、账号数据或页面草稿。' },
+  { key: 'deducted', label: '已扣减', accessibilityLabel: '显示已扣减图纸', accessibilityHint: '只显示已扣减记录，不会回退或再次扣减库存，也不会修改图纸、账号数据或页面草稿。' },
+  { key: 'attention', label: '识别异常', accessibilityLabel: '显示识别异常图纸', accessibilityHint: '只显示需要处理的识别状态，不会重新识别、删除图纸、修改库存、账号数据或页面草稿。' },
 ];
 const INVENTORY_FILTERS: { key: InventoryFilter; label: string; accessibilityLabel: string; accessibilityHint: string }[] = [
   { key: 'all', label: '全部', accessibilityLabel: '显示全部库存', accessibilityHint: '只切换库存列表筛选，不会修改库存数量。' },
@@ -2471,10 +2471,10 @@ function AppContent() {
         : '库存充足';
       const rollbackImpactText = formatRollbackImpactText(getPatternRollbackDeltas(pattern));
       const patternInspectAccessibilityHint = canInspect
-        ? `会打开 ${pattern.name} 明细，查看 ${patternCardUsageText}用量和${patternCardStockText}状态；不会扣减或修改库存。`
+        ? `会打开 ${pattern.name} 明细，查看 ${patternCardUsageText}用量和${patternCardStockText}状态；不会扣减库存、修改图纸、账号数据或页面草稿。`
         : '识别成功且有用量明细后才能查看图纸明细。';
       const patternZoomAccessibilityHint = pattern.imageUri
-        ? `会打开 ${pattern.name} 全屏图纸，可双指缩放或拖动查看细节；当前 ${patternCardUsageText}用量，${patternCardStockText}；不会修改图纸或库存。`
+        ? `会打开 ${pattern.name} 全屏图纸，可双指缩放或拖动查看细节；当前 ${patternCardUsageText}用量，${patternCardStockText}；不会修改图纸、库存、账号数据或页面草稿。`
         : '需要保留图纸图片后才能打开全屏查看。';
       const patternRerunAccessibilityHint = canRerunRecognition
         ? `会重新识别 ${pattern.name} 的图纸用量，并替换当前 ${patternCardUsageText}结果；不会立即扣减库存，完成或失败都会提示。`
@@ -2569,8 +2569,8 @@ function AppContent() {
   const patternListViewResetActionText = hasCustomPatternListView ? '恢复全部' : '已全部';
   const patternListViewResetAccessibilityLabel = hasCustomPatternListView ? isBusy ? '恢复全部图纸筛选和搜索，处理中' : '恢复全部图纸筛选和搜索' : '图纸已显示全部筛选和搜索';
   const patternListViewResetBaseAccessibilityHint = hasCustomPatternListView
-    ? `会清空图纸搜索并切回全部筛选，恢复后显示 ${activeData.patterns.length} 张图纸；不会修改图纸或库存。`
-    : `当前已显示全部图纸，共 ${activeData.patterns.length} 张；不会修改图纸或库存。`;
+    ? `会清空图纸搜索并切回全部筛选，恢复后显示 ${activeData.patterns.length} 张图纸；不会修改图纸、库存、账号数据或页面草稿。`
+    : `当前已显示全部图纸，共 ${activeData.patterns.length} 张；不会修改图纸、库存、账号数据或页面草稿。`;
   const patternListViewResetAccessibilityHint = hasCustomPatternListView
     ? busyClearAccessibilityHint(patternListViewResetBaseAccessibilityHint, '图纸筛选和搜索')
     : patternListViewResetBaseAccessibilityHint;
@@ -2607,7 +2607,7 @@ function AppContent() {
     : `${activeAccountName} 还没有导入图纸。`;
   const patternEmptyActionText = activeData.patterns.length
     ? hasPatternSearch
-      ? '可清空搜索或恢复全部图纸筛选；不会修改图纸或库存。'
+      ? '可清空搜索或恢复全部图纸筛选；不会修改图纸、库存、账号数据或页面草稿。'
       : '可切回全部图纸，或先选择图片导入新的图纸。'
     : '可选择图片导入当前账号，识别完成后会显示用量和缺口。';
   const mardOptions = useMemo(
@@ -2706,7 +2706,7 @@ function AppContent() {
     setPatternFilter(nextFilter);
     notify(
       '图纸筛选已切换',
-      `已切到“${nextFilterLabel}”，当前${hasPatternSearch ? `搜索 ${nextFilteredPatterns.searchLabel} 下` : ''}显示 ${nextFilteredPatterns.patterns.length} 张 / 总用量 ${nextFilteredPatterns.total} 个；图纸和库存未改变。`,
+      `已切到“${nextFilterLabel}”，当前${hasPatternSearch ? `搜索 ${nextFilteredPatterns.searchLabel} 下` : ''}显示 ${nextFilteredPatterns.patterns.length} 张 / 总用量 ${nextFilteredPatterns.total} 个；没有修改图纸、库存、账号数据或页面草稿。`,
       'info',
     );
   };
@@ -3002,10 +3002,10 @@ function AppContent() {
     ? `会把 ${selectedPatternDetail.shortageCount} 色图纸缺口填入批量输入，共缺 ${selectedPatternDetail.missingTotal} 个；仅更新批量输入，库存数量未改变；批量应用后当前账号库存 ${selectedPatternDetail.afterRefillTotal} 个。`
     : unavailableBatchInputAccessibilityHint;
   const selectedPatternZoomAccessibilityLabel = isBusy ? `${selectedPatternZoomLabel}，处理中` : selectedPatternZoomLabel;
-  const selectedPatternZoomAccessibilityHint = busyPatternCardActionAccessibilityHint('会打开全屏图纸，可双指缩放或拖动查看细节；不会修改图纸或库存。');
+  const selectedPatternZoomAccessibilityHint = busyPatternCardActionAccessibilityHint('会打开全屏图纸，可双指缩放或拖动查看细节；不会修改图纸、库存、账号数据或页面草稿。');
   const selectedPatternCloseActionText = '关闭';
   const selectedPatternCloseAccessibilityLabel = isBusy ? '关闭图纸明细，处理中' : '关闭图纸明细';
-  const selectedPatternCloseAccessibilityHint = busyDismissAccessibilityHint('只会关闭图纸明细并返回图纸列表，不会修改图纸或库存。');
+  const selectedPatternCloseAccessibilityHint = busyDismissAccessibilityHint('只会关闭图纸明细并返回图纸列表，不会修改图纸、库存、账号数据或页面草稿。');
   const selectedPatternShortageFillActionText = isBusy ? patternShortageFillBusyActionText : '补齐该图纸缺口';
   const selectedPatternZoomActionText = '打开全屏';
   const selectedPatternEditActionText = '编辑';
@@ -3023,7 +3023,7 @@ function AppContent() {
   const zoomedPatternModalAccessibilityHint = '双指缩放或拖动查看图纸细节，关闭后返回图纸明细';
   const zoomedPatternCloseActionText = '关闭';
   const zoomedPatternCloseAccessibilityLabel = isBusy ? '关闭全屏图纸，处理中' : '关闭全屏图纸';
-  const zoomedPatternCloseAccessibilityHint = busyDismissAccessibilityHint('只会关闭全屏图纸并返回图纸明细，不会修改图纸或库存。');
+  const zoomedPatternCloseAccessibilityHint = busyDismissAccessibilityHint('只会关闭全屏图纸并返回图纸明细，不会修改图纸、库存、账号数据或页面草稿。');
   const patternActionShortage = patternActionData?.shortage ?? [];
   const patternActionShortagePreviewRows = patternActionData?.shortagePreviewRows ?? [];
   const patternActionShortageCount = patternActionData?.shortageCount ?? 0;
@@ -3092,8 +3092,8 @@ function AppContent() {
   const patternNameClearAccessibilityLabel = hasPatternNameInput ? isBusy ? '清空图纸名称，处理中' : '清空图纸名称' : '图纸名称暂无内容可清空';
   const patternSearchClearAccessibilityLabel = hasPatternSearch ? isBusy ? '清空图纸搜索，处理中' : '清空图纸搜索' : '图纸搜索暂无内容可清空';
   const patternNameInputAccessibilityHint = '输入内容只会作为待导入图纸名称，选择图片并识别后才会新增图纸。';
-  const patternSearchInputAccessibilityHint = '按图纸名称、MARD 或 COCO 色号筛选图纸列表，只改变显示结果，不会修改图纸或库存。';
-  const patternSearchScopeHintText = '可按图纸名称、MARD 或 COCO 色号搜索图纸，并可和全部、充足、缺口、已扣减筛选叠加；不会修改图纸或库存。';
+  const patternSearchInputAccessibilityHint = '按图纸名称、MARD 或 COCO 色号筛选图纸列表，只改变显示结果，不会修改图纸、库存、账号数据或页面草稿。';
+  const patternSearchScopeHintText = '可按图纸名称、MARD 或 COCO 色号搜索图纸，并可和全部、充足、缺口、已扣减筛选叠加；不会修改图纸、库存、账号数据或页面草稿。';
   const patternNameClearAccessibilityHint = hasPatternNameInput ? busyClearAccessibilityHint(inputClearAccessibilityHint, '图纸名称输入') : '当前没有可清空的图纸名称输入。';
   const patternSearchClearAccessibilityHint = hasPatternSearch ? busyClearAccessibilityHint(inputClearAccessibilityHint, '图纸搜索输入') : '当前没有可清空的图纸搜索输入。';
   const isFilteredPatternShortageFillDisabled = !filteredPatternCombinedShortage.colorCount || isBusy;
@@ -4565,7 +4565,7 @@ function AppContent() {
       resetPatternDetailWindow();
       notify(
         '图纸明细已打开',
-        `${pattern.name} 已进入明细查看，共 ${detailData.colorCount} 色 / ${detailData.total} 个${detailData.shortageCount ? `，当前缺 ${detailData.shortageCount} 色 / ${detailData.missingTotal} 个` : '，当前库存充足'}；图纸和库存未改变。`,
+        `${pattern.name} 已进入明细查看，共 ${detailData.colorCount} 色 / ${detailData.total} 个${detailData.shortageCount ? `，当前缺 ${detailData.shortageCount} 色 / ${detailData.missingTotal} 个` : '，当前库存充足'}；没有修改图纸、库存、账号数据或页面草稿。`,
         'info',
       );
     });
@@ -4580,7 +4580,7 @@ function AppContent() {
     setSelectedPatternDetailData(null);
     resetPatternDetailWindow();
     if (patternName) {
-      notify('图纸明细已关闭', `${patternName} 仅关闭查看，图纸和库存未改变。`, 'info');
+      notify('图纸明细已关闭', `${patternName} 仅关闭查看，没有修改图纸、库存、账号数据或页面草稿。`, 'info');
     }
   };
 
@@ -4594,7 +4594,7 @@ function AppContent() {
     }
     zoomedPatternRef.current = pattern;
     setZoomedPattern(pattern);
-    notify('全屏图纸已打开', `${pattern.name} 已进入全屏查看，可双指缩放或拖动查看细节；图纸和库存未改变。`, 'info');
+    notify('全屏图纸已打开', `${pattern.name} 已进入全屏查看，可双指缩放或拖动查看细节；没有修改图纸、库存、账号数据或页面草稿。`, 'info');
   };
 
   const closeZoomedPattern = () => {
@@ -4607,7 +4607,7 @@ function AppContent() {
     }
     zoomedPatternRef.current = null;
     setZoomedPattern(null);
-    notify('全屏图纸已关闭', `${pattern.name} 仅关闭全屏查看，图纸和库存未改变。`, 'info');
+    notify('全屏图纸已关闭', `${pattern.name} 仅关闭全屏查看，没有修改图纸、库存、账号数据或页面草稿。`, 'info');
   };
 
   const closePatternActionDialog = () => {
