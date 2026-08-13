@@ -2334,8 +2334,8 @@ function AppContent() {
   const inventoryListViewResetActionText = hasCustomInventoryListView ? '恢复全部' : '已全部';
   const inventoryListViewResetAccessibilityLabel = hasCustomInventoryListView ? isBusy ? '恢复全部库存筛选和搜索，处理中' : '恢复全部库存筛选和搜索' : '库存已显示全部筛选和搜索';
   const inventoryListViewResetBaseAccessibilityHint = hasCustomInventoryListView
-    ? `会清空库存搜索并切回全部筛选，恢复后显示 ${activeData.inventory.length} 色库存；不会修改库存数量。`
-    : `当前已显示全部库存，共 ${activeData.inventory.length} 色；不会修改库存数量。`;
+    ? `会清空库存搜索并切回全部筛选，恢复后显示 ${activeData.inventory.length} 色库存；不会修改库存数量、单色编辑、批量输入或查询草稿。`
+    : `当前已显示全部库存，共 ${activeData.inventory.length} 色；不会修改库存数量、单色编辑、批量输入或查询草稿。`;
   const inventoryListViewResetAccessibilityHint = hasCustomInventoryListView
     ? busyClearAccessibilityHint(inventoryListViewResetBaseAccessibilityHint, '库存筛选和搜索')
     : inventoryListViewResetBaseAccessibilityHint;
@@ -2361,7 +2361,7 @@ function AppContent() {
     : `${activeAccountName} 还没有库存记录。`;
   const inventoryEmptyActionText = activeData.inventory.length
     ? hasInventorySearch
-      ? '可清空搜索或恢复全部库存筛选；不会修改库存数量。'
+      ? '可清空搜索或恢复全部库存筛选；不会修改库存数量、单色编辑、批量输入或查询草稿。'
       : '可切回全部库存，或用单色/批量增删、Excel 导入补充对应色号。'
     : '可用单色增删、批量增删或 Excel 导入建立当前账号库存。';
   const patternFilterCounts = useMemo(
@@ -3748,8 +3748,8 @@ function AppContent() {
   const isInventorySearchClearDisabled = !hasInventorySearch || isBusy;
   const inventorySearchClearActionText = hasInventorySearch ? '清空' : '无内容';
   const inventorySearchClearAccessibilityLabel = hasInventorySearch ? isBusy ? '清空库存搜索，处理中' : '清空库存搜索' : '库存搜索暂无内容可清空';
-  const inventorySearchInputAccessibilityHint = '按 MARD 或 COCO 色号筛选当前库存列表，只改变显示结果，不会修改库存数量。';
-  const inventorySearchScopeHintText = '可按 MARD 或 COCO 色号搜索当前库存，并可和缺货、低库存、充足筛选叠加；不会修改库存数量。';
+  const inventorySearchInputAccessibilityHint = '按 MARD 或 COCO 色号筛选当前库存列表，只改变显示结果，不会修改库存数量、单色编辑、批量输入或查询草稿。';
+  const inventorySearchScopeHintText = '可按 MARD 或 COCO 色号搜索当前库存，并可和缺货、低库存、充足筛选叠加；只筛选列表，不会修改库存数量、单色编辑、批量输入或查询草稿。';
   const inventorySearchClearAccessibilityHint = hasInventorySearch ? busyClearAccessibilityHint(inputClearAccessibilityHint, '库存搜索输入') : '当前没有可清空的库存搜索输入。';
 
   const onBatchApply = async () => {

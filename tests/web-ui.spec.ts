@@ -1874,7 +1874,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(resetInventoryListViewButton).toHaveAttribute("aria-disabled", "true");
   await expect(resetInventoryListViewButton).toHaveAttribute("aria-label", "库存已显示全部筛选和搜索");
   await expect(resetInventoryListViewButton).toContainText("已全部");
-  await expect(page.getByText("可按 MARD 或 COCO 色号搜索当前库存，并可和缺货、低库存、充足筛选叠加；不会修改库存数量。")).toBeVisible();
+  await expect(page.getByText("可按 MARD 或 COCO 色号搜索当前库存，并可和缺货、低库存、充足筛选叠加；只筛选列表，不会修改库存数量、单色编辑、批量输入或查询草稿。")).toBeVisible();
   await inventorySearchInput.fill("f8");
   await expect(inventoryFilterSummary).toContainText("当前筛选：全部 · 搜索：F08 · 1 色 · 10 个");
   await expect(currentInventoryList.getByText("B2", { exact: true })).toBeVisible();
@@ -1928,7 +1928,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await batchDeltaInput(page).fill("2");
   const inventoryEmptyHint = page.getByLabel("库存空结果提示");
   await expect(inventoryEmptyHint).toContainText("当前账号 默认账号 在“低库存”筛选和“ZZ”搜索下没有库存。");
-  await expect(inventoryEmptyHint).toContainText("可清空搜索或恢复全部库存筛选；不会修改库存数量。");
+  await expect(inventoryEmptyHint).toContainText("可清空搜索或恢复全部库存筛选；不会修改库存数量、单色编辑、批量输入或查询草稿。");
   const inventoryEmptyRestoreButton = inventoryEmptyHint.getByRole("button", { name: "恢复全部库存筛选和搜索" });
   await expect(inventoryEmptyRestoreButton).toBeVisible();
   await expect(inventoryEmptyRestoreButton).toContainText("恢复全部");

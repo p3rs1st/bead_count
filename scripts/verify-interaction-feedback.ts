@@ -1497,7 +1497,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "pressed && !isLowStockReplenishmentDisabled && styles.compactSecondaryButtonPressed" },
       { file: "App.tsx", snippet: "const hasCustomInventoryListView = inventoryFilter !== 'all' || hasInventorySearch;" },
       { file: "App.tsx", snippet: "const inventoryListViewResetActionText = hasCustomInventoryListView ? '恢复全部' : '已全部';" },
-      { file: "App.tsx", snippet: "const inventoryListViewResetBaseAccessibilityHint = hasCustomInventoryListView\n    ? `会清空库存搜索并切回全部筛选，恢复后显示 ${activeData.inventory.length} 色库存；不会修改库存数量。`\n    : `当前已显示全部库存，共 ${activeData.inventory.length} 色；不会修改库存数量。`;" },
+      { file: "App.tsx", snippet: "const inventoryListViewResetBaseAccessibilityHint = hasCustomInventoryListView\n    ? `会清空库存搜索并切回全部筛选，恢复后显示 ${activeData.inventory.length} 色库存；不会修改库存数量、单色编辑、批量输入或查询草稿。`\n    : `当前已显示全部库存，共 ${activeData.inventory.length} 色；不会修改库存数量、单色编辑、批量输入或查询草稿。`;" },
       { file: "App.tsx", snippet: "const inventoryListViewResetAccessibilityHint = hasCustomInventoryListView\n    ? busyClearAccessibilityHint(inventoryListViewResetBaseAccessibilityHint, '库存筛选和搜索')\n    : inventoryListViewResetBaseAccessibilityHint;" },
       { file: "App.tsx", snippet: "notify('库存筛选已恢复', `${inventoryListViewRestoreSourceText}，已显示全部 ${activeData.inventory.length} 色 / ${totalBeads} 个库存并清空搜索；只恢复库存列表视图，库存数量、单色编辑、批量输入和查询草稿均未改变。`, 'info');" },
       { file: "App.tsx", snippet: "accessibilityHint={inventoryListViewResetAccessibilityHint}" },
