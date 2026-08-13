@@ -1899,8 +1899,15 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(currentInventoryList.getByText("B2", { exact: true })).toBeVisible();
   await clearInventorySearchButton.click();
   await expect(operationNotice(page)).toContainText("库存搜索已清空");
-  await expect(operationNotice(page)).toContainText("已清空“F08”搜索，原先匹配 1 色 / 10 个；已恢复当前“低库存”筛选，显示 2 色 / 20 个；库存数量未改变。");
+  await expect(operationNotice(page)).toContainText("已清空“F08”搜索，原先匹配 1 色 / 10 个；已恢复当前“低库存”筛选，显示 2 色 / 20 个；只清空库存搜索，库存数量、单色编辑、批量输入和查询草稿均未改变。");
   await expect(inventorySearchInput).toHaveValue("");
+  await expect(page.getByPlaceholder("coco").nth(1)).toHaveValue("F08");
+  await expect(queryResult).toContainText("B2 / F08");
+  await expect(singleMardInput).toHaveValue("F");
+  await expect(singleCocoInput).toHaveValue("");
+  await expect(singleDeltaInput).toHaveValue("5");
+  await expect(batchCodesInput(page)).toHaveValue("C5 H07 3");
+  await expect(batchDeltaInput(page)).toHaveValue("");
   await expect(inventoryFilterSummary).toContainText("当前筛选：低库存 · 2 色 · 20 个");
   await expect(clearInventorySearchButton).toHaveAttribute("aria-label", "库存搜索暂无内容可清空");
   await expect(clearInventorySearchButton).toContainText("无内容");
@@ -2838,7 +2845,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "inventory list search empty state distinguishes search from filter-only empty states",
         "inventory empty states suggest clear or restore next actions",
         "inventory list search can be cleared",
-        "inventory search clear notice confirms inventory is unchanged",
+        "inventory search clear notice confirms only search is cleared and drafts are preserved",
         "inventory filter and search restore notice confirms only list view is restored",
         "inventory filter and search restore keeps inventory input drafts unchanged",
         "batch palette shortcut fills all MARD/COCO rows",

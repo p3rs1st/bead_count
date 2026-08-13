@@ -3810,8 +3810,8 @@ function AppContent() {
     notify(
       '库存搜索已清空',
       hasInventorySearch
-        ? `已清空“${inventorySearchLabel}”搜索，原先匹配 ${filteredInventory.length} 色 / ${filteredInventoryTotal} 个；已恢复当前“${activeInventoryFilterLabel}”筛选，显示 ${nextFilteredInventory.items.length} 色 / ${nextFilteredInventory.total} 个；库存数量未改变。`
-        : `已恢复当前“${activeInventoryFilterLabel}”筛选，显示 ${nextFilteredInventory.items.length} 色 / ${nextFilteredInventory.total} 个；库存数量未改变。`,
+        ? `已清空“${inventorySearchLabel}”搜索，原先匹配 ${filteredInventory.length} 色 / ${filteredInventoryTotal} 个；已恢复当前“${activeInventoryFilterLabel}”筛选，显示 ${nextFilteredInventory.items.length} 色 / ${nextFilteredInventory.total} 个；只清空库存搜索，库存数量、单色编辑、批量输入和查询草稿均未改变。`
+        : `已恢复当前“${activeInventoryFilterLabel}”筛选，显示 ${nextFilteredInventory.items.length} 色 / ${nextFilteredInventory.total} 个；只清空库存搜索，库存数量、单色编辑、批量输入和查询草稿均未改变。`,
       'info',
     );
   };
