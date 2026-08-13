@@ -587,7 +587,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "{patternRollbackConfirmActionText}",
       "accessibilityLabel={patternRollbackConfirmAccessibilityLabel}",
       "const rollbackImpactText = formatRollbackImpactText(getPatternRollbackDeltas(pattern));",
-      "const patternRollbackAccessibilityHint = canRollback\n        ? `会打开 ${pattern.name} 回退确认，并预览${rollbackImpactText}；确认前不会恢复库存或改回图纸状态。`\n        : '当前图纸未扣减库存，无需回退。';",
+      "const patternRollbackAccessibilityHint = canRollback\n        ? `会打开 ${pattern.name} 回退确认，并预览${rollbackImpactText}；确认前不会恢复库存、修改图纸状态、账号数据或页面草稿。`\n        : '当前图纸未扣减库存，无需回退。';",
       "accessibilityHint={busyPatternCardActionAccessibilityHint(patternRollbackAccessibilityHint)}",
       "const requestRollbackPattern = (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
       "notify('图纸回退待确认', `${pattern.name} 已进入回退确认，${rollbackPreviewSummary}；确认前不会恢复库存、修改图纸状态、账号数据或页面草稿。`, 'info');",
@@ -653,7 +653,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "const requestDeletePattern = (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
       "notify('图纸删除待确认', `${pattern.name} 已进入删除确认，将删除 ${pattern.beads.length} 色、${patternTotal} 个图纸用量；确认前图纸仍保留，不会扣减或回退库存，也不会修改账号数据或页面草稿。`, 'info');",
       "setDeletePatternId(pattern.id);",
-      "const patternDeleteAccessibilityHint = `会先打开 ${pattern.name} 删除确认，将删除 ${patternCardUsageText}图纸用量；确认前不会删除图纸或修改库存；如果图纸已扣减，删除也不会自动回退已扣库存。`;",
+      "const patternDeleteAccessibilityHint = `会先打开 ${pattern.name} 删除确认，将删除 ${patternCardUsageText}图纸用量；确认前图纸仍保留，不会扣减或回退库存，也不会修改账号数据或页面草稿。`;",
       "accessibilityHint={busyPatternCardActionAccessibilityHint(patternDeleteAccessibilityHint)}",
     ],
     reportEvidence: [
