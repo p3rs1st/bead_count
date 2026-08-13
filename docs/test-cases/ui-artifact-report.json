@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-13T06:45:48.326Z",
+  "generatedAt": "2026-08-13T07:13:58.783Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "99fdba026958bd9631886443fb32709a3270b4c6f68fb28379dcd88d9a7ed9de"
+      "sha256": "71bc8368029501ae76e8d9bc5b2837826a6fd76e8726fd00ea4e7141d34b7ac7"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "acf87939a312aa3facfbb82f74c3432c69a30ece7e5da1bcb9595b38afa73b21"
+      "sha256": "1938c68a2fd257060cb20d4ec9c5f291791cb87473bda760ab48923b65cd907c"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "c7711f1fef4987790913ae950f0cacd71842b8e246aae02350d0b109c273be0d"
+      "sha256": "bcbe0f24f46a4a4bbe1e898233ace690404e8b5c6a2642e1b78044752906e7d4"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -63,7 +63,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 37182,
+      "bytes": 37327,
       "width": 1280,
       "height": 900
     },
@@ -71,7 +71,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 34529,
+      "bytes": 34530,
       "width": 1280,
       "height": 900
     },
@@ -143,7 +143,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 84340,
+      "bytes": 85287,
       "width": 1081,
       "height": 1999
     },
@@ -211,7 +211,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 167,
+      "checkedCount": 168,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -361,7 +361,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 167,
+      "checkedCount": 168,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -1742,6 +1742,7 @@
           "invalid single inventory edit notice keeps draft for retry and unchanged inventory",
           "correcting single inventory input clears the stale validation notice",
           "invalid single inventory edit preserves editable input without entering save busy state",
+          "invalid batch inventory edit notice keeps draft for retry and unchanged inventory",
           "correcting batch inventory input clears the stale validation notice",
           "invalid batch inventory edit preserves editable input without entering save busy state",
           "reselecting the active account preserves transient inventory inputs",

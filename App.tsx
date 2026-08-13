@@ -3770,7 +3770,7 @@ function AppContent() {
           : '';
         await setBusyStage('应用批量库存');
         if (!preview.deltas.length) {
-          await applyInventoryDeltas(preview.deltas, '批量库存已更新', `${invalidSharedAmountDetail}${ignoredDetail}`);
+          await applyInventoryDeltas(preview.deltas, '批量库存已更新', `${invalidSharedAmountDetail}${ignoredDetail}已保留批量输入草稿，可直接修正后重试；库存数量未改变。`);
           return;
         }
         const recordCountText = await describeInventoryDeltaRecordCountResponsive(preview.deltas);

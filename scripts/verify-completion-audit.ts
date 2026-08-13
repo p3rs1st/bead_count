@@ -4274,6 +4274,7 @@ const expectedFeatureEntryEvidence = [
       "invalid single inventory edit notice keeps draft for retry and unchanged inventory",
       "correcting single inventory input clears the stale validation notice",
       "invalid single inventory edit preserves editable input without entering save busy state",
+      "invalid batch inventory edit notice keeps draft for retry and unchanged inventory",
       "correcting batch inventory input clears the stale validation notice",
       "invalid batch inventory edit preserves editable input without entering save busy state",
       "reselecting the active account preserves transient inventory inputs",
@@ -4755,10 +4756,10 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "inventory-feedback",
-    sourceCheckCount: 246,
+    sourceCheckCount: 247,
     reportEvidenceCount: 2,
     reportCount: 4,
-    checkedItemCount: 67,
+    checkedItemCount: 68,
   },
   {
     id: "excel-import-feedback",

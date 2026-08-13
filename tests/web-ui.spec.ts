@@ -2299,6 +2299,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(operationNotice(page)).toContainText("没有可导入的记录");
   await expect(operationNotice(page)).toContainText("请填写 MARD 或 COCO，并填写非 0 整数数量。");
   await expect(operationNotice(page)).toContainText("共享数量需填写非 0 整数。");
+  await expect(operationNotice(page)).toContainText("已保留批量输入草稿，可直接修正后重试；库存数量未改变。");
   await expect(page.getByLabel("正在处理：保存库存")).toHaveCount(0);
   await expect(batchCodesInput(page)).toHaveValue("bad line");
   await expect(batchDeltaInput(page)).toHaveValue("abc");
@@ -2311,11 +2312,15 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByLabel("批量预览")).toContainText("共享数量需填写非 0 整数");
   await page.getByLabel("应用批量库存").click();
   await expect(operationNotice(page)).toContainText("共享数量需填写非 0 整数。");
+  await expect(operationNotice(page)).toContainText("已保留批量输入草稿，可直接修正后重试；库存数量未改变。");
+  await expect(batchCodesInput(page)).toHaveValue("F2\nC02");
+  await expect(batchDeltaInput(page)).toHaveValue("0.5");
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
   await batchDeltaInput(page).fill("0");
   await expect(page.getByLabel("批量预览")).toContainText("共享数量需填写非 0 整数");
   await page.getByLabel("应用批量库存").click();
   await expect(operationNotice(page)).toContainText("共享数量需填写非 0 整数。");
+  await expect(operationNotice(page)).toContainText("已保留批量输入草稿，可直接修正后重试；库存数量未改变。");
   await expect(batchCodesInput(page)).toHaveValue("F2\nC02");
   await expect(batchDeltaInput(page)).toHaveValue("0");
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
@@ -2816,6 +2821,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "single inventory unmatched color is rejected without changing inventory",
         "invalid single inventory edit preserves editable input without entering save busy state",
         "invalid batch inventory edit shows actionable failure notice and preserves inventory",
+        "invalid batch inventory edit notice keeps draft for retry and unchanged inventory",
         "correcting batch inventory input clears the stale validation notice",
         "invalid batch inventory edit preserves editable input without entering save busy state",
         "new account name input can be cleared after save failure",
