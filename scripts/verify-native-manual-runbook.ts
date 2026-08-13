@@ -108,6 +108,13 @@ const APP_SOURCE_FINGERPRINT_FILES = [
   "src/lib/types.ts",
 ] as const;
 const DEVICE_EVIDENCE_DIR = "docs/test-cases/native-device-evidence";
+const NATIVE_TARGET_WAIT_COMMAND =
+  "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait";
+const WIRELESS_ADB_DISCOVER_COMMAND = "npm run test:wireless-adb-target";
+const WIRELESS_ADB_PAIR_COMMAND =
+  "WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target";
+const WIRELESS_ADB_CONNECT_COMMAND =
+  "WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target";
 const BASE_DEVICE_EVIDENCE = [
   `${DEVICE_EVIDENCE_DIR}/adb-devices.txt`,
   `${DEVICE_EVIDENCE_DIR}/device-props.txt`,
@@ -638,7 +645,10 @@ const requiredCommands = [
   "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
   "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
   "RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh",
-  "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
+  NATIVE_TARGET_WAIT_COMMAND,
+  WIRELESS_ADB_DISCOVER_COMMAND,
+  WIRELESS_ADB_PAIR_COMMAND,
+  WIRELESS_ADB_CONNECT_COMMAND,
   "npm run test:native-target-signal",
   "npm run test:native-unblocker",
   "npm run test:native-manual-session-script",
@@ -747,9 +757,15 @@ assert(
 );
 const sessionPreflightIndex = runbook.indexOf("npm run test:native-manual-session-preflight");
 assert(sessionPreflightIndex > -1, "runbook must reference the native/manual session preflight command");
-const nativeTargetWaitIndex = runbook.indexOf("NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait");
+const nativeTargetWaitIndex = runbook.indexOf(NATIVE_TARGET_WAIT_COMMAND);
 assert(nativeTargetWaitIndex > -1, "runbook must reference the bounded native-target wait command");
-const targetSignalRefreshIndex = runbook.indexOf("npm run test:native-target-signal", nativeTargetWaitIndex);
+const wirelessAdbDiscoverIndex = runbook.indexOf(WIRELESS_ADB_DISCOVER_COMMAND, nativeTargetWaitIndex);
+assert(wirelessAdbDiscoverIndex > -1, "runbook must discover wireless adb targets after the native-target wait helper");
+const wirelessAdbPairIndex = runbook.indexOf(WIRELESS_ADB_PAIR_COMMAND, wirelessAdbDiscoverIndex);
+assert(wirelessAdbPairIndex > -1, "runbook must expose the guarded wireless adb pair command after discovery");
+const wirelessAdbConnectIndex = runbook.indexOf(WIRELESS_ADB_CONNECT_COMMAND, wirelessAdbPairIndex);
+assert(wirelessAdbConnectIndex > -1, "runbook must expose the guarded wireless adb connect command after pairing guidance");
+const targetSignalRefreshIndex = runbook.indexOf("npm run test:native-target-signal", wirelessAdbConnectIndex);
 assert(targetSignalRefreshIndex > -1, "runbook must refresh the target-signal report after the native-target wait helper");
 const nativeUnblockerIndex = runbook.indexOf("npm run test:native-unblocker", targetSignalRefreshIndex);
 assert(nativeUnblockerIndex > -1, "runbook must refresh the full native unblocker after the target-signal report");
@@ -767,12 +783,16 @@ const sessionCapturePreflightIndex = runbook.indexOf(
 );
 assert(
   nativeTargetWaitIndex < targetSignalRefreshIndex &&
+    nativeTargetWaitIndex < wirelessAdbDiscoverIndex &&
+    wirelessAdbDiscoverIndex < wirelessAdbPairIndex &&
+    wirelessAdbPairIndex < wirelessAdbConnectIndex &&
+    wirelessAdbConnectIndex < targetSignalRefreshIndex &&
     targetSignalRefreshIndex < nativeUnblockerIndex &&
     nativeUnblockerIndex < targetSignalConfirmIndex &&
     targetSignalConfirmIndex < sessionScriptIndex &&
     sessionScriptIndex < postSignalCheckIndex &&
     postSignalCheckIndex < sessionPrepareIndex,
-  "runbook must place wait, target-signal, unblocker, target-signal confirmation, session helper, and post-signal gate before prepare",
+  "runbook must place wait, wireless adb setup, target-signal, unblocker, target-signal confirmation, session helper, and post-signal gate before prepare",
 );
 assert(
   sessionPreflightIndex > sessionPrepareIndex && sessionPreflightIndex < sessionCapturePreflightIndex,
