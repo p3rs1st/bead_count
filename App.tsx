@@ -3847,8 +3847,8 @@ function AppContent() {
     notify(
       '账号搜索已清空',
       hasAccountSearch
-        ? `已清空“${accountSearchTerm}”搜索，原先匹配 ${filteredAccounts.length} / ${state?.accounts.length ?? 0} 个账号；已恢复全部 ${state?.accounts.length ?? 0} 个账号，账号数据未改变。`
-        : `已恢复全部 ${state?.accounts.length ?? 0} 个账号，账号数据未改变。`,
+        ? `已清空“${accountSearchTerm}”搜索，原先匹配 ${filteredAccounts.length} / ${state?.accounts.length ?? 0} 个账号；已恢复全部 ${state?.accounts.length ?? 0} 个账号；只清空账号搜索，账号数据和新账号名称草稿均未改变。`
+        : `已恢复全部 ${state?.accounts.length ?? 0} 个账号；只清空账号搜索，账号数据和新账号名称草稿均未改变。`,
       'info',
     );
   };

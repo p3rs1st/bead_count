@@ -3069,13 +3069,16 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(accountSearchInput).toHaveValue("");
   await expect(page.getByLabel("当前账号搜索摘要")).toContainText("共 4 个账号");
   await expect(restoreAccountSearchButton).toContainText("已全部");
+  await page.getByPlaceholder("新账号名称").fill("搜索保留新账号");
   await accountSearchInput.fill("备用");
   await clearAccountSearchButton.click();
   await expect(operationNotice(page)).toContainText("账号搜索已清空");
-  await expect(operationNotice(page)).toContainText("已清空“备用”搜索，原先匹配 1 / 4 个账号；已恢复全部 4 个账号，账号数据未改变。");
+  await expect(operationNotice(page)).toContainText("已清空“备用”搜索，原先匹配 1 / 4 个账号；已恢复全部 4 个账号；只清空账号搜索，账号数据和新账号名称草稿均未改变。");
   await expect(accountSearchInput).toHaveValue("");
+  await expect(page.getByPlaceholder("新账号名称")).toHaveValue("搜索保留新账号");
   await expect(page.getByLabel("当前账号搜索摘要")).toContainText("共 4 个账号");
   await expect(clearAccountSearchButton).toContainText("无内容");
+  await page.getByPlaceholder("新账号名称").fill("");
   const createAndSwitchAccountButton = page.getByRole("button", { name: "创建账号并切换" });
   await expect(createAndSwitchAccountButton).toHaveAttribute("aria-disabled", "true");
   await expect(createAndSwitchAccountButton).toHaveAttribute("aria-label", "创建账号并切换，待名称");
@@ -3389,7 +3392,8 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "account search empty state is explicit",
         "account search empty state suggests clearing or changing keywords",
         "account search can be cleared",
-        "account search clear notice confirms account data is unchanged",
+        "account search clear notice confirms only search is cleared",
+        "account search clear keeps new account name draft unchanged",
         "account search restore notice confirms account data is unchanged",
         "blank account creation keeps create action disabled with a reason label",
         "duplicate account creation shows failure notice and preserves account list",

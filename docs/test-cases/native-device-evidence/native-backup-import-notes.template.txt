@@ -9,97 +9,9 @@ Tester: TODO
 Executed at: TODO ISO timestamp, for example 2026-07-30T10:15:00+08:00
 Environment: TODO Android device or stable emulator model, Android OS version, SDK level, adb serial, and app package com.anonymous.bead_count
 App build/source revision: TODO APK variant or source commit used for this native/manual run
-App source fingerprint: 8918e17ab13a17e12f4d98514c68122869220cd70a41bf3c996911783d27de82 (current value from docs/test-cases/manual-native-plan-report.json; verify before execution)
+App source fingerprint: c5dd30e2650765453a16d0ffac7ce6de8683c19c907f2b9598702e3667033b60 (current value from docs/test-cases/manual-native-plan-report.json; verify before execution)
 App source fingerprint files: App.tsx, app.json, package.json, package-lock.json, tsconfig.json, src/lib/files.ts, src/lib/inventory.ts, src/lib/palette.ts, src/lib/patternRecognition.ts, src/lib/storage.ts, src/lib/types.ts (current file list from docs/test-cases/manual-native-plan-report.json; verify before execution)
 Evidence reviewed: TODO summary of the screenshots, UI hierarchy XML, status files, videos, gfxinfo, and logs used for this result
-
-Representative capture command:
-- CASE_ID=native-backup-import CAPTURE_LABEL=incomplete-failure npm run test:native-case-evidence
-
-All capture commands for this case:
-- CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence
-- CASE_ID=native-backup-import CAPTURE_LABEL=after npm run test:native-case-evidence
-- CASE_ID=native-backup-import CAPTURE_LABEL=missing-image-warning npm run test:native-case-evidence
-- CASE_ID=native-backup-import CAPTURE_LABEL=dirty-sanitized npm run test:native-case-evidence
-- CASE_ID=native-backup-import CAPTURE_LABEL=invalid-nonzip npm run test:native-case-evidence
-- CASE_ID=native-backup-import CAPTURE_LABEL=corrupt-manifest npm run test:native-case-evidence
-- CASE_ID=native-backup-import CAPTURE_LABEL=missing-manifest npm run test:native-case-evidence
-- CASE_ID=native-backup-import CAPTURE_LABEL=incompatible-version npm run test:native-case-evidence
-- CASE_ID=native-backup-import CAPTURE_LABEL=incomplete-failure npm run test:native-case-evidence
-
-Expected capture artifacts by label:
-- before:
-  - docs/test-cases/native-device-evidence/native-backup-import-before.png
-  - docs/test-cases/native-device-evidence/native-backup-import-before-screenshot-status.txt
-  - docs/test-cases/native-device-evidence/native-backup-import-before-capture-provenance.txt
-  - docs/test-cases/native-device-evidence/native-backup-import-before-focus.txt
-  - docs/test-cases/native-device-evidence/native-backup-import-before-activity-top.txt
-  - docs/test-cases/native-device-evidence/native-backup-import-before-ui.xml
-  - docs/test-cases/native-device-evidence/native-backup-import-before-ui-hierarchy-status.txt
-- after:
-  - docs/test-cases/native-device-evidence/native-backup-import-after.png
-  - docs/test-cases/native-device-evidence/native-backup-import-after-screenshot-status.txt
-  - docs/test-cases/native-device-evidence/native-backup-import-after-capture-provenance.txt
-  - docs/test-cases/native-device-evidence/native-backup-import-after-focus.txt
-  - docs/test-cases/native-device-evidence/native-backup-import-after-activity-top.txt
-  - docs/test-cases/native-device-evidence/native-backup-import-after-ui.xml
-  - docs/test-cases/native-device-evidence/native-backup-import-after-ui-hierarchy-status.txt
-- missing-image-warning:
-  - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning.png
-  - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-screenshot-status.txt
-  - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-capture-provenance.txt
-  - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-focus.txt
-  - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-activity-top.txt
-  - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-ui.xml
-  - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-ui-hierarchy-status.txt
-- dirty-sanitized:
-  - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized.png
-  - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-screenshot-status.txt
-  - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-capture-provenance.txt
-  - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-focus.txt
-  - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-activity-top.txt
-  - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-ui.xml
-  - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-ui-hierarchy-status.txt
-- invalid-nonzip:
-  - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip.png
-  - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-screenshot-status.txt
-  - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-capture-provenance.txt
-  - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-focus.txt
-  - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-activity-top.txt
-  - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-ui.xml
-  - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-ui-hierarchy-status.txt
-- corrupt-manifest:
-  - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest.png
-  - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-screenshot-status.txt
-  - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-capture-provenance.txt
-  - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-focus.txt
-  - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-activity-top.txt
-  - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-ui.xml
-  - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-ui-hierarchy-status.txt
-- missing-manifest:
-  - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest.png
-  - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-screenshot-status.txt
-  - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-capture-provenance.txt
-  - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-focus.txt
-  - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-activity-top.txt
-  - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-ui.xml
-  - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-ui-hierarchy-status.txt
-- incompatible-version:
-  - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version.png
-  - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-screenshot-status.txt
-  - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-capture-provenance.txt
-  - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-focus.txt
-  - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-activity-top.txt
-  - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-ui.xml
-  - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-ui-hierarchy-status.txt
-- incomplete-failure:
-  - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure.png
-  - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-screenshot-status.txt
-  - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-capture-provenance.txt
-  - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-focus.txt
-  - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-activity-top.txt
-  - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui.xml
-  - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui-hierarchy-status.txt
 
 Reviewed evidence files:
 - TODO: replace each checklist item below with `- <path>` after reviewing the file; readiness only accepts non-TODO reviewed evidence paths.
@@ -173,14 +85,6 @@ Reviewed evidence files:
 - TODO: review docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui.xml
 - TODO: review docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui-hierarchy-status.txt
 - TODO: review docs/test-cases/native-device-evidence/native-backup-import-notes.txt
-
-Completion blockers covered when passed:
-- 方便使用：常用流程可快捷完成且状态清晰
-- 支持导入导出账号内容
-- 多次测试并保证功能正确性
-- 测试所有功能
-- 测试所有 UI
-- 测试用例尽可能覆盖
 
 Result entry guidance:
 - Notes template: docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt
@@ -324,6 +228,106 @@ Result entry guidance:
   - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-activity-top.txt
   - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-ui.xml
   - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-ui-hierarchy-status.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure.png
+  - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-capture-provenance.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-focus.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-activity-top.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui.xml
+  - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui-hierarchy-status.txt
+- Do not mark this case passed from the base device evidence report alone.
+
+Completion blockers covered when passed:
+- 方便使用：常用流程可快捷完成且状态清晰
+- 支持导入导出账号内容
+- 多次测试并保证功能正确性
+- 测试所有功能
+- 测试所有 UI
+- 测试用例尽可能覆盖
+
+Representative capture command:
+- CASE_ID=native-backup-import CAPTURE_LABEL=incomplete-failure npm run test:native-case-evidence
+
+All capture commands for this case:
+- CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence
+- CASE_ID=native-backup-import CAPTURE_LABEL=after npm run test:native-case-evidence
+- CASE_ID=native-backup-import CAPTURE_LABEL=missing-image-warning npm run test:native-case-evidence
+- CASE_ID=native-backup-import CAPTURE_LABEL=dirty-sanitized npm run test:native-case-evidence
+- CASE_ID=native-backup-import CAPTURE_LABEL=invalid-nonzip npm run test:native-case-evidence
+- CASE_ID=native-backup-import CAPTURE_LABEL=corrupt-manifest npm run test:native-case-evidence
+- CASE_ID=native-backup-import CAPTURE_LABEL=missing-manifest npm run test:native-case-evidence
+- CASE_ID=native-backup-import CAPTURE_LABEL=incompatible-version npm run test:native-case-evidence
+- CASE_ID=native-backup-import CAPTURE_LABEL=incomplete-failure npm run test:native-case-evidence
+
+Next capture command:
+- CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence
+
+Expected capture artifacts by label:
+- before:
+  - docs/test-cases/native-device-evidence/native-backup-import-before.png
+  - docs/test-cases/native-device-evidence/native-backup-import-before-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-before-capture-provenance.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-before-focus.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-before-activity-top.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-before-ui.xml
+  - docs/test-cases/native-device-evidence/native-backup-import-before-ui-hierarchy-status.txt
+- after:
+  - docs/test-cases/native-device-evidence/native-backup-import-after.png
+  - docs/test-cases/native-device-evidence/native-backup-import-after-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-after-capture-provenance.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-after-focus.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-after-activity-top.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-after-ui.xml
+  - docs/test-cases/native-device-evidence/native-backup-import-after-ui-hierarchy-status.txt
+- missing-image-warning:
+  - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning.png
+  - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-capture-provenance.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-focus.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-activity-top.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-ui.xml
+  - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-ui-hierarchy-status.txt
+- dirty-sanitized:
+  - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized.png
+  - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-capture-provenance.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-focus.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-activity-top.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-ui.xml
+  - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-ui-hierarchy-status.txt
+- invalid-nonzip:
+  - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip.png
+  - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-capture-provenance.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-focus.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-activity-top.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-ui.xml
+  - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-ui-hierarchy-status.txt
+- corrupt-manifest:
+  - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest.png
+  - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-capture-provenance.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-focus.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-activity-top.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-ui.xml
+  - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-ui-hierarchy-status.txt
+- missing-manifest:
+  - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest.png
+  - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-capture-provenance.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-focus.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-activity-top.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-ui.xml
+  - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-ui-hierarchy-status.txt
+- incompatible-version:
+  - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version.png
+  - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-capture-provenance.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-focus.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-activity-top.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-ui.xml
+  - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-ui-hierarchy-status.txt
+- incomplete-failure:
   - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure.png
   - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-screenshot-status.txt
   - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-capture-provenance.txt

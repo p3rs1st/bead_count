@@ -4347,7 +4347,8 @@ const expectedFeatureEntryEvidence = [
       "account search empty state is explicit",
       "account search empty state suggests clearing or changing keywords",
       "account search can be cleared",
-      "account search clear notice confirms account data is unchanged",
+      "account search clear notice confirms only search is cleared",
+      "account search clear keeps new account name draft unchanged",
       "account search restore notice confirms account data is unchanged",
       "blank account creation keeps create action disabled with a reason label",
       "duplicate account creation shows failure notice and preserves account list",
@@ -4795,7 +4796,7 @@ const expectedInteractionFeedbackContractEvidence = [
     sourceCheckCount: 406,
     reportEvidenceCount: 4,
     reportCount: 8,
-    checkedItemCount: 158,
+    checkedItemCount: 160,
   },
 ] as const;
 const expectedLongActionEntryPointIds = [

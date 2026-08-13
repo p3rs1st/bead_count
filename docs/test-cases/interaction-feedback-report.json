@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-13T10:46:19.293Z",
+  "generatedAt": "2026-08-13T11:10:35.792Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "ee828e7681dbf3712679e0c5629d8183ca48782b32d20aef69683bce658ff5cd"
+      "sha256": "c2cd45bef690afc9166bb011b5f574aa8e311723acf21199482450074803f47e"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "4f0cfeface123f9f871bccc17fa5f91c80a3d51f49d82a5a4d11a83b57a9fc4c"
+      "sha256": "55d08705a41fe689e49e409359b4dde16f6625216c53fdf025db037c848e3e41"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,7 +24,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "9130316234b83454a4559013fd7003a8d2d81545d2449f746c584d0800186337"
+      "sha256": "40c596d0f7a903dec9fabcd20e27606df58544cc0933d7c8d0b0d68d6021ac8a"
     }
   ],
   "summary": {
@@ -32,7 +32,7 @@
     "longActionEntryPointCount": 24,
     "sourceCheckCount": 1735,
     "reportReferenceCount": 104,
-    "checkedItemCount": 533
+    "checkedItemCount": 535
   },
   "contracts": [
     {
@@ -654,6 +654,8 @@
             "account rename save failure preserves active account data snapshot",
             "account rename save button recovers after save failure",
             "account rename succeeds after save failure retry",
+            "account search clear notice confirms only search is cleared",
+            "account search clear keeps new account name draft unchanged",
             "duplicate account creation notice keeps pending name draft and unchanged data",
             "correcting new account name clears the stale duplicate-name notice",
             "new account name clear notice confirms only the pending name is cleared",
