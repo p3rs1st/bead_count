@@ -1234,6 +1234,9 @@ assert.deepEqual(
   nextActionsReport.recommendedSession.recommendedConnectedDeviceSequence,
   [
     "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
+    "npm run test:wireless-adb-target",
+    "WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
+    "WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
     "npm run test:native-target-signal",
     "npm run test:native-unblocker",
     "npm run test:native-target-signal",
@@ -2799,6 +2802,13 @@ const requireRecommendedSessionCommand = (command: string) => {
 const waitForTargetCommand = requireRecommendedSessionCommand(
   "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
 );
+const wirelessAdbDiscoverCommand = requireRecommendedSessionCommand("npm run test:wireless-adb-target");
+const wirelessAdbPairCommand = requireRecommendedSessionCommand(
+  "WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
+);
+const wirelessAdbConnectCommand = requireRecommendedSessionCommand(
+  "WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
+);
 const refreshTargetSignalCommand = requireRecommendedSessionCommand("npm run test:native-target-signal");
 const refreshUnblockerCommand = requireRecommendedSessionCommand("npm run test:native-unblocker");
 const generateSessionScriptCommand = requireRecommendedSessionCommand("npm run test:native-manual-session-script");
@@ -2829,6 +2839,9 @@ const connectedDeviceQuickStart: ConnectedDeviceQuickStart = {
     "Connect a real Android device or stable simulator that can launch the app UI.",
     `Run \`${NATIVE_HOST_CAPABILITY_COMMAND}\` to refresh host adb/KVM/emulator diagnostics; it writes \`${NATIVE_HOST_CAPABILITY_REPORT}\` and is not completion evidence.`,
     `Run \`${waitForTargetCommand}\` while connecting the target; it is wait evidence only, not completion evidence.`,
+    `Run \`${wirelessAdbDiscoverCommand}\` to discover wireless adb services if USB adb is not already online.`,
+    `If the device shows a pairing code, run \`${wirelessAdbPairCommand}\`; the pair code is redacted from saved reports.`,
+    `If the device is already paired, run \`${wirelessAdbConnectCommand}\`.`,
     `Run \`${refreshTargetSignalCommand}\` after a target signal appears.`,
     `Run \`${refreshUnblockerCommand}\`; continue only when it reports a native target signal.`,
     `Run \`${refreshTargetSignalCommand}\` to confirm the target signal after unblocker refresh.`,

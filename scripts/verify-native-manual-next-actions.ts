@@ -320,6 +320,11 @@ const RECOMMENDED_ADB_COMMAND_SOURCE = "bootstrapped Android SDK platform-tools 
 const FALLBACK_ADB_COMMAND_SOURCE = "absolute Android SDK platform-tools path for shells that do not bootstrap PATH";
 const WIRELESS_ADB_TARGET_REPORT = "docs/test-cases/wireless-adb-target-report.json";
 const WIRELESS_ADB_TARGET_MARKDOWN = "docs/test-cases/wireless-adb-target.md";
+const WIRELESS_ADB_DISCOVER_COMMAND = "npm run test:wireless-adb-target";
+const WIRELESS_ADB_PAIR_COMMAND =
+  "WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target";
+const WIRELESS_ADB_CONNECT_COMMAND =
+  "WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target";
 const APP_SOURCE_FINGERPRINT_FILES = [
   "App.tsx",
   "app.json",
@@ -1225,7 +1230,7 @@ assert(
 );
 assert.equal(
   recommendedSequence[1].recommendedCommands.discover,
-  "npm run test:wireless-adb-target",
+  WIRELESS_ADB_DISCOVER_COMMAND,
   "wireless adb phase must expose the guidance-only discovery command",
 );
 assert(
@@ -1265,7 +1270,11 @@ const recommendedSession = {
   },
   commands: sessionCommands,
   recommendedConnectedDeviceSequence: [
-    ...nativeTargetConnectCommands,
+    nativeTargetConnectCommands[0],
+    WIRELESS_ADB_DISCOVER_COMMAND,
+    WIRELESS_ADB_PAIR_COMMAND,
+    WIRELESS_ADB_CONNECT_COMMAND,
+    ...nativeTargetConnectCommands.slice(1),
     sessionCommands[2].command,
     "npm run test:native-manual-session-preflight",
     sessionCommands[3].command,
@@ -1294,6 +1303,19 @@ const recommendedSession = {
   limitation:
     "These commands require a real connected native device or stable simulator for execution phases. Leave the native-target wait helper running while connecting a target, refresh the unblocker and target-signal reports after a signal appears, then run the session preflight before prepare as a local/session gate and rerun it after prepare as the device-readiness gate before capture. Keep CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER identical across dry run, execution preflight, and adb-backed capture when collecting a filtered subset. The result-entry checklist is a recording aid only; it does not replace the required native/manual evidence files or completed result candidate.",
 } as const;
+assert(
+  recommendedSession.recommendedConnectedDeviceSequence.includes(WIRELESS_ADB_DISCOVER_COMMAND) &&
+    recommendedSession.recommendedConnectedDeviceSequence.includes(WIRELESS_ADB_PAIR_COMMAND) &&
+    recommendedSession.recommendedConnectedDeviceSequence.includes(WIRELESS_ADB_CONNECT_COMMAND),
+  "recommended connected-device sequence must surface wireless adb discovery, pairing, and connection commands",
+);
+assert(
+  recommendedSession.recommendedConnectedDeviceSequence.indexOf(WIRELESS_ADB_DISCOVER_COMMAND) >
+    recommendedSession.recommendedConnectedDeviceSequence.indexOf(nativeTargetConnectCommands[0]) &&
+    recommendedSession.recommendedConnectedDeviceSequence.indexOf(WIRELESS_ADB_CONNECT_COMMAND) <
+      recommendedSession.recommendedConnectedDeviceSequence.indexOf("npm run test:native-target-signal"),
+  "recommended connected-device sequence must place wireless adb commands between target wait and target-signal refresh",
+);
 
 let report = {
   generatedAt: new Date().toISOString(),

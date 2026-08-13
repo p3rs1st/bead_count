@@ -479,6 +479,11 @@ const requireRecommendedPhase = (report: NextActionsReport, phase: string) => {
   assert(entry, `next-actions recommended sequence must include phase: ${phase}`);
   return entry;
 };
+const wirelessAdbCommands = [
+  "npm run test:wireless-adb-target",
+  "WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
+  "WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
+];
 const outputLines = (value: string) => value.trim().split(/\r?\n/).filter(Boolean);
 const outputTail = (value: string) => outputLines(value).slice(-48);
 const runSessionScriptPath = (scriptPath: string, env?: Record<string, string>, timeout = 30000) =>
@@ -665,6 +670,10 @@ const candidateApply = finalizationPhase.candidateApply;
 const captureFilterConsistency = capturePhase.filterConsistency;
 const staleSourceOnlyCapture = capturePhase.staleSourceOnlyCapture;
 const shortcutExcludedCapture = capturePhase.shortcutExcludedCapture;
+const recommendedConnectedDeviceSequence = nextActionsReport.recommendedSession.recommendedConnectedDeviceSequence;
+const connectedDeviceSequenceWithoutWirelessAdb = recommendedConnectedDeviceSequence.filter(
+  (command) => !wirelessAdbCommands.includes(command),
+);
 const deviceReadinessSummary = {
   localUnblockerAvailable: nextActionsReport.currentBlockers.localUnblockerAvailable,
   onlineDeviceCount: nextActionsReport.currentBlockers.onlineDeviceCount,
@@ -679,11 +688,16 @@ const deviceReadinessSummary = {
 };
 assert.deepEqual(
   deviceReadinessSummary.connectTargetCommands,
-  nextActionsReport.recommendedSession.recommendedConnectedDeviceSequence.slice(
+  connectedDeviceSequenceWithoutWirelessAdb.slice(
     0,
     deviceReadinessSummary.connectTargetCommands.length,
   ),
-  "session script connect-target commands must lead the recommended connected-device sequence",
+  "session script connect-target commands must lead the recommended connected-device sequence after wireless ADB setup is excluded",
+);
+assert.deepEqual(
+  recommendedConnectedDeviceSequence.slice(1, 4),
+  wirelessAdbCommands,
+  "session script recommended connected-device sequence must expose wireless ADB discover, pair, and connect immediately after native-target wait",
 );
 assert(
   deviceReadinessSummary.connectTargetCommands.includes(

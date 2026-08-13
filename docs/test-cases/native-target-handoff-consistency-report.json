@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-13T00:27:35.549Z",
+  "generatedAt": "2026-08-13T00:57:01.946Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-target-handoff-consistency.ts",
-      "sha256": "ca356f1dc8ed4ab155751e3905e51a9a4ea205b2265181c5389436426882f016"
+      "sha256": "b04ef6421340215d42321918983b87f1776a9b661e12628c1486408c6c32e427"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -19,11 +19,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "d506e7fdf9bb34a3610194fcd5f63c04646a8909e193da12c04059ac4e53762d"
+      "sha256": "064957a59e5e18f813cd5434d25d6b0bc2ce1aa4ab99d73218098e30d42d829a"
     },
     {
       "file": "docs/test-cases/native-manual-handoff.md",
-      "sha256": "42f74bc7b46dfd4c098cc313d41e98fb0b03fc6cbe072ee85158f2afc99c0660"
+      "sha256": "f397cbbaa90ce703997c8ba52d2b203ac37390cf8934b125883155831fe6c976"
     },
     {
       "file": "docs/verification.md",
@@ -80,6 +80,9 @@
   ],
   "connectedDeviceSequence": [
     "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
+    "npm run test:wireless-adb-target",
+    "WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
+    "WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
     "npm run test:native-target-signal",
     "npm run test:native-unblocker",
     "npm run test:native-target-signal",

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-13T00:27:56.542Z",
+  "generatedAt": "2026-08-13T00:49:03.487Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-readiness.ts",
@@ -19,11 +19,11 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "fbd68483545604f6abddc1c09a5dd00011923156f07246a1312860ef2d216b26"
+      "sha256": "c1374b87d3d8ded3f5d691d3410f48d373391324975df072bdf3aa5c68690160"
     },
     {
       "file": "docs/test-cases/android-emulator-probe-report.json",
-      "sha256": "3809264e452488e42d07ebc9fbafffa4dbb77c795d1defa00885e9e83392c26d"
+      "sha256": "fcda3d66cce6e73ab11eaf8d0ac722376ba87121bb60ac66d53d65919f789a04"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -31,7 +31,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "0f4abf82fd5023f1ee96c63e651fabc73ea437ac59870921ff8c2acd828fda7a"
+      "sha256": "36e608dfc92f1f2e7b8add181691f4c1007fa6be8e1dfc57b004218a14ad7a05"
     },
     {
       "file": "docs/test-cases/native-manual-result-candidate-init-report.json",
@@ -39,7 +39,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "9058f0bde8068132f3a4099848ea88a412bd4b805180c93f528680427a352ac4"
+      "sha256": "6a51c43b38a1990351f7a5cdb1b56235b5db3b00abacc5e5789c4ae90cf1b18f"
     }
   ],
   "automatedNativeReady": false,
@@ -938,6 +938,9 @@
     "preflightCommand": "npm run test:native-manual-session-preflight",
     "recommendedConnectedDeviceSequence": [
       "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
+      "npm run test:wireless-adb-target",
+      "WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
+      "WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
       "npm run test:native-target-signal",
       "npm run test:native-unblocker",
       "npm run test:native-target-signal",

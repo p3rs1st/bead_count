@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-13T00:27:05.792Z",
+  "generatedAt": "2026-08-13T00:50:35.732Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-preflight.ts",
-      "sha256": "45c7ba31417fa26a56e856fc57388a01798ee7e5586471322104d65b9a247c6a"
+      "sha256": "f1737d79c913383bc6ec5f1f69bba44143bb8f59c81aab4782fe4719e423fcd5"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -23,7 +23,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "fbd68483545604f6abddc1c09a5dd00011923156f07246a1312860ef2d216b26"
+      "sha256": "c1374b87d3d8ded3f5d691d3410f48d373391324975df072bdf3aa5c68690160"
     },
     {
       "file": "docs/test-cases/native-manual-device-session.sh",
@@ -31,15 +31,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-session-script-report.json",
-      "sha256": "411f834666943a4d98c3bbd83cf704da9bce106290cecbc650b474579faa152a"
+      "sha256": "fcfc7f041790c9a463957bd08733f75bcf0b4d6502a093fb20ff2935763240e2"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "0f4abf82fd5023f1ee96c63e651fabc73ea437ac59870921ff8c2acd828fda7a"
+      "sha256": "36e608dfc92f1f2e7b8add181691f4c1007fa6be8e1dfc57b004218a14ad7a05"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "460124d4a94a38daf906c7a89a3dd7108538f47c4073c23784e48c940fceadf1"
+      "sha256": "895b49980025d9af67e7f9cf21282e565a3d7210091601189ce2801e9d90bb55"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
@@ -51,11 +51,11 @@
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "abf3657d0f0bd2da8d417cf26d924cef87f558a79ef1e3dc7a793f73e6dbef66"
+      "sha256": "2b4a5eb7520a7274502d45a7909bb1aed26da7a6fb3e7f81f65949d561d48c18"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "b5bdef4dd705b9ee076e8cfe208caa6f94c139a5ec26ad47962308bcf78f3d3d"
+      "sha256": "07d2aad968b0b061e023fd3503bc9d83a73ae5dd6feaf29a7c787badf08bb290"
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
@@ -289,6 +289,9 @@
     ],
     "recommendedConnectedDeviceSequence": [
       "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
+      "npm run test:wireless-adb-target",
+      "WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
+      "WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
       "npm run test:native-target-signal",
       "npm run test:native-unblocker",
       "npm run test:native-target-signal",
