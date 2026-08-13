@@ -4030,7 +4030,7 @@ function AppContent() {
       discardedQueryText
         ? queryColor
           ? `已清空${queryDraftInputText}，已丢弃“${discardedQueryText}”；${queryClearContextText}库存数量未改变。`
-          : `已清空${queryDraftInputText}，已丢弃“${discardedQueryText}”；原草稿未匹配色卡，库存数量未改变。`
+          : `已清空${queryDraftInputText}，已丢弃“${discardedQueryText}”；原草稿未匹配色卡，只清空查询输入；库存、图纸和批量输入均未改变。`
         : `已清空${queryDraftInputText}，库存数量未改变。`,
       'info',
     );

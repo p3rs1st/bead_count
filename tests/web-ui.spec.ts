@@ -2415,11 +2415,13 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByText("mard 色号")).toBeVisible();
   await getQueryClearButton(page).click();
   await expect(operationNotice(page)).toContainText("查询颜色已清空");
-  await expect(operationNotice(page)).toContainText("已清空查询 MARD 草稿，已丢弃“MARD C”；原草稿未匹配色卡，库存数量未改变。");
+  await expect(operationNotice(page)).toContainText("已清空查询 MARD 草稿，已丢弃“MARD C”；原草稿未匹配色卡，只清空查询输入；库存、图纸和批量输入均未改变。");
   await expect(queryResult).toContainText("请选择或输入 MARD/COCO 色号");
   await expect(page.getByLabel("查询颜色操作提示")).toContainText("输入 MARD 或 COCO 后，可查看库存、补货和图纸缺口。");
   await expect(page.getByText("无法判断库存状态")).toHaveCount(0);
   await expect(page.getByText("mard 色号")).toHaveCount(0);
+  await expect(batchCodesInput(page)).toHaveValue("C5 H07 3");
+  await expect(batchDeltaInput(page)).toHaveValue("");
   await expect(page.getByLabel("编辑查询颜色")).toContainText("待查询");
   await expect(page.getByLabel("补齐查询颜色")).toContainText("待查询");
   await expect(page.getByLabel("填入查询颜色图纸缺口到批量输入")).toContainText("待查询");
@@ -2844,6 +2846,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "query clear notice confirms cleared query fields and unchanged inventory",
         "query clear notice summarizes cleared stock and demand context",
         "query clear notice explains unmatched cleared query drafts",
+        "query clear notice keeps batch draft unchanged for unmatched query drafts",
         "query clear closes pending color suggestions",
         "unknown color query shows an explicit empty state",
         "unknown color query echoes the unmatched user input",
