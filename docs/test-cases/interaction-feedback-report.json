@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-13T20:46:42.281Z",
+  "generatedAt": "2026-08-13T21:03:26.273Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "c1c26f82ddd7f68b209caa3f38b42262fae3a3cf4cab2636979393f7c5baedc1"
+      "sha256": "319beb17975fb06c6d11027e12af81694f498fc28e26857a7379a39ba5778339"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "042277bc794321a6d2774572bc9454b1b4da447a6f30b49fc4d509831a740a05"
+      "sha256": "f2d27e083af95d1753c61be5f2ca107896d0ff9dd21614adf9262e0a54680bbd"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,7 +24,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "79a71f6563e51564213c0face69b3e701a61411907e31e56b6a8f96e61a4d99b"
+      "sha256": "cb431c41b3ddba4b6b0061f2ac8e077f3647d8ab26d80a6b410db336d250bd61"
     }
   ],
   "summary": {
@@ -557,7 +557,7 @@
             "pattern rollback save failure keeps deducted state and inventory",
             "pattern rollback save failure preserves active account data snapshot",
             "pattern rollback controls recover after save failure",
-            "pattern rollback start notice summarizes restored inventory before confirmation",
+            "pattern rollback start notice summarizes restored inventory and unchanged inventory, pattern state, accounts, and page drafts before confirmation",
             "pattern rollback cancel works after save failure",
             "pattern rollback cancel notice works after save failure",
             "pattern rollback succeeds after save failure retry",
@@ -1049,7 +1049,7 @@
           ],
           "checkedItems": [
             "pattern rollback confirmation previews restored inventory",
-            "pattern rollback start notice summarizes restored inventory before confirmation",
+            "pattern rollback start notice summarizes restored inventory and unchanged inventory, pattern state, accounts, and page drafts before confirmation",
             "pattern rollback cancel closes confirmation without changing inventory",
             "pattern rollback cancel notice confirms retained deducted pattern, unchanged inventory, accounts, and page drafts",
             "pattern rollback shows busy state while local persistence is pending",

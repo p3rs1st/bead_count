@@ -4370,7 +4370,7 @@ function AppContent() {
     }
     const rollbackPreviewSummary = formatRollbackImpactText(getPatternRollbackDeltas(pattern));
     setRollbackPatternId(pattern.id);
-    notify('图纸回退待确认', `${pattern.name} 已进入回退确认，${rollbackPreviewSummary}；确认前图纸和库存未改变。`, 'info');
+    notify('图纸回退待确认', `${pattern.name} 已进入回退确认，${rollbackPreviewSummary}；确认前不会恢复库存、修改图纸状态、账号数据或页面草稿。`, 'info');
   };
 
   const rollbackPattern = async (pattern: Pattern) => {

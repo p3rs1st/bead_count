@@ -5388,7 +5388,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   const enoughPatternRollbackButton = page.getByLabel("库存充足图纸 回退");
   await enoughPatternRollbackButton.click();
   await expect(operationNotice(page)).toContainText("图纸回退待确认");
-  await expect(operationNotice(page)).toContainText("库存充足图纸 已进入回退确认，预计恢复 2 色、20 个拼豆；确认前图纸和库存未改变。");
+  await expect(operationNotice(page)).toContainText("库存充足图纸 已进入回退确认，预计恢复 2 色、20 个拼豆；确认前不会恢复库存、修改图纸状态、账号数据或页面草稿。");
   await expect(page.getByLabel("回退图纸确认对话框")).toBeVisible();
   await expect(page.getByText("确认回退「库存充足图纸」？")).toBeVisible();
   await expect(page.getByText("将恢复该图纸上次实际扣减的库存，预计恢复 2 色、20 个拼豆。")).toBeVisible();
@@ -5802,7 +5802,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "deducted pattern disables repeat deduct and rerun while enabling rollback",
         "pattern rollback through UI",
         "pattern rollback confirmation previews restored inventory",
-        "pattern rollback start notice summarizes restored inventory before confirmation",
+        "pattern rollback start notice summarizes restored inventory and unchanged inventory, pattern state, accounts, and page drafts before confirmation",
         "pattern rollback cancel closes confirmation without changing inventory",
         "pattern rollback cancel notice confirms retained deducted pattern, unchanged inventory, accounts, and page drafts",
         "pattern rollback completion summarizes restored colors and bead totals",

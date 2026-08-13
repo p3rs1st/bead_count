@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-13T20:54:25.062Z",
+  "generatedAt": "2026-08-13T21:10:59.257Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "70e45dc4e520c1c3c71eb28717abd641174d1d4320fc6e0d91759e4f200ebb82"
+      "sha256": "c2b20470557bd14e37fe5328262877ff6dd3253d26b9c4e6c6531d6415b3f125"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "042277bc794321a6d2774572bc9454b1b4da447a6f30b49fc4d509831a740a05"
+      "sha256": "f2d27e083af95d1753c61be5f2ca107896d0ff9dd21614adf9262e0a54680bbd"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "79a71f6563e51564213c0face69b3e701a61411907e31e56b6a8f96e61a4d99b"
+      "sha256": "cb431c41b3ddba4b6b0061f2ac8e077f3647d8ab26d80a6b410db336d250bd61"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -55,7 +55,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions.png",
       "project": "desktop",
       "view": "direct-actions",
-      "bytes": 35787,
+      "bytes": 35782,
       "width": 1280,
       "height": 900
     },
@@ -71,7 +71,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 34529,
+      "bytes": 34530,
       "width": 1280,
       "height": 900
     },
@@ -103,7 +103,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 124828,
+      "bytes": 121909,
       "width": 1280,
       "height": 900
     },
@@ -143,7 +143,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 81626,
+      "bytes": 85287,
       "width": 1081,
       "height": 1999
     },
@@ -2046,7 +2046,7 @@
           "pattern deduct confirm button is disabled while local persistence is pending",
           "pattern action cancel button is disabled while local persistence is pending",
           "pattern rollback confirmation previews restored inventory",
-          "pattern rollback start notice summarizes restored inventory before confirmation",
+          "pattern rollback start notice summarizes restored inventory and unchanged inventory, pattern state, accounts, and page drafts before confirmation",
           "pattern rollback confirm button is disabled while local persistence is pending",
           "pattern rollback cancel closes confirmation without changing inventory",
           "pattern rollback cancel notice confirms retained deducted pattern, unchanged inventory, accounts, and page drafts",
