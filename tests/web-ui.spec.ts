@@ -2511,7 +2511,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByRole("button", { name: /切换到库存页/ })).toContainText("3 色");
   await expect(operationNotice(page)).toContainText("已在当前账号");
   await expect(operationNotice(page)).toContainText("默认账号 · 3 色、45 个拼豆、0 张图纸、0 个图纸用量");
-  await expect(operationNotice(page)).toContainText("账号数据未改变。");
+  await expect(operationNotice(page)).toContainText("没有切换账号或修改库存、图纸、账号搜索结果和页面草稿。");
   await expect(page.getByLabel("正在处理：整理账号")).toHaveCount(0);
   await page.evaluate(() => window.localStorage.removeItem("bead-count/test-busy-stage-delay-ms"));
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();

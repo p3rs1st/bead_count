@@ -2405,7 +2405,7 @@ const busyProtectedActionCoverage = [
       "if (isActionBlockedByBusy()) {\n      return;\n    }\n    const current = stateRef.current;",
       "const describeAccountData = (data: AccountData) =>",
       "const accountSummary = await summarizeAccountDataResponsive(currentData);",
-      "notify('已在当前账号', `${currentAccount?.name ?? '当前账号'} · ${accountSummary.message} 账号数据未改变。`, 'info');",
+      "notify('已在当前账号', `${currentAccount?.name ?? '当前账号'} · ${accountSummary.message}；没有切换账号或修改库存、图纸、账号搜索结果和页面草稿。`, 'info');",
       "const accountSummary = await summarizeAccountDataResponsive(targetData);",
       "notify('账号已切换', `${account.name} · ${accountSummary.message}`);",
       "notifyAccountSaveStarted('账号重命名', `${account.name} 将保存为 ${nextName}，只会修改账号名称`);",
