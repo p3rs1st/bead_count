@@ -4271,6 +4271,7 @@ const expectedFeatureEntryEvidence = [
       "inventory swatch selection notice explains reused single-edit amount",
       "inventory swatch labels include current counts",
       "missing single inventory amount shows failure notice and preserves inventory",
+      "invalid single inventory edit notice keeps draft for retry and unchanged inventory",
       "correcting single inventory input clears the stale validation notice",
       "invalid single inventory edit preserves editable input without entering save busy state",
       "correcting batch inventory input clears the stale validation notice",
@@ -4754,10 +4755,10 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "inventory-feedback",
-    sourceCheckCount: 245,
+    sourceCheckCount: 246,
     reportEvidenceCount: 2,
     reportCount: 4,
-    checkedItemCount: 66,
+    checkedItemCount: 67,
   },
   {
     id: "excel-import-feedback",

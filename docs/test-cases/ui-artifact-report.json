@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-13T05:53:56.465Z",
+  "generatedAt": "2026-08-13T06:45:48.326Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "dec15f19989bb17374b2965274075a6aeecde64b65d75b6f6a93381e0dfe4c37"
+      "sha256": "99fdba026958bd9631886443fb32709a3270b4c6f68fb28379dcd88d9a7ed9de"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "45a0e99cfc0ec9ee057e5f323b36dfd21a7e38f6d93b8cd23c2f81c1c2162f29"
+      "sha256": "acf87939a312aa3facfbb82f74c3432c69a30ece7e5da1bcb9595b38afa73b21"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "5fd12db54fadfcec7f19826fa6515f7b846b0d35c629e74902ceb04be1fac74b"
+      "sha256": "c7711f1fef4987790913ae950f0cacd71842b8e246aae02350d0b109c273be0d"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -71,7 +71,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 34530,
+      "bytes": 34529,
       "width": 1280,
       "height": 900
     },
@@ -79,7 +79,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 33777,
+      "bytes": 33070,
       "width": 1280,
       "height": 900
     },
@@ -103,7 +103,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 124828,
+      "bytes": 121909,
       "width": 1280,
       "height": 900
     },
@@ -143,7 +143,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 85287,
+      "bytes": 84340,
       "width": 1081,
       "height": 1999
     },
@@ -183,7 +183,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 449261,
+      "bytes": 448025,
       "width": 1081,
       "height": 1999
     },
@@ -211,7 +211,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 166,
+      "checkedCount": 167,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -361,7 +361,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 166,
+      "checkedCount": 167,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -1739,6 +1739,7 @@
           "inventory swatch selection notice explains reused single-edit amount",
           "inventory swatch labels include current counts",
           "missing single inventory amount shows failure notice and preserves inventory",
+          "invalid single inventory edit notice keeps draft for retry and unchanged inventory",
           "correcting single inventory input clears the stale validation notice",
           "invalid single inventory edit preserves editable input without entering save busy state",
           "correcting batch inventory input clears the stale validation notice",

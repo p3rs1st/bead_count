@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-13T05:49:13.508Z",
+  "generatedAt": "2026-08-13T06:18:39.493Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "d216fe619ec8013a98d298197a356d73efc9f6bbbe0510ead24f3103666c48bf"
+      "sha256": "7b2fcf6fe06c3f862c33520d6102981d3b031a18bfc598064f2659fd79452187"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "45a0e99cfc0ec9ee057e5f323b36dfd21a7e38f6d93b8cd23c2f81c1c2162f29"
+      "sha256": "acf87939a312aa3facfbb82f74c3432c69a30ece7e5da1bcb9595b38afa73b21"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,15 +24,15 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "5fd12db54fadfcec7f19826fa6515f7b846b0d35c629e74902ceb04be1fac74b"
+      "sha256": "c7711f1fef4987790913ae950f0cacd71842b8e246aae02350d0b109c273be0d"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1731,
+    "sourceCheckCount": 1732,
     "reportReferenceCount": 104,
-    "checkedItemCount": 521
+    "checkedItemCount": 522
   },
   "contracts": [
     {
@@ -219,7 +219,7 @@
     {
       "id": "inventory-feedback",
       "requirement": "Single and batch inventory edits validate input, run under busy state, disable controls, and show success or error notices without mutating active account data on failed saves.",
-      "sourceCheckCount": 245,
+      "sourceCheckCount": 246,
       "reportEvidence": [
         {
           "reports": [
@@ -257,6 +257,7 @@
             "batch apply notice reports ignored invalid rows",
             "batch replacement notice reports ignored invalid draft rows",
             "invalid single inventory edit shows failure notice and preserves inventory",
+            "invalid single inventory edit notice keeps draft for retry and unchanged inventory",
             "correcting single inventory input clears the stale validation notice",
             "fractional single inventory amount is rejected without changing inventory",
             "single inventory unmatched color is rejected without changing inventory",

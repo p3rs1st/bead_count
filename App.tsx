@@ -3530,7 +3530,7 @@ function AppContent() {
     }
     const delta = buildBeadDelta(trimmedSingleMard, trimmedSingleCoco, trimmedSingleDelta);
     if (!delta) {
-      notify('无法操作', describeSingleEditInvalidReason(trimmedSingleMard, trimmedSingleCoco, trimmedSingleDelta), 'error');
+      notify('无法操作', `${describeSingleEditInvalidReason(trimmedSingleMard, trimmedSingleCoco, trimmedSingleDelta)}已保留单色编辑草稿，可直接修正后重试；库存数量未改变。`, 'error');
       return;
     }
     const saved = await runBusy('保存库存', async () => {

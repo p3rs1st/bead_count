@@ -2245,6 +2245,10 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByLabel("应用单色库存").click();
   await expect(operationNotice(page)).toContainText("无法操作");
   await expect(operationNotice(page)).toContainText("请填写非 0 整数数量。");
+  await expect(operationNotice(page)).toContainText("已保留单色编辑草稿，可直接修正后重试；库存数量未改变。");
+  await expect(singleMardInput).toHaveValue("C5");
+  await expect(singleCocoInput).toHaveValue("H07");
+  await expect(singleDeltaInput).toHaveValue("");
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
   await replaceInputValue(singleDeltaInput, "1");
   await expect(operationNotice(page)).toHaveCount(0);
@@ -2255,6 +2259,10 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByLabel("应用单色库存").click();
   await expect(operationNotice(page)).toContainText("无法操作");
   await expect(operationNotice(page)).toContainText("数量需为非 0 整数，不能是小数、0 或文本。");
+  await expect(operationNotice(page)).toContainText("已保留单色编辑草稿，可直接修正后重试；库存数量未改变。");
+  await expect(singleMardInput).toHaveValue("F2");
+  await expect(singleCocoInput).toHaveValue("C02");
+  await expect(singleDeltaInput).toHaveValue("0.5");
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
 
   await replaceInputValue(singleCocoInput, "");
@@ -2263,6 +2271,10 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByLabel("应用单色库存").click();
   await expect(operationNotice(page)).toContainText("无法操作");
   await expect(operationNotice(page)).toContainText("当前色号未匹配色卡，请选择有效的 MARD 或 COCO。");
+  await expect(operationNotice(page)).toContainText("已保留单色编辑草稿，可直接修正后重试；库存数量未改变。");
+  await expect(singleMardInput).toHaveValue("ZZZ");
+  await expect(singleCocoInput).toHaveValue("");
+  await expect(singleDeltaInput).toHaveValue("1");
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
 
   await replaceInputValue(singleMardInput, "");
@@ -2271,6 +2283,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByLabel("应用单色库存").click();
   await expect(operationNotice(page)).toContainText("无法操作");
   await expect(operationNotice(page)).toContainText("请先填写或选择有效的 MARD/COCO 色号。");
+  await expect(operationNotice(page)).toContainText("已保留单色编辑草稿，可直接修正后重试；库存数量未改变。");
   await expect(page.getByLabel("正在处理：保存库存")).toHaveCount(0);
   await expect(singleMardInput).toHaveValue("");
   await expect(singleCocoInput).toHaveValue("");
@@ -2797,6 +2810,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "inventory swatch selection notice explains reused single-edit amount",
         "inventory swatch labels include current counts",
         "missing single inventory amount shows failure notice and preserves inventory",
+        "invalid single inventory edit notice keeps draft for retry and unchanged inventory",
         "correcting single inventory input clears the stale validation notice",
         "invalid single inventory edit shows failure notice and preserves inventory",
         "single inventory unmatched color is rejected without changing inventory",

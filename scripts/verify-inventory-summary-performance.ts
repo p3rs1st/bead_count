@@ -218,7 +218,7 @@ assertIncludes(appSource, "请先填写或选择有效的 MARD/COCO 色号。", 
 assertIncludes(appSource, "当前色号未匹配色卡，请选择有效的 MARD 或 COCO。", "single edit invalid reason feedback");
 assertIncludes(appSource, "请填写非 0 整数数量。", "single edit invalid reason feedback");
 assertIncludes(appSource, "数量需为非 0 整数，不能是小数、0 或文本。", "single edit invalid reason feedback");
-assertIncludes(appSource, "notify('无法操作', describeSingleEditInvalidReason(trimmedSingleMard, trimmedSingleCoco, trimmedSingleDelta), 'error');", "single edit invalid reason feedback");
+assertIncludes(appSource, "notify('无法操作', `${describeSingleEditInvalidReason(trimmedSingleMard, trimmedSingleCoco, trimmedSingleDelta)}已保留单色编辑草稿，可直接修正后重试；库存数量未改变。`, 'error');", "single edit invalid reason feedback");
 assertIncludes(appSource, "const singleDeltaReuseText = trimmedSingleDelta ? `将沿用当前数量 ${trimmedSingleDelta}。` : '';", "precomputed single edit input");
 assertExcludes(appSource, "const delta = buildBeadDelta(singleMard, singleCoco, singleDelta);", "repeated single edit trim");
 assertExcludes(appSource, "if (!delta || !String(singleDelta).trim())", "repeated single edit trim");
