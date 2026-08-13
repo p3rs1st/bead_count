@@ -435,7 +435,7 @@ assert(
     "const patternSearchInputAccessibilityHint = '按图纸名称、MARD 或 COCO 色号筛选图纸列表，只改变显示结果，不会修改图纸、库存、账号数据或页面草稿。';",
     "const patternNameClearAccessibilityHint = hasPatternNameInput ? busyClearAccessibilityHint(inputClearAccessibilityHint, '图纸名称输入') : '当前没有可清空的图纸名称输入。';",
     "const patternSearchClearAccessibilityHint = hasPatternSearch ? busyClearAccessibilityHint(inputClearAccessibilityHint, '图纸搜索输入') : '当前没有可清空的图纸搜索输入。';",
-    "const accountSearchInputAccessibilityHint = '按账号名称、库存色号或图纸内容筛选账号列表，只改变显示结果，不会切换或修改账号。';",
+    "const accountSearchInputAccessibilityHint = '按账号名称、库存色号或图纸内容筛选账号列表，只改变显示结果，不会切换当前账号或修改账号列表、库存、图纸、页面草稿。';",
     "const accountSearchClearAccessibilityHint = hasAccountSearch ? busyClearAccessibilityHint(inputClearAccessibilityHint, '账号搜索输入') : '当前没有可清空的账号搜索输入。';",
     "const accountNameClearAccessibilityHint = hasAccountNameInput ? busyClearAccessibilityHint(inputClearAccessibilityHint, '新账号名称输入') : '当前没有可清空的新账号名称输入。';",
     "const accountMainBaseAccessibilityHint = isActiveAccount\n        ? `会重新整理 ${account.name} 的账号摘要；该账号包含 ${accountSummaryHint}；不会切换账号或修改库存、图纸，完成或失败都会提示。`\n        : `会切换到 ${account.name}；该账号包含 ${accountSummaryHint}；不会合并或修改任何账号数据，完成或失败都会提示。`;",

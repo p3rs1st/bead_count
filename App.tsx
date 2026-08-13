@@ -3175,8 +3175,8 @@ function AppContent() {
   const accountSearchRestoreActionText = hasAccountSearch ? '恢复全部' : '已全部';
   const accountNameClearActionText = hasAccountNameInput ? '清空' : '无内容';
   const accountSearchClearAccessibilityLabel = hasAccountSearch ? isBusy ? '清空账号搜索，处理中' : '清空账号搜索' : '账号搜索暂无内容可清空';
-  const accountSearchInputAccessibilityHint = '按账号名称、库存色号或图纸内容筛选账号列表，只改变显示结果，不会切换或修改账号。';
-  const accountSearchScopeHintText = '可按账号名称、库存 MARD/COCO 色号或图纸名称搜索，只筛选列表，不会切换或修改账号。';
+  const accountSearchInputAccessibilityHint = '按账号名称、库存色号或图纸内容筛选账号列表，只改变显示结果，不会切换当前账号或修改账号列表、库存、图纸、页面草稿。';
+  const accountSearchScopeHintText = '可按账号名称、库存 MARD/COCO 色号或图纸名称搜索，只筛选列表，不会切换当前账号或修改账号列表、库存、图纸、页面草稿。';
   const accountSearchClearAccessibilityHint = hasAccountSearch ? busyClearAccessibilityHint(inputClearAccessibilityHint, '账号搜索输入') : '当前没有可清空的账号搜索输入。';
   const accountSearchRestoreAccessibilityLabel = hasAccountSearch ? isBusy ? '恢复全部账号搜索，处理中' : '恢复全部账号搜索' : '账号已显示全部搜索结果';
   const accountSearchRestoreBaseAccessibilityHint = hasAccountSearch
@@ -3361,7 +3361,7 @@ function AppContent() {
       : `共 ${state.accounts.length} 个账号`
     : '';
   const accountEmptyTitleText = `当前搜索“${accountSearchTerm}”下没有账号。`;
-  const accountEmptyActionText = '可清空搜索，或换一个账号名称、库存色号、图纸名称关键词；不会切换或修改账号。';
+  const accountEmptyActionText = '可清空搜索，或换一个账号名称、库存色号、图纸名称关键词；不会切换当前账号或修改账号列表、库存、图纸、页面草稿。';
   const accountWindowSummaryText = formatWindowedListSummaryText(
     visibleAccounts.length,
     filteredAccounts.length,
