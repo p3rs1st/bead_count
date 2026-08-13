@@ -3049,7 +3049,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(operationNotice(page)).toHaveCount(0);
   await page.getByRole("button", { name: "取消重命名账号" }).click();
   await expect(operationNotice(page)).toContainText("账号重命名已取消");
-  await expect(operationNotice(page)).toContainText("临时账号 已保留，账号数据未改变。");
+  await expect(operationNotice(page)).toContainText("临时账号 已保留，已丢弃“临时备用”重命名草稿；账号数据未改变。");
   await expect(page.getByRole("textbox", { name: "重命名账号名称", exact: true })).toHaveCount(0);
   await expect(page.getByLabel("临时账号 切换账号")).toBeVisible();
   await expect(page.getByLabel("主账号 切换账号")).toHaveCount(0);
@@ -3321,6 +3321,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "account rename save start notice explains name-only persistence before completion",
         "account rename cancel closes inline editor without renaming the account",
         "account rename cancel notice confirms retained account data",
+        "account rename cancel notice reports discarded pending name",
         "account rename shows busy state while local persistence is pending",
         "account rename save button is disabled while local persistence is pending",
         "account rename card action label explains save busy state",

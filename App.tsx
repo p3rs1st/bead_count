@@ -4950,10 +4950,19 @@ function AppContent() {
       return;
     }
     const accountName = stateRef.current?.accounts.find((item) => item.id === editingAccountId)?.name;
+    const discardedRenameName = trimmedEditingAccountName && trimmedEditingAccountName !== accountName
+      ? trimmedEditingAccountName
+      : '';
     setEditingAccountId(null);
     setEditingAccountName('');
     if (accountName) {
-      notify('账号重命名已取消', `${accountName} 已保留，账号数据未改变。`, 'info');
+      notify(
+        '账号重命名已取消',
+        discardedRenameName
+          ? `${accountName} 已保留，已丢弃“${discardedRenameName}”重命名草稿；账号数据未改变。`
+          : `${accountName} 已保留，账号数据未改变。`,
+        'info',
+      );
     }
   };
 

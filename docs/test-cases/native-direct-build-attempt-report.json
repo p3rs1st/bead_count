@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-13T04:45:18.679Z",
+  "generatedAt": "2026-08-13T05:23:50.494Z",
   "passed": true,
   "sourceSnapshots": [
     {
@@ -8,7 +8,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "40e15123c05798d4547ae15e145af1a1233cdec653d9701782b30ba3fe243beb"
+      "sha256": "d084f2f999c4653b517d7e24c06a0081729983ba8c7618893d5dc826ae6377d8"
     },
     {
       "file": "index.ts",
@@ -68,7 +68,7 @@
   "appSourceFreshness": {
     "currentAppSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "023f1ab7297ff662bcf82286473fbd84484f7ff7d070a0b5769e6b287b7f9124",
+      "value": "77728779497600f561244e20c6949e48951edb4d68586b7d08177b91e8996d98",
       "files": [
         "App.tsx",
         "app.json",
@@ -191,14 +191,14 @@
           "signal": null,
           "stdoutTail": [
             "HTTP/1.1 307 Temporary Redirect",
-            "Date: Thu, 13 Aug 2026 04:44:57 GMT",
+            "Date: Thu, 13 Aug 2026 05:23:28 GMT",
             "Content-Type: text/html; charset=UTF-8",
             "Content-Length: 169",
             "Connection: keep-alive",
             "Location: https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
             "Strict-Transport-Security: max-age=31536000; includeSubDomains; preload",
             "Server: cloudflare",
-            "CF-RAY: a2a5114aafd1cc9f-LAX"
+            "CF-RAY: a2a549b60b0ccb96-LAX"
           ],
           "stderrTail": []
         },
@@ -211,10 +211,10 @@
             "http_code=307",
             "url_effective=https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
             "remote_ip=104.16.73.101",
-            "time_total=11.150800"
+            "time_total=12.018120"
           ],
           "stderrTail": [
-            "curl: (28) Connection timeout after 10000 ms"
+            "curl: (28) Failed to connect to github.com port 443 after 10000 ms: Timeout was reached"
           ]
         },
         "githubReleaseProbe": {
@@ -223,7 +223,7 @@
           "signal": null,
           "stdoutTail": [],
           "stderrTail": [
-            "curl: (28) Failed to connect to github.com port 443 after 10000 ms: Timeout was reached"
+            "curl: (28) Failed to connect to github.com port 443 after 10001 ms: Timeout was reached"
           ]
         },
         "partialZipPath": "/home/liucaiyu/.gradle/wrapper/dists/gradle-9.3.1-bin/23ovyewtku6u96viwx3xl3oks/gradle-9.3.1-bin.zip.part",
