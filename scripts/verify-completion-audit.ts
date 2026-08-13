@@ -4370,7 +4370,7 @@ const expectedFeatureEntryEvidence = [
       "account rename name input can be cleared after save failure",
       "blank account rename keeps save action disabled with a reason label",
       "account rename clear notice confirms only the pending name is cleared",
-      "account rename clear keeps account search and inventory drafts unchanged",
+      "account rename clear keeps account search results current account inventory and inventory drafts unchanged",
       "account rename inline controls expose explicit cancel and save labels",
       "account rename start notice confirms save is required before account data changes",
       "account rename cancel closes inline editor without renaming the account",

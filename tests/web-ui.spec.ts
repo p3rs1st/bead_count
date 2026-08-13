@@ -3228,7 +3228,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   });
   await renameAccountClearButton.click();
   await expect(operationNotice(page)).toContainText("重命名账号名称已清空");
-  await expect(operationNotice(page)).toContainText("已清空待重命名账号名称，已丢弃“旅行备用”草稿；只清空重命名输入，账号数据、账号搜索和库存编辑草稿均未改变。");
+  await expect(operationNotice(page)).toContainText("已清空待重命名账号名称，已丢弃“旅行备用”草稿；只清空重命名输入，账号列表、账号搜索结果、当前账号库存和库存输入草稿均未改变。");
   await expect(page.getByRole("textbox", { name: "重命名账号名称", exact: true })).toHaveValue("");
   await expect(renameAccountClearButton).toHaveAttribute("aria-disabled", "true");
   await expect(renameAccountClearButton).toContainText("无内容");
@@ -3237,6 +3237,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(saveRenameAccountButton).toContainText("待名称");
   await expect(accountSearchInput).toHaveValue("备用");
   await expect(page.getByLabel("当前账号搜索摘要")).toContainText("当前搜索：备用 · 1 / 4 个账号");
+  await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforeAccountRenameFailure);
   await page.getByText("库存", { exact: true }).click();
   await expect(batchCodesInput(page)).toHaveValue("C5 H07 5\nF3 C03 4");
   await expect(batchDeltaInput(page)).toHaveValue("");
@@ -3440,7 +3441,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "account rename name input can be cleared after save failure",
         "blank account rename keeps save action disabled with a reason label",
         "account rename clear notice confirms only the pending name is cleared",
-        "account rename clear keeps account search and inventory drafts unchanged",
+        "account rename clear keeps account search results current account inventory and inventory drafts unchanged",
         "account rename inline controls expose explicit cancel and save labels",
         "account rename start notice confirms save is required before account data changes",
         "account rename save start notice explains name-only persistence before completion",

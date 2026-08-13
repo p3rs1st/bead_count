@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-13T15:05:49.695Z",
+  "generatedAt": "2026-08-13T15:31:19.347Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "3485d7f5ddde65cc4fe7eebdcd74d5ff25287107d21971004d7ed8cdb9de3fcb"
+      "sha256": "84baf46b6062e30c3f24f83dbbf591886af9c1e286ed56e7a0ed9da54f725386"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "3734b6681d9a00257133d14c5a133d3a4e5eff5a36c822547aa477b5c21918e5"
+      "sha256": "3daa03d988939558effce11685b5cf0fb450f207137450504132f9e8fb8d9860"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "b5ab3b42e8d5042778f2dfe17704ec14b0ebd0c83ecf1014a58eafd6c5547dee"
+      "sha256": "765a67104e73c7d59e038c0c7cc6d8543c712e89c39cc4541509e4149fcf79c6"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -63,7 +63,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 36817,
+      "bytes": 37182,
       "width": 1280,
       "height": 900
     },
@@ -103,7 +103,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 117458,
+      "bytes": 121909,
       "width": 1280,
       "height": 900
     },
@@ -183,7 +183,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 448025,
+      "bytes": 449261,
       "width": 1081,
       "height": 1999
     },
@@ -1848,7 +1848,7 @@
           "account rename name input can be cleared after save failure",
           "blank account rename keeps save action disabled with a reason label",
           "account rename clear notice confirms only the pending name is cleared",
-          "account rename clear keeps account search and inventory drafts unchanged",
+          "account rename clear keeps account search results current account inventory and inventory drafts unchanged",
           "account rename inline controls expose explicit cancel and save labels",
           "account rename start notice confirms save is required before account data changes",
           "account rename cancel closes inline editor without renaming the account",

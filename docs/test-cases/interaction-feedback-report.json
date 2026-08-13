@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-13T15:01:19.798Z",
+  "generatedAt": "2026-08-13T15:26:53.200Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "5ab4efb1af14963c9dec9d8a9f517de7f29127f41ce22fcbcd4e241f5e13e117"
+      "sha256": "b7f62b17aa5327745a23b3520734d46692758ee889ac714b452b542591cbcb09"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "3734b6681d9a00257133d14c5a133d3a4e5eff5a36c822547aa477b5c21918e5"
+      "sha256": "3daa03d988939558effce11685b5cf0fb450f207137450504132f9e8fb8d9860"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,7 +24,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "b5ab3b42e8d5042778f2dfe17704ec14b0ebd0c83ecf1014a58eafd6c5547dee"
+      "sha256": "765a67104e73c7d59e038c0c7cc6d8543c712e89c39cc4541509e4149fcf79c6"
     }
   ],
   "summary": {
@@ -665,7 +665,7 @@
             "account rename start notice confirms save is required before account data changes",
             "account rename save start notice explains name-only persistence before completion",
             "account rename clear notice confirms only the pending name is cleared",
-            "account rename clear keeps account search and inventory drafts unchanged",
+            "account rename clear keeps account search results current account inventory and inventory drafts unchanged",
             "account rename cancel notice confirms retained account data",
             "account rename cancel notice reports discarded pending name",
             "account rename clear button explains save busy state",
