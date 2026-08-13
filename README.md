@@ -16,7 +16,7 @@ Current audited state:
 - `docs/test-cases/completion-audit-report.json` currently reports 9 blocker groups.
 - The next required gate is `native-target-signal`.
 - The native/manual blocker action matrix in `docs/test-cases/completion-audit-report.json` maps 9 blocker rows to 8 required native cases, 47 case references, and 7 finalization commands.
-- The same action matrix is also exported as focused command guidance in `docs/test-cases/native-manual-blocker-action-matrix.md`, including a stale-source recapture plan and a per-native-case action index for the 8 remaining native/manual cases.
+- The same action matrix is also exported as focused command guidance in `docs/test-cases/native-manual-blocker-action-matrix.md`, including a stale-source recapture plan and a per-native-case action index for the 8 remaining native/manual cases and all 31 capture commands.
 - Local, Web, static, and guardrail evidence is refreshed and saved under `docs/test-cases/`.
 - Native/manual evidence is still required on a real Android device, KVM-capable host, or stable simulator.
 

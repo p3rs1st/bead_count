@@ -55,7 +55,9 @@ type BlockerActionMatrix = {
 type NativeCaseActionIndexEntry = {
   caseId: string;
   blockerRequirements: string[];
-  captureCommands: string[];
+  firstCaptureCommands: string[];
+  allCaptureCommands: string[];
+  allCaptureCommandCount: number;
   canonicalNotesFile: string;
   readinessCommand: string;
   applyCommand: string;
@@ -153,8 +155,22 @@ type RecaptureGuidanceReport = {
   };
 };
 
+type ExecutionQueueReport = {
+  passed: boolean;
+  totals: {
+    caseCount: number;
+    captureCommandCount: number;
+  };
+  allCaptureCommands: string[];
+  caseQueue: Array<{
+    id: string;
+    allCaptureCommands: string[];
+  }>;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const COMPLETION_AUDIT_PATH = "docs/test-cases/completion-audit-report.json";
+const EXECUTION_QUEUE_REPORT_PATH = "docs/test-cases/native-manual-execution-queue-report.json";
 const NEXT_ACTIONS_REPORT_PATH = "docs/test-cases/native-manual-next-actions-report.json";
 const HANDOFF_REPORT_PATH = "docs/test-cases/native-manual-handoff-report.json";
 const SESSION_SCRIPT_REPORT_PATH = "docs/test-cases/native-manual-session-script-report.json";
@@ -163,7 +179,9 @@ const OUTPUT_MARKDOWN_PATH = path.join(ARTIFACT_DIR, "native-manual-blocker-acti
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-blocker-action-matrix.ts",
   "scripts/stableGeneratedReport.ts",
-  COMPLETION_AUDIT_PATH,
+  // The matrix reads completion-audit data, but that report is rewritten by
+  // test:completion-audit, which would otherwise create a source-snapshot loop.
+  EXECUTION_QUEUE_REPORT_PATH,
   NEXT_ACTIONS_REPORT_PATH,
   HANDOFF_REPORT_PATH,
   SESSION_SCRIPT_REPORT_PATH,
@@ -187,6 +205,7 @@ const formatCommandSequence = (commands: readonly string[]) => commands.map((com
 const formatNestedCommandSequence = (commands: readonly string[]) => commands.map((command) => `    - \`${command}\``).join("\n");
 
 const completionAudit = readJson<CompletionAuditReport>(COMPLETION_AUDIT_PATH);
+const executionQueueReport = readJson<ExecutionQueueReport>(EXECUTION_QUEUE_REPORT_PATH);
 const nextActionsReport = readJson<RecaptureGuidanceReport>(NEXT_ACTIONS_REPORT_PATH);
 const handoffReport = readJson<RecaptureGuidanceReport>(HANDOFF_REPORT_PATH);
 const sessionScriptReport = readJson<RecaptureGuidanceReport>(SESSION_SCRIPT_REPORT_PATH);
@@ -211,6 +230,19 @@ assertUnique("matrix finalization commands", matrix.finalizationOrderedCommands)
 
 const uniqueCaseIds = [...new Set(matrix.rows.flatMap((row) => row.nativeCaseIds))];
 const uniqueCaptureCommands = [...new Set(matrix.rows.flatMap((row) => row.cases.map((manualCase) => manualCase.firstMissingCaptureCommand)))];
+const captureCommandsByCase = new Map(executionQueueReport.caseQueue.map((manualCase) => [manualCase.id, manualCase.allCaptureCommands]));
+assert.equal(executionQueueReport.passed, true, "execution queue must pass before building standalone native case action index");
+assert.equal(executionQueueReport.totals.caseCount, matrix.uniqueNativeCaseCount, "execution queue case count must match action matrix");
+assert.equal(
+  executionQueueReport.totals.captureCommandCount,
+  executionQueueReport.allCaptureCommands.length,
+  "execution queue total capture command count must match allCaptureCommands length",
+);
+assert.equal(
+  executionQueueReport.totals.captureCommandCount,
+  executionQueueReport.caseQueue.reduce((total, manualCase) => total + manualCase.allCaptureCommands.length, 0),
+  "execution queue total capture command count must match per-case command lists",
+);
 assert.equal(matrix.uniqueNativeCaseCount, uniqueCaseIds.length, "matrix unique native case count must mirror rows");
 assert.equal(matrix.uniqueCaptureCommandCount, uniqueCaptureCommands.length, "matrix unique capture command count must mirror cases");
 assert.equal(
@@ -222,11 +254,13 @@ assert.equal(
 const nativeCaseActionIndex = uniqueCaseIds.map((caseId): NativeCaseActionIndexEntry => {
   const rowsForCase = matrix.rows.filter((row) => row.cases.some((manualCase) => manualCase.caseId === caseId));
   const casesForCase = rowsForCase.flatMap((row) => row.cases.filter((manualCase) => manualCase.caseId === caseId));
+  const allCaptureCommands = captureCommandsByCase.get(caseId);
   const canonicalNotesFiles = uniqueSorted(casesForCase.map((manualCase) => manualCase.canonicalNotesFile));
   const readinessCommands = uniqueSorted(casesForCase.map((manualCase) => manualCase.readinessCommand));
   const applyCommands = uniqueSorted(casesForCase.map((manualCase) => manualCase.applyCommand));
   const blockedUntilValues = uniqueSorted(rowsForCase.map((row) => row.blockedUntil));
 
+  assert(allCaptureCommands, `${caseId} must have a full capture command list in the execution queue`);
   assert.equal(canonicalNotesFiles.length, 1, `${caseId} must have exactly one canonical notes file`);
   assert.equal(readinessCommands.length, 1, `${caseId} must have exactly one readiness command`);
   assert.equal(applyCommands.length, 1, `${caseId} must have exactly one apply command`);
@@ -235,7 +269,9 @@ const nativeCaseActionIndex = uniqueCaseIds.map((caseId): NativeCaseActionIndexE
   return {
     caseId,
     blockerRequirements: uniqueSorted(rowsForCase.map((row) => row.requirement)),
-    captureCommands: uniqueSorted(casesForCase.map((manualCase) => manualCase.firstMissingCaptureCommand)),
+    firstCaptureCommands: uniqueSorted(casesForCase.map((manualCase) => manualCase.firstMissingCaptureCommand)),
+    allCaptureCommands,
+    allCaptureCommandCount: allCaptureCommands.length,
     canonicalNotesFile: canonicalNotesFiles[0],
     readinessCommand: readinessCommands[0],
     applyCommand: applyCommands[0],
@@ -247,9 +283,14 @@ const nativeCaseActionIndex = uniqueCaseIds.map((caseId): NativeCaseActionIndexE
 });
 assert.equal(nativeCaseActionIndex.length, matrix.uniqueNativeCaseCount, "native case action index must cover every unique native case");
 assert.equal(
-  nativeCaseActionIndex.reduce((total, entry) => total + entry.captureCommands.length, 0),
+  nativeCaseActionIndex.reduce((total, entry) => total + entry.firstCaptureCommands.length, 0),
   matrix.uniqueCaptureCommandCount,
-  "native case action index capture command count must match the matrix",
+  "native case action index first capture command count must match the matrix",
+);
+assert.equal(
+  nativeCaseActionIndex.reduce((total, entry) => total + entry.allCaptureCommandCount, 0),
+  executionQueueReport.totals.captureCommandCount,
+  "native case action index full capture command count must match execution queue",
 );
 
 const recapturePlan = {
@@ -378,6 +419,7 @@ const output = {
     readyCaseReferenceCount: matrix.readyCaseReferenceCount,
     uniqueNativeCaseCount: matrix.uniqueNativeCaseCount,
     uniqueCaptureCommandCount: matrix.uniqueCaptureCommandCount,
+    fullCaptureCommandCount: executionQueueReport.totals.captureCommandCount,
     finalizationCommandCount: matrix.finalizationCommandCount,
     nextRequiredGate: completionAudit.nextRequiredGate.id,
     nextRequiredCommand: completionAudit.nextRequiredGate.command,
@@ -416,6 +458,7 @@ const markdown = [
   `- Case references: ${matrix.blockedCaseReferenceCount}/${matrix.caseReferenceCount} blocked`,
   `- Unique native cases: ${matrix.uniqueNativeCaseCount}`,
   `- Unique first capture commands: ${matrix.uniqueCaptureCommandCount}`,
+  `- Full capture commands: ${executionQueueReport.totals.captureCommandCount}`,
   `- Finalization commands: ${matrix.finalizationCommandCount}`,
   `- First finalization command: \`${matrix.finalizationFirstCommand}\``,
   `- Last finalization command: \`${matrix.finalizationLastCommand}\``,
@@ -460,8 +503,10 @@ const markdown = [
   ...nativeCaseActionIndex.flatMap((entry) => [
     `- ${entry.caseId}`,
     `  - Blocking requirements: ${entry.blockerRequirements.join("; ")}`,
-    `  - Capture commands:`,
-    formatNestedCommandSequence(entry.captureCommands),
+    `  - First capture commands:`,
+    formatNestedCommandSequence(entry.firstCaptureCommands),
+    `  - Full capture commands (${entry.allCaptureCommandCount}):`,
+    formatNestedCommandSequence(entry.allCaptureCommands),
     `  - Canonical notes file: \`${entry.canonicalNotesFile}\``,
     `  - Readiness: \`${entry.readinessCommand}\``,
     `  - Apply: \`${entry.applyCommand}\``,

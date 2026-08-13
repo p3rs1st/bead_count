@@ -124,6 +124,10 @@ assert(
   readme.includes("stale-source recapture plan"),
   "README must describe the standalone native/manual blocker guide as a stale-source recapture plan",
 );
+assert(
+  readme.includes("all 31 capture commands"),
+  "README must describe the standalone native/manual blocker guide as covering all capture commands",
+);
 assert.equal(
   completionAudit.nativeManualBlockerActionMatrix.rowCount,
   completionAudit.nativeManualBlockerActionMatrix.blockerCount,

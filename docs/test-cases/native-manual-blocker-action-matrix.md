@@ -1,6 +1,6 @@
 # Native Manual Blocker Action Matrix
 
-Generated: 2026-08-12T23:50:46.523Z
+Generated: 2026-08-13T00:15:14.419Z
 
 This file is generated from `docs/test-cases/completion-audit-report.json` and is not completion evidence.
 
@@ -9,6 +9,7 @@ This file is generated from `docs/test-cases/completion-audit-report.json` and i
 - Case references: 47/47 blocked
 - Unique native cases: 8
 - Unique first capture commands: 8
+- Full capture commands: 31
 - Finalization commands: 7
 - First finalization command: `npm run test:native-target-signal`
 - Last finalization command: `npm run test:completion-audit`
@@ -55,8 +56,11 @@ This file is generated from `docs/test-cases/completion-audit-report.json` and i
 
 - native-pattern-generated-grid
   - Blocking requirements: 多次测试并保证功能正确性; 导入拼豆图纸并自动识别数量; 方便使用：常用流程可快捷完成且状态清晰; 测试所有 UI; 测试所有功能; 测试用例尽可能覆盖
-  - Capture commands:
+  - First capture commands:
     - `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
+  - Full capture commands (2):
+    - `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
+    - `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence`
   - Canonical notes file: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt`
   - Readiness: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
   - Apply: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
@@ -66,8 +70,11 @@ This file is generated from `docs/test-cases/completion-audit-report.json` and i
   - Blocked until: native target signal, session preflight, real capture evidence, completed candidate readiness, candidate apply, and zero-blocker completion audit all pass
 - native-pattern-downloaded-webp
   - Blocking requirements: 多次测试并保证功能正确性; 导入拼豆图纸并自动识别数量; 方便使用：常用流程可快捷完成且状态清晰; 测试所有 UI; 测试所有功能; 测试用例尽可能覆盖
-  - Capture commands:
+  - First capture commands:
     - `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence`
+  - Full capture commands (2):
+    - `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence`
+    - `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence`
   - Canonical notes file: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt`
   - Readiness: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
   - Apply: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
@@ -77,8 +84,13 @@ This file is generated from `docs/test-cases/completion-audit-report.json` and i
   - Blocked until: native target signal, session preflight, real capture evidence, completed candidate readiness, candidate apply, and zero-blocker completion audit all pass
 - native-excel-import
   - Blocking requirements: 多次测试并保证功能正确性; 方便使用：常用流程可快捷完成且状态清晰; 测试所有 UI; 测试所有功能; 测试用例尽可能覆盖
-  - Capture commands:
+  - First capture commands:
     - `CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence`
+  - Full capture commands (4):
+    - `CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence`
+    - `CASE_ID=native-excel-import CAPTURE_LABEL=after-main npm run test:native-case-evidence`
+    - `CASE_ID=native-excel-import CAPTURE_LABEL=filtered-rows npm run test:native-case-evidence`
+    - `CASE_ID=native-excel-import CAPTURE_LABEL=empty-failure npm run test:native-case-evidence`
   - Canonical notes file: `docs/test-cases/native-device-evidence/native-excel-import-notes.txt`
   - Readiness: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
   - Apply: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
@@ -88,8 +100,18 @@ This file is generated from `docs/test-cases/completion-audit-report.json` and i
   - Blocked until: native target signal, session preflight, real capture evidence, completed candidate readiness, candidate apply, and zero-blocker completion audit all pass
 - native-backup-import
   - Blocking requirements: 多次测试并保证功能正确性; 支持导入导出账号内容; 方便使用：常用流程可快捷完成且状态清晰; 测试所有 UI; 测试所有功能; 测试用例尽可能覆盖
-  - Capture commands:
+  - First capture commands:
     - `CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence`
+  - Full capture commands (9):
+    - `CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence`
+    - `CASE_ID=native-backup-import CAPTURE_LABEL=after npm run test:native-case-evidence`
+    - `CASE_ID=native-backup-import CAPTURE_LABEL=missing-image-warning npm run test:native-case-evidence`
+    - `CASE_ID=native-backup-import CAPTURE_LABEL=dirty-sanitized npm run test:native-case-evidence`
+    - `CASE_ID=native-backup-import CAPTURE_LABEL=invalid-nonzip npm run test:native-case-evidence`
+    - `CASE_ID=native-backup-import CAPTURE_LABEL=corrupt-manifest npm run test:native-case-evidence`
+    - `CASE_ID=native-backup-import CAPTURE_LABEL=missing-manifest npm run test:native-case-evidence`
+    - `CASE_ID=native-backup-import CAPTURE_LABEL=incompatible-version npm run test:native-case-evidence`
+    - `CASE_ID=native-backup-import CAPTURE_LABEL=incomplete-failure npm run test:native-case-evidence`
   - Canonical notes file: `docs/test-cases/native-device-evidence/native-backup-import-notes.txt`
   - Readiness: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
   - Apply: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
@@ -99,8 +121,13 @@ This file is generated from `docs/test-cases/completion-audit-report.json` and i
   - Blocked until: native target signal, session preflight, real capture evidence, completed candidate readiness, candidate apply, and zero-blocker completion audit all pass
 - native-export-share-sheets
   - Blocking requirements: 多次测试并保证功能正确性; 支持导入导出账号内容; 方便使用：常用流程可快捷完成且状态清晰; 测试所有 UI; 测试所有功能; 测试用例尽可能覆盖
-  - Capture commands:
+  - First capture commands:
     - `CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence`
+  - Full capture commands (4):
+    - `CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence`
+    - `CASE_ID=native-export-share-sheets CAPTURE_LABEL=backup-share-sheet npm run test:native-case-evidence`
+    - `CASE_ID=native-export-share-sheets CAPTURE_LABEL=pattern-share-sheet npm run test:native-case-evidence`
+    - `CASE_ID=native-export-share-sheets CAPTURE_LABEL=completion npm run test:native-case-evidence`
   - Canonical notes file: `docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt`
   - Readiness: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
   - Apply: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
@@ -110,8 +137,12 @@ This file is generated from `docs/test-cases/completion-audit-report.json` and i
   - Blocked until: native target signal, session preflight, real capture evidence, completed candidate readiness, candidate apply, and zero-blocker completion audit all pass
 - native-runtime-responsiveness
   - Blocking requirements: 使用功能按钮时不能无提示卡住，长操作完成时提示; 多次测试并保证功能正确性; 方便使用：常用流程可快捷完成且状态清晰; 测试所有 UI; 测试所有功能; 测试用例尽可能覆盖
-  - Capture commands:
+  - First capture commands:
     - `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence`
+  - Full capture commands (3):
+    - `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence`
+    - `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-import npm run test:native-case-evidence`
+    - `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence`
   - Canonical notes file: `docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt`
   - Readiness: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
   - Apply: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
@@ -121,8 +152,13 @@ This file is generated from `docs/test-cases/completion-audit-report.json` and i
   - Blocked until: native target signal, session preflight, real capture evidence, completed candidate readiness, candidate apply, and zero-blocker completion audit all pass
 - native-zoom-gesture
   - Blocking requirements: UI 符合现代审美且可读; 多次测试并保证功能正确性; 方便使用：常用流程可快捷完成且状态清晰; 测试所有 UI; 测试所有功能; 测试用例尽可能覆盖
-  - Capture commands:
+  - First capture commands:
     - `CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence`
+  - Full capture commands (4):
+    - `CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence`
+    - `CASE_ID=native-zoom-gesture CAPTURE_LABEL=pinch-zoomed npm run test:native-case-evidence`
+    - `CASE_ID=native-zoom-gesture CAPTURE_LABEL=dragged-zoomed npm run test:native-case-evidence`
+    - `CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-closed npm run test:native-case-evidence`
   - Canonical notes file: `docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt`
   - Readiness: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
   - Apply: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
@@ -132,8 +168,12 @@ This file is generated from `docs/test-cases/completion-audit-report.json` and i
   - Blocked until: native target signal, session preflight, real capture evidence, completed candidate readiness, candidate apply, and zero-blocker completion audit all pass
 - human-visual-review
   - Blocking requirements: UI 符合现代审美且可读; 多次测试并保证功能正确性; 方便使用：常用流程可快捷完成且状态清晰; 测试所有 UI; 测试所有功能; 测试用例尽可能覆盖
-  - Capture commands:
+  - First capture commands:
     - `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence`
+  - Full capture commands (3):
+    - `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence`
+    - `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence`
+    - `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export npm run test:native-case-evidence`
   - Canonical notes file: `docs/test-cases/native-device-evidence/human-visual-review-notes.txt`
   - Readiness: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
   - Apply: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
