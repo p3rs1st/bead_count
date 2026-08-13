@@ -4426,6 +4426,7 @@ const expectedFeatureEntryEvidence = [
       "query clear notice summarizes cleared stock and demand context",
       "query clear notice keeps edit drafts unchanged for matched query drafts",
       "query clear notice explains unmatched cleared query drafts",
+      "query clear notice keeps edit drafts unchanged for unmatched query drafts",
       "query clear notice keeps batch draft unchanged for unmatched query drafts",
       "query clear closes pending color suggestions",
       "unknown color query shows an explicit empty state",
@@ -4761,7 +4762,7 @@ const expectedInteractionFeedbackContractEvidence = [
     sourceCheckCount: 247,
     reportEvidenceCount: 2,
     reportCount: 4,
-    checkedItemCount: 70,
+    checkedItemCount: 71,
   },
   {
     id: "excel-import-feedback",

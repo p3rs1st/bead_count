@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-13T08:09:49.833Z",
+  "generatedAt": "2026-08-13T08:56:09.461Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "e91044faac157f0cf683a92cb65376ae1a707a8ef7cd7b14b44272631f502936"
+      "sha256": "6772eaad9ea29cdda68e296f5c0a498c12089f4f4ec939179744b93677b4a313"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "dac7b4e60195d46af8c2537a3249b30cede87e127c1511d0c335bc50322c224f"
+      "sha256": "d2872ac2654a6a4dfbc722f1288cfcde473e706c9fbe9dc4876b900057b01069"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,7 +24,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "5460f0940751ba312233ee020762d923897ae94a64276adbefbb2a642633bd87"
+      "sha256": "a6111ccd0bf2ec4d29213d78ff6180a661d9658d9290ad9dad41b5f033fcb548"
     }
   ],
   "summary": {
@@ -32,7 +32,7 @@
     "longActionEntryPointCount": 24,
     "sourceCheckCount": 1733,
     "reportReferenceCount": 104,
-    "checkedItemCount": 525
+    "checkedItemCount": 526
   },
   "contracts": [
     {
@@ -270,6 +270,7 @@
             "query clear notice summarizes cleared stock and demand context",
             "query clear notice keeps edit drafts unchanged for matched query drafts",
             "query clear notice explains unmatched cleared query drafts",
+            "query clear notice keeps edit drafts unchanged for unmatched query drafts",
             "query clear notice keeps batch draft unchanged for unmatched query drafts",
             "query clear closes pending color suggestions"
           ],
