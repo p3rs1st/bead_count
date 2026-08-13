@@ -4647,7 +4647,7 @@ function AppContent() {
         return current;
       });
       setZoomedPattern((current) => current?.id === pattern.id ? null : current);
-      notify('图纸已删除', `${pattern.name} · 已删除 ${pattern.beads.length} 色、${patternTotal} 个图纸用量，库存未改变。`);
+      notify('图纸已删除', `${pattern.name} · 已删除 ${pattern.beads.length} 色、${patternTotal} 个图纸用量；没有扣减或回退库存，也没有修改账号数据或页面草稿。`);
     });
   };
 

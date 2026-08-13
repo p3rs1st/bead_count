@@ -596,7 +596,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "pattern delete confirm button explains save busy state",
     "pattern delete cancel button is disabled while local persistence is pending",
     "pattern delete cancel explains save busy state",
-    "pattern delete completion summarizes removed usage and unchanged inventory",
+    "pattern delete completion summarizes removed usage and confirms inventory, accounts, and page drafts stay unchanged",
     "visible completion notices after pattern actions",
   ],
   "pattern-import-report": [
@@ -2188,7 +2188,7 @@ const busyProtectedActionCoverage = [
       "await setBusyStage('计算删除');",
       "const patternTotal = await totalPatternsBeadsResponsive([pattern]);",
       "await setBusyStage('保存图纸');",
-      "notify('图纸已删除', `${pattern.name} · 已删除 ${pattern.beads.length} 色、${patternTotal} 个图纸用量，库存未改变。`);",
+      "notify('图纸已删除', `${pattern.name} · 已删除 ${pattern.beads.length} 色、${patternTotal} 个图纸用量；没有扣减或回退库存，也没有修改账号数据或页面草稿。`);",
       "await runBusy('保存图纸'",
     ],
   },

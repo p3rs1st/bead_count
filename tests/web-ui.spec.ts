@@ -5644,7 +5644,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(busyPatternDeleteCancelButton).toHaveAttribute("aria-label", "取消删除图纸，处理中");
   await expect(busyPatternDeleteCancelButton).toContainText("取消");
   await expect(operationNotice(page)).toContainText("图纸已删除");
-  await expect(operationNotice(page)).toContainText("库存不足图纸 · 已删除 1 色、10 个图纸用量，库存未改变。");
+  await expect(operationNotice(page)).toContainText("库存不足图纸 · 已删除 1 色、10 个图纸用量；没有扣减或回退库存，也没有修改账号数据或页面草稿。");
   await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
   await expect(page.getByLabel("库存不足图纸 删除")).toHaveCount(0);
   await page.evaluate(() => window.localStorage.removeItem("bead-count/test-busy-stage-delay-ms"));
@@ -5867,7 +5867,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern delete confirm button explains save busy state",
         "pattern delete cancel button is disabled while local persistence is pending",
         "pattern delete cancel explains save busy state",
-        "pattern delete completion summarizes removed usage and unchanged inventory",
+        "pattern delete completion summarizes removed usage and confirms inventory, accounts, and page drafts stay unchanged",
         "visible completion notices after pattern actions",
       ],
       dialogMessages,
