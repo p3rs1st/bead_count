@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-13T20:29:03.155Z",
+  "generatedAt": "2026-08-13T20:46:42.281Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "0de913060761d515000ced24a6093d99bb33e06fad1a940661ef78c76b8eab9a"
+      "sha256": "c1c26f82ddd7f68b209caa3f38b42262fae3a3cf4cab2636979393f7c5baedc1"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "a207f3667bf1884565a60a87401fd93364dda9be7ab3d7f25f802fdee529bb06"
+      "sha256": "042277bc794321a6d2774572bc9454b1b4da447a6f30b49fc4d509831a740a05"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,7 +24,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "b9b75b9afaae6de3823197bb8c9ac3eaed89de46415bb54bcfd4b079cbfec4cc"
+      "sha256": "79a71f6563e51564213c0face69b3e701a61411907e31e56b6a8f96e61a4d99b"
     }
   ],
   "summary": {
@@ -954,7 +954,7 @@
             "pattern deduct shows busy state while local persistence is pending",
             "pattern deduct confirm button is disabled while local persistence is pending",
             "pattern action cancel button is disabled while local persistence is pending",
-            "pattern action cancel notice confirms retained available pattern and inventory",
+            "pattern action cancel notice confirms retained available pattern, unchanged inventory, accounts, and page drafts",
             "pattern deduct succeeds after save failure retry",
             "pattern deduct completion summarizes affected colors and bead totals",
             "pattern deduct dialog labels disabled normal deduct while shortages remain"
@@ -1051,7 +1051,7 @@
             "pattern rollback confirmation previews restored inventory",
             "pattern rollback start notice summarizes restored inventory before confirmation",
             "pattern rollback cancel closes confirmation without changing inventory",
-            "pattern rollback cancel notice confirms retained deducted pattern and inventory",
+            "pattern rollback cancel notice confirms retained deducted pattern, unchanged inventory, accounts, and page drafts",
             "pattern rollback shows busy state while local persistence is pending",
             "pattern rollback confirm button is disabled while local persistence is pending",
             "pattern rollback confirm button explains save busy state",

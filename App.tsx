@@ -3070,8 +3070,8 @@ function AppContent() {
   const patternRollbackCancelAccessibilityLabel = isBusy ? '取消回退图纸，处理中' : '取消回退图纸';
   const patternDeleteCancelAccessibilityLabel = isBusy ? '取消删除图纸，处理中' : '取消删除图纸';
   const accountDeleteCancelAccessibilityLabel = isBusy ? '取消删除账号，处理中' : '取消删除账号';
-  const patternActionCancelAccessibilityHint = busyDismissAccessibilityHint('只会关闭扣减确认，不会修改库存或图纸状态。');
-  const patternRollbackCancelAccessibilityHint = busyDismissAccessibilityHint('只会关闭回退确认，不会恢复库存或修改图纸状态。');
+  const patternActionCancelAccessibilityHint = busyDismissAccessibilityHint('只会关闭扣减确认，图纸保持未扣减；不会扣减库存、修改图纸状态、账号数据或页面草稿。');
+  const patternRollbackCancelAccessibilityHint = busyDismissAccessibilityHint('只会关闭回退确认，图纸保持已扣减；不会恢复库存、修改图纸状态、账号数据或页面草稿。');
   const patternDeleteCancelAccessibilityHint = busyDismissAccessibilityHint('只会关闭删除确认，图纸会保留；不会删除图纸、扣减或回退库存，也不会修改账号数据或页面草稿。');
   const accountDeleteCancelAccessibilityHint = busyDismissAccessibilityHint('只会关闭删除确认，不会删除账号、切换账号或修改库存、图纸、账号数据。');
   const patternRollbackConfirmActionText = isBusy ? patternRollbackBusyActionText : '回退';
@@ -4415,7 +4415,7 @@ function AppContent() {
     const patternName = rollbackPatternTarget?.name;
     setRollbackPatternId(null);
     if (patternName) {
-      notify('图纸回退已取消', `${patternName} 保持已扣减，图纸和库存未改变。`, 'info');
+      notify('图纸回退已取消', `${patternName} 保持已扣减，已关闭回退确认；没有恢复库存、修改图纸状态、账号数据或页面草稿。`, 'info');
     }
   };
 
@@ -4618,7 +4618,7 @@ function AppContent() {
     setPatternActionId(null);
     setPatternActionDialogData(null);
     if (patternName) {
-      notify('图纸扣减已取消', `${patternName} 保持未扣减，图纸和库存未改变。`, 'info');
+      notify('图纸扣减已取消', `${patternName} 保持未扣减，已关闭扣减确认；没有扣减库存、修改图纸状态、账号数据或页面草稿。`, 'info');
     }
   };
 

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-13T20:36:54.604Z",
+  "generatedAt": "2026-08-13T20:54:25.062Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "b171518b395f0a88729ed430c0e89182845005c9736fd27b5bb7bab83c71914b"
+      "sha256": "70e45dc4e520c1c3c71eb28717abd641174d1d4320fc6e0d91759e4f200ebb82"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "a207f3667bf1884565a60a87401fd93364dda9be7ab3d7f25f802fdee529bb06"
+      "sha256": "042277bc794321a6d2774572bc9454b1b4da447a6f30b49fc4d509831a740a05"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "b9b75b9afaae6de3823197bb8c9ac3eaed89de46415bb54bcfd4b079cbfec4cc"
+      "sha256": "79a71f6563e51564213c0face69b3e701a61411907e31e56b6a8f96e61a4d99b"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -79,7 +79,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 33777,
+      "bytes": 33070,
       "width": 1280,
       "height": 900
     },
@@ -103,7 +103,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 121909,
+      "bytes": 124828,
       "width": 1280,
       "height": 900
     },
@@ -143,7 +143,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 85287,
+      "bytes": 81626,
       "width": 1081,
       "height": 1999
     },
@@ -159,7 +159,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions.png",
       "project": "mobile",
       "view": "pattern-actions",
-      "bytes": 71548,
+      "bytes": 73441,
       "width": 1081,
       "height": 1999
     },
@@ -2037,7 +2037,7 @@
           "pattern list shows deducted impact summary after normal deduct",
           "deducted pattern card explains rollback-first recovery before repeat deduct or re-recognition",
           "account list shows deducted pattern totals after pattern deduct",
-          "pattern action cancel notice confirms retained available pattern and inventory",
+          "pattern action cancel notice confirms retained available pattern, unchanged inventory, accounts, and page drafts",
           "deducted pattern disables repeat deduct and rerun while enabling rollback",
           "pattern deduct controls recover after save failure",
           "pattern deduct cancel works after save failure",
@@ -2049,7 +2049,7 @@
           "pattern rollback start notice summarizes restored inventory before confirmation",
           "pattern rollback confirm button is disabled while local persistence is pending",
           "pattern rollback cancel closes confirmation without changing inventory",
-          "pattern rollback cancel notice confirms retained deducted pattern and inventory",
+          "pattern rollback cancel notice confirms retained deducted pattern, unchanged inventory, accounts, and page drafts",
           "pattern rollback controls recover after save failure",
           "pattern rollback cancel works after save failure",
           "pattern rollback cancel notice works after save failure",

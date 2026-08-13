@@ -5242,7 +5242,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("图纸扣减对话框")).toHaveCount(0);
   await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 未扣减")).toBeVisible();
   await expect(operationNotice(page)).toContainText("图纸扣减已取消");
-  await expect(operationNotice(page)).toContainText("库存充足图纸 保持未扣减，图纸和库存未改变。");
+  await expect(operationNotice(page)).toContainText("库存充足图纸 保持未扣减，已关闭扣减确认；没有扣减库存、修改图纸状态、账号数据或页面草稿。");
   await page.getByLabel("库存不足图纸 明细").click();
   await expect(page.getByLabel("图纸明细对话框")).toBeVisible();
   await expect(page.getByLabel("关闭图纸明细")).toContainText("关闭");
@@ -5282,7 +5282,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("图纸扣减对话框")).toHaveCount(0);
   await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 未扣减")).toBeVisible();
   await expect(operationNotice(page)).toContainText("图纸扣减已取消");
-  await expect(operationNotice(page)).toContainText("库存充足图纸 保持未扣减，图纸和库存未改变。");
+  await expect(operationNotice(page)).toContainText("库存充足图纸 保持未扣减，已关闭扣减确认；没有扣减库存、修改图纸状态、账号数据或页面草稿。");
   await page.getByLabel("关闭图纸明细").click();
   await expect(page.getByLabel("图纸明细对话框")).toHaveCount(0);
   await page.getByLabel("库存不足图纸 明细").click();
@@ -5396,7 +5396,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("回退图纸确认对话框")).toHaveCount(0);
   await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 已扣减")).toBeVisible();
   await expect(operationNotice(page)).toContainText("图纸回退已取消");
-  await expect(operationNotice(page)).toContainText("库存充足图纸 保持已扣减，图纸和库存未改变。");
+  await expect(operationNotice(page)).toContainText("库存充足图纸 保持已扣减，已关闭回退确认；没有恢复库存、修改图纸状态、账号数据或页面草稿。");
   await enoughPatternRollbackButton.click();
   await expect(page.getByLabel("回退图纸确认对话框")).toBeVisible();
   const confirmRollbackPatternButton = page.getByRole("button", { name: "确认回退图纸库存" });
@@ -5428,7 +5428,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("回退图纸确认对话框")).toHaveCount(0);
   await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 已扣减")).toBeVisible();
   await expect(operationNotice(page)).toContainText("图纸回退已取消");
-  await expect(operationNotice(page)).toContainText("库存充足图纸 保持已扣减，图纸和库存未改变。");
+  await expect(operationNotice(page)).toContainText("库存充足图纸 保持已扣减，已关闭回退确认；没有恢复库存、修改图纸状态、账号数据或页面草稿。");
   await enoughPatternRollbackButton.click();
   await expect(page.getByLabel("回退图纸确认对话框")).toBeVisible();
   await confirmRollbackPatternButton.click();
@@ -5770,7 +5770,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "deducted pattern card explains rollback-first recovery before repeat deduct or re-recognition",
         "account list shows deducted pattern totals after pattern deduct",
         "pattern action cancel closes dialog without deducting inventory",
-        "pattern action cancel notice confirms retained available pattern and inventory",
+        "pattern action cancel notice confirms retained available pattern, unchanged inventory, accounts, and page drafts",
         "pattern deduct save failure keeps action dialog and restores inventory",
         "pattern deduct save failure preserves active account data snapshot",
         "pattern deduct controls recover after save failure",
@@ -5804,7 +5804,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern rollback confirmation previews restored inventory",
         "pattern rollback start notice summarizes restored inventory before confirmation",
         "pattern rollback cancel closes confirmation without changing inventory",
-        "pattern rollback cancel notice confirms retained deducted pattern and inventory",
+        "pattern rollback cancel notice confirms retained deducted pattern, unchanged inventory, accounts, and page drafts",
         "pattern rollback completion summarizes restored colors and bead totals",
         "pattern deducted summary clears after rollback",
         "pattern deducted summary caps long lists and summarizes hidden deducted colors",
