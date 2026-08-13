@@ -80,10 +80,10 @@ const PATTERN_FILTERS: { key: PatternFilter; label: string; accessibilityLabel: 
   { key: 'attention', label: '识别异常', accessibilityLabel: '显示识别异常图纸', accessibilityHint: '只显示需要处理的识别状态，不会重新识别、删除图纸、修改库存、账号数据或页面草稿。' },
 ];
 const INVENTORY_FILTERS: { key: InventoryFilter; label: string; accessibilityLabel: string; accessibilityHint: string }[] = [
-  { key: 'all', label: '全部', accessibilityLabel: '显示全部库存', accessibilityHint: '只切换库存列表筛选，不会修改库存数量。' },
-  { key: 'empty', label: '缺货', accessibilityLabel: '显示缺货颜色', accessibilityHint: '只显示数量为 0 的颜色，不会修改库存数量。' },
-  { key: 'low', label: '低库存', accessibilityLabel: '显示低库存颜色', accessibilityHint: '只显示低于补货目标的颜色，不会填入补货或修改库存。' },
-  { key: 'enough', label: '充足', accessibilityLabel: '显示库存充足颜色', accessibilityHint: '只显示达到补货目标的颜色，不会修改库存数量。' },
+  { key: 'all', label: '全部', accessibilityLabel: '显示全部库存', accessibilityHint: '只切换库存列表筛选，不会修改库存数量、单色编辑、批量输入或查询草稿。' },
+  { key: 'empty', label: '缺货', accessibilityLabel: '显示缺货颜色', accessibilityHint: '只显示数量为 0 的颜色，不会修改库存数量、单色编辑、批量输入或查询草稿。' },
+  { key: 'low', label: '低库存', accessibilityLabel: '显示低库存颜色', accessibilityHint: '只显示低于补货目标的颜色，不会填入补货、修改库存数量、单色编辑、批量输入或查询草稿。' },
+  { key: 'enough', label: '充足', accessibilityLabel: '显示库存充足颜色', accessibilityHint: '只显示达到补货目标的颜色，不会修改库存数量、单色编辑、批量输入或查询草稿。' },
 ];
 
 const numericKeyboard: KeyboardTypeOptions = 'numbers-and-punctuation';
@@ -2684,7 +2684,7 @@ function AppContent() {
     setInventoryFilter(nextFilter);
     notify(
       '库存筛选已切换',
-      `已切到“${nextFilterLabel}”，当前${hasInventorySearch ? `搜索 ${nextFilteredInventory.searchLabel} 下` : ''}显示 ${nextFilteredInventory.items.length} 色 / ${nextFilteredInventory.total} 个；库存数量未改变。`,
+      `已切到“${nextFilterLabel}”，当前${hasInventorySearch ? `搜索 ${nextFilteredInventory.searchLabel} 下` : ''}显示 ${nextFilteredInventory.items.length} 色 / ${nextFilteredInventory.total} 个；只切换库存列表视图，库存数量、单色编辑、批量输入和查询草稿均未改变。`,
       'info',
     );
   };

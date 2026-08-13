@@ -1893,7 +1893,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByText("mard 色号")).toBeVisible();
   await page.getByRole("button", { name: "显示低库存颜色" }).click();
   await expect(operationNotice(page)).toContainText("库存筛选已切换");
-  await expect(operationNotice(page)).toContainText("已切到“低库存”，当前搜索 F08 下显示 1 色 / 10 个；库存数量未改变。");
+  await expect(operationNotice(page)).toContainText("已切到“低库存”，当前搜索 F08 下显示 1 色 / 10 个；只切换库存列表视图，库存数量、单色编辑、批量输入和查询草稿均未改变。");
   await expect(inventoryFilterSummary).toContainText("当前筛选：低库存 · 搜索：F08 · 1 色 · 10 个");
   await expect(page.getByText("mard 色号")).toHaveCount(0);
   await expect(currentInventoryList.getByText("B2", { exact: true })).toBeVisible();
@@ -1953,7 +1953,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByText("C5", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "显示缺货颜色" }).click();
   await expect(operationNotice(page)).toContainText("库存筛选已切换");
-  await expect(operationNotice(page)).toContainText("已切到“缺货”，当前显示 0 色 / 0 个；库存数量未改变。");
+  await expect(operationNotice(page)).toContainText("已切到“缺货”，当前显示 0 色 / 0 个；只切换库存列表视图，库存数量、单色编辑、批量输入和查询草稿均未改变。");
   await expect(inventoryFilterSummary).toContainText("当前筛选：缺货 · 0 色 · 0 个");
   await expect(page.getByLabel("库存空结果提示")).toContainText("当前账号 默认账号 在“缺货”筛选下没有库存。");
   await expect(page.getByLabel("库存空结果提示")).toContainText("可切回全部库存，或用单色/批量增删、Excel 导入补充对应色号。");
