@@ -3440,7 +3440,9 @@ const expectedCompletionNoticeEvidence = [
     reports: ["desktop-account-management-report.json", "mobile-account-management-report.json"],
     checkedItems: [
       "correcting new account name clears the stale duplicate-name notice",
+      "duplicate account creation notice keeps pending name draft and unchanged data",
       "correcting account rename input clears the stale duplicate-name notice",
+      "duplicate account rename notice keeps rename draft and unchanged data",
       "account rename name input can be cleared after save failure",
       "blank account rename keeps save action disabled with a reason label",
     ],
@@ -4345,8 +4347,10 @@ const expectedFeatureEntryEvidence = [
       "account search restore notice confirms account data is unchanged",
       "blank account creation keeps create action disabled with a reason label",
       "duplicate account creation shows failure notice and preserves account list",
+      "duplicate account creation notice keeps pending name draft and unchanged data",
       "correcting new account name clears the stale duplicate-name notice",
       "duplicate account rename shows failure notice and preserves account name",
+      "duplicate account rename notice keeps rename draft and unchanged data",
       "correcting account rename input clears the stale duplicate-name notice",
       "unchanged account rename exits edit mode without saving",
       "renamed account appears in account list and old name is removed",
@@ -4778,10 +4782,10 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "export-and-pattern-action-feedback",
-    sourceCheckCount: 402,
+    sourceCheckCount: 406,
     reportEvidenceCount: 4,
     reportCount: 8,
-    checkedItemCount: 153,
+    checkedItemCount: 155,
   },
 ] as const;
 const expectedLongActionEntryPointIds = [

@@ -3030,7 +3030,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(createAndSwitchAccountButton).toContainText("创建并切换");
   await createAndSwitchAccountButton.click();
   await expect(operationNotice(page)).toContainText("无法创建账号");
-  await expect(operationNotice(page)).toContainText("已存在同名账号。");
+  await expect(operationNotice(page)).toContainText("已存在名为“备用账号”的账号；已保留待创建名称草稿，账号列表和当前账号数据未改变。");
   await expect(page.getByText("主账号 · 2 色 · 180 个")).toBeVisible();
   await expect(page.getByLabel("备用账号 切换账号")).toHaveCount(1);
   await page.getByPlaceholder("新账号名称").fill("备用账号新");
@@ -3043,7 +3043,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await page.getByRole("textbox", { name: "重命名账号名称", exact: true }).fill("主账号");
   await saveRenameAccountButton.click();
   await expect(operationNotice(page)).toContainText("无法重命名");
-  await expect(operationNotice(page)).toContainText("已存在同名账号。");
+  await expect(operationNotice(page)).toContainText("已存在名为“主账号”的账号；已保留当前重命名草稿，临时账号 账号名称和账号数据未改变。");
   await expect(page.getByRole("textbox", { name: "重命名账号名称", exact: true })).toHaveValue("主账号");
   await page.getByRole("textbox", { name: "重命名账号名称", exact: true }).fill("临时备用");
   await expect(operationNotice(page)).toHaveCount(0);
@@ -3304,8 +3304,10 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "account search restore notice confirms account data is unchanged",
         "blank account creation keeps create action disabled with a reason label",
         "duplicate account creation shows failure notice and preserves account list",
+        "duplicate account creation notice keeps pending name draft and unchanged data",
         "correcting new account name clears the stale duplicate-name notice",
         "duplicate account rename shows failure notice and preserves account name",
+        "duplicate account rename notice keeps rename draft and unchanged data",
         "correcting account rename input clears the stale duplicate-name notice",
         "unchanged account rename exits edit mode without saving",
         "renamed account appears in account list and old name is removed",

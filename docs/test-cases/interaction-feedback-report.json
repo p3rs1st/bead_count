@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-13T05:18:06.459Z",
+  "generatedAt": "2026-08-13T05:49:13.508Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "70e5721f5b35475c9b4ca2e2b33f8306302468c80b672b0c6b5c65b398399e7d"
+      "sha256": "d216fe619ec8013a98d298197a356d73efc9f6bbbe0510ead24f3103666c48bf"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "d084f2f999c4653b517d7e24c06a0081729983ba8c7618893d5dc826ae6377d8"
+      "sha256": "45a0e99cfc0ec9ee057e5f323b36dfd21a7e38f6d93b8cd23c2f81c1c2162f29"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,15 +24,15 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "0c80b7a1e91efb6a1c16c925dd2b7ac71c2507a0cc317eb8ab0e7fa23458f2ce"
+      "sha256": "5fd12db54fadfcec7f19826fa6515f7b846b0d35c629e74902ceb04be1fac74b"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1727,
+    "sourceCheckCount": 1731,
     "reportReferenceCount": 104,
-    "checkedItemCount": 519
+    "checkedItemCount": 521
   },
   "contracts": [
     {
@@ -491,7 +491,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback without mutating active account data on failed saves or downloads.",
-      "sourceCheckCount": 402,
+      "sourceCheckCount": 406,
       "reportEvidence": [
         {
           "reports": [
@@ -645,7 +645,9 @@
             "account rename save failure preserves active account data snapshot",
             "account rename save button recovers after save failure",
             "account rename succeeds after save failure retry",
+            "duplicate account creation notice keeps pending name draft and unchanged data",
             "correcting new account name clears the stale duplicate-name notice",
+            "duplicate account rename notice keeps rename draft and unchanged data",
             "correcting account rename input clears the stale duplicate-name notice",
             "account rename start notice confirms save is required before account data changes",
             "account rename save start notice explains name-only persistence before completion",

@@ -4867,7 +4867,7 @@ function AppContent() {
     await runBusy('保存账号', async () => {
       await setBusyStage('检查账号');
       if (await accountNameExistsResponsive(stateRef.current?.accounts ?? [], nextName)) {
-        notify('无法创建账号', '已存在同名账号。', 'error');
+        notify('无法创建账号', `已存在名为“${nextName}”的账号；已保留待创建名称草稿，账号列表和当前账号数据未改变。`, 'error');
         return;
       }
       const account = createAccount(nextName);
@@ -5011,7 +5011,7 @@ function AppContent() {
     await runBusy('保存账号', async () => {
       await setBusyStage('检查账号');
       if (await accountNameExistsResponsive(stateRef.current?.accounts ?? [], nextName, accountId)) {
-        notify('无法重命名', '已存在同名账号。', 'error');
+        notify('无法重命名', `已存在名为“${nextName}”的账号；已保留当前重命名草稿，${account.name} 账号名称和账号数据未改变。`, 'error');
         return;
       }
       await setBusyStage('保存账号');
