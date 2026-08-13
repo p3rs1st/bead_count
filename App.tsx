@@ -4705,7 +4705,7 @@ function AppContent() {
       {
         kind: 'success',
         title: '导出库存 Excel 完成',
-        message: `已导出 ${activeData.inventory.length} 色、${totalBeads} 个拼豆，库存未改变。`,
+        message: `已导出 ${activeData.inventory.length} 色、${totalBeads} 个拼豆；只生成库存 Excel 文件，没有修改库存、图纸、账号数据或页面草稿。`,
       },
     );
   };

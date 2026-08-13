@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-13T18:45:50.618Z",
+  "generatedAt": "2026-08-13T19:16:08.206Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "1d497b63a0fde08ae4d1dd18681ffdab0209d8b23f70491a911e35491e73174e"
+      "sha256": "ad70578cc91f91137251ce30ad858c036bd1895d0795d9a806e1d354e75e9ca5"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "0bff94e3c2935eb4df5f0eba0a3196069fd115aa26eab0801b029f42de04903d"
+      "sha256": "1d5d7e6081b0b613ed6bc2d52935070db9432f977151e0514aebd7650bcea0ec"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,7 +24,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "75d081d9c6e595d87ee948f63b5b89b321d2173891946986864442ff0d232098"
+      "sha256": "545ea7ea3614c09ef6d17c86f4371bfd9add7b194d8263eac9b2f7cf424a593b"
     }
   ],
   "summary": {
@@ -511,7 +511,7 @@
             "inventory workbook download through UI",
             "inventory export start notice explains account scope and unchanged data",
             "inventory export completion summarizes exported colors and bead totals",
-            "inventory export completion confirms inventory is unchanged",
+            "inventory export completion confirms only an Excel file is generated and inventory, patterns, accounts, and page drafts stay unchanged",
             "inventory export download failure shows error notice and clears busy state",
             "inventory export download failure preserves active account data snapshot",
             "inventory export button recovers after download failure",
@@ -1141,7 +1141,7 @@
             "inventory export start notice explains account scope and unchanged data",
             "inventory export shows busy progress and disables duplicate data actions while preparing workbook",
             "inventory export completion summarizes exported colors and bead totals",
-            "inventory export completion confirms inventory is unchanged"
+            "inventory export completion confirms only an Excel file is generated and inventory, patterns, accounts, and page drafts stay unchanged"
           ],
           "reportCount": 2
         }

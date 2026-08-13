@@ -4655,7 +4655,7 @@ const expectedFeatureEntryEvidence = [
       "inventory export start notice explains account scope and unchanged data",
       "inventory export shows busy progress and disables duplicate data actions while preparing workbook",
       "inventory export completion summarizes exported colors and bead totals",
-      "inventory export completion confirms inventory is unchanged",
+      "inventory export completion confirms only an Excel file is generated and inventory, patterns, accounts, and page drafts stay unchanged",
       "inventory export download failure shows error notice and clears busy state",
       "inventory export button recovers after download failure",
       "inventory export succeeds after download failure retry",

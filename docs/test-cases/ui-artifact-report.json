@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-13T19:07:22.868Z",
+  "generatedAt": "2026-08-13T19:24:24.258Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "7be9fbd390fef5a5de7f430b3c212c8b7efa4ab4d0d66c1aff97b9031bdebaef"
+      "sha256": "13443a6d6a29ee5b9345be12cff80a64bf2a6ebdc28d03db26a76d53dd2ad344"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "0bff94e3c2935eb4df5f0eba0a3196069fd115aa26eab0801b029f42de04903d"
+      "sha256": "1d5d7e6081b0b613ed6bc2d52935070db9432f977151e0514aebd7650bcea0ec"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "75d081d9c6e595d87ee948f63b5b89b321d2173891946986864442ff0d232098"
+      "sha256": "545ea7ea3614c09ef6d17c86f4371bfd9add7b194d8263eac9b2f7cf424a593b"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -71,7 +71,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 34530,
+      "bytes": 34529,
       "width": 1280,
       "height": 900
     },
@@ -183,7 +183,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 449261,
+      "bytes": 448025,
       "width": 1081,
       "height": 1999
     },
@@ -2148,7 +2148,7 @@
           "inventory export start notice explains account scope and unchanged data",
           "inventory export shows busy progress and disables duplicate data actions while preparing workbook",
           "inventory export completion summarizes exported colors and bead totals",
-          "inventory export completion confirms inventory is unchanged",
+          "inventory export completion confirms only an Excel file is generated and inventory, patterns, accounts, and page drafts stay unchanged",
           "inventory export download failure shows error notice and clears busy state",
           "inventory export button recovers after download failure",
           "inventory export succeeds after download failure retry",
