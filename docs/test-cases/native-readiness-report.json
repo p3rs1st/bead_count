@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-13T01:29:48.695Z",
+  "generatedAt": "2026-08-13T01:47:58.432Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-readiness.ts",
@@ -27,19 +27,19 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "e835aa6f1deb0a232a51a342c6f644c2e604657b067565f774eddd17b8d79c95"
+      "sha256": "6b649d1336afd9d1ec81fae5b6852c6008ce040834a641e1175fc0bada855e86"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "9ca9856e1f903d854699ff39bef9c338bf2f8d9e07086666dd7bc9696faa377f"
+      "sha256": "582836d05e5f4c6b16a48cba76f578b95affea23ea7b32c913aa394ad82327f3"
     },
     {
       "file": "docs/test-cases/native-manual-result-candidate-init-report.json",
-      "sha256": "30faf8c06674827078a943e67f234784ed6e16db6ecb014c440585b15885bb17"
+      "sha256": "9ebd33cd9e530d1bb8ac3b4eb066362cb2476affefcbc901aafef6254d178dd5"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "e9684de0a4ef5d70e1436cd0fefa89fabd11a62ab656ba2b495cd102b4e20798"
+      "sha256": "1a6c47914bfcb088f79529344b2bd03dd110f4d3a7d51596ef5907e8b0bcea63"
     }
   ],
   "automatedNativeReady": false,
@@ -777,7 +777,7 @@
       {
         "id": "native-pattern-generated-grid",
         "category": "native-pattern-import",
-        "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+        "readyForResultEntry": "missing_evidence_files",
         "currentFingerprint": "17f88c9bc2dfa72d246b524c38f7f6ef47378d50514063dc273493651ed0d1bb",
         "staleEvidenceCount": 3,
         "currentEvidenceCount": 0,
@@ -789,7 +789,7 @@
         "nextCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
         "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
         "candidateCheckStatus": "blocked_missing_evidence_files",
-        "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+        "candidateBlockedWhileCaseReports": "missing_evidence_files",
         "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-pattern-generated-grid until every listed capture artifact exists and manual observations for docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt are complete."
       },
       {

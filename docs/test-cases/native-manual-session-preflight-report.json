@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-13T01:29:56.262Z",
+  "generatedAt": "2026-08-13T01:47:06.620Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-preflight.ts",
@@ -31,39 +31,39 @@
     },
     {
       "file": "docs/test-cases/native-manual-session-script-report.json",
-      "sha256": "3db96b1b01484fc26289665798a01b39970f6853b1aff0a08d8b55ac283b0fd3"
+      "sha256": "64ca3ac6d6eab16a90ad41b3eec434dae565cc0d6d9e16b44993c0ca4192a20f"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "9ca9856e1f903d854699ff39bef9c338bf2f8d9e07086666dd7bc9696faa377f"
+      "sha256": "582836d05e5f4c6b16a48cba76f578b95affea23ea7b32c913aa394ad82327f3"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "5d6abcbfb01a13a353c14458729860237ea7cd67bd401a55b4ea8b9e556079be"
+      "sha256": "84e0baff8e786f12aeee797b6204ac09ad38bcfd71a06429e33826231aa9244d"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "3ed78ffd83adc46ef40788f76c63e37c8e2d100fd8c164c99450c48eb803104f"
+      "sha256": "20e372c6e8abf2ecf205d1ac64c74f69525ecd05448b344b069ab2fc27540217"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "78da3c204c158b8285acad92d7084a40b527888dfc62600ab0966e322ed4559f"
+      "sha256": "c6641bb9b5f85be4b744879852692687404ca772a20a1a95ee1f94eb45f55ad8"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "3ff8759d263c3f92c657f91eae00a4332482303b3cf02444993055821c17962e"
+      "sha256": "a19db3dd7442ebe3a3df614fbcdc891adb7f65cde33244d2750668f23d7839ba"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "cc2ff9494a5706dc4851b4fdcf609bd847af2957088cad0cbd83f052176e0a96"
+      "sha256": "bbe05cce6a0de3c11f2d51573919b6445e50cba567c3a006b53b988e0115b0b9"
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
-      "sha256": "4ccc54c76b1d3f63fc7f544ad9cbd7e9e02694b56a59960fcb2b4718c9e4a0bc"
+      "sha256": "27a4b1fec9161c3130b465b550e15cd0accbc6058224c1edaedd416b240edf0a"
     }
   ],
   "passed": true,
-  "status": "blocked_stale_apk_source",
+  "status": "blocked_no_adb_device",
   "rerunGate": {
     "status": "blocked_until_new_native_target_signal",
     "shouldRepeatBlockedNativeAttempts": false,
@@ -163,8 +163,8 @@
     ],
     "sourceReport": "docs/test-cases/manual-native-plan-report.json",
     "sessionScriptMatchesManualPlan": true,
-    "directBuildApkMatchesManualPlan": false,
-    "appLaunchPrepApkMatchesManualPlan": false,
+    "directBuildApkMatchesManualPlan": true,
+    "appLaunchPrepApkMatchesManualPlan": true,
     "deviceEvidenceMatchesManualPlan": true,
     "directBuildFreshness": {
       "currentAppSourceFingerprint": {
@@ -186,7 +186,7 @@
       },
       "builtAppSourceFingerprint": {
         "algorithm": "sha256",
-        "value": "142612efef7ff394706a5d4b8c7cc2f81bb40f2760c066e27c820c832e039b6a",
+        "value": "17f88c9bc2dfa72d246b524c38f7f6ef47378d50514063dc273493651ed0d1bb",
         "files": [
           "App.tsx",
           "app.json",
@@ -201,14 +201,14 @@
           "src/lib/types.ts"
         ]
       },
-      "debugApkMatchesCurrentSource": false,
-      "releaseApkMatchesCurrentSource": false,
-      "rebuildRequired": true,
+      "debugApkMatchesCurrentSource": true,
+      "releaseApkMatchesCurrentSource": true,
+      "rebuildRequired": false,
       "rule": "The APK appSourceFingerprint is computed from the disposable build input copy, not the current workspace, so stale APKs cannot be relabeled as fresh evidence after source changes."
     },
-    "appLaunchPrepMatchesCurrentSource": false,
-    "appLaunchPrepRebuildRequired": true,
-    "currentApkSourceReady": false
+    "appLaunchPrepMatchesCurrentSource": true,
+    "appLaunchPrepRebuildRequired": false,
+    "currentApkSourceReady": true
   },
   "manualPlanReport": {
     "path": "docs/test-cases/manual-native-plan-report.json",
@@ -639,7 +639,7 @@
       "applicationId": "com.anonymous.bead_count",
       "appSourceFingerprint": {
         "algorithm": "sha256",
-        "value": "142612efef7ff394706a5d4b8c7cc2f81bb40f2760c066e27c820c832e039b6a",
+        "value": "17f88c9bc2dfa72d246b524c38f7f6ef47378d50514063dc273493651ed0d1bb",
         "files": [
           "App.tsx",
           "app.json",
@@ -671,12 +671,12 @@
           "src/lib/types.ts"
         ]
       },
-      "matchesCurrentSource": false,
-      "rebuildRequired": true,
+      "matchesCurrentSource": true,
+      "rebuildRequired": false,
       "appLaunchPrepSource": "native-direct-build-attempt-report",
       "appLaunchPrepFingerprint": {
         "algorithm": "sha256",
-        "value": "142612efef7ff394706a5d4b8c7cc2f81bb40f2760c066e27c820c832e039b6a",
+        "value": "17f88c9bc2dfa72d246b524c38f7f6ef47378d50514063dc273493651ed0d1bb",
         "files": [
           "App.tsx",
           "app.json",
@@ -691,8 +691,8 @@
           "src/lib/types.ts"
         ]
       },
-      "appLaunchPrepMatchesCurrentSource": false,
-      "appLaunchPrepRebuildRequired": true,
+      "appLaunchPrepMatchesCurrentSource": true,
+      "appLaunchPrepRebuildRequired": false,
       "presentInReport": true,
       "presentNow": true,
       "bytesInReport": 140444242,
@@ -1008,7 +1008,7 @@
       "launchReady": false,
       "packageInstalled": false,
       "mainActivityForeground": false,
-      "result": "apk_stale_for_native_app_launch"
+      "result": "no_adb_device_online_for_native_app_launch"
     },
     "deviceEvidence": {
       "status": "blocked",
@@ -1041,7 +1041,7 @@
       "topLevelTempEntries": []
     }
   },
-  "nextAction": "Rebuild or provide a native APK whose app source fingerprint matches docs/test-cases/manual-native-plan-report.json, then rerun native app launch prep and this preflight before adb-backed execution.",
+  "nextAction": "Connect a real Android device or stable emulator, run this preflight as the local/session gate before prepare, execute the prepare phase, then rerun this preflight as the device-readiness gate before capture.",
   "assertions": [
     "device session preflight records current adb online-device state",
     "device session preflight preserves the native rerun gate from the generated session plan",

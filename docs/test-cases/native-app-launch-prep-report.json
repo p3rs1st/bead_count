@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-12T23:11:41.275Z",
+  "generatedAt": "2026-08-13T01:40:51.360Z",
   "sourceSnapshots": [
     {
       "file": "scripts/prepare-native-app-launch.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
-      "sha256": "4ccc54c76b1d3f63fc7f544ad9cbd7e9e02694b56a59960fcb2b4718c9e4a0bc"
+      "sha256": "27a4b1fec9161c3130b465b550e15cd0accbc6058224c1edaedd416b240edf0a"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "2bb0dc9611bdd8a3d7bbbc3bd74fd675b76edde744ac623d7b380a7bd2b626cc"
+      "sha256": "505aa9b5ec770108c6fcaeb56bf6a571805e3e89ac4b23655ee98bcc81f01348"
     }
   ],
   "passed": true,
@@ -38,7 +38,7 @@
     "bytes": 71870319,
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "142612efef7ff394706a5d4b8c7cc2f81bb40f2760c066e27c820c832e039b6a",
+      "value": "17f88c9bc2dfa72d246b524c38f7f6ef47378d50514063dc273493651ed0d1bb",
       "files": [
         "App.tsx",
         "app.json",
@@ -70,8 +70,8 @@
         "src/lib/types.ts"
       ]
     },
-    "matchesCurrentSource": false,
-    "rebuildRequired": true
+    "matchesCurrentSource": true,
+    "rebuildRequired": false
   },
   "adb": {
     "adbExists": true,
@@ -94,7 +94,7 @@
   "status": "blocked",
   "assessment": {
     "launchReady": false,
-    "result": "apk_stale_for_native_app_launch",
-    "reason": "APK at /tmp/bead_count_prebuild_1786338261/android/app/build/outputs/apk/release/app-release.apk was built from app source fingerprint 142612efef7ff394706a5d4b8c7cc2f81bb40f2760c066e27c820c832e039b6a, but the current workspace fingerprint is 17f88c9bc2dfa72d246b524c38f7f6ef47378d50514063dc273493651ed0d1bb. Rebuild the native APK from current sources before adb install or provide a separately verified APK_PATH."
+    "result": "no_adb_device_online_for_native_app_launch",
+    "reason": "No adb device is currently online, so the APK cannot be installed or foregrounded from this workstation."
   }
 }
