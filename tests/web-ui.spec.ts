@@ -1441,7 +1441,7 @@ test("long inventory and pattern lists render in expandable windows", async ({ p
   await showMoreInventoryButton.click();
   await expect(inventoryDisplayControls).toContainText("已显示 60 / 60 色");
   await expect(operationNotice(page)).toContainText("库存列表已展开");
-  await expect(operationNotice(page)).toContainText("已从 48 / 60 色调整为显示 60 / 60 色，库存数量未改变。");
+  await expect(operationNotice(page)).toContainText("已从 48 / 60 色调整为显示 60 / 60 色，只调整库存列表显示范围，库存数量、单色编辑、批量输入和查询草稿均未改变。");
   await expect(currentInventoryList.getByText(hiddenInventoryColor.mard, { exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "收起库存列表，当前显示 60 色，收起到 48 色" })).toContainText("收起到 48 色");
   const collapseInventoryButton = page.getByRole("button", { name: "收起库存列表，当前显示 60 色，收起到 48 色" });
@@ -1457,7 +1457,7 @@ test("long inventory and pattern lists render in expandable windows", async ({ p
   await collapseInventoryButton.click();
   await expect(inventoryDisplayControls).toContainText("已显示 48 / 60 色");
   await expect(operationNotice(page)).toContainText("库存列表已收起");
-  await expect(operationNotice(page)).toContainText("已从 60 / 60 色调整为显示 48 / 60 色，库存数量未改变。");
+  await expect(operationNotice(page)).toContainText("已从 60 / 60 色调整为显示 48 / 60 色，只调整库存列表显示范围，库存数量、单色编辑、批量输入和查询草稿均未改变。");
   await expect(currentInventoryList.getByText(hiddenInventoryColor.mard, { exact: true })).toHaveCount(0);
 
   await page.getByText("图纸", { exact: true }).click();
@@ -1484,7 +1484,7 @@ test("long inventory and pattern lists render in expandable windows", async ({ p
   await showMorePatternsButton.click();
   await expect(patternDisplayControls).toContainText("已显示 13 / 13 张");
   await expect(operationNotice(page)).toContainText("图纸列表已展开");
-  await expect(operationNotice(page)).toContainText("已从 10 / 13 张调整为显示 13 / 13 张，图纸和库存未改变。");
+  await expect(operationNotice(page)).toContainText("已从 10 / 13 张调整为显示 13 / 13 张，只调整图纸列表显示范围，图纸、库存、待导入图纸名称和当前选中图纸均未改变。");
   await expect(currentPatternList.getByText("窗口图纸11", { exact: true })).toBeVisible();
   await page.getByLabel("长明细图纸 明细").click();
   const patternDetailContent = page.getByLabel("图纸明细内容");
@@ -1521,14 +1521,14 @@ test("long inventory and pattern lists render in expandable windows", async ({ p
   await showMorePatternDetailButton.click();
   await expect(patternDetailControls).toContainText("已显示 30 / 30 色");
   await expect(operationNotice(page)).toContainText("图纸明细已展开");
-  await expect(operationNotice(page)).toContainText("已从 24 / 30 色调整为显示 30 / 30 色，图纸和库存未改变。");
+  await expect(operationNotice(page)).toContainText("已从 24 / 30 色调整为显示 30 / 30 色，只调整图纸明细显示范围，图纸数据和库存均未改变。");
   await expect(patternDetailContent.getByText(hiddenPatternDetailLabel, { exact: true })).toBeVisible();
   const collapsePatternDetailButton = page.getByRole("button", { name: "收起图纸明细，当前显示 30 色，收起到 24 色" });
   await expect(collapsePatternDetailButton).toContainText("收起到 24 色");
   await collapsePatternDetailButton.click();
   await expect(patternDetailControls).toContainText("已显示 24 / 30 色");
   await expect(operationNotice(page)).toContainText("图纸明细已收起");
-  await expect(operationNotice(page)).toContainText("已从 30 / 30 色调整为显示 24 / 30 色，图纸和库存未改变。");
+  await expect(operationNotice(page)).toContainText("已从 30 / 30 色调整为显示 24 / 30 色，只调整图纸明细显示范围，图纸数据和库存均未改变。");
   await expect(patternDetailContent.getByText(hiddenPatternDetailLabel, { exact: true })).toHaveCount(0);
   await showMorePatternDetailButton.click();
   await expect(patternDetailControls).toContainText("已显示 30 / 30 色");
@@ -1557,7 +1557,7 @@ test("long inventory and pattern lists render in expandable windows", async ({ p
   await collapsePatternsButton.click();
   await expect(patternDisplayControls).toContainText("已显示 10 / 13 张");
   await expect(operationNotice(page)).toContainText("图纸列表已收起");
-  await expect(operationNotice(page)).toContainText("已从 13 / 13 张调整为显示 10 / 13 张，图纸和库存未改变。");
+  await expect(operationNotice(page)).toContainText("已从 13 / 13 张调整为显示 10 / 13 张，只调整图纸列表显示范围，图纸、库存、待导入图纸名称和当前选中图纸均未改变。");
   await expect(currentPatternList.getByText("窗口图纸11", { exact: true })).toHaveCount(0);
 
   await page.getByText("账号", { exact: true }).click();

@@ -316,11 +316,11 @@ assertIncludes(appSource, "const collapseInventoryText = `收起到 ${inventoryL
 assertIncludes(appSource, "const showMoreInventoryActionText = showMoreInventoryText;", "inventory window keeps range action labels");
 assertIncludes(appSource, "const collapseInventoryActionText = collapseInventoryText;", "inventory window keeps range action labels");
 assertIncludes(appSource, "const collapseInventoryAccessibilityLabel = `收起库存列表，当前显示 ${visibleInventory.length} 色，收起到 ${inventoryListInitialVisibleCount} 色`;", "inventory window collapse accessibility label");
-assertIncludes(appSource, "const showMoreInventoryAccessibilityHint = busyListRangeAccessibilityHint('只展开当前库存列表显示范围，不会修改库存数量。', '库存列表');", "inventory window accessibility hints");
-assertIncludes(appSource, "const collapseInventoryAccessibilityHint = busyListRangeAccessibilityHint('只收起当前库存列表显示范围，不会修改库存数量。', '库存列表');", "inventory window accessibility hints");
+assertIncludes(appSource, "const showMoreInventoryAccessibilityHint = busyListRangeAccessibilityHint('只展开当前库存列表显示范围，不会修改库存数量、单色编辑、批量输入或查询草稿。', '库存列表');", "inventory window accessibility hints");
+assertIncludes(appSource, "const collapseInventoryAccessibilityHint = busyListRangeAccessibilityHint('只收起当前库存列表显示范围，不会修改库存数量、单色编辑、批量输入或查询草稿。', '库存列表');", "inventory window accessibility hints");
 assertIncludes(appSource, "const nextVisibleCount = Math.min(filteredInventory.length, visibleInventory.length + inventoryListVisibleBatchSize);", "inventory window show-more notice");
-assertIncludes(appSource, "notifyWindowedListRangeChange('库存列表已展开', visibleInventory.length, nextVisibleCount, filteredInventory.length, '色', '库存数量未改变。');", "inventory window show-more notice");
-assertIncludes(appSource, "notifyWindowedListRangeChange('库存列表已收起', visibleInventory.length, inventoryListInitialVisibleCount, filteredInventory.length, '色', '库存数量未改变。');", "inventory window collapse notice");
+assertIncludes(appSource, "notifyWindowedListRangeChange('库存列表已展开', visibleInventory.length, nextVisibleCount, filteredInventory.length, '色', '只调整库存列表显示范围，库存数量、单色编辑、批量输入和查询草稿均未改变。');", "inventory window show-more notice");
+assertIncludes(appSource, "notifyWindowedListRangeChange('库存列表已收起', visibleInventory.length, inventoryListInitialVisibleCount, filteredInventory.length, '色', '只调整库存列表显示范围，库存数量、单色编辑、批量输入和查询草稿均未改变。');", "inventory window collapse notice");
 assertIncludes(appSource, "const getEffectiveWindowedVisibleCount = (requestedCount: number, initialCount: number, activeKey: string, resetKey: string) =>", "synchronous inventory window reset");
 assertIncludes(appSource, "const inventoryWindowResetKey = [", "synchronous inventory window reset");
 assertIncludes(appSource, "const [appliedInventoryWindowResetKey, setAppliedInventoryWindowResetKey] = useState(inventoryWindowResetKey);", "synchronous inventory window reset");

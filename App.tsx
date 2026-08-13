@@ -2342,8 +2342,8 @@ function AppContent() {
   const inventoryCellStatusText = isBusy ? '处理中' : '';
   const showMoreInventoryAccessibilityLabel = `显示更多库存，剩余 ${hiddenFilteredInventoryCount} 色`;
   const collapseInventoryAccessibilityLabel = `收起库存列表，当前显示 ${visibleInventory.length} 色，收起到 ${inventoryListInitialVisibleCount} 色`;
-  const showMoreInventoryAccessibilityHint = busyListRangeAccessibilityHint('只展开当前库存列表显示范围，不会修改库存数量。', '库存列表');
-  const collapseInventoryAccessibilityHint = busyListRangeAccessibilityHint('只收起当前库存列表显示范围，不会修改库存数量。', '库存列表');
+  const showMoreInventoryAccessibilityHint = busyListRangeAccessibilityHint('只展开当前库存列表显示范围，不会修改库存数量、单色编辑、批量输入或查询草稿。', '库存列表');
+  const collapseInventoryAccessibilityHint = busyListRangeAccessibilityHint('只收起当前库存列表显示范围，不会修改库存数量、单色编辑、批量输入或查询草稿。', '库存列表');
   const inventoryFilterAccessibilityHint = (hint: string) => isBusy ? `${hint}当前正在处理操作，完成前不能切换库存筛选。` : hint;
   const showMoreInventoryBusyAccessibilityLabel = isBusy ? `${showMoreInventoryAccessibilityLabel}，处理中` : showMoreInventoryAccessibilityLabel;
   const collapseInventoryBusyAccessibilityLabel = isBusy ? `${collapseInventoryAccessibilityLabel}，处理中` : collapseInventoryAccessibilityLabel;
@@ -2576,8 +2576,8 @@ function AppContent() {
     : patternListViewResetBaseAccessibilityHint;
   const showMorePatternsAccessibilityLabel = `显示更多图纸，剩余 ${hiddenFilteredPatternCount} 张`;
   const collapsePatternsAccessibilityLabel = `收起图纸列表，当前显示 ${visiblePatterns.length} 张，收起到 ${patternListInitialVisibleCount} 张`;
-  const showMorePatternsAccessibilityHint = busyListRangeAccessibilityHint('只展开当前图纸列表显示范围，不会修改图纸或库存。', '图纸列表');
-  const collapsePatternsAccessibilityHint = busyListRangeAccessibilityHint('只收起当前图纸列表显示范围，不会修改图纸或库存。', '图纸列表');
+  const showMorePatternsAccessibilityHint = busyListRangeAccessibilityHint('只展开当前图纸列表显示范围，不会修改图纸、库存、待导入图纸名称或当前选中图纸。', '图纸列表');
+  const collapsePatternsAccessibilityHint = busyListRangeAccessibilityHint('只收起当前图纸列表显示范围，不会修改图纸、库存、待导入图纸名称或当前选中图纸。', '图纸列表');
   const patternFilterAccessibilityHint = (hint: string) => isBusy ? `${hint}当前正在处理操作，完成前不能切换图纸筛选。` : hint;
   const showMorePatternsBusyAccessibilityLabel = isBusy ? `${showMorePatternsAccessibilityLabel}，处理中` : showMorePatternsAccessibilityLabel;
   const collapsePatternsBusyAccessibilityLabel = isBusy ? `${collapsePatternsAccessibilityLabel}，处理中` : collapsePatternsAccessibilityLabel;
@@ -2736,14 +2736,14 @@ function AppContent() {
     }
     const nextVisibleCount = Math.min(filteredInventory.length, visibleInventory.length + inventoryListVisibleBatchSize);
     setVisibleInventoryCount(nextVisibleCount);
-    notifyWindowedListRangeChange('库存列表已展开', visibleInventory.length, nextVisibleCount, filteredInventory.length, '色', '库存数量未改变。');
+    notifyWindowedListRangeChange('库存列表已展开', visibleInventory.length, nextVisibleCount, filteredInventory.length, '色', '只调整库存列表显示范围，库存数量、单色编辑、批量输入和查询草稿均未改变。');
   };
   const collapseInventoryList = () => {
     if (isActionBlockedByBusy()) {
       return;
     }
     setVisibleInventoryCount(inventoryListInitialVisibleCount);
-    notifyWindowedListRangeChange('库存列表已收起', visibleInventory.length, inventoryListInitialVisibleCount, filteredInventory.length, '色', '库存数量未改变。');
+    notifyWindowedListRangeChange('库存列表已收起', visibleInventory.length, inventoryListInitialVisibleCount, filteredInventory.length, '色', '只调整库存列表显示范围，库存数量、单色编辑、批量输入和查询草稿均未改变。');
   };
   const showMorePatterns = () => {
     if (isActionBlockedByBusy()) {
@@ -2751,14 +2751,14 @@ function AppContent() {
     }
     const nextVisibleCount = Math.min(filteredPatterns.length, visiblePatterns.length + patternListVisibleBatchSize);
     setVisiblePatternCount(nextVisibleCount);
-    notifyWindowedListRangeChange('图纸列表已展开', visiblePatterns.length, nextVisibleCount, filteredPatterns.length, '张', '图纸和库存未改变。');
+    notifyWindowedListRangeChange('图纸列表已展开', visiblePatterns.length, nextVisibleCount, filteredPatterns.length, '张', '只调整图纸列表显示范围，图纸、库存、待导入图纸名称和当前选中图纸均未改变。');
   };
   const collapsePatternList = () => {
     if (isActionBlockedByBusy()) {
       return;
     }
     setVisiblePatternCount(patternListInitialVisibleCount);
-    notifyWindowedListRangeChange('图纸列表已收起', visiblePatterns.length, patternListInitialVisibleCount, filteredPatterns.length, '张', '图纸和库存未改变。');
+    notifyWindowedListRangeChange('图纸列表已收起', visiblePatterns.length, patternListInitialVisibleCount, filteredPatterns.length, '张', '只调整图纸列表显示范围，图纸、库存、待导入图纸名称和当前选中图纸均未改变。');
   };
   const showMoreAccounts = () => {
     if (isActionBlockedByBusy()) {
@@ -2951,8 +2951,8 @@ function AppContent() {
   const collapsePatternDetailActionText = collapsePatternDetailText;
   const showMorePatternDetailAccessibilityLabel = `显示更多图纸明细，剩余 ${hiddenSelectedPatternRowCount} 色`;
   const collapsePatternDetailAccessibilityLabel = `收起图纸明细，当前显示 ${visibleSelectedPatternRows.length} 色，收起到 ${patternDetailInitialVisibleCount} 色`;
-  const showMorePatternDetailAccessibilityHint = busyListRangeAccessibilityHint('只展开当前图纸明细显示范围，不会修改图纸或库存。', '图纸明细');
-  const collapsePatternDetailAccessibilityHint = busyListRangeAccessibilityHint('只收起当前图纸明细显示范围，不会修改图纸或库存。', '图纸明细');
+  const showMorePatternDetailAccessibilityHint = busyListRangeAccessibilityHint('只展开当前图纸明细显示范围，不会修改图纸数据或库存。', '图纸明细');
+  const collapsePatternDetailAccessibilityHint = busyListRangeAccessibilityHint('只收起当前图纸明细显示范围，不会修改图纸数据或库存。', '图纸明细');
   const showMorePatternDetailBusyAccessibilityLabel = isBusy ? `${showMorePatternDetailAccessibilityLabel}，处理中` : showMorePatternDetailAccessibilityLabel;
   const collapsePatternDetailBusyAccessibilityLabel = isBusy ? `${collapsePatternDetailAccessibilityLabel}，处理中` : collapsePatternDetailAccessibilityLabel;
   const patternDetailUsageText = selectedPatternDetail
@@ -2970,14 +2970,14 @@ function AppContent() {
     }
     const nextVisibleCount = Math.min(selectedPatternDetail.rows.length, visibleSelectedPatternRows.length + patternDetailVisibleBatchSize);
     setVisiblePatternDetailCount(nextVisibleCount);
-    notifyWindowedListRangeChange('图纸明细已展开', visibleSelectedPatternRows.length, nextVisibleCount, selectedPatternDetail.rows.length, '色', '图纸和库存未改变。');
+    notifyWindowedListRangeChange('图纸明细已展开', visibleSelectedPatternRows.length, nextVisibleCount, selectedPatternDetail.rows.length, '色', '只调整图纸明细显示范围，图纸数据和库存均未改变。');
   };
   const collapsePatternDetailRows = () => {
     if (!selectedPatternDetail || isActionBlockedByBusy()) {
       return;
     }
     resetPatternDetailWindow();
-    notifyWindowedListRangeChange('图纸明细已收起', visibleSelectedPatternRows.length, patternDetailInitialVisibleCount, selectedPatternDetail.rows.length, '色', '图纸和库存未改变。');
+    notifyWindowedListRangeChange('图纸明细已收起', visibleSelectedPatternRows.length, patternDetailInitialVisibleCount, selectedPatternDetail.rows.length, '色', '只调整图纸明细显示范围，图纸数据和库存均未改变。');
   };
   const trimmedPatternName = patternName.trim();
   const hasPatternNameInput = Boolean(trimmedPatternName);

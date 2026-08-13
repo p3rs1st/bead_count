@@ -275,8 +275,8 @@ assertIncludes(appSource, "const showMorePatternsText = `显示更多 ${Math.min
 assertIncludes(appSource, "const collapsePatternsText = `收起到 ${patternListInitialVisibleCount} 张`;", "pattern window collapse label");
 assertIncludes(appSource, "const showMorePatternsActionText = showMorePatternsText;", "pattern window keeps range action labels");
 assertIncludes(appSource, "const collapsePatternsActionText = collapsePatternsText;", "pattern window keeps range action labels");
-assertIncludes(appSource, "const showMorePatternsAccessibilityHint = busyListRangeAccessibilityHint('只展开当前图纸列表显示范围，不会修改图纸或库存。', '图纸列表');", "pattern window accessibility hints");
-assertIncludes(appSource, "const collapsePatternsAccessibilityHint = busyListRangeAccessibilityHint('只收起当前图纸列表显示范围，不会修改图纸或库存。', '图纸列表');", "pattern window accessibility hints");
+assertIncludes(appSource, "const showMorePatternsAccessibilityHint = busyListRangeAccessibilityHint('只展开当前图纸列表显示范围，不会修改图纸、库存、待导入图纸名称或当前选中图纸。', '图纸列表');", "pattern window accessibility hints");
+assertIncludes(appSource, "const collapsePatternsAccessibilityHint = busyListRangeAccessibilityHint('只收起当前图纸列表显示范围，不会修改图纸、库存、待导入图纸名称或当前选中图纸。', '图纸列表');", "pattern window accessibility hints");
 assertIncludes(appSource, "const showMorePatternsBusyAccessibilityLabel = isBusy ? `${showMorePatternsAccessibilityLabel}，处理中` : showMorePatternsAccessibilityLabel;", "pattern window busy accessibility label");
 assertIncludes(appSource, "const collapsePatternsBusyAccessibilityLabel = isBusy ? `${collapsePatternsAccessibilityLabel}，处理中` : collapsePatternsAccessibilityLabel;", "pattern window busy accessibility label");
 assertIncludes(appSource, "{showMorePatternsActionText}", "pattern window show-more label");
@@ -290,8 +290,8 @@ assertIncludes(appSource, "accessibilityLabel={collapsePatternsBusyAccessibility
 assertIncludes(appSource, "accessibilityHint={showMorePatternsAccessibilityHint}", "pattern window accessibility hints");
 assertIncludes(appSource, "accessibilityHint={collapsePatternsAccessibilityHint}", "pattern window accessibility hints");
 assertIncludes(appSource, "const nextVisibleCount = Math.min(filteredPatterns.length, visiblePatterns.length + patternListVisibleBatchSize);", "pattern window show-more notice");
-assertIncludes(appSource, "notifyWindowedListRangeChange('图纸列表已展开', visiblePatterns.length, nextVisibleCount, filteredPatterns.length, '张', '图纸和库存未改变。');", "pattern window show-more notice");
-assertIncludes(appSource, "notifyWindowedListRangeChange('图纸列表已收起', visiblePatterns.length, patternListInitialVisibleCount, filteredPatterns.length, '张', '图纸和库存未改变。');", "pattern window collapse notice");
+assertIncludes(appSource, "notifyWindowedListRangeChange('图纸列表已展开', visiblePatterns.length, nextVisibleCount, filteredPatterns.length, '张', '只调整图纸列表显示范围，图纸、库存、待导入图纸名称和当前选中图纸均未改变。');", "pattern window show-more notice");
+assertIncludes(appSource, "notifyWindowedListRangeChange('图纸列表已收起', visiblePatterns.length, patternListInitialVisibleCount, filteredPatterns.length, '张', '只调整图纸列表显示范围，图纸、库存、待导入图纸名称和当前选中图纸均未改变。');", "pattern window collapse notice");
 assertIncludes(appSource, "isShowMorePatternsDisabled && styles.disabledButtonText", "precomputed pattern window disabled states");
 assertIncludes(appSource, "isCollapsePatternsDisabled && styles.disabledButtonText", "precomputed pattern window disabled states");
 assertIncludes(webTestSource, "pattern name input can be cleared before import", "web behavior coverage");
@@ -343,8 +343,8 @@ assertIncludes(appSource, "const collapsePatternDetailText = `收起到 ${patter
 assertIncludes(appSource, "const collapsePatternDetailActionText = collapsePatternDetailText;", "windowed selected pattern detail keeps range action labels");
 assertIncludes(appSource, "const showMorePatternDetailAccessibilityLabel = `显示更多图纸明细，剩余 ${hiddenSelectedPatternRowCount} 色`;", "windowed selected pattern detail accessibility label");
 assertIncludes(appSource, "const collapsePatternDetailAccessibilityLabel = `收起图纸明细，当前显示 ${visibleSelectedPatternRows.length} 色，收起到 ${patternDetailInitialVisibleCount} 色`;", "windowed selected pattern detail accessibility label");
-assertIncludes(appSource, "const showMorePatternDetailAccessibilityHint = busyListRangeAccessibilityHint('只展开当前图纸明细显示范围，不会修改图纸或库存。', '图纸明细');", "windowed selected pattern detail accessibility hints");
-assertIncludes(appSource, "const collapsePatternDetailAccessibilityHint = busyListRangeAccessibilityHint('只收起当前图纸明细显示范围，不会修改图纸或库存。', '图纸明细');", "windowed selected pattern detail accessibility hints");
+assertIncludes(appSource, "const showMorePatternDetailAccessibilityHint = busyListRangeAccessibilityHint('只展开当前图纸明细显示范围，不会修改图纸数据或库存。', '图纸明细');", "windowed selected pattern detail accessibility hints");
+assertIncludes(appSource, "const collapsePatternDetailAccessibilityHint = busyListRangeAccessibilityHint('只收起当前图纸明细显示范围，不会修改图纸数据或库存。', '图纸明细');", "windowed selected pattern detail accessibility hints");
 assertIncludes(appSource, "const showMorePatternDetailBusyAccessibilityLabel = isBusy ? `${showMorePatternDetailAccessibilityLabel}，处理中` : showMorePatternDetailAccessibilityLabel;", "windowed selected pattern detail busy accessibility label");
 assertIncludes(appSource, "const collapsePatternDetailBusyAccessibilityLabel = isBusy ? `${collapsePatternDetailAccessibilityLabel}，处理中` : collapsePatternDetailAccessibilityLabel;", "windowed selected pattern detail busy accessibility label");
 assertIncludes(appSource, "{selectedPatternDetail && (hasHiddenPatternDetailRows || isPatternDetailListExpanded) ? (", "pattern detail window visibility state");
@@ -352,9 +352,9 @@ assertIncludes(appSource, "{hasHiddenPatternDetailRows ? (", "pattern detail win
 assertIncludes(appSource, "{isPatternDetailListExpanded ? (", "pattern detail window visibility state");
 assertIncludes(appSource, "const showMorePatternDetailRows = () => {", "windowed selected pattern detail rows");
 assertIncludes(appSource, "const nextVisibleCount = Math.min(selectedPatternDetail.rows.length, visibleSelectedPatternRows.length + patternDetailVisibleBatchSize);", "windowed selected pattern detail rows");
-assertIncludes(appSource, "notifyWindowedListRangeChange('图纸明细已展开', visibleSelectedPatternRows.length, nextVisibleCount, selectedPatternDetail.rows.length, '色', '图纸和库存未改变。');", "windowed selected pattern detail rows");
+assertIncludes(appSource, "notifyWindowedListRangeChange('图纸明细已展开', visibleSelectedPatternRows.length, nextVisibleCount, selectedPatternDetail.rows.length, '色', '只调整图纸明细显示范围，图纸数据和库存均未改变。');", "windowed selected pattern detail rows");
 assertIncludes(appSource, "const collapsePatternDetailRows = () => {", "windowed selected pattern detail rows");
-assertIncludes(appSource, "notifyWindowedListRangeChange('图纸明细已收起', visibleSelectedPatternRows.length, patternDetailInitialVisibleCount, selectedPatternDetail.rows.length, '色', '图纸和库存未改变。');", "windowed selected pattern detail rows");
+assertIncludes(appSource, "notifyWindowedListRangeChange('图纸明细已收起', visibleSelectedPatternRows.length, patternDetailInitialVisibleCount, selectedPatternDetail.rows.length, '色', '只调整图纸明细显示范围，图纸数据和库存均未改变。');", "windowed selected pattern detail rows");
 assertIncludes(appSource, "onPress={showMorePatternDetailRows}", "windowed selected pattern detail rows");
 assertIncludes(appSource, "onPress={collapsePatternDetailRows}", "windowed selected pattern detail rows");
 assertIncludes(appSource, "const detailData = await buildPatternDetailDataResponsive(pattern, activeInventoryCountMap, totalBeads);", "responsive selected pattern detail preparation");
