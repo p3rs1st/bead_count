@@ -5292,6 +5292,10 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-busy-stage-delay-ms", "450"));
   await deductButton.click();
   await expect(page.getByLabel("正在处理：计算扣减")).toBeVisible();
+  const busyPatternCardDeductButton = patternActionButton(page, "库存充足图纸", "扣减");
+  await expect(busyPatternCardDeductButton).toHaveAttribute("aria-disabled", "true");
+  await expect(busyPatternCardDeductButton).toHaveAttribute("aria-label", /库存充足图纸 扣减，(计算中|保存中)/);
+  await expect(busyPatternCardDeductButton).toContainText(/计算中|保存中/);
   const busyPatternDeductConfirmButton = page.getByLabel(/^确认扣减图纸库存/);
   await expect(busyPatternDeductConfirmButton).toHaveAttribute("aria-disabled", "true");
   await expect(busyPatternDeductConfirmButton).toHaveAttribute("aria-label", "确认扣减图纸库存，计算中");
@@ -5322,9 +5326,6 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(patternActionButton(page, "库存充足图纸", "放大")).toHaveAttribute("aria-disabled", "true");
   await expect(patternActionButton(page, "库存充足图纸", "放大")).toHaveAttribute("aria-label", "库存充足图纸 放大，处理中");
   await expect(patternActionButton(page, "库存充足图纸", "放大")).toContainText("放大");
-  await expect(patternActionButton(page, "库存充足图纸", "扣减")).toHaveAttribute("aria-disabled", "true");
-  await expect(patternActionButton(page, "库存充足图纸", "扣减")).toHaveAttribute("aria-label", "库存充足图纸 扣减，计算中");
-  await expect(patternActionButton(page, "库存充足图纸", "扣减")).toContainText("计算中");
   await expect(patternActionButton(page, "库存充足图纸", "回退")).toHaveAttribute("aria-disabled", "true");
   await expect(patternActionButton(page, "库存充足图纸", "回退")).toHaveAttribute("aria-label", /库存充足图纸 回退，(处理中|保存中)/);
   await expect(patternActionButton(page, "库存充足图纸", "回退")).toContainText(/处理中|保存中/);

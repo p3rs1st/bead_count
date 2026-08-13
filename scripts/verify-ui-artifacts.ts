@@ -1797,7 +1797,7 @@ const busyProtectedActionCoverage = [
       "isPatternExportDisabled: !canInspect || isBusy,",
       "disabled={isPatternExportDisabled}",
       "accessibilityState={{ disabled: isPatternExportDisabled, busy: isBusy }}",
-      "const patternExportAccessibilityHint = canInspect\n        ? `会导出 ${pattern.name} 的 ${patternCardUsageText}用量明细，不会修改库存或图纸；完成或失败都会提示。`\n        : '识别成功且有用量明细后才能导出。';",
+      "const patternExportAccessibilityHint = canInspect\n        ? `会导出 ${pattern.name} 的 ${patternCardUsageText}用量明细，不会修改库存、图纸、账号数据或页面草稿；完成或失败都会提示。`\n        : '识别成功且有用量明细后才能导出。';",
       "accessibilityHint={busyPatternCardActionAccessibilityHint(patternExportAccessibilityHint)}",
       "await waitForUiPaint();",
       "const patternTotal = await totalPatternsBeadsResponsive([pattern]);",

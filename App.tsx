@@ -2482,7 +2482,7 @@ function AppContent() {
           ? '已扣减图纸需先回退库存后才能重新识别。'
           : '需要保留图纸图片后才能重新识别。';
       const patternExportAccessibilityHint = canInspect
-        ? `会导出 ${pattern.name} 的 ${patternCardUsageText}用量明细，不会修改库存或图纸；完成或失败都会提示。`
+        ? `会导出 ${pattern.name} 的 ${patternCardUsageText}用量明细，不会修改库存、图纸、账号数据或页面草稿；完成或失败都会提示。`
         : '识别成功且有用量明细后才能导出。';
       const patternRollbackAccessibilityHint = canRollback
         ? `会打开 ${pattern.name} 回退确认，并预览${rollbackImpactText}；确认前不会恢复库存、修改图纸状态、账号数据或页面草稿。`
