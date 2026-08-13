@@ -4544,7 +4544,7 @@ const expectedFeatureEntryEvidence = [
       "pattern detail shortage fill explains global busy state",
       "available pattern action buttons show their active labels",
       "available pattern enables deduct and disables rollback",
-      "pattern deduct start notice confirms inventory and status are unchanged before confirmation",
+      "pattern deduct start notice confirms inventory, pattern status, account data, and page drafts stay unchanged before confirmation",
       "pattern deduct completion summarizes affected colors and bead totals",
       "pattern list shows deducted impact summary after normal deduct",
       "deducted pattern card explains rollback-first recovery before repeat deduct or re-recognition",

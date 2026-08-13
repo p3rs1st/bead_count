@@ -454,7 +454,7 @@ assert(
     "const busyInputAccessibilityHint = (hint: string) => isBusy ? `${hint}当前正在处理操作，完成前不能编辑此输入内容。` : hint;",
     "const busyBatchFillAccessibilityHint = (hint: string) => isBusy ? `${hint}当前正在处理操作，完成前不能填入或修改批量输入。` : hint;",
     "const patternRerunAccessibilityHint = canRerunRecognition\n        ? `会重新识别 ${pattern.name} 的图纸用量，并替换当前 ${patternCardUsageText}结果；不会立即扣减库存，完成或失败都会提示。`\n        : pattern.status === 'deducted'\n          ? '已扣减图纸需先回退库存后才能重新识别。'\n          : '需要保留图纸图片后才能重新识别。';",
-    "const patternDeductAccessibilityHint = canDeduct\n        ? `会先打开 ${pattern.name} 扣减预览，核对 ${patternCardUsageText}用量和${patternCardStockText}状态；确认前不会扣减库存或标记图纸已扣减。`\n        : pattern.status === 'deducted'\n          ? '该图纸已扣减库存，需先回退后才能再次扣减。'\n          : '识别成功且有用量明细后才能扣减库存。';",
+    "const patternDeductAccessibilityHint = canDeduct\n        ? `会先打开 ${pattern.name} 扣减预览，核对 ${patternCardUsageText}用量和${patternCardStockText}状态；确认前不会扣减库存、标记图纸已扣减、修改账号数据或页面草稿。`\n        : pattern.status === 'deducted'\n          ? '该图纸已扣减库存，需先回退后才能再次扣减。'\n          : '识别成功且有用量明细后才能扣减库存。';",
     "const patternExportAccessibilityHint = canInspect\n        ? `会导出 ${pattern.name} 的 ${patternCardUsageText}用量明细，不会修改库存或图纸；完成或失败都会提示。`\n        : '识别成功且有用量明细后才能导出。';",
     "const patternRollbackAccessibilityHint = canRollback\n        ? `会打开 ${pattern.name} 回退确认，并预览${rollbackImpactText}；确认前不会恢复库存或改回图纸状态。`\n        : '当前图纸未扣减库存，无需回退。';",
     "const patternDeleteAccessibilityHint = `会先打开 ${pattern.name} 删除确认，将删除 ${patternCardUsageText}图纸用量；确认前不会删除图纸或修改库存；如果图纸已扣减，删除也不会自动回退已扣库存。`;",

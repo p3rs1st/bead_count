@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-13T21:03:26.273Z",
+  "generatedAt": "2026-08-13T21:20:28.858Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "319beb17975fb06c6d11027e12af81694f498fc28e26857a7379a39ba5778339"
+      "sha256": "2157b1b877636e46321bf6d909206ddf1e08713dcec1a3f69a9457eadb3b74d1"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "f2d27e083af95d1753c61be5f2ca107896d0ff9dd21614adf9262e0a54680bbd"
+      "sha256": "a4cf12e33d4235afdc30e88c4357a625eb95e08e0c3a21dc55eb4b72e00683a7"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,7 +24,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "cb431c41b3ddba4b6b0061f2ac8e077f3647d8ab26d80a6b410db336d250bd61"
+      "sha256": "84369631101ef80cd3010cbf7db0815cd98746363e21ec33b4d18ef6a3daa69e"
     }
   ],
   "summary": {
@@ -541,7 +541,7 @@
             "pattern export download failure preserves active account data snapshot",
             "pattern export button recovers after download failure",
             "pattern export succeeds after download failure retry",
-            "pattern deduct start notice confirms inventory and status are unchanged before confirmation",
+            "pattern deduct start notice confirms inventory, pattern status, account data, and page drafts stay unchanged before confirmation",
             "pattern deduct completion summarizes affected colors and bead totals",
             "deducted pattern card explains rollback-first recovery before repeat deduct or re-recognition",
             "pattern deduct dialog labels disabled normal deduct while shortages remain",
@@ -950,7 +950,7 @@
             "mobile-pattern-actions-report.json"
           ],
           "checkedItems": [
-            "pattern deduct start notice confirms inventory and status are unchanged before confirmation",
+            "pattern deduct start notice confirms inventory, pattern status, account data, and page drafts stay unchanged before confirmation",
             "pattern deduct shows busy state while local persistence is pending",
             "pattern deduct confirm button is disabled while local persistence is pending",
             "pattern action cancel button is disabled while local persistence is pending",

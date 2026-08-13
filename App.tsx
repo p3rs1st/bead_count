@@ -2489,7 +2489,7 @@ function AppContent() {
         : '当前图纸未扣减库存，无需回退。';
       const patternDeleteAccessibilityHint = `会先打开 ${pattern.name} 删除确认，将删除 ${patternCardUsageText}图纸用量；确认前不会删除图纸或修改库存；如果图纸已扣减，删除也不会自动回退已扣库存。`;
       const patternDeductAccessibilityHint = canDeduct
-        ? `会先打开 ${pattern.name} 扣减预览，核对 ${patternCardUsageText}用量和${patternCardStockText}状态；确认前不会扣减库存或标记图纸已扣减。`
+        ? `会先打开 ${pattern.name} 扣减预览，核对 ${patternCardUsageText}用量和${patternCardStockText}状态；确认前不会扣减库存、标记图纸已扣减、修改账号数据或页面草稿。`
         : pattern.status === 'deducted'
           ? '该图纸已扣减库存，需先回退后才能再次扣减。'
           : '识别成功且有用量明细后才能扣减库存。';
@@ -4352,7 +4352,7 @@ function AppContent() {
       const dialogData = await buildPatternActionDialogDataResponsive(pattern, activeInventoryCountMap, totalBeads);
       setPatternActionDialogData(dialogData);
       setPatternActionId(pattern.id);
-      notify('图纸扣减待确认', `${pattern.name} 已进入扣减预览，${formatPatternDeductPreviewNotice(dialogData)}；确认前不会扣减库存或标记图纸已扣减。`, 'info');
+      notify('图纸扣减待确认', `${pattern.name} 已进入扣减预览，${formatPatternDeductPreviewNotice(dialogData)}；确认前不会扣减库存、标记图纸已扣减、修改账号数据或页面草稿。`, 'info');
     });
   };
 

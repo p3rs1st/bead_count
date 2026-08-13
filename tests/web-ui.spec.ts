@@ -5225,7 +5225,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
 
   await page.getByLabel("库存充足图纸 扣减").click();
   await expect(operationNotice(page)).toContainText("图纸扣减待确认");
-  await expect(operationNotice(page)).toContainText("库存充足图纸 已进入扣减预览，将扣减 20 个 · 实扣 20 个 · 扣后库存 56 个；当前库存满足该图纸；确认前不会扣减库存或标记图纸已扣减。");
+  await expect(operationNotice(page)).toContainText("库存充足图纸 已进入扣减预览，将扣减 20 个 · 实扣 20 个 · 扣后库存 56 个；当前库存满足该图纸；确认前不会扣减库存、标记图纸已扣减、修改账号数据或页面草稿。");
   await expect(page.getByLabel("图纸扣减对话框")).toBeVisible();
   await expect(page.getByText("扣减图纸库存", { exact: true })).toBeVisible();
   await expect(page.getByLabel("图纸扣减预览")).toContainText("将扣减 20 个 · 实扣 20 个 · 扣后库存 56 个");
@@ -5460,7 +5460,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
 
   await page.getByText("图纸", { exact: true }).click();
   await page.getByLabel("库存不足图纸 扣减").click();
-  await expect(operationNotice(page)).toContainText("库存不足图纸 已进入扣减预览，将扣减 10 个 · 实扣 6 个 · 扣后库存 70 个；库存不足 1 种 · 共缺 4 个，可强制扣减到 0；确认前不会扣减库存或标记图纸已扣减。");
+  await expect(operationNotice(page)).toContainText("库存不足图纸 已进入扣减预览，将扣减 10 个 · 实扣 6 个 · 扣后库存 70 个；库存不足 1 种 · 共缺 4 个，可强制扣减到 0；确认前不会扣减库存、标记图纸已扣减、修改账号数据或页面草稿。");
   await expect(page.getByLabel("图纸扣减预览")).toContainText("将扣减 10 个 · 实扣 6 个 · 扣后库存 70 个");
   await expect(page.getByLabel("图纸扣减预览")).toContainText("M C5 / C H07 当前 6 · 需 10 · 扣后 0");
   await expect(page.getByText("库存不足 1 种 · 共缺 4 个，可强制扣减到 0。")).toBeVisible();
@@ -5764,7 +5764,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern action and delete confirmation dialogs expose stable labels",
         "available pattern enables deduct and disables rollback",
         "normal pattern deduct through UI",
-        "pattern deduct start notice confirms inventory and status are unchanged before confirmation",
+        "pattern deduct start notice confirms inventory, pattern status, account data, and page drafts stay unchanged before confirmation",
         "pattern deduct completion summarizes affected colors and bead totals",
         "pattern list shows deducted impact summary after normal deduct",
         "deducted pattern card explains rollback-first recovery before repeat deduct or re-recognition",
