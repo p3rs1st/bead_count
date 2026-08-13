@@ -56,6 +56,12 @@ const NATIVE_HOST_CAPABILITY_COMMAND = "npm run test:native-host-capability";
 const NATIVE_HOST_CAPABILITY_ARTIFACT = "docs/test-cases/native-host-capability-report.json";
 const NATIVE_TARGET_WAIT_COMMAND =
   "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait";
+const WIRELESS_ADB_TARGET_COMMAND = "npm run test:wireless-adb-target";
+const WIRELESS_ADB_TARGET_ARTIFACT = "docs/test-cases/wireless-adb-target-report.json";
+const WIRELESS_ADB_CONNECT_COMMAND =
+  "WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target";
+const WIRELESS_ADB_PAIR_COMMAND =
+  "WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target";
 const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
 const ADB = path.join(SDK_ROOT, "platform-tools", "adb");
 const EMULATOR = path.join(SDK_ROOT, "emulator", "emulator");
@@ -179,6 +185,14 @@ const currentDiagnosticActions = [
     action: "Refresh host adb, CPU virtualization, KVM, and emulator acceleration diagnostics while waiting for a native target signal.",
     command: NATIVE_HOST_CAPABILITY_COMMAND,
     evidence: NATIVE_HOST_CAPABILITY_ARTIFACT,
+    executableNow: true,
+    completionEvidence: false,
+  },
+  {
+    id: "discover-wireless-adb-target",
+    action: "Discover wireless adb mDNS services and print guarded pair/connect commands for a real Android device.",
+    command: WIRELESS_ADB_TARGET_COMMAND,
+    evidence: WIRELESS_ADB_TARGET_ARTIFACT,
     executableNow: true,
     completionEvidence: false,
   },
@@ -329,6 +343,9 @@ let report = {
       ]
     : [
         `Run ${NATIVE_HOST_CAPABILITY_COMMAND} to refresh host adb/KVM/emulator diagnostics; it writes ${NATIVE_HOST_CAPABILITY_ARTIFACT} and is not completion evidence.`,
+        `Run ${WIRELESS_ADB_TARGET_COMMAND} to discover wireless adb services; it writes ${WIRELESS_ADB_TARGET_ARTIFACT} and is not completion evidence.`,
+        `If the device is already paired, run ${WIRELESS_ADB_CONNECT_COMMAND}.`,
+        `If the device shows a pairing code, run ${WIRELESS_ADB_PAIR_COMMAND}; the pair code is redacted from saved reports.`,
         "Do not repeat prior blocked native attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
         "Connect a real Android device or move to a host where /dev/kvm exists and emulator -accel-check succeeds.",
         "Then run npm run test:native-target-signal, npm run test:native-unblocker, npm run test:native-target-signal, npm run test:native-manual-session-script, and npm run native-manual-post-signal-check before preparing device fixtures.",
@@ -572,6 +589,15 @@ assert(
       nativeTargetSignalMarkdown.includes(NATIVE_HOST_CAPABILITY_COMMAND) &&
       nativeTargetSignalMarkdown.includes(NATIVE_HOST_CAPABILITY_ARTIFACT)),
   "blocked native target signal guidance must expose host capability diagnostics as non-completion evidence",
+);
+assert(
+  report.rerunGate.shouldRepeatBlockedNativeAttempts ||
+    (report.nextCommands.some((command) => command.includes(WIRELESS_ADB_TARGET_COMMAND)) &&
+      report.nextCommands.some((command) => command.includes(WIRELESS_ADB_CONNECT_COMMAND)) &&
+      report.nextCommands.some((command) => command.includes(WIRELESS_ADB_PAIR_COMMAND)) &&
+      nativeTargetSignalMarkdown.includes(WIRELESS_ADB_TARGET_COMMAND) &&
+      nativeTargetSignalMarkdown.includes(WIRELESS_ADB_TARGET_ARTIFACT)),
+  "blocked native target signal guidance must expose wireless adb discovery and guarded pair/connect commands",
 );
 assert(
   report.currentDiagnosticActions.every(

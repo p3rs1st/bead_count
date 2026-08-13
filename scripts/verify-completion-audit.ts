@@ -12123,8 +12123,16 @@ assert.deepEqual(
       executableNow: true,
       completionEvidence: false,
     },
+    {
+      id: "discover-wireless-adb-target",
+      action: "Discover wireless adb mDNS services and print guarded pair/connect commands for a real Android device.",
+      command: "npm run test:wireless-adb-target",
+      evidence: "docs/test-cases/wireless-adb-target-report.json",
+      executableNow: true,
+      completionEvidence: false,
+    },
   ],
-  "native target signal report must expose the current executable diagnostic action as non-completion evidence",
+  "native target signal report must expose current executable diagnostic actions as non-completion evidence",
 );
 assert.deepEqual(
   nativeTargetSignalReport.waitEvidenceBoundary,
@@ -27073,8 +27081,16 @@ assert.deepEqual(
       executableNow: true,
       completionEvidence: false,
     },
+    {
+      id: "discover-wireless-adb-target",
+      action: "Discover wireless adb mDNS services and print guarded pair/connect commands for a real Android device.",
+      command: "npm run test:wireless-adb-target",
+      evidence: "docs/test-cases/wireless-adb-target-report.json",
+      executableNow: true,
+      completionEvidence: false,
+    },
   ],
-  "native manual target signal intake audit must expose host capability diagnostics as a current non-completion action",
+  "native manual target signal intake audit must expose current target diagnostics as non-completion actions",
 );
 assert.equal(
   nativeManualTargetSignalIntakeAudit.unblockSequence.length,
