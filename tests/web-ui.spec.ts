@@ -2027,7 +2027,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(lowStockTargetResetButton).toContainText("重置");
   await lowStockTargetResetButton.click();
   await expect(operationNotice(page)).toContainText("补货目标已重置");
-  await expect(operationNotice(page)).toContainText("已恢复默认 10 个，只调整补货目标；低库存统计从 2 色 / 需补 7 个调整为 2 色 / 需补 3 个；库存数量未改变。");
+  await expect(operationNotice(page)).toContainText("已恢复默认 10 个，只调整补货目标；低库存统计从 2 色 / 需补 7 个调整为 2 色 / 需补 3 个；库存数量、单色编辑、查询输入和批量输入均未改变。");
   await expect(lowStockTargetInput).toHaveValue("10");
   await expect(lowStockTargetResetButton).toHaveAttribute("aria-disabled", "true");
   await expect(lowStockTargetResetButton).toHaveAttribute("aria-label", "补货目标已是默认值");
@@ -2053,7 +2053,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(lowStockTargetResetButton).toHaveAttribute("aria-label", "重置无效补货目标");
   await lowStockTargetResetButton.click();
   await expect(operationNotice(page)).toContainText("补货目标已重置");
-  await expect(operationNotice(page)).toContainText("已清除无效补货目标“11.5”，恢复默认 10 个，只调整补货目标；低库存统计从 2 色 / 需补 3 个调整为 2 色 / 需补 3 个；库存数量未改变。");
+  await expect(operationNotice(page)).toContainText("已清除无效补货目标“11.5”，恢复默认 10 个，只调整补货目标；低库存统计从 2 色 / 需补 3 个调整为 2 色 / 需补 3 个；库存数量、单色编辑、查询输入和批量输入均未改变。");
   await expect(lowStockTargetInput).toHaveValue("10");
   await expect(lowStockTargetResetButton).toHaveAttribute("aria-disabled", "true");
   await expect(lowStockTargetResetButton).toHaveAttribute("aria-label", "补货目标已是默认值");

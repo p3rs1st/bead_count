@@ -128,7 +128,7 @@ const expectedDoneReturnKeyCount = 7;
 const expectedPlaceholderColor = "#7A8794";
 const expectedInventoryEditInputHint = "输入内容只会更新预览，不会立即修改库存；检查后点应用保存。";
 const expectedColorQueryInputHint = "输入内容只会查询当前库存和未扣减图纸需求，并自动补齐配对色号；不会修改库存数量、单色编辑或批量输入。";
-const expectedLowStockTargetInputHint = "只会调整低库存预警和补货建议，不会立即修改库存数量。";
+const expectedLowStockTargetInputHint = "只会调整低库存预警和补货建议，不会立即修改库存数量、单色编辑、查询输入或批量输入。";
 const expectedLowStockTargetEmptyInputHint = "未填写补货目标，当前按默认 10 个统计；输入正整数后会立即更新预警和补货建议。";
 const expectedLowStockTargetInvalidInputHint = "补货目标需填写正整数，已按默认 10 个统计；填正整数后才会更新预警和补货建议。";
 const expectedPatternNameInputHint = "输入内容只会作为待导入图纸名称，选择图片并识别后才会新增图纸。";
@@ -362,7 +362,7 @@ assert(
   "low-stock target helper text must distinguish empty default fallback from invalid input",
 );
 assert(
-  appSource.includes("const lowStockTargetInputAccessibilityHint = lowStockTargetInputInvalid\n    ? `${lowStockTargetDefaultHintText} 输入内容不会修改库存数量。`\n    : hasLowStockTargetInput\n      ? '只会调整低库存预警和补货建议，不会立即修改库存数量。'\n      : `${lowStockTargetEmptyHintText} 输入内容不会修改库存数量。`;"),
+  appSource.includes("const lowStockTargetInputAccessibilityHint = lowStockTargetInputInvalid\n    ? `${lowStockTargetDefaultHintText} 输入内容不会修改库存数量、单色编辑、查询输入或批量输入。`\n    : hasLowStockTargetInput\n      ? '只会调整低库存预警和补货建议，不会立即修改库存数量、单色编辑、查询输入或批量输入。'\n      : `${lowStockTargetEmptyHintText} 输入内容不会修改库存数量、单色编辑、查询输入或批量输入。`;"),
   "low-stock target input must switch its accessibility hint for valid, empty, and invalid target text",
 );
 assert(

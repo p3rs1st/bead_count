@@ -10740,7 +10740,7 @@ assert.deepEqual(
   textInputDisabledConsistencyReport.lowStockTargetInputHint,
   {
     inputLabel: "低库存补货目标",
-    hint: "只会调整低库存预警和补货建议，不会立即修改库存数量。",
+    hint: "只会调整低库存预警和补货建议，不会立即修改库存数量、单色编辑、查询输入或批量输入。",
     emptyHint: "未填写补货目标，当前按默认 10 个统计；输入正整数后会立即更新预警和补货建议。",
     invalidHint: "补货目标需填写正整数，已按默认 10 个统计；填正整数后才会更新预警和补货建议。",
   },

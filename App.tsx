@@ -2150,10 +2150,10 @@ function AppContent() {
   const lowStockTargetEmptyHintText = `未填写补货目标，当前按默认 ${defaultLowStockTarget} 个统计；输入正整数后会立即更新预警和补货建议。`;
   const lowStockTargetHelperText = lowStockTargetInputInvalid ? lowStockTargetDefaultHintText : hasLowStockTargetInput ? '' : lowStockTargetEmptyHintText;
   const lowStockTargetInputAccessibilityHint = lowStockTargetInputInvalid
-    ? `${lowStockTargetDefaultHintText} 输入内容不会修改库存数量。`
+    ? `${lowStockTargetDefaultHintText} 输入内容不会修改库存数量、单色编辑、查询输入或批量输入。`
     : hasLowStockTargetInput
-      ? '只会调整低库存预警和补货建议，不会立即修改库存数量。'
-      : `${lowStockTargetEmptyHintText} 输入内容不会修改库存数量。`;
+      ? '只会调整低库存预警和补货建议，不会立即修改库存数量、单色编辑、查询输入或批量输入。'
+      : `${lowStockTargetEmptyHintText} 输入内容不会修改库存数量、单色编辑、查询输入或批量输入。`;
   const activeInventorySummary = useMemo(
     () => summarizeInventory(activeData.inventory, lowStockTarget),
     [activeData.inventory, lowStockTarget],
@@ -3739,9 +3739,9 @@ function AppContent() {
     : '补货目标已是默认值';
   const lowStockTargetResetBaseAccessibilityHint = hasCustomLowStockTarget
     ? lowStockTargetInputInvalid
-      ? `会清除无效补货目标输入，并恢复为默认 ${defaultLowStockTarget} 个统计；不会修改库存数量。`
-      : `只会把补货目标恢复为默认 ${defaultLowStockTarget} 个，不会修改库存数量。`
-    : `当前补货目标已经是默认 ${defaultLowStockTarget} 个。`;
+      ? `会清除无效补货目标输入，并恢复为默认 ${defaultLowStockTarget} 个统计；不会修改库存数量、单色编辑、查询输入或批量输入。`
+      : `只会把补货目标恢复为默认 ${defaultLowStockTarget} 个，不会修改库存数量、单色编辑、查询输入或批量输入。`
+    : `当前补货目标已经是默认 ${defaultLowStockTarget} 个，不会修改库存数量、单色编辑、查询输入或批量输入。`;
   const lowStockTargetResetAccessibilityHint = hasCustomLowStockTarget
     ? busyClearAccessibilityHint(lowStockTargetResetBaseAccessibilityHint, '补货目标')
     : lowStockTargetResetBaseAccessibilityHint;
@@ -4047,7 +4047,7 @@ function AppContent() {
     setLowStockTargetText(String(defaultLowStockTarget));
     notify(
       '补货目标已重置',
-      `${resetPrefix}，只调整补货目标；低库存统计从 ${lowStockTotal} 色 / 需补 ${lowStockReplenishTotal} 个调整为 ${defaultInventorySummary.lowStockTotal} 色 / 需补 ${defaultInventorySummary.lowStockReplenishTotal} 个；库存数量未改变。`,
+      `${resetPrefix}，只调整补货目标；低库存统计从 ${lowStockTotal} 色 / 需补 ${lowStockReplenishTotal} 个调整为 ${defaultInventorySummary.lowStockTotal} 色 / 需补 ${defaultInventorySummary.lowStockReplenishTotal} 个；库存数量、单色编辑、查询输入和批量输入均未改变。`,
       'info',
     );
   };
