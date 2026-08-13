@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-13T15:31:19.347Z",
+  "generatedAt": "2026-08-13T15:53:40.373Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "84baf46b6062e30c3f24f83dbbf591886af9c1e286ed56e7a0ed9da54f725386"
+      "sha256": "bffb8c1c8932b1ab8133b389e06c2be86f8e6c46cc266c098c0a673ac66c228a"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "3daa03d988939558effce11685b5cf0fb450f207137450504132f9e8fb8d9860"
+      "sha256": "756b5dd33751dec86ca172eebe52c3aa652d43169a562e9ed6a09d5e4ff6467c"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "765a67104e73c7d59e038c0c7cc6d8543c712e89c39cc4541509e4149fcf79c6"
+      "sha256": "9d36db79916a76e760033b07dcea7dead4d57fbd3172705e7f184852858eb236"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -79,7 +79,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 33777,
+      "bytes": 33070,
       "width": 1280,
       "height": 900
     },
@@ -87,7 +87,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 27288,
+      "bytes": 27283,
       "width": 1280,
       "height": 900
     },
@@ -143,7 +143,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 81626,
+      "bytes": 85287,
       "width": 1081,
       "height": 1999
     },
@@ -1827,9 +1827,9 @@
           "account search empty state suggests clearing or changing keywords",
           "account search can be cleared",
           "account search clear notice confirms only search is cleared",
-          "account search clear keeps new account name draft unchanged",
+          "account search clear keeps account list current account inventory and new account name draft unchanged",
           "account search restore notice confirms only search is restored",
-          "account search restore keeps new account name draft unchanged",
+          "account search restore keeps account list current account inventory and new account name draft unchanged",
           "blank account creation keeps create action disabled with a reason label",
           "duplicate account creation shows failure notice and preserves account list",
           "duplicate account creation notice keeps pending name draft and unchanged data",

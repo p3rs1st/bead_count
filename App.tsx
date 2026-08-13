@@ -3180,8 +3180,8 @@ function AppContent() {
   const accountSearchClearAccessibilityHint = hasAccountSearch ? busyClearAccessibilityHint(inputClearAccessibilityHint, '账号搜索输入') : '当前没有可清空的账号搜索输入。';
   const accountSearchRestoreAccessibilityLabel = hasAccountSearch ? isBusy ? '恢复全部账号搜索，处理中' : '恢复全部账号搜索' : '账号已显示全部搜索结果';
   const accountSearchRestoreBaseAccessibilityHint = hasAccountSearch
-    ? `会清空账号搜索，恢复后显示 ${state?.accounts.length ?? 0} 个账号；不会切换账号或修改账号数据。`
-    : `当前已显示全部账号，共 ${state?.accounts.length ?? 0} 个；不会切换账号或修改账号数据。`;
+    ? `会清空账号搜索，恢复后显示 ${state?.accounts.length ?? 0} 个账号；不会切换当前账号或修改账号列表、库存、图纸数据。`
+    : `当前已显示全部账号，共 ${state?.accounts.length ?? 0} 个；不会切换当前账号或修改账号列表、库存、图纸数据。`;
   const accountSearchRestoreAccessibilityHint = hasAccountSearch
     ? busyClearAccessibilityHint(accountSearchRestoreBaseAccessibilityHint, '账号搜索')
     : accountSearchRestoreBaseAccessibilityHint;
@@ -3847,8 +3847,8 @@ function AppContent() {
     notify(
       '账号搜索已清空',
       hasAccountSearch
-        ? `已清空“${accountSearchTerm}”搜索，原先匹配 ${filteredAccounts.length} / ${state?.accounts.length ?? 0} 个账号；已恢复全部 ${state?.accounts.length ?? 0} 个账号；只清空账号搜索，账号数据和新账号名称草稿均未改变。`
-        : `已恢复全部 ${state?.accounts.length ?? 0} 个账号；只清空账号搜索，账号数据和新账号名称草稿均未改变。`,
+        ? `已清空“${accountSearchTerm}”搜索，原先匹配 ${filteredAccounts.length} / ${state?.accounts.length ?? 0} 个账号；已恢复全部 ${state?.accounts.length ?? 0} 个账号；只清空账号搜索，账号列表数据、当前账号库存和新账号名称草稿均未改变。`
+        : `已恢复全部 ${state?.accounts.length ?? 0} 个账号；只清空账号搜索，账号列表数据、当前账号库存和新账号名称草稿均未改变。`,
       'info',
     );
   };
@@ -3860,7 +3860,7 @@ function AppContent() {
     closeColorSuggestionMenu();
     setAccountSearch('');
     setVisibleAccountCount(accountListInitialVisibleCount);
-    notify('账号搜索已恢复', `${accountSearchRestoreSourceText}，已显示全部 ${state?.accounts.length ?? 0} 个账号；只恢复账号搜索视图，账号数据和新账号名称草稿均未改变。`, 'info');
+    notify('账号搜索已恢复', `${accountSearchRestoreSourceText}，已显示全部 ${state?.accounts.length ?? 0} 个账号；只恢复账号搜索视图，账号列表数据、当前账号库存和新账号名称草稿均未改变。`, 'info');
   };
 
   const resetTransientInputs = () => {

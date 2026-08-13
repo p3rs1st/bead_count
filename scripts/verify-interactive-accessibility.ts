@@ -496,7 +496,7 @@ assert(
     "const inventoryListViewResetAccessibilityHint = hasCustomInventoryListView\n    ? busyClearAccessibilityHint(inventoryListViewResetBaseAccessibilityHint, '库存筛选和搜索')\n    : inventoryListViewResetBaseAccessibilityHint;",
     "const patternListViewResetBaseAccessibilityHint = hasCustomPatternListView\n    ? `会清空图纸搜索并切回全部筛选，恢复后显示 ${activeData.patterns.length} 张图纸；不会修改图纸或库存。`\n    : `当前已显示全部图纸，共 ${activeData.patterns.length} 张；不会修改图纸或库存。`;",
     "const patternListViewResetAccessibilityHint = hasCustomPatternListView\n    ? busyClearAccessibilityHint(patternListViewResetBaseAccessibilityHint, '图纸筛选和搜索')\n    : patternListViewResetBaseAccessibilityHint;",
-    "const accountSearchRestoreBaseAccessibilityHint = hasAccountSearch\n    ? `会清空账号搜索，恢复后显示 ${state?.accounts.length ?? 0} 个账号；不会切换账号或修改账号数据。`\n    : `当前已显示全部账号，共 ${state?.accounts.length ?? 0} 个；不会切换账号或修改账号数据。`;",
+    "const accountSearchRestoreBaseAccessibilityHint = hasAccountSearch\n    ? `会清空账号搜索，恢复后显示 ${state?.accounts.length ?? 0} 个账号；不会切换当前账号或修改账号列表、库存、图纸数据。`\n    : `当前已显示全部账号，共 ${state?.accounts.length ?? 0} 个；不会切换当前账号或修改账号列表、库存、图纸数据。`;",
     "const accountSearchRestoreAccessibilityHint = hasAccountSearch\n    ? busyClearAccessibilityHint(accountSearchRestoreBaseAccessibilityHint, '账号搜索')\n    : accountSearchRestoreBaseAccessibilityHint;",
     "accessibilityHint={inventoryListViewResetAccessibilityHint}",
     "accessibilityHint={patternListViewResetAccessibilityHint}",
