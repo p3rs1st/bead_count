@@ -4986,6 +4986,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByText("库存充足", { exact: true })).toBeVisible();
   await expect(page.getByText("库存不足 1 种 · 共缺 4 个 · M C5 / C H07 缺 4", { exact: true })).toBeVisible();
   const patternFilterSummary = page.getByLabel("当前图纸筛选摘要");
+  const patternNameInput = page.getByRole("textbox", { name: "图纸名称" });
   const patternSearchInput = page.getByRole("textbox", { name: "搜索图纸或色号" });
   const clearPatternSearchButton = getPatternSearchClearButton(page);
   const resetPatternListViewButton = getPatternResetButton(page);
@@ -5039,6 +5040,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(batchDeltaInput(page)).toHaveValue("");
   await expect(page.getByLabel("批量预览")).toContainText("将处理 1 种，合计 +4");
   await page.getByText("图纸", { exact: true }).click();
+  await patternNameInput.fill("恢复筛选保留图纸名称草稿");
+  await expect(patternNameInput).toHaveValue("恢复筛选保留图纸名称草稿");
   await expect(patternSearchInput).toHaveValue("不足");
   await expect(currentPatternList.getByText("库存不足图纸", { exact: true })).toBeVisible();
   await expect(currentPatternList.getByText("匹配：图纸名 库存不足图纸", { exact: true })).toBeVisible();
@@ -5069,10 +5072,16 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(patternEmptyRestoreButton).toContainText("恢复全部");
   await patternEmptyRestoreButton.click();
   await expect(operationNotice(page)).toContainText("图纸筛选已恢复");
-  await expect(operationNotice(page)).toContainText("从“可开工”筛选和“h7”搜索恢复到全部，已显示全部 2 张 / 总用量 30 个图纸并清空搜索，图纸和库存未改变。");
+  await expect(operationNotice(page)).toContainText("从“可开工”筛选和“h7”搜索恢复到全部，已显示全部 2 张 / 总用量 30 个图纸并清空搜索；只恢复图纸列表视图，图纸、库存、待导入图纸名称和库存输入草稿均未改变。");
+  await expect(patternNameInput).toHaveValue("恢复筛选保留图纸名称草稿");
   await expect(patternSearchInput).toHaveValue("");
   await expect(patternFilterSummary).toContainText("当前筛选：全部 · 2 张 · 总用量 30 个");
   await expect(resetPatternListViewButton).toContainText("已全部");
+  await page.getByText("库存", { exact: true }).click();
+  await expect(batchCodesInput(page)).toHaveValue("C5 H07 4");
+  await expect(batchDeltaInput(page)).toHaveValue("");
+  await page.getByText("图纸", { exact: true }).click();
+  await expect(patternNameInput).toHaveValue("恢复筛选保留图纸名称草稿");
   await patternSearchInput.fill("h7");
   await page.getByRole("button", { name: "显示可开工图纸" }).click();
   await clearPatternSearchButton.click();
@@ -5696,7 +5705,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern empty states suggest clear or restore next actions",
         "pattern list search can be cleared",
         "pattern search clear notice confirms pattern and inventory are unchanged",
-        "pattern filter and search restore notice confirms pattern and inventory are unchanged",
+        "pattern filter and search restore notice confirms only list view is restored",
+        "pattern filter and search restore keeps pattern and inventory input drafts unchanged",
         "pattern detail rows show current stock and shortage",
         "pattern detail summary shows total usage and stock readiness",
         "pattern detail summary shows inventory total after filling shortage",

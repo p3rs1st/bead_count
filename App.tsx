@@ -2728,7 +2728,7 @@ function AppContent() {
     setPatternFilter('all');
     setPatternSearch('');
     setVisiblePatternCount(patternListInitialVisibleCount);
-    notify('图纸筛选已恢复', `${patternListViewRestoreSourceText}，已显示全部 ${activeData.patterns.length} 张 / 总用量 ${activePatternBeadTotal} 个图纸并清空搜索，图纸和库存未改变。`, 'info');
+    notify('图纸筛选已恢复', `${patternListViewRestoreSourceText}，已显示全部 ${activeData.patterns.length} 张 / 总用量 ${activePatternBeadTotal} 个图纸并清空搜索；只恢复图纸列表视图，图纸、库存、待导入图纸名称和库存输入草稿均未改变。`, 'info');
   };
   const showMoreInventory = () => {
     if (isActionBlockedByBusy()) {

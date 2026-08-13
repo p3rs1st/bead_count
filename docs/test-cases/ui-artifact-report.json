@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-13T12:12:24.358Z",
+  "generatedAt": "2026-08-13T12:45:35.860Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "4bbd70a3e0b642143c919c9c5cba9c81b63a63b2266a1762a6806c84d928bc3e"
+      "sha256": "f15888522bc88c0deb7a7da116b929f5d5c27b6786dedf15fb6940c7b2aa7f8d"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "a43c7246b9170ffec738b280b8d556e6573ef99d7bef7fc81abc99866841d18b"
+      "sha256": "698ffb33830fb634874f67e13aadfc135bd599f31e593d6a2d3c9ed501a2d9a8"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "552762b8459f504c34eccfdbbfe7e628ecff9bcb254bf0acd3fbddaec10a4745"
+      "sha256": "50153206e555cac8d902a08cb4eacbd5a2641c835b0b4b9bc06b0ef2259a3a69"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -63,7 +63,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 37182,
+      "bytes": 37221,
       "width": 1280,
       "height": 900
     },
@@ -79,7 +79,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 33070,
+      "bytes": 33066,
       "width": 1280,
       "height": 900
     },
@@ -143,7 +143,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 81626,
+      "bytes": 85287,
       "width": 1081,
       "height": 1999
     },
@@ -241,7 +241,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 158,
+      "checkedCount": 159,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -391,7 +391,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 158,
+      "checkedCount": 159,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -1989,7 +1989,8 @@
           "pattern empty states suggest clear or restore next actions",
           "pattern list search can be cleared",
           "pattern search clear notice confirms pattern and inventory are unchanged",
-          "pattern filter and search restore notice confirms pattern and inventory are unchanged",
+          "pattern filter and search restore notice confirms only list view is restored",
+          "pattern filter and search restore keeps pattern and inventory input drafts unchanged",
           "pattern detail rows show current stock and shortage",
           "pattern detail summary shows total usage and stock readiness",
           "pattern detail summary shows inventory total after filling shortage",

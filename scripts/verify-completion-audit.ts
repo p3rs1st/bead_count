@@ -4501,7 +4501,8 @@ const expectedFeatureEntryEvidence = [
       "pattern empty states suggest clear or restore next actions",
       "pattern list search can be cleared",
       "pattern search clear notice confirms pattern and inventory are unchanged",
-      "pattern filter and search restore notice confirms pattern and inventory are unchanged",
+      "pattern filter and search restore notice confirms only list view is restored",
+      "pattern filter and search restore keeps pattern and inventory input drafts unchanged",
       "pattern detail rows show current stock and shortage",
       "pattern detail summary shows total usage and stock readiness",
       "pattern detail summary shows inventory total after filling shortage",
@@ -4767,7 +4768,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "inventory-feedback",
-    sourceCheckCount: 248,
+    sourceCheckCount: 250,
     reportEvidenceCount: 2,
     reportCount: 4,
     checkedItemCount: 73,
