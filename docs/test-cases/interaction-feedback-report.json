@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-13T08:56:09.461Z",
+  "generatedAt": "2026-08-13T09:27:20.644Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "6772eaad9ea29cdda68e296f5c0a498c12089f4f4ec939179744b93677b4a313"
+      "sha256": "ab320d1897c0abec262d6e1c17784b80525ae484c79c962938d38b95295b7e63"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "d2872ac2654a6a4dfbc722f1288cfcde473e706c9fbe9dc4876b900057b01069"
+      "sha256": "fbb6a185f37826fc7f94f69a2f4a59f555336bc4c3587b2aac2e5bccdf198635"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,7 +24,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "a6111ccd0bf2ec4d29213d78ff6180a661d9658d9290ad9dad41b5f033fcb548"
+      "sha256": "04ef03576cdc4a1a3e18f952694669240d6713858054d5162c5a81b25cf7f969"
     }
   ],
   "summary": {
@@ -32,7 +32,7 @@
     "longActionEntryPointCount": 24,
     "sourceCheckCount": 1733,
     "reportReferenceCount": 104,
-    "checkedItemCount": 526
+    "checkedItemCount": 527
   },
   "contracts": [
     {
@@ -233,6 +233,7 @@
             "single inventory apply button recovers after save failure",
             "single inventory apply succeeds after save failure retry",
             "single inventory edit inputs can be cleared",
+            "single inventory clear notice keeps query and batch drafts unchanged",
             "single inventory clear closes pending color suggestions",
             "negative inventory edit applies a zero-floor count through UI",
             "batch inventory save failure keeps rows and restores inventory",

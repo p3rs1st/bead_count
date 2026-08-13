@@ -3547,8 +3547,8 @@ function AppContent() {
       return;
     }
     const clearNoticeDetail = singlePreview
-      ? `已清空${singleEditDraftInputText}，已丢弃 ${singlePreview.code} 的有效草稿变化 ${singlePreview.impactText}，原本会使库存总数 ${singlePreview.previousTotal} → ${singlePreview.nextTotal}；库存数量未改变。`
-      : `已清空${singleEditDraftInputText}，原草稿没有可应用的有效颜色或数量；库存数量未改变。`;
+      ? `已清空${singleEditDraftInputText}，已丢弃 ${singlePreview.code} 的有效草稿变化 ${singlePreview.impactText}，原本会使库存总数 ${singlePreview.previousTotal} → ${singlePreview.nextTotal}；只清空单色编辑输入，库存、图纸、查询输入和批量输入均未改变。`
+      : `已清空${singleEditDraftInputText}，原草稿没有可应用的有效颜色或数量；只清空单色编辑输入，库存、图纸、查询输入和批量输入均未改变。`;
     setSingleMard('');
     setSingleCoco('');
     closeColorSuggestionMenu();

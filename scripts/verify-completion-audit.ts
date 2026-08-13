@@ -4189,6 +4189,7 @@ const expectedFeatureEntryEvidence = [
       "single inventory edit inputs can be cleared",
       "blank single inventory edit keeps apply action disabled",
       "single inventory clear notice confirms cleared fields and unchanged inventory",
+      "single inventory clear notice keeps query and batch drafts unchanged",
       "single inventory clear closes pending color suggestions",
       "operation notice can be dismissed after feedback is read",
       "single inventory save failure keeps typed amount and restores inventory",
@@ -4762,7 +4763,7 @@ const expectedInteractionFeedbackContractEvidence = [
     sourceCheckCount: 247,
     reportEvidenceCount: 2,
     reportCount: 4,
-    checkedItemCount: 71,
+    checkedItemCount: 72,
   },
   {
     id: "excel-import-feedback",

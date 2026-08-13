@@ -1677,12 +1677,19 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(singleClearButton).not.toHaveAttribute("aria-disabled", "true");
   await expect(singleClearButton).toHaveAttribute("aria-label", "清空单色编辑");
   await expect(singleClearButton).toContainText("清空");
+  await page.getByPlaceholder("mard").nth(1).fill("C5");
+  await batchCodesInput(page).fill("B2 F08 3");
+  await batchDeltaInput(page).fill("");
   await singleClearButton.click();
   await expect(operationNotice(page)).toContainText("单色编辑已清空");
-  await expect(operationNotice(page)).toContainText("已清空单色颜色和数量草稿，已丢弃 M F2 / C C02 的有效草稿变化 +25 → 25，原本会使库存总数 0 → 25；库存数量未改变。");
+  await expect(operationNotice(page)).toContainText("已清空单色颜色和数量草稿，已丢弃 M F2 / C C02 的有效草稿变化 +25 → 25，原本会使库存总数 0 → 25；只清空单色编辑输入，库存、图纸、查询输入和批量输入均未改变。");
   await expect(singleMardInput).toHaveValue("");
   await expect(singleCocoInput).toHaveValue("");
   await expect(singleDeltaInput).toHaveValue("");
+  await expect(page.getByRole("textbox", { name: "查询 MARD 色号", exact: true })).toHaveValue("C5");
+  await expect(page.getByRole("textbox", { name: "查询 COCO 色号", exact: true })).toHaveValue("H07");
+  await expect(batchCodesInput(page)).toHaveValue("B2 F08 3");
+  await expect(batchDeltaInput(page)).toHaveValue("");
   await expect(page.getByLabel("单色预览")).toHaveCount(0);
   await expect(page.getByText("mard 色号")).toHaveCount(0);
   await expect(singleClearButton).toHaveAttribute("aria-disabled", "true");
@@ -2739,6 +2746,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "single inventory edit inputs can be cleared",
         "blank single inventory edit keeps apply action disabled",
         "single inventory clear notice confirms cleared fields and unchanged inventory",
+        "single inventory clear notice keeps query and batch drafts unchanged",
         "single inventory clear closes pending color suggestions",
         "operation notice can be dismissed after feedback is read",
         "visible completion notice after inventory edit",
