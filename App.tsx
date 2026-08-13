@@ -2718,7 +2718,7 @@ function AppContent() {
     setInventoryFilter('all');
     setInventorySearch('');
     setVisibleInventoryCount(inventoryListInitialVisibleCount);
-    notify('库存筛选已恢复', `${inventoryListViewRestoreSourceText}，已显示全部 ${activeData.inventory.length} 色 / ${totalBeads} 个库存并清空搜索，库存数量未改变。`, 'info');
+    notify('库存筛选已恢复', `${inventoryListViewRestoreSourceText}，已显示全部 ${activeData.inventory.length} 色 / ${totalBeads} 个库存并清空搜索；只恢复库存列表视图，库存数量、单色编辑、批量输入和查询草稿均未改变。`, 'info');
   };
   const resetPatternListView = () => {
     if (isActionBlockedByBusy()) {

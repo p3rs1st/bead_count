@@ -1912,6 +1912,13 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(currentInventoryList.getByText("C5", { exact: true })).toHaveCount(0);
   await inventorySearchInput.fill("ZZ");
   await expect(inventoryFilterSummary).toContainText("当前筛选：低库存 · 搜索：ZZ · 0 色 · 0 个");
+  await page.getByPlaceholder("coco").nth(1).fill("F08");
+  await expect(queryResult).toContainText("B2 / F08");
+  await singleMardInput.fill("F2");
+  await singleCocoInput.fill("C02");
+  await replaceInputValue(singleDeltaInput, "7");
+  await batchCodesInput(page).fill("C5 H07 4");
+  await batchDeltaInput(page).fill("2");
   const inventoryEmptyHint = page.getByLabel("库存空结果提示");
   await expect(inventoryEmptyHint).toContainText("当前账号 默认账号 在“低库存”筛选和“ZZ”搜索下没有库存。");
   await expect(inventoryEmptyHint).toContainText("可清空搜索或恢复全部库存筛选；不会修改库存数量。");
@@ -1920,8 +1927,15 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(inventoryEmptyRestoreButton).toContainText("恢复全部");
   await inventoryEmptyRestoreButton.click();
   await expect(operationNotice(page)).toContainText("库存筛选已恢复");
-  await expect(operationNotice(page)).toContainText("从“低库存”筛选和“ZZ”搜索恢复到全部，已显示全部 3 色 / 45 个库存并清空搜索，库存数量未改变。");
+  await expect(operationNotice(page)).toContainText("从“低库存”筛选和“ZZ”搜索恢复到全部，已显示全部 3 色 / 45 个库存并清空搜索；只恢复库存列表视图，库存数量、单色编辑、批量输入和查询草稿均未改变。");
   await expect(inventorySearchInput).toHaveValue("");
+  await expect(page.getByPlaceholder("coco").nth(1)).toHaveValue("F08");
+  await expect(queryResult).toContainText("B2 / F08");
+  await expect(singleMardInput).toHaveValue("F2");
+  await expect(singleCocoInput).toHaveValue("C02");
+  await expect(singleDeltaInput).toHaveValue("7");
+  await expect(batchCodesInput(page)).toHaveValue("C5 H07 4");
+  await expect(batchDeltaInput(page)).toHaveValue("2");
   await expect(inventoryFilterSummary).toContainText("当前筛选：全部 · 3 色 · 45 个");
   await expect(resetInventoryListViewButton).toHaveAttribute("aria-label", "库存已显示全部筛选和搜索");
   await expect(resetInventoryListViewButton).toContainText("已全部");
@@ -2825,7 +2839,8 @@ test("single and batch inventory edits plus account creation work from UI contro
         "inventory empty states suggest clear or restore next actions",
         "inventory list search can be cleared",
         "inventory search clear notice confirms inventory is unchanged",
-        "inventory filter and search restore notice confirms inventory is unchanged",
+        "inventory filter and search restore notice confirms only list view is restored",
+        "inventory filter and search restore keeps inventory input drafts unchanged",
         "batch palette shortcut fills all MARD/COCO rows",
         "batch palette shortcut start notice explains batch draft generation and unchanged data",
         "batch palette shortcut clears stale shared amount",

@@ -4246,7 +4246,8 @@ const expectedFeatureEntryEvidence = [
       "inventory empty states suggest clear or restore next actions",
       "inventory list search can be cleared",
       "inventory search clear notice confirms inventory is unchanged",
-      "inventory filter and search restore notice confirms inventory is unchanged",
+      "inventory filter and search restore notice confirms only list view is restored",
+      "inventory filter and search restore keeps inventory input drafts unchanged",
       "batch palette shortcut start notice explains batch draft generation and unchanged data",
       "batch palette shortcut clears stale shared amount",
       "batch palette shortcut closes pending color suggestions",
@@ -4766,7 +4767,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "inventory-feedback",
-    sourceCheckCount: 247,
+    sourceCheckCount: 248,
     reportEvidenceCount: 2,
     reportCount: 4,
     checkedItemCount: 73,
