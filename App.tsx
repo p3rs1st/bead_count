@@ -4942,7 +4942,7 @@ function AppContent() {
     }
     setEditingAccountId(accountId);
     setEditingAccountName(name);
-    notify('账号重命名待保存', `${name} 已进入重命名编辑，保存前账号数据未改变。`, 'info');
+    notify('账号重命名待保存', `${name} 已进入重命名编辑；保存前不会修改账号名称、库存、图纸、当前账号或账号搜索结果。`, 'info');
   };
 
   const cancelRenameAccount = () => {
@@ -4959,8 +4959,8 @@ function AppContent() {
       notify(
         '账号重命名已取消',
         discardedRenameName
-          ? `${accountName} 已保留，已丢弃“${discardedRenameName}”重命名草稿；账号数据未改变。`
-          : `${accountName} 已保留，账号数据未改变。`,
+          ? `${accountName} 已保留，已丢弃“${discardedRenameName}”重命名草稿；只放弃本次重命名草稿，账号名称、库存、图纸、当前账号和账号搜索结果均未改变。`
+          : `${accountName} 已保留，已关闭重命名编辑；账号名称、库存、图纸、当前账号和账号搜索结果均未改变。`,
         'info',
       );
     }
@@ -5005,13 +5005,13 @@ function AppContent() {
     if (account.name.trim() === nextName) {
       setEditingAccountId(null);
       setEditingAccountName('');
-      notify('账号名称未改变', `${account.name} 已保持原名称，账号数据未改变。`, 'info');
+      notify('账号名称未改变', `${account.name} 输入名称与当前名称一致，已关闭重命名编辑；账号名称、库存、图纸、当前账号和账号搜索结果均未改变。`, 'info');
       return;
     }
     await runBusy('保存账号', async () => {
       await setBusyStage('检查账号');
       if (await accountNameExistsResponsive(stateRef.current?.accounts ?? [], nextName, accountId)) {
-        notify('无法重命名', `已存在名为“${nextName}”的账号；已保留当前重命名草稿，${account.name} 账号名称和账号数据未改变。`, 'error');
+        notify('无法重命名', `已存在名为“${nextName}”的账号；已保留当前重命名草稿，${account.name} 原账号名称、库存、图纸、当前账号和账号搜索结果均未改变。`, 'error');
         return;
       }
       await setBusyStage('保存账号');
@@ -7040,7 +7040,7 @@ function AppContent() {
               const renameInputAccessibilityHint = '输入内容只会作为待保存账号名称，点击保存后才会修改账号名称。';
               const renameCancelActionText = '取消';
               const renameCancelAccessibilityLabel = isBusy ? '取消重命名账号，处理中' : '取消重命名账号';
-              const renameCancelAccessibilityHint = busyDismissAccessibilityHint('只会退出重命名编辑，不会保存账号名称。');
+              const renameCancelAccessibilityHint = busyDismissAccessibilityHint('只会退出重命名编辑；不会保存账号名称、切换账号或修改库存、图纸、账号数据。');
               const renameSaveBusyActionText = busy === '检查账号' ? '检查中' : '保存中';
               const renameSaveActionText = isBusy ? renameSaveBusyActionText : hasEditingAccountNameInput ? '保存' : '待名称';
               const renameSaveAccessibilityLabel = isBusy
@@ -7050,7 +7050,7 @@ function AppContent() {
                   : '保存重命名账号，待名称';
               const renameSaveAccessibilityHint = hasEditingAccountNameInput
                 ? busyConfirmActionAccessibilityHint(
-                  appendCompletionFeedbackHint('只会保存当前账号名称，库存数量和图纸不会被修改。'),
+                  appendCompletionFeedbackHint('只会保存这个账号名称；不会切换账号，除账号名称外不会修改库存、图纸或账号数据。'),
                   '重复保存账号名称',
                 )
                 : '输入新的账号名称后才能保存。';

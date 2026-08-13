@@ -3154,17 +3154,17 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
 
   await page.getByLabel("临时账号 重命名").click();
   await expect(operationNotice(page)).toContainText("账号重命名待保存");
-  await expect(operationNotice(page)).toContainText("临时账号 已进入重命名编辑，保存前账号数据未改变。");
+  await expect(operationNotice(page)).toContainText("临时账号 已进入重命名编辑；保存前不会修改账号名称、库存、图纸、当前账号或账号搜索结果。");
   await page.getByRole("textbox", { name: "重命名账号名称", exact: true }).fill("主账号");
   await saveRenameAccountButton.click();
   await expect(operationNotice(page)).toContainText("无法重命名");
-  await expect(operationNotice(page)).toContainText("已存在名为“主账号”的账号；已保留当前重命名草稿，临时账号 账号名称和账号数据未改变。");
+  await expect(operationNotice(page)).toContainText("已存在名为“主账号”的账号；已保留当前重命名草稿，临时账号 原账号名称、库存、图纸、当前账号和账号搜索结果均未改变。");
   await expect(page.getByRole("textbox", { name: "重命名账号名称", exact: true })).toHaveValue("主账号");
   await page.getByRole("textbox", { name: "重命名账号名称", exact: true }).fill("临时备用");
   await expect(operationNotice(page)).toHaveCount(0);
   await page.getByRole("button", { name: "取消重命名账号" }).click();
   await expect(operationNotice(page)).toContainText("账号重命名已取消");
-  await expect(operationNotice(page)).toContainText("临时账号 已保留，已丢弃“临时备用”重命名草稿；账号数据未改变。");
+  await expect(operationNotice(page)).toContainText("临时账号 已保留，已丢弃“临时备用”重命名草稿；只放弃本次重命名草稿，账号名称、库存、图纸、当前账号和账号搜索结果均未改变。");
   await expect(page.getByRole("textbox", { name: "重命名账号名称", exact: true })).toHaveCount(0);
   await expect(page.getByLabel("临时账号 切换账号")).toBeVisible();
   await expect(page.getByLabel("主账号 切换账号")).toHaveCount(0);
@@ -3179,7 +3179,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await page.getByRole("textbox", { name: "重命名账号名称", exact: true }).fill(" 临时账号 ");
   await saveRenameAccountButton.click();
   await expect(operationNotice(page)).toContainText("账号名称未改变");
-  await expect(operationNotice(page)).toContainText("临时账号 已保持原名称，账号数据未改变。");
+  await expect(operationNotice(page)).toContainText("临时账号 输入名称与当前名称一致，已关闭重命名编辑；账号名称、库存、图纸、当前账号和账号搜索结果均未改变。");
   await expect(page.getByLabel("正在处理：保存账号")).toHaveCount(0);
   await expect(page.getByRole("textbox", { name: "重命名账号名称", exact: true })).toHaveCount(0);
   await expect(page.getByLabel("临时账号 切换账号")).toBeVisible();
