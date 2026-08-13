@@ -240,11 +240,16 @@ assertIncludes(appSource, "const preview = buildBatchPreview(batchCodes, trimmed
 assertIncludes(appSource, "const batchParseSummaryText = trimmedBatchDelta", "precomputed batch input");
 assertIncludes(appSource, "共享数量 ${trimmedBatchDelta} 需为非 0 整数", "precomputed batch input");
 assertIncludes(appSource, "共享数量 ${trimmedBatchDelta} 会应用到每一行", "precomputed batch input");
+assertIncludes(appSource, "解析方式：使用每行数量；未填写、非整数或 0 数量的行会被忽略。", "precomputed batch input");
+assertIncludes(appSource, "const describeBatchIgnoredReason = (invalidSharedAmount: boolean) =>", "batch ignored reason feedback");
+assertIncludes(appSource, "色号需匹配色卡，数量需为非 0 整数", "batch ignored reason feedback");
+assertIncludes(appSource, "共享数量无效，预览行暂不应用", "batch ignored reason feedback");
 assertIncludes(appSource, "const hasBatchInput = Boolean(trimmedBatchCodes || trimmedBatchDelta);", "precomputed batch input");
 assertIncludes(appSource, "{hasBatchInput ? (", "precomputed batch input");
 assertExcludes(appSource, "const batchParseSummaryText = batchDelta.trim()", "repeated batch input trim");
 assertExcludes(appSource, "共享数量 ${batchDelta.trim()} 需为非 0 整数", "repeated batch input trim");
 assertExcludes(appSource, "共享数量 ${batchDelta.trim()} 会应用到每一行", "repeated batch input trim");
+assertExcludes(appSource, "解析方式：使用每行数量；未填写数量的行会被忽略。", "batch ignored reason feedback must name invalid row quantities");
 assertExcludes(appSource, "const hasBatchInput = Boolean(batchCodes.trim() || batchDelta.trim());", "repeated batch input trim");
 assertExcludes(appSource, "{batchCodes.trim() || batchDelta.trim() ? (", "repeated batch input trim");
 assertIncludes(appSource, "const isSingleEditActionDisabled = !hasSingleEditInput || isBusy;", "precomputed inventory disabled states");

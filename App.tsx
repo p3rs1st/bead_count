@@ -1125,6 +1125,10 @@ const describeQueryDraftInput = (hasMard: boolean, hasCoco: boolean) => {
   }
   return '查询颜色草稿';
 };
+const describeBatchIgnoredReason = (invalidSharedAmount: boolean) =>
+  invalidSharedAmount
+    ? '共享数量无效，预览行暂不应用'
+    : '色号需匹配色卡，数量需为非 0 整数';
 const buildBatchPreview = (codes: string, sharedAmountText: string): BatchPreview => {
   const sharedAmountValue = sharedAmountText.trim();
   const sharedAmount = sharedAmountValue ? Number(sharedAmountValue) : null;
@@ -3603,7 +3607,7 @@ function AppContent() {
       ? preview.invalidSharedAmount
         ? `解析方式：共享数量 ${trimmedBatchDelta} 需为非 0 整数。`
         : `解析方式：共享数量 ${trimmedBatchDelta} 会应用到每一行；行内数量会被忽略。`
-      : '解析方式：使用每行数量；未填写数量的行会被忽略。';
+      : '解析方式：使用每行数量；未填写、非整数或 0 数量的行会被忽略。';
     return {
       ...preview,
       impactPreviewRows,
@@ -3676,6 +3680,7 @@ function AppContent() {
   const batchPreviewTotalEffectText = batchPreview.hasMoreLines ? '预览内会使' : '原本会使';
   const batchHiddenReplacementText = batchPreview.hasMoreLines ? '后续行未预览但已一并替换。' : '';
   const batchHiddenResetText = batchPreview.hasMoreLines ? '后续行未预览但已一并清空。' : '';
+  const batchIgnoredReasonText = describeBatchIgnoredReason(batchPreview.invalidSharedAmount);
   const batchReplacementNoticeText = hasBatchInput
     ? batchPreview.count
       ? `已替换原有${batchDraftInputText}：${batchPreviewScopeText}${batchPreview.count} 种有效草稿，${batchPreviewTotalEffectText}库存总数 ${batchPreview.previousTotal} → ${batchPreview.nextTotal}（${formatSignedCount(batchPreview.actualTotalDelta)}）。${batchHiddenReplacementText}`
@@ -3746,8 +3751,9 @@ function AppContent() {
         });
         const preview = await buildBatchPreviewResponsive(batchCodes, batchDelta);
         const invalidSharedAmountDetail = preview.invalidSharedAmount ? '共享数量需填写非 0 整数。' : '';
+        const ignoredReasonDetail = describeBatchIgnoredReason(preview.invalidSharedAmount);
         const ignoredDetail = preview.ignored
-          ? `已忽略 ${preview.ignored} 行${preview.firstIgnoredLine ? `，首行：${preview.firstIgnoredLine}` : ''}。`
+          ? `已忽略 ${preview.ignored} 行（${ignoredReasonDetail}）${preview.firstIgnoredLine ? `，首行：${preview.firstIgnoredLine}` : ''}。`
           : '';
         await setBusyStage('应用批量库存');
         if (!preview.deltas.length) {
@@ -5526,7 +5532,7 @@ function AppContent() {
               adjustsFontSizeToFit
               minimumFontScale={0.75}
             >
-              每行填写 MARD、COCO 和数量，也可只填一个色号；共享数量留空时使用每行数量，填写后会套用到每行并忽略行内数量。
+              每行填写 MARD、COCO 和非 0 整数数量，也可只填一个色号；共享数量留空时使用每行数量，填写后会套用到每行并忽略行内数量。
             </Text>
             <TextInput
               style={[styles.textarea, isBusy && styles.disabledInput]}
@@ -5564,7 +5570,7 @@ function AppContent() {
                 </Text>
                 {batchPreview.ignored ? (
                   <Text style={styles.itemMeta} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
-                    已忽略 {batchPreview.ignored} 行{batchPreview.firstIgnoredLine ? ` · ${batchPreview.firstIgnoredLine}` : ''}
+                    已忽略 {batchPreview.ignored} 行（{batchIgnoredReasonText}）{batchPreview.firstIgnoredLine ? ` · ${batchPreview.firstIgnoredLine}` : ''}
                   </Text>
                 ) : null}
                 {batchPreview.hasMoreLines ? (

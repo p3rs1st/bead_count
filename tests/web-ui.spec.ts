@@ -1638,7 +1638,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   const singleClearButton = getSingleClearButton(page);
   const batchResetButton = getBatchResetButton(page);
   const batchFormatHint = page.getByLabel("批量增删格式说明");
-  await expect(batchFormatHint).toContainText("每行填写 MARD、COCO 和数量");
+  await expect(batchFormatHint).toContainText("每行填写 MARD、COCO 和非 0 整数数量");
   await expect(batchFormatHint).toContainText("共享数量留空时使用每行数量");
   await expect(batchFormatHint).toContainText("填写后会套用到每行并忽略行内数量");
   await expect(singleClearButton).toHaveAttribute("aria-disabled", "true");
@@ -2128,17 +2128,17 @@ test("single and batch inventory edits plus account creation work from UI contro
 
   await batchCodesInput(page).fill("F2 C02 0\n无效行");
   await expect(page.getByLabel("批量预览")).toContainText("没有可处理的有效颜色或数量");
-  await expect(page.getByLabel("批量预览")).toContainText("解析方式：使用每行数量；未填写数量的行会被忽略。");
-  await expect(page.getByLabel("批量预览")).toContainText("已忽略 2 行 · F2 C02 0");
+  await expect(page.getByLabel("批量预览")).toContainText("解析方式：使用每行数量；未填写、非整数或 0 数量的行会被忽略。");
+  await expect(page.getByLabel("批量预览")).toContainText("已忽略 2 行（色号需匹配色卡，数量需为非 0 整数） · F2 C02 0");
   await expect(page.getByLabel("批量库存影响明细")).toHaveCount(0);
   await page.getByLabel("应用批量库存").click();
   await expect(operationNotice(page)).toContainText("没有可导入的记录");
-  await expect(operationNotice(page)).toContainText("已忽略 2 行，首行：F2 C02 0。");
+  await expect(operationNotice(page)).toContainText("已忽略 2 行（色号需匹配色卡，数量需为非 0 整数），首行：F2 C02 0。");
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
 
   await batchCodesInput(page).fill("F2 C02");
   await expect(page.getByLabel("批量预览")).toContainText("没有可处理的有效颜色或数量");
-  await expect(page.getByLabel("批量预览")).toContainText("已忽略 1 行 · F2 C02");
+  await expect(page.getByLabel("批量预览")).toContainText("已忽略 1 行（色号需匹配色卡，数量需为非 0 整数） · F2 C02");
 
   const validRowAfterPreviewWindow = [
     ...Array.from({ length: 300 }, () => "F2 C02 0"),
@@ -2147,12 +2147,12 @@ test("single and batch inventory edits plus account creation work from UI contro
   await batchCodesInput(page).fill(validRowAfterPreviewWindow);
   await batchDeltaInput(page).fill("");
   await expect(page.getByLabel("批量预览")).toContainText("当前预览窗口没有有效记录");
-  await expect(page.getByLabel("批量预览")).toContainText("已忽略 300 行 · F2 C02 0");
+  await expect(page.getByLabel("批量预览")).toContainText("已忽略 300 行（色号需匹配色卡，数量需为非 0 整数） · F2 C02 0");
   await expect(page.getByLabel("批量预览")).toContainText("预览仅统计前 300 行，后续行会在应用时完整解析。");
   await expect(page.getByLabel("应用批量库存")).toContainText("完整解析并应用");
   await page.getByLabel("应用批量库存").click();
   await expect(operationNotice(page)).toContainText("批量库存已更新");
-  await expect(operationNotice(page)).toContainText("已处理 1 种拼豆，库存总数 45 → 47（+2）。已忽略 300 行，首行：F2 C02 0。");
+  await expect(operationNotice(page)).toContainText("已处理 1 种拼豆，库存总数 45 → 47（+2）。已忽略 300 行（色号需匹配色卡，数量需为非 0 整数），首行：F2 C02 0。");
   await expect(page.getByText("默认账号 · 3 色 · 47 个")).toBeVisible();
   await expect(batchCodesInput(page)).toHaveValue("");
   await expect(batchDeltaInput(page)).toHaveValue("");
@@ -2274,7 +2274,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await batchDeltaInput(page).fill("abc");
   await expect(page.getByLabel("应用批量库存")).not.toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("批量预览")).toContainText("共享数量需填写非 0 整数");
-  await expect(page.getByLabel("批量预览")).toContainText("已忽略 1 行 · bad line");
+  await expect(page.getByLabel("批量预览")).toContainText("已忽略 1 行（共享数量无效，预览行暂不应用） · bad line");
   await page.getByLabel("应用批量库存").click();
   await expect(operationNotice(page)).toContainText("没有可导入的记录");
   await expect(operationNotice(page)).toContainText("请填写 MARD 或 COCO，并填写非 0 整数数量。");
@@ -2308,10 +2308,10 @@ test("single and batch inventory edits plus account creation work from UI contro
   await batchCodesInput(page).fill("F2 C02 0.5\nB2 F08 0");
   await batchDeltaInput(page).fill("");
   await expect(page.getByLabel("批量预览")).toContainText("没有可处理的有效颜色或数量");
-  await expect(page.getByLabel("批量预览")).toContainText("已忽略 2 行 · F2 C02 0.5");
+  await expect(page.getByLabel("批量预览")).toContainText("已忽略 2 行（色号需匹配色卡，数量需为非 0 整数） · F2 C02 0.5");
   await page.getByLabel("应用批量库存").click();
   await expect(operationNotice(page)).toContainText("没有可导入的记录");
-  await expect(operationNotice(page)).toContainText("已忽略 2 行，首行：F2 C02 0.5。");
+  await expect(operationNotice(page)).toContainText("已忽略 2 行（色号需匹配色卡，数量需为非 0 整数），首行：F2 C02 0.5。");
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
   await batchCodesInput(page).fill("C5 H07 3");
 
