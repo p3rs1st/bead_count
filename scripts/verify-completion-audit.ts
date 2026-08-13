@@ -10767,7 +10767,7 @@ assert.deepEqual(
   {
     inventoryEditInputLabels: ["单色 MARD 色号", "单色 COCO 色号"],
     queryInputLabels: ["查询 MARD 色号", "查询 COCO 色号"],
-    queryHint: "输入内容只会查询当前库存和图纸需求，不会修改库存数量。",
+    queryHint: "输入内容只会查询当前库存和未扣减图纸需求，并自动补齐配对色号；不会修改库存数量、单色编辑或批量输入。",
   },
   "TextInput disabled-state consistency report must pin ColorCodeInput hint semantics",
 );

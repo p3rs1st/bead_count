@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-13T22:49:23.660Z",
+  "generatedAt": "2026-08-13T23:06:04.499Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-text-input-disabled-consistency.ts",
-      "sha256": "7cd1e38f38d3e1cb5062912a5899327d40d60301b91d57267ca1f7ed1ceee340"
+      "sha256": "0bd4aeb02327b4254c17eb102eac1860d4956571dd73068a880eba30ed4cfb28"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "e8dd8d66501a658ba724f0e62e64f48afcaa39f5bd1105bbe2b4c52239120527"
+      "sha256": "8b54eaf325691e0cdca44fff8d3e036c6300f3ea1747d0070d4fb6d7dac8569e"
     }
   ],
   "checkedInputCount": 12,
@@ -242,7 +242,7 @@
       "查询 MARD 色号",
       "查询 COCO 色号"
     ],
-    "queryHint": "输入内容只会查询当前库存和图纸需求，不会修改库存数量。"
+    "queryHint": "输入内容只会查询当前库存和未扣减图纸需求，并自动补齐配对色号；不会修改库存数量、单色编辑或批量输入。"
   },
   "busyInputAccessibilityHints": {
     "helper": "当前正在处理操作，完成前不能编辑此输入内容。",

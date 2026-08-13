@@ -1852,7 +1852,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByText("请选择或输入 MARD/COCO 色号")).toBeVisible();
   const queryResult = page.getByLabel("查询颜色结果");
   await expect(queryResult).toContainText("请选择或输入 MARD/COCO 色号");
-  await expect(page.getByText("可输入 MARD 或 COCO 查询当前库存和未扣减图纸需求，配对色号会自动补齐；查询本身不会修改库存。")).toBeVisible();
+  await expect(page.getByText("可输入 MARD 或 COCO 查询当前库存和未扣减图纸需求，配对色号会自动补齐；查询本身不会修改库存数量、单色编辑或批量输入。")).toBeVisible();
   await expect(page.getByLabel("查询颜色操作提示")).toContainText("输入 MARD 或 COCO 后，可查看库存、补货和图纸缺口。");
   await page.getByPlaceholder("coco").nth(1).fill("F08");
   await expect(queryResult).toContainText("B2 / F08");

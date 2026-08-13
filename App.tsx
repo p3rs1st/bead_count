@@ -2183,7 +2183,7 @@ function AppContent() {
   const unavailableBatchInputAccessibilityHint = '当前没有可填入批量输入的数量，不会修改库存或图纸。';
   const inputClearAccessibilityHint = '只会清空当前输入内容，不会修改库存、图纸或账号数据。';
   const inventoryEditInputAccessibilityHint = '输入内容只会更新预览，不会立即修改库存；检查后点应用保存。';
-  const colorQueryInputAccessibilityHint = '输入内容只会查询当前库存和图纸需求，不会修改库存数量。';
+  const colorQueryInputAccessibilityHint = '输入内容只会查询当前库存和未扣减图纸需求，并自动补齐配对色号；不会修改库存数量、单色编辑或批量输入。';
   const busyListRangeAccessibilityHint = (hint: string, target: string) => isBusy ? `${hint}当前正在处理操作，完成前不能调整${target}显示范围。` : hint;
   const busyInputAccessibilityHint = (hint: string) => isBusy ? `${hint}当前正在处理操作，完成前不能编辑此输入内容。` : hint;
   const busyBatchFillAccessibilityHint = (hint: string) => isBusy ? `${hint}当前正在处理操作，完成前不能填入或修改批量输入。` : hint;
@@ -3658,7 +3658,7 @@ function AppContent() {
   const queryPatternDemandFillAccessibilityHint = queryColor && queryPatternDemand?.combinedMissing
     ? `会把 ${displayCode(queryColor.mard, queryColor.coco)} 当前未扣减图纸缺口 ${queryPatternDemand.combinedMissing} 个填入批量输入，仅更新批量输入，库存数量未改变；批量应用后当前账号库存 ${totalBeads + queryPatternDemand.combinedMissing} 个。`
     : unavailableBatchInputAccessibilityHint;
-  const colorQueryScopeHintText = '可输入 MARD 或 COCO 查询当前库存和未扣减图纸需求，配对色号会自动补齐；查询本身不会修改库存。';
+  const colorQueryScopeHintText = '可输入 MARD 或 COCO 查询当前库存和未扣减图纸需求，配对色号会自动补齐；查询本身不会修改库存数量、单色编辑或批量输入。';
   const queryActionHintText = !queryColor
     ? hasQueryInput
       ? '未匹配到色号，编辑和补货需先选择有效 MARD/COCO。'
@@ -3673,11 +3673,11 @@ function AppContent() {
       queryResultStatus,
       queryPatternDemand?.demandSummaryText,
       queryPatternDemand?.demandStatusText,
-      '查询结果只读，不会立即修改库存、图纸或账号数据。',
+      '查询结果只读，不会立即修改库存、图纸、账号数据、单色编辑或批量输入。',
     ].filter(Boolean).join('，')
     : hasQueryInput
-      ? `${queryInputSummary || '当前输入未匹配色号'}，无法判断库存或图纸需求；不会修改库存、图纸或账号数据。`
-      : '输入 MARD 或 COCO 后会显示当前库存和图纸需求；查询本身不会修改库存、图纸或账号数据。';
+      ? `${queryInputSummary || '当前输入未匹配色号'}，无法判断库存或图纸需求；不会修改库存、图纸、账号数据、单色编辑或批量输入。`
+      : '输入 MARD 或 COCO 后会显示当前库存和图纸需求；查询本身不会修改库存、图纸、账号数据、单色编辑或批量输入。';
   const queryClearActionText = hasQueryInput ? '清空' : '无内容';
   const queryClearAccessibilityLabel = hasQueryInput ? isBusy ? '清空查询颜色，处理中' : '清空查询颜色' : '查询颜色暂无内容可清空';
   const queryClearAccessibilityHint = hasQueryInput ? busyClearAccessibilityHint(inputClearAccessibilityHint, '查询输入') : '当前没有可清空的查询输入。';
