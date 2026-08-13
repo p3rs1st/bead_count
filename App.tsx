@@ -1113,6 +1113,20 @@ const describeSingleEditDraftInput = (hasColor: boolean, hasAmount: boolean) => 
   }
   return '单色编辑草稿';
 };
+const describeSingleEditInvalidReason = (mard: string, coco: string, amountText: string) => {
+  const hasColorInput = Boolean(mard || coco);
+  const matchedColor = findPaletteColorByMard(mard) ?? findPaletteColorByCoco(coco);
+  if (!hasColorInput) {
+    return '请先填写或选择有效的 MARD/COCO 色号。';
+  }
+  if (!matchedColor) {
+    return '当前色号未匹配色卡，请选择有效的 MARD 或 COCO。';
+  }
+  if (!amountText) {
+    return '请填写非 0 整数数量。';
+  }
+  return '数量需为非 0 整数，不能是小数、0 或文本。';
+};
 const describeQueryDraftInput = (hasMard: boolean, hasCoco: boolean) => {
   if (hasMard && hasCoco) {
     return '查询 MARD/COCO 草稿';
@@ -3514,13 +3528,9 @@ function AppContent() {
     if (isActionBlockedByBusy()) {
       return;
     }
-    if (!trimmedSingleDelta) {
-      notify('无法操作', '请填写 mard 或 coco，并填写非 0 整数数量。', 'error');
-      return;
-    }
     const delta = buildBeadDelta(trimmedSingleMard, trimmedSingleCoco, trimmedSingleDelta);
     if (!delta) {
-      notify('无法操作', '请填写 mard 或 coco，并填写非 0 整数数量。', 'error');
+      notify('无法操作', describeSingleEditInvalidReason(trimmedSingleMard, trimmedSingleCoco, trimmedSingleDelta), 'error');
       return;
     }
     const saved = await runBusy('保存库存', async () => {

@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-13T02:35:56.961Z",
+  "generatedAt": "2026-08-13T03:16:57.182Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "1547a97255146000142f26e486760b8e0d94ad6f499ea9d6825f4948af80c1b3"
+      "sha256": "e02450b4a093e78bceb2783b4d37876ef65d7b65458a51a6fe1173249d524e87"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "74469e46a1fa6d71e1d3fc72112b5bc86b4ade94aa0cf689d34c230fa9e2517b"
+      "sha256": "ea2dc9002d82383908de4dc4a77ab1d8084304e2e01be258df83d6115b44bf1e"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,15 +24,15 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "3e63de262a97bce9360129217d8930bd4eb7def9ad462034c5bfd4a4e2bc219f"
+      "sha256": "94a633343a9def944a03627f028131b41be89b10859b47f72d3ff71a717761ec"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1715,
+    "sourceCheckCount": 1721,
     "reportReferenceCount": 104,
-    "checkedItemCount": 514
+    "checkedItemCount": 515
   },
   "contracts": [
     {
@@ -219,7 +219,7 @@
     {
       "id": "inventory-feedback",
       "requirement": "Single and batch inventory edits validate input, run under busy state, disable controls, and show success or error notices without mutating active account data on failed saves.",
-      "sourceCheckCount": 234,
+      "sourceCheckCount": 240,
       "reportEvidence": [
         {
           "reports": [
@@ -258,6 +258,7 @@
             "invalid single inventory edit shows failure notice and preserves inventory",
             "correcting single inventory input clears the stale validation notice",
             "fractional single inventory amount is rejected without changing inventory",
+            "single inventory unmatched color is rejected without changing inventory",
             "fractional and zero batch row amounts are ignored without changing inventory",
             "invalid shared batch quantity shows a specific preview and notice",
             "fractional and zero shared batch quantities preserve inventory",

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-13T02:52:00.687Z",
+  "generatedAt": "2026-08-13T03:16:57.101Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "4382f557918d3df9faabcc0898f7c6aad7894adc80e3f04d66174b0e9b7c42f6"
+      "sha256": "dadf7940af57e743fe92ac86694ab3441ed913d3d80e450b0cfa147e2e77cc24"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "74469e46a1fa6d71e1d3fc72112b5bc86b4ade94aa0cf689d34c230fa9e2517b"
+      "sha256": "ea2dc9002d82383908de4dc4a77ab1d8084304e2e01be258df83d6115b44bf1e"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "3e63de262a97bce9360129217d8930bd4eb7def9ad462034c5bfd4a4e2bc219f"
+      "sha256": "94a633343a9def944a03627f028131b41be89b10859b47f72d3ff71a717761ec"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -63,7 +63,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 36817,
+      "bytes": 37182,
       "width": 1280,
       "height": 900
     },
@@ -159,7 +159,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions.png",
       "project": "mobile",
       "view": "pattern-actions",
-      "bytes": 73441,
+      "bytes": 71548,
       "width": 1081,
       "height": 1999
     },
@@ -183,7 +183,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 449261,
+      "bytes": 448025,
       "width": 1081,
       "height": 1999
     },
@@ -211,7 +211,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 161,
+      "checkedCount": 163,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -361,7 +361,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 161,
+      "checkedCount": 163,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -624,6 +624,16 @@
         ],
         "reportCount": 2,
         "checkedItem": "fractional single inventory amount is rejected without changing inventory"
+      },
+      {
+        "id": "unmatched-single-inventory-edit",
+        "action": "unmatched single inventory edit",
+        "reports": [
+          "desktop-direct-actions-report.json",
+          "mobile-direct-actions-report.json"
+        ],
+        "reportCount": 2,
+        "checkedItem": "single inventory unmatched color is rejected without changing inventory"
       },
       {
         "id": "fractional-batch-inventory-edit",
@@ -1162,7 +1172,7 @@
         ],
         "disabledControl": "批量应用",
         "completionFeedback": "库存已更新",
-        "sourceCheckCount": 245
+        "sourceCheckCount": 249
       },
       {
         "id": "backup-export",
