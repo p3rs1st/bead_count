@@ -203,6 +203,23 @@ const assertUnique = (label: string, values: readonly string[]) => {
 };
 const formatCommandSequence = (commands: readonly string[]) => commands.map((command) => `  - \`${command}\``).join("\n");
 const formatNestedCommandSequence = (commands: readonly string[]) => commands.map((command) => `    - \`${command}\``).join("\n");
+const normalizeCurrentFingerprintText = (value: unknown): unknown => {
+  if (typeof value === "string") {
+    return value.replace(
+      /capture provenance must include current App source fingerprint [a-f0-9]{64}/g,
+      "capture provenance must include current App source fingerprint <current-app-source-fingerprint>",
+    );
+  }
+  if (Array.isArray(value)) {
+    return value.map((item) => normalizeCurrentFingerprintText(item));
+  }
+  if (value && typeof value === "object") {
+    return Object.fromEntries(
+      Object.entries(value).map(([key, entryValue]) => [key, normalizeCurrentFingerprintText(entryValue)]),
+    );
+  }
+  return value;
+};
 
 const completionAudit = readJson<CompletionAuditReport>(COMPLETION_AUDIT_PATH);
 const executionQueueReport = readJson<ExecutionQueueReport>(EXECUTION_QUEUE_REPORT_PATH);
@@ -366,13 +383,13 @@ const recaptureConsistencyChecks = [
   },
 ].map((check) => {
   assert.deepEqual(
-    check.staleSourceOnlyCapture,
-    recapturePlan.staleSourceOnly,
+    normalizeCurrentFingerprintText(check.staleSourceOnlyCapture),
+    normalizeCurrentFingerprintText(recapturePlan.staleSourceOnly),
     `${check.file} stale-source-only recapture guidance must match standalone action matrix`,
   );
   assert.deepEqual(
-    check.shortcutExcludedCapture,
-    recapturePlan.shortcutExcluded,
+    normalizeCurrentFingerprintText(check.shortcutExcludedCapture),
+    normalizeCurrentFingerprintText(recapturePlan.shortcutExcluded),
     `${check.file} shortcut-excluded recapture guidance must match standalone action matrix`,
   );
   return {

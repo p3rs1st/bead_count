@@ -369,12 +369,14 @@ assertExcludes(appSource, "const lines = codes.split(/\\n+/).map((line) => line.
 assertIncludes(appSource, "const impactPreviewRows: BatchPreviewImpactRow[] = [];", "batch preview impact window");
 assertIncludes(appSource, "const insertIndex = impactPreviewRows.findIndex((item) => compareInventoryByMard(row, item) < 0);", "batch preview impact window");
 assertIncludes(appSource, "if (impactPreviewRows.length > batchImpactPreviewLimit)", "batch preview impact window");
-assertIncludes(appSource, "hiddenImpactCount: Math.max(0, count - impactPreviewRows.length),", "batch preview impact window");
+assertIncludes(appSource, "hiddenImpactCount,", "batch preview impact window");
 assertIncludes(appSource, "type BatchPreviewImpactDisplayRow = BatchPreviewImpactRow & {", "batch preview impact display rows");
 assertIncludes(appSource, "const impactPreviewDisplayRows: BatchPreviewImpactDisplayRow[] = impactPreviewRows.map((item) => ({", "batch preview impact display rows");
 assertIncludes(appSource, "label: displayCode(item.mard, item.coco),", "batch preview impact display rows");
 assertIncludes(appSource, "impactText: describePreviewImpact(item.delta, item.current, item.next),", "batch preview impact display rows");
-assertIncludes(appSource, "const hiddenImpactSummaryText = hiddenImpactDelta", "batch preview hidden summary");
+assertIncludes(appSource, "const hiddenImpactCount = Math.max(0, count - impactPreviewRows.length);", "batch preview hidden summary");
+assertIncludes(appSource, "const hiddenImpactSummaryText = hiddenImpactCount", "batch preview hidden summary");
+assertExcludes(appSource, "const hiddenImpactSummaryText = hiddenImpactDelta", "batch preview hidden summary must not disappear when hidden deltas cancel out");
 assertIncludes(appSource, "impactPreviewDisplayRows,", "batch preview impact display rows");
 assertIncludes(appSource, "hiddenImpactSummaryText,", "batch preview hidden summary");
 assertIncludes(appSource, "{batchPreview.impactPreviewDisplayRows.map((item) => (", "batch preview impact UI");

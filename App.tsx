@@ -3595,8 +3595,9 @@ function AppContent() {
       label: displayCode(item.mard, item.coco),
       impactText: describePreviewImpact(item.delta, item.current, item.next),
     }));
-    const hiddenImpactSummaryText = hiddenImpactDelta
-      ? `还有 ${Math.max(0, count - impactPreviewRows.length)} 种将在应用后更新，合计 ${formatSignedCount(hiddenImpactDelta)}${hiddenActualImpactDelta === hiddenImpactDelta ? '' : ` · 实际 ${formatSignedCount(hiddenActualImpactDelta)}`}`
+    const hiddenImpactCount = Math.max(0, count - impactPreviewRows.length);
+    const hiddenImpactSummaryText = hiddenImpactCount
+      ? `还有 ${hiddenImpactCount} 种将在应用后更新，合计 ${formatSignedCount(hiddenImpactDelta)}${hiddenActualImpactDelta === hiddenImpactDelta ? '' : ` · 实际 ${formatSignedCount(hiddenActualImpactDelta)}`}`
       : '';
     const batchParseSummaryText = trimmedBatchDelta
       ? preview.invalidSharedAmount
@@ -3607,7 +3608,7 @@ function AppContent() {
       ...preview,
       impactPreviewRows,
       impactPreviewDisplayRows,
-      hiddenImpactCount: Math.max(0, count - impactPreviewRows.length),
+      hiddenImpactCount,
       hiddenImpactDelta,
       hiddenActualImpactDelta,
       hiddenImpactSummaryText,
