@@ -51,6 +51,10 @@ const packageJson = readJson<PackageJson>("package.json");
 
 const nativeTargetWaitCommand =
   "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait";
+const wirelessAdbPairCommand =
+  "WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target";
+const wirelessAdbConnectCommand =
+  "WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target";
 const requiredCommands = [
   "npm run web",
   "npm run typecheck",
@@ -62,6 +66,8 @@ const requiredCommands = [
   "npm run test:native-unblocker",
   "npm run test:native-host-capability",
   "npm run test:wireless-adb-target",
+  wirelessAdbPairCommand,
+  wirelessAdbConnectCommand,
   nativeTargetWaitCommand,
   "npm run test:native-manual-session-script",
   "npm run test:native-manual-blocker-action-matrix",
