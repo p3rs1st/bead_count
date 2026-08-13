@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-13T20:09:47.207Z",
+  "generatedAt": "2026-08-13T20:29:03.155Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "057a825d6988e105d39ead0b0b67f57767941d522daac51cbb57669e9c4a4f4e"
+      "sha256": "0de913060761d515000ced24a6093d99bb33e06fad1a940661ef78c76b8eab9a"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "25185511705c55c06b041e8f4aa8f6d3c8b46e8a56004a17d7a109e21d039c1d"
+      "sha256": "a207f3667bf1884565a60a87401fd93364dda9be7ab3d7f25f802fdee529bb06"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,7 +24,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "f18c858c94a89d6358cf26bddbf245a21fb572d6cc60dd691b88b3184def9ec8"
+      "sha256": "b9b75b9afaae6de3823197bb8c9ac3eaed89de46415bb54bcfd4b079cbfec4cc"
     }
   ],
   "summary": {
@@ -567,7 +567,7 @@
             "pattern delete controls recover after save failure",
             "pattern delete start notice summarizes removed usage and confirms the pattern, inventory, accounts, and page drafts stay unchanged before confirmation",
             "pattern delete cancel works after save failure",
-            "pattern delete cancel notice confirms retained pattern and inventory",
+            "pattern delete cancel notice confirms retained pattern, unchanged inventory, accounts, and page drafts",
             "pattern delete succeeds after save failure retry",
             "pattern deduct shows busy state while local persistence is pending",
             "pattern deduct confirm button is disabled while local persistence is pending",
@@ -603,7 +603,7 @@
             "pattern delete confirm button explains save busy state",
             "pattern delete cancel button is disabled while local persistence is pending",
             "pattern delete cancel explains save busy state",
-            "pattern delete cancel notice confirms retained pattern and inventory",
+            "pattern delete cancel notice confirms retained pattern, unchanged inventory, accounts, and page drafts",
             "pattern delete completion summarizes removed usage and confirms inventory, accounts, and page drafts stay unchanged",
             "visible completion notices after pattern actions"
           ],

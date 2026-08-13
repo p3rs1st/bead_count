@@ -5596,7 +5596,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.getByLabel("取消删除图纸").click();
   await expect(page.getByLabel("删除图纸确认对话框")).toHaveCount(0);
   await expect(operationNotice(page)).toContainText("图纸删除已取消");
-  await expect(operationNotice(page)).toContainText("库存不足图纸 已保留，图纸和库存未改变。");
+  await expect(operationNotice(page)).toContainText("库存不足图纸 已保留，已关闭删除确认；没有删除图纸、扣减或回退库存，也没有修改账号数据或页面草稿。");
   await expect(page.getByLabel("库存不足图纸 删除")).toBeVisible();
   await page.getByLabel("库存不足图纸 删除").click();
   await expect(page.getByLabel("删除图纸确认对话框")).toBeVisible();
@@ -5625,7 +5625,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.getByLabel("取消删除图纸").click();
   await expect(page.getByLabel("删除图纸确认对话框")).toHaveCount(0);
   await expect(operationNotice(page)).toContainText("图纸删除已取消");
-  await expect(operationNotice(page)).toContainText("库存不足图纸 已保留，图纸和库存未改变。");
+  await expect(operationNotice(page)).toContainText("库存不足图纸 已保留，已关闭删除确认；没有删除图纸、扣减或回退库存，也没有修改账号数据或页面草稿。");
   await expect(page.getByLabel("库存不足图纸 删除")).toBeVisible();
   await page.getByLabel("库存不足图纸 删除").click();
   await expect(page.getByLabel("删除图纸确认对话框")).toBeVisible();
@@ -5856,7 +5856,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern delete confirmation previews removed usage and confirms inventory will not be deducted or restored",
         "pattern delete start notice summarizes removed usage and confirms the pattern, inventory, accounts, and page drafts stay unchanged before confirmation",
         "pattern delete cancel closes confirmation without deleting the pattern",
-        "pattern delete cancel notice confirms retained pattern and inventory",
+        "pattern delete cancel notice confirms retained pattern, unchanged inventory, accounts, and page drafts",
         "pattern delete save failure keeps confirmation open and restores pattern list",
         "pattern delete save failure preserves active account data snapshot",
         "pattern delete controls recover after save failure",

@@ -304,7 +304,7 @@ assert(
     "const accountDeleteCancelAccessibilityLabel = isBusy ? '取消删除账号，处理中' : '取消删除账号';",
     "const patternActionCancelAccessibilityHint = busyDismissAccessibilityHint('只会关闭扣减确认，不会修改库存或图纸状态。');",
     "const patternRollbackCancelAccessibilityHint = busyDismissAccessibilityHint('只会关闭回退确认，不会恢复库存或修改图纸状态。');",
-    "const patternDeleteCancelAccessibilityHint = busyDismissAccessibilityHint('只会关闭删除确认，不会删除图纸或修改库存。');",
+    "const patternDeleteCancelAccessibilityHint = busyDismissAccessibilityHint('只会关闭删除确认，图纸会保留；不会删除图纸、扣减或回退库存，也不会修改账号数据或页面草稿。');",
     "const accountDeleteCancelAccessibilityHint = busyDismissAccessibilityHint('只会关闭删除确认，不会删除账号、切换账号或修改库存、图纸、账号数据。');",
     "const renameCancelAccessibilityLabel = isBusy ? '取消重命名账号，处理中' : '取消重命名账号';",
     "const renameCancelAccessibilityHint = busyDismissAccessibilityHint('只会退出重命名编辑；不会保存账号名称、切换账号或修改库存、图纸、账号数据。');",

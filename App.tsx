@@ -3072,7 +3072,7 @@ function AppContent() {
   const accountDeleteCancelAccessibilityLabel = isBusy ? '取消删除账号，处理中' : '取消删除账号';
   const patternActionCancelAccessibilityHint = busyDismissAccessibilityHint('只会关闭扣减确认，不会修改库存或图纸状态。');
   const patternRollbackCancelAccessibilityHint = busyDismissAccessibilityHint('只会关闭回退确认，不会恢复库存或修改图纸状态。');
-  const patternDeleteCancelAccessibilityHint = busyDismissAccessibilityHint('只会关闭删除确认，不会删除图纸或修改库存。');
+  const patternDeleteCancelAccessibilityHint = busyDismissAccessibilityHint('只会关闭删除确认，图纸会保留；不会删除图纸、扣减或回退库存，也不会修改账号数据或页面草稿。');
   const accountDeleteCancelAccessibilityHint = busyDismissAccessibilityHint('只会关闭删除确认，不会删除账号、切换账号或修改库存、图纸、账号数据。');
   const patternRollbackConfirmActionText = isBusy ? patternRollbackBusyActionText : '回退';
   const patternDeleteConfirmActionText = isBusy ? patternDeleteBusyActionText : '删除';
@@ -4667,7 +4667,7 @@ function AppContent() {
     const patternName = deletePatternTarget?.name;
     setDeletePatternId(null);
     if (patternName) {
-      notify('图纸删除已取消', `${patternName} 已保留，图纸和库存未改变。`, 'info');
+      notify('图纸删除已取消', `${patternName} 已保留，已关闭删除确认；没有删除图纸、扣减或回退库存，也没有修改账号数据或页面草稿。`, 'info');
     }
   };
 
