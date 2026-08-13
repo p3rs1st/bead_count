@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-13T09:27:20.644Z",
+  "generatedAt": "2026-08-13T09:53:03.373Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "ab320d1897c0abec262d6e1c17784b80525ae484c79c962938d38b95295b7e63"
+      "sha256": "542bc61da4b794846fb1f355622369451c77d959f919f03bff34310eeb798616"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "fbb6a185f37826fc7f94f69a2f4a59f555336bc4c3587b2aac2e5bccdf198635"
+      "sha256": "219de0284cf79b24964f693be6f2f4bc191f11fbf4f6925531a48df9850b4281"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,7 +24,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "04ef03576cdc4a1a3e18f952694669240d6713858054d5162c5a81b25cf7f969"
+      "sha256": "e80bc71cc5381831c24397f145006bb9fad7aaee4e07638d98461b977ecba1a5"
     }
   ],
   "summary": {
@@ -32,7 +32,7 @@
     "longActionEntryPointCount": 24,
     "sourceCheckCount": 1733,
     "reportReferenceCount": 104,
-    "checkedItemCount": 527
+    "checkedItemCount": 528
   },
   "contracts": [
     {
@@ -246,6 +246,7 @@
             "batch inventory applies per-row quantities to saved totals",
             "batch inventory merges duplicate single-code rows with a shared quantity",
             "batch palette shortcut closes pending color suggestions",
+            "batch reset notice keeps single edit and query drafts unchanged",
             "batch reset closes pending color suggestions",
             "inventory swatch selection closes pending color suggestions",
             "low stock warning keeps replenishment action visible and disabled when every threshold color is already at target",

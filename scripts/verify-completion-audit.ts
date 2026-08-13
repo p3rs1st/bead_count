@@ -4254,6 +4254,7 @@ const expectedFeatureEntryEvidence = [
       "batch palette shortcut notice explains existing batch input replacement",
       "batch replacement notice reports ignored invalid draft rows",
       "batch reset notice confirms cleared rows, amount, and unchanged inventory",
+      "batch reset notice keeps single edit and query drafts unchanged",
       "batch reset closes pending color suggestions",
       "batch reset is disabled until batch rows or amount are entered",
       "blank batch inventory edit keeps apply action disabled",
@@ -4763,7 +4764,7 @@ const expectedInteractionFeedbackContractEvidence = [
     sourceCheckCount: 247,
     reportEvidenceCount: 2,
     reportCount: 4,
-    checkedItemCount: 72,
+    checkedItemCount: 73,
   },
   {
     id: "excel-import-feedback",

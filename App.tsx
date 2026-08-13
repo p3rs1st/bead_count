@@ -3787,8 +3787,8 @@ function AppContent() {
       return;
     }
     const resetNoticeDetail = batchPreview.count
-      ? `已清空${batchDraftInputText}，已丢弃 ${batchPreviewScopeText}${batchPreview.count} 种有效草稿，${batchPreviewTotalEffectText}库存总数 ${batchPreview.previousTotal} → ${batchPreview.nextTotal}（${formatSignedCount(batchPreview.actualTotalDelta)}）；${batchHiddenResetText}库存数量未改变。`
-      : `已清空${batchDraftInputText}，${batchPreview.hasMoreLines ? '预览窗口内' : '原草稿'}没有可应用的有效颜色或数量；${batchHiddenResetText}库存数量未改变。`;
+      ? `已清空${batchDraftInputText}，已丢弃 ${batchPreviewScopeText}${batchPreview.count} 种有效草稿，${batchPreviewTotalEffectText}库存总数 ${batchPreview.previousTotal} → ${batchPreview.nextTotal}（${formatSignedCount(batchPreview.actualTotalDelta)}）；${batchHiddenResetText}只清空批量输入，库存、图纸、单色编辑和查询输入均未改变。`
+      : `已清空${batchDraftInputText}，${batchPreview.hasMoreLines ? '预览窗口内' : '原草稿'}没有可应用的有效颜色或数量；${batchHiddenResetText}只清空批量输入，库存、图纸、单色编辑和查询输入均未改变。`;
     closeColorSuggestionMenu();
     setBatchCodes('');
     setBatchDelta('');

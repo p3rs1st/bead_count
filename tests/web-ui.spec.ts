@@ -2226,11 +2226,23 @@ test("single and batch inventory edits plus account creation work from UI contro
   await singleMardInput.click();
   await singleMardInput.fill("F");
   await expect(page.getByText("mard 色号")).toBeVisible();
+  await replaceInputValue(singleMardInput, "F2");
+  await replaceInputValue(singleDeltaInput, "8");
+  const queryMardBeforeBatchReset = page.getByRole("textbox", { name: "查询 MARD 色号", exact: true });
+  await queryMardBeforeBatchReset.click();
+  await queryMardBeforeBatchReset.fill("B");
+  await expect(page.getByText("mard 色号")).toBeVisible();
+  await replaceInputValue(queryMardBeforeBatchReset, "B2");
   await batchResetButton.click();
   await expect(operationNotice(page)).toContainText("批量输入已重置");
-  await expect(operationNotice(page)).toContainText("已清空批量颜色和共享数量草稿，已丢弃 221 种有效草稿，原本会使库存总数 45 → 36（-9）；库存数量未改变。");
+  await expect(operationNotice(page)).toContainText("已清空批量颜色和共享数量草稿，已丢弃 221 种有效草稿，原本会使库存总数 45 → 36（-9）；只清空批量输入，库存、图纸、单色编辑和查询输入均未改变。");
   await expect(batchCodesInput(page)).toHaveValue("");
   await expect(batchDeltaInput(page)).toHaveValue("");
+  await expect(singleMardInput).toHaveValue("F2");
+  await expect(singleCocoInput).toHaveValue("C02");
+  await expect(singleDeltaInput).toHaveValue("8");
+  await expect(queryMardBeforeBatchReset).toHaveValue("B2");
+  await expect(page.getByRole("textbox", { name: "查询 COCO 色号", exact: true })).toHaveValue("F08");
   await expect(page.getByText("mard 色号")).toHaveCount(0);
   await expect(batchResetButton).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("应用批量库存")).toContainText("待输入");
@@ -2823,6 +2835,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "batch replacement notice reports ignored invalid draft rows",
         "batch reset clears palette rows and amount",
         "batch reset notice confirms cleared rows, amount, and unchanged inventory",
+        "batch reset notice keeps single edit and query drafts unchanged",
         "batch reset closes pending color suggestions",
         "batch reset is disabled until batch rows or amount are entered",
         "blank batch inventory edit keeps apply action disabled",

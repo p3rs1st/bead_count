@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-13T09:38:58.993Z",
+  "generatedAt": "2026-08-13T10:04:41.539Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "764938eeeffb5c7eb91ef53cb603c6222352052ce123adb18bd0561fb4cfd79d"
+      "sha256": "0c5a3d30ea801d9582338aed49770c264addb1da36987acda2c685633c3c0a39"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "fbb6a185f37826fc7f94f69a2f4a59f555336bc4c3587b2aac2e5bccdf198635"
+      "sha256": "219de0284cf79b24964f693be6f2f4bc191f11fbf4f6925531a48df9850b4281"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "04ef03576cdc4a1a3e18f952694669240d6713858054d5162c5a81b25cf7f969"
+      "sha256": "e80bc71cc5381831c24397f145006bb9fad7aaee4e07638d98461b977ecba1a5"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -79,7 +79,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 33070,
+      "bytes": 33777,
       "width": 1280,
       "height": 900
     },
@@ -143,7 +143,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 84340,
+      "bytes": 85287,
       "width": 1081,
       "height": 1999
     },
@@ -159,7 +159,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions.png",
       "project": "mobile",
       "view": "pattern-actions",
-      "bytes": 73441,
+      "bytes": 74982,
       "width": 1081,
       "height": 1999
     },
@@ -211,7 +211,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 172,
+      "checkedCount": 173,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -361,7 +361,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 172,
+      "checkedCount": 173,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -1722,6 +1722,7 @@
           "batch palette shortcut notice explains existing batch input replacement",
           "batch replacement notice reports ignored invalid draft rows",
           "batch reset notice confirms cleared rows, amount, and unchanged inventory",
+          "batch reset notice keeps single edit and query drafts unchanged",
           "batch reset closes pending color suggestions",
           "batch reset is disabled until batch rows or amount are entered",
           "blank batch inventory edit keeps apply action disabled",
