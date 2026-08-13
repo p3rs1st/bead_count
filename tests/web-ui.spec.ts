@@ -5589,7 +5589,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
 
   await page.getByLabel("库存不足图纸 删除").click();
   await expect(operationNotice(page)).toContainText("图纸删除待确认");
-  await expect(operationNotice(page)).toContainText("库存不足图纸 已进入删除确认，将删除 1 色、10 个图纸用量；库存未改变，确认前图纸仍保留。");
+  await expect(operationNotice(page)).toContainText("库存不足图纸 已进入删除确认，将删除 1 色、10 个图纸用量；确认前图纸仍保留，不会扣减或回退库存，也不会修改账号数据或页面草稿。");
   await expect(page.getByLabel("删除图纸确认对话框")).toBeVisible();
   await expect(page.getByText("确认删除「库存不足图纸」？")).toBeVisible();
   await expect(page.getByText("将删除 1 色图纸用量；库存数量不会扣减或回退，已扣减图纸删除后也不会自动恢复库存。")).toBeVisible();
@@ -5853,8 +5853,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern export succeeds after download failure retry",
         "pattern delete confirmation through UI",
         "pattern delete confirmation exposes an explicit confirm label",
-        "pattern delete confirmation previews removed usage and unchanged inventory",
-        "pattern delete start notice summarizes removed usage before confirmation",
+        "pattern delete confirmation previews removed usage and confirms inventory will not be deducted or restored",
+        "pattern delete start notice summarizes removed usage and confirms the pattern, inventory, accounts, and page drafts stay unchanged before confirmation",
         "pattern delete cancel closes confirmation without deleting the pattern",
         "pattern delete cancel notice confirms retained pattern and inventory",
         "pattern delete save failure keeps confirmation open and restores pattern list",

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-13T19:59:56.025Z",
+  "generatedAt": "2026-08-13T20:17:58.876Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "694a1bd44822b68e962d5a2ce7a618566767b2ce24bc347318d53fa727210373"
+      "sha256": "5ec6d62a96020d4509c861c7465099863a0a30f63efab68f7136c755ace61add"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "7d6aaf298961473b9cfb22a17ed8272912541722e9d3e4514c890fda041c4858"
+      "sha256": "25185511705c55c06b041e8f4aa8f6d3c8b46e8a56004a17d7a109e21d039c1d"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "04c6d5d3b8df15dc6b2a446925401760e7a50d6d002f0c85a76134acf6dccb6a"
+      "sha256": "f18c858c94a89d6358cf26bddbf245a21fb572d6cc60dd691b88b3184def9ec8"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -63,7 +63,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 37221,
+      "bytes": 37182,
       "width": 1280,
       "height": 900
     },
@@ -79,7 +79,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 33784,
+      "bytes": 33070,
       "width": 1280,
       "height": 900
     },
@@ -159,7 +159,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions.png",
       "project": "mobile",
       "view": "pattern-actions",
-      "bytes": 73441,
+      "bytes": 74982,
       "width": 1081,
       "height": 1999
     },
@@ -2074,8 +2074,8 @@
           "force pattern deduct dialog explains save busy state",
           "pattern list shows forced deduct impact summary",
           "forced pattern rollback restores only the actually deducted inventory",
-          "pattern delete confirmation previews removed usage and unchanged inventory",
-          "pattern delete start notice summarizes removed usage before confirmation",
+          "pattern delete confirmation previews removed usage and confirms inventory will not be deducted or restored",
+          "pattern delete start notice summarizes removed usage and confirms the pattern, inventory, accounts, and page drafts stay unchanged before confirmation",
           "pattern delete controls recover after save failure",
           "pattern delete cancel works after save failure",
           "pattern delete cancel notice confirms retained pattern and inventory",

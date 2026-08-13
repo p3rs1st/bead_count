@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-13T19:51:49.390Z",
+  "generatedAt": "2026-08-13T20:09:47.207Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "bf314c6588a82003249b29445fde85cdef9f1e730fb54e97cf2fd138861dc769"
+      "sha256": "057a825d6988e105d39ead0b0b67f57767941d522daac51cbb57669e9c4a4f4e"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "7d6aaf298961473b9cfb22a17ed8272912541722e9d3e4514c890fda041c4858"
+      "sha256": "25185511705c55c06b041e8f4aa8f6d3c8b46e8a56004a17d7a109e21d039c1d"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,7 +24,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "04c6d5d3b8df15dc6b2a446925401760e7a50d6d002f0c85a76134acf6dccb6a"
+      "sha256": "f18c858c94a89d6358cf26bddbf245a21fb572d6cc60dd691b88b3184def9ec8"
     }
   ],
   "summary": {
@@ -565,7 +565,7 @@
             "pattern delete save failure keeps confirmation open and restores pattern list",
             "pattern delete save failure preserves active account data snapshot",
             "pattern delete controls recover after save failure",
-            "pattern delete start notice summarizes removed usage before confirmation",
+            "pattern delete start notice summarizes removed usage and confirms the pattern, inventory, accounts, and page drafts stay unchanged before confirmation",
             "pattern delete cancel works after save failure",
             "pattern delete cancel notice confirms retained pattern and inventory",
             "pattern delete succeeds after save failure retry",
@@ -1097,7 +1097,7 @@
           ],
           "checkedItems": [
             "pattern delete confirmation through UI",
-            "pattern delete start notice summarizes removed usage before confirmation",
+            "pattern delete start notice summarizes removed usage and confirms the pattern, inventory, accounts, and page drafts stay unchanged before confirmation",
             "pattern action and delete confirmation dialogs expose stable labels"
           ],
           "reportCount": 2
