@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-13T03:16:57.101Z",
+  "generatedAt": "2026-08-13T03:54:23.119Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "dadf7940af57e743fe92ac86694ab3441ed913d3d80e450b0cfa147e2e77cc24"
+      "sha256": "2118d5f2d9c876e0c317afff2374b295f41503940a44cec81002d8802a74b640"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "ea2dc9002d82383908de4dc4a77ab1d8084304e2e01be258df83d6115b44bf1e"
+      "sha256": "4a76c7281d42c7b3db05b62e2b026f9e2577c2ea615bf7c117aed411e9fa3c7f"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "94a633343a9def944a03627f028131b41be89b10859b47f72d3ff71a717761ec"
+      "sha256": "ea5d651e6aba279ac5f72cbe385c2ebceaec17efcc8cdc5c2c7d00410035dbce"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -63,7 +63,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 37182,
+      "bytes": 36817,
       "width": 1280,
       "height": 900
     },
@@ -71,7 +71,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 34530,
+      "bytes": 34529,
       "width": 1280,
       "height": 900
     },
@@ -143,7 +143,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 84340,
+      "bytes": 85287,
       "width": 1081,
       "height": 1999
     },
@@ -159,7 +159,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions.png",
       "project": "mobile",
       "view": "pattern-actions",
-      "bytes": 71548,
+      "bytes": 73441,
       "width": 1081,
       "height": 1999
     },
@@ -211,7 +211,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 163,
+      "checkedCount": 164,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -361,7 +361,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 163,
+      "checkedCount": 164,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -1172,7 +1172,7 @@
         ],
         "disabledControl": "批量应用",
         "completionFeedback": "库存已更新",
-        "sourceCheckCount": 249
+        "sourceCheckCount": 251
       },
       {
         "id": "backup-export",
@@ -1903,6 +1903,7 @@
           "query result caps long pattern demand lists and summarizes hidden related patterns",
           "query result fills single-edit inputs",
           "query clear notice confirms cleared query fields and unchanged inventory",
+          "query clear notice summarizes cleared stock and demand context",
           "query clear closes pending color suggestions",
           "unknown color query shows an explicit empty state",
           "unknown color query echoes the unmatched user input",

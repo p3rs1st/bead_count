@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-13T03:17:46.486Z",
+  "generatedAt": "2026-08-13T03:54:24.295Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-visual-review.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "94a633343a9def944a03627f028131b41be89b10859b47f72d3ff71a717761ec"
+      "sha256": "ea5d651e6aba279ac5f72cbe385c2ebceaec17efcc8cdc5c2c7d00410035dbce"
     },
     {
       "file": "playwright.config.ts",
@@ -19,7 +19,7 @@
     },
     {
       "file": "docs/test-cases/ui-artifact-report.json",
-      "sha256": "30989eea37dd5b39acbcc8fcd5c87d0b279674b8cf08b3827afa5eeccd1df237"
+      "sha256": "83629fc3008fc2f88da51cd79e85e7cee090742e26534cbf06d95803c368e0ef"
     },
     {
       "file": "docs/test-cases/ui/desktop-inventory.png",
@@ -35,11 +35,11 @@
     },
     {
       "file": "docs/test-cases/ui/desktop-account-management.png",
-      "sha256": "cb4dcb35c94805ec18c9b41bfe22b8e5d831925bbe1b807587d8ac7cce61b973"
+      "sha256": "8c1faaf840522acc2a622c2800658b00d108b611fe16670dafabe9154a570e8a"
     },
     {
       "file": "docs/test-cases/ui/desktop-excel-import.png",
-      "sha256": "9e02eceed4f1e646140b36f6fa5b02f9dc9335ba685ea23b60bda2aa4c039574"
+      "sha256": "be39c4ca392958daecc52327e8e67d4ac0a3fbbcd387517d5e0689e6f7dc3b48"
     },
     {
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
@@ -75,7 +75,7 @@
     },
     {
       "file": "docs/test-cases/ui/mobile-account-management.png",
-      "sha256": "8ed9e60b09d8bb6dc6de7e01a3fbcbc1a3e5e7b37b8d32ae65a2038d19d4c6c3"
+      "sha256": "f487e8dc8910c4d40ace465a5fa5859759801752f7eca0853553b1847e30e947"
     },
     {
       "file": "docs/test-cases/ui/mobile-excel-import.png",
@@ -83,7 +83,7 @@
     },
     {
       "file": "docs/test-cases/ui/mobile-pattern-actions.png",
-      "sha256": "b16f150144cf2ae595e1f8647f0be639592d35388d95c3dc491b80dc650ba04c"
+      "sha256": "b0a13a2761a186d4219e171a163ce3c38ed8741f88efee294a7711b2da40aef0"
     },
     {
       "file": "docs/test-cases/ui/mobile-pattern-import.png",
@@ -158,10 +158,10 @@
       "width": 1280,
       "height": 900,
       "sampledPixels": 14300,
-      "uniqueColorBuckets": 29,
-      "nonWhiteRatio": 0.8806,
-      "darkPixelRatio": 0.0156,
-      "accentPixelRatio": 0.0142
+      "uniqueColorBuckets": 33,
+      "nonWhiteRatio": 0.9273,
+      "darkPixelRatio": 0.0159,
+      "accentPixelRatio": 0.0145
     },
     {
       "file": "docs/test-cases/ui/desktop-excel-import.png",
@@ -278,10 +278,10 @@
       "width": 1081,
       "height": 1999,
       "sampledPixels": 12936,
-      "uniqueColorBuckets": 35,
-      "nonWhiteRatio": 0.9306,
-      "darkPixelRatio": 0.0253,
-      "accentPixelRatio": 0.0145
+      "uniqueColorBuckets": 32,
+      "nonWhiteRatio": 0.8785,
+      "darkPixelRatio": 0.0263,
+      "accentPixelRatio": 0.0137
     },
     {
       "file": "docs/test-cases/ui/mobile-excel-import.png",
@@ -302,9 +302,9 @@
       "width": 1081,
       "height": 1999,
       "sampledPixels": 12936,
-      "uniqueColorBuckets": 28,
-      "nonWhiteRatio": 0.8602,
-      "darkPixelRatio": 0.0346,
+      "uniqueColorBuckets": 29,
+      "nonWhiteRatio": 0.8799,
+      "darkPixelRatio": 0.0342,
       "accentPixelRatio": 0.0139
     },
     {
@@ -371,7 +371,7 @@
         "real-pattern-import",
         "backup-import"
       ],
-      "averageUniqueColorBuckets": 38.4
+      "averageUniqueColorBuckets": 38.8
     },
     {
       "project": "mobile",
@@ -387,7 +387,7 @@
         "real-pattern-import",
         "backup-import"
       ],
-      "averageUniqueColorBuckets": 38.8
+      "averageUniqueColorBuckets": 38.6
     }
   ],
   "assertions": [

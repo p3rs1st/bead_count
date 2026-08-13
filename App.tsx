@@ -4016,13 +4016,16 @@ function AppContent() {
         trimmedQueryCoco ? `COCO ${trimmedQueryCoco}` : '',
       ].filter(Boolean).join(' / ');
     const queryDraftInputText = describeQueryDraftInput(Boolean(trimmedQueryMard), Boolean(trimmedQueryCoco));
+    const queryClearContextText = queryColor
+      ? `清空前库存 ${queryInventoryCount} 个；${queryReplenishAmount > 0 ? `按补货目标 ${lowStockTarget} 个需补 ${queryReplenishAmount} 个` : '已达到补货目标，无需补货'}；${queryPatternDemand?.combinedMissing ? `未扣减图纸缺口 ${queryPatternDemand.combinedMissing} 个` : '未扣减图纸无需补该颜色'}。`
+      : '';
     setQueryMard('');
     setQueryCoco('');
     closeColorSuggestionMenu();
     notify(
       '查询颜色已清空',
       discardedQueryText
-        ? `已清空${queryDraftInputText}，已丢弃“${discardedQueryText}”；库存数量未改变。`
+        ? `已清空${queryDraftInputText}，已丢弃“${discardedQueryText}”；${queryClearContextText}库存数量未改变。`
         : `已清空${queryDraftInputText}，库存数量未改变。`,
       'info',
     );

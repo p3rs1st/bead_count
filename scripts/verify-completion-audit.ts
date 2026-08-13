@@ -3779,7 +3779,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存库存", "生成色卡", "整理色卡", "生成补库存", "整理补货", "生成查询补货", "整理查询补货", "生成查询缺口", "整理查询缺口", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "批量应用",
     completionFeedback: "库存已更新",
-    sourceCheckCount: 249,
+    sourceCheckCount: 251,
   },
   {
     id: "backup-export",
@@ -4415,6 +4415,7 @@ const expectedFeatureEntryEvidence = [
       "query result caps long pattern demand lists and summarizes hidden related patterns",
       "query result fills single-edit inputs",
       "query clear notice confirms cleared query fields and unchanged inventory",
+      "query clear notice summarizes cleared stock and demand context",
       "query clear closes pending color suggestions",
       "unknown color query shows an explicit empty state",
       "unknown color query echoes the unmatched user input",
@@ -4746,10 +4747,10 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "inventory-feedback",
-    sourceCheckCount: 240,
+    sourceCheckCount: 242,
     reportEvidenceCount: 2,
     reportCount: 4,
-    checkedItemCount: 63,
+    checkedItemCount: 64,
   },
   {
     id: "excel-import-feedback",
