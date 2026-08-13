@@ -3289,14 +3289,14 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
 
   await page.getByLabel("旅行备用 删除").click();
   await expect(operationNotice(page)).toContainText("账号删除待确认");
-  await expect(operationNotice(page)).toContainText("旅行备用 已进入删除确认，将删除 1 色库存、7 个拼豆、0 张图纸和 0 个图纸用量。确认前账号数据未改变。");
+  await expect(operationNotice(page)).toContainText("旅行备用 已进入删除确认，将删除 1 色库存、7 个拼豆、0 张图纸和 0 个图纸用量。确认前不会删除账号、切换账号或修改库存、图纸、账号数据。");
   await expect(page.getByLabel("删除账号确认对话框")).toBeVisible();
   await expect(page.getByText("确认删除「旅行备用」？该账号的库存和图纸记录会一并删除。")).toBeVisible();
   await expect(page.getByText("将删除 1 色库存、7 个拼豆、0 张图纸和 0 个图纸用量。 当前账号仍为 主账号。")).toBeVisible();
   await page.getByLabel("取消删除账号").click();
   await expect(page.getByLabel("删除账号确认对话框")).toHaveCount(0);
   await expect(operationNotice(page)).toContainText("账号删除已取消");
-  await expect(operationNotice(page)).toContainText("旅行备用 已保留，账号数据未改变。");
+  await expect(operationNotice(page)).toContainText("旅行备用 已保留，已关闭删除确认；没有删除账号、切换账号或修改库存、图纸、账号数据。");
   await expect(page.getByLabel("旅行备用 切换账号")).toBeVisible();
   await page.getByLabel("旅行备用 删除").click();
   await expect(page.getByLabel("删除账号确认对话框")).toBeVisible();
@@ -3339,7 +3339,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await page.getByLabel("取消删除账号").click();
   await expect(page.getByLabel("删除账号确认对话框")).toHaveCount(0);
   await expect(operationNotice(page)).toContainText("账号删除已取消");
-  await expect(operationNotice(page)).toContainText("旅行备用 已保留，账号数据未改变。");
+  await expect(operationNotice(page)).toContainText("旅行备用 已保留，已关闭删除确认；没有删除账号、切换账号或修改库存、图纸、账号数据。");
   await expect(page.getByLabel("旅行备用 切换账号")).toBeVisible();
   await page.getByLabel("旅行备用 删除").click();
   await expect(page.getByLabel("删除账号确认对话框")).toBeVisible();

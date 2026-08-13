@@ -3073,7 +3073,7 @@ function AppContent() {
   const patternActionCancelAccessibilityHint = busyDismissAccessibilityHint('只会关闭扣减确认，不会修改库存或图纸状态。');
   const patternRollbackCancelAccessibilityHint = busyDismissAccessibilityHint('只会关闭回退确认，不会恢复库存或修改图纸状态。');
   const patternDeleteCancelAccessibilityHint = busyDismissAccessibilityHint('只会关闭删除确认，不会删除图纸或修改库存。');
-  const accountDeleteCancelAccessibilityHint = busyDismissAccessibilityHint('只会关闭删除确认，不会删除账号、切换账号或修改账号数据。');
+  const accountDeleteCancelAccessibilityHint = busyDismissAccessibilityHint('只会关闭删除确认，不会删除账号、切换账号或修改库存、图纸、账号数据。');
   const patternRollbackConfirmActionText = isBusy ? patternRollbackBusyActionText : '回退';
   const patternDeleteConfirmActionText = isBusy ? patternDeleteBusyActionText : '删除';
   const patternRollbackConfirmAccessibilityLabel = isBusy ? `确认回退图纸库存，${patternRollbackBusyActionText}` : '确认回退图纸库存';
@@ -3291,7 +3291,7 @@ function AppContent() {
           : `${account.name} 删除`;
       const accountDeleteBaseAccessibilityHint = isOnlyAccount
         ? '至少保留一个账号，当前账号不能删除。'
-        : `会先打开 ${account.name} 删除确认；该账号包含 ${accountSummaryHint}；确认前不会删除账号或账号数据。`;
+        : `会先打开 ${account.name} 删除确认；该账号包含 ${accountSummaryHint}；确认前不会删除账号、切换账号或修改库存、图纸、账号数据。`;
       const accountDeleteAccessibilityHint = busyAccountActionAccessibilityHint(accountDeleteBaseAccessibilityHint, '打开账号删除确认');
       return {
         account,
@@ -5050,7 +5050,7 @@ function AppContent() {
     const accountSummary = summarizeAccountCardData(accountData, lowStockTarget);
     const deleteImpactText = formatAccountDeleteDataLossText(accountData, accountSummary);
     setDeleteAccountId(accountId);
-    notify('账号删除待确认', `${account.name} 已进入删除确认，${deleteImpactText}确认前账号数据未改变。`, 'info');
+    notify('账号删除待确认', `${account.name} 已进入删除确认，${deleteImpactText}确认前不会删除账号、切换账号或修改库存、图纸、账号数据。`, 'info');
   };
 
   const confirmDeleteAccount = async () => {
@@ -5112,7 +5112,7 @@ function AppContent() {
     const accountName = deleteAccountTarget?.name;
     setDeleteAccountId(null);
     if (accountName) {
-      notify('账号删除已取消', `${accountName} 已保留，账号数据未改变。`, 'info');
+      notify('账号删除已取消', `${accountName} 已保留，已关闭删除确认；没有删除账号、切换账号或修改库存、图纸、账号数据。`, 'info');
     }
   };
 
