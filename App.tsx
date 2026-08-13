@@ -4686,7 +4686,7 @@ function AppContent() {
         const { buildBackupZip } = await loadFileTools();
         await buildBackupZip(activeAccount, activeData, (label) => setBusyStage(label, { delay: 'file' }));
         const exportSummary = await summarizeAccountDataResponsive(activeData);
-        notify('导出完整数据备份完成', `已导出 ${exportSummary.message}，账号数据未改变。`);
+        notify('导出完整数据备份完成', `已导出 ${exportSummary.message}；只生成备份文件，没有修改库存、图纸、账号列表、当前账号或页面草稿。`);
       },
     );
   };

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-13T18:36:15.304Z",
+  "generatedAt": "2026-08-13T19:07:22.868Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "a898a807a598fa9db6c9bf03d2ecb79a8f6a10b915d4d30c305ac8df9241eea6"
+      "sha256": "7be9fbd390fef5a5de7f430b3c212c8b7efa4ab4d0d66c1aff97b9031bdebaef"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "ce4a8ecc3a8930365af734ef4ce5a2024f2d9bf0406f0429a6b6b41c73be8966"
+      "sha256": "0bff94e3c2935eb4df5f0eba0a3196069fd115aa26eab0801b029f42de04903d"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "cd7c9ec459458f4895f7edd01e45b0e5218f98e1403fe8d5b98d9c4a9ad6d05b"
+      "sha256": "75d081d9c6e595d87ee948f63b5b89b321d2173891946986864442ff0d232098"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -63,7 +63,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 37221,
+      "bytes": 37182,
       "width": 1280,
       "height": 900
     },
@@ -71,7 +71,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 34529,
+      "bytes": 34530,
       "width": 1280,
       "height": 900
     },
@@ -79,7 +79,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 33070,
+      "bytes": 33784,
       "width": 1280,
       "height": 900
     },
@@ -183,7 +183,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 448025,
+      "bytes": 449261,
       "width": 1081,
       "height": 1999
     },
@@ -2157,7 +2157,7 @@
           "full backup export start notice explains account scope and unchanged data",
           "full backup export shows busy progress and disables duplicate data actions while preparing ZIP",
           "full backup export completion summarizes inventory and pattern totals",
-          "full backup export completion confirms account data is unchanged",
+          "full backup export completion confirms only a backup file is generated and inventory, patterns, accounts, current account, and page drafts stay unchanged",
           "full backup export download failure shows error notice and clears busy state",
           "full backup export button recovers after download failure",
           "full backup export succeeds after download failure retry",

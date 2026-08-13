@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-13T18:26:37.472Z",
+  "generatedAt": "2026-08-13T18:45:50.618Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "954cc5243b990c98dbc92c5e1aa5564bf109f179932b94256145232fbefb0766"
+      "sha256": "1d497b63a0fde08ae4d1dd18681ffdab0209d8b23f70491a911e35491e73174e"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "ce4a8ecc3a8930365af734ef4ce5a2024f2d9bf0406f0429a6b6b41c73be8966"
+      "sha256": "0bff94e3c2935eb4df5f0eba0a3196069fd115aa26eab0801b029f42de04903d"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,7 +24,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "cd7c9ec459458f4895f7edd01e45b0e5218f98e1403fe8d5b98d9c4a9ad6d05b"
+      "sha256": "75d081d9c6e595d87ee948f63b5b89b321d2173891946986864442ff0d232098"
     }
   ],
   "summary": {
@@ -519,7 +519,7 @@
             "full backup download through UI",
             "full backup export start notice explains account scope and unchanged data",
             "full backup export completion summarizes inventory and pattern totals",
-            "full backup export completion confirms account data is unchanged",
+            "full backup export completion confirms only a backup file is generated and inventory, patterns, accounts, current account, and page drafts stay unchanged",
             "full backup export download failure shows error notice and clears busy state",
             "full backup export download failure preserves active account data snapshot",
             "full backup export button recovers after download failure",
@@ -1162,7 +1162,7 @@
             "full backup export start notice explains account scope and unchanged data",
             "full backup export shows busy progress and disables duplicate data actions while preparing ZIP",
             "full backup export completion summarizes inventory and pattern totals",
-            "full backup export completion confirms account data is unchanged"
+            "full backup export completion confirms only a backup file is generated and inventory, patterns, accounts, current account, and page drafts stay unchanged"
           ],
           "reportCount": 2
         }

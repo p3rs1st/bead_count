@@ -4664,7 +4664,7 @@ const expectedFeatureEntryEvidence = [
       "full backup export start notice explains account scope and unchanged data",
       "full backup export shows busy progress and disables duplicate data actions while preparing ZIP",
       "full backup export completion summarizes inventory and pattern totals",
-      "full backup export completion confirms account data is unchanged",
+      "full backup export completion confirms only a backup file is generated and inventory, patterns, accounts, current account, and page drafts stay unchanged",
       "full backup export download failure shows error notice and clears busy state",
       "full backup export button recovers after download failure",
       "full backup export succeeds after download failure retry",

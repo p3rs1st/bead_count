@@ -1262,7 +1262,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   expect(Object.values(backupManifest.patternImages)).toEqual(["patterns/pattern_legend.jpg"]);
   expect(backupZip.file("patterns/pattern_legend.jpg")).toBeTruthy();
   await expect(operationNotice(page)).toContainText("导出完整数据备份完成");
-  await expect(operationNotice(page)).toContainText("已导出 3 色、195 个拼豆、1 张图纸、20 个图纸用量，账号数据未改变。");
+  await expect(operationNotice(page)).toContainText("已导出 3 色、195 个拼豆、1 张图纸、20 个图纸用量；只生成备份文件，没有修改库存、图纸、账号列表、当前账号或页面草稿。");
   const beforeBackupExportFailure = await snapshotActiveAccountData(page);
   await failNextBrowserDownload(page, "模拟备份导出下载失败");
   await backupExportButton.click();
@@ -1289,7 +1289,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   expect(Object.values(retryBackupManifest.patternImages)).toEqual(["patterns/pattern_legend.jpg"]);
   expect(retryBackupZip.file("patterns/pattern_legend.jpg")).toBeTruthy();
   await expect(operationNotice(page)).toContainText("导出完整数据备份完成");
-  await expect(operationNotice(page)).toContainText("已导出 3 色、195 个拼豆、1 张图纸、20 个图纸用量，账号数据未改变。");
+  await expect(operationNotice(page)).toContainText("已导出 3 色、195 个拼豆、1 张图纸、20 个图纸用量；只生成备份文件，没有修改库存、图纸、账号列表、当前账号或页面草稿。");
 
   await page.getByText("账号", { exact: true }).click();
   await expect(page.getByText("主账号", { exact: true })).toBeVisible();
@@ -1369,7 +1369,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
         "full backup export shows busy progress and disables duplicate data actions while preparing ZIP",
         "full backup export shows packed pattern count progress while preparing ZIP",
         "full backup export completion summarizes inventory and pattern totals",
-        "full backup export completion confirms account data is unchanged",
+        "full backup export completion confirms only a backup file is generated and inventory, patterns, accounts, current account, and page drafts stay unchanged",
         "full backup export download failure shows error notice and clears busy state",
         "full backup export download failure preserves active account data snapshot",
         "full backup export button recovers after download failure",
