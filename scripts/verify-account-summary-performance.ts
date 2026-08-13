@@ -217,12 +217,12 @@ assertIncludes(appSource, "const collapseAccountsText = `收起到 ${accountList
 assertIncludes(appSource, "const showMoreAccountsActionText = showMoreAccountsText;", "account list keeps range action labels");
 assertIncludes(appSource, "const collapseAccountsActionText = collapseAccountsText;", "account list keeps range action labels");
 assertIncludes(appSource, "const collapseAccountsAccessibilityLabel = `收起账号列表，当前显示 ${visibleAccounts.length} 个，收起到 ${accountListInitialVisibleCount} 个`;", "account list collapse accessibility label");
-assertIncludes(appSource, "const showMoreAccountsAccessibilityHint = busyListRangeAccessibilityHint('只展开当前账号列表显示范围，不会切换、重命名或删除账号。', '账号列表');", "account list accessibility hints");
-assertIncludes(appSource, "const collapseAccountsAccessibilityHint = busyListRangeAccessibilityHint('只收起当前账号列表显示范围，不会切换、重命名或删除账号。', '账号列表');", "account list accessibility hints");
+assertIncludes(appSource, "const showMoreAccountsAccessibilityHint = busyListRangeAccessibilityHint('只展开当前账号列表显示范围，不会切换当前账号、重命名、删除账号或修改库存、图纸数据。', '账号列表');", "account list accessibility hints");
+assertIncludes(appSource, "const collapseAccountsAccessibilityHint = busyListRangeAccessibilityHint('只收起当前账号列表显示范围，不会切换当前账号、重命名、删除账号或修改库存、图纸数据。', '账号列表');", "account list accessibility hints");
 assertIncludes(appSource, "const nextVisibleCount = Math.min(filteredAccounts.length, visibleAccounts.length + accountListVisibleBatchSize);", "account list windowing");
-assertIncludes(appSource, "notifyWindowedListRangeChange('账号列表已展开', visibleAccounts.length, nextVisibleCount, filteredAccounts.length, '个账号', '账号数据未改变，当前账号未切换。');", "account list windowing");
+assertIncludes(appSource, "notifyWindowedListRangeChange('账号列表已展开', visibleAccounts.length, nextVisibleCount, filteredAccounts.length, '个账号', '只调整账号列表显示范围，当前账号未切换，账号列表、库存和图纸数据均未改变。');", "account list windowing");
 assertIncludes(appSource, "const collapseAccountList = () => {", "account list windowing");
-assertIncludes(appSource, "notifyWindowedListRangeChange('账号列表已收起', visibleAccounts.length, accountListInitialVisibleCount, filteredAccounts.length, '个账号', '账号数据未改变，当前账号未切换。');", "account list windowing");
+assertIncludes(appSource, "notifyWindowedListRangeChange('账号列表已收起', visibleAccounts.length, accountListInitialVisibleCount, filteredAccounts.length, '个账号', '只调整账号列表显示范围，当前账号未切换，账号列表、库存和图纸数据均未改变。');", "account list windowing");
 assertIncludes(appSource, "const getEffectiveWindowedVisibleCount = (requestedCount: number, initialCount: number, activeKey: string, resetKey: string) =>", "synchronous account window reset");
 assertIncludes(appSource, "const accountWindowResetKey = [", "synchronous account window reset");
 assertIncludes(appSource, "const [appliedAccountWindowResetKey, setAppliedAccountWindowResetKey] = useState(accountWindowResetKey);", "synchronous account window reset");

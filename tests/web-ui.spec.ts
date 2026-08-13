@@ -1589,7 +1589,7 @@ test("long inventory and pattern lists render in expandable windows", async ({ p
   await showMoreAccountsButton.click();
   await expect(accountDisplayControls).toContainText("已显示 15 / 15 个账号");
   await expect(operationNotice(page)).toContainText("账号列表已展开");
-  await expect(operationNotice(page)).toContainText("已从 12 / 15 个账号调整为显示 15 / 15 个账号，账号数据未改变，当前账号未切换。");
+  await expect(operationNotice(page)).toContainText("已从 12 / 15 个账号调整为显示 15 / 15 个账号，只调整账号列表显示范围，当前账号未切换，账号列表、库存和图纸数据均未改变。");
   await expect(currentAccountList.getByText("窗口账号14", { exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "收起账号列表，当前显示 15 个，收起到 12 个" })).toContainText("收起到 12 个");
   await page.getByLabel("窗口保存中账号 重命名").click();
@@ -1609,7 +1609,7 @@ test("long inventory and pattern lists render in expandable windows", async ({ p
   await collapseAccountsButton.click();
   await expect(accountDisplayControls).toContainText("已显示 12 / 15 个账号");
   await expect(operationNotice(page)).toContainText("账号列表已收起");
-  await expect(operationNotice(page)).toContainText("已从 15 / 15 个账号调整为显示 12 / 15 个账号，账号数据未改变，当前账号未切换。");
+  await expect(operationNotice(page)).toContainText("已从 15 / 15 个账号调整为显示 12 / 15 个账号，只调整账号列表显示范围，当前账号未切换，账号列表、库存和图纸数据均未改变。");
   await expect(currentAccountList.getByText("窗口账号14", { exact: true })).toHaveCount(0);
 
   writeFileSync(
