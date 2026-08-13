@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-13T09:53:03.373Z",
+  "generatedAt": "2026-08-13T10:17:25.304Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "542bc61da4b794846fb1f355622369451c77d959f919f03bff34310eeb798616"
+      "sha256": "8d8e08e716a88819553c50a07e8070dc0e890f9cad09941aa918b739d12fe55b"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "219de0284cf79b24964f693be6f2f4bc191f11fbf4f6925531a48df9850b4281"
+      "sha256": "74035af6858d93caa8e874da3dac5ff7d509e2f3c4fb52159644a12be1bc3c9d"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,15 +24,15 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "e80bc71cc5381831c24397f145006bb9fad7aaee4e07638d98461b977ecba1a5"
+      "sha256": "ee8b40f59717aa60468fcef3faafdb8e4afa8d5f0cc096a7437a6df7ff1b6764"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1733,
+    "sourceCheckCount": 1735,
     "reportReferenceCount": 104,
-    "checkedItemCount": 528
+    "checkedItemCount": 530
   },
   "contracts": [
     {
@@ -354,7 +354,7 @@
     {
       "id": "pattern-import-feedback",
       "requirement": "Pattern import exposes selection, preparation, recognition, and save-result busy phases with success or failure notices without mutating active account data on failures.",
-      "sourceCheckCount": 65,
+      "sourceCheckCount": 67,
       "reportEvidence": [
         {
           "reports": [
@@ -367,7 +367,9 @@
             "pattern import completion notice summarizes recognized color and bead totals",
             "pattern import shows a save-recognition-result busy phase before completion",
             "pattern name input can be cleared before import",
+            "pattern name clear keeps inventory drafts unchanged",
             "pattern name clear also clears stale failure panel",
+            "pattern name clear stale failure path keeps inventory drafts unchanged",
             "pattern import save failure preserves name and leaves no pattern record",
             "pattern import save failure preserves active account data snapshot",
             "pattern import button recovers after save failure",

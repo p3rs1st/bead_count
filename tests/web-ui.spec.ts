@@ -3580,12 +3580,27 @@ test("pattern image import recognizes a local file from the web picker", async (
   await expect(patternNameClearButton).toHaveAttribute("aria-disabled", "true");
   await expect(patternNameClearButton).toContainText("无内容");
   await patternNameInput.fill("临时图纸名称");
+  await page.getByText("库存", { exact: true }).click();
+  await page.getByPlaceholder("mard").first().fill("F2");
+  await page.getByPlaceholder("数量，负数为删").fill("6");
+  await page.getByRole("textbox", { name: "查询 MARD 色号", exact: true }).fill("B2");
+  await batchCodesInput(page).fill("C5 H07 3");
+  await batchDeltaInput(page).fill("");
+  await page.getByText("图纸", { exact: true }).click();
   await expect(patternNameClearButton).not.toHaveAttribute("aria-disabled", "true");
   await expect(patternNameClearButton).toContainText("清空");
   await patternNameClearButton.click();
   await expect(operationNotice(page)).toContainText("图纸名称已清空");
-  await expect(operationNotice(page)).toContainText("已清空待导入图纸名称，已丢弃“临时图纸名称”草稿；图纸和库存未改变。");
+  await expect(operationNotice(page)).toContainText("已清空待导入图纸名称，已丢弃“临时图纸名称”草稿；只清空待导入图纸名称，图纸、库存和库存输入均未改变。");
   await expect(patternNameInput).toHaveValue("");
+  await page.getByText("库存", { exact: true }).click();
+  await expect(page.getByPlaceholder("mard").first()).toHaveValue("F2");
+  await expect(page.getByPlaceholder("coco").first()).toHaveValue("C02");
+  await expect(page.getByPlaceholder("数量，负数为删")).toHaveValue("6");
+  await expect(page.getByRole("textbox", { name: "查询 MARD 色号", exact: true })).toHaveValue("B2");
+  await expect(page.getByRole("textbox", { name: "查询 COCO 色号", exact: true })).toHaveValue("F08");
+  await expect(batchCodesInput(page)).toHaveValue("C5 H07 3");
+  await page.getByText("图纸", { exact: true }).click();
   await expect(patternNameClearButton).toHaveAttribute("aria-disabled", "true");
   await expect(patternNameClearButton).toContainText("无内容");
 
@@ -3647,7 +3662,7 @@ test("pattern image import recognizes a local file from the web picker", async (
   await expect(patternNameClearButton).not.toHaveAttribute("aria-disabled", "true");
   await patternNameClearButton.click();
   await expect(operationNotice(page)).toContainText("图纸名称已清空");
-  await expect(operationNotice(page)).toContainText("已清空待导入图纸名称，已丢弃“坏图纸”草稿；图纸和库存未改变。");
+  await expect(operationNotice(page)).toContainText("已清空待导入图纸名称，已丢弃“坏图纸”草稿；只清空待导入图纸名称，图纸、库存和库存输入均未改变。");
   await expect(patternNameInput).toHaveValue("");
   await expect(page.getByText("图片加载失败")).toHaveCount(0);
   await patternNameInput.fill("重试图纸");
@@ -3687,6 +3702,7 @@ test("pattern image import recognizes a local file from the web picker", async (
         "pattern import target hint explains active-account pattern isolation",
         "pattern name input can be cleared before import",
         "pattern name clear notice confirms cleared pending name and unchanged pattern data",
+        "pattern name clear keeps inventory drafts unchanged",
         "generated JPEG pattern imports into pattern management",
         "browser base64 recognition completes through the UI",
         "legend-usage recognition note states the labeled color table took priority over grid-color estimation",
@@ -3704,6 +3720,7 @@ test("pattern image import recognizes a local file from the web picker", async (
         "invalid pattern image import button recovers after failure",
         "pattern import retry clears stale failure panel",
         "pattern name clear also clears stale failure panel",
+        "pattern name clear stale failure path keeps inventory drafts unchanged",
         "cancelled retry after failed pattern import leaves no failed pattern record",
         "invalid pattern image import succeeds after failure retry",
       ],

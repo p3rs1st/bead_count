@@ -4775,10 +4775,10 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "pattern-import-feedback",
-    sourceCheckCount: 65,
+    sourceCheckCount: 67,
     reportEvidenceCount: 3,
     reportCount: 6,
-    checkedItemCount: 40,
+    checkedItemCount: 42,
   },
   {
     id: "account-backup-feedback",

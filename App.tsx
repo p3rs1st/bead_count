@@ -4285,8 +4285,8 @@ function AppContent() {
     notify(
       '图纸名称已清空',
       discardedPatternName
-        ? `已清空待导入图纸名称，已丢弃“${discardedPatternName}”草稿；图纸和库存未改变。`
-        : '已清空待导入图纸名称，图纸和库存未改变。',
+        ? `已清空待导入图纸名称，已丢弃“${discardedPatternName}”草稿；只清空待导入图纸名称，图纸、库存和库存输入均未改变。`
+        : '已清空待导入图纸名称，只清空待导入图纸名称，图纸、库存和库存输入均未改变。',
       'info',
     );
   };
