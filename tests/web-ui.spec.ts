@@ -2563,7 +2563,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await restoreStateSave(page);
   await newAccountNameClearButton.click();
   await expect(operationNotice(page)).toContainText("新账号名称已清空");
-  await expect(operationNotice(page)).toContainText("已清空待创建账号名称，已丢弃“失败账号”草稿；只清空新账号名称，账号数据、账号搜索和库存编辑草稿均未改变。");
+  await expect(operationNotice(page)).toContainText("已清空待创建账号名称，已丢弃“失败账号”草稿；只清空新账号名称，账号列表、账号搜索结果、当前账号库存和库存输入草稿均未改变。");
   await expect(newAccountNameInput).toHaveValue("");
   await expect(newAccountNameClearButton).toHaveAttribute("aria-disabled", "true");
   await expect(newAccountNameClearButton).toContainText("无内容");
@@ -3134,12 +3134,14 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(createAccountNameClearButton).toContainText("清空");
   await createAccountNameClearButton.click();
   await expect(operationNotice(page)).toContainText("新账号名称已清空");
-  await expect(operationNotice(page)).toContainText("已清空待创建账号名称，已丢弃“备用账号新”草稿；只清空新账号名称，账号数据、账号搜索和库存编辑草稿均未改变。");
+  await expect(operationNotice(page)).toContainText("已清空待创建账号名称，已丢弃“备用账号新”草稿；只清空新账号名称，账号列表、账号搜索结果、当前账号库存和库存输入草稿均未改变。");
   await expect(page.getByPlaceholder("新账号名称")).toHaveValue("");
   await expect(createAccountNameClearButton).toHaveAttribute("aria-disabled", "true");
   await expect(createAccountNameClearButton).toContainText("无内容");
   await expect(accountSearchInput).toHaveValue("备用");
   await expect(page.getByLabel("当前账号搜索摘要")).toContainText("当前搜索：备用 · 1 / 4 个账号");
+  await expect(page.getByLabel("备用账号 切换账号")).toBeVisible();
+  await expect(page.getByText("主账号 · 2 色 · 180 个")).toBeVisible();
   await page.getByText("库存", { exact: true }).click();
   await expect(batchCodesInput(page)).toHaveValue("C5 H07 5\nF3 C03 4");
   await expect(batchDeltaInput(page)).toHaveValue("");
@@ -3425,7 +3427,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "duplicate account creation notice keeps pending name draft and unchanged data",
         "correcting new account name clears the stale duplicate-name notice",
         "new account name clear notice confirms only the pending name is cleared",
-        "new account name clear keeps account search and inventory drafts unchanged",
+        "new account name clear keeps account search results current account inventory and inventory drafts unchanged",
         "duplicate account rename shows failure notice and preserves account name",
         "duplicate account rename notice keeps rename draft and unchanged data",
         "correcting account rename input clears the stale duplicate-name notice",

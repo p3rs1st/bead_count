@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-13T14:33:26.345Z",
+  "generatedAt": "2026-08-13T15:01:19.798Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "6b82c42e6850b1b56fa9d2d10d987d35e0837a6872436a0e1308bac194c1f8d5"
+      "sha256": "5ab4efb1af14963c9dec9d8a9f517de7f29127f41ce22fcbcd4e241f5e13e117"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "e22b84efa5c18d05e34b26a1a8616a119d8cf00af5221ccefaaa76b548002cc3"
+      "sha256": "3734b6681d9a00257133d14c5a133d3a4e5eff5a36c822547aa477b5c21918e5"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,7 +24,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "0423d80ed70e11fbd3d6ce6a8c34aea3231a56fac5450eb8442d0393111fa971"
+      "sha256": "b5ab3b42e8d5042778f2dfe17704ec14b0ebd0c83ecf1014a58eafd6c5547dee"
     }
   ],
   "summary": {
@@ -659,7 +659,7 @@
             "duplicate account creation notice keeps pending name draft and unchanged data",
             "correcting new account name clears the stale duplicate-name notice",
             "new account name clear notice confirms only the pending name is cleared",
-            "new account name clear keeps account search and inventory drafts unchanged",
+            "new account name clear keeps account search results current account inventory and inventory drafts unchanged",
             "duplicate account rename notice keeps rename draft and unchanged data",
             "correcting account rename input clears the stale duplicate-name notice",
             "account rename start notice confirms save is required before account data changes",

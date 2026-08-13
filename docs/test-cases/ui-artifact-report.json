@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-13T14:37:52.407Z",
+  "generatedAt": "2026-08-13T15:05:49.695Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "7ed394565e6885d3366a38766883faffa9d1801cd6f9b9c46eb16dd137d800b4"
+      "sha256": "3485d7f5ddde65cc4fe7eebdcd74d5ff25287107d21971004d7ed8cdb9de3fcb"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "e22b84efa5c18d05e34b26a1a8616a119d8cf00af5221ccefaaa76b548002cc3"
+      "sha256": "3734b6681d9a00257133d14c5a133d3a4e5eff5a36c822547aa477b5c21918e5"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "0423d80ed70e11fbd3d6ce6a8c34aea3231a56fac5450eb8442d0393111fa971"
+      "sha256": "b5ab3b42e8d5042778f2dfe17704ec14b0ebd0c83ecf1014a58eafd6c5547dee"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -63,7 +63,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 37182,
+      "bytes": 36817,
       "width": 1280,
       "height": 900
     },
@@ -71,7 +71,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 34530,
+      "bytes": 34529,
       "width": 1280,
       "height": 900
     },
@@ -79,7 +79,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 33784,
+      "bytes": 33777,
       "width": 1280,
       "height": 900
     },
@@ -103,7 +103,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 121909,
+      "bytes": 117458,
       "width": 1280,
       "height": 900
     },
@@ -143,7 +143,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 85287,
+      "bytes": 81626,
       "width": 1081,
       "height": 1999
     },
@@ -1835,7 +1835,7 @@
           "duplicate account creation notice keeps pending name draft and unchanged data",
           "correcting new account name clears the stale duplicate-name notice",
           "new account name clear notice confirms only the pending name is cleared",
-          "new account name clear keeps account search and inventory drafts unchanged",
+          "new account name clear keeps account search results current account inventory and inventory drafts unchanged",
           "duplicate account rename shows failure notice and preserves account name",
           "duplicate account rename notice keeps rename draft and unchanged data",
           "correcting account rename input clears the stale duplicate-name notice",
