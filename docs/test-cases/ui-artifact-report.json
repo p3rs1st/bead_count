@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-13T12:45:35.860Z",
+  "generatedAt": "2026-08-13T13:25:33.494Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "f15888522bc88c0deb7a7da116b929f5d5c27b6786dedf15fb6940c7b2aa7f8d"
+      "sha256": "4434b82fe7d8e3ce2cfd9298e53dbb3f9f9d5e3c3ed1ce9a96c0ffb8c0849e7c"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "698ffb33830fb634874f67e13aadfc135bd599f31e593d6a2d3c9ed501a2d9a8"
+      "sha256": "92424c043cd7d2d43ab1246eb60e0fe4135259404940fee853cd4660e7726eda"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "50153206e555cac8d902a08cb4eacbd5a2641c835b0b4b9bc06b0ef2259a3a69"
+      "sha256": "d41403275fd8bac46823ee42a84ba97536f680e7c662462e7aa84a57cd6768ca"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -79,7 +79,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 33066,
+      "bytes": 33777,
       "width": 1280,
       "height": 900
     },
@@ -103,7 +103,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 121909,
+      "bytes": 124828,
       "width": 1280,
       "height": 900
     },
@@ -241,7 +241,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 159,
+      "checkedCount": 160,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -391,7 +391,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 159,
+      "checkedCount": 160,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -1988,7 +1988,8 @@
           "pattern list search empty state is explicit",
           "pattern empty states suggest clear or restore next actions",
           "pattern list search can be cleared",
-          "pattern search clear notice confirms pattern and inventory are unchanged",
+          "pattern search clear notice confirms only pattern search is cleared",
+          "pattern search clear keeps pattern and inventory input drafts unchanged",
           "pattern filter and search restore notice confirms only list view is restored",
           "pattern filter and search restore keeps pattern and inventory input drafts unchanged",
           "pattern detail rows show current stock and shortage",

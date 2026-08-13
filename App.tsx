@@ -3833,8 +3833,8 @@ function AppContent() {
     notify(
       '图纸搜索已清空',
       hasPatternSearch
-        ? `已清空“${patternSearchLabel}”搜索，原先匹配 ${filteredPatterns.length} 张 / 总用量 ${filteredPatternBeadTotal} 个；已恢复当前“${activePatternFilterLabel}”筛选，显示 ${nextFilteredPatterns.patterns.length} 张 / 总用量 ${nextFilteredPatterns.total} 个；图纸和库存未改变。`
-        : `已恢复当前“${activePatternFilterLabel}”筛选，显示 ${nextFilteredPatterns.patterns.length} 张 / 总用量 ${nextFilteredPatterns.total} 个；图纸和库存未改变。`,
+        ? `已清空“${patternSearchLabel}”搜索，原先匹配 ${filteredPatterns.length} 张 / 总用量 ${filteredPatternBeadTotal} 个；已恢复当前“${activePatternFilterLabel}”筛选，显示 ${nextFilteredPatterns.patterns.length} 张 / 总用量 ${nextFilteredPatterns.total} 个；只清空图纸搜索，图纸、库存、待导入图纸名称和库存输入草稿均未改变。`
+        : `已恢复当前“${activePatternFilterLabel}”筛选，显示 ${nextFilteredPatterns.patterns.length} 张 / 总用量 ${nextFilteredPatterns.total} 个；只清空图纸搜索，图纸、库存、待导入图纸名称和库存输入草稿均未改变。`,
       'info',
     );
   };

@@ -5086,10 +5086,16 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.getByRole("button", { name: "显示可开工图纸" }).click();
   await clearPatternSearchButton.click();
   await expect(operationNotice(page)).toContainText("图纸搜索已清空");
-  await expect(operationNotice(page)).toContainText("已清空“h7”搜索，原先匹配 0 张 / 总用量 0 个；已恢复当前“可开工”筛选，显示 1 张 / 总用量 20 个；图纸和库存未改变。");
+  await expect(operationNotice(page)).toContainText("已清空“h7”搜索，原先匹配 0 张 / 总用量 0 个；已恢复当前“可开工”筛选，显示 1 张 / 总用量 20 个；只清空图纸搜索，图纸、库存、待导入图纸名称和库存输入草稿均未改变。");
+  await expect(patternNameInput).toHaveValue("恢复筛选保留图纸名称草稿");
   await expect(patternSearchInput).toHaveValue("");
   await expect(patternFilterSummary).toContainText("当前筛选：可开工 · 1 张 · 总用量 20 个");
   await expect(clearPatternSearchButton).toContainText("无内容");
+  await page.getByText("库存", { exact: true }).click();
+  await expect(batchCodesInput(page)).toHaveValue("C5 H07 4");
+  await expect(batchDeltaInput(page)).toHaveValue("");
+  await page.getByText("图纸", { exact: true }).click();
+  await expect(patternNameInput).toHaveValue("恢复筛选保留图纸名称草稿");
   await expect(patternFilterSummary).toContainText("合并制作库存充足");
   await expect(fillFilteredPatternShortageButton).toHaveAttribute("aria-disabled", "true");
   await expect(currentPatternList.getByText("库存充足图纸", { exact: true })).toBeVisible();
@@ -5704,7 +5710,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern list search empty state is explicit",
         "pattern empty states suggest clear or restore next actions",
         "pattern list search can be cleared",
-        "pattern search clear notice confirms pattern and inventory are unchanged",
+        "pattern search clear notice confirms only pattern search is cleared",
+        "pattern search clear keeps pattern and inventory input drafts unchanged",
         "pattern filter and search restore notice confirms only list view is restored",
         "pattern filter and search restore keeps pattern and inventory input drafts unchanged",
         "pattern detail rows show current stock and shortage",
