@@ -4721,7 +4721,7 @@ function AppContent() {
         const { exportPatternExcel } = await loadFileTools();
         await exportPatternExcel(pattern, (label) => setBusyStage(label, { delay: 'file' }));
         const patternTotal = await totalPatternsBeadsResponsive([pattern]);
-        notify('导出图纸 Excel 完成', `${pattern.name} · ${pattern.beads.length} 色、${patternTotal} 个图纸用量，库存未改变。`);
+        notify('导出图纸 Excel 完成', `${pattern.name} · ${pattern.beads.length} 色、${patternTotal} 个图纸用量；只生成图纸 Excel 文件，没有修改库存、图纸、账号数据或页面草稿。`);
       },
     );
   };

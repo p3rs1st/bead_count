@@ -4673,7 +4673,7 @@ const expectedFeatureEntryEvidence = [
       "pattern export shows busy progress and disables duplicate export while preparing workbook",
       "pattern export disables other pattern actions while preparing workbook",
       "pattern export completion summarizes exported colors and bead totals",
-      "pattern export completion confirms inventory is unchanged",
+      "pattern export completion confirms only a pattern Excel file is generated and inventory, patterns, accounts, and page drafts stay unchanged",
       "pattern export download failure shows error notice and clears busy state",
       "pattern export button recovers after download failure",
       "pattern export succeeds after download failure retry",

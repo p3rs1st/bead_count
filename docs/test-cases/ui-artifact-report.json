@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-13T19:24:24.258Z",
+  "generatedAt": "2026-08-13T19:42:17.772Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "13443a6d6a29ee5b9345be12cff80a64bf2a6ebdc28d03db26a76d53dd2ad344"
+      "sha256": "8781c5b9f826c5d1662e8a3da38dda21dcfc856c2e5265ebe4a8b922675d101b"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "1d5d7e6081b0b613ed6bc2d52935070db9432f977151e0514aebd7650bcea0ec"
+      "sha256": "98603451c9c1a982a20e85b337422a31a9192b5857639c203c65ddfa4eb07f02"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "545ea7ea3614c09ef6d17c86f4371bfd9add7b194d8263eac9b2f7cf424a593b"
+      "sha256": "aac5c0a3641e163e007501974ab6984bec25c947129ad5d7f8d2d182c1b190f3"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -71,7 +71,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 34529,
+      "bytes": 34530,
       "width": 1280,
       "height": 900
     },
@@ -79,7 +79,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 33784,
+      "bytes": 33070,
       "width": 1280,
       "height": 900
     },
@@ -143,7 +143,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 81626,
+      "bytes": 85287,
       "width": 1081,
       "height": 1999
     },
@@ -2166,7 +2166,7 @@
           "pattern export shows busy progress and disables duplicate export while preparing workbook",
           "pattern export disables other pattern actions while preparing workbook",
           "pattern export completion summarizes exported colors and bead totals",
-          "pattern export completion confirms inventory is unchanged",
+          "pattern export completion confirms only a pattern Excel file is generated and inventory, patterns, accounts, and page drafts stay unchanged",
           "pattern export download failure shows error notice and clears busy state",
           "pattern export button recovers after download failure",
           "pattern export succeeds after download failure retry",
