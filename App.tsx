@@ -4339,7 +4339,7 @@ function AppContent() {
       setPatternActionId(null);
       setPatternActionDialogData(null);
       const deductSummary = await describeDeltaImpactResponsive(deductedDeltas);
-      notify(force ? '已强制扣减' : '已扣减', `已扣减 ${deductSummary}。`);
+      notify(force ? '已强制扣减' : '已扣减', `已扣减 ${deductSummary}；仅扣减当前账号库存并将「${pattern.name}」标记为已扣减，没有切换账号、修改其他图纸或页面草稿。`);
     });
   };
 
@@ -4411,7 +4411,7 @@ function AppContent() {
       setPatternActionDialogData(null);
       setRollbackPatternId(null);
       const rollbackSummary = await describeDeltaImpactResponsive(rollbackDeltas);
-      notify('已回退图纸', `已回退 ${rollbackSummary}。`);
+      notify('已回退图纸', `已回退 ${rollbackSummary}；仅恢复当前账号库存并将「${pattern.name}」恢复为未扣减，没有切换账号、修改其他图纸或页面草稿。`);
     });
   };
 

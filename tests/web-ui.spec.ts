@@ -5340,7 +5340,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(patternActionButton(page, "库存充足图纸", "导出")).toContainText("导出");
   await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 已扣减")).toBeVisible();
   await expect(operationNotice(page)).toContainText("已扣减");
-  await expect(operationNotice(page)).toContainText("已扣减 2 色、20 个拼豆。");
+  await expect(operationNotice(page)).toContainText("已扣减 2 色、20 个拼豆");
+  await expect(operationNotice(page)).toContainText("仅扣减当前账号库存并将「库存充足图纸」标记为已扣减，没有切换账号、修改其他图纸或页面草稿。");
   await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
   await expect(page.evaluate((storageKey: string) => {
     const saved = JSON.parse(window.localStorage.getItem(storageKey) ?? "{}") as {
@@ -5461,7 +5462,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("库存充足图纸 已扣影响摘要")).toHaveCount(0);
   await expect(page.getByLabel("库存充足图纸 已扣操作提示")).toHaveCount(0);
   await expect(operationNotice(page)).toContainText("已回退图纸");
-  await expect(operationNotice(page)).toContainText("已回退 2 色、20 个拼豆。");
+  await expect(operationNotice(page)).toContainText("已回退 2 色、20 个拼豆");
+  await expect(operationNotice(page)).toContainText("仅恢复当前账号库存并将「库存充足图纸」恢复为未扣减，没有切换账号、修改其他图纸或页面草稿。");
   await page.getByText("库存", { exact: true }).click();
   await expect(page.getByText("图纸账号 · 3 色 · 76 个")).toBeVisible();
 
@@ -5508,7 +5510,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("库存不足图纸 已扣影响摘要")).toContainText("已扣 6 个 · M C5 / C H07 扣 6");
   await expect(page.getByLabel("库存不足图纸 已扣操作提示")).toContainText("该图纸已扣减库存，可回退；再次扣减或重新识别需先回退。");
   await expect(operationNotice(page)).toContainText("已强制扣减");
-  await expect(operationNotice(page)).toContainText("已扣减 1 色、6 个拼豆。");
+  await expect(operationNotice(page)).toContainText("已扣减 1 色、6 个拼豆");
+  await expect(operationNotice(page)).toContainText("仅扣减当前账号库存并将「库存不足图纸」标记为已扣减，没有切换账号、修改其他图纸或页面草稿。");
   await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
   await page.getByText("库存", { exact: true }).click();
   await expect(page.getByText("图纸账号 · 3 色 · 70 个")).toBeVisible();
@@ -5532,7 +5535,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("库存不足图纸 已扣影响摘要")).toHaveCount(0);
   await expect(page.getByLabel("库存不足图纸 已扣操作提示")).toHaveCount(0);
   await expect(operationNotice(page)).toContainText("已回退图纸");
-  await expect(operationNotice(page)).toContainText("已回退 1 色、6 个拼豆。");
+  await expect(operationNotice(page)).toContainText("已回退 1 色、6 个拼豆");
+  await expect(operationNotice(page)).toContainText("仅恢复当前账号库存并将「库存不足图纸」恢复为未扣减，没有切换账号、修改其他图纸或页面草稿。");
   await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
   await page.evaluate(() => window.localStorage.removeItem("bead-count/test-busy-stage-delay-ms"));
   await page.getByText("库存", { exact: true }).click();
