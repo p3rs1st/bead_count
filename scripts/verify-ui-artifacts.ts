@@ -3127,7 +3127,7 @@ const accountSearchMatchCoverage = {
     "accessibilityHint={busyInputAccessibilityHint(accountSearchInputAccessibilityHint)}",
     "{accountSearchScopeHintText}",
     "const accountEmptyTitleText = `当前搜索“${accountSearchTerm}”下没有账号。`;",
-    "const accountEmptyActionText = '可清空搜索，或换一个账号名称、库存色号、图纸名称关键词；不会切换当前账号或修改账号列表、库存、图纸、页面草稿。';",
+    "const accountEmptyActionText = '可点“恢复全部”清空账号搜索，或换一个账号名称、库存色号、图纸名称关键词；不会切换当前账号或修改账号列表、库存、图纸、页面草稿。';",
     "{accountEmptyTitleText}",
     "{accountEmptyActionText}",
     "hasAccountSearch\n        ? `已清空“${accountSearchTerm}”搜索，原先匹配 ${filteredAccounts.length} / ${state?.accounts.length ?? 0} 个账号；已恢复全部 ${state?.accounts.length ?? 0} 个账号；只清空账号搜索，账号列表数据、当前账号库存和新账号名称草稿均未改变。`\n        : `已恢复全部 ${state?.accounts.length ?? 0} 个账号；只清空账号搜索，账号列表数据、当前账号库存和新账号名称草稿均未改变。`,",

@@ -3429,7 +3429,7 @@ function AppContent() {
       : `共 ${state.accounts.length} 个账号`
     : '';
   const accountEmptyTitleText = `当前搜索“${accountSearchTerm}”下没有账号。`;
-  const accountEmptyActionText = '可清空搜索，或换一个账号名称、库存色号、图纸名称关键词；不会切换当前账号或修改账号列表、库存、图纸、页面草稿。';
+  const accountEmptyActionText = '可点“恢复全部”清空账号搜索，或换一个账号名称、库存色号、图纸名称关键词；不会切换当前账号或修改账号列表、库存、图纸、页面草稿。';
   const accountWindowSummaryText = formatWindowedListSummaryText(
     visibleAccounts.length,
     filteredAccounts.length,

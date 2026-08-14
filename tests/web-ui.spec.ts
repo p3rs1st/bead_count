@@ -3100,7 +3100,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(page.getByLabel("当前账号搜索摘要")).toContainText("当前搜索：不存在账号 · 0 / 4 个账号");
   await expect(page.getByText("当前搜索“不存在账号”下没有账号。")).toBeVisible();
   const accountEmptyHint = page.getByLabel("账号空结果提示");
-  await expect(accountEmptyHint).toContainText("可清空搜索，或换一个账号名称、库存色号、图纸名称关键词；不会切换当前账号或修改账号列表、库存、图纸、页面草稿。");
+  await expect(accountEmptyHint).toContainText("可点“恢复全部”清空账号搜索，或换一个账号名称、库存色号、图纸名称关键词；不会切换当前账号或修改账号列表、库存、图纸、页面草稿。");
   const accountEmptyRestoreButton = accountEmptyHint.getByRole("button", { name: "恢复全部账号搜索" });
   await expect(accountEmptyRestoreButton).toBeVisible();
   await expect(accountEmptyRestoreButton).toContainText("恢复全部");
