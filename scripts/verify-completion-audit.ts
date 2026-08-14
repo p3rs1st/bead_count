@@ -3765,7 +3765,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["选择图纸", "准备图纸", "识别图纸", "保存识别结果"],
     disabledControl: "选择图片并识别",
     completionFeedback: "识别成功",
-    sourceCheckCount: 40,
+    sourceCheckCount: 41,
   },
   {
     id: "inventory-export",
@@ -4783,7 +4783,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "pattern-import-feedback",
-    sourceCheckCount: 67,
+    sourceCheckCount: 68,
     reportEvidenceCount: 3,
     reportCount: 6,
     checkedItemCount: 42,

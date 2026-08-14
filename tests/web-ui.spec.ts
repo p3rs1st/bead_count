@@ -3680,6 +3680,8 @@ test("pattern image import recognizes a local file from the web picker", async (
   await (await failedImportChooserPromise).setFiles(GENERATED_LEGEND_PATTERN_PATH);
   await expect(operationNotice(page)).toContainText("图纸识别失败");
   await expect(operationNotice(page)).toContainText("模拟图纸导入保存失败");
+  await expect(operationNotice(page)).toContainText("未扣减库存、未切换账号或修改其他图纸");
+  await expect(operationNotice(page)).toContainText("如果图纸已加入列表，会保留为识别失败并可重新识别或删除");
   await expect(page.getByLabel("正在处理：选择图纸")).toHaveCount(0);
   await expect(patternNameInput).toHaveValue("Web 导入图纸");
   await expect(patternNameInput).toBeEditable();
@@ -3730,6 +3732,8 @@ test("pattern image import recognizes a local file from the web picker", async (
   await (await invalidFileChooserPromise).setFiles(WEB_INVALID_PATTERN_PATH);
   await expect(operationNotice(page)).toContainText("图纸识别失败");
   await expect(operationNotice(page)).toContainText("图片加载失败");
+  await expect(operationNotice(page)).toContainText("未扣减库存、未切换账号或修改其他图纸");
+  await expect(operationNotice(page)).toContainText("如果图纸已加入列表，会保留为识别失败并可重新识别或删除");
   await expect(page.getByText("图片加载失败")).toHaveCount(2);
   await expect(page.getByLabel("正在处理：识别图纸")).toHaveCount(0);
   await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforeInvalidPatternImport);

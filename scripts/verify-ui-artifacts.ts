@@ -1385,6 +1385,7 @@ const busyProtectedActionCoverage = [
       "const recognitionMethod = recognitionMethodLabel(recognition.method);",
       "const recognizedBeadTotal = totalPatternBeadRows(recognition.beads);",
       "notify(`${patternDisplayName} 识别成功`, `识别方式：${recognitionMethod} · 识别到 ${recognition.beads.length} 种颜色、${recognizedBeadTotal} 个图纸用量；仅保存图纸识别结果，不会扣减库存、切换账号或修改其他图纸。`);",
+      "notify('图纸识别失败', `${message}。未扣减库存、未切换账号或修改其他图纸；如果图纸已加入列表，会保留为识别失败并可重新识别或删除。`, 'error');",
       "notify(`${pattern.name} 重新识别成功`, `识别方式：${recognitionMethod} · 识别到 ${recognition.beads.length} 种颜色、${recognizedBeadTotal} 个图纸用量；仅替换当前图纸识别结果，不会扣减库存、切换账号或修改其他图纸。`);",
       "const waitForUiPaint = () =>\n  new Promise<void>((resolve) => {\n    const resolveAfterPaint = () => setTimeout(resolve, 0);\n    if (typeof requestAnimationFrame === 'function') {\n      requestAnimationFrame(() => requestAnimationFrame(resolveAfterPaint));\n      return;\n    }\n    resolveAfterPaint();\n  });",
       "await waitForUiPaint();",

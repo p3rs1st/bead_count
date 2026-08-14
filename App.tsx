@@ -4245,7 +4245,7 @@ function AppContent() {
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error);
         setPatternError(message);
-        notify('图纸识别失败', message, 'error');
+        notify('图纸识别失败', `${message}。未扣减库存、未切换账号或修改其他图纸；如果图纸已加入列表，会保留为识别失败并可重新识别或删除。`, 'error');
         if (importedPatternId && importedPatternAccountId) {
           const currentData = stateRef.current?.dataByAccount[importedPatternAccountId] ?? emptyAccountData();
           const nextPatterns = await replacePatternByIdResponsive(currentData.patterns, importedPatternId, (item) => ({

@@ -112,7 +112,7 @@ const checks: ResponsivenessCheck[] = [
       "recognitionStatus: 'recognizing'",
       "note: '图纸已加入管理，正在识别色号用量。'",
       "notify(`${patternDisplayName} 识别成功`, `识别方式：${recognitionMethod} · 识别到 ${recognition.beads.length} 种颜色、${recognizedBeadTotal} 个图纸用量；仅保存图纸识别结果，不会扣减库存、切换账号或修改其他图纸。`);",
-      "notify('图纸识别失败', message, 'error');",
+      "notify('图纸识别失败', `${message}。未扣减库存、未切换账号或修改其他图纸；如果图纸已加入列表，会保留为识别失败并可重新识别或删除。`, 'error');",
     ],
   },
 ];
