@@ -4,6 +4,7 @@ import {
   applyDeltas,
   buildBeadDelta,
   sanitizePattern,
+  sanitizePatternResponsive,
   sortPatternBeadsByMard,
 } from "./inventory";
 import type { Account, AccountData, BackupFile, BeadDelta, Pattern } from "./types";
@@ -540,6 +541,7 @@ export const sanitizeImportedData = (imported: AccountData): AccountData => {
   return {
     inventory: applyDeltas([], inventoryDeltas),
     patterns: importedPatterns
+      .filter((pattern): pattern is Pattern => isRecord(pattern))
       .map(sanitizePattern)
       .filter((pattern) => pattern.beads.length > 0),
   };
@@ -564,7 +566,11 @@ const sanitizeImportedDataWithRowYield = async (imported: AccountData): Promise<
     if (index > 0 && index % fileTaskRowYieldInterval === 0) {
       await waitForFileTaskYield();
     }
-    const pattern = sanitizePattern(importedPatterns[index]);
+    const rawPattern = importedPatterns[index];
+    if (!isRecord(rawPattern)) {
+      continue;
+    }
+    const pattern = await sanitizePatternResponsive(rawPattern as Pattern);
     if (pattern.beads.length > 0) {
       patterns.push(pattern);
     }

@@ -4061,7 +4061,7 @@ const expectedFileTaskResponsivenessEvidence = [
     id: "backup-sanitize",
     operation: "backup import cleans large inventory and pattern lists through a yielding responsive sanitizer",
     sourceFile: "src/lib/files.ts",
-    sourceCheckCount: 8,
+    sourceCheckCount: 9,
   },
   {
     id: "inventory-delta-apply",
@@ -5190,6 +5190,7 @@ const coreReport = JSON.parse(readText("docs/test-cases/core-report.json")) as {
       positiveInventoryImportAdded: Array<{ mard: string; coco: string; count: number }>;
       sanitizedInventory: Array<{ mard: string; coco: string; count: number }>;
       sanitizedPatternCount: number;
+      ignoredInvalidPatternEntries: number;
       sanitizedPatternBeads: Array<{
         id: string;
         status: string;
@@ -9793,6 +9794,7 @@ assert.deepEqual(
     ],
     sanitizedInventory: [{ mard: "F2", coco: "C02", count: 5 }],
     sanitizedPatternCount: 2,
+    ignoredInvalidPatternEntries: 4,
     sanitizedPatternBeads: [
       {
         id: "pattern_dirty",

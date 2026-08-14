@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-14T16:18:45.670Z",
+  "generatedAt": "2026-08-14T16:48:26.547Z",
   "passed": true,
   "sourceSnapshots": [
     {
@@ -12,19 +12,19 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "b53d7b1e5d377c7bd2082f48c79551a0b9f9ef264b2227cc2d732857885e6db1"
+      "sha256": "b1c5ebe50c849084f4b22a4416b78563c3b2b6057a6f69ef492e638986317faf"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "9362b41873466ec46d2d3cd627d8b9546dfeab2dd84b2fb7fb9a29e90d164653"
+      "sha256": "4005d7bb4b6de0b78fc9663130f59b52c35d47537a6e646c1baa0b57c2fed016"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "44b7d8225fa7518c5c0457e94f96d3ee94221fd8db076865dd4d582459187e6b"
+      "sha256": "24f63b47dc60836fb8060feba4beb3368d601cf9b8a648db76db71f19c72f00a"
     },
     {
       "file": "docs/test-cases/native-manual-session-script-report.json",
-      "sha256": "0de326821ef4f6317a3cd3c7cd67a0089d7ee4012b6a7624e2c27ae88791bc2b"
+      "sha256": "539893ca17e1b48061a96113e1894762caaf489eac9ec705f246018d9b43cca1"
     }
   ],
   "summary": {
@@ -1424,7 +1424,7 @@
     }
   ],
   "recapturePlan": {
-    "currentFingerprint": "fb7413c958d6d747f233b5114d8bc690dd5e8e8178326e2480d66b54b665b514",
+    "currentFingerprint": "b8dc403351ff9d15007f92b73cb715a155ec66ecf9b98eaa9527a44538caf57e",
     "staleEvidenceCount": 38,
     "totalCaseCount": 8,
     "staleSourceOnly": {
@@ -1462,25 +1462,25 @@
               "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
               "label": "viewer-open",
               "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint fb7413c958d6d747f233b5114d8bc690dd5e8e8178326e2480d66b54b665b514"
+              "reason": "capture provenance must include current App source fingerprint b8dc403351ff9d15007f92b73cb715a155ec66ecf9b98eaa9527a44538caf57e"
             },
             {
               "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=pinch-zoomed npm run test:native-case-evidence",
               "label": "pinch-zoomed",
               "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint fb7413c958d6d747f233b5114d8bc690dd5e8e8178326e2480d66b54b665b514"
+              "reason": "capture provenance must include current App source fingerprint b8dc403351ff9d15007f92b73cb715a155ec66ecf9b98eaa9527a44538caf57e"
             },
             {
               "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=dragged-zoomed npm run test:native-case-evidence",
               "label": "dragged-zoomed",
               "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint fb7413c958d6d747f233b5114d8bc690dd5e8e8178326e2480d66b54b665b514"
+              "reason": "capture provenance must include current App source fingerprint b8dc403351ff9d15007f92b73cb715a155ec66ecf9b98eaa9527a44538caf57e"
             },
             {
               "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-closed npm run test:native-case-evidence",
               "label": "viewer-closed",
               "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint fb7413c958d6d747f233b5114d8bc690dd5e8e8178326e2480d66b54b665b514"
+              "reason": "capture provenance must include current App source fingerprint b8dc403351ff9d15007f92b73cb715a155ec66ecf9b98eaa9527a44538caf57e"
             }
           ],
           "nextCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",

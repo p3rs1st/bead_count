@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-14T16:01:16.372Z",
+  "generatedAt": "2026-08-14T16:42:05.882Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "ea26c599700cda3783444357c54c9d90f5580d359b4977e5c7f7205ebcb161eb"
+      "sha256": "cef5b537b8638f9c42d4dd4c9d649f6bff5c5808eb41271c517625b8b26dba53"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -23,7 +23,7 @@
     },
     {
       "file": "src/lib/files.ts",
-      "sha256": "cd18168c2ca71d70bb32ec7c5d011aea223af87a4954c9949980036cd3bbcb31"
+      "sha256": "6331a59c0b63e44c214c100414b2c9f95df89c7380d3874aec4839f9f43bed49"
     },
     {
       "file": "src/lib/storage.ts",
@@ -47,7 +47,7 @@
       "file": "docs/test-cases/ui/desktop-accounts.png",
       "project": "desktop",
       "view": "accounts",
-      "bytes": 36950,
+      "bytes": 36300,
       "width": 1280,
       "height": 900
     },
@@ -1500,7 +1500,7 @@
         "id": "backup-sanitize",
         "operation": "backup import cleans large inventory and pattern lists through a yielding responsive sanitizer",
         "sourceFile": "src/lib/files.ts",
-        "sourceCheckCount": 8
+        "sourceCheckCount": 9
       },
       {
         "id": "inventory-delta-apply",
