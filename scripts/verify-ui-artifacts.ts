@@ -1406,7 +1406,7 @@ const busyProtectedActionCoverage = [
     sourceChecks: [
       "if (isActionBlockedByBusy()) {\n      return;\n    }\n    await runBusy(\n      '导出库存',",
       "'导出库存'",
-      "await exportInventoryExcel(activeData, (label) => setBusyStage(label, { delay: 'file' }));",
+      "await exportInventoryExcel(activeData, activeAccount ?? { id: activeAccountId || 'account', name: activeAccountName }, (label) => setBusyStage(label, { delay: 'file' }));",
       "notifyExportStarted('库存导出', `${activeAccountName} 的库存 Excel 已开始生成，包含 ${activeData.inventory.length} 色、${totalBeads} 个拼豆`);",
       "await onProgress?.(\"生成库存表\");",
       "await onProgress?.(\"准备库存文件\");",

@@ -4773,7 +4773,7 @@ function AppContent() {
       async () => {
         notifyExportStarted('库存导出', `${activeAccountName} 的库存 Excel 已开始生成，包含 ${activeData.inventory.length} 色、${totalBeads} 个拼豆`);
         const { exportInventoryExcel } = await loadFileTools();
-        await exportInventoryExcel(activeData, (label) => setBusyStage(label, { delay: 'file' }));
+        await exportInventoryExcel(activeData, activeAccount ?? { id: activeAccountId || 'account', name: activeAccountName }, (label) => setBusyStage(label, { delay: 'file' }));
       },
       {
         kind: 'success',

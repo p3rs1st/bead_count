@@ -1215,7 +1215,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   const inventoryDownload = await inventoryDownloadPromise;
   await page.evaluate(() => window.localStorage.removeItem("bead-count/test-file-stage-delay-ms"));
   await page.evaluate(() => window.localStorage.removeItem("bead-count/test-busy-stage-delay-ms"));
-  expect(inventoryDownload.suggestedFilename()).toMatch(/^bead_inventory_\d+\.xlsx$/);
+  expect(inventoryDownload.suggestedFilename()).toMatch(/^bead_inventory_主账号_\d+\.xlsx$/);
   const inventoryDownloadPath = await inventoryDownload.path();
   expect(inventoryDownloadPath).toBeTruthy();
   const inventoryWorkbook = XLSX.read(readFileSync(inventoryDownloadPath ?? ""), { type: "buffer" });

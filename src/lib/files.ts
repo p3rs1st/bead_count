@@ -83,6 +83,13 @@ export const safePatternExcelFileName = (pattern: Pick<Pattern, "id" | "name">) 
   return `pattern_${baseName}.xlsx`;
 };
 
+export const safeInventoryExcelFileName = (account: Pick<Account, "id" | "name">, timestamp = Date.now()) => {
+  const safeName = String(account.name ?? "").replace(/[^a-zA-Z0-9_\-\u4e00-\u9fff]+/g, "_").slice(0, 30);
+  const safeFallbackId = String(account.id ?? "").replace(/[^a-zA-Z0-9_-]+/g, "_").slice(0, 60);
+  const baseName = safeName || (safeFallbackId && /[a-zA-Z0-9]/.test(safeFallbackId) ? safeFallbackId : "account");
+  return `bead_inventory_${baseName}_${timestamp}.xlsx`;
+};
+
 export const safeBackupZipFileName = (account: Pick<Account, "id" | "name">, timestamp = Date.now()) => {
   const safeName = String(account.name ?? "").replace(/[^a-zA-Z0-9_\-\u4e00-\u9fff]+/g, "_").slice(0, 30);
   const safeFallbackId = String(account.id ?? "").replace(/[^a-zA-Z0-9_-]+/g, "_").slice(0, 60);
@@ -295,13 +302,13 @@ export const createInventoryWorkbookResponsive = async (data: AccountData) => {
   return XLSX.write(workbook, { type: "base64", bookType: "xlsx" });
 };
 
-export const exportInventoryExcel = async (data: AccountData, onProgress?: FileProgress) => {
+export const exportInventoryExcel = async (data: AccountData, account: Pick<Account, "id" | "name">, onProgress?: FileProgress) => {
   await onProgress?.("生成库存表");
   await waitForFileTaskYield();
   const base64 = await createInventoryWorkbookResponsive(data);
   await waitForFileTaskYield();
   await onProgress?.("准备库存文件");
-  const fileName = `bead_inventory_${Date.now()}.xlsx`;
+  const fileName = safeInventoryExcelFileName(account);
   const browserUri = await downloadBase64InBrowser(fileName, base64);
   if (browserUri) {
     return browserUri;

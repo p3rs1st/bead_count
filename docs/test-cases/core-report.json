@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-14T15:26:11.108Z",
+  "generatedAt": "2026-08-14T15:49:38.721Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-core.ts",
-      "sha256": "6605aaa689e1e7541181a4867c636670d98042ea9d22d0a968ee830e02b56764"
+      "sha256": "dcc5dd2b4843ebdfd627b1f0f2d558cc819b50d6addf49531076600dc4edd44f"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "src/lib/files.ts",
-      "sha256": "68062cacc2264528f66f393542396ec00e0f8a065cf3f1b4d887d70ab3fb5ac2"
+      "sha256": "a22e4b2fda8adf716c13b32d8820ace0e3d1d04f11575e355ac23c7bb2ddbbe1"
     },
     {
       "file": "src/lib/storage.ts",
@@ -83,6 +83,7 @@
     ],
     "files": [
       "inventory workbook rows",
+      "inventory Excel export filenames identify the account and stay basename-safe",
       "backup ZIP export filenames identify the account and stay basename-safe",
       "pattern workbook rows use natural MARD sorting",
       "pattern Excel export filenames stay writable and basename-safe",
@@ -188,6 +189,12 @@
   "fileResults": {
     "inventoryWorkbook": {
       "rowCount": 2,
+      "safeInventoryFileNames": [
+        "bead_inventory_测试账号_1785905074260.xlsx",
+        "bead_inventory__bad_account_id_1785905074260.xlsx",
+        "bead_inventory_account_1785905074260.xlsx",
+        "bead_inventory_主账号_库存_数据_1785905074260.xlsx"
+      ],
       "safeBackupFileNames": [
         "bead_count_backup_测试账号_1785905074260.zip",
         "bead_count_backup__bad_account_id_1785905074260.zip",

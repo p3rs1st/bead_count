@@ -15,6 +15,7 @@ import {
   parseBackupZipBase64,
   parseExcelDeltasBase64,
   safeBackupZipFileName,
+  safeInventoryExcelFileName,
   safePatternExcelFileName,
   sanitizeImportedData,
   sanitizeImportedDataResponsive,
@@ -912,6 +913,21 @@ const runFileChecks = async () => {
   assert.equal(inventoryRows.length, 2, "inventory workbook exports every color");
   assert.equal(inventoryRows[0].mard, "F2", "inventory workbook keeps MARD code");
   assert.equal(inventoryRows[0].数量, 100, "inventory workbook keeps count");
+  assert.deepEqual(
+    [
+      safeInventoryExcelFileName(account, 1785905074260),
+      safeInventoryExcelFileName({ id: "../bad/account:id", name: "" }, 1785905074260),
+      safeInventoryExcelFileName({ id: "...", name: "" }, 1785905074260),
+      safeInventoryExcelFileName({ id: "acct_named", name: "主账号/库存 数据" }, 1785905074260),
+    ],
+    [
+      "bead_inventory_测试账号_1785905074260.xlsx",
+      "bead_inventory__bad_account_id_1785905074260.xlsx",
+      "bead_inventory_account_1785905074260.xlsx",
+      "bead_inventory_主账号_库存_数据_1785905074260.xlsx",
+    ],
+    "inventory Excel export filenames identify the account and stay basename-safe",
+  );
 
   const patternRows = readWorkbookRows(createPatternWorkbook(pattern));
   assert.equal(patternRows.length, 2, "pattern workbook exports every recognized color");
@@ -1306,6 +1322,12 @@ const runFileChecks = async () => {
   return {
     inventoryWorkbook: {
       rowCount: inventoryRows.length,
+      safeInventoryFileNames: [
+        safeInventoryExcelFileName(account, 1785905074260),
+        safeInventoryExcelFileName({ id: "../bad/account:id", name: "" }, 1785905074260),
+        safeInventoryExcelFileName({ id: "...", name: "" }, 1785905074260),
+        safeInventoryExcelFileName({ id: "acct_named", name: "主账号/库存 数据" }, 1785905074260),
+      ],
       safeBackupFileNames: [
         safeBackupZipFileName(account, 1785905074260),
         safeBackupZipFileName({ id: "../bad/account:id", name: "" }, 1785905074260),
@@ -1698,6 +1720,7 @@ const saveArtifacts = (
         ],
         files: [
           "inventory workbook rows",
+          "inventory Excel export filenames identify the account and stay basename-safe",
           "backup ZIP export filenames identify the account and stay basename-safe",
           "pattern workbook rows use natural MARD sorting",
           "pattern Excel export filenames stay writable and basename-safe",
