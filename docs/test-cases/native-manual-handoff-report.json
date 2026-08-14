@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-14T19:50:30.169Z",
+  "generatedAt": "2026-08-14T20:22:31.730Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "9d2963545e77506354886e40e35eec136974e77ecb929cd5fbbec9a95f6cda6d"
+      "sha256": "c31bdd5ceb06aabf8e94d651a3c9da5b8abf8cd92af69f9d4404e54c010c74f4"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -19,11 +19,11 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "d54f51beeceea2dbbbf1cf19ff34875294eb484aad49e26ea4b2c4e1ef8f5e0a"
+      "sha256": "210cc6a2826565a456ba8b73207ff72bea05f1e482448533c6a4384c674c1dde"
     },
     {
       "file": "scripts/verify-native-target-handoff-consistency.ts",
-      "sha256": "b04ef6421340215d42321918983b87f1776a9b661e12628c1486408c6c32e427"
+      "sha256": "2f28f1d2847f83cc12f55f66a84d5fb1cba3b0878036f2fdb3d193878115344a"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -99,23 +99,23 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "d1f6dea562d4fbedc52c100165b5bbf7541c6b7e150f04661ca89873ee494e97"
+      "sha256": "20b0e8f870832ab86c2ee578fdfbaf31eec0ecd1332f36e1037b7e1558a73d67"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "b976ca3cd5a4142e34eeb400730c302586bc2e247b5e0f0bb3f25dade5ba36b6"
+      "sha256": "fd4a06006d869383a5aff5bb6b5912debc0838ef5ec11b3803d807c13e644420"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "c83cc5195d6408b0048752a47026d1ef892a5bc119626bc9076c4f761a18f8e1"
+      "sha256": "2f34d7fe98f882bbbcb147ee5a528ed37baab0569e4b4033e63dfadf93afb28e"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "1d39adb1646aec54c64b106400695ac72c52bb0a7915a776776ca2dc3eb4d5f7"
+      "sha256": "79be954255012abca306db160ff132445a08799aa94df97f78d2dca7869fae3f"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "e52b27b75a2c9ee91f6b0900ec242c967c0e1d3265ca96d501984637f00afeb6"
+      "sha256": "b4b7efe30da84302085d3ca329dceaa09d1471ec69932baa0cfdf706705ade23"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -195,7 +195,7 @@
   "runbook": {
     "file": "docs/test-cases/native-manual-runbook.md",
     "report": "docs/test-cases/native-manual-runbook-report.json",
-    "commandCount": 46,
+    "commandCount": 47,
     "requiredCommands": [
       "adb devices -l",
       "npm run test:native-device-evidence",
@@ -212,6 +212,7 @@
       "npm run test:wireless-adb-target",
       "WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
       "WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
+      "WIRELESS_ADB_RETRY_HISTORICAL=1 RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
       "npm run test:native-target-signal",
       "npm run test:native-unblocker",
       "npm run test:native-manual-session-script",
@@ -372,6 +373,7 @@
       "npm run test:wireless-adb-target",
       "WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
       "WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
+      "WIRELESS_ADB_RETRY_HISTORICAL=1 RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
       "npm run test:native-target-signal",
       "npm run test:native-unblocker",
       "npm run test:native-target-signal",
@@ -601,6 +603,7 @@
       "Run `npm run test:wireless-adb-target` to discover wireless adb services if USB adb is not already online.",
       "If the device shows a pairing code, run `WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target`; the pair code is redacted from saved reports.",
       "If the device is already paired, run `WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target`.",
+      "If a prior device endpoint may still be reusable, run `WIRELESS_ADB_RETRY_HISTORICAL=1 RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target`; it writes sidecar diagnostic evidence only.",
       "Run `npm run test:native-target-signal` after a target signal appears.",
       "Run `npm run test:native-unblocker`; continue only when it reports a native target signal.",
       "Run `npm run test:native-target-signal` to confirm the target signal after unblocker refresh.",

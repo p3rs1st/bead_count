@@ -115,6 +115,8 @@ const WIRELESS_ADB_PAIR_COMMAND =
   "WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target";
 const WIRELESS_ADB_CONNECT_COMMAND =
   "WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target";
+const WIRELESS_ADB_RETRY_HISTORICAL_COMMAND =
+  "WIRELESS_ADB_RETRY_HISTORICAL=1 RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target";
 const BASE_DEVICE_EVIDENCE = [
   `${DEVICE_EVIDENCE_DIR}/adb-devices.txt`,
   `${DEVICE_EVIDENCE_DIR}/device-props.txt`,
@@ -650,6 +652,7 @@ const requiredCommands = [
   WIRELESS_ADB_DISCOVER_COMMAND,
   WIRELESS_ADB_PAIR_COMMAND,
   WIRELESS_ADB_CONNECT_COMMAND,
+  WIRELESS_ADB_RETRY_HISTORICAL_COMMAND,
   "npm run test:native-target-signal",
   "npm run test:native-unblocker",
   "npm run test:native-manual-session-script",
@@ -766,7 +769,12 @@ const wirelessAdbPairIndex = runbook.indexOf(WIRELESS_ADB_PAIR_COMMAND, wireless
 assert(wirelessAdbPairIndex > -1, "runbook must expose the guarded wireless adb pair command after discovery");
 const wirelessAdbConnectIndex = runbook.indexOf(WIRELESS_ADB_CONNECT_COMMAND, wirelessAdbPairIndex);
 assert(wirelessAdbConnectIndex > -1, "runbook must expose the guarded wireless adb connect command after pairing guidance");
-const targetSignalRefreshIndex = runbook.indexOf("npm run test:native-target-signal", wirelessAdbConnectIndex);
+const wirelessAdbRetryHistoricalIndex = runbook.indexOf(WIRELESS_ADB_RETRY_HISTORICAL_COMMAND, wirelessAdbConnectIndex);
+assert(
+  wirelessAdbRetryHistoricalIndex > -1,
+  "runbook must expose the guarded historical wireless adb retry command after direct connect guidance",
+);
+const targetSignalRefreshIndex = runbook.indexOf("npm run test:native-target-signal", wirelessAdbRetryHistoricalIndex);
 assert(targetSignalRefreshIndex > -1, "runbook must refresh the target-signal report after the native-target wait helper");
 const nativeUnblockerIndex = runbook.indexOf("npm run test:native-unblocker", targetSignalRefreshIndex);
 assert(nativeUnblockerIndex > -1, "runbook must refresh the full native unblocker after the target-signal report");
@@ -787,7 +795,8 @@ assert(
     nativeTargetWaitIndex < wirelessAdbDiscoverIndex &&
     wirelessAdbDiscoverIndex < wirelessAdbPairIndex &&
     wirelessAdbPairIndex < wirelessAdbConnectIndex &&
-    wirelessAdbConnectIndex < targetSignalRefreshIndex &&
+    wirelessAdbConnectIndex < wirelessAdbRetryHistoricalIndex &&
+    wirelessAdbRetryHistoricalIndex < targetSignalRefreshIndex &&
     targetSignalRefreshIndex < nativeUnblockerIndex &&
     nativeUnblockerIndex < targetSignalConfirmIndex &&
     targetSignalConfirmIndex < sessionScriptIndex &&

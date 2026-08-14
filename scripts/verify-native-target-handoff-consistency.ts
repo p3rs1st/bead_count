@@ -149,6 +149,8 @@ const WIRELESS_ADB_PAIR_COMMAND =
   "WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target";
 const WIRELESS_ADB_CONNECT_COMMAND =
   "WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target";
+const WIRELESS_ADB_RETRY_HISTORICAL_COMMAND =
+  "WIRELESS_ADB_RETRY_HISTORICAL=1 RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target";
 const sourceSnapshotPaths = [
   "scripts/verify-native-target-handoff-consistency.ts",
   "scripts/stableGeneratedReport.ts",
@@ -178,6 +180,7 @@ const canonicalizePostSignalCommands = (commands: readonly string[]) =>
         WIRELESS_ADB_DISCOVER_COMMAND,
         WIRELESS_ADB_PAIR_COMMAND,
         WIRELESS_ADB_CONNECT_COMMAND,
+        WIRELESS_ADB_RETRY_HISTORICAL_COMMAND,
       ].includes(command),
   );
 const assertIncludesAll = (label: string, text: string, snippets: readonly string[]) => {
@@ -252,8 +255,9 @@ assert(
     WIRELESS_ADB_DISCOVER_COMMAND,
     WIRELESS_ADB_PAIR_COMMAND,
     WIRELESS_ADB_CONNECT_COMMAND,
+    WIRELESS_ADB_RETRY_HISTORICAL_COMMAND,
   ].every((command) => handoffReport.recommendedSession.recommendedConnectedDeviceSequence.includes(command)),
-  "handoff connected-device sequence must include wireless adb discovery, pair, and connect commands before post-signal refresh",
+  "handoff connected-device sequence must include wireless adb discovery, pair, connect, and historical retry commands before post-signal refresh",
 );
 assert(
   handoffPostSignalCommands.includes("NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh"),

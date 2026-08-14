@@ -408,6 +408,8 @@ const wirelessAdbPairCommand =
   "WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target";
 const wirelessAdbConnectCommand =
   "WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target";
+const wirelessAdbRetryHistoricalCommand =
+  "WIRELESS_ADB_RETRY_HISTORICAL=1 RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target";
 const nativeTargetWaitEvidence = "docs/test-cases/native-target-signal-wait-report.json";
 const nativeHostCapabilityCommand = "npm run test:native-host-capability";
 const nativeHostCapabilityEvidence = "docs/test-cases/native-host-capability-report.json";
@@ -1502,7 +1504,7 @@ const expectedVerificationDocSnippets = [
   {
     id: "native-readiness-recommended-session",
     snippet:
-      "Records `recommendedNativeManualSession`, including the session preflight, 8-step connected-device sequence, guarded all-in-one command, and completed-candidate init/readiness/apply commands.",
+      "Records `recommendedNativeManualSession`, including the session preflight, connected-device sequence, guarded all-in-one command, and completed-candidate init/readiness/apply commands.",
   },
   {
     id: "native-readiness-default-candidate-gate",
@@ -1536,6 +1538,7 @@ const expectedVerificationDocNpmCommands = [
   "npm run test:wireless-adb-target",
   wirelessAdbPairCommand,
   wirelessAdbConnectCommand,
+  wirelessAdbRetryHistoricalCommand,
   "npm run native-target-wait",
   "npm run test:native-target-wait",
   "npm run test:native-target-signal",
@@ -2589,7 +2592,7 @@ const expectedNativeManualNextActionsAssertions = [
   "every capture command in the next action report comes from the generated queue",
   "every capture case exposes which completion blockers can be closed after passed native/manual evidence",
   "native target wait, unblocker refresh, and target-signal confirmation are surfaced before session execution",
-  "wireless adb discovery and guarded pair/connect commands are surfaced before connected-device execution",
+  "wireless adb discovery and guarded pair/connect/historical retry commands are surfaced before connected-device execution",
   "preparation, capture, and finalization npm scripts exist in package.json",
   "capture command shell helper remains dry-run gated before adb-backed execution",
   "capture provenance checklist is surfaced in the capture phase before connected-device execution",
@@ -12251,7 +12254,7 @@ assert.deepEqual(
     },
     {
       id: "discover-wireless-adb-target",
-      action: "Discover wireless adb mDNS services and print guarded pair/connect commands for a real Android device.",
+      action: "Discover wireless adb mDNS services and print guarded pair/connect/historical retry commands for a real Android device.",
       command: "npm run test:wireless-adb-target",
       evidence: "docs/test-cases/wireless-adb-target-report.json",
       executableNow: true,
@@ -17104,6 +17107,7 @@ assert.deepEqual(
     "npm run test:wireless-adb-target",
     "WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
     "WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
+    wirelessAdbRetryHistoricalCommand,
     "npm run test:native-target-signal",
     "npm run test:native-unblocker",
     "npm run test:native-target-signal",
@@ -20702,6 +20706,7 @@ assert.deepEqual(
     "npm run test:wireless-adb-target",
     "WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
     "WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
+    wirelessAdbRetryHistoricalCommand,
     "npm run test:native-target-signal",
     "npm run test:native-unblocker",
     "npm run test:native-target-signal",
@@ -21620,6 +21625,7 @@ assert.deepEqual(
       "Run `npm run test:wireless-adb-target` to discover wireless adb services if USB adb is not already online.",
       "If the device shows a pairing code, run `WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target`; the pair code is redacted from saved reports.",
       "If the device is already paired, run `WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target`.",
+      "If a prior device endpoint may still be reusable, run `WIRELESS_ADB_RETRY_HISTORICAL=1 RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target`; it writes sidecar diagnostic evidence only.",
       "Run `npm run test:native-target-signal` after a target signal appears.",
       "Run `npm run test:native-unblocker`; continue only when it reports a native target signal.",
       "Run `npm run test:native-target-signal` to confirm the target signal after unblocker refresh.",
@@ -24721,6 +24727,7 @@ assert.deepEqual(
     "npm run test:wireless-adb-target",
     "WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
     "WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
+    wirelessAdbRetryHistoricalCommand,
     "npm run test:native-target-signal",
     "npm run test:native-unblocker",
     "npm run test:native-target-signal",
@@ -27222,7 +27229,7 @@ assert.deepEqual(
     },
     {
       id: "discover-wireless-adb-target",
-      action: "Discover wireless adb mDNS services and print guarded pair/connect commands for a real Android device.",
+      action: "Discover wireless adb mDNS services and print guarded pair/connect/historical retry commands for a real Android device.",
       command: "npm run test:wireless-adb-target",
       evidence: "docs/test-cases/wireless-adb-target-report.json",
       executableNow: true,

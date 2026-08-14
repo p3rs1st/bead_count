@@ -325,6 +325,8 @@ const WIRELESS_ADB_PAIR_COMMAND =
   "WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target";
 const WIRELESS_ADB_CONNECT_COMMAND =
   "WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target";
+const WIRELESS_ADB_RETRY_HISTORICAL_COMMAND =
+  "WIRELESS_ADB_RETRY_HISTORICAL=1 RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target";
 const APP_SOURCE_FINGERPRINT_FILES = [
   "App.tsx",
   "app.json",
@@ -362,7 +364,7 @@ const assertions = [
   "every capture command in the next action report comes from the generated queue",
   "every capture case exposes which completion blockers can be closed after passed native/manual evidence",
   "native target wait, unblocker refresh, and target-signal confirmation are surfaced before session execution",
-  "wireless adb discovery and guarded pair/connect commands are surfaced before connected-device execution",
+  "wireless adb discovery and guarded pair/connect/historical retry commands are surfaced before connected-device execution",
   "preparation, capture, and finalization npm scripts exist in package.json",
   "capture command shell helper remains dry-run gated before adb-backed execution",
   "capture provenance checklist is surfaced in the capture phase before connected-device execution",
@@ -1274,6 +1276,7 @@ const recommendedSession = {
     WIRELESS_ADB_DISCOVER_COMMAND,
     WIRELESS_ADB_PAIR_COMMAND,
     WIRELESS_ADB_CONNECT_COMMAND,
+    WIRELESS_ADB_RETRY_HISTORICAL_COMMAND,
     ...nativeTargetConnectCommands.slice(1),
     sessionCommands[2].command,
     "npm run test:native-manual-session-preflight",
@@ -1306,13 +1309,14 @@ const recommendedSession = {
 assert(
   recommendedSession.recommendedConnectedDeviceSequence.includes(WIRELESS_ADB_DISCOVER_COMMAND) &&
     recommendedSession.recommendedConnectedDeviceSequence.includes(WIRELESS_ADB_PAIR_COMMAND) &&
-    recommendedSession.recommendedConnectedDeviceSequence.includes(WIRELESS_ADB_CONNECT_COMMAND),
-  "recommended connected-device sequence must surface wireless adb discovery, pairing, and connection commands",
+    recommendedSession.recommendedConnectedDeviceSequence.includes(WIRELESS_ADB_CONNECT_COMMAND) &&
+    recommendedSession.recommendedConnectedDeviceSequence.includes(WIRELESS_ADB_RETRY_HISTORICAL_COMMAND),
+  "recommended connected-device sequence must surface wireless adb discovery, pairing, connection, and historical retry commands",
 );
 assert(
   recommendedSession.recommendedConnectedDeviceSequence.indexOf(WIRELESS_ADB_DISCOVER_COMMAND) >
     recommendedSession.recommendedConnectedDeviceSequence.indexOf(nativeTargetConnectCommands[0]) &&
-    recommendedSession.recommendedConnectedDeviceSequence.indexOf(WIRELESS_ADB_CONNECT_COMMAND) <
+    recommendedSession.recommendedConnectedDeviceSequence.indexOf(WIRELESS_ADB_RETRY_HISTORICAL_COMMAND) <
       recommendedSession.recommendedConnectedDeviceSequence.indexOf("npm run test:native-target-signal"),
   "recommended connected-device sequence must place wireless adb commands between target wait and target-signal refresh",
 );

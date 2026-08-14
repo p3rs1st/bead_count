@@ -1237,6 +1237,7 @@ assert.deepEqual(
     "npm run test:wireless-adb-target",
     "WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
     "WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
+    "WIRELESS_ADB_RETRY_HISTORICAL=1 RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
     "npm run test:native-target-signal",
     "npm run test:native-unblocker",
     "npm run test:native-target-signal",
@@ -2809,6 +2810,9 @@ const wirelessAdbPairCommand = requireRecommendedSessionCommand(
 const wirelessAdbConnectCommand = requireRecommendedSessionCommand(
   "WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
 );
+const wirelessAdbRetryHistoricalCommand = requireRecommendedSessionCommand(
+  "WIRELESS_ADB_RETRY_HISTORICAL=1 RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
+);
 const refreshTargetSignalCommand = requireRecommendedSessionCommand("npm run test:native-target-signal");
 const refreshUnblockerCommand = requireRecommendedSessionCommand("npm run test:native-unblocker");
 const generateSessionScriptCommand = requireRecommendedSessionCommand("npm run test:native-manual-session-script");
@@ -2842,6 +2846,7 @@ const connectedDeviceQuickStart: ConnectedDeviceQuickStart = {
     `Run \`${wirelessAdbDiscoverCommand}\` to discover wireless adb services if USB adb is not already online.`,
     `If the device shows a pairing code, run \`${wirelessAdbPairCommand}\`; the pair code is redacted from saved reports.`,
     `If the device is already paired, run \`${wirelessAdbConnectCommand}\`.`,
+    `If a prior device endpoint may still be reusable, run \`${wirelessAdbRetryHistoricalCommand}\`; it writes sidecar diagnostic evidence only.`,
     `Run \`${refreshTargetSignalCommand}\` after a target signal appears.`,
     `Run \`${refreshUnblockerCommand}\`; continue only when it reports a native target signal.`,
     `Run \`${refreshTargetSignalCommand}\` to confirm the target signal after unblocker refresh.`,

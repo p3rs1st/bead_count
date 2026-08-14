@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-14T19:50:30.481Z",
+  "generatedAt": "2026-08-14T20:22:32.043Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-target-handoff-consistency.ts",
-      "sha256": "b04ef6421340215d42321918983b87f1776a9b661e12628c1486408c6c32e427"
+      "sha256": "2f28f1d2847f83cc12f55f66a84d5fb1cba3b0878036f2fdb3d193878115344a"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,23 +11,23 @@
     },
     {
       "file": "docs/test-cases/native-target-signal-report.json",
-      "sha256": "811c50da3cb8b6b0f33ca382fa5bbd26c0e00a508ae93b47acd22080df9b5fa1"
+      "sha256": "eb2e2c0498476fb0ba655994fbf063b30a96cf6a3cd5c0f84ac25b196ce29bff"
     },
     {
       "file": "docs/test-cases/native-target-signal.md",
-      "sha256": "68bf3da16420b4d17dd91343ceaf8d4181d22fe91ce0b90033a9cfd5e544caa4"
+      "sha256": "6441ac7d407b15311f5ce8bd30ef4a9d3ff18e43f9aa61cefa6e74acb73cf738"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "980bee8f944c8bfaee2fe661de20f07bb51132c580a60016ac5844d776e73e1b"
+      "sha256": "4701fdd27b1beb11afd8a1d344a7e2aef72c233bd1d2b8116e695a62cc53cbae"
     },
     {
       "file": "docs/test-cases/native-manual-handoff.md",
-      "sha256": "df86110ad5de7aebaefdeb724c0e78c626ab748b91222abb710a2b3eb757a5c1"
+      "sha256": "b87d0878e67184ef764f069d65d0f8b87d59c0febebcb1c6667465c6b7aea5d7"
     },
     {
       "file": "docs/verification.md",
-      "sha256": "e0fec7fd826b80d0374a8284f488f71b747fb6693b802c2470767598fa2a1290"
+      "sha256": "9c81383e332f920442a8568c8d93f95caf2939f09d88d0985e29aaf2e3fddfd5"
     }
   ],
   "passed": true,
@@ -83,6 +83,7 @@
     "npm run test:wireless-adb-target",
     "WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
     "WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
+    "WIRELESS_ADB_RETRY_HISTORICAL=1 RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
     "npm run test:native-target-signal",
     "npm run test:native-unblocker",
     "npm run test:native-target-signal",

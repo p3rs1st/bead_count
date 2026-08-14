@@ -324,7 +324,7 @@ let report = {
         `Use ${ADB} directly if adb is not on PATH.`,
         "Use a host with hardware virtualization/KVM or connect a real Android device.",
         `For host adb/KVM/emulator diagnostics, run ${NATIVE_HOST_CAPABILITY_COMMAND}; it writes ${NATIVE_HOST_CAPABILITY_ARTIFACT} and is not completion evidence.`,
-        `For wireless adb discovery and guarded pair/connect commands, run ${WIRELESS_ADB_TARGET_COMMAND}; it writes ${WIRELESS_ADB_TARGET_ARTIFACT} and is not completion evidence.`,
+        `For wireless adb discovery and guarded pair/connect/historical retry commands, run ${WIRELESS_ADB_TARGET_COMMAND}; it writes ${WIRELESS_ADB_TARGET_ARTIFACT} and is not completion evidence.`,
         `While waiting for the target, run ${NATIVE_TARGET_WAIT_COMMAND}; it writes docs/test-cases/native-target-signal-wait-report.json and is not completion evidence.`,
         "After a new native target signal, run npm run test:native-target-signal, npm run test:native-unblocker, npm run test:native-target-signal, npm run test:native-manual-session-script, and npm run native-manual-post-signal-check before preparing device fixtures.",
         `Then refresh npm run test:native-readiness and use ${NATIVE_READINESS_REPORT_ARTIFACT} nativeManualCaseNextSteps for the per-case CASE_ID/CAPTURE_LABEL commands.`,

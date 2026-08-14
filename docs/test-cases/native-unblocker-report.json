@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-14T18:36:53.645Z",
+  "generatedAt": "2026-08-14T20:15:47.950Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-unblocker.ts",
-      "sha256": "d554a8fc1443000dfa506c213c5470cf68eb20e5f45c60690608d804a494570e"
+      "sha256": "1206fb405370e400de65277ce1825ac2398bc8374e35d803940a1605e0453373"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -168,7 +168,7 @@
     "Use /data00/home/liucaiyu/Android/Sdk/platform-tools/adb directly if adb is not on PATH.",
     "Use a host with hardware virtualization/KVM or connect a real Android device.",
     "For host adb/KVM/emulator diagnostics, run npm run test:native-host-capability; it writes docs/test-cases/native-host-capability-report.json and is not completion evidence.",
-    "For wireless adb discovery and guarded pair/connect commands, run npm run test:wireless-adb-target; it writes docs/test-cases/wireless-adb-target-report.json and is not completion evidence.",
+    "For wireless adb discovery and guarded pair/connect/historical retry commands, run npm run test:wireless-adb-target; it writes docs/test-cases/wireless-adb-target-report.json and is not completion evidence.",
     "While waiting for the target, run NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait; it writes docs/test-cases/native-target-signal-wait-report.json and is not completion evidence.",
     "After a new native target signal, run npm run test:native-target-signal, npm run test:native-unblocker, npm run test:native-target-signal, npm run test:native-manual-session-script, and npm run native-manual-post-signal-check before preparing device fixtures.",
     "Then refresh npm run test:native-readiness and use docs/test-cases/native-readiness-report.json nativeManualCaseNextSteps for the per-case CASE_ID/CAPTURE_LABEL commands.",

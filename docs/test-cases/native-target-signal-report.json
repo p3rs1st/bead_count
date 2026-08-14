@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-14T18:36:53.966Z",
+  "generatedAt": "2026-08-14T20:16:34.864Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-target-signal.ts",
-      "sha256": "d0c793440fd665b248b968efe0fcec76b1e7ae63951e649e7a128bbfda542f4d"
+      "sha256": "49e8184f1b0b7a8f90a8512b3845a2553576285128d25bbff4662f44b0c9fb07"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "14220933e7ffc377b4368290a7ed88223ed4fe6b9a8f49623ab3fc8ae664a387"
+      "sha256": "bb78418d5882c8bd8332771c3a1e5ce435759f8e623f355c0c4e3c81e2e81a1e"
     }
   ],
   "passed": true,
@@ -107,7 +107,7 @@
     },
     {
       "id": "discover-wireless-adb-target",
-      "action": "Discover wireless adb mDNS services and print guarded pair/connect commands for a real Android device.",
+      "action": "Discover wireless adb mDNS services and print guarded pair/connect/historical retry commands for a real Android device.",
       "command": "npm run test:wireless-adb-target",
       "evidence": "docs/test-cases/wireless-adb-target-report.json",
       "executableNow": true,

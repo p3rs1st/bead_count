@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-14T18:49:51.688Z",
+  "generatedAt": "2026-08-14T19:59:02.415Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
-      "sha256": "b1af37fd51e7a917eb0c0c7fffbf7d375a9126beb504d5f42f41721fc0dfcddd"
+      "sha256": "0fb4fb5ec10bce64a8f71a0abceededec83f8643b4ac2c4d19ebadfaf94bda8b"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -23,7 +23,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "b976ca3cd5a4142e34eeb400730c302586bc2e247b5e0f0bb3f25dade5ba36b6"
+      "sha256": "fd4a06006d869383a5aff5bb6b5912debc0838ef5ec11b3803d807c13e644420"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -256,6 +256,7 @@
       "npm run test:wireless-adb-target",
       "WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
       "WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
+      "WIRELESS_ADB_RETRY_HISTORICAL=1 RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
       "npm run test:native-target-signal",
       "npm run test:native-unblocker",
       "npm run test:native-manual-session-script",
@@ -809,6 +810,7 @@
       "npm run test:wireless-adb-target",
       "WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
       "WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
+      "WIRELESS_ADB_RETRY_HISTORICAL=1 RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
       "npm run test:native-target-signal",
       "npm run test:native-unblocker",
       "npm run test:native-target-signal",

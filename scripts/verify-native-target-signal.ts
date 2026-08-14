@@ -190,7 +190,7 @@ const currentDiagnosticActions = [
   },
   {
     id: "discover-wireless-adb-target",
-    action: "Discover wireless adb mDNS services and print guarded pair/connect commands for a real Android device.",
+    action: "Discover wireless adb mDNS services and print guarded pair/connect/historical retry commands for a real Android device.",
     command: WIRELESS_ADB_TARGET_COMMAND,
     evidence: WIRELESS_ADB_TARGET_ARTIFACT,
     executableNow: true,
@@ -597,7 +597,7 @@ assert(
       report.nextCommands.some((command) => command.includes(WIRELESS_ADB_PAIR_COMMAND)) &&
       nativeTargetSignalMarkdown.includes(WIRELESS_ADB_TARGET_COMMAND) &&
       nativeTargetSignalMarkdown.includes(WIRELESS_ADB_TARGET_ARTIFACT)),
-  "blocked native target signal guidance must expose wireless adb discovery and guarded pair/connect commands",
+  "blocked native target signal guidance must expose wireless adb discovery and guarded pair/connect/historical retry commands",
 );
 assert(
   report.currentDiagnosticActions.every(

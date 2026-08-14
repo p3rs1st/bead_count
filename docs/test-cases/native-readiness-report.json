@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-14T19:50:29.556Z",
+  "generatedAt": "2026-08-14T20:22:31.114Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-readiness.ts",
@@ -19,27 +19,27 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "d1f6dea562d4fbedc52c100165b5bbf7541c6b7e150f04661ca89873ee494e97"
+      "sha256": "20b0e8f870832ab86c2ee578fdfbaf31eec0ecd1332f36e1037b7e1558a73d67"
     },
     {
       "file": "docs/test-cases/android-emulator-probe-report.json",
-      "sha256": "38329aca857de2c824ccfb4065624f3a203082ea0e22db114ea38d54b6624d4b"
+      "sha256": "2247b507d3a34740454cea04324de770d588964a73be31f27cd6803b1ee86b31"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "1d39adb1646aec54c64b106400695ac72c52bb0a7915a776776ca2dc3eb4d5f7"
+      "sha256": "79be954255012abca306db160ff132445a08799aa94df97f78d2dca7869fae3f"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "c83cc5195d6408b0048752a47026d1ef892a5bc119626bc9076c4f761a18f8e1"
+      "sha256": "2f34d7fe98f882bbbcb147ee5a528ed37baab0569e4b4033e63dfadf93afb28e"
     },
     {
       "file": "docs/test-cases/native-manual-result-candidate-init-report.json",
-      "sha256": "f2bef688e635f1465c760fae35b14f25d7faa0e61bcb31551b8342c3f81984f8"
+      "sha256": "f2dfe650c808234895f93dd1b2e2f985d46d58c0741d3f568f5303ee967c2bbe"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "c165e16e2a53f1dbc1f3da701c1105a2b3602d8bc37edbf24ea1552b0ef02d49"
+      "sha256": "d5d3d5b7ca345e16ebea8dee96d9546addafe0966f4eb3c5ff200c2ba0e39bfd"
     }
   ],
   "automatedNativeReady": false,
@@ -947,6 +947,7 @@
       "npm run test:wireless-adb-target",
       "WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
       "WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
+      "WIRELESS_ADB_RETRY_HISTORICAL=1 RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
       "npm run test:native-target-signal",
       "npm run test:native-unblocker",
       "npm run test:native-target-signal",
