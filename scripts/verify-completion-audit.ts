@@ -2351,6 +2351,7 @@ const expectedNativeManualSessionScriptAssertions = [
   "generated session shell delegates capture execution to the existing dry-run-gated capture helper",
   "generated session shell preserves prepare, capture, and finalization command order from the next-actions report",
   "generated session shell exposes per-phase execution through NATIVE_SESSION_PHASE",
+  "generated session shell exposes connect-target as a guidance-only phase",
   "generated session shell prints the result-entry checklist command and artifacts before finalization",
   "generated session shell prints result-entry checklist prompt counts in plan mode",
   "generated session shell prints a concise connected-device quick start before dense case handoff details",
@@ -2387,6 +2388,7 @@ const expectedNativeManualSessionPreflightAssertions = [
   "device session preflight records current adb online-device state",
   "device session preflight preserves the native rerun gate from the generated session plan",
   "device session preflight requires the phase-gated session shell file and capture helper gates",
+  "device session preflight requires connect-target to remain a guidance-only phase",
   "device session preflight requires session parser negative checks before device execution",
   "device session preflight requires capture preflight to fail closed before the capture helper while the native rerun gate is closed",
   "device session preflight verifies the APK and local fixture inputs exist before device execution",
@@ -16230,6 +16232,7 @@ assert.deepEqual(
   nativeManualSessionScriptReport.script.phases,
   [
     "plan",
+	    "connect-target",
     "post-signal-check",
     "prepare",
     "capture-dry-run",

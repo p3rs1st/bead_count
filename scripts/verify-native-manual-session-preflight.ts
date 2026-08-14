@@ -484,6 +484,7 @@ const assertions = [
   "device session preflight records current adb online-device state",
   "device session preflight preserves the native rerun gate from the generated session plan",
   "device session preflight requires the phase-gated session shell file and capture helper gates",
+  "device session preflight requires connect-target to remain a guidance-only phase",
   "device session preflight requires session parser negative checks before device execution",
   "device session preflight requires capture preflight to fail closed before the capture helper while the native rerun gate is closed",
   "device session preflight verifies the APK and local fixture inputs exist before device execution",
@@ -948,6 +949,9 @@ assert(
     sessionShell.includes("require_finalization_candidate") &&
     sessionShell.includes("reject_forbidden_finalization_candidate") &&
     sessionShell.includes("require_all_phase_finalization_confirmation") &&
+    sessionShell.includes("run_connect_target_guidance") &&
+    sessionShell.includes("connect-target is guidance-only") &&
+    sessionShell.includes("does not execute adb") &&
     sessionShell.includes("RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE") &&
     sessionShell.includes("Set MANUAL_NATIVE_RESULTS_PATH") &&
     sessionShell.includes("MANUAL_NATIVE_RESULTS_PATH must point to a separate completed candidate") &&
@@ -986,6 +990,7 @@ assert.deepEqual(
 assert.equal(sessionScriptReport.script.phaseVariable, "NATIVE_SESSION_PHASE");
 assert.deepEqual(sessionScriptReport.script.phases, [
   "plan",
+  "connect-target",
   "post-signal-check",
   "prepare",
   "capture-dry-run",

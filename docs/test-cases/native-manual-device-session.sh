@@ -255,7 +255,7 @@ print_plan() {
   echo "Capture device-evidence ready check: docs/test-cases/native-device-evidence-report.json assessment.deviceEvidenceReady"
   echo
   echo "Connected-device quick start:"
-  echo "  1. Connect a real Android device or stable simulator that can launch the app UI."
+  echo '  1. Connect a real Android device or stable simulator that can launch the app UI.'
   echo '  2. Run NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait while connecting the target; it is wait evidence only, not completion evidence.'
   echo '  3. Run npm run test:wireless-adb-target to discover wireless adb services if USB adb is not already online.'
   echo '  4. If the device shows a pairing code, run WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target; the pair code is redacted from saved reports.'
@@ -266,14 +266,14 @@ print_plan() {
   echo '  9. Run npm run test:native-target-signal to confirm the target signal after unblocker refresh.'
   echo '  10. Run npm run test:native-manual-session-script to refresh the phase-gated session helper.'
   echo '  11. Run npm run native-manual-post-signal-check; continue only when the post-signal gates pass.'
-  echo "  12. Run NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh"
-  echo "  13. Rerun npm run test:native-manual-session-preflight after prepare."
-  echo "  14. Run NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh"
-  echo "  15. Run NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh"
+  echo '  12. Run NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh'
+  echo '  13. Rerun npm run test:native-manual-session-preflight after prepare.'
+  echo '  14. Run NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh'
+  echo '  15. Run NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh'
   echo '  16. Fill docs/test-cases/native-manual-result-entry-checklist.md, then initialize docs/test-cases/manual-native-results.completed-candidate.json.'
   echo '  17. Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness.'
   echo '  18. Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply.'
-  echo "  19. Optionally run NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh as the session-wrapper finalization check."
+  echo '  19. Optionally run NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh as the session-wrapper finalization check.'
   echo "  Do not run blocked emulator/package-reuse attempts again until the native target signal changes."
   echo
   echo "Next recommended capture:"
@@ -311,6 +311,7 @@ print_plan() {
   echo "  Keep the same case and label across dry run, preflight, and interactive capture."
   echo
   echo "Phases:"
+  echo "  NATIVE_SESSION_PHASE=connect-target bash docs/test-cases/native-manual-device-session.sh"
   echo "  NATIVE_SESSION_PHASE=post-signal-check RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh"
   echo "  NATIVE_SESSION_PHASE=prepare  RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh"
   echo "  NATIVE_SESSION_PHASE=capture-dry-run bash docs/test-cases/native-manual-device-session.sh"
@@ -583,6 +584,41 @@ print_plan() {
   echo '6. Run native result readiness before apply; capture output alone is not completion evidence.'
 }
 
+run_connect_target_guidance() {
+  if [[ "${RUN_NATIVE_SESSION:-0}" == "1" ]]; then
+    echo "connect-target is guidance-only; run the printed commands yourself after replacing any wireless adb placeholders." >&2
+    return 1
+  fi
+  echo "Connect-target guidance only."
+  echo 'Recommended adb command: adb (resolved from bootstrapped Android SDK platform-tools PATH)'
+  echo 'Fallback adb command: /data00/home/liucaiyu/Android/Sdk/platform-tools/adb (absolute Android SDK platform-tools path for shells that do not bootstrap PATH)'
+  echo 'Native rerun gate: blocked_until_new_native_target_signal'
+  echo 'Repeat blocked native attempts: false'
+  echo 'Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.'
+  echo "Connected-device quick start:"
+  echo '  1. Connect a real Android device or stable simulator that can launch the app UI.'
+  echo '  2. Run NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait while connecting the target; it is wait evidence only, not completion evidence.'
+  echo '  3. Run npm run test:wireless-adb-target to discover wireless adb services if USB adb is not already online.'
+  echo '  4. If the device shows a pairing code, run WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target; the pair code is redacted from saved reports.'
+  echo '  5. If the device is already paired, run WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target.'
+  echo '  6. If a prior device endpoint may still be reusable, run WIRELESS_ADB_RETRY_HISTORICAL=1 RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target; it writes sidecar diagnostic evidence only.'
+  echo '  7. Run npm run test:native-target-signal after a target signal appears.'
+  echo '  8. Run npm run test:native-unblocker; continue only when it reports a native target signal.'
+  echo '  9. Run npm run test:native-target-signal to confirm the target signal after unblocker refresh.'
+  echo '  10. Run npm run test:native-manual-session-script to refresh the phase-gated session helper.'
+  echo '  11. Run npm run native-manual-post-signal-check; continue only when the post-signal gates pass.'
+  echo '  12. Run NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh'
+  echo '  13. Rerun npm run test:native-manual-session-preflight after prepare.'
+  echo '  14. Run NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh'
+  echo '  15. Run NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh'
+  echo '  16. Fill docs/test-cases/native-manual-result-entry-checklist.md, then initialize docs/test-cases/manual-native-results.completed-candidate.json.'
+  echo '  17. Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness.'
+  echo '  18. Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply.'
+  echo '  19. Optionally run NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh as the session-wrapper finalization check.'
+  echo "Replace <device-ip:pair-port>, <pair-code>, and <device-ip:connect-port> before running wireless adb commands."
+  echo "This phase does not execute adb, does not collect native evidence, and does not create completion evidence."
+}
+
 run_post_signal_check() {
   echo "Refreshing post-signal native/manual gates."
   run_command 'npm run test:native-target-signal'
@@ -643,6 +679,9 @@ validate_session_gates
 case "$PHASE" in
   plan)
     print_plan
+    ;;
+  connect-target)
+    run_connect_target_guidance
     ;;
   post-signal-check)
     run_post_signal_check

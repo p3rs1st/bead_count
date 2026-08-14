@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-14T20:47:09.375Z",
+  "generatedAt": "2026-08-14T21:07:36.291Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "968d51b018f38492908bc511bb19217c214a2121e05305bf73e79e38653b6438"
+      "sha256": "d6b3664615b8d93441eb005f7280e35309fb069fc151e03c7165c0db99ed133d"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -23,19 +23,19 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "8c38a22e9a88991968afd6a0998fad2aa30d48c95fb61a2a459393bf71b2d7ae"
+      "sha256": "f8807fe1560c0813243c30e17c935153a8c4e7ed1c4f4906aa390565a2352e76"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "7e0e39c12cd34c51997633056e4fa2b288cf6fa14b4f7439de37b5effa20b446"
+      "sha256": "f166cc87b93f1532e6fa5df4a80caea1bc7d4a2944618f45599b033d329fd25e"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "322feeb67bbee0ced50db1b8eae1d0e483d6373c8ed0631e7a2aba42e41028d6"
+      "sha256": "fcd11a70949ae7188a5ea38377bcd9bbb092bf9a2a38e98b565475c7b51aa970"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "ea1ebfaf84ef80d2dc3328d2055f6925a422697907f618ac22b46fe16b97d89e"
+      "sha256": "816711dd92246aaf5c606162c014bda1178b6378025bd962f4e2719187a64439"
     }
   ],
   "passed": true,
@@ -77,8 +77,8 @@
   },
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "f3255402f0b0c01d115938cf4ecc15b4fe2f6929df712886bf666304c54ef69a",
-    "lineCount": 682,
+    "sha256": "1283ffb708945cd34405e8075e11b0c8a81aeb38c1c2dddd112fc90cfc3f2199",
+    "lineCount": 721,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
     "phaseVariable": "NATIVE_SESSION_PHASE",
@@ -100,6 +100,7 @@
     "fallbackAdbCommandSource": "absolute Android SDK platform-tools path for shells that do not bootstrap PATH",
     "phases": [
       "plan",
+      "connect-target",
       "post-signal-check",
       "prepare",
       "capture-dry-run",
@@ -668,6 +669,7 @@
     "    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt: capture provenance must include current App source fingerprint 1dbb845ccf71ce04506395dac23ad03cc46963d965ac680bf4a2346a89bcbb23",
     "  Keep the same case and label across dry run, preflight, and interactive capture.",
     "Phases:",
+    "  NATIVE_SESSION_PHASE=connect-target bash docs/test-cases/native-manual-device-session.sh",
     "  NATIVE_SESSION_PHASE=post-signal-check RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
     "  NATIVE_SESSION_PHASE=prepare  RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
     "  NATIVE_SESSION_PHASE=capture-dry-run bash docs/test-cases/native-manual-device-session.sh",
@@ -1356,6 +1358,7 @@
     "generated session shell delegates capture execution to the existing dry-run-gated capture helper",
     "generated session shell preserves prepare, capture, and finalization command order from the next-actions report",
     "generated session shell exposes per-phase execution through NATIVE_SESSION_PHASE",
+    "generated session shell exposes connect-target as a guidance-only phase",
     "generated session shell prints the result-entry checklist command and artifacts before finalization",
     "generated session shell prints result-entry checklist prompt counts in plan mode",
     "generated session shell prints a concise connected-device quick start before dense case handoff details",
