@@ -1101,6 +1101,41 @@ const runFileChecks = async () => {
     true,
     "backup export still stores readable pattern images after one image read fails",
   );
+  const duplicateImagePatternA = { ...pattern, id: "pattern_duplicate_a", imageUri: "file:///duplicate-a.jpg" };
+  const duplicateImagePatternB = { ...pattern, id: "pattern_duplicate_b", imageUri: "file:///duplicate-b.jpg" };
+  const duplicateImageABytes = buildGridPattern();
+  const duplicateImageBBytes = buildVariableCellGridPattern();
+  const backupWithDuplicateImageNamesBase64 = await createBackupZipBase64(
+    account,
+    {
+      ...data,
+      patterns: [duplicateImagePatternA, duplicateImagePatternB],
+    },
+    async (sourcePattern) => ({
+      fileName: "same-name.jpg",
+      base64: sourcePattern.id === "pattern_duplicate_a" ? duplicateImageABytes : duplicateImageBBytes,
+    }),
+  );
+  const { manifest: backupWithDuplicateImageNamesManifest, zip: backupWithDuplicateImageNamesZip } =
+    await parseBackupZipBase64(backupWithDuplicateImageNamesBase64);
+  assert.deepEqual(
+    backupWithDuplicateImageNamesManifest.patternImages,
+    {
+      pattern_duplicate_a: "patterns/same-name.jpg",
+      pattern_duplicate_b: "patterns/same-name_2.jpg",
+    },
+    "backup export keeps duplicate source image names as distinct ZIP entries",
+  );
+  assert.equal(
+    await backupWithDuplicateImageNamesZip.file("patterns/same-name.jpg")?.async("base64"),
+    duplicateImageABytes,
+    "backup export preserves the first duplicate-named image bytes",
+  );
+  assert.equal(
+    await backupWithDuplicateImageNamesZip.file("patterns/same-name_2.jpg")?.async("base64"),
+    duplicateImageBBytes,
+    "backup export preserves the second duplicate-named image bytes",
+  );
   const backupWithUnsafeImageNamesBase64 = await createBackupZipBase64(
     account,
     {
@@ -1383,6 +1418,13 @@ const runFileChecks = async () => {
         readableImagePresent: Boolean(
           await backupWithMissingImageZip.file(backupWithMissingImageManifest.patternImages?.pattern_export_image_ok ?? "")?.async("base64"),
         ),
+      },
+      duplicateImageNameExport: {
+        patternImages: backupWithDuplicateImageNamesManifest.patternImages,
+        firstImageBytesMatch:
+          (await backupWithDuplicateImageNamesZip.file("patterns/same-name.jpg")?.async("base64")) === duplicateImageABytes,
+        secondImageBytesMatch:
+          (await backupWithDuplicateImageNamesZip.file("patterns/same-name_2.jpg")?.async("base64")) === duplicateImageBBytes,
       },
       unsafeImageNameExport: backupWithUnsafeImageNamesManifest.patternImages,
     },

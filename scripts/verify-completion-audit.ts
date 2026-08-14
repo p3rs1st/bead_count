@@ -5163,6 +5163,18 @@ const coreReport = JSON.parse(readText("docs/test-cases/core-report.json")) as {
         patternImagePath: string;
         patternImageBytesMatch: boolean;
       };
+      missingImageExport: {
+        patternCount: number;
+        missingImagePath: string | null;
+        readableImagePath: string;
+        readableImagePresent: boolean;
+      };
+      duplicateImageNameExport: {
+        patternImages: Record<string, string>;
+        firstImageBytesMatch: boolean;
+        secondImageBytesMatch: boolean;
+      };
+      unsafeImageNameExport: Record<string, string>;
     };
     backupErrors: {
       invalidZip: string;
@@ -9741,6 +9753,14 @@ assert.deepEqual(
       missingImagePath: null,
       readableImagePath: "patterns/pattern_export_image_ok.jpg",
       readableImagePresent: true,
+    },
+    duplicateImageNameExport: {
+      patternImages: {
+        pattern_duplicate_a: "patterns/same-name.jpg",
+        pattern_duplicate_b: "patterns/same-name_2.jpg",
+      },
+      firstImageBytesMatch: true,
+      secondImageBytesMatch: true,
     },
     unsafeImageNameExport: {
       pattern_empty_name: "patterns/pattern_empty_name.jpg",

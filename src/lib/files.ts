@@ -76,6 +76,27 @@ const safeBackupPatternImageFileName = (fileName: string, fallbackId: string) =>
   return safeName;
 };
 
+const uniqueZipEntryName = (fileName: string, usedNames: Set<string>) => {
+  if (!usedNames.has(fileName)) {
+    usedNames.add(fileName);
+    return fileName;
+  }
+  const slashIndex = fileName.lastIndexOf("/");
+  const directory = slashIndex >= 0 ? fileName.slice(0, slashIndex + 1) : "";
+  const basename = slashIndex >= 0 ? fileName.slice(slashIndex + 1) : fileName;
+  const extensionIndex = basename.lastIndexOf(".");
+  const stem = extensionIndex > 0 ? basename.slice(0, extensionIndex) : basename;
+  const extension = extensionIndex > 0 ? basename.slice(extensionIndex) : "";
+  let suffix = 2;
+  let candidate = `${directory}${stem}_${suffix}${extension}`;
+  while (usedNames.has(candidate)) {
+    suffix += 1;
+    candidate = `${directory}${stem}_${suffix}${extension}`;
+  }
+  usedNames.add(candidate);
+  return candidate;
+};
+
 export const safePatternExcelFileName = (pattern: Pick<Pattern, "id" | "name">) => {
   const safeName = String(pattern.name ?? "").replace(/[^a-zA-Z0-9_\-\u4e00-\u9fff]+/g, "_").slice(0, 30);
   const safeFallbackId = String(pattern.id ?? "").replace(/[^a-zA-Z0-9_-]+/g, "_").slice(0, 60);
@@ -383,6 +404,7 @@ export const createBackupZipBase64 = async (
 ) => {
   const zip = new JSZip();
   const patternImages: Record<string, string> = {};
+  const usedPatternImageNames = new Set<string>();
   const zipFileOptions = options?.entryDate ? { date: options.entryDate } : undefined;
   const patternCount = data.patterns.length;
   if (patternCount) {
@@ -417,7 +439,7 @@ export const createBackupZipBase64 = async (
         image = null;
       }
       if (image) {
-        const fileName = `patterns/${safeBackupPatternImageFileName(image.fileName, pattern.id)}`;
+        const fileName = uniqueZipEntryName(`patterns/${safeBackupPatternImageFileName(image.fileName, pattern.id)}`, usedPatternImageNames);
         patternImages[pattern.id] = fileName;
         zip.file(fileName, image.base64, { base64: true, ...zipFileOptions });
       }

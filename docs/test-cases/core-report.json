@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-14T15:49:38.721Z",
+  "generatedAt": "2026-08-14T16:01:14.552Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-core.ts",
-      "sha256": "dcc5dd2b4843ebdfd627b1f0f2d558cc819b50d6addf49531076600dc4edd44f"
+      "sha256": "a45e40193c563a33c46bab1f5b8dd7282167efe2773000c25460bbe5e208617b"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "src/lib/files.ts",
-      "sha256": "a22e4b2fda8adf716c13b32d8820ace0e3d1d04f11575e355ac23c7bb2ddbbe1"
+      "sha256": "cd18168c2ca71d70bb32ec7c5d011aea223af87a4954c9949980036cd3bbcb31"
     },
     {
       "file": "src/lib/storage.ts",
@@ -283,6 +283,14 @@
         "missingImagePath": null,
         "readableImagePath": "patterns/pattern_export_image_ok.jpg",
         "readableImagePresent": true
+      },
+      "duplicateImageNameExport": {
+        "patternImages": {
+          "pattern_duplicate_a": "patterns/same-name.jpg",
+          "pattern_duplicate_b": "patterns/same-name_2.jpg"
+        },
+        "firstImageBytesMatch": true,
+        "secondImageBytesMatch": true
       },
       "unsafeImageNameExport": {
         "pattern_empty_name": "patterns/pattern_empty_name.jpg",
