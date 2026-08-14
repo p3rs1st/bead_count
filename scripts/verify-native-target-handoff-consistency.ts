@@ -47,6 +47,7 @@ type NativeTargetSignalReport = {
     doesNotRecordManualCaseEvidence: boolean;
     requiresPostSignalRefresh: boolean;
   };
+  postSignalVerificationCommands: string[];
   unblockSequence: NativeTargetUnblockStep[];
   completionBoundary: {
     isCompletionEvidence: boolean;
@@ -242,6 +243,11 @@ assert.equal(completionAuditReport.nextRequiredGate.currentWaitAction.command, N
 assert.equal(completionAuditReport.currentNativeTargetSignalStatus.waitReportEvidence, NATIVE_TARGET_WAIT_EVIDENCE);
 assert.deepEqual(targetPostSignalCommands, commonPostSignalEntryCommands);
 assert.deepEqual(handoffUnblockCommands, targetUnblockCommands);
+assert.deepEqual(
+  targetSignalReport.postSignalVerificationCommands,
+  completionAuditReport.verificationCommandsAfterNewSignal,
+  "target-signal JSON report must mirror the full completion-audit post-signal verification sequence",
+);
 assert.deepEqual(
   auditPostSignalCommands.slice(0, commonPostSignalEntryCommands.length),
   [...commonPostSignalEntryCommands],
