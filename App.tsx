@@ -3907,7 +3907,7 @@ function AppContent() {
     }
     const collection = COLOR_COLLECTIONS.find((item) => item.id === collectionId);
     if (!collection) {
-      notify('无法填入色卡', '没有找到对应的色卡集合，请重新选择。', 'error');
+      notify('无法填入色卡', '没有找到对应的色卡集合，请重新选择；未写入批量输入，库存数量、单色编辑草稿、查询输入和页面筛选均未改变。', 'error');
       return;
     }
     await runBusy('生成色卡', async () => {
@@ -4496,12 +4496,12 @@ function AppContent() {
       return;
     }
     if (!pattern.imageUri) {
-      notify('无法重新识别图纸', '该图纸没有可用图片，请重新导入图片。', 'error');
+      notify('无法重新识别图纸', '该图纸没有可用图片，请重新导入图片；未重新识别图片，也没有修改图纸、库存、账号数据或页面草稿。', 'error');
       return;
     }
     const patternImageUri = pattern.imageUri;
     if (pattern.status === 'deducted') {
-      notify('无法重新识别图纸', '该图纸已经扣减过，请先回退库存后再重新识别。', 'error');
+      notify('无法重新识别图纸', '该图纸已经扣减过，请先回退库存后再重新识别；未重新识别图片，也没有修改图纸、库存、账号数据或页面草稿。', 'error');
       return;
     }
     const accountId = state?.activeAccountId;
@@ -4596,7 +4596,7 @@ function AppContent() {
       return;
     }
     if (!pattern.imageUri) {
-      notify('无法放大图纸', '该图纸没有可预览图片。', 'error');
+      notify('无法放大图纸', '该图纸没有可预览图片；未打开全屏查看，也没有修改图纸、库存、账号数据或页面草稿。', 'error');
       return;
     }
     zoomedPatternRef.current = pattern;
