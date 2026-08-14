@@ -4002,7 +4002,7 @@ const expectedAccessibilityStateEvidence = [
   {
     id: "color-suggestion-menu",
     requirement: "color suggestion menus remain tappable without a full-screen modal intercepting later controls",
-    sourceCheckCount: 41,
+    sourceCheckCount: 43,
   },
   {
     id: "input-purpose-labels",
@@ -4769,7 +4769,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "inventory-feedback",
-    sourceCheckCount: 258,
+    sourceCheckCount: 264,
     reportEvidenceCount: 2,
     reportCount: 4,
     checkedItemCount: 73,

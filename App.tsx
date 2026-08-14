@@ -2734,10 +2734,11 @@ function AppContent() {
       normalizedInventoryMardSearch,
       normalizedInventoryCocoSearch,
     );
+    const isSameFilter = nextFilter === inventoryFilter;
     setInventoryFilter(nextFilter);
     notify(
-      '库存筛选已切换',
-      `已切到“${nextFilterLabel}”，当前${hasInventorySearch ? `搜索 ${nextFilteredInventory.searchLabel} 下` : ''}显示 ${nextFilteredInventory.items.length} 色 / ${nextFilteredInventory.total} 个；只切换库存列表视图，库存数量、单色编辑、批量输入和查询草稿均未改变。`,
+      isSameFilter ? '库存筛选已保持' : '库存筛选已切换',
+      `${isSameFilter ? '已保持' : '已切到'}“${nextFilterLabel}”，当前${hasInventorySearch ? `搜索 ${nextFilteredInventory.searchLabel} 下` : ''}显示 ${nextFilteredInventory.items.length} 色 / ${nextFilteredInventory.total} 个；只${isSameFilter ? '确认' : '切换'}库存列表视图，库存数量、单色编辑、批量输入和查询草稿均未改变。`,
       'info',
     );
   };
@@ -2756,10 +2757,11 @@ function AppContent() {
       normalizedPatternMardSearch,
       normalizedPatternCocoSearch,
     );
+    const isSameFilter = nextFilter === patternFilter;
     setPatternFilter(nextFilter);
     notify(
-      '图纸筛选已切换',
-      `已切到“${nextFilterLabel}”，当前${hasPatternSearch ? `搜索 ${nextFilteredPatterns.searchLabel} 下` : ''}显示 ${nextFilteredPatterns.patterns.length} 张 / 总用量 ${nextFilteredPatterns.total} 个；没有修改图纸、库存、账号数据或页面草稿。`,
+      isSameFilter ? '图纸筛选已保持' : '图纸筛选已切换',
+      `${isSameFilter ? '已保持' : '已切到'}“${nextFilterLabel}”，当前${hasPatternSearch ? `搜索 ${nextFilteredPatterns.searchLabel} 下` : ''}显示 ${nextFilteredPatterns.patterns.length} 张 / 总用量 ${nextFilteredPatterns.total} 个；只${isSameFilter ? '确认' : '切换'}图纸列表视图，没有修改图纸、库存、账号数据或页面草稿。`,
       'info',
     );
   };

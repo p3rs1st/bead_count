@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-14T09:04:17.042Z",
+  "generatedAt": "2026-08-14T09:26:21.509Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "2a38c68431f6a587f77e5d68ba5dc1fef9b43aaa567c4a0bf904d588b2f9ffd2"
+      "sha256": "d29fbd935c1a1bde41be7413122f46bb94a00ba90cb80afe1031f5e43e0ed912"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "68a299493d30815a6a22f10a700155d358f04fab78d31946cebaa7bb4f605f55"
+      "sha256": "f9ee67764683979091c07e275feedfc42deb59c9310c1221a43125e5643c82ff"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "a0f02fde9c89a44ad5617e7133d09552c272543a514a4173397a920e4c786efb"
+      "sha256": "00c71d88b60c7424c671ec15f76da6543bb4513e2c8d2a3627095d5cf00448a7"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -63,7 +63,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 37186,
+      "bytes": 36524,
       "width": 1280,
       "height": 900
     },
@@ -79,7 +79,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 33160,
+      "bytes": 33866,
       "width": 1280,
       "height": 900
     },
@@ -87,7 +87,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 27344,
+      "bytes": 27348,
       "width": 1280,
       "height": 900
     },
@@ -103,7 +103,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 121913,
+      "bytes": 117462,
       "width": 1280,
       "height": 900
     },
@@ -183,7 +183,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 449261,
+      "bytes": 448025,
       "width": 1081,
       "height": 1999
     },
@@ -1442,7 +1442,7 @@
       {
         "id": "color-suggestion-menu",
         "requirement": "color suggestion menus remain tappable without a full-screen modal intercepting later controls",
-        "sourceCheckCount": 41
+        "sourceCheckCount": 43
       },
       {
         "id": "input-purpose-labels",

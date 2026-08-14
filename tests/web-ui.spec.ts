@@ -1903,6 +1903,10 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(operationNotice(page)).toContainText("库存筛选已切换");
   await expect(operationNotice(page)).toContainText("已切到“低库存”，当前搜索 F08 下显示 1 色 / 10 个；只切换库存列表视图，库存数量、单色编辑、批量输入和查询草稿均未改变。");
   await expect(inventoryFilterSummary).toContainText("当前筛选：低库存 · 搜索：F08 · 1 色 · 10 个");
+  await page.getByRole("button", { name: "显示低库存颜色" }).click();
+  await expect(operationNotice(page)).toContainText("库存筛选已保持");
+  await expect(operationNotice(page)).toContainText("已保持“低库存”，当前搜索 F08 下显示 1 色 / 10 个；只确认库存列表视图，库存数量、单色编辑、批量输入和查询草稿均未改变。");
+  await expect(inventoryFilterSummary).toContainText("当前筛选：低库存 · 搜索：F08 · 1 色 · 10 个");
   await expect(page.getByText("mard 色号")).toHaveCount(0);
   await expect(currentInventoryList.getByText("B2", { exact: true })).toBeVisible();
   await clearInventorySearchButton.click();
@@ -5118,7 +5122,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(currentPatternList.getByText("库存充足图纸")).toHaveCount(0);
   await page.getByRole("button", { name: "显示可开工图纸" }).click();
   await expect(operationNotice(page)).toContainText("图纸筛选已切换");
-  await expect(operationNotice(page)).toContainText("已切到“可开工”，当前搜索 h7 下显示 0 张 / 总用量 0 个；没有修改图纸、库存、账号数据或页面草稿。");
+  await expect(operationNotice(page)).toContainText("已切到“可开工”，当前搜索 h7 下显示 0 张 / 总用量 0 个；只切换图纸列表视图，没有修改图纸、库存、账号数据或页面草稿。");
   await expect(patternFilterSummary).toContainText("当前筛选：可开工 · 搜索：h7 · 0 张 · 总用量 0 个");
   await expect(patternFilterSummary).toContainText("当前筛选无可制作图纸");
   await expect(fillFilteredPatternShortageButton).toHaveAttribute("aria-disabled", "true");
@@ -5159,6 +5163,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(fillFilteredPatternShortageButton).toHaveAttribute("aria-disabled", "true");
   await expect(currentPatternList.getByText("库存充足图纸", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "显示可开工图纸" }).click();
+  await expect(operationNotice(page)).toContainText("图纸筛选已保持");
+  await expect(operationNotice(page)).toContainText("已保持“可开工”，当前显示 1 张 / 总用量 20 个；只确认图纸列表视图，没有修改图纸、库存、账号数据或页面草稿。");
   await expect(patternFilterSummary).toContainText("当前筛选：可开工 · 1 张 · 总用量 20 个");
   await expect(patternFilterSummary).toContainText("合并制作库存充足");
   await expect(fillFilteredPatternShortageButton).toHaveAttribute("aria-disabled", "true");
@@ -5168,7 +5174,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByText("库存不足图纸")).toHaveCount(0);
   await page.getByRole("button", { name: "显示需补货图纸" }).click();
   await expect(operationNotice(page)).toContainText("图纸筛选已切换");
-  await expect(operationNotice(page)).toContainText("已切到“需补货”，当前显示 1 张 / 总用量 10 个；没有修改图纸、库存、账号数据或页面草稿。");
+  await expect(operationNotice(page)).toContainText("已切到“需补货”，当前显示 1 张 / 总用量 10 个；只切换图纸列表视图，没有修改图纸、库存、账号数据或页面草稿。");
   await expect(patternFilterSummary).toContainText("当前筛选：需补货 · 1 张 · 总用量 10 个");
   await expect(patternFilterSummary).toContainText("合并制作缺 1 色 / 4 个 · M C5 / C H07 缺 4");
   await expect(fillFilteredPatternShortageButton).not.toHaveAttribute("aria-disabled", "true");
@@ -5395,7 +5401,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByRole("button", { name: "显示已扣减图纸" })).toContainText("已扣减 1");
   await page.getByRole("button", { name: "显示已扣减图纸" }).click();
   await expect(operationNotice(page)).toContainText("图纸筛选已切换");
-  await expect(operationNotice(page)).toContainText("已切到“已扣减”，当前显示 1 张 / 总用量 20 个；没有修改图纸、库存、账号数据或页面草稿。");
+  await expect(operationNotice(page)).toContainText("已切到“已扣减”，当前显示 1 张 / 总用量 20 个；只切换图纸列表视图，没有修改图纸、库存、账号数据或页面草稿。");
   await expect(patternFilterSummary).toContainText("当前筛选：已扣减 · 1 张 · 总用量 20 个");
   await expect(patternFilterSummary).toContainText("当前筛选无可制作图纸");
   await expect(fillFilteredPatternShortageButton).toHaveAttribute("aria-disabled", "true");
@@ -5403,7 +5409,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByText("库存不足图纸")).toHaveCount(0);
   await page.getByRole("button", { name: "显示全部图纸" }).click();
   await expect(operationNotice(page)).toContainText("图纸筛选已切换");
-  await expect(operationNotice(page)).toContainText("已切到“全部”，当前显示 2 张 / 总用量 30 个；没有修改图纸、库存、账号数据或页面草稿。");
+  await expect(operationNotice(page)).toContainText("已切到“全部”，当前显示 2 张 / 总用量 30 个；只切换图纸列表视图，没有修改图纸、库存、账号数据或页面草稿。");
   await expect(patternFilterSummary).toContainText("当前筛选：全部 · 2 张 · 总用量 30 个");
   await expect(patternFilterSummary).toContainText("合并制作缺 1 色 / 4 个 · M C5 / C H07 缺 4");
   await expect(fillFilteredPatternShortageButton).not.toHaveAttribute("aria-disabled", "true");
