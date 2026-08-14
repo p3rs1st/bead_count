@@ -197,6 +197,17 @@ const COMPLETION_BLOCKER_REQUIREMENTS_BY_CASE_ID = REQUIRED_CASE_IDS.reduce(
 const readJson = <T>(filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as T;
 const existsInRepo = (relativePath: string) => existsSync(path.join(process.cwd(), relativePath));
 const countMatches = (text: string, needle: string) => text.split(needle).length - 1;
+const includesCommandSequence = (text: string, commands: readonly string[], startIndex = 0) => {
+  let cursor = startIndex;
+  for (const command of commands) {
+    const index = text.indexOf(command, cursor);
+    if (index < cursor) {
+      return false;
+    }
+    cursor = index + command.length;
+  }
+  return true;
+};
 const sha256File = (relativePath: string) =>
   createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
 const buildAppSourceFingerprint = () => {
@@ -810,6 +821,32 @@ assert(
 );
 const finalizationSequenceHeaderIndex = runbook.indexOf("## Finalization Sequence");
 assert(finalizationSequenceHeaderIndex > -1, "runbook must include a native/manual finalization sequence section");
+const postSignalVerificationHeaderIndex = runbook.indexOf("## Verification Commands After A New Signal");
+assert(postSignalVerificationHeaderIndex > -1, "runbook must include a post-signal verification command section");
+const postSignalVerificationCommands = [
+  "npm run test:native-target-signal",
+  "npm run test:native-unblocker",
+  "npm run test:native-target-signal",
+  "npm run test:native-manual-session-script",
+  "npm run native-manual-post-signal-check",
+  "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+  "npm run test:native-manual-session-preflight",
+  "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+  "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+  "npm run test:native-manual-result-entry-checklist",
+  "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+  "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+  "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+  "npm run test:completion-audit",
+] as const;
+assert(
+  postSignalVerificationHeaderIndex < finalizationSequenceHeaderIndex,
+  "runbook post-signal verification section must appear before the finalization sequence",
+);
+assert(
+  includesCommandSequence(runbook, postSignalVerificationCommands, postSignalVerificationHeaderIndex),
+  "runbook post-signal verification commands must include the full ordered sequence",
+);
 const finalizationSequenceItems = [
   "1. Check the lightweight native target signal.",
   "2. Confirm native/manual execution may continue.",

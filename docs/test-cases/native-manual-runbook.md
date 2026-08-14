@@ -184,6 +184,25 @@ Do not stop after `STALE_SOURCE_ONLY=1` if the handoff or session helper lists s
 
 The session plan also prints the result-entry checklist command and artifact paths so the tester can review `docs/test-cases/native-manual-result-entry-checklist.md` before finalization. The checklist is a result-entry aid only; it does not execute native workflows, create or apply a completed candidate, edit `manual-native-results.json`, or provide completion evidence.
 
+## Verification Commands After A New Signal
+
+After a real adb device, KVM-capable host, or stable simulator signal appears, run this full ordered sequence. Keep the order intact so the target signal, unblocker, session helper, native/manual capture gates, result candidate, apply helper, and final completion audit all use the same fresh state.
+
+1. `npm run test:native-target-signal`
+2. `npm run test:native-unblocker`
+3. `npm run test:native-target-signal`
+4. `npm run test:native-manual-session-script`
+5. `npm run native-manual-post-signal-check`
+6. `NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh`
+7. `npm run test:native-manual-session-preflight`
+8. `NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh`
+9. `NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh`
+10. `npm run test:native-manual-result-entry-checklist`
+11. `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`
+12. `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
+13. `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
+14. `npm run test:completion-audit`
+
 ## Finalization Sequence
 
 After native/manual capture is complete, use this ordered sequence to move from collected evidence to a completion audit. Do not skip ahead: each later command depends on the earlier gate being satisfied.

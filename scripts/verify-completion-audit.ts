@@ -6452,6 +6452,7 @@ const nativeUnblockerReport = JSON.parse(readText("docs/test-cases/native-unbloc
   limitation: string;
 };
 const nativeTargetGateMarkdown = readText("docs/test-cases/native-target-gate.md");
+const nativeTargetSignalMarkdown = readText("docs/test-cases/native-target-signal.md");
 const nativeTargetSignalReport = JSON.parse(readText("docs/test-cases/native-target-signal-report.json")) as {
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
@@ -30784,6 +30785,56 @@ assert(
     verificationCommandsAfterNewSignal.includes("npm run test:completion-audit"),
   "completion audit full post-signal verification sequence must include result-entry, candidate, apply, and final audit commands",
 );
+const postSignalGuidanceSurfaces = [
+  { id: "readme", artifact: "README.md", text: readText("README.md") },
+  { id: "native-target-signal", artifact: "docs/test-cases/native-target-signal.md", text: nativeTargetSignalMarkdown },
+  { id: "native-target-gate", artifact: "docs/test-cases/native-target-gate.md", text: nativeTargetGateMarkdown },
+  {
+    id: "native-manual-execution-queue",
+    artifact: "docs/test-cases/native-manual-execution-queue.md",
+    text: nativeManualExecutionQueueChecklist,
+  },
+  { id: "native-manual-runbook", artifact: "docs/test-cases/native-manual-runbook.md", text: nativeManualRunbookText },
+  { id: "native-manual-handoff", artifact: "docs/test-cases/native-manual-handoff.md", text: nativeManualHandoffMarkdown },
+  { id: "native-manual-device-session", artifact: "docs/test-cases/native-manual-device-session.sh", text: nativeManualSessionScript },
+];
+const includesCommandSequence = (text: string, commands: string[]) => {
+  let cursor = 0;
+  for (const command of commands) {
+    const index = text.indexOf(command, cursor);
+    if (index < cursor) {
+      return false;
+    }
+    cursor = index + command.length;
+  }
+  return true;
+};
+const postSignalGuidanceSurfaceAudit = {
+  status: "passed",
+  commandCount: verificationCommandsAfterNewSignal.length,
+  surfaceCount: postSignalGuidanceSurfaces.length,
+  surfaces: postSignalGuidanceSurfaces.map((surface) => {
+    const missingCommands = verificationCommandsAfterNewSignal.filter((command) => !surface.text.includes(command));
+    return {
+      id: surface.id,
+      artifact: surface.artifact,
+      commandCount: verificationCommandsAfterNewSignal.length,
+      missingCommands,
+      complete: missingCommands.length === 0,
+      sequenceOrdered: includesCommandSequence(surface.text, verificationCommandsAfterNewSignal),
+    };
+  }),
+};
+assert.equal(
+  postSignalGuidanceSurfaceAudit.commandCount,
+  14,
+  "post-signal guidance surface audit must cover the full native/manual verification sequence",
+);
+assert.deepEqual(
+  postSignalGuidanceSurfaceAudit.surfaces.filter((surface) => !surface.complete || !surface.sequenceOrdered),
+  [],
+  "every post-signal guidance surface must include the full ordered verification sequence",
+);
 const currentNativeTargetSignalStatus = {
   status: nativeTargetSignalReport.status,
   rerunGateStatus: nativeUnblockerReport.rerunGate.status,
@@ -32087,6 +32138,7 @@ let report = {
   currentWaitAction: finalCompletionDecisionAudit.nextRequiredGate.currentWaitAction,
   afterTargetSignalActions: finalCompletionDecisionAudit.nextRequiredGate.afterTargetSignalActions,
   verificationCommandsAfterNewSignal: finalCompletionDecisionAudit.nextRequiredGate.verificationCommandsAfterNewSignal,
+  postSignalGuidanceSurfaceAudit,
   blockerGroups,
   blockerCategorySummary,
   blockerCategories,
