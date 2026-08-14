@@ -3731,7 +3731,7 @@ function AppContent() {
   const colorQueryScopeHintText = '可输入 MARD 或 COCO 查询当前库存和未扣减图纸需求，配对色号会自动补齐；查询本身不会修改库存数量、单色编辑或批量输入。';
   const queryActionHintText = !queryColor
     ? hasQueryInput
-      ? '未匹配到色号，编辑和补货需先选择有效 MARD/COCO。'
+      ? '未匹配到色号，编辑和补货需先选择有效 MARD/COCO；本次查询不会修改库存、图纸、账号、单色编辑或批量输入。'
       : '输入 MARD 或 COCO 后，可查看库存、补货和图纸缺口。'
     : [
       queryReplenishAmount <= 0 ? '库存已达到补货目标，无需补货，库存数量未改变。' : '',

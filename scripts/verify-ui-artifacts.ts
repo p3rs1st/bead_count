@@ -1458,6 +1458,7 @@ const busyProtectedActionCoverage = [
       "const queryReplenishFillText = !queryColor ? '待查询' : queryReplenishAmount <= 0 ? '无需补货' : isBusy ? queryReplenishBusyActionText : '补齐';",
       "const queryPatternDemandFillText = !queryColor ? '待查询' : !queryPatternDemand?.combinedMissing ? '无需补图纸' : isBusy ? queryPatternDemandFillBusyActionText : '补图纸';",
       "const colorQueryScopeHintText = '可输入 MARD 或 COCO 查询当前库存和未扣减图纸需求，配对色号会自动补齐；查询本身不会修改库存数量、单色编辑或批量输入。';",
+      "未匹配到色号，编辑和补货需先选择有效 MARD/COCO；本次查询不会修改库存、图纸、账号、单色编辑或批量输入。",
       "{colorQueryScopeHintText}",
       "const trimmedQueryMard = queryMard.trim();",
       "const trimmedQueryCoco = queryCoco.trim();",

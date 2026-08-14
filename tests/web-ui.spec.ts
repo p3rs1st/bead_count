@@ -2412,7 +2412,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(queryResult).toContainText("输入：MARD Z999");
   await expect(queryResult).toContainText("无法判断库存状态");
   await expect(queryResult).toContainText("-");
-  await expect(page.getByLabel("查询颜色操作提示")).toContainText("未匹配到色号，编辑和补货需先选择有效 MARD/COCO。");
+  await expect(page.getByLabel("查询颜色操作提示")).toContainText("未匹配到色号，编辑和补货需先选择有效 MARD/COCO；本次查询不会修改库存、图纸、账号、单色编辑或批量输入。");
   await expect(page.getByLabel("编辑查询颜色")).toContainText("待查询");
   await expect(page.getByLabel("补齐查询颜色")).toContainText("待查询");
   await expect(page.getByLabel("填入查询颜色图纸缺口到批量输入")).toContainText("待查询");
