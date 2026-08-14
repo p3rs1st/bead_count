@@ -55,6 +55,8 @@ const wirelessAdbPairCommand =
   "WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target";
 const wirelessAdbConnectCommand =
   "WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target";
+const wirelessAdbRetryHistoricalCommand =
+  "WIRELESS_ADB_RETRY_HISTORICAL=1 RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target";
 const requiredCommands = [
   "npm run web",
   "npm run typecheck",
@@ -65,10 +67,11 @@ const requiredCommands = [
   "npm run test:native-target-signal",
   "npm run test:native-unblocker",
   "npm run test:native-host-capability",
+  nativeTargetWaitCommand,
   "npm run test:wireless-adb-target",
   wirelessAdbPairCommand,
   wirelessAdbConnectCommand,
-  nativeTargetWaitCommand,
+  wirelessAdbRetryHistoricalCommand,
   "npm run test:native-manual-session-script",
   "npm run test:native-manual-blocker-action-matrix",
   "npm run native-manual-post-signal-check",
@@ -160,6 +163,28 @@ for (const command of requiredCommands) {
     assert(packageJson.scripts[scriptName], `README command must exist in package.json scripts: ${command}`);
   }
 }
+
+const assertCommandOrder = (before: string, after: string, message: string) => {
+  const beforeIndex = readme.indexOf(before);
+  const afterIndex = readme.indexOf(after);
+  assert(beforeIndex > -1 && afterIndex > -1 && beforeIndex < afterIndex, message);
+};
+
+assertCommandOrder(
+  nativeTargetWaitCommand,
+  "npm run test:wireless-adb-target",
+  "README native/manual gate must run the bounded target wait before wireless adb discovery",
+);
+assertCommandOrder(
+  wirelessAdbConnectCommand,
+  wirelessAdbRetryHistoricalCommand,
+  "README native/manual gate must list historical retry after direct wireless adb connect",
+);
+assertCommandOrder(
+  wirelessAdbRetryHistoricalCommand,
+  "npm run test:native-target-signal",
+  "README native/manual gate must refresh target signal after wireless adb setup commands",
+);
 
 const missingReferences = requiredReferences.filter((reference) => !existsSync(path.join(process.cwd(), reference)));
 assert.deepEqual(missingReferences, [], "README must only reference existing canonical artifacts");
