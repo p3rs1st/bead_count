@@ -111,7 +111,7 @@ const checks: ResponsivenessCheck[] = [
       "await setBusyStage('识别图纸', { delay: 'file' });",
       "recognitionStatus: 'recognizing'",
       "note: '图纸已加入管理，正在识别色号用量。'",
-      "notify(`${patternDisplayName} 识别成功`, `识别方式：${recognitionMethod} · 识别到 ${recognition.beads.length} 种颜色、${recognizedBeadTotal} 个图纸用量。`);",
+      "notify(`${patternDisplayName} 识别成功`, `识别方式：${recognitionMethod} · 识别到 ${recognition.beads.length} 种颜色、${recognizedBeadTotal} 个图纸用量；仅保存图纸识别结果，不会扣减库存、切换账号或修改其他图纸。`);",
       "notify('图纸识别失败', message, 'error');",
     ],
   },

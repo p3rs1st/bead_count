@@ -529,7 +529,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "await setBusyStage('保存识别结果', { delay: 'file' });",
       "const patternRerunAccessibilityHint = canRerunRecognition\n        ? `会重新识别 ${pattern.name} 的图纸用量，并替换当前 ${patternCardUsageText}结果；不会立即扣减库存，完成或失败都会提示。`\n        : pattern.status === 'deducted'\n          ? '已扣减图纸需先回退库存后才能重新识别。'\n          : '需要保留图纸图片后才能重新识别。';",
       "accessibilityHint={busyPatternCardActionAccessibilityHint(patternRerunAccessibilityHint)}",
-      "notify(`${pattern.name} 重新识别成功`",
+      "notify(`${pattern.name} 重新识别成功`, `识别方式：${recognitionMethod} · 识别到 ${recognition.beads.length} 种颜色、${recognizedBeadTotal} 个图纸用量；仅替换当前图纸识别结果，不会扣减库存、切换账号或修改其他图纸。`);",
     ],
     reportEvidence: [
       {
@@ -1774,7 +1774,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "{patternNameClearActionText}" },
       { file: "App.tsx", snippet: "const discardedPatternName = trimmedPatternName;" },
       { file: "App.tsx", snippet: "? `已清空待导入图纸名称，已丢弃“${discardedPatternName}”草稿；只清空待导入图纸名称，图纸列表、图纸搜索筛选、库存和库存输入草稿均未改变。`" },
-      { file: "App.tsx", snippet: "notify(`${patternDisplayName} 识别成功`, `识别方式：${recognitionMethod} · 识别到 ${recognition.beads.length} 种颜色、${recognizedBeadTotal} 个图纸用量。`);" },
+      { file: "App.tsx", snippet: "notify(`${patternDisplayName} 识别成功`, `识别方式：${recognitionMethod} · 识别到 ${recognition.beads.length} 种颜色、${recognizedBeadTotal} 个图纸用量；仅保存图纸识别结果，不会扣减库存、切换账号或修改其他图纸。`);" },
       { file: "App.tsx", snippet: "notify('图纸识别失败', message, 'error');" },
       { file: "tests/web-ui.spec.ts", snippet: "pattern import start notice explains account-scoped background recognition before completion" },
       { file: "tests/web-ui.spec.ts", snippet: "pattern import selection start notice explains account scope and cancellation safety" },

@@ -4240,7 +4240,7 @@ function AppContent() {
             },
           };
         });
-        notify(`${patternDisplayName} 识别成功`, `识别方式：${recognitionMethod} · 识别到 ${recognition.beads.length} 种颜色、${recognizedBeadTotal} 个图纸用量。`);
+        notify(`${patternDisplayName} 识别成功`, `识别方式：${recognitionMethod} · 识别到 ${recognition.beads.length} 种颜色、${recognizedBeadTotal} 个图纸用量；仅保存图纸识别结果，不会扣减库存、切换账号或修改其他图纸。`);
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error);
         setPatternError(message);
@@ -4543,7 +4543,7 @@ function AppContent() {
           },
         }));
         await replaceAccountPatternsAndSave(accountId, successPatterns);
-        notify(`${pattern.name} 重新识别成功`, `识别方式：${recognitionMethod} · 识别到 ${recognition.beads.length} 种颜色、${recognizedBeadTotal} 个图纸用量。`);
+        notify(`${pattern.name} 重新识别成功`, `识别方式：${recognitionMethod} · 识别到 ${recognition.beads.length} 种颜色、${recognizedBeadTotal} 个图纸用量；仅替换当前图纸识别结果，不会扣减库存、切换账号或修改其他图纸。`);
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error);
         setPatternError(message);

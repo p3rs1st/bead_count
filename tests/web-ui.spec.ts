@@ -3708,7 +3708,8 @@ test("pattern image import recognizes a local file from the web picker", async (
   await expect(page.getByText("识别成功 · 色号栏 · 5 色 · 未扣减")).toBeVisible();
   await expect(operationNotice(page)).toContainText("Web 导入图纸 识别成功");
   await expect(operationNotice(page)).toContainText("识别方式：色号栏");
-  await expect(operationNotice(page)).toContainText("识别到 5 种颜色、32 个图纸用量。");
+  await expect(operationNotice(page)).toContainText("识别到 5 种颜色、32 个图纸用量");
+  await expect(operationNotice(page)).toContainText("仅保存图纸识别结果，不会扣减库存、切换账号或修改其他图纸。");
   await page.getByLabel("Web 导入图纸 明细").click();
   await expect(page.getByText("已优先读取图纸色号用量栏；未使用豆子颜色估算。")).toBeVisible();
   await expect(page.getByText("M F2 / C C02", { exact: true })).toBeVisible();
@@ -3759,7 +3760,7 @@ test("pattern image import recognizes a local file from the web picker", async (
   await expect(page.getByLabel("重试图纸 明细")).toBeVisible();
   await expect(operationNotice(page)).toContainText("重试图纸 识别成功");
   await expect(operationNotice(page)).toContainText("识别方式：色号栏");
-  await expect(operationNotice(page)).toContainText("识别到 5 种颜色、32 个图纸用量。");
+  await expect(operationNotice(page)).toContainText("识别到 5 种颜色、32 个图纸用量");
   await expect(page.getByText("图片加载失败")).toHaveCount(0);
   await page.evaluate(() => window.localStorage.removeItem("bead-count/test-file-stage-delay-ms"));
   await page.evaluate(() => window.localStorage.removeItem("bead-count/test-busy-stage-delay-ms"));
@@ -3854,7 +3855,8 @@ test("real downloaded WebP pattern imports through the web picker", async ({ pag
     expect(recognizedBeadTotal).toBeGreaterThan(0);
     expect(recognizedBeadTotal).toBeLessThanOrEqual(fixture.metadata.expectedSummaryFromSourcePage.totalBeads);
     await expect(operationNotice(page)).toContainText("识别方式：按格取色");
-    await expect(operationNotice(page)).toContainText(`识别到 ${recognizedColorCount} 种颜色、${recognizedBeadTotal} 个图纸用量。`);
+    await expect(operationNotice(page)).toContainText(`识别到 ${recognizedColorCount} 种颜色、${recognizedBeadTotal} 个图纸用量`);
+    await expect(operationNotice(page)).toContainText("仅保存图纸识别结果，不会扣减库存、切换账号或修改其他图纸。");
     await patternActionButton(page, fixture.patternName, "明细").click();
     await expect(page.getByLabel("图纸明细内容").getByText("识别成功 · 按格取色 · 未扣减")).toBeVisible();
     const realPatternDetailSummaryText = (await page.getByLabel("图纸明细用量摘要").textContent()) ?? "";
@@ -3968,7 +3970,8 @@ test("pattern recognition can be rerun without deleting the pattern", async ({ p
   await expect(page.getByLabel("正在处理：保存识别结果")).toBeVisible();
   await expect(operationNotice(page)).toContainText("库存充足图纸 重新识别成功");
   await expect(operationNotice(page)).toContainText("识别方式：色号栏");
-  await expect(operationNotice(page)).toContainText("识别到 5 种颜色、32 个图纸用量。");
+  await expect(operationNotice(page)).toContainText("识别到 5 种颜色、32 个图纸用量");
+  await expect(operationNotice(page)).toContainText("仅替换当前图纸识别结果，不会扣减库存、切换账号或修改其他图纸。");
   await expect(page.getByText("识别成功 · 色号栏 · 5 色 · 未扣减")).toBeVisible();
   await patternActionButton(page, "库存充足图纸", "明细").click();
   await expect(page.getByLabel("图纸明细对话框")).toBeVisible();
@@ -4062,7 +4065,8 @@ test("failed pattern recognition can recover through re-recognition", async ({ p
   await expect(page.getByLabel("正在处理：保存识别结果")).toBeVisible();
   await expect(operationNotice(page)).toContainText("待恢复失败图纸 重新识别成功");
   await expect(operationNotice(page)).toContainText("识别方式：色号栏");
-  await expect(operationNotice(page)).toContainText("识别到 5 种颜色、32 个图纸用量。");
+  await expect(operationNotice(page)).toContainText("识别到 5 种颜色、32 个图纸用量");
+  await expect(operationNotice(page)).toContainText("仅替换当前图纸识别结果，不会扣减库存、切换账号或修改其他图纸。");
   await expect(page.getByLabel("当前图纸筛选摘要")).toContainText("当前筛选：识别异常 · 0 张 · 总用量 0 个");
   await page.getByRole("button", { name: "显示全部图纸" }).click();
   await expect(page.getByText("识别成功 · 色号栏 · 5 色 · 未扣减")).toBeVisible();
