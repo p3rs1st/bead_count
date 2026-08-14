@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-14T14:10:07.475Z",
+  "generatedAt": "2026-08-14T19:39:02.530Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-wireless-adb-target.ts",
-      "sha256": "66c1f48bf64c6f16fcb644c39a237272217f4e71df9ad3248b2f118837528335"
+      "sha256": "6f007923f350e2cc7c0c8e3baa1a74546f0bbc56842fcc1d62ec9c75cb306066"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -22,8 +22,30 @@
     "pairTargetProvided": false,
     "pairCodeProvided": false,
     "connectTargetProvided": false,
+    "retryHistoricalEndpoints": false,
+    "historicalEndpointCount": 4,
     "pairTargetLooksValid": false,
     "connectTargetLooksValid": false
+  },
+  "historicalEndpoints": {
+    "sourcePaths": [
+      "docs/test-cases/manual-native-results.json",
+      "docs/test-cases/native-manual-evidence-gaps-report.json",
+      "docs/test-cases/native-manual-execution-queue-report.json"
+    ],
+    "endpoints": [
+      "10.90.213.85:34571",
+      "10.90.213.85:35317",
+      "10.90.213.85:35923",
+      "10.90.213.85:44357"
+    ],
+    "retryGate": {
+      "enabled": false,
+      "variable": "WIRELESS_ADB_RETRY_HISTORICAL=1",
+      "requiresRunWirelessAdb": true,
+      "attempted": false,
+      "sidecarReport": "docs/test-cases/wireless-adb-historical-retry-report.json"
+    }
   },
   "before": {
     "adbDevices": {
@@ -65,7 +87,45 @@
       "stdoutTail": [],
       "stderrTail": [],
       "attempted": false
-    }
+    },
+    "historicalConnects": [
+      {
+        "endpoint": "10.90.213.85:34571",
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb connect 10.90.213.85:34571",
+        "exitCode": null,
+        "signal": null,
+        "stdoutTail": [],
+        "stderrTail": [],
+        "attempted": false
+      },
+      {
+        "endpoint": "10.90.213.85:35317",
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb connect 10.90.213.85:35317",
+        "exitCode": null,
+        "signal": null,
+        "stdoutTail": [],
+        "stderrTail": [],
+        "attempted": false
+      },
+      {
+        "endpoint": "10.90.213.85:35923",
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb connect 10.90.213.85:35923",
+        "exitCode": null,
+        "signal": null,
+        "stdoutTail": [],
+        "stderrTail": [],
+        "attempted": false
+      },
+      {
+        "endpoint": "10.90.213.85:44357",
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb connect 10.90.213.85:44357",
+        "exitCode": null,
+        "signal": null,
+        "stdoutTail": [],
+        "stderrTail": [],
+        "attempted": false
+      }
+    ]
   },
   "after": {
     "adbDevices": {
@@ -96,6 +156,7 @@
     "discover": "npm run test:wireless-adb-target",
     "wait": "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
     "connect": "WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
+    "retryHistorical": "WIRELESS_ADB_RETRY_HISTORICAL=1 RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
     "pair": "WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
     "refreshAfterSignal": [
       "npm run test:native-target-signal",

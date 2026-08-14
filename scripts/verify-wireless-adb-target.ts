@@ -17,9 +17,16 @@ type CommandResult = {
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "wireless-adb-target-report.json");
 const MARKDOWN_OUTPUT_PATH = path.join(ARTIFACT_DIR, "wireless-adb-target.md");
+const HISTORICAL_RETRY_OUTPUT_PATH = path.join(ARTIFACT_DIR, "wireless-adb-historical-retry-report.json");
+const HISTORICAL_RETRY_MARKDOWN_OUTPUT_PATH = path.join(ARTIFACT_DIR, "wireless-adb-historical-retry.md");
 const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
 const ADB = path.join(SDK_ROOT, "platform-tools", "adb");
 const NATIVE_TARGET_SIGNAL_REPORT = "docs/test-cases/native-target-signal-report.json";
+const HISTORICAL_ENDPOINT_SOURCE_PATHS = [
+  "docs/test-cases/manual-native-results.json",
+  "docs/test-cases/native-manual-evidence-gaps-report.json",
+  "docs/test-cases/native-manual-execution-queue-report.json",
+] as const;
 const sourceSnapshotPaths = [
   "scripts/verify-wireless-adb-target.ts",
   "scripts/stableGeneratedReport.ts",
@@ -103,17 +110,33 @@ const parseMdnsServices = (stdoutTail: string[]) => {
 const formatMarkdownList = (items: readonly string[], empty = "None") =>
   items.length ? items.map((item) => `- ${item}`).join("\n") : `- ${empty}`;
 const targetLooksLikeHostPort = (value: string) => /^[^\s:]+:\d+$/.test(value) || /^\[[^\]]+\]:\d+$/.test(value);
+const unique = <T>(values: readonly T[]) => Array.from(new Set(values));
+const extractHistoricalEndpoints = () =>
+  unique(
+    HISTORICAL_ENDPOINT_SOURCE_PATHS.flatMap((relativePath) => {
+      const absolutePath = path.join(process.cwd(), relativePath);
+      if (!existsSync(absolutePath)) {
+        return [];
+      }
+
+      return Array.from(readFileSync(absolutePath, "utf8").matchAll(/\b(?:\d{1,3}\.){3}\d{1,3}:\d{2,5}\b/g), (match) => match[0]);
+    }),
+  ).sort();
 
 const runWirelessAdb = process.env.RUN_WIRELESS_ADB === "1";
+const retryHistoricalEndpoints = process.env.WIRELESS_ADB_RETRY_HISTORICAL === "1";
+const runPrimaryWirelessAdb = runWirelessAdb && !retryHistoricalEndpoints;
 const pairTarget = process.env.WIRELESS_ADB_PAIR_TARGET ?? process.env.WIRELESS_ADB_PAIR_HOSTPORT ?? "";
 const pairCode = process.env.WIRELESS_ADB_PAIR_CODE ?? "";
 const connectTarget = process.env.WIRELESS_ADB_CONNECT_TARGET ?? process.env.WIRELESS_ADB_CONNECT_HOSTPORT ?? "";
-const shouldAttemptPair = runWirelessAdb && Boolean(pairTarget && pairCode);
-const shouldAttemptConnect = runWirelessAdb && Boolean(connectTarget);
+const shouldAttemptPair = runPrimaryWirelessAdb && Boolean(pairTarget && pairCode);
+const shouldAttemptConnect = runPrimaryWirelessAdb && Boolean(connectTarget);
+const historicalEndpoints = extractHistoricalEndpoints();
+const shouldAttemptHistoricalEndpoints = runWirelessAdb && retryHistoricalEndpoints && historicalEndpoints.length > 0;
 const missingExecutionInputs = [
-  ...(runWirelessAdb && pairTarget && !pairCode ? ["WIRELESS_ADB_PAIR_CODE"] : []),
-  ...(runWirelessAdb && pairCode && !pairTarget ? ["WIRELESS_ADB_PAIR_TARGET"] : []),
-  ...(runWirelessAdb && !pairTarget && !pairCode && !connectTarget
+  ...(runPrimaryWirelessAdb && pairTarget && !pairCode ? ["WIRELESS_ADB_PAIR_CODE"] : []),
+  ...(runPrimaryWirelessAdb && pairCode && !pairTarget ? ["WIRELESS_ADB_PAIR_TARGET"] : []),
+  ...(runPrimaryWirelessAdb && !pairTarget && !pairCode && !connectTarget
     ? ["WIRELESS_ADB_CONNECT_TARGET or WIRELESS_ADB_PAIR_TARGET/WIRELESS_ADB_PAIR_CODE"]
     : []),
 ];
@@ -131,6 +154,20 @@ const connectResult = runCommand(ADB, ["connect", connectTarget || "<host:port>"
   attempted: shouldAttemptConnect,
   timeout: 30000,
 });
+const historicalConnectResults = historicalEndpoints.map((endpoint) => ({
+  endpoint,
+  ...runCommand(ADB, ["connect", endpoint], {
+    attempted: shouldAttemptHistoricalEndpoints,
+    timeout: 10000,
+  }),
+}));
+const primaryHistoricalConnectPlaceholders = historicalEndpoints.map((endpoint) => ({
+  endpoint,
+  ...runCommand(ADB, ["connect", endpoint], {
+    attempted: false,
+    timeout: 10000,
+  }),
+}));
 const afterDevicesResult = runCommand(ADB, ["devices", "-l"]);
 const afterMdnsResult = runCommand(ADB, ["mdns", "services"]);
 const afterDevices = parseAdbDevices(afterDevicesResult.stdoutTail);
@@ -141,7 +178,7 @@ const pairingServices = afterMdnsServices.filter((service) => /adb-tls-pairing/.
 const localNativeTargetSignalAvailable = onlineDevices.length > 0;
 const status = localNativeTargetSignalAvailable
   ? "wireless_or_usb_adb_target_available"
-  : runWirelessAdb
+  : runPrimaryWirelessAdb
     ? "wireless_adb_execution_did_not_create_target_signal"
     : "wireless_adb_guidance_only";
 
@@ -151,7 +188,7 @@ let report = {
   passed: true,
   status,
   executionGate: {
-    enabled: runWirelessAdb,
+    enabled: runPrimaryWirelessAdb,
     variable: "RUN_WIRELESS_ADB=1",
     defaultMode: "guidance_only_no_pair_or_connect",
     missingInputs: missingExecutionInputs,
@@ -160,8 +197,21 @@ let report = {
     pairTargetProvided: Boolean(pairTarget),
     pairCodeProvided: Boolean(pairCode),
     connectTargetProvided: Boolean(connectTarget),
+    retryHistoricalEndpoints: false,
+    historicalEndpointCount: historicalEndpoints.length,
     pairTargetLooksValid: pairTarget ? targetLooksLikeHostPort(pairTarget) : false,
     connectTargetLooksValid: connectTarget ? targetLooksLikeHostPort(connectTarget) : false,
+  },
+  historicalEndpoints: {
+    sourcePaths: HISTORICAL_ENDPOINT_SOURCE_PATHS,
+    endpoints: historicalEndpoints,
+    retryGate: {
+      enabled: false,
+      variable: "WIRELESS_ADB_RETRY_HISTORICAL=1",
+      requiresRunWirelessAdb: true,
+      attempted: false,
+      sidecarReport: "docs/test-cases/wireless-adb-historical-retry-report.json",
+    },
   },
   before: {
     adbDevices: {
@@ -186,6 +236,7 @@ let report = {
   actions: {
     pair: pairResult,
     connect: connectResult,
+    historicalConnects: primaryHistoricalConnectPlaceholders,
   },
   after: {
     adbDevices: {
@@ -213,6 +264,8 @@ let report = {
     wait: "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
     connect:
       "WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
+    retryHistorical:
+      "WIRELESS_ADB_RETRY_HISTORICAL=1 RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
     pair:
       "WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
     refreshAfterSignal: [
@@ -248,8 +301,23 @@ assert.equal(report.after.adbMdns.pairingServiceCount, pairingServices.length);
 assert.equal(report.localNativeTargetSignalAvailable, report.after.adbDevices.onlineDeviceCount > 0);
 assert.equal(report.actions.pair.attempted, shouldAttemptPair, "pair attempt must require RUN_WIRELESS_ADB, pair target, and pair code");
 assert.equal(report.actions.connect.attempted, shouldAttemptConnect, "connect attempt must require RUN_WIRELESS_ADB and connect target");
+assert.equal(
+  report.actions.historicalConnects.every((result) => result.attempted === false),
+  true,
+  "primary wireless adb report must never mark historical endpoint retry attempts as executed",
+);
+assert.equal(report.historicalEndpoints.endpoints.length, historicalEndpoints.length);
+assert.equal(
+  report.historicalEndpoints.retryGate.attempted,
+  false,
+  "historical endpoint retry execution must stay in the sidecar report",
+);
 assert(report.recommendedCommands.discover.includes("test:wireless-adb-target"), "helper must expose its npm entrypoint");
 assert(report.recommendedCommands.refreshAfterSignal.includes("npm run test:native-target-signal"), "helper must preserve post-signal refresh sequence");
+assert(
+  report.recommendedCommands.retryHistorical.includes("WIRELESS_ADB_RETRY_HISTORICAL=1"),
+  "helper must expose guarded historical endpoint retry command",
+);
 if (pairCode) {
   assert(!JSON.stringify(report).includes(pairCode), "wireless adb report must not persist WIRELESS_ADB_PAIR_CODE");
 }
@@ -260,6 +328,52 @@ assert(
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+let historicalRetryReport = {
+  generatedAt: new Date().toISOString(),
+  sourceSnapshots: buildSourceSnapshots(),
+  passed: true,
+  status: shouldAttemptHistoricalEndpoints
+    ? onlineDevices.length > 0
+      ? "historical_retry_created_target_signal"
+      : "historical_retry_did_not_create_target_signal"
+    : retryHistoricalEndpoints
+      ? "historical_retry_not_attempted_missing_endpoint_evidence"
+      : "historical_retry_not_requested",
+  executionGate: {
+    enabled: shouldAttemptHistoricalEndpoints,
+    variables: ["RUN_WIRELESS_ADB=1", "WIRELESS_ADB_RETRY_HISTORICAL=1"],
+    missingInputs:
+      runWirelessAdb && retryHistoricalEndpoints && historicalEndpoints.length === 0
+        ? ["historical adb endpoint evidence in docs/test-cases/manual-native-results.json or native/manual reports"]
+        : [],
+  },
+  historicalEndpoints: {
+    sourcePaths: HISTORICAL_ENDPOINT_SOURCE_PATHS,
+    endpoints: historicalEndpoints,
+  },
+  actions: {
+    historicalConnects: historicalConnectResults,
+  },
+  after: report.after,
+  localNativeTargetSignalAvailable,
+  recommendedCommands: {
+    retryHistorical: report.recommendedCommands.retryHistorical,
+    refreshAfterSignal: report.recommendedCommands.refreshAfterSignal,
+  },
+  completionBoundary: report.completionBoundary,
+  limitation:
+    "This sidecar only retries adb connect against endpoints found in prior saved native/manual reports. It does not install or launch the app, run native/manual workflows, record case evidence, apply results, or replace the zero-blocker completion audit.",
+};
+historicalRetryReport = reuseGeneratedAtWhenUnchanged(HISTORICAL_RETRY_OUTPUT_PATH, historicalRetryReport);
+assert.equal(historicalRetryReport.completionBoundary.isCompletionEvidence, false);
+assert.equal(
+  historicalRetryReport.actions.historicalConnects.every((result) => result.attempted === shouldAttemptHistoricalEndpoints),
+  true,
+  "historical retry sidecar must reflect the guarded retry execution state",
+);
+if (retryHistoricalEndpoints || !existsSync(HISTORICAL_RETRY_OUTPUT_PATH)) {
+  writeFileSync(HISTORICAL_RETRY_OUTPUT_PATH, `${JSON.stringify(historicalRetryReport, null, 2)}\n`);
+}
 const markdown = [
   "# Wireless ADB Target",
   "",
@@ -276,16 +390,33 @@ const markdown = [
   `- Wireless adb mDNS services after helper: ${report.after.adbMdns.discoveredServiceCount}`,
   `- Connect services: ${report.after.adbMdns.connectServiceCount}`,
   `- Pairing services: ${report.after.adbMdns.pairingServiceCount}`,
+  `- Historical endpoints discovered: ${report.historicalEndpoints.endpoints.length}`,
+  `- Historical endpoint retry attempted: ${report.historicalEndpoints.retryGate.attempted}`,
   `- Local native target signal available: ${report.localNativeTargetSignalAvailable}`,
   "",
   "## Discovered Services",
   "",
   formatMarkdownList(report.after.adbMdns.services.map((service) => service.raw)),
   "",
+  "## Historical Endpoints",
+  "",
+  "These endpoints are extracted from prior saved native/manual reports. They are useful for reconnecting a previously used real device, but they are not completion evidence.",
+  "",
+  formatMarkdownList(report.historicalEndpoints.endpoints),
+  "",
+  `- Retry command: \`${report.recommendedCommands.retryHistorical}\``,
+  `- Retry attempted: ${report.historicalEndpoints.retryGate.attempted}`,
+  "",
+  "Historical retry results:",
+  "",
+  `- Sidecar report: \`docs/test-cases/wireless-adb-historical-retry-report.json\``,
+  `- Sidecar Markdown: \`docs/test-cases/wireless-adb-historical-retry.md\``,
+  "",
   "## Commands",
   "",
   `- Discover: \`${report.recommendedCommands.discover}\``,
   `- Connect: \`${report.recommendedCommands.connect}\``,
+  `- Retry historical endpoints: \`${report.recommendedCommands.retryHistorical}\``,
   `- Pair: \`${report.recommendedCommands.pair}\``,
   `- Wait: \`${report.recommendedCommands.wait}\``,
   "",
@@ -313,7 +444,45 @@ if (pairCode) {
   assert(!markdown.includes(pairCode), "wireless adb markdown must not persist WIRELESS_ADB_PAIR_CODE");
 }
 writeFileSync(MARKDOWN_OUTPUT_PATH, markdown);
+const historicalRetryMarkdown = [
+  "# Wireless ADB Historical Retry",
+  "",
+  `Generated: ${historicalRetryReport.generatedAt}`,
+  "",
+  "This file is generated by `WIRELESS_ADB_RETRY_HISTORICAL=1 RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target`. It is diagnostic evidence only.",
+  "",
+  "## Summary",
+  "",
+  `- Status: ${historicalRetryReport.status}`,
+  `- Execution gate enabled: ${historicalRetryReport.executionGate.enabled}`,
+  `- Historical endpoints discovered: ${historicalRetryReport.historicalEndpoints.endpoints.length}`,
+  `- Online adb devices after retry: ${historicalRetryReport.after.adbDevices.onlineDeviceCount}`,
+  `- Local native target signal available: ${historicalRetryReport.localNativeTargetSignalAvailable}`,
+  "",
+  "## Endpoints",
+  "",
+  formatMarkdownList(historicalRetryReport.historicalEndpoints.endpoints),
+  "",
+  "## Retry Results",
+  "",
+  formatMarkdownList(
+    historicalRetryReport.actions.historicalConnects.map(
+      (result) =>
+        `${result.endpoint}: attempted=${result.attempted}; exit=${result.exitCode}; stdout=${result.stdoutTail.join(" | ") || "None"}; stderr=${result.stderrTail.join(" | ") || "None"}`,
+    ),
+  ),
+  "",
+  "## Boundary",
+  "",
+  "- This sidecar does not install or launch the app.",
+  "- This sidecar does not run native/manual picker, share-sheet, gesture, responsiveness, or visual-review workflows.",
+  "- Completion still requires real native/manual capture artifacts, completed notes, result readiness/apply, and a zero-blocker completion audit.",
+  "",
+].join("\n");
+if (retryHistoricalEndpoints || !existsSync(HISTORICAL_RETRY_MARKDOWN_OUTPUT_PATH)) {
+  writeFileSync(HISTORICAL_RETRY_MARKDOWN_OUTPUT_PATH, historicalRetryMarkdown);
+}
 
 console.log(
-  `Wireless adb target helper generated: status=${report.status}, runGate=${report.executionGate.enabled}, onlineAdb=${report.after.adbDevices.onlineDeviceCount}, mdns=${report.after.adbMdns.discoveredServiceCount}.`,
+  `Wireless adb target helper generated: status=${report.status}, runGate=${report.executionGate.enabled}, onlineAdb=${report.after.adbDevices.onlineDeviceCount}, mdns=${report.after.adbMdns.discoveredServiceCount}, historicalEndpoints=${report.historicalEndpoints.endpoints.length}, historicalRetry=${historicalRetryReport.executionGate.enabled}.`,
 );

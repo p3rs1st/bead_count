@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-14T18:54:19.034Z",
+  "generatedAt": "2026-08-14T19:50:23.208Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-next-actions.ts",
@@ -27,7 +27,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-      "sha256": "b68db5357eaa572eae5f94110dc9b58fcc9e308560c5d7dc72164dc4e36d1577"
+      "sha256": "4d7cebcc5d4c28ae6de2fb2cea2a240a4db759002be1ef199d6ab93222ca2d15"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -35,11 +35,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "f36a19df7a9aabbe0a4e0de5d5cb9b09f67e1427257c1fb307273cc37f3df060"
+      "sha256": "0adec9f8637f3025d095d63275b121dd5fc0f3c5534d4193ad91605c6fcf2856"
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "66a1f43ab3fe8f7736ffe73387b07bd595358e0900139f000801db4e3051ebd6"
+      "sha256": "d1f6dea562d4fbedc52c100165b5bbf7541c6b7e150f04661ca89873ee494e97"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
@@ -51,11 +51,11 @@
     },
     {
       "file": "docs/test-cases/wireless-adb-target-report.json",
-      "sha256": "b1797013ee6b6203d7642adb846d45739c7440b345cf1582d863954690535880"
+      "sha256": "f60cffa33085250a53fd5d6d396660fbf69a0ea77052074247bd398255e8a10f"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "37df9ed8c30fbca4eb19565b59e6c690a53bcc13f271f36926d3d5708243f339"
+      "sha256": "52ef7d651f0598ed0a1ed8936e8b97e9bdd64f232026ab59a4e68e31b3090cec"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
@@ -67,7 +67,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "4abc4b719a8649d87dd8fc236b8f17b2846087d7630ff34fc6a47e8cfd84048a"
+      "sha256": "fadee909cd060f69e1fada3fd8a5177b646e96a2c7a39c989c2bfd0d4fe1fee3"
     }
   ],
   "manualPlanReport": {
@@ -502,6 +502,7 @@
         "discover": "npm run test:wireless-adb-target",
         "wait": "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
         "connect": "WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
+        "retryHistorical": "WIRELESS_ADB_RETRY_HISTORICAL=1 RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
         "pair": "WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
         "refreshAfterSignal": [
           "npm run test:native-target-signal",

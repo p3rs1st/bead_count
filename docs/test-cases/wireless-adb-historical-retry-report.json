@@ -1,0 +1,129 @@
+{
+  "generatedAt": "2026-08-14T19:39:03.007Z",
+  "sourceSnapshots": [
+    {
+      "file": "scripts/verify-wireless-adb-target.ts",
+      "sha256": "6f007923f350e2cc7c0c8e3baa1a74546f0bbc56842fcc1d62ec9c75cb306066"
+    },
+    {
+      "file": "scripts/stableGeneratedReport.ts",
+      "sha256": "b202cd62a1c44d638a264aa2b6f17f8d37f529a79fe6fa3db8655a5fd85471d3"
+    }
+  ],
+  "passed": true,
+  "status": "historical_retry_did_not_create_target_signal",
+  "executionGate": {
+    "enabled": true,
+    "variables": [
+      "RUN_WIRELESS_ADB=1",
+      "WIRELESS_ADB_RETRY_HISTORICAL=1"
+    ],
+    "missingInputs": []
+  },
+  "historicalEndpoints": {
+    "sourcePaths": [
+      "docs/test-cases/manual-native-results.json",
+      "docs/test-cases/native-manual-evidence-gaps-report.json",
+      "docs/test-cases/native-manual-execution-queue-report.json"
+    ],
+    "endpoints": [
+      "10.90.213.85:34571",
+      "10.90.213.85:35317",
+      "10.90.213.85:35923",
+      "10.90.213.85:44357"
+    ]
+  },
+  "actions": {
+    "historicalConnects": [
+      {
+        "endpoint": "10.90.213.85:34571",
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb connect 10.90.213.85:34571",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "failed to connect to '10.90.213.85:34571': Connection refused"
+        ],
+        "stderrTail": [],
+        "attempted": true
+      },
+      {
+        "endpoint": "10.90.213.85:35317",
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb connect 10.90.213.85:35317",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "failed to connect to '10.90.213.85:35317': Connection refused"
+        ],
+        "stderrTail": [],
+        "attempted": true
+      },
+      {
+        "endpoint": "10.90.213.85:35923",
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb connect 10.90.213.85:35923",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "failed to connect to '10.90.213.85:35923': Connection refused"
+        ],
+        "stderrTail": [],
+        "attempted": true
+      },
+      {
+        "endpoint": "10.90.213.85:44357",
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb connect 10.90.213.85:44357",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "failed to connect to '10.90.213.85:44357': Connection refused"
+        ],
+        "stderrTail": [],
+        "attempted": true
+      }
+    ]
+  },
+  "after": {
+    "adbDevices": {
+      "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+      "exitCode": 0,
+      "devices": [],
+      "onlineDeviceCount": 0,
+      "stdoutTail": [
+        "List of devices attached"
+      ],
+      "stderrTail": []
+    },
+    "adbMdns": {
+      "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb mdns services",
+      "exitCode": 0,
+      "discoveredServiceCount": 0,
+      "connectServiceCount": 0,
+      "pairingServiceCount": 0,
+      "services": [],
+      "stdoutTail": [
+        "List of discovered mdns services"
+      ],
+      "stderrTail": []
+    }
+  },
+  "localNativeTargetSignalAvailable": false,
+  "recommendedCommands": {
+    "retryHistorical": "WIRELESS_ADB_RETRY_HISTORICAL=1 RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
+    "refreshAfterSignal": [
+      "npm run test:native-target-signal",
+      "npm run test:native-unblocker",
+      "npm run test:native-target-signal",
+      "npm run test:native-manual-session-script",
+      "npm run native-manual-post-signal-check"
+    ]
+  },
+  "completionBoundary": {
+    "isCompletionEvidence": false,
+    "launchesApp": false,
+    "runsPicker": false,
+    "runsShareSheet": false,
+    "recordsManualCaseEvidence": false,
+    "requiresRealNativeManualEvidence": true,
+    "requiresZeroBlockerCompletionAudit": true
+  },
+  "limitation": "This sidecar only retries adb connect against endpoints found in prior saved native/manual reports. It does not install or launch the app, run native/manual workflows, record case evidence, apply results, or replace the zero-blocker completion audit."
+}
