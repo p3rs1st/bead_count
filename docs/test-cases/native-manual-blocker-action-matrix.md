@@ -1,6 +1,6 @@
 # Native Manual Blocker Action Matrix
 
-Generated: 2026-08-14T03:11:29.173Z
+Generated: 2026-08-14T03:43:26.247Z
 
 This file is generated from `docs/test-cases/completion-audit-report.json` and is not completion evidence.
 
@@ -26,7 +26,7 @@ This file is generated from `docs/test-cases/completion-audit-report.json` and i
 
 ## Recapture Plan
 
-- Current app source fingerprint: c314d694685e55cb55a8f4d14251d85d7e4613b05ab4d8bb604b79b7430d34a5
+- Current app source fingerprint: fd68e3196ab373fc6e9658704e7e381edd7260bfa43e2caad8a9b727ac27134d
 - Stale evidence files: 38
 - Cases needing current app-source evidence: 8
 - Shortcut gate: `STALE_SOURCE_ONLY=1`

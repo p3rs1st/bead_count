@@ -3964,7 +3964,7 @@ function AppContent() {
 
   const selectQueryColorForEdit = () => {
     if (!queryColor) {
-      notify('无法编辑颜色', '请先选择或输入有效的 MARD/COCO 色号。', 'error');
+      notify('无法编辑颜色', '请先选择或输入有效的 MARD/COCO 色号；已保留查询输入、单色编辑草稿和批量输入，库存数量未改变。', 'error');
       return;
     }
     selectInventoryItemForEdit(queryColor.mard, queryColor.coco);
@@ -3975,11 +3975,11 @@ function AppContent() {
       return;
     }
     if (!queryColor) {
-      notify('无法补齐颜色', '请先选择或输入有效的 MARD/COCO 色号。', 'error');
+      notify('无法补齐颜色', '请先选择或输入有效的 MARD/COCO 色号；已保留查询输入、单色编辑草稿和批量输入，库存数量未改变。', 'error');
       return;
     }
     if (queryReplenishAmount <= 0) {
-      notify('库存已充足', `${displayCode(queryColor.mard, queryColor.coco)} 当前不需要补货，库存数量未改变。`, 'info');
+      notify('库存已充足', `${displayCode(queryColor.mard, queryColor.coco)} 当前不需要补货，未写入批量输入，库存数量、单色编辑草稿和查询输入均未改变。`, 'info');
       return;
     }
     await runBusy('生成查询补货', async () => {
@@ -3997,12 +3997,12 @@ function AppContent() {
       return;
     }
     if (!queryColor) {
-      notify('无法补齐图纸缺口', '请先选择或输入有效的 MARD/COCO 色号。', 'error');
+      notify('无法补齐图纸缺口', '请先选择或输入有效的 MARD/COCO 色号；已保留查询输入、单色编辑草稿和批量输入，库存与图纸均未改变。', 'error');
       return;
     }
     const combinedMissing = queryPatternDemand?.combinedMissing ?? 0;
     if (combinedMissing <= 0) {
-      notify('图纸缺口已充足', `${displayCode(queryColor.mard, queryColor.coco)} 当前未扣减图纸不需要补货，库存和图纸未改变。`, 'info');
+      notify('图纸缺口已充足', `${displayCode(queryColor.mard, queryColor.coco)} 当前未扣减图纸不需要补货，未写入批量输入，库存、图纸和页面草稿均未改变。`, 'info');
       return;
     }
     await runBusy('生成查询缺口', async () => {
