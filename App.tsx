@@ -912,6 +912,12 @@ const formatAccountDeleteDataLossText = (
 ) =>
   `将删除 ${data.inventory.length} 色库存、${summary.totalBeads} 个拼豆、${data.patterns.length} 张图纸和 ${summary.patternSummary.beadTotal} 个图纸用量。`;
 
+const formatAccountDeletedDataLossText = (
+  data: AccountData,
+  summary: ReturnType<typeof summarizeAccountCardData>,
+) =>
+  `已删除 ${data.inventory.length} 色库存、${summary.totalBeads} 个拼豆、${data.patterns.length} 张图纸和 ${summary.patternSummary.beadTotal} 个图纸用量。`;
+
 const describeAccountSearchMatch = (
   accountName: string,
   accountData: AccountData,
@@ -5073,11 +5079,14 @@ function AppContent() {
       await setBusyStage('整理删除');
       const { remainingAccounts, nextActiveAccountId, nextActiveAccount } =
         await buildAccountDeletePlanResponsive(current.accounts, account.id, current.activeAccountId);
+      const accountData = current.dataByAccount[account.id] ?? emptyAccountData();
+      const accountSummary = summarizeAccountCardData(accountData, lowStockTarget);
+      const deletedDataLossText = formatAccountDeletedDataLossText(accountData, accountSummary);
       const deleteCompletionText = current.activeAccountId === account.id && nextActiveAccount
-        ? `${deleteAccountDataLossText} 已切换到 ${nextActiveAccount.name}。`
-        : deleteAccountDataLossText;
+        ? `${deletedDataLossText} 已切换到 ${nextActiveAccount.name}。`
+        : deletedDataLossText;
       await setBusyStage('保存账号');
-      notifyAccountSaveStarted('账号删除', `${account.name} 将被删除，${deleteCompletionText}`);
+      notifyAccountSaveStarted('账号删除', `${account.name} 将被删除，${deleteAccountDataLossText}`);
       const nextDataByAccount = { ...current.dataByAccount };
       delete nextDataByAccount[account.id];
       const nextState = {

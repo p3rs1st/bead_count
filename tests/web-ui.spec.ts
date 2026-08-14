@@ -3364,7 +3364,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(busyAccountDeleteCancelButton).toHaveAttribute("aria-label", "取消删除账号，处理中");
   await expect(busyAccountDeleteCancelButton).toContainText("取消");
   await expect(operationNotice(page)).toContainText("账号已删除");
-  await expect(operationNotice(page)).toContainText("旅行备用 · 将删除 1 色库存、7 个拼豆、0 张图纸和 0 个图纸用量。");
+  await expect(operationNotice(page)).toContainText("旅行备用 · 已删除 1 色库存、7 个拼豆、0 张图纸和 0 个图纸用量。");
   await expect(page.getByLabel("正在处理：保存账号")).toHaveCount(0);
   await expect(page.getByLabel("旅行备用 切换账号")).toHaveCount(0);
   await expect(page.getByText("主账号 · 2 色 · 180 个")).toBeVisible();
@@ -3376,7 +3376,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(page.getByText("将删除 1 色库存、10 个拼豆、0 张图纸和 0 个图纸用量。 当前账号仍为 主账号。")).toBeVisible();
   await page.getByLabel("确认删除账号").click();
   await expect(operationNotice(page)).toContainText("账号已删除");
-  await expect(operationNotice(page)).toContainText("达标账号 · 将删除 1 色库存、10 个拼豆、0 张图纸和 0 个图纸用量。");
+  await expect(operationNotice(page)).toContainText("达标账号 · 已删除 1 色库存、10 个拼豆、0 张图纸和 0 个图纸用量。");
   await expect(page.getByLabel("达标账号 切换账号")).toHaveCount(0);
 
   await page.getByLabel("主账号 删除").click();
@@ -3384,7 +3384,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(page.getByText("将删除 2 色库存、180 个拼豆、1 张图纸和 20 个图纸用量。 删除后会切换到 临时账号。")).toBeVisible();
   await page.getByLabel("确认删除账号").click();
   await expect(operationNotice(page)).toContainText("账号已删除");
-  await expect(operationNotice(page)).toContainText("主账号 · 将删除 2 色库存、180 个拼豆、1 张图纸和 20 个图纸用量。");
+  await expect(operationNotice(page)).toContainText("主账号 · 已删除 2 色库存、180 个拼豆、1 张图纸和 20 个图纸用量。");
   await expect(operationNotice(page)).toContainText("已切换到 临时账号。");
   await expect(page.getByText("临时账号 · 2 色 · 11 个")).toBeVisible();
   await expect(page.getByLabel("主账号 当前账号，重新选择")).toHaveCount(0);
