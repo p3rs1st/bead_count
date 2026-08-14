@@ -406,6 +406,22 @@ const preparationCommands = [
   "npm run test:native-result-draft",
   "npm run test:native-manual-evidence-gaps",
 ] as const;
+const postSignalVerificationCommands = [
+  "npm run test:native-target-signal",
+  "npm run test:native-unblocker",
+  "npm run test:native-target-signal",
+  "npm run test:native-manual-session-script",
+  "npm run native-manual-post-signal-check",
+  "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+  "npm run test:native-manual-session-preflight",
+  "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+  "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+  "npm run test:native-manual-result-entry-checklist",
+  "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+  "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+  "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+  "npm run test:completion-audit",
+] as const;
 const finalizationCommands = [
   "npm run test:native-manual-evidence-gaps",
   "npm run test:native-manual-result-entry-checklist",
@@ -994,6 +1010,12 @@ const checklistLines = [
   "Acceptable new native target signals:",
   ...nativeRerunGate.acceptableNewSignals.map((signal) => `- ${signal}`),
   "",
+  "## Verification Commands After A New Signal",
+  "",
+  "Run this complete sequence after a fresh native target signal appears. It is the same native/manual gate sequence exposed by the completion audit and target-gate report.",
+  "",
+  ...buildCommandBlock(postSignalVerificationCommands),
+  "",
   "## Next Actions",
   "",
   ...nextActions.flatMap((action, index) => [
@@ -1248,6 +1270,7 @@ let report = {
   captureEvidenceManifest,
   captureEvidenceManifestSummary,
   nextActions,
+  postSignalVerificationCommands,
   preparationCommands,
   executionChecklist: {
     file: path.relative(process.cwd(), CHECKLIST_OUTPUT_PATH),

@@ -130,6 +130,22 @@ const formatMarkdownList = (items: readonly string[], empty = "None") =>
   items.length ? items.map((item) => `- ${item}`).join("\n") : `- ${empty}`;
 const formatMarkdownCommands = (commands: readonly string[], empty = "None") =>
   commands.length ? commands.map((command) => `- \`${command}\``).join("\n") : `- ${empty}`;
+const postSignalVerificationCommands = [
+  "npm run test:native-target-signal",
+  "npm run test:native-unblocker",
+  "npm run test:native-target-signal",
+  "npm run test:native-manual-session-script",
+  "npm run native-manual-post-signal-check",
+  "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+  "npm run test:native-manual-session-preflight",
+  "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+  "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+  "npm run test:native-manual-result-entry-checklist",
+  "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+  "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+  "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+  "npm run test:completion-audit",
+] as const;
 
 assert(existsSync(NATIVE_UNBLOCKER_REPORT_PATH), "native unblocker report must exist before target signal check");
 const nativeUnblockerReport = JSON.parse(readFileSync(NATIVE_UNBLOCKER_REPORT_PATH, "utf8")) as NativeUnblockerReport;
@@ -326,21 +342,7 @@ let report = {
     localTargetSignalAvailable,
   },
   nextCommands: localTargetSignalAvailable
-    ? [
-        "npm run test:native-unblocker",
-        "npm run test:native-target-signal",
-        "npm run test:native-manual-session-script",
-        "npm run native-manual-post-signal-check",
-        "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
-        "npm run test:native-manual-session-preflight",
-        "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
-        "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
-        "npm run test:native-manual-result-entry-checklist",
-        "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
-        "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
-        "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
-        "npm run test:completion-audit",
-      ]
+    ? [...postSignalVerificationCommands.slice(1)]
     : [
         `Run ${NATIVE_HOST_CAPABILITY_COMMAND} to refresh host adb/KVM/emulator diagnostics; it writes ${NATIVE_HOST_CAPABILITY_ARTIFACT} and is not completion evidence.`,
         `Run ${WIRELESS_ADB_TARGET_COMMAND} to discover wireless adb services; it writes ${WIRELESS_ADB_TARGET_ARTIFACT} and is not completion evidence.`,
@@ -350,6 +352,7 @@ let report = {
         "Connect a real Android device or move to a host where /dev/kvm exists and emulator -accel-check succeeds.",
         "Then run npm run test:native-target-signal, npm run test:native-unblocker, npm run test:native-target-signal, npm run test:native-manual-session-script, and npm run native-manual-post-signal-check before preparing device fixtures.",
       ],
+  postSignalVerificationCommands,
   currentDiagnosticActions,
   waitEvidenceBoundary,
   unblockSequence,
@@ -515,6 +518,12 @@ const nativeTargetSignalMarkdown = [
   "",
   formatMarkdownCommands(report.nextCommands),
   "",
+  "## Verification Commands After A New Signal",
+  "",
+  "Run this complete sequence after a fresh native target signal appears. These commands match the completion audit's native/manual gate sequence and remain required even when the current lightweight check is blocked.",
+  "",
+  formatMarkdownCommands(report.postSignalVerificationCommands),
+  "",
   "## Current Diagnostic Actions",
   "",
   ...report.currentDiagnosticActions.flatMap((action) => [
@@ -581,6 +590,10 @@ assert(
 assert(
   report.nextCommands.every((command) => nativeTargetSignalMarkdown.includes(command)),
   "native target signal markdown must include every next command",
+);
+assert(
+  postSignalVerificationCommands.every((command) => nativeTargetSignalMarkdown.includes(`- \`${command}\``)),
+  "native target signal markdown must include every post-signal verification command",
 );
 assert(
   report.rerunGate.shouldRepeatBlockedNativeAttempts ||
