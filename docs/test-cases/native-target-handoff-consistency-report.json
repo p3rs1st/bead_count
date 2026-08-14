@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-14T23:26:12.543Z",
+  "generatedAt": "2026-08-14T23:40:13.280Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-target-handoff-consistency.ts",
-      "sha256": "0309eb1996d2eaf3668b77384e1c2368a661e8d0b49bdfa8fded490e30efca1f"
+      "sha256": "46fd172dad6affd8cfdff654633e8545d0dd845c8ae6d4646171aa99da418ea6"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -19,11 +19,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "8e18453de5cce041d6f7a3a38e5f8afd0dd486e7c8ecff5eb31afb4691d2a99f"
+      "sha256": "c4b28377a26632d5a5c7bbca4d2faf34d6a44c370dab7d1c6c1d9707cf190373"
     },
     {
       "file": "docs/test-cases/native-manual-handoff.md",
-      "sha256": "8b846ce644adc585cf1f93218d5d66696ef7566d7c2355f8baceedbcf56de290"
+      "sha256": "1371a2437e294a0014f919d6a6d77e102f12d3eaa5827130072c0cdc2de78a16"
     },
     {
       "file": "docs/verification.md",
@@ -38,6 +38,7 @@
     "waitBoundaryMatches": true,
     "postSignalEntrySequenceMatches": true,
     "postSignalFullSequenceMatches": true,
+    "handoffPostSignalFullSequenceMatches": true,
     "handoffSequenceIncludesCapture": true,
     "candidateFinalizationGuarded": true,
     "verificationDocMirrorsHandoff": true,
@@ -80,6 +81,22 @@
     "npm run native-manual-post-signal-check"
   ],
   "postSignalFullCommands": [
+    "npm run test:native-target-signal",
+    "npm run test:native-unblocker",
+    "npm run test:native-target-signal",
+    "npm run test:native-manual-session-script",
+    "npm run native-manual-post-signal-check",
+    "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    "npm run test:native-manual-session-preflight",
+    "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    "npm run test:native-manual-result-entry-checklist",
+    "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+    "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+    "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+    "npm run test:completion-audit"
+  ],
+  "handoffPostSignalFullCommands": [
     "npm run test:native-target-signal",
     "npm run test:native-unblocker",
     "npm run test:native-target-signal",

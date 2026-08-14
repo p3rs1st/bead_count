@@ -152,6 +152,8 @@ const WIRELESS_ADB_CONNECT_COMMAND =
   "WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target";
 const WIRELESS_ADB_RETRY_HISTORICAL_COMMAND =
   "WIRELESS_ADB_RETRY_HISTORICAL=1 RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target";
+const NATIVE_SESSION_FINALIZE_COMMAND =
+  "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh";
 const sourceSnapshotPaths = [
   "scripts/verify-native-target-handoff-consistency.ts",
   "scripts/stableGeneratedReport.ts",
@@ -182,6 +184,7 @@ const canonicalizePostSignalCommands = (commands: readonly string[]) =>
         WIRELESS_ADB_PAIR_COMMAND,
         WIRELESS_ADB_CONNECT_COMMAND,
         WIRELESS_ADB_RETRY_HISTORICAL_COMMAND,
+        NATIVE_SESSION_FINALIZE_COMMAND,
       ].includes(command),
   );
 const assertIncludesAll = (label: string, text: string, snippets: readonly string[]) => {
@@ -247,6 +250,11 @@ assert.deepEqual(
   targetSignalReport.postSignalVerificationCommands,
   completionAuditReport.verificationCommandsAfterNewSignal,
   "target-signal JSON report must mirror the full completion-audit post-signal verification sequence",
+);
+assert.deepEqual(
+  handoffPostSignalCommands,
+  completionAuditReport.verificationCommandsAfterNewSignal,
+  "handoff connected-device sequence must contain the full completion-audit post-signal verification sequence after removing pre-signal and finalize wrapper steps",
 );
 assert.deepEqual(
   auditPostSignalCommands.slice(0, commonPostSignalEntryCommands.length),
@@ -367,6 +375,7 @@ const consistencyChecks = {
   waitBoundaryMatches: true,
   postSignalEntrySequenceMatches: true,
   postSignalFullSequenceMatches: true,
+  handoffPostSignalFullSequenceMatches: true,
   handoffSequenceIncludesCapture: true,
   candidateFinalizationGuarded: true,
   verificationDocMirrorsHandoff: true,
@@ -386,6 +395,7 @@ let report = {
   waitEvidenceBoundary: targetSignalReport.waitEvidenceBoundary,
   postSignalEntryCommands: [...commonPostSignalEntryCommands],
   postSignalFullCommands: targetSignalReport.postSignalVerificationCommands,
+  handoffPostSignalFullCommands: handoffPostSignalCommands,
   connectedDeviceSequence: handoffReport.recommendedSession.recommendedConnectedDeviceSequence,
   nextRequiredGate: completionAuditReport.nextRequiredGate,
   nextRecommendedCapture: handoffReport.recommendedSession.nextRecommendedCapture,
