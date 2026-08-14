@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-14T23:40:04.347Z",
+  "generatedAt": "2026-08-14T23:55:51.187Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "c31bdd5ceb06aabf8e94d651a3c9da5b8abf8cd92af69f9d4404e54c010c74f4"
+      "sha256": "7cd08914759de55a7a2a8255bbadd425a6ab64d15ba20930cb79d3d25748bfd7"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -19,7 +19,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "9cf805520f67c2d9123b31d257afc5763ee7c152428d58b67d06656c8ab348a8"
+      "sha256": "a09a69445b6f647bd2c6381986dcc293c2a02fa83bd9f9ec5422d3182e69f190"
     },
     {
       "file": "scripts/verify-native-target-handoff-consistency.ts",
@@ -99,7 +99,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "73d4a2d098203cb2820f4269acd0cf00a60197f16d5735f58c978548e4aa83a4"
+      "sha256": "9132f5ac86b7491520ff75df8281a66bcb4408cd97f48e516ffa71282f47176e"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -107,7 +107,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "6ab21ae4acd211a43bf796079c7c9be0484216974be4c130fcffc91482528bd5"
+      "sha256": "cbf0998332af35aef981ac900e1bf907601ea1f957d238c8a23f292db40f861d"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -115,7 +115,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "7841c2423aca6e6b0e1a774ca457102d712863a9d308c4bfaedb9b7eb2817cae"
+      "sha256": "95ca0171ab4dace0622cad7c8a58b37aa607565b29ca7f290ad0f0cbbb6b1922"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -3801,5 +3801,15 @@
       "notesTemplate": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt"
     }
   ],
+  "completionBoundary": {
+    "isCompletionEvidence": false,
+    "resultEntryAidOnly": false,
+    "connectsToDevice": false,
+    "collectsNativeEvidence": false,
+    "createsOrAppliesCompletedCandidate": false,
+    "editsLiveManualResults": false,
+    "requiresRealNativeManualEvidence": true,
+    "blockedUntil": "native-target-signal"
+  },
   "limitation": "This verifier checks that the native/manual execution handoff is synchronized across plan, runbook, draft, apply helpers, and audits. It does not execute native picker, document picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it must not be treated as completion evidence."
 }

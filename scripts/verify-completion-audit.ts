@@ -7053,6 +7053,7 @@ const nativeManualHandoffReport = JSON.parse(readText("docs/test-cases/native-ma
     draftCaptureCommands: string[];
     notesTemplate: string;
   }>;
+  completionBoundary: CompletionBoundary;
   limitation: string;
 };
 const nativeManualHandoffMarkdown = readText("docs/test-cases/native-manual-handoff.md");
@@ -22551,6 +22552,20 @@ assert(
   /does not execute native picker/.test(nativeManualHandoffReport.limitation) &&
     /must not be treated as completion evidence/.test(nativeManualHandoffReport.limitation),
   "native manual handoff limitation must keep completion boundary explicit",
+);
+assert.deepEqual(
+  nativeManualHandoffReport.completionBoundary,
+  {
+    isCompletionEvidence: false,
+    resultEntryAidOnly: false,
+    connectsToDevice: false,
+    collectsNativeEvidence: false,
+    createsOrAppliesCompletedCandidate: false,
+    editsLiveManualResults: false,
+    requiresRealNativeManualEvidence: true,
+    blockedUntil: "native-target-signal",
+  },
+  "native manual handoff report must expose a structured non-completion boundary",
 );
 assertSourceSnapshotsCurrent(
   "native direct build attempt report",
