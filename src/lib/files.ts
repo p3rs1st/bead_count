@@ -532,6 +532,9 @@ export const sanitizeImportedData = (imported: AccountData): AccountData => {
   const importedInventory = isRecord(imported) && Array.isArray(imported.inventory) ? imported.inventory : [];
   const importedPatterns = isRecord(imported) && Array.isArray(imported.patterns) ? imported.patterns : [];
   const inventoryDeltas = importedInventory.reduce<BeadDelta[]>((deltas, item) => {
+    if (!isRecord(item)) {
+      return deltas;
+    }
     const delta = buildBeadDelta(item.mard, item.coco, item.count);
     if (delta && delta.delta >= 0) {
       deltas.push(delta);
@@ -555,8 +558,11 @@ const sanitizeImportedDataWithRowYield = async (imported: AccountData): Promise<
     if (index > 0 && index % fileTaskRowYieldInterval === 0) {
       await waitForFileTaskYield();
     }
-    const item = importedInventory[index];
-    const delta = buildBeadDelta(item.mard, item.coco, item.count);
+    const rawInventory = importedInventory[index];
+    if (!isRecord(rawInventory)) {
+      continue;
+    }
+    const delta = buildBeadDelta(rawInventory.mard, rawInventory.coco, rawInventory.count);
     if (delta && delta.delta >= 0) {
       inventoryDeltas.push(delta);
     }

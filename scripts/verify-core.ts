@@ -1245,6 +1245,9 @@ const runFileChecks = async () => {
 
   const dirtyImportedData: AccountData = {
     inventory: [
+      null as unknown as AccountData["inventory"][number],
+      "not inventory" as unknown as AccountData["inventory"][number],
+      42 as unknown as AccountData["inventory"][number],
       { id: "F2", mard: "F2", coco: "C02", count: 5, updatedAt: "2026-07-27T00:00:00.000Z" },
       { id: "A5", mard: "A5", coco: "D03", count: 0.5, updatedAt: "2026-07-27T00:00:00.000Z" },
       { id: "C5", mard: "C5", coco: "H07", count: -3, updatedAt: "2026-07-27T00:00:00.000Z" },
@@ -1320,6 +1323,11 @@ const runFileChecks = async () => {
     sanitizedImport.inventory.map((item) => [item.mard, item.coco, item.count]),
     [["F2", "C02", 5]],
     "backup import sanitizes invalid inventory rows",
+  );
+  assert.equal(
+    dirtyImportedData.inventory.length - sanitizedImport.inventory.length,
+    6,
+    "backup import skips non-object inventory entries and invalid inventory rows",
   );
   assert.equal(sanitizedImport.patterns.length, 2, "backup import drops patterns with no valid beads");
   assert.equal(
@@ -1451,6 +1459,7 @@ const runFileChecks = async () => {
         count: item.count,
       })),
       sanitizedInventory: sanitizedImport.inventory.map((item) => ({ mard: item.mard, coco: item.coco, count: item.count })),
+      ignoredInvalidInventoryEntries: dirtyImportedData.inventory.length - sanitizedImport.inventory.length,
       sanitizedPatternCount: sanitizedImport.patterns.length,
       ignoredInvalidPatternEntries: dirtyImportedData.patterns.length - sanitizedImport.patterns.length,
       sanitizedPatternBeads: sanitizedImport.patterns.map((item) => ({
