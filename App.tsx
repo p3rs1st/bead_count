@@ -5015,7 +5015,7 @@ function AppContent() {
         return;
       }
       await setBusyStage('保存账号');
-      notifyAccountSaveStarted('账号重命名', `${account.name} 将保存为 ${nextName}，只会修改账号名称`);
+      notifyAccountSaveStarted('账号重命名', `${account.name} 将保存为 ${nextName}，只会修改账号名称；不会切换当前账号、修改库存、图纸或账号搜索结果`);
       await updateState((current) => ({
         ...current,
         accounts: current.accounts.map((item) =>
@@ -5024,7 +5024,7 @@ function AppContent() {
       }));
       setEditingAccountId(null);
       setEditingAccountName('');
-      notify('账号已重命名', `${account.name} → ${nextName}`);
+      notify('账号已重命名', `${account.name} → ${nextName}；仅账号名称已更新，库存、图纸、当前账号和账号搜索结果均未改变。`);
     });
   };
 

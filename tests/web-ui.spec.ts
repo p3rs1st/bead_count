@@ -3262,7 +3262,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(checkingSaveRenameAccountButton).toHaveAttribute("aria-label", "保存重命名账号，检查中");
   await expect(checkingSaveRenameAccountButton).toContainText("检查中");
   await expect(operationNotice(page)).toContainText("账号重命名已开始");
-  await expect(operationNotice(page)).toContainText("备用账号 将保存为 旅行备用，只会修改账号名称");
+  await expect(operationNotice(page)).toContainText("备用账号 将保存为 旅行备用，只会修改账号名称；不会切换当前账号、修改库存、图纸或账号搜索结果");
   await expect(operationNotice(page)).toContainText("正在保存账号数据，保存完成前不要重复操作，完成或失败都会提示。");
   await expect(page.getByLabel("正在处理：保存账号")).toBeVisible();
   const busySaveRenameAccountButton = page.getByLabel(/^保存重命名账号/);
@@ -3282,7 +3282,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(renameAccountClearButton).toContainText("清空");
   await expect(page.getByRole("textbox", { name: "重命名账号名称", exact: true })).not.toBeEditable();
   await expect(operationNotice(page)).toContainText("账号已重命名");
-  await expect(operationNotice(page)).toContainText("备用账号 → 旅行备用");
+  await expect(operationNotice(page)).toContainText("备用账号 → 旅行备用；仅账号名称已更新，库存、图纸、当前账号和账号搜索结果均未改变。");
   await expect(page.getByLabel("正在处理：保存账号")).toHaveCount(0);
   await page.evaluate(() => window.localStorage.removeItem("bead-count/test-busy-stage-delay-ms"));
   await expect(page.getByLabel("旅行备用 切换账号")).toBeVisible();
