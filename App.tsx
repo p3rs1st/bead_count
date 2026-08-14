@@ -4099,10 +4099,13 @@ function AppContent() {
     const resetPrefix = lowStockTargetInputInvalid
       ? `已清除无效补货目标“${trimmedLowStockTargetText}”，恢复默认 ${defaultLowStockTarget} 个`
       : `已恢复默认 ${defaultLowStockTarget} 个`;
+    const resetStatsText = lowStockTargetInputInvalid
+      ? `无效输入期间已按默认 ${defaultLowStockTarget} 个统计，清除后低库存统计保持 ${defaultInventorySummary.lowStockTotal} 色 / 需补 ${defaultInventorySummary.lowStockReplenishTotal} 个`
+      : `低库存统计从 ${lowStockTotal} 色 / 需补 ${lowStockReplenishTotal} 个调整为 ${defaultInventorySummary.lowStockTotal} 色 / 需补 ${defaultInventorySummary.lowStockReplenishTotal} 个`;
     setLowStockTargetText(String(defaultLowStockTarget));
     notify(
       '补货目标已重置',
-      `${resetPrefix}，只调整补货目标；低库存统计从 ${lowStockTotal} 色 / 需补 ${lowStockReplenishTotal} 个调整为 ${defaultInventorySummary.lowStockTotal} 色 / 需补 ${defaultInventorySummary.lowStockReplenishTotal} 个；库存数量、单色编辑、查询输入和批量输入均未改变。`,
+      `${resetPrefix}，只调整补货目标；${resetStatsText}；库存数量、单色编辑、查询输入和批量输入均未改变。`,
       'info',
     );
   };
