@@ -32907,6 +32907,14 @@ const completionAuditMarkdown = [
   formatMarkdownCommandSequence(afterTargetSignalActions.map((action) => action.command)),
   "- Full post-signal verification sequence:",
   formatMarkdownCommandSequence(verificationCommandsAfterNewSignal),
+  "- Post-signal guidance surface audit:",
+  `  - Status: ${postSignalGuidanceSurfaceAudit.status}`,
+  `  - Surfaces: ${postSignalGuidanceSurfaceAudit.surfaceCount}`,
+  `  - Commands per surface: ${postSignalGuidanceSurfaceAudit.commandCount}`,
+  ...postSignalGuidanceSurfaceAudit.surfaces.map(
+    (surface) =>
+      `  - ${surface.id}: complete=${surface.complete}; sequenceOrdered=${surface.sequenceOrdered}; artifact=\`${surface.artifact}\`; missing=${surface.missingCommands.length}`,
+  ),
   "",
   "## Final Completion Decision Audit",
   "",
@@ -33752,6 +33760,19 @@ assertMarkdownCommandSequence(
   "- Full post-signal verification sequence:",
   verificationCommandsAfterNewSignal,
   "top-level full post-signal markdown sequence",
+);
+assert(
+  completionAuditMarkdown.includes("- Post-signal guidance surface audit:") &&
+    completionAuditMarkdown.includes(`  - Status: ${postSignalGuidanceSurfaceAudit.status}`) &&
+    completionAuditMarkdown.includes(`  - Surfaces: ${postSignalGuidanceSurfaceAudit.surfaceCount}`) &&
+    completionAuditMarkdown.includes(`  - Commands per surface: ${postSignalGuidanceSurfaceAudit.commandCount}`) &&
+    postSignalGuidanceSurfaceAudit.surfaces.every(
+      (surface) =>
+        completionAuditMarkdown.includes(
+          `  - ${surface.id}: complete=${surface.complete}; sequenceOrdered=${surface.sequenceOrdered}; artifact=\`${surface.artifact}\`; missing=${surface.missingCommands.length}`,
+        ),
+    ),
+  "completion audit markdown summary must expose every post-signal guidance surface audit result",
 );
 assertMarkdownCommandSequence(
   "  - After target signal actions:",
