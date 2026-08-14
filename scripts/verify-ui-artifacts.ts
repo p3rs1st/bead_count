@@ -2407,7 +2407,7 @@ const busyProtectedActionCoverage = [
       "const accountSummary = await summarizeAccountDataResponsive(currentData);",
       "notify('已在当前账号', `${currentAccount?.name ?? '当前账号'} · ${accountSummary.message}；没有切换账号或修改库存、图纸、账号搜索结果和页面草稿。`, 'info');",
       "const accountSummary = await summarizeAccountDataResponsive(targetData);",
-      "notify('账号已切换', `${account.name} · ${accountSummary.message}`);",
+      "notify('账号已切换', `${account.name} · ${accountSummary.message}；已切换当前工作账号并清空页面草稿，没有合并或修改任何账号库存、图纸数据。`);",
       "notifyAccountSaveStarted('账号重命名', `${account.name} 将保存为 ${nextName}，只会修改账号名称`);",
       "notify('账号已重命名', `${account.name} → ${nextName}`);",
       "const buildAccountDeletePlanResponsive = async (accounts: AppState['accounts'], accountId: string, activeAccountId: string) =>",

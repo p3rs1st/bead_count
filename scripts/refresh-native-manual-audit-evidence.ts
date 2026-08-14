@@ -45,6 +45,7 @@ const nativeTargetWaitVerifier = {
 const guardrailCommands = [
   "test:manual-plan",
   "test:native-result-draft",
+  "test:manual-plan",
   "test:native-unblocker",
   "test:native-manual-execution-queue",
   "test:native-result-candidate-init-verify",

@@ -4932,7 +4932,7 @@ function AppContent() {
       await updateState((current) => ({ ...current, activeAccountId: accountId }));
       resetTransientInputs();
       const accountSummary = await summarizeAccountDataResponsive(targetData);
-      notify('账号已切换', `${account.name} · ${accountSummary.message}`);
+      notify('账号已切换', `${account.name} · ${accountSummary.message}；已切换当前工作账号并清空页面草稿，没有合并或修改任何账号库存、图纸数据。`);
     });
   };
 

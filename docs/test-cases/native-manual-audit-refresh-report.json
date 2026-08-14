@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-13T08:39:54.264Z",
+  "generatedAt": "2026-08-14T00:18:07.491Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-audit-refresh.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/refresh-native-manual-audit-evidence.ts",
-      "sha256": "0500e4920073db04e67d71a42ecb84d7bc20026f421f2d8d76539e7e69a159b5"
+      "sha256": "531c513dacefabf205440d1b481c8e67aa68e88bc82d0e1d025c75321fecb483"
     }
   ],
   "passed": true,
@@ -23,10 +23,10 @@
     "command": "npm run test:native-target-wait",
     "report": "docs/test-cases/native-target-wait-report.json"
   },
-  "guardrailCommandCount": 9,
+  "guardrailCommandCount": 10,
   "finalSnapshotCommandCount": 31,
   "postLocalSnapshotCommandCount": 15,
-  "totalCommandCount": 55,
+  "totalCommandCount": 56,
   "assertions": [
     "guardrail commands run before final sourceSnapshot rebuild",
     "readiness and apply negative guardrails are excluded from the final rebuild phase",

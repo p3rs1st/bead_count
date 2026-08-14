@@ -1307,6 +1307,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await page.getByText("账号", { exact: true }).click();
   await page.getByText("备用账号", { exact: true }).click();
   await expect(operationNotice(page)).toContainText("账号已切换");
+  await expect(operationNotice(page)).toContainText("备用账号 · 1 色、7 个拼豆、0 张图纸、0 个图纸用量；已切换当前工作账号并清空页面草稿，没有合并或修改任何账号库存、图纸数据。");
   await expect(page.getByText("备用账号 · 1 色 · 7 个")).toBeVisible();
   await page.getByText("库存", { exact: true }).click();
   await expect(page.getByText("H7", { exact: true })).toBeVisible();
@@ -2640,7 +2641,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByRole("textbox", { name: "重命名账号名称", exact: true }).fill("切换残留名称");
   await page.getByLabel("默认账号 切换账号").click();
   await expect(operationNotice(page)).toContainText("账号已切换");
-  await expect(operationNotice(page)).toContainText("默认账号 · 3 色、45 个拼豆、0 张图纸、0 个图纸用量");
+  await expect(operationNotice(page)).toContainText("默认账号 · 3 色、45 个拼豆、0 张图纸、0 个图纸用量；已切换当前工作账号并清空页面草稿，没有合并或修改任何账号库存、图纸数据。");
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
   await expect(page.getByLabel("默认账号 当前账号，重新选择")).toHaveAttribute("aria-selected", "true");
   await expect(page.getByRole("textbox", { name: "重命名账号名称", exact: true })).toHaveCount(0);
@@ -2683,7 +2684,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByLabel("新账号 切换账号")).toHaveAttribute("aria-label", /新账号 切换账号，保存中/);
   await expect(page.getByLabel("新账号 切换账号")).toContainText("保存中");
   await expect(operationNotice(page)).toContainText("账号已切换");
-  await expect(operationNotice(page)).toContainText("默认账号 · 3 色、45 个拼豆、1 张图纸、85 个图纸用量");
+  await expect(operationNotice(page)).toContainText("默认账号 · 3 色、45 个拼豆、1 张图纸、85 个图纸用量；已切换当前工作账号并清空页面草稿，没有合并或修改任何账号库存、图纸数据。");
   await expect(page.getByLabel("正在处理：保存账号")).toHaveCount(0);
   await page.evaluate(() => window.localStorage.removeItem("bead-count/test-save-delay-ms"));
   await page.getByText("图纸", { exact: true }).click();

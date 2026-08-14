@@ -2231,7 +2231,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "notify('已在当前账号', `${currentAccount?.name ?? '当前账号'} · ${accountSummary.message}；没有切换账号或修改库存、图纸、账号搜索结果和页面草稿。`, 'info');" },
       { file: "App.tsx", snippet: "const accountSummary = await summarizeAccountDataResponsive(targetData);" },
       { file: "App.tsx", snippet: "notifyAccountSaveStarted('账号切换', `将切换到 ${account.name}，切换会清空当前页面草稿但不会合并或修改任何账号库存、图纸数据`);" },
-      { file: "App.tsx", snippet: "notify('账号已切换', `${account.name} · ${accountSummary.message}`);" },
+      { file: "App.tsx", snippet: "notify('账号已切换', `${account.name} · ${accountSummary.message}；已切换当前工作账号并清空页面草稿，没有合并或修改任何账号库存、图纸数据。`);" },
       { file: "App.tsx", snippet: "notify('无法切换账号', '目标账号不存在，请刷新账号列表后重试。', 'error');" },
       { file: "App.tsx", snippet: "notify('账号重命名待保存', `${name} 已进入重命名编辑；保存前不会修改账号名称、库存、图纸、当前账号或账号搜索结果。`, 'info');" },
       { file: "App.tsx", snippet: "const discardedRenameName = trimmedEditingAccountName;" },
