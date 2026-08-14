@@ -4868,7 +4868,7 @@ function AppContent() {
     }
     const nextName = trimmedAccountName;
     if (!nextName) {
-      notify('无法创建账号', '账号名称不能为空。', 'error');
+      notify('无法创建账号', '账号名称不能为空；没有新增账号、切换当前账号或修改库存、图纸、账号搜索结果和页面草稿。', 'error');
       return;
     }
     await runBusy('保存账号', async () => {
@@ -4916,7 +4916,7 @@ function AppContent() {
     }
     const current = stateRef.current;
     if (!current) {
-      notify('无法切换账号', '账号数据尚未加载完成，请稍后再试。', 'error');
+      notify('无法切换账号', '账号数据尚未加载完成，请稍后再试；没有切换账号、修改库存、图纸、账号搜索结果或页面草稿。', 'error');
       return;
     }
     if (current.activeAccountId === accountId) {
@@ -4930,7 +4930,7 @@ function AppContent() {
     }
     const account = current.accounts.find((item) => item.id === accountId);
     if (!account) {
-      notify('无法切换账号', '目标账号不存在，请刷新账号列表后重试。', 'error');
+      notify('无法切换账号', '目标账号不存在，请刷新账号列表后重试；没有切换账号、修改库存、图纸、账号搜索结果或页面草稿。', 'error');
       return;
     }
     const targetData = current.dataByAccount[accountId] ?? emptyAccountData();
@@ -4996,17 +4996,17 @@ function AppContent() {
     const accountId = editingAccountId;
     const nextName = trimmedEditingAccountName;
     if (!current || !accountId) {
-      notify('无法重命名', '当前没有正在编辑的账号，请重新选择。', 'error');
+      notify('无法重命名', '当前没有正在编辑的账号，请重新选择；没有修改账号名称、库存、图纸、当前账号、账号搜索结果或页面草稿。', 'error');
       return;
     }
     if (!nextName) {
-      notify('无法重命名', '账号名称不能为空。', 'error');
+      notify('无法重命名', '账号名称不能为空；已保留当前重命名输入，账号名称、库存、图纸、当前账号和账号搜索结果均未改变。', 'error');
       return;
     }
     const account = current.accounts.find((item) => item.id === accountId);
     if (!account) {
       cancelRenameAccount();
-      notify('无法重命名', '目标账号不存在，请刷新账号列表后重试。', 'error');
+      notify('无法重命名', '目标账号不存在，请刷新账号列表后重试；已退出失效的重命名编辑，没有修改账号名称、库存、图纸、当前账号或账号搜索结果。', 'error');
       return;
     }
     if (account.name.trim() === nextName) {
@@ -5041,16 +5041,16 @@ function AppContent() {
     }
     const current = stateRef.current;
     if (!current) {
-      notify('无法删除账号', '账号数据尚未加载完成，请稍后再试。', 'error');
+      notify('无法删除账号', '账号数据尚未加载完成，请稍后再试；没有删除账号、切换账号或修改库存、图纸、账号数据。', 'error');
       return;
     }
     if (current.accounts.length <= 1) {
-      notify('无法删除账号', '至少需要保留一个账号。', 'error');
+      notify('无法删除账号', '至少需要保留一个账号；没有删除账号、切换账号或修改库存、图纸、账号数据。', 'error');
       return;
     }
     const account = current.accounts.find((item) => item.id === accountId);
     if (!account) {
-      notify('无法删除账号', '目标账号不存在，请刷新账号列表后重试。', 'error');
+      notify('无法删除账号', '目标账号不存在，请刷新账号列表后重试；没有删除账号、切换账号或修改库存、图纸、账号数据。', 'error');
       return;
     }
     const accountData = current.dataByAccount[account.id] ?? emptyAccountData();
@@ -5068,12 +5068,12 @@ function AppContent() {
     const account = deleteAccountTarget;
     if (!current || !account) {
       setDeleteAccountId(null);
-      notify('无法删除账号', '目标账号不存在，请刷新账号列表后重试。', 'error');
+      notify('无法删除账号', '目标账号不存在，请刷新账号列表后重试；已关闭失效的删除确认，没有删除账号、切换账号或修改库存、图纸、账号数据。', 'error');
       return;
     }
     if (current.accounts.length <= 1) {
       setDeleteAccountId(null);
-      notify('无法删除账号', '至少需要保留一个账号。', 'error');
+      notify('无法删除账号', '至少需要保留一个账号；已关闭删除确认，没有删除账号、切换账号或修改库存、图纸、账号数据。', 'error');
       return;
     }
     await runBusy('整理删除', async () => {
