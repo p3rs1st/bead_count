@@ -2111,17 +2111,18 @@ function AppContent() {
       'info',
     );
   };
+  const formatStartupLoadError = (error: unknown) => error instanceof Error ? error.message : String(error);
 
   useEffect(() => {
     waitForStartupLoadDelayForTesting().then(() => loadState({
       onRecover: (error) => {
-        notify('加载失败', error instanceof Error ? error.message : String(error), 'error');
+        notify('加载失败', `本地保存的数据无法读取，已恢复为空的默认账号；原存档未继续导入，库存、图纸、账号列表和页面草稿均使用安全初始状态。错误：${formatStartupLoadError(error)}`, 'error');
       },
     })).then(setState).catch((error) => {
       const fallbackState = createInitialState();
       setState(fallbackState);
       void saveState(fallbackState).catch(() => undefined);
-      notify('加载失败', error instanceof Error ? error.message : String(error), 'error');
+      notify('加载失败', `启动读取失败，已在当前页面恢复为空的默认账号；未导入本地存档，库存、图纸、账号列表和页面草稿均使用安全初始状态。错误：${formatStartupLoadError(error)}`, 'error');
     });
   }, []);
 

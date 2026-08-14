@@ -4727,7 +4727,7 @@ const expectedInteractionFeedbackContractIds = [
 const expectedInteractionFeedbackContractEvidence = [
   {
     id: "startup-load-failure-feedback",
-    sourceCheckCount: 23,
+    sourceCheckCount: 27,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 7,

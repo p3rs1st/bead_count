@@ -4774,6 +4774,8 @@ test("UI changes persist across reloads and stay account-isolated", async ({ pag
   await expect(page.getByLabel("启动加载进度指示器")).toBeVisible();
   await expect(page.getByText("正在加载本地库存")).toHaveCount(0);
   await expect(operationNotice(page)).toContainText("加载失败");
+  await expect(operationNotice(page)).toContainText("启动读取失败，已在当前页面恢复为空的默认账号");
+  await expect(operationNotice(page)).toContainText("未导入本地存档，库存、图纸、账号列表和页面草稿均使用安全初始状态");
   await expect(operationNotice(page)).toContainText("模拟启动读取失败");
   await expect(page.getByText("默认账号 · 0 色 · 0 个")).toBeVisible();
 
@@ -4782,6 +4784,8 @@ test("UI changes persist across reloads and stay account-isolated", async ({ pag
   await corruptPage.goto("/");
   await expect(corruptPage.getByText("正在加载本地库存")).toHaveCount(0);
   await expect(operationNotice(corruptPage)).toContainText("加载失败");
+  await expect(operationNotice(corruptPage)).toContainText("本地保存的数据无法读取，已恢复为空的默认账号");
+  await expect(operationNotice(corruptPage)).toContainText("原存档未继续导入，库存、图纸、账号列表和页面草稿均使用安全初始状态");
   await expect(operationNotice(corruptPage)).toContainText("Expected property name or '}'");
   await expect(corruptPage.getByText("默认账号 · 0 色 · 0 个")).toBeVisible();
   await replaceInputValue(corruptPage.getByPlaceholder("mard").first(), "C5");

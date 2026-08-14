@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-14T04:58:46.591Z",
+  "generatedAt": "2026-08-14T05:32:43.995Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "aaa71714944e926ac36dd37a9115c4d8156ffe3cd31571833a03781b448ffbf3"
+      "sha256": "162539f2b9046b2bc1441289db64d6524f4f23efb3dc928b36ff4803aff59ad4"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "a0cf71824eac1a1ee4f282ffbda12fcd9ba2e8a702caf4f5e581cc9465dc0dc4"
+      "sha256": "39b86006e9f8ee9aafdc534b7445d4cd354551ce3ea5b55922abd593b626611e"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,13 +24,13 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "cfdfb0735f5d53ef6683cb4cff261acb2cf13772261603be380b56ae45139d53"
+      "sha256": "5a3a65084fc024565c7bbe8e1fa1c1b696f0f384d9e5b6acd37a5125fde7f997"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1761,
+    "sourceCheckCount": 1765,
     "reportReferenceCount": 104,
     "checkedItemCount": 535
   },
@@ -38,7 +38,7 @@
     {
       "id": "startup-load-failure-feedback",
       "requirement": "Startup storage load failure or corrupt saved state shows a visible error notice and recovers to an editable default account instead of leaving the app on the loading screen.",
-      "sourceCheckCount": 23,
+      "sourceCheckCount": 27,
       "reportEvidence": [
         {
           "reports": [
