@@ -3757,7 +3757,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["选择 Excel", "解析 Excel", "保存库存"],
     disabledControl: "从 Excel 导入增删记录",
     completionFeedback: "Excel 已导入",
-    sourceCheckCount: 53,
+    sourceCheckCount: 54,
   },
   {
     id: "pattern-import",
@@ -4776,21 +4776,21 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "excel-import-feedback",
-    sourceCheckCount: 24,
+    sourceCheckCount: 27,
     reportEvidenceCount: 2,
     reportCount: 4,
     checkedItemCount: 12,
   },
   {
     id: "pattern-import-feedback",
-    sourceCheckCount: 68,
+    sourceCheckCount: 69,
     reportEvidenceCount: 3,
     reportCount: 6,
     checkedItemCount: 42,
   },
   {
     id: "account-backup-feedback",
-    sourceCheckCount: 67,
+    sourceCheckCount: 68,
     reportEvidenceCount: 3,
     reportCount: 6,
     checkedItemCount: 36,

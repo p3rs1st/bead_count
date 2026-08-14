@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-14T07:28:55.087Z",
+  "generatedAt": "2026-08-14T08:05:57.335Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "3fa5dc8ad8838bc6bc3aa2da11b9af253b8abca226d515a12864cfcc17f63a90"
+      "sha256": "6b86f17c186fca879ce7c072ee36bc734cba20b0a338a49389ef16f82ea7c4a0"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "5fdf57d513d2927da9216ef98458dd0e4dd2945b7741ad6119fc9c8ba2371d8a"
+      "sha256": "24c4a8dde8110648a23e4e1bbef20832d0127be1238b0a99638f765dad1aa140"
     },
     {
       "file": "src/lib/files.ts",
@@ -30,7 +30,7 @@
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1777,
+    "sourceCheckCount": 1782,
     "reportReferenceCount": 104,
     "checkedItemCount": 535
   },
@@ -317,7 +317,7 @@
     {
       "id": "excel-import-feedback",
       "requirement": "Excel import exposes selection, parsing, and save busy phases with success, cancellation, or parse failure feedback.",
-      "sourceCheckCount": 24,
+      "sourceCheckCount": 27,
       "reportEvidence": [
         {
           "reports": [
@@ -354,7 +354,7 @@
     {
       "id": "pattern-import-feedback",
       "requirement": "Pattern import exposes selection, preparation, recognition, and save-result busy phases with success or failure notices without mutating active account data on failures.",
-      "sourceCheckCount": 68,
+      "sourceCheckCount": 69,
       "reportEvidence": [
         {
           "reports": [
@@ -430,7 +430,7 @@
     {
       "id": "account-backup-feedback",
       "requirement": "Full-account backup import and export expose staged busy phases with visible completion or friendly failure notices.",
-      "sourceCheckCount": 67,
+      "sourceCheckCount": 68,
       "reportEvidence": [
         {
           "reports": [

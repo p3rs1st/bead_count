@@ -1305,10 +1305,17 @@ const loadPatternStorageTools = () => import('./src/lib/storage');
 const loadRecognitionTools = () => import('./src/lib/patternRecognition');
 const loadDocumentPicker = () => import('expo-document-picker');
 const loadImagePicker = () => import('expo-image-picker');
+const fileSelectionMissingAssetMessages: Record<string, string> = {
+  'Excel 导入': 'Excel 导入未返回可读取的文件；没有解析或保存增删记录，当前账号库存、图纸、账号数据和页面草稿均未改变，可重新选择 Excel 文件。',
+  '图纸导入': '图纸导入未返回可读取的图片；没有新增图纸、识别图片或扣减库存，图纸名称草稿和搜索筛选已保留，可重新选择图片。',
+  '完整备份导入': '完整备份导入未返回可读取的备份文件；没有合并库存、图纸或账号数据，当前账号和页面草稿均未改变，可重新选择备份文件。',
+};
+const formatMissingPickedAssetMessage = (target: string) =>
+  fileSelectionMissingAssetMessages[target] ?? `${target}未返回可读取的文件；本次操作已停止，库存、图纸、账号数据和页面草稿均未改变，可重新选择文件。`;
 const firstPickedAsset = (assets: PickedAsset[] | null | undefined, target: string): PickedAsset & { uri: string } => {
   const asset = assets?.[0];
   if (!asset?.uri) {
-    throw new Error(`${target}未返回可读取的文件，请重新选择。`);
+    throw new Error(formatMissingPickedAssetMessage(target));
   }
   return { ...asset, uri: asset.uri };
 };
