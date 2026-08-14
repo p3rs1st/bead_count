@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-14T12:33:54.769Z",
+  "generatedAt": "2026-08-14T12:57:24.179Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
@@ -107,15 +107,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "a1677048afd3df2994ae172254641c92829aa2cf019e53b9ec2b962e95c37062"
+      "sha256": "fcafbd32156e4a689c332b1d54f5222b1c7fa6dffaa70b960732d9e52f92e20e"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "0b41969e94e462481e2834bf5e8390e404cf785acb960948ff11e05ff697f9e5"
+      "sha256": "4af93bcf1db3a8fb989f7084947e66d4acb2bfac2822ee6f03ce08186dd2ea5a"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "becdc5084b2fe471ae62c7a47b36efc3b73562b298d231ca558323f3d034886b"
+      "sha256": "91734ac074ea179e4331fabad414c012932371b2a18edb22bddd659ac9c05750"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -2250,12 +2250,12 @@
     "file": "docs/test-cases/native-app-launch-prep-report.json",
     "packageName": "com.anonymous.bead_count",
     "mainActivity": "com.anonymous.bead_count/.MainActivity",
-    "result": "apk_stale_for_native_app_launch",
+    "result": "no_adb_device_online_for_native_app_launch",
     "manualCasesStillRequired": true
   },
   "caseEvidenceCapture": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
-    "result": "native_rerun_gate_closed_for_case_capture",
+    "result": "no_case_selected_for_native_case_capture",
     "manualCasesStillRequired": true,
     "commandExamples": {
       "native-pattern-generated-grid": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
