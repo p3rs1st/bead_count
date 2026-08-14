@@ -2158,7 +2158,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "notify(\n        '无法扣减图纸'," },
       { file: "App.tsx", snippet: "<Text style={styles.dialogTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>扣减图纸库存</Text>" },
       { file: "App.tsx", snippet: "notify(\n        '无法回退图纸'," },
-      { file: "App.tsx", snippet: "notify('需要确认缺口', `当前缺少 ${shortage.length} 种拼豆，请补齐缺口或使用强制扣减。`, 'info');" },
+      { file: "App.tsx", snippet: "notify('需要确认缺口', `当前缺少 ${shortage.length} 种拼豆；已保留库存、图纸状态、账号数据和页面草稿不变，请补齐缺口或使用强制扣减。`, 'info');" },
       { file: "App.tsx", snippet: "const describeDeltaImpactResponsive = async" },
       { file: "App.tsx", snippet: "deductedDeltas = await buildPatternDeductDeltasResponsive(pattern, currentData.inventory, force);" },
       { file: "App.tsx", snippet: "const nextPatterns = await replacePatternByIdResponsive(currentData.patterns, pattern.id" },

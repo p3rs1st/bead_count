@@ -4312,7 +4312,7 @@ function AppContent() {
     }
     const shortage = getPatternShortageFromMap(activeInventoryCountMap, pattern.beads);
     if (shortage.length && !force) {
-      notify('需要确认缺口', `当前缺少 ${shortage.length} 种拼豆，请补齐缺口或使用强制扣减。`, 'info');
+      notify('需要确认缺口', `当前缺少 ${shortage.length} 种拼豆；已保留库存、图纸状态、账号数据和页面草稿不变，请补齐缺口或使用强制扣减。`, 'info');
       return;
     }
     await runBusy('保存图纸', async () => {
@@ -4432,7 +4432,7 @@ function AppContent() {
     }
     const shortage = precomputedShortage ?? getPatternShortageFromMap(activeInventoryCountMap, pattern.beads);
     if (!shortage.length) {
-      notify('库存已充足', '当前库存满足该图纸，库存数量未改变。', 'info');
+      notify('库存已充足', '当前库存满足该图纸，未写入批量输入，库存、图纸状态、账号数据和页面草稿均未改变。', 'info');
       return;
     }
     await runBusy('生成缺口', async () => {
@@ -4455,7 +4455,7 @@ function AppContent() {
       return;
     }
     if (!filteredPatternCombinedShortage.colorCount) {
-      notify('合并制作库存充足', '当前筛选下没有需要补齐的合并缺口，库存和图纸未改变。', 'info');
+      notify('合并制作库存充足', '当前筛选下没有需要补齐的合并缺口，未写入批量输入，库存、图纸状态、账号数据和页面草稿均未改变。', 'info');
       return;
     }
     await runBusy('生成筛选缺口', async () => {
@@ -4463,7 +4463,7 @@ function AppContent() {
       await setBusyStage('整理筛选缺口');
       const shortageBatch = await buildCombinedPatternShortageBatchInputResponsive(filteredPatterns, activeInventoryCountMap);
       if (!shortageBatch.colorCount) {
-        notify('合并制作库存充足', '当前筛选下没有需要补齐的合并缺口，库存和图纸未改变。', 'info');
+        notify('合并制作库存充足', '当前筛选下没有需要补齐的合并缺口，未写入批量输入，库存、图纸状态、账号数据和页面草稿均未改变。', 'info');
         return;
       }
       setBatchCodes(shortageBatch.batchCodes);
