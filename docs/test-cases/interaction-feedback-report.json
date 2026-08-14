@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-14T09:49:34.492Z",
+  "generatedAt": "2026-08-14T10:16:30.004Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "728fee03a6b666743c385bf7b9ea228cfb709207ab5f7d0175e342e7d7abff97"
+      "sha256": "670a32f46f96f4f3e78e8ed21e83704fcd2c3a5317cf75753f75d3e78ed011ad"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "84f75e9190cdd8c7dd09a3adc1593274160a242ab0e7ae3085cd4732362a2ea5"
+      "sha256": "44687734f229bfbb8a151fe1bc3244ca40613a122cfa2be66fa8aeabe1ddfc00"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,13 +24,13 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "be313f4b19d63f0844136bf1d289cdacdfd8183b367da562e776378f02dc4a09"
+      "sha256": "f53be9aecf83cce7801ee13c02061c4d2c7bca917a9a85a1767042c91c03a240"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1797,
+    "sourceCheckCount": 1798,
     "reportReferenceCount": 104,
     "checkedItemCount": 535
   },
@@ -123,7 +123,7 @@
     {
       "id": "notice-dismiss-feedback",
       "requirement": "Operation notices can be dismissed after the user reads feedback, while long-running actions keep the current notice visible until the action finishes.",
-      "sourceCheckCount": 21,
+      "sourceCheckCount": 22,
       "reportEvidence": [
         {
           "reports": [
@@ -141,7 +141,7 @@
             "mobile-busy-interactions-report.json"
           ],
           "checkedItems": [
-            "notice dismissal is disabled while a long action is pending",
+            "notice dismissal is blocked with an explicit no-change message while a long action is pending",
             "busy notice dismissal does not hide the existing operation notice"
           ],
           "reportCount": 2

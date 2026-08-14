@@ -2044,10 +2044,10 @@ function AppContent() {
   const busyRef = useRef('');
   const isBusy = Boolean(busy);
   const noticeAccessibilityHint = notice ? [notice.title, notice.message].filter(Boolean).join('：') : '';
-  const noticeCloseActionText = '关闭';
+  const noticeCloseActionText = isBusy ? '处理中' : '关闭';
   const noticeCloseAccessibilityLabel = isBusy ? '关闭操作通知，处理中' : '关闭操作通知';
   const noticeCloseAccessibilityHint = isBusy
-    ? '当前操作还在处理中，完成前不能关闭通知；完成或失败都会提示结果。'
+    ? '当前操作还在处理中，本次点击不会关闭通知、重复执行操作或修改库存、图纸、账号数据和页面草稿；完成或失败都会提示结果。'
     : '只会关闭当前提示，不会修改库存、图纸或账号数据。';
   const isActionBusy = () => Boolean(busyRef.current || busy);
   const resetPatternDetailWindow = () => {
@@ -2084,10 +2084,15 @@ function AppContent() {
   };
   const notifyActionBusy = () => {
     const label = busyRef.current || busy || '当前操作';
-    notify('正在处理', `${label}进行中，请稍后再试。`, 'info');
+    notify(
+      '正在处理',
+      `${label}进行中，本次点击不会重复执行，也不会修改当前库存、图纸、账号数据或页面草稿；请等待完成或失败提示。`,
+      'info',
+    );
   };
   const dismissNotice = () => {
     if (isActionBusy()) {
+      notifyActionBusy();
       return;
     }
     setNotice(null);
@@ -5264,7 +5269,6 @@ function AppContent() {
             ]}
             accessibilityLabel={noticeCloseAccessibilityLabel}
             accessibilityHint={noticeCloseAccessibilityHint}
-            disabled={isBusy}
             accessibilityState={{ disabled: isBusy, busy: isBusy }}
             onPress={dismissNotice}
           >

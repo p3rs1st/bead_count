@@ -4634,11 +4634,11 @@ test("busy states disable long-action controls before file selection completes",
   await expect(patternImportButton).toHaveAttribute("aria-label", "选择图纸图片并识别，选择中");
   await expect(patternImportButton).toContainText("选择中");
   const busyNoticeCloseButton = page.getByLabel(/^关闭操作通知/);
-  await expect(busyNoticeCloseButton).toHaveAttribute("aria-disabled", "true");
   await expect(busyNoticeCloseButton).toHaveAttribute("aria-label", "关闭操作通知，处理中");
-  await expect(busyNoticeCloseButton).toContainText("关闭");
-  await busyNoticeCloseButton.click({ force: true });
-  await expect(operationNotice(page)).toBeVisible();
+  await expect(busyNoticeCloseButton).toContainText("处理中");
+  await busyNoticeCloseButton.click();
+  await expect(operationNotice(page)).toContainText("正在处理");
+  await expect(operationNotice(page)).toContainText("选择图纸进行中，本次点击不会重复执行，也不会修改当前库存、图纸、账号数据或页面草稿；请等待完成或失败提示。");
   const busyFilteredPatternShortageFillButton = page.getByLabel(/^填入当前筛选图纸合并缺口到批量输入/);
   await expect(busyFilteredPatternShortageFillButton).toHaveAttribute("aria-disabled", "true");
   await expect(busyFilteredPatternShortageFillButton).toHaveAttribute("aria-label", "填入当前筛选图纸合并缺口到批量输入，处理中");
@@ -4767,7 +4767,7 @@ test("busy states disable long-action controls before file selection completes",
         "busy pattern filters keep their label and count context",
         "busy pattern anomaly filter does not change the active pattern list",
         "busy pattern filters do not change the active pattern list",
-        "notice dismissal is disabled while a long action is pending",
+        "notice dismissal is blocked with an explicit no-change message while a long action is pending",
         "busy notice dismissal does not hide the existing operation notice",
         "pattern import shows an in-list recognition progress row while image recognition is pending",
         "file picker cancellation shows a completion notice and clears busy state",

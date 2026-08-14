@@ -1250,8 +1250,8 @@ const expectedInteractiveAccessibilityCounts = {
 } as const;
 const expectedInteractiveAccessibilityMatrix = {
   checkedElementCount: 92,
-  checkedDisabledPressableCount: 73,
-  checkedEnabledPressableExceptionCount: 1,
+  checkedDisabledPressableCount: 72,
+  checkedEnabledPressableExceptionCount: 2,
   checkedModalCount: 6,
   checkedLiveRegionCount: 6,
 } as const;
@@ -1301,7 +1301,7 @@ const expectedInteractiveAccessibilityKeyboardTapPersistence = {
 } as const;
 const expectedDisabledStateConsistencyBreakdown = {
   complex: 51,
-  busyOnly: 21,
+  busyOnly: 20,
   dynamicTextColorExceptions: 1,
 } as const;
 const expectedDisabledStateConsistencyAssertions = [
@@ -1309,6 +1309,7 @@ const expectedDisabledStateConsistencyAssertions = [
   "complex Pressable disabled conditions share the same disabled text style",
   "complex Pressable disabled conditions share the same accessibility disabled state",
   "busy-only Pressable disabled conditions share the same visual, text, and accessibility disabled state",
+  "busy notice close remains clickable during busy work and reports the blocked action instead of closing the notice",
   "inventory swatch Pressable controls may keep dynamic readable text color while still sharing visual and accessibility disabled state",
   "empty or default disabled utility controls expose reason-specific accessibility labels",
 ] as const;
@@ -3911,7 +3912,7 @@ const expectedBusyInteractionReportEvidence = [
       "busy pattern filters keep their label and count context",
       "busy pattern anomaly filter does not change the active pattern list",
       "busy pattern filters do not change the active pattern list",
-      "notice dismissal is disabled while a long action is pending",
+      "notice dismissal is blocked with an explicit no-change message while a long action is pending",
       "busy notice dismissal does not hide the existing operation notice",
       "pattern import shows an in-list recognition progress row while image recognition is pending",
       "file picker cancellation shows a completion notice and clears busy state",
@@ -4748,7 +4749,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "notice-dismiss-feedback",
-    sourceCheckCount: 21,
+    sourceCheckCount: 22,
     reportEvidenceCount: 2,
     reportCount: 4,
     checkedItemCount: 3,
@@ -10318,11 +10319,13 @@ assert.equal(
   interactiveAccessibilityReport.checkedEnabledPressableExceptions.length,
   "interactive accessibility report enabled-only exception count must match checked exceptions",
 );
-assert(
-  interactiveAccessibilityReport.checkedEnabledPressableExceptions.every((exception) =>
-    /ColorCodeInput suggestion options/.test(exception.reason),
-  ),
-  "interactive accessibility report enabled-only exception must stay limited to ColorCodeInput suggestions",
+assert.deepEqual(
+  interactiveAccessibilityReport.checkedEnabledPressableExceptions.map((exception) => exception.reason).sort(),
+  [
+    "ColorCodeInput suggestion options are only rendered inside the parent focused && !disabled gate.",
+    "The notice close button stays clickable during busy work so it can show an explicit blocked-action notice.",
+  ].sort(),
+  "interactive accessibility report enabled-only exceptions must stay limited to registered controls",
 );
 assert.equal(
   interactiveAccessibilityReport.checkedModalCount,

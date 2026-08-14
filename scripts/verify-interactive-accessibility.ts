@@ -54,8 +54,8 @@ const expectedCounts = {
   progressbar: 2,
 } as const;
 const expectedCheckedElementCount = Object.values(expectedCounts).reduce((total, count) => total + count, 0);
-const expectedDisabledPressableCount = 73;
-const expectedEnabledPressableExceptionCount = 1;
+const expectedDisabledPressableCount = 72;
+const expectedEnabledPressableExceptionCount = 2;
 const expectedModalCount = 6;
 const expectedLiveRegionCount = 6;
 
@@ -157,11 +157,24 @@ for (const { block, line } of blocks(/<Pressable[\s\S]*?<\/Pressable>/gu)) {
       block.includes("onChangeText(option.value);") &&
       appSource.includes("const isSuggestionOpen = focused && !disabled;") &&
       appSource.includes("{isSuggestionOpen ? (");
+    const isBusyNoticeCloseButton =
+      block.includes("accessibilityLabel={noticeCloseAccessibilityLabel}") &&
+      block.includes("accessibilityHint={noticeCloseAccessibilityHint}") &&
+      block.includes("accessibilityState={{ disabled: isBusy, busy: isBusy }}") &&
+      block.includes("onPress={dismissNotice}") &&
+      appSource.includes("const noticeCloseActionText = isBusy ? '处理中' : '关闭';") &&
+      appSource.includes("notifyActionBusy();\n      return;");
     if (isColorSuggestionOption) {
       checkedEnabledPressableExceptions.push({
         line,
         label,
         reason: "ColorCodeInput suggestion options are only rendered inside the parent focused && !disabled gate.",
+      });
+    } else if (isBusyNoticeCloseButton) {
+      checkedEnabledPressableExceptions.push({
+        line,
+        label,
+        reason: "The notice close button stays clickable during busy work so it can show an explicit blocked-action notice.",
       });
     } else {
       issues.push(`${line} Pressable without disabled state is not an allowed enabled-only control`);
@@ -241,7 +254,7 @@ assert.equal(
 assert.equal(
   checkedEnabledPressableExceptions.length,
   expectedEnabledPressableExceptionCount,
-  "only the ColorCodeInput suggestion option may omit its own disabled prop",
+  "enabled-only Pressable exception count changed unexpectedly",
 );
 assert.equal(checkedModals.length, expectedModalCount, "interactive accessibility modal count changed unexpectedly");
 assert.equal(
@@ -286,7 +299,7 @@ assert(
 );
 assert(
   appSource.includes("const noticeCloseAccessibilityLabel = isBusy ? '关闭操作通知，处理中' : '关闭操作通知';") &&
-    appSource.includes("const noticeCloseAccessibilityHint = isBusy\n    ? '当前操作还在处理中，完成前不能关闭通知；完成或失败都会提示结果。'\n    : '只会关闭当前提示，不会修改库存、图纸或账号数据。';") &&
+    appSource.includes("const noticeCloseAccessibilityHint = isBusy\n    ? '当前操作还在处理中，本次点击不会关闭通知、重复执行操作或修改库存、图纸、账号数据和页面草稿；完成或失败都会提示结果。'\n    : '只会关闭当前提示，不会修改库存、图纸或账号数据。';") &&
     appSource.includes("accessibilityLabel={noticeCloseAccessibilityLabel}") &&
     appSource.includes("accessibilityHint={noticeCloseAccessibilityHint}"),
   "busy notice close button must expose the processing reason and blocked close state in its accessibility metadata",

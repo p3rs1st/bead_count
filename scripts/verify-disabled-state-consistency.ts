@@ -29,7 +29,7 @@ const sourceSnapshotPaths = [
 ] as const;
 const expectedControlBreakdown = {
   complex: 51,
-  busyOnly: 21,
+  busyOnly: 20,
   dynamicTextColorExceptions: 1,
 } as const;
 const expectedCheckedControlCount = expectedControlBreakdown.complex + expectedControlBreakdown.busyOnly;
@@ -281,6 +281,12 @@ for (const labelContract of expectedDynamicDisabledReasonLabels) {
   assert(appSource.includes(labelContract.conditionSnippet), `${labelContract.id} must define a dynamic disabled-reason accessibility label`);
   assert(appSource.includes(labelContract.bindingSnippet), `${labelContract.id} must bind its dynamic disabled-reason accessibility label`);
 }
+assert(
+  appSource.includes("const noticeCloseActionText = isBusy ? '处理中' : '关闭';") &&
+    appSource.includes("accessibilityState={{ disabled: isBusy, busy: isBusy }}") &&
+    appSource.includes("notifyActionBusy();\n      return;"),
+  "busy notice close button must stay clickable while exposing blocked busy state and feedback",
+);
 assert.deepEqual(issues, [], "complex Pressable disabled state consistency issues were found");
 
 let report = {
@@ -306,6 +312,7 @@ let report = {
     "complex Pressable disabled conditions share the same disabled text style",
     "complex Pressable disabled conditions share the same accessibility disabled state",
     "busy-only Pressable disabled conditions share the same visual, text, and accessibility disabled state",
+    "busy notice close remains clickable during busy work and reports the blocked action instead of closing the notice",
     "inventory swatch Pressable controls may keep dynamic readable text color while still sharing visual and accessibility disabled state",
     "empty or default disabled utility controls expose reason-specific accessibility labels",
   ],
