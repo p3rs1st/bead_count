@@ -4872,7 +4872,7 @@ function AppContent() {
       }
       const account = createAccount(nextName);
       await setBusyStage('保存账号');
-      notifyAccountSaveStarted('账号创建', `${account.name} 将创建为空账号并切换为当前账号`);
+      notifyAccountSaveStarted('账号创建', `${account.name} 将创建为空账号并切换为当前工作账号，会清空当前页面草稿但不会复制、合并或修改其他账号库存、图纸数据`);
       await updateState((current) => ({
         activeAccountId: account.id,
         accounts: [...current.accounts, account],
@@ -4884,7 +4884,7 @@ function AppContent() {
       setAccountName('');
       resetTransientInputs();
       setTab('inventory');
-      notify('账号已创建', `${account.name} · ${describeAccountData(emptyAccountData())}`);
+      notify('账号已创建', `${account.name} · ${describeAccountData(emptyAccountData())}；已切换为当前工作账号并清空页面草稿，没有复制、合并或修改其他账号库存、图纸数据。`);
     });
   };
 

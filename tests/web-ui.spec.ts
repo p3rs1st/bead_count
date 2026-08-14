@@ -2581,7 +2581,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(checkingCreateAndSwitchAccountButton).toContainText("检查中");
   await expect(page.getByLabel("正在处理：保存账号")).toBeVisible();
   await expect(operationNotice(page)).toContainText("账号创建已开始");
-  await expect(operationNotice(page)).toContainText("新账号 将创建为空账号并切换为当前账号");
+  await expect(operationNotice(page)).toContainText("新账号 将创建为空账号并切换为当前工作账号，会清空当前页面草稿但不会复制、合并或修改其他账号库存、图纸数据");
   await expect(operationNotice(page)).toContainText("正在保存账号数据，保存完成前不要重复操作，完成或失败都会提示。");
   await expect(newAccountNameInput).not.toBeEditable();
   await expect(newAccountNameClearButton).toHaveAttribute("aria-disabled", "true");
@@ -2592,7 +2592,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(busyCreateAndSwitchAccountButton).toHaveAttribute("aria-label", "创建账号并切换，保存中");
   await expect(busyCreateAndSwitchAccountButton).toContainText("保存中");
   await expect(operationNotice(page)).toContainText("账号已创建");
-  await expect(operationNotice(page)).toContainText("新账号 · 0 色、0 个拼豆、0 张图纸、0 个图纸用量");
+  await expect(operationNotice(page)).toContainText("新账号 · 0 色、0 个拼豆、0 张图纸、0 个图纸用量；已切换为当前工作账号并清空页面草稿，没有复制、合并或修改其他账号库存、图纸数据。");
   await expect(page.getByLabel("正在处理：保存账号")).toHaveCount(0);
   await page.evaluate(() => window.localStorage.removeItem("bead-count/test-busy-stage-delay-ms"));
   await page.evaluate(() => window.localStorage.removeItem("bead-count/test-save-delay-ms"));
