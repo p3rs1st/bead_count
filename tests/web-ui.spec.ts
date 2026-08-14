@@ -1872,6 +1872,9 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByRole("button", { name: "显示缺货颜色" })).toContainText("缺货 0");
   await expect(page.getByRole("button", { name: "显示低库存颜色" })).toContainText("低库存 2");
   await expect(page.getByRole("button", { name: "显示库存充足颜色" })).toContainText("充足 1");
+  await page.getByText("库存", { exact: true }).click();
+  await expect(operationNotice(page)).toContainText("页面已保持");
+  await expect(operationNotice(page)).toContainText("已保持“库存”页，3 色库存，45 个拼豆；只确认当前工作区，库存、图纸、账号数据和页面草稿均未改变。");
   const inventorySearchInput = page.getByRole("textbox", { name: "搜索库存色号" });
   const clearInventorySearchButton = getInventorySearchClearButton(page);
   const resetInventoryListViewButton = getInventoryResetButton(page);
@@ -3148,7 +3151,8 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await page.getByText("账号", { exact: true }).click();
   await accountSearchInput.fill("备用");
   await page.getByPlaceholder("新账号名称").fill("备用账号新");
-  await expect(operationNotice(page)).toHaveCount(0);
+  await expect(operationNotice(page)).toContainText("页面已切换");
+  await expect(operationNotice(page)).toContainText("已切到“账号”页，4 个账号；只切换工作区，库存、图纸、账号数据和页面草稿均未改变。");
   const createAccountNameClearButton = getAccountCreateNameClearButton(page);
   await expect(createAccountNameClearButton).not.toHaveAttribute("aria-disabled", "true");
   await expect(createAccountNameClearButton).toContainText("清空");

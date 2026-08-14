@@ -2718,8 +2718,16 @@ function AppContent() {
     if (isActionBlockedByBusy()) {
       return;
     }
+    const isSameTab = nextTab === tab;
+    const nextTabLabel = TABS.find((item) => item.key === nextTab)?.label ?? '库存';
+    const nextTabSummary = tabSummaries[nextTab].accessibilityLabel;
     closeColorSuggestionMenu();
     setTab(nextTab);
+    notify(
+      isSameTab ? '页面已保持' : '页面已切换',
+      `${isSameTab ? '已保持' : '已切到'}“${nextTabLabel}”页，${nextTabSummary}；只${isSameTab ? '确认当前' : '切换'}工作区，库存、图纸、账号数据和页面草稿均未改变。`,
+      'info',
+    );
   };
   const switchInventoryFilter = (nextFilter: InventoryFilter) => {
     if (isActionBlockedByBusy()) {
