@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-14T10:19:52.029Z",
+  "generatedAt": "2026-08-14T11:20:40.205Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
@@ -31,7 +31,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "56982e0f705a80aeebfcaf193e0f1d5544b458552b0269e370fe5cd4bfa347e1"
+      "sha256": "d28d894d19656fcb49f71ff281d47327c6fdf2c7310738cdf6cd8aa73bd380d8"
     }
   ],
   "passed": true,
@@ -41,7 +41,7 @@
     "path": "docs/test-cases/manual-native-plan-report.json",
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "96b2d3add3d0405f75bc5234db3b95e950ce529fb386d41c0e679481824cb2af",
+      "value": "b8208456c6864ad6318d2a68dcee2adcab35b447c8621a38248ec9cb2b0ca65b",
       "files": [
         "App.tsx",
         "app.json",
@@ -303,8 +303,8 @@
   },
   "caseEvidenceCapture": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
-    "status": "blocked",
-    "result": "native_rerun_gate_closed_for_case_capture",
+    "status": "not_requested",
+    "result": "no_case_selected_for_native_case_capture",
     "commandExamples": {
       "native-pattern-generated-grid": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
       "native-pattern-downloaded-webp": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence",

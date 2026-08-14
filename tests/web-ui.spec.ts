@@ -1971,7 +1971,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(operationNotice(page)).toContainText("已切到“缺货”，当前显示 0 色 / 0 个；只切换库存列表视图，库存数量、单色编辑、批量输入和查询草稿均未改变。");
   await expect(inventoryFilterSummary).toContainText("当前筛选：缺货 · 0 色 · 0 个");
   await expect(page.getByLabel("库存空结果提示")).toContainText("当前账号 默认账号 在“缺货”筛选下没有库存。");
-  await expect(page.getByLabel("库存空结果提示")).toContainText("可切回全部库存，或用单色/批量增删、Excel 导入补充对应色号。");
+  await expect(page.getByLabel("库存空结果提示")).toContainText("可点“恢复全部”切回全部库存，或用单色/批量增删、Excel 导入补充对应色号；不会修改现有库存数量或页面草稿。");
   await page.getByRole("button", { name: "显示库存充足颜色" }).click();
   await expect(inventoryFilterSummary).toContainText("当前筛选：充足 · 1 色 · 25 个");
   await expect(page.getByText("F2", { exact: true })).toBeVisible();
@@ -2682,7 +2682,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByText("识别成功 · 按格取色 · 3 色 · 未扣减")).toBeVisible();
   await page.getByRole("button", { name: "显示识别异常图纸" }).click();
   await expect(page.getByLabel("图纸空结果提示")).toContainText("当前账号 默认账号 在“识别异常”筛选下没有图纸。");
-  await expect(page.getByLabel("图纸空结果提示")).toContainText("可切回全部图纸，或先选择图片导入新的图纸。");
+  await expect(page.getByLabel("图纸空结果提示")).toContainText("可点“恢复全部”切回全部图纸，或先选择图片导入新的图纸；不会修改图纸、库存、账号数据或页面草稿。");
   await page.getByRole("textbox", { name: "搜索图纸或色号" }).fill("筛选重置图纸");
   await expect(page.getByLabel("当前图纸筛选摘要")).toContainText("当前筛选：识别异常 · 搜索：筛选重置图纸 · 0 张 · 总用量 0 个");
   await page.getByText("账号", { exact: true }).click();
@@ -4268,7 +4268,7 @@ test("full backup import merges inventory and patterns into the active web accou
   });
   await page.getByRole("button", { name: "显示识别异常图纸" }).click();
   await expect(page.getByLabel("图纸空结果提示")).toContainText("当前账号 备用账号 在“识别异常”筛选下没有图纸。");
-  await expect(page.getByLabel("图纸空结果提示")).toContainText("可切回全部图纸，或先选择图片导入新的图纸。");
+  await expect(page.getByLabel("图纸空结果提示")).toContainText("可点“恢复全部”切回全部图纸，或先选择图片导入新的图纸；不会修改图纸、库存、账号数据或页面草稿。");
   await page.getByRole("button", { name: "显示全部图纸" }).click();
 
   await page.getByText("数据", { exact: true }).click();
@@ -5191,7 +5191,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(fillFilteredPatternShortageButton).toContainText("当前筛选无需补货");
   await expect(fillFilteredPatternShortageButton).toHaveAttribute("aria-label", "填入当前筛选图纸合并缺口到批量输入，当前筛选无需补货");
   await expect(page.getByLabel("图纸空结果提示")).toContainText("当前账号 图纸账号 在“识别异常”筛选下没有图纸。");
-  await expect(page.getByLabel("图纸空结果提示")).toContainText("可切回全部图纸，或先选择图片导入新的图纸。");
+  await expect(page.getByLabel("图纸空结果提示")).toContainText("可点“恢复全部”切回全部图纸，或先选择图片导入新的图纸；不会修改图纸、库存、账号数据或页面草稿。");
   await page.getByRole("button", { name: "显示全部图纸" }).click();
   await expect(patternFilterSummary).toContainText("当前筛选：全部 · 2 张 · 总用量 30 个");
   await expect(patternFilterSummary).toContainText("合并制作缺 1 色 / 4 个 · M C5 / C H07 缺 4");

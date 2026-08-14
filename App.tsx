@@ -2420,7 +2420,7 @@ function AppContent() {
   const inventoryEmptyActionText = activeData.inventory.length
     ? hasInventorySearch
       ? '可清空搜索或恢复全部库存筛选；不会修改库存数量、单色编辑、批量输入或查询草稿。'
-      : '可切回全部库存，或用单色/批量增删、Excel 导入补充对应色号。'
+      : '可点“恢复全部”切回全部库存，或用单色/批量增删、Excel 导入补充对应色号；不会修改现有库存数量或页面草稿。'
     : '可用单色增删、批量增删或 Excel 导入建立当前账号库存。';
   const patternFilterCounts = useMemo(
     () => summarizePatternFilterCountsFromMap(activeData.patterns, activeInventoryCountMap),
@@ -2666,7 +2666,7 @@ function AppContent() {
   const patternEmptyActionText = activeData.patterns.length
     ? hasPatternSearch
       ? '可清空搜索或恢复全部图纸筛选；不会修改图纸、库存、账号数据或页面草稿。'
-      : '可切回全部图纸，或先选择图片导入新的图纸。'
+      : '可点“恢复全部”切回全部图纸，或先选择图片导入新的图纸；不会修改图纸、库存、账号数据或页面草稿。'
     : '可选择图片导入当前账号，识别完成后会显示用量和缺口。';
   const mardOptions = useMemo(
     () => uniqueSorted(ALL_PALETTE_COLORS.map((item) => item.mard), compareMardCode)
