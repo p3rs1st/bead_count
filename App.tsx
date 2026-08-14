@@ -3527,7 +3527,8 @@ function AppContent() {
     }));
     const totalDelta = nextTotal - previousTotal;
     const recordCountText = await describeInventoryDeltaRecordCountResponsive(deltas);
-    notify(title, `已处理 ${recordCountText}，库存总数 ${previousTotal} → ${nextTotal}（${formatSignedCount(totalDelta)}）。${detail ?? ''}`);
+    const completionScopeText = '只更新当前账号库存；不会修改图纸、账号列表或切换当前账号。';
+    notify(title, `已处理 ${recordCountText}，库存总数 ${previousTotal} → ${nextTotal}（${formatSignedCount(totalDelta)}）。${detail ?? ''}${completionScopeText}`);
   };
 
   const onSingleApply = async () => {

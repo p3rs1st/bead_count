@@ -1715,7 +1715,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(operationNotice(page)).toContainText("正在保存当前账号库存，保存完成前不要重复操作，完成或失败都会提示。");
   await expect(page.getByText("默认账号 · 1 色 · 25 个")).toBeVisible();
   await expect(operationNotice(page)).toContainText("库存已更新");
-  await expect(operationNotice(page)).toContainText("已处理 1 种拼豆，库存总数 0 → 25（+25）。");
+  await expect(operationNotice(page)).toContainText("已处理 1 种拼豆，库存总数 0 → 25（+25）。只更新当前账号库存；不会修改图纸、账号列表或切换当前账号。");
   await expect(page.getByLabel("正在处理：保存库存")).toHaveCount(0);
   await page.evaluate(() => window.localStorage.removeItem("bead-count/test-save-delay-ms"));
 
@@ -1818,6 +1818,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(operationNotice(page)).toContainText("正在保存当前账号库存，保存完成前不要重复操作，完成或失败都会提示。");
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
   await expect(operationNotice(page)).toContainText("批量库存已更新");
+  await expect(operationNotice(page)).toContainText("只更新当前账号库存；不会修改图纸、账号列表或切换当前账号。");
   await expect(page.getByLabel("正在处理：应用批量库存")).toHaveCount(0);
   await page.evaluate(() => {
     window.localStorage.removeItem("bead-count/test-busy-stage-delay-ms");
@@ -3555,7 +3556,7 @@ test("Excel inventory import merges deltas from the web file picker", async ({ p
   await fileChooser.setFiles(WEB_IMPORT_EXCEL_PATH);
 
   await expect(operationNotice(page)).toContainText("Excel 已导入");
-  await expect(operationNotice(page)).toContainText("已处理 3 种拼豆，库存总数 30 → 43（+13）。");
+  await expect(operationNotice(page)).toContainText("已处理 3 种拼豆，库存总数 30 → 43（+13）。只更新当前账号库存；不会修改图纸、账号列表或切换当前账号。");
   await expect(page.getByText("默认账号 · 3 色 · 43 个")).toBeVisible();
   await page.getByPlaceholder("mard").nth(1).fill("F2");
   await expect(page.getByText("F2 / C02")).toBeVisible();
@@ -3569,7 +3570,7 @@ test("Excel inventory import merges deltas from the web file picker", async ({ p
   await page.getByRole("button", { name: "导入 Excel 库存增删记录" }).click();
   await (await missingAmountFileChooserPromise).setFiles(WEB_MISSING_AMOUNT_EXCEL_PATH);
   await expect(operationNotice(page)).toContainText("Excel 已导入");
-  await expect(operationNotice(page)).toContainText("已处理 1 种拼豆，库存总数 43 → 49（+6）。");
+  await expect(operationNotice(page)).toContainText("已处理 1 种拼豆，库存总数 43 → 49（+6）。只更新当前账号库存；不会修改图纸、账号列表或切换当前账号。");
   await expect(page.getByText("默认账号 · 3 色 · 49 个")).toBeVisible();
   await page.getByPlaceholder("mard").nth(1).fill("");
   await page.getByPlaceholder("mard").nth(1).fill("F2");
