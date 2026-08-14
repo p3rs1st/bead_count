@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-14T14:10:54.199Z",
+  "generatedAt": "2026-08-14T14:58:29.835Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-core.ts",
-      "sha256": "fd843497cdc29fa267999970b0e944168a5c57680bd67dbb25117a7dadb4049f"
+      "sha256": "8e006b0b82f3d98ab023e3cf647bd2cb93351a0c7ccf9f1b7d6d4f62c7420292"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "src/lib/files.ts",
-      "sha256": "d68af22dc77238bc64acadc62046c193df29aff55c757d80a72d0c049370716a"
+      "sha256": "ddd50f1f6ed38cf38f04479f74db9bbc1eca124ddd4f31ce60cd3d0792368655"
     },
     {
       "file": "src/lib/storage.ts",
@@ -84,6 +84,7 @@
     "files": [
       "inventory workbook rows",
       "pattern workbook rows use natural MARD sorting",
+      "pattern Excel export filenames stay writable and basename-safe",
       "pattern deduct deltas use natural MARD sorting",
       "normal pattern deduct records full pattern usage when stock is sufficient",
       "backup zip manifest",
@@ -197,6 +198,12 @@
       "rowOrder": [
         "B2",
         "F2"
+      ],
+      "safeFileNames": [
+        "pattern_测试图纸.xlsx",
+        "pattern__bad_pattern_id.xlsx",
+        "pattern_pattern.xlsx",
+        "pattern_库存_充足_图纸.xlsx"
       ],
       "firstRow": {
         "mard": "B2",

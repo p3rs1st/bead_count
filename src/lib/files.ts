@@ -76,6 +76,13 @@ const safeBackupPatternImageFileName = (fileName: string, fallbackId: string) =>
   return safeName;
 };
 
+export const safePatternExcelFileName = (pattern: Pick<Pattern, "id" | "name">) => {
+  const safeName = String(pattern.name ?? "").replace(/[^a-zA-Z0-9_\-\u4e00-\u9fff]+/g, "_").slice(0, 30);
+  const safeFallbackId = String(pattern.id ?? "").replace(/[^a-zA-Z0-9_-]+/g, "_").slice(0, 60);
+  const baseName = safeName || (safeFallbackId && /[a-zA-Z0-9]/.test(safeFallbackId) ? safeFallbackId : "pattern");
+  return `pattern_${baseName}.xlsx`;
+};
+
 const appendJsonField = (parts: string[], key: string, value: JsonPrimitive | undefined) => {
   if (value === undefined) {
     return;
@@ -335,13 +342,12 @@ export const createPatternWorkbookResponsive = async (pattern: Pattern) => {
 };
 
 export const exportPatternExcel = async (pattern: Pattern, onProgress?: FileProgress) => {
-  const safeName = pattern.name.replace(/[^a-zA-Z0-9_\-\u4e00-\u9fff]+/g, "_").slice(0, 30);
   await onProgress?.("生成图纸表");
   await waitForFileTaskYield();
   const base64 = await createPatternWorkbookResponsive(pattern);
   await waitForFileTaskYield();
   await onProgress?.("准备图纸文件");
-  const fileName = `pattern_${safeName || pattern.id}.xlsx`;
+  const fileName = safePatternExcelFileName(pattern);
   const browserUri = await downloadBase64InBrowser(fileName, base64);
   if (browserUri) {
     return browserUri;

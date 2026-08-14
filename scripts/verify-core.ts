@@ -14,6 +14,7 @@ import {
   mergeImportedData,
   parseBackupZipBase64,
   parseExcelDeltasBase64,
+  safePatternExcelFileName,
   sanitizeImportedData,
   sanitizeImportedDataResponsive,
 } from "../src/lib/files";
@@ -918,6 +919,21 @@ const runFileChecks = async () => {
     ["B2", "F2"],
     "pattern workbook uses natural MARD row sorting",
   );
+  assert.deepEqual(
+    [
+      safePatternExcelFileName(pattern),
+      safePatternExcelFileName({ id: "../bad/pattern:id", name: "" }),
+      safePatternExcelFileName({ id: "...", name: "" }),
+      safePatternExcelFileName({ id: "pattern_named", name: "库存/充足 图纸" }),
+    ],
+    [
+      "pattern_测试图纸.xlsx",
+      "pattern__bad_pattern_id.xlsx",
+      "pattern_pattern.xlsx",
+      "pattern_库存_充足_图纸.xlsx",
+    ],
+    "pattern Excel export filenames stay writable and basename-safe",
+  );
   const patternDeltaSortOrder = patternToDeltas(pattern.beads, -1).map((delta) => delta.mard);
   assert.deepEqual(
     patternDeltaSortOrder,
@@ -1283,6 +1299,12 @@ const runFileChecks = async () => {
     patternWorkbook: {
       rowCount: patternRows.length,
       rowOrder: patternRows.map((row) => row.mard),
+      safeFileNames: [
+        safePatternExcelFileName(pattern),
+        safePatternExcelFileName({ id: "../bad/pattern:id", name: "" }),
+        safePatternExcelFileName({ id: "...", name: "" }),
+        safePatternExcelFileName({ id: "pattern_named", name: "库存/充足 图纸" }),
+      ],
       firstRow: {
         mard: patternRows[0].mard,
         coco: patternRows[0].coco,
@@ -1655,6 +1677,7 @@ const saveArtifacts = (
         files: [
           "inventory workbook rows",
           "pattern workbook rows use natural MARD sorting",
+          "pattern Excel export filenames stay writable and basename-safe",
           "pattern deduct deltas use natural MARD sorting",
           "normal pattern deduct records full pattern usage when stock is sufficient",
           "backup zip manifest",

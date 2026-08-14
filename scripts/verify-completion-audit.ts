@@ -5139,6 +5139,7 @@ const coreReport = JSON.parse(readText("docs/test-cases/core-report.json")) as {
     patternWorkbook: {
       rowCount: number;
       rowOrder: string[];
+      safeFileNames: string[];
       firstRow: { mard: string; coco: string; count: number; color: string };
       patternDeltaSortOrder: string[];
       normalDeductDeltas: Array<{ mard: string; coco: string; delta: number }>;
@@ -9511,6 +9512,7 @@ assert.deepEqual(
   [
     "inventory workbook rows",
     "pattern workbook rows use natural MARD sorting",
+    "pattern Excel export filenames stay writable and basename-safe",
     "pattern deduct deltas use natural MARD sorting",
     "normal pattern deduct records full pattern usage when stock is sufficient",
     "backup zip manifest",
@@ -9681,6 +9683,12 @@ assert.deepEqual(
   {
     rowCount: 2,
     rowOrder: ["B2", "F2"],
+    safeFileNames: [
+      "pattern_测试图纸.xlsx",
+      "pattern__bad_pattern_id.xlsx",
+      "pattern_pattern.xlsx",
+      "pattern_库存_充足_图纸.xlsx",
+    ],
     firstRow: { mard: "B2", coco: "F08", count: 8, color: "#64F343" },
     patternDeltaSortOrder: ["B2", "F2"],
     normalDeductDeltas: [
