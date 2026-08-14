@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-14T03:15:11.420Z",
+  "generatedAt": "2026-08-14T03:48:34.900Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "2a964b36e31c565f28ed2b6a31f7c34866da7ed22f95727c10052f4f6d38a287"
+      "sha256": "c611ad6daf47f01a5c8720ff70346a1ead3a9cefa6fe162efee71016dc449da5"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "aa474e153769999bbc22de3d9ef8aa97ce2a39dd002a9666395306e2a10497be"
+      "sha256": "ff1ca87e0ab9060d9a1e16044fa9b2d3828590341aaf87aa49b378ce3f12ee03"
     },
     {
       "file": "src/lib/files.ts",
@@ -30,7 +30,7 @@
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1747,
+    "sourceCheckCount": 1749,
     "reportReferenceCount": 104,
     "checkedItemCount": 535
   },
@@ -61,7 +61,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 357,
+      "sourceCheckCount": 358,
       "reportEvidence": [
         {
           "reports": [
@@ -987,7 +987,7 @@
     {
       "id": "pattern-rerun-recognition",
       "label": "图纸重新识别",
-      "sourceCheckCount": 19,
+      "sourceCheckCount": 20,
       "reportEvidence": [
         {
           "reports": [

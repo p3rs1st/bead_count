@@ -4182,7 +4182,7 @@ function AppContent() {
         }
         const accountId = state?.activeAccountId;
         if (!accountId) {
-          notify('无法导入图纸', '当前没有可用账号，请先创建或切换账号。', 'error');
+          notify('无法导入图纸', '当前没有可用账号，请先创建或切换账号；未新增图纸、未识别图片，也没有修改库存、账号列表或页面草稿。', 'error');
           return;
         }
         importedPatternAccountId = accountId;
@@ -4506,7 +4506,7 @@ function AppContent() {
     }
     const accountId = state?.activeAccountId;
     if (!accountId) {
-      notify('无法重新识别图纸', '当前没有可用账号，请先创建或切换账号。', 'error');
+      notify('无法重新识别图纸', '当前没有可用账号，请先创建或切换账号；未重新识别图片，也没有修改图纸、库存、账号列表或页面草稿。', 'error');
       return;
     }
     await runBusy('识别图纸', async () => {
@@ -4683,7 +4683,7 @@ function AppContent() {
       return;
     }
     if (!activeAccount) {
-      notify('无法导出备份', '当前没有可用账号，请先创建或切换账号。', 'error');
+      notify('无法导出备份', '当前没有可用账号，请先创建或切换账号；未生成或分享备份文件，也没有修改库存、图纸、账号列表或页面草稿。', 'error');
       return;
     }
     await runBusy(
