@@ -1307,8 +1307,12 @@ const contracts: FeedbackContract[] = [
     id: "file-picker-cancel-feedback",
     requirement: "File-picker cancellation produces a visible non-mutating notice, preserves active account data, and clears the busy state.",
     sourceChecks: [
+      { file: "App.tsx", snippet: "const fileSelectionCancelMessages: Record<string, string> = {" },
+      { file: "App.tsx", snippet: "'Excel 导入': 'Excel 导入未执行；没有解析或保存增删记录，当前账号库存、图纸、账号数据和页面草稿均未改变，可重新选择文件。'," },
+      { file: "App.tsx", snippet: "'图纸导入': '图纸导入未执行；没有新增图纸、识别图片或扣减库存，图纸名称草稿和搜索筛选已保留，可重新选择图片。'," },
+      { file: "App.tsx", snippet: "'完整备份导入': '完整备份导入未执行；没有合并库存、图纸或账号数据，当前账号和页面草稿均未改变，可重新选择备份文件。'," },
       { file: "App.tsx", snippet: "const notifyFileSelectionCanceled = (target: string) =>" },
-      { file: "App.tsx", snippet: "notify('已取消选择文件', `已取消选择文件，${target}未执行，数据未改变。`, 'info');" },
+      { file: "App.tsx", snippet: "notify('已取消选择文件', fileSelectionCancelMessages[target] ?? `${target}未执行；库存、图纸、账号数据和页面草稿均未改变，可重新选择文件。`, 'info');" },
       { file: "App.tsx", snippet: "notifyFileSelectionCanceled('Excel 导入');" },
       { file: "App.tsx", snippet: "notifyFileSelectionCanceled('图纸导入');" },
       { file: "App.tsx", snippet: "notifyFileSelectionCanceled('完整备份导入');" },

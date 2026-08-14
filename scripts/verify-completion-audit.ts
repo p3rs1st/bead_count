@@ -4762,7 +4762,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "file-picker-cancel-feedback",
-    sourceCheckCount: 12,
+    sourceCheckCount: 16,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 7,

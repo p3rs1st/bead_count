@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-14T06:41:21.890Z",
+  "generatedAt": "2026-08-14T07:28:55.087Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "6dc589672cce36ac64471d9493f5226d87ddfeaf970bb9da0bb24158001f0e23"
+      "sha256": "3fa5dc8ad8838bc6bc3aa2da11b9af253b8abca226d515a12864cfcc17f63a90"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "8d7c3962811db6cb8eea014f9c706801cb24013494b5a5c7597ead649158b0bc"
+      "sha256": "5fdf57d513d2927da9216ef98458dd0e4dd2945b7741ad6119fc9c8ba2371d8a"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,13 +24,13 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "ce5d352c0a581230434c52c8bcffe93332a7a7b1c5f2dda596743c20a3339df0"
+      "sha256": "89c1ecf2a9cd73405fbc734c691bb5e1a31f3c39281299a397f673d7cc5e1706"
     }
   ],
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
-    "sourceCheckCount": 1773,
+    "sourceCheckCount": 1777,
     "reportReferenceCount": 104,
     "checkedItemCount": 535
   },
@@ -196,7 +196,7 @@
     {
       "id": "file-picker-cancel-feedback",
       "requirement": "File-picker cancellation produces a visible non-mutating notice, preserves active account data, and clears the busy state.",
-      "sourceCheckCount": 12,
+      "sourceCheckCount": 16,
       "reportEvidence": [
         {
           "reports": [
