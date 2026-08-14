@@ -5101,6 +5101,7 @@ const readmeEntrypointReport = JSON.parse(readText("docs/test-cases/readme-entry
     nextRequiredGate: string;
   };
   checkedCommands: string[];
+  postSignalVerificationCommands: string[];
   checkedReferences: string[];
   checkedBoundaryPhrases: string[];
   completionBoundary: {
@@ -9266,6 +9267,15 @@ assert.deepEqual(
     "npm run native-manual-session",
   ],
   "README entrypoint report command list changed unexpectedly",
+);
+assert.deepEqual(
+  readmeEntrypointReport.postSignalVerificationCommands,
+  nativeUnblockerReport.verificationCommandsAfterNewSignal,
+  "README entrypoint report must mirror the full native/manual post-signal verification sequence",
+);
+assert(
+  readmeEntrypointReport.postSignalVerificationCommands.every((command) => readText("README.md").includes(command)),
+  "README must include every post-signal verification command exported by the README entrypoint report",
 );
 assert(
   readmeEntrypointReport.checkedReferences.includes("docs/test-cases/native-manual-handoff.md") &&
@@ -32209,6 +32219,7 @@ let report = {
     },
     readmeEntrypoint: {
       checkedCommands: readmeEntrypointReport.checkedCommands,
+      postSignalVerificationCommands: readmeEntrypointReport.postSignalVerificationCommands,
       checkedReferences: readmeEntrypointReport.checkedReferences,
       completionAudit: readmeEntrypointReport.completionAudit,
       completionBoundary: readmeEntrypointReport.completionBoundary,

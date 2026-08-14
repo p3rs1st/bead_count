@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-14T22:29:23.629Z",
+  "generatedAt": "2026-08-14T22:39:12.144Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-readme-entrypoint.ts",
-      "sha256": "6aa1e016b0e65bf6bc4190191e17e49d40e64bf43f8b79de2083668e75b943d9"
+      "sha256": "fb33ee93526e36a760d621a2c67c1e2d76f576271281df889190c11499131847"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -45,6 +45,22 @@
     "npm run test:native-manual-blocker-action-matrix",
     "npm run native-manual-post-signal-check",
     "npm run native-manual-session"
+  ],
+  "postSignalVerificationCommands": [
+    "npm run test:native-target-signal",
+    "npm run test:native-unblocker",
+    "npm run test:native-target-signal",
+    "npm run test:native-manual-session-script",
+    "npm run native-manual-post-signal-check",
+    "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    "npm run test:native-manual-session-preflight",
+    "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    "npm run test:native-manual-result-entry-checklist",
+    "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+    "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+    "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+    "npm run test:completion-audit"
   ],
   "checkedReferences": [
     "docs/test-cases/completion-audit-report.json",

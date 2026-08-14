@@ -11,7 +11,9 @@ type CompletionAuditReport = {
     id: string;
     command: string;
     evidence: string;
+    verificationCommandsAfterNewSignal: string[];
   };
+  verificationCommandsAfterNewSignal: string[];
   nativeManualBlockerActionMatrix: {
     rowCount: number;
     blockerCount: number;
@@ -48,6 +50,7 @@ const buildSourceSnapshots = () =>
 const readme = readText(README_PATH);
 const completionAudit = readJson<CompletionAuditReport>(COMPLETION_AUDIT_PATH);
 const packageJson = readJson<PackageJson>("package.json");
+const postSignalVerificationCommands = completionAudit.verificationCommandsAfterNewSignal;
 
 const nativeTargetWaitCommand =
   "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait";
@@ -163,12 +166,28 @@ for (const command of requiredCommands) {
     assert(packageJson.scripts[scriptName], `README command must exist in package.json scripts: ${command}`);
   }
 }
+assert.deepEqual(
+  postSignalVerificationCommands,
+  completionAudit.nextRequiredGate.verificationCommandsAfterNewSignal,
+  "README verifier must use the same post-signal command sequence as the next required gate",
+);
+assert.equal(postSignalVerificationCommands.length, 14, "README verifier expects the full native/manual post-signal command sequence");
 
 const assertCommandOrder = (before: string, after: string, message: string) => {
   const beforeIndex = readme.indexOf(before);
   const afterIndex = readme.indexOf(after);
   assert(beforeIndex > -1 && afterIndex > -1 && beforeIndex < afterIndex, message);
 };
+
+for (const command of postSignalVerificationCommands) {
+  assert(readme.includes(command), `README is missing post-signal verification command: ${command}`);
+}
+let postSignalSearchIndex = 0;
+for (const command of postSignalVerificationCommands) {
+  const commandIndex = readme.indexOf(command, postSignalSearchIndex);
+  assert(commandIndex > -1, `README post-signal command order changed near: ${command}`);
+  postSignalSearchIndex = commandIndex + command.length;
+}
 
 assertCommandOrder(
   nativeTargetWaitCommand,
@@ -204,6 +223,7 @@ let report = {
     nextRequiredGate: completionAudit.nextRequiredGate.id,
   },
   checkedCommands: [...requiredCommands],
+  postSignalVerificationCommands: [...postSignalVerificationCommands],
   checkedReferences: [...requiredReferences],
   checkedBoundaryPhrases: [...requiredPhrases],
   nativeManualBlockerActionMatrix: {
@@ -224,5 +244,5 @@ mkdirSync(ARTIFACT_DIR, { recursive: true });
 report = reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report);
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 console.log(
-  `README entrypoint verification passed: ${requiredCommands.length} commands, ${requiredReferences.length} references.`,
+  `README entrypoint verification passed: ${requiredCommands.length} commands, ${postSignalVerificationCommands.length} post-signal commands, ${requiredReferences.length} references.`,
 );
