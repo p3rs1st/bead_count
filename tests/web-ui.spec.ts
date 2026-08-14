@@ -1250,7 +1250,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await expect(page.getByLabel("正在处理：准备备份文件")).toBeVisible();
   const backupDownload = await backupDownloadPromise;
   await page.evaluate(() => window.localStorage.removeItem("bead-count/test-file-stage-delay-ms"));
-  expect(backupDownload.suggestedFilename()).toMatch(/^bead_count_backup_\d+\.zip$/);
+  expect(backupDownload.suggestedFilename()).toMatch(/^bead_count_backup_主账号_\d+\.zip$/);
   const backupDownloadPath = await backupDownload.path();
   expect(backupDownloadPath).toBeTruthy();
   const backupZip = await JSZip.loadAsync(readFileSync(backupDownloadPath ?? ""));
@@ -1277,7 +1277,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   const retryBackupDownloadPromise = page.waitForEvent("download");
   await backupExportButton.click();
   const retryBackupDownload = await retryBackupDownloadPromise;
-  expect(retryBackupDownload.suggestedFilename()).toMatch(/^bead_count_backup_\d+\.zip$/);
+  expect(retryBackupDownload.suggestedFilename()).toMatch(/^bead_count_backup_主账号_\d+\.zip$/);
   const retryBackupDownloadPath = await retryBackupDownload.path();
   expect(retryBackupDownloadPath).toBeTruthy();
   const retryBackupZip = await JSZip.loadAsync(readFileSync(retryBackupDownloadPath ?? ""));

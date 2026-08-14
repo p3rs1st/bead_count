@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-14T14:58:29.835Z",
+  "generatedAt": "2026-08-14T15:26:11.108Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-core.ts",
-      "sha256": "8e006b0b82f3d98ab023e3cf647bd2cb93351a0c7ccf9f1b7d6d4f62c7420292"
+      "sha256": "6605aaa689e1e7541181a4867c636670d98042ea9d22d0a968ee830e02b56764"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "src/lib/files.ts",
-      "sha256": "ddd50f1f6ed38cf38f04479f74db9bbc1eca124ddd4f31ce60cd3d0792368655"
+      "sha256": "68062cacc2264528f66f393542396ec00e0f8a065cf3f1b4d887d70ab3fb5ac2"
     },
     {
       "file": "src/lib/storage.ts",
@@ -83,6 +83,7 @@
     ],
     "files": [
       "inventory workbook rows",
+      "backup ZIP export filenames identify the account and stay basename-safe",
       "pattern workbook rows use natural MARD sorting",
       "pattern Excel export filenames stay writable and basename-safe",
       "pattern deduct deltas use natural MARD sorting",
@@ -187,6 +188,12 @@
   "fileResults": {
     "inventoryWorkbook": {
       "rowCount": 2,
+      "safeBackupFileNames": [
+        "bead_count_backup_测试账号_1785905074260.zip",
+        "bead_count_backup__bad_account_id_1785905074260.zip",
+        "bead_count_backup_account_1785905074260.zip",
+        "bead_count_backup_主账号_备份_数据_1785905074260.zip"
+      ],
       "firstRow": {
         "mard": "F2",
         "coco": "C02",

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-14T15:03:37.789Z",
+  "generatedAt": "2026-08-14T15:38:08.317Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-evidence-gaps.ts",
@@ -27,27 +27,27 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "29fba0082a4145c30c322dc9f809d74c12fec7d37f40836a57a663423f33c8f5"
+      "sha256": "deab1e8d3ac9eab879f0ca4afa5566cedd01b947a9f3fbcbac4cc45d1800b9e7"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "6655d350bfd03719ced772881048f64724316f63890076a736c90f72e58b4bce"
+      "sha256": "c906dc76bfc47f6086cd872aff9d6f7539f45afb5583abe6afd99d27b75a2b1e"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "b27999d8273a9d6519cb9ed879a2697280fde552cb8d92ff6998f58d29dabad7"
+      "sha256": "7b8b2691b18f3c928514e3682b80e492dc9e7e4d0a12847cd45b796b90b15c32"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "3f04885c518872dcc62ea45eb7208657f9648b23a390f4f7dea1fd8580944453"
+      "sha256": "fe74a99be3098565219c9d86b42ee7d9021a843a78676c87ca2ac7e830c960af"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "2f0eec7a3e36926034179e0cffefeb2ba821ed2b7916da455359d73371903d3a"
+      "sha256": "6a4101711911a4ae42e10d7b40da2f1c06a05f12eb3c4f465ca7ffd9f20c68b7"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "0dd1f5da133b3ee756230f2ba479595d200a7d682cb79ae6b968e7a0bb65fc61"
+      "sha256": "88b51dc5308d2c6243929b4029f96fac323a6f3fd0323e715bddfa7351ed1372"
     }
   ],
   "passed": true,
@@ -66,7 +66,7 @@
   },
   "appSourceFingerprint": {
     "algorithm": "sha256",
-    "value": "6c86f6aacc81952e4f49983b52a1acc4761db3d6cf8e0528ae429f3edc4794fd",
+    "value": "ef19f965ad8f27d338a07f9505e717afed3c3909e26f02e108a79b893c0d6f52",
     "files": [
       "App.tsx",
       "app.json",
@@ -114,7 +114,7 @@
   },
   "caseEvidenceCapture": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
-    "result": "native_rerun_gate_closed_for_case_capture",
+    "result": "no_case_selected_for_native_case_capture",
     "commandExamples": {
       "native-pattern-generated-grid": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
       "native-pattern-downloaded-webp": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence",
@@ -304,7 +304,7 @@
       "missingEvidence": [],
       "missingEvidenceRecoveryInstructions": [],
       "appSourceFingerprintEvidence": {
-        "currentFingerprint": "6c86f6aacc81952e4f49983b52a1acc4761db3d6cf8e0528ae429f3edc4794fd",
+        "currentFingerprint": "ef19f965ad8f27d338a07f9505e717afed3c3909e26f02e108a79b893c0d6f52",
         "evidenceWithFingerprintCount": 3,
         "currentEvidenceCount": 0,
         "staleEvidenceCount": 3,
@@ -534,7 +534,7 @@
       "missingEvidence": [],
       "missingEvidenceRecoveryInstructions": [],
       "appSourceFingerprintEvidence": {
-        "currentFingerprint": "6c86f6aacc81952e4f49983b52a1acc4761db3d6cf8e0528ae429f3edc4794fd",
+        "currentFingerprint": "ef19f965ad8f27d338a07f9505e717afed3c3909e26f02e108a79b893c0d6f52",
         "evidenceWithFingerprintCount": 3,
         "currentEvidenceCount": 0,
         "staleEvidenceCount": 3,
@@ -838,7 +838,7 @@
       "missingEvidence": [],
       "missingEvidenceRecoveryInstructions": [],
       "appSourceFingerprintEvidence": {
-        "currentFingerprint": "6c86f6aacc81952e4f49983b52a1acc4761db3d6cf8e0528ae429f3edc4794fd",
+        "currentFingerprint": "ef19f965ad8f27d338a07f9505e717afed3c3909e26f02e108a79b893c0d6f52",
         "evidenceWithFingerprintCount": 5,
         "currentEvidenceCount": 0,
         "staleEvidenceCount": 5,
@@ -1373,7 +1373,7 @@
       "missingEvidence": [],
       "missingEvidenceRecoveryInstructions": [],
       "appSourceFingerprintEvidence": {
-        "currentFingerprint": "6c86f6aacc81952e4f49983b52a1acc4761db3d6cf8e0528ae429f3edc4794fd",
+        "currentFingerprint": "ef19f965ad8f27d338a07f9505e717afed3c3909e26f02e108a79b893c0d6f52",
         "evidenceWithFingerprintCount": 10,
         "currentEvidenceCount": 0,
         "staleEvidenceCount": 10,
@@ -1861,7 +1861,7 @@
       "missingEvidence": [],
       "missingEvidenceRecoveryInstructions": [],
       "appSourceFingerprintEvidence": {
-        "currentFingerprint": "6c86f6aacc81952e4f49983b52a1acc4761db3d6cf8e0528ae429f3edc4794fd",
+        "currentFingerprint": "ef19f965ad8f27d338a07f9505e717afed3c3909e26f02e108a79b893c0d6f52",
         "evidenceWithFingerprintCount": 5,
         "currentEvidenceCount": 0,
         "staleEvidenceCount": 5,
@@ -2169,7 +2169,7 @@
       "missingEvidence": [],
       "missingEvidenceRecoveryInstructions": [],
       "appSourceFingerprintEvidence": {
-        "currentFingerprint": "6c86f6aacc81952e4f49983b52a1acc4761db3d6cf8e0528ae429f3edc4794fd",
+        "currentFingerprint": "ef19f965ad8f27d338a07f9505e717afed3c3909e26f02e108a79b893c0d6f52",
         "evidenceWithFingerprintCount": 4,
         "currentEvidenceCount": 0,
         "staleEvidenceCount": 4,
@@ -2499,7 +2499,7 @@
         }
       ],
       "appSourceFingerprintEvidence": {
-        "currentFingerprint": "6c86f6aacc81952e4f49983b52a1acc4761db3d6cf8e0528ae429f3edc4794fd",
+        "currentFingerprint": "ef19f965ad8f27d338a07f9505e717afed3c3909e26f02e108a79b893c0d6f52",
         "evidenceWithFingerprintCount": 4,
         "currentEvidenceCount": 0,
         "staleEvidenceCount": 4,
@@ -2669,7 +2669,7 @@
         {
           "path": "docs/test-cases/visual-review-report.json",
           "kind": "supporting",
-          "bytes": 12235
+          "bytes": 12238
         },
         {
           "path": "docs/test-cases/web-visual-review-report.json",
@@ -2790,7 +2790,7 @@
       "missingEvidence": [],
       "missingEvidenceRecoveryInstructions": [],
       "appSourceFingerprintEvidence": {
-        "currentFingerprint": "6c86f6aacc81952e4f49983b52a1acc4761db3d6cf8e0528ae429f3edc4794fd",
+        "currentFingerprint": "ef19f965ad8f27d338a07f9505e717afed3c3909e26f02e108a79b893c0d6f52",
         "evidenceWithFingerprintCount": 4,
         "currentEvidenceCount": 0,
         "staleEvidenceCount": 4,

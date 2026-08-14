@@ -14,6 +14,7 @@ import {
   mergeImportedData,
   parseBackupZipBase64,
   parseExcelDeltasBase64,
+  safeBackupZipFileName,
   safePatternExcelFileName,
   sanitizeImportedData,
   sanitizeImportedDataResponsive,
@@ -934,6 +935,21 @@ const runFileChecks = async () => {
     ],
     "pattern Excel export filenames stay writable and basename-safe",
   );
+  assert.deepEqual(
+    [
+      safeBackupZipFileName(account, 1785905074260),
+      safeBackupZipFileName({ id: "../bad/account:id", name: "" }, 1785905074260),
+      safeBackupZipFileName({ id: "...", name: "" }, 1785905074260),
+      safeBackupZipFileName({ id: "acct_named", name: "主账号/备份 数据" }, 1785905074260),
+    ],
+    [
+      "bead_count_backup_测试账号_1785905074260.zip",
+      "bead_count_backup__bad_account_id_1785905074260.zip",
+      "bead_count_backup_account_1785905074260.zip",
+      "bead_count_backup_主账号_备份_数据_1785905074260.zip",
+    ],
+    "backup ZIP export filenames identify the account and stay basename-safe",
+  );
   const patternDeltaSortOrder = patternToDeltas(pattern.beads, -1).map((delta) => delta.mard);
   assert.deepEqual(
     patternDeltaSortOrder,
@@ -1290,6 +1306,12 @@ const runFileChecks = async () => {
   return {
     inventoryWorkbook: {
       rowCount: inventoryRows.length,
+      safeBackupFileNames: [
+        safeBackupZipFileName(account, 1785905074260),
+        safeBackupZipFileName({ id: "../bad/account:id", name: "" }, 1785905074260),
+        safeBackupZipFileName({ id: "...", name: "" }, 1785905074260),
+        safeBackupZipFileName({ id: "acct_named", name: "主账号/备份 数据" }, 1785905074260),
+      ],
       firstRow: {
         mard: inventoryRows[0].mard,
         coco: inventoryRows[0].coco,
@@ -1676,6 +1698,7 @@ const saveArtifacts = (
         ],
         files: [
           "inventory workbook rows",
+          "backup ZIP export filenames identify the account and stay basename-safe",
           "pattern workbook rows use natural MARD sorting",
           "pattern Excel export filenames stay writable and basename-safe",
           "pattern deduct deltas use natural MARD sorting",

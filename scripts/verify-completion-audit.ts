@@ -5134,6 +5134,7 @@ const coreReport = JSON.parse(readText("docs/test-cases/core-report.json")) as {
   fileResults: {
     inventoryWorkbook: {
       rowCount: number;
+      safeBackupFileNames: string[];
       firstRow: { mard: string; coco: string; count: number };
     };
     patternWorkbook: {
@@ -9511,6 +9512,7 @@ assert.deepEqual(
   coreReport.cases.files,
   [
     "inventory workbook rows",
+    "backup ZIP export filenames identify the account and stay basename-safe",
     "pattern workbook rows use natural MARD sorting",
     "pattern Excel export filenames stay writable and basename-safe",
     "pattern deduct deltas use natural MARD sorting",
@@ -9675,7 +9677,16 @@ assert.deepEqual(
 );
 assert.deepEqual(
   coreReport.fileResults.inventoryWorkbook,
-  { rowCount: 2, firstRow: { mard: "F2", coco: "C02", count: 100 } },
+  {
+    rowCount: 2,
+    safeBackupFileNames: [
+      "bead_count_backup_测试账号_1785905074260.zip",
+      "bead_count_backup__bad_account_id_1785905074260.zip",
+      "bead_count_backup_account_1785905074260.zip",
+      "bead_count_backup_主账号_备份_数据_1785905074260.zip",
+    ],
+    firstRow: { mard: "F2", coco: "C02", count: 100 },
+  },
   "core inventory workbook result changed unexpectedly",
 );
 assert.deepEqual(

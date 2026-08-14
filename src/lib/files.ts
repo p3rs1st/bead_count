@@ -83,6 +83,13 @@ export const safePatternExcelFileName = (pattern: Pick<Pattern, "id" | "name">) 
   return `pattern_${baseName}.xlsx`;
 };
 
+export const safeBackupZipFileName = (account: Pick<Account, "id" | "name">, timestamp = Date.now()) => {
+  const safeName = String(account.name ?? "").replace(/[^a-zA-Z0-9_\-\u4e00-\u9fff]+/g, "_").slice(0, 30);
+  const safeFallbackId = String(account.id ?? "").replace(/[^a-zA-Z0-9_-]+/g, "_").slice(0, 60);
+  const baseName = safeName || (safeFallbackId && /[a-zA-Z0-9]/.test(safeFallbackId) ? safeFallbackId : "account");
+  return `bead_count_backup_${baseName}_${timestamp}.zip`;
+};
+
 const appendJsonField = (parts: string[], key: string, value: JsonPrimitive | undefined) => {
   if (value === undefined) {
     return;
@@ -434,7 +441,7 @@ export const buildBackupZip = async (account: Account, data: AccountData, onProg
   const base64 = await createBackupZipBase64(account, data, undefined, onProgress);
   await waitForFileTaskYield();
   await onProgress?.("准备备份文件");
-  const fileName = `bead_count_backup_${Date.now()}.zip`;
+  const fileName = safeBackupZipFileName(account);
   const browserUri = await downloadBase64InBrowser(fileName, base64);
   if (browserUri) {
     return browserUri;
