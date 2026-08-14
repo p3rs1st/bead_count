@@ -6543,6 +6543,7 @@ const nativeTargetHandoffConsistencyReport = JSON.parse(
     requiresPostSignalRefresh: boolean;
   };
   postSignalEntryCommands: string[];
+  postSignalFullCommands: string[];
   connectedDeviceSequence: string[];
   completionBoundary: {
     targetSignal: {
@@ -12385,6 +12386,16 @@ assert.deepEqual(
     "npm run native-manual-post-signal-check",
   ],
   "native target handoff consistency report must pin the post-signal entry sequence",
+);
+assert.deepEqual(
+  nativeTargetHandoffConsistencyReport.postSignalFullCommands,
+  nativeTargetSignalReport.postSignalVerificationCommands,
+  "native target handoff consistency report must expose the full target-signal post-signal verification sequence",
+);
+assert.deepEqual(
+  nativeTargetHandoffConsistencyReport.postSignalFullCommands,
+  nativeUnblockerReport.verificationCommandsAfterNewSignal,
+  "native target handoff consistency report full post-signal sequence must mirror the canonical native unblocker sequence",
 );
 assert(
   nativeTargetHandoffConsistencyReport.connectedDeviceSequence.includes(
