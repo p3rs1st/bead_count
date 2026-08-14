@@ -64,6 +64,12 @@
       "purpose": "Generated backup ZIP fixture whose manifest references a missing pattern image, for native partial image-restore validation."
     },
     {
+      "id": "web-malformed-pattern-image-map-backup",
+      "path": "docs/test-cases/ui/web-malformed-pattern-image-map-backup.zip",
+      "required": true,
+      "purpose": "Generated backup ZIP fixture whose manifest contains a malformed pattern image mapping, for native partial image-restore validation."
+    },
+    {
       "id": "web-dirty-backup",
       "path": "docs/test-cases/ui/web-dirty-backup.zip",
       "required": true,
@@ -207,7 +213,7 @@
       "category": "native-backup",
       "title": "Native backup ZIP import into another account",
       "required": true,
-      "fixtures": ["web-import-backup", "web-incomplete-backup", "web-missing-pattern-image-backup", "web-dirty-backup", "web-invalid-backup", "web-corrupt-manifest-backup", "web-missing-manifest-backup", "web-incompatible-backup"],
+      "fixtures": ["web-import-backup", "web-incomplete-backup", "web-missing-pattern-image-backup", "web-malformed-pattern-image-map-backup", "web-dirty-backup", "web-invalid-backup", "web-corrupt-manifest-backup", "web-missing-manifest-backup", "web-incompatible-backup"],
       "codePaths": [
         "App.tsx:onImportBackup",
         "src/lib/files.ts:parseBackupZip",
@@ -221,6 +227,8 @@
         "Inspect inventory and imported pattern detail after merge.",
         "Import the missing-pattern-image backup ZIP fixture through the document picker.",
         "Confirm the app keeps the inventory and pattern records while warning that one pattern image was not restored.",
+        "Import the malformed-pattern-image-map backup ZIP fixture through the document picker.",
+        "Confirm the app treats the malformed pattern image mapping as a missing image while keeping pattern detail available.",
         "Import the dirty backup ZIP fixture through the document picker.",
         "Confirm fractional, negative, and unknown inventory rows are sanitized and invalid or empty pattern rows are filtered.",
         "Import the invalid non-ZIP, corrupt-manifest, missing-manifest, and incompatible-version backup fixtures through the document picker.",
@@ -234,6 +242,7 @@
         "Inventory and patterns from the ZIP merge into the active account.",
         "Other accounts remain isolated.",
         "The missing-pattern-image backup imports inventory and pattern data, disables the missing image zoom entry, and shows a visible one-image-not-restored warning.",
+        "The malformed-pattern-image-map backup imports inventory and pattern data, treats the malformed image mapping as missing, disables the missing image zoom entry, and shows a visible one-image-not-restored warning.",
         "The dirty backup imports only valid positive inventory rows and only retains non-empty valid pattern beads.",
         "The invalid non-ZIP backup fails with the unreadable-backup friendly error and leaves account data unchanged.",
         "The corrupt-manifest backup fails with the manifest-parse friendly error and leaves account data unchanged.",
@@ -247,6 +256,7 @@
         "Screenshot and UI hierarchy before import showing target account",
         "Screenshot and UI hierarchy after import showing inventory or pattern merge",
         "Screenshot and UI hierarchy of missing-pattern-image warning and retained pattern detail",
+        "Screenshot and UI hierarchy of malformed-pattern-image-map warning and retained pattern detail",
         "Screenshot and UI hierarchy showing dirty backup sanitization results",
         "Screenshot and UI hierarchy showing invalid non-ZIP backup failure result",
         "Screenshot and UI hierarchy showing corrupt-manifest backup failure result",

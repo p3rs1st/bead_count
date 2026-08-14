@@ -4859,7 +4859,8 @@ function AppContent() {
       }
       for (const pattern of imported.patterns) {
         const restoredPatternId = createEntityId('pattern');
-        const zipPath = manifest.patternImages?.[pattern.id];
+        const rawZipPath = manifest.patternImages?.[pattern.id];
+        const zipPath = typeof rawZipPath === 'string' && rawZipPath.trim().length > 0 ? rawZipPath : '';
         if (!zipPath) {
           const dataUriImage = pattern.imageUri?.startsWith('data:') ? pattern.imageUri : undefined;
           if (!dataUriImage && pattern.imageUri) {

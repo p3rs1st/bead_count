@@ -26,6 +26,7 @@ export const requiredOutcomeNotesByCase: Record<string, string[]> = {
     "Describe the imported inventory or pattern merge result.",
     "State whether other accounts remained isolated.",
     "Record the missing-pattern-image backup warning and confirm the pattern detail remains available.",
+    "Record the malformed-pattern-image-map backup warning and confirm the pattern detail remains available.",
     "State whether the missing image zoom entry is disabled.",
     "Record the dirty backup sanitization result, including filtered fractional, negative, unknown, invalid, or empty rows.",
     "Confirm the valid dirty backup pattern remains available after sanitization.",

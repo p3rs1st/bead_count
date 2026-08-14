@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-14T17:08:06.940Z",
+  "generatedAt": "2026-08-14T18:07:57.001Z",
   "sourceSnapshots": [
     {
       "file": "scripts/stage-native-fixtures.ts",
-      "sha256": "0f0c12800dbd67b4e474b8bef647a78bece9610a335188fb7fb90aa7e96410c1"
+      "sha256": "b1204348a1771a3993c7380ec2d997e3fed45d576b412b05a70c59a161016fec"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "68e1c549789f95753a7105e2a5950c88825391b25d7cfcbc20049d1dbac32be5"
+      "sha256": "ab01b701b4dfdbc95b728f19524c1ac926d5a39a901e523d6612d16cacd44ddc"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
-      "sha256": "370393ab68cd9956a7e8635abc2009e1a9d3b9076e7796b2605644fb5a3de7bb"
+      "sha256": "9650885280f92ae4a3086403a6d731e8da18ee51960cbf0ded90cd257d237f2d"
     }
   ],
   "passed": true,
@@ -108,7 +108,7 @@
       "purpose": "Native DocumentPicker backup ZIP fixture.",
       "present": true,
       "bytes": 112054,
-      "sha256": "3b23bc69bb53edaa15de85f97c5dd96f05fc0014593b628be8e9323269fff95f",
+      "sha256": "1702e59d681b9ff726f880f6eb084b4f120e1ee77860537d07ada7a4b7b03b1c",
       "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-import-backup.zip"
     },
     {
@@ -132,13 +132,23 @@
       "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-missing-pattern-image-backup.zip"
     },
     {
+      "id": "web-malformed-pattern-image-map-backup",
+      "localPath": "docs/test-cases/ui/web-malformed-pattern-image-map-backup.zip",
+      "deviceFileName": "web-malformed-pattern-image-map-backup.zip",
+      "purpose": "Native DocumentPicker malformed pattern-image mapping restore warning fixture.",
+      "present": true,
+      "bytes": 49097,
+      "sha256": "5a2a0ffb5b5924eec00e7d7b326652a0ebb736c8e3850de18ace2bbece7d81b3",
+      "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-malformed-pattern-image-map-backup.zip"
+    },
+    {
       "id": "web-dirty-backup",
       "localPath": "docs/test-cases/ui/web-dirty-backup.zip",
       "deviceFileName": "web-dirty-backup.zip",
       "purpose": "Native DocumentPicker backup sanitization fixture.",
       "present": true,
       "bytes": 223845,
-      "sha256": "81e808babd9ae7cca2fd069c26035f0769ee0df2b6d691075812ff6af98b24c6",
+      "sha256": "0d774e9c58a25625f15870e069f86c3450ffec40a45669c5fe3c34966dacd402",
       "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-dirty-backup.zip"
     },
     {

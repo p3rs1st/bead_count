@@ -33,6 +33,7 @@ type ManualResultDraft = {
     caseId: string;
     evidence: string[];
     completionBlockersCoveredWhenPassed: string[];
+    requiredOutcomeNotes: string[];
   }>;
 };
 
@@ -514,7 +515,7 @@ const buildNotesTemplate = (manualCase: ManualCase, label: string, fixtureById: 
     ...manualCase.requiredEvidence.map((item, index) => `- TODO: E${index + 1}: ${item}`),
     "",
     "Required outcome notes:",
-    ...(requiredOutcomeNotesByCase[manualCase.id] ?? []).map((item, index) => `- TODO: Q${index + 1}: ${item}`),
+    ...draftResult.requiredOutcomeNotes.map((item, index) => `- TODO: Q${index + 1}: ${item}`),
     "",
     "Observations:",
     "- TODO: replace this line with concrete native/manual observations before marking the case passed.",
@@ -738,6 +739,14 @@ const existingTemplateMatchesCurrentAppSource = (filePath: string) =>
   existsSync(filePath) &&
   readFileSync(filePath, "utf8").includes(`App source fingerprint: ${currentAppSourceFingerprint}`) &&
   readFileSync(filePath, "utf8").includes(`App source fingerprint files: ${APP_SOURCE_FINGERPRINT_FILES.join(", ")}`);
+
+const existingTemplateMatchesDraftPrompts = (filePath: string, draftResult: ManualResultDraft["results"][number]) => {
+  if (!existsSync(filePath)) {
+    return false;
+  }
+  const templateText = readFileSync(filePath, "utf8");
+  return draftResult.requiredOutcomeNotes.every((item, index) => templateText.includes(`- TODO: Q${index + 1}: ${item}`));
+};
 
 const writeCaptureProvenance = (
   artifactStem: string,
@@ -1011,7 +1020,13 @@ const writeNotesTemplate = (manualCase: ManualCase) => {
   const notesPath = path.join(DEVICE_EVIDENCE_DIR, `${manualCase.id}-notes.template.txt`);
   const representativeLabel = representativeCaptureLabelByCase[manualCase.id];
   assert(representativeLabel, `${manualCase.id} is missing a representative capture label`);
-  if (shouldPreserveExistingNativeEvidenceArtifact(notesPath) && existingTemplateMatchesCurrentAppSource(notesPath)) {
+  const draftResult = draftResultByCase.get(manualCase.id);
+  assert(draftResult, `${manualCase.id} is missing from manual native result draft`);
+  if (
+    shouldPreserveExistingNativeEvidenceArtifact(notesPath) &&
+    existingTemplateMatchesCurrentAppSource(notesPath) &&
+    existingTemplateMatchesDraftPrompts(notesPath, draftResult)
+  ) {
     return path.relative(process.cwd(), notesPath);
   }
   writeFileSync(notesPath, buildNotesTemplate(manualCase, representativeLabel, fixtureById));

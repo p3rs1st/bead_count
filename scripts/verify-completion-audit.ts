@@ -1221,6 +1221,7 @@ const expectedUiArtifactAssertions = [
   "web Excel missing-amount fixture exists and is non-empty",
   "web backup import ZIP fixture exists and is non-empty",
   "web missing-pattern-image backup fixture exists and is non-empty",
+  "web malformed-pattern-image-map backup fixture exists and is non-empty",
   "web corrupt manifest backup fixture exists and is non-empty",
   "web missing manifest backup fixture exists and is non-empty",
   "web incompatible backup fixture exists and is non-empty",
@@ -1234,6 +1235,7 @@ const expectedUiFixtureMatrix = [
   { file: "docs/test-cases/ui/web-import-backup.zip", bytes: 112054 },
   { file: "docs/test-cases/ui/web-dirty-backup.zip", bytes: 223845 },
   { file: "docs/test-cases/ui/web-missing-pattern-image-backup.zip", bytes: 1298 },
+  { file: "docs/test-cases/ui/web-malformed-pattern-image-map-backup.zip", bytes: 49097 },
   { file: "docs/test-cases/ui/web-invalid-backup.zip", bytes: 16 },
   { file: "docs/test-cases/ui/web-corrupt-manifest-backup.zip", bytes: 157 },
   { file: "docs/test-cases/ui/web-missing-manifest-backup.zip", bytes: 141 },
@@ -1542,6 +1544,7 @@ const expectedVerificationDocNpmCommands = [
 const expectedVerificationDocStagedFixtures = [
   "web-incomplete-backup.zip",
   "web-missing-pattern-image-backup.zip",
+  "web-malformed-pattern-image-map-backup.zip",
   "web-dirty-backup.zip",
   "web-invalid-backup.zip",
   "web-corrupt-manifest-backup.zip",
@@ -1871,6 +1874,7 @@ const expectedNativeFileHelperSourceSnapshotFiles = [
   "docs/test-cases/ui/web-import-backup.zip",
   "docs/test-cases/ui/web-incomplete-backup.zip",
   "docs/test-cases/ui/web-missing-pattern-image-backup.zip",
+  "docs/test-cases/ui/web-malformed-pattern-image-map-backup.zip",
   "docs/test-cases/ui/web-dirty-backup.zip",
   "docs/test-cases/ui/web-invalid-backup.zip",
   "docs/test-cases/ui/web-corrupt-manifest-backup.zip",
@@ -1889,6 +1893,7 @@ const expectedNativeFileHelperChecks = [
   "parsed backup manifest includes account data, inventory, patterns, and pattern image mapping",
   "parseBackupZipFromReader reads a percent-encoded native-style file:// backup path with spaces and non-ASCII characters",
   "parseBackupZipFromReader preserves a missing pattern-image manifest mapping for app-level partial restore handling",
+  "parseBackupZipFromReader preserves a malformed pattern-image manifest mapping for app-level partial restore handling",
   "parseBackupZipFromReader reads a raw dirty backup file:// fixture",
   "sanitizeImportedData cleans dirty backup inventory and pattern rows after parsing",
   "parseBackupZipFromReader rejects invalid non-ZIP file:// backup with a friendly error",
@@ -2157,7 +2162,7 @@ const expectedTestEvidenceCountsByExtension = {
   ".webp": 2,
   ".xlsx": 4,
   ".xml": 33,
-  ".zip": 9,
+  ".zip": 10,
 } as const;
 const expectedTestEvidenceIntegrityAssertions = [
   "all saved test evidence files are non-empty except known zero-output native command captures",
@@ -2793,6 +2798,7 @@ const expectedManualNativeFixtureIds = [
   "web-import-backup",
   "web-incomplete-backup",
   "web-missing-pattern-image-backup",
+  "web-malformed-pattern-image-map-backup",
   "web-dirty-backup",
   "web-invalid-backup",
   "web-corrupt-manifest-backup",
@@ -2861,8 +2867,8 @@ const expectedNativeManualRunbookCaseCoverage = {
       "测试所有 UI",
       "测试用例尽可能覆盖",
     ],
-    fixtureCount: 8,
-    requiredEvidenceCount: 11,
+    fixtureCount: 9,
+    requiredEvidenceCount: 12,
     runbookOccurrences: 31,
   },
   "native-export-share-sheets": {
@@ -3031,14 +3037,14 @@ const expectedNativeManualExecutionQueueCaseMatrix = {
   },
   "native-backup-import": {
     category: "native-backup",
-    requiredEvidenceCount: 11,
+    requiredEvidenceCount: 12,
     draftEvidenceCount: 70,
     presentEvidenceCount: 70,
     missingEvidenceCount: 0,
-    missingRequiredEvidenceCount: 11,
-    missingRequiredStepCount: 12,
-    missingExpectedResultCount: 12,
-    missingRequiredOutcomeNoteCount: 14,
+    missingRequiredEvidenceCount: 12,
+    missingRequiredStepCount: 14,
+    missingExpectedResultCount: 13,
+    missingRequiredOutcomeNoteCount: 15,
     captureCommandCount: 9,
     captureManifestCommandCount: 9,
     captureManifestReadyCommandCount: 0,
@@ -4055,7 +4061,7 @@ const expectedFileTaskResponsivenessEvidence = [
     id: "backup-restore",
     operation: "backup import sanitizes rows and restores pattern images sequentially with UI yields",
     sourceFile: "App.tsx",
-    sourceCheckCount: 16,
+    sourceCheckCount: 18,
   },
   {
     id: "backup-sanitize",
@@ -4706,6 +4712,7 @@ const expectedFeatureEntryEvidence = [
       "backup import with missing pattern image keeps a persistent card explanation while usage stays available",
       "dirty backup import sanitizes fractional, negative, and unknown inventory rows",
       "dirty backup import filters invalid pattern beads and empty patterns",
+      "backup import treats malformed pattern image mappings as missing images",
       "source account remains isolated after importing into the backup account",
     ],
     screenshotCount: 4,
@@ -5991,6 +5998,13 @@ const nativeFileHelperReport = JSON.parse(readText("docs/test-cases/native-file-
       patternCount: number;
       patternImagePath: string;
       storedPatternImagePresent: boolean;
+    };
+    malformedPatternImageMapBackup: {
+      schema: string;
+      version: number;
+      inventoryCount: number;
+      patternCount: number;
+      mappingType: string;
     };
     dirtyBackup: {
       schema: string;
@@ -11148,6 +11162,26 @@ assert.equal(
   "native file helper missing-pattern-image backup should not contain the referenced image file",
 );
 assert.equal(
+  nativeFileHelperReport.results.malformedPatternImageMapBackup.schema,
+  "bead-count-backup",
+  "native file helper malformed-pattern-image-map backup schema mismatch",
+);
+assert.equal(
+  nativeFileHelperReport.results.malformedPatternImageMapBackup.inventoryCount,
+  1,
+  "native file helper malformed-pattern-image-map backup inventory mismatch",
+);
+assert.equal(
+  nativeFileHelperReport.results.malformedPatternImageMapBackup.patternCount,
+  1,
+  "native file helper malformed-pattern-image-map backup pattern mismatch",
+);
+assert.equal(
+  nativeFileHelperReport.results.malformedPatternImageMapBackup.mappingType,
+  "object",
+  "native file helper malformed-pattern-image-map backup should preserve the non-string image mapping",
+);
+assert.equal(
   nativeFileHelperReport.results.dirtyBackup.schema,
   "bead-count-backup",
   "native file helper dirty backup schema mismatch",
@@ -12843,6 +12877,7 @@ assert.deepEqual(
     "web-import-backup",
     "web-incomplete-backup",
     "web-missing-pattern-image-backup",
+    "web-malformed-pattern-image-map-backup",
     "web-dirty-backup",
     "web-invalid-backup",
     "web-corrupt-manifest-backup",

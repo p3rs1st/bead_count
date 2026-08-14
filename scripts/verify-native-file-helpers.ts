@@ -24,6 +24,7 @@ const sourceSnapshotPaths = [
   "docs/test-cases/ui/web-import-backup.zip",
   "docs/test-cases/ui/web-incomplete-backup.zip",
   "docs/test-cases/ui/web-missing-pattern-image-backup.zip",
+  "docs/test-cases/ui/web-malformed-pattern-image-map-backup.zip",
   "docs/test-cases/ui/web-dirty-backup.zip",
   "docs/test-cases/ui/web-invalid-backup.zip",
   "docs/test-cases/ui/web-corrupt-manifest-backup.zip",
@@ -53,6 +54,7 @@ const emptyExcelFixturePath = path.join(UI_DIR, "web-empty-deltas.xlsx");
 const backupFixturePath = path.join(UI_DIR, "web-import-backup.zip");
 const incompleteBackupFixturePath = path.join(UI_DIR, "web-incomplete-backup.zip");
 const missingPatternImageBackupFixturePath = path.join(UI_DIR, "web-missing-pattern-image-backup.zip");
+const malformedPatternImageMapBackupFixturePath = path.join(UI_DIR, "web-malformed-pattern-image-map-backup.zip");
 const dirtyBackupFixturePath = path.join(UI_DIR, "web-dirty-backup.zip");
 const invalidBackupFixturePath = path.join(UI_DIR, "web-invalid-backup.zip");
 const corruptManifestBackupFixturePath = path.join(UI_DIR, "web-corrupt-manifest-backup.zip");
@@ -66,6 +68,7 @@ const emptyExcelUri = pathToFileURL(emptyExcelFixturePath).toString();
 const backupUri = pathToFileURL(backupFixturePath).toString();
 const incompleteBackupUri = pathToFileURL(incompleteBackupFixturePath).toString();
 const missingPatternImageBackupUri = pathToFileURL(missingPatternImageBackupFixturePath).toString();
+const malformedPatternImageMapBackupUri = pathToFileURL(malformedPatternImageMapBackupFixturePath).toString();
 const dirtyBackupUri = pathToFileURL(dirtyBackupFixturePath).toString();
 const invalidBackupUri = pathToFileURL(invalidBackupFixturePath).toString();
 const corruptManifestBackupUri = pathToFileURL(corruptManifestBackupFixturePath).toString();
@@ -150,6 +153,13 @@ const main = async () => {
     "missing-pattern-image backup should keep a manifest image mapping without storing the referenced image",
   );
 
+  const malformedImageMapBackup = await parseBackupZipFromReader(malformedPatternImageMapBackupUri, readNodeFileAsBase64);
+  assert.equal(
+    typeof malformedImageMapBackup.manifest.patternImages?.pattern_malformed_image_map,
+    "object",
+    "malformed-pattern-image-map backup should preserve non-string manifest mapping for app-level restore handling",
+  );
+
   const dirtyBackup = await parseBackupZipFromReader(dirtyBackupUri, readNodeFileAsBase64);
   assert.deepEqual(
     dirtyBackup.manifest.data.inventory.map((item) => [item.mard, item.coco, item.count]),
@@ -205,6 +215,7 @@ const main = async () => {
       backupUri,
       incompleteBackupUri,
       missingPatternImageBackupUri,
+      malformedPatternImageMapBackupUri,
       dirtyBackupUri,
       invalidBackupUri,
       corruptManifestBackupUri,
@@ -223,6 +234,7 @@ const main = async () => {
       "parsed backup manifest includes account data, inventory, patterns, and pattern image mapping",
       "parseBackupZipFromReader reads a percent-encoded native-style file:// backup path with spaces and non-ASCII characters",
       "parseBackupZipFromReader preserves a missing pattern-image manifest mapping for app-level partial restore handling",
+      "parseBackupZipFromReader preserves a malformed pattern-image manifest mapping for app-level partial restore handling",
       "parseBackupZipFromReader reads a raw dirty backup file:// fixture",
       "sanitizeImportedData cleans dirty backup inventory and pattern rows after parsing",
       "parseBackupZipFromReader rejects invalid non-ZIP file:// backup with a friendly error",
@@ -268,6 +280,13 @@ const main = async () => {
         patternCount: missingImageBackup.manifest.data.patterns.length,
         patternImagePath: missingImagePath,
         storedPatternImagePresent: Boolean(await missingImageBackup.zip.file(missingImagePath)?.async("base64")),
+      },
+      malformedPatternImageMapBackup: {
+        schema: malformedImageMapBackup.manifest.schema,
+        version: malformedImageMapBackup.manifest.version,
+        inventoryCount: malformedImageMapBackup.manifest.data.inventory.length,
+        patternCount: malformedImageMapBackup.manifest.data.patterns.length,
+        mappingType: typeof malformedImageMapBackup.manifest.patternImages?.pattern_malformed_image_map,
       },
       dirtyBackup: {
         schema: dirtyBackup.manifest.schema,

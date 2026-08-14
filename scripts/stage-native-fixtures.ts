@@ -112,6 +112,12 @@ const fixtures: Fixture[] = [
     purpose: "Native DocumentPicker partial pattern-image restore warning fixture.",
   },
   {
+    id: "web-malformed-pattern-image-map-backup",
+    localPath: "docs/test-cases/ui/web-malformed-pattern-image-map-backup.zip",
+    deviceFileName: "web-malformed-pattern-image-map-backup.zip",
+    purpose: "Native DocumentPicker malformed pattern-image mapping restore warning fixture.",
+  },
+  {
     id: "web-dirty-backup",
     localPath: "docs/test-cases/ui/web-dirty-backup.zip",
     deviceFileName: "web-dirty-backup.zip",

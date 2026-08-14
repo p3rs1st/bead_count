@@ -205,7 +205,7 @@ const expectedCountsByExtension = {
   ".webp": 2,
   ".xlsx": 4,
   ".xml": 33,
-  ".zip": 9,
+  ".zip": 10,
   ".mp4": 1,
 } as const;
 const textDecoder = new TextDecoder("utf-8", { fatal: true });

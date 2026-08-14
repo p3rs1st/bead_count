@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-14T17:06:06.858Z",
+  "generatedAt": "2026-08-14T18:06:52.018Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-file-helpers.ts",
-      "sha256": "bb5e159277917bba7f54c5321dbf20fcd07b934037b2b1ff28f0a8017e67a4d2"
+      "sha256": "e2f40c8ad5e98ca127da8c3e0cd4725354d10240e5a0c68c51250cac03f5b673"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -27,7 +27,7 @@
     },
     {
       "file": "docs/test-cases/ui/web-import-backup.zip",
-      "sha256": "3b23bc69bb53edaa15de85f97c5dd96f05fc0014593b628be8e9323269fff95f"
+      "sha256": "1702e59d681b9ff726f880f6eb084b4f120e1ee77860537d07ada7a4b7b03b1c"
     },
     {
       "file": "docs/test-cases/ui/web-incomplete-backup.zip",
@@ -38,8 +38,12 @@
       "sha256": "ef0e8b861a42e4e1353242bd2cd0428fffb1d84b7ad29ee194e53969d52e4722"
     },
     {
+      "file": "docs/test-cases/ui/web-malformed-pattern-image-map-backup.zip",
+      "sha256": "5a2a0ffb5b5924eec00e7d7b326652a0ebb736c8e3850de18ace2bbece7d81b3"
+    },
+    {
       "file": "docs/test-cases/ui/web-dirty-backup.zip",
-      "sha256": "81e808babd9ae7cca2fd069c26035f0769ee0df2b6d691075812ff6af98b24c6"
+      "sha256": "0d774e9c58a25625f15870e069f86c3450ffec40a45669c5fe3c34966dacd402"
     },
     {
       "file": "docs/test-cases/ui/web-invalid-backup.zip",
@@ -63,7 +67,7 @@
     },
     {
       "file": "docs/test-cases/native-file-uri-fixtures/拼豆 完整备份 导入 测试.zip",
-      "sha256": "3b23bc69bb53edaa15de85f97c5dd96f05fc0014593b628be8e9323269fff95f"
+      "sha256": "1702e59d681b9ff726f880f6eb084b4f120e1ee77860537d07ada7a4b7b03b1c"
     }
   ],
   "passed": true,
@@ -74,6 +78,7 @@
     "backupUri": "file:///data00/home/liucaiyu/bead_count/docs/test-cases/ui/web-import-backup.zip",
     "incompleteBackupUri": "file:///data00/home/liucaiyu/bead_count/docs/test-cases/ui/web-incomplete-backup.zip",
     "missingPatternImageBackupUri": "file:///data00/home/liucaiyu/bead_count/docs/test-cases/ui/web-missing-pattern-image-backup.zip",
+    "malformedPatternImageMapBackupUri": "file:///data00/home/liucaiyu/bead_count/docs/test-cases/ui/web-malformed-pattern-image-map-backup.zip",
     "dirtyBackupUri": "file:///data00/home/liucaiyu/bead_count/docs/test-cases/ui/web-dirty-backup.zip",
     "invalidBackupUri": "file:///data00/home/liucaiyu/bead_count/docs/test-cases/ui/web-invalid-backup.zip",
     "corruptManifestBackupUri": "file:///data00/home/liucaiyu/bead_count/docs/test-cases/ui/web-corrupt-manifest-backup.zip",
@@ -92,6 +97,7 @@
     "parsed backup manifest includes account data, inventory, patterns, and pattern image mapping",
     "parseBackupZipFromReader reads a percent-encoded native-style file:// backup path with spaces and non-ASCII characters",
     "parseBackupZipFromReader preserves a missing pattern-image manifest mapping for app-level partial restore handling",
+    "parseBackupZipFromReader preserves a malformed pattern-image manifest mapping for app-level partial restore handling",
     "parseBackupZipFromReader reads a raw dirty backup file:// fixture",
     "sanitizeImportedData cleans dirty backup inventory and pattern rows after parsing",
     "parseBackupZipFromReader rejects invalid non-ZIP file:// backup with a friendly error",
@@ -163,6 +169,13 @@
       "patternCount": 1,
       "patternImagePath": "patterns/missing-pattern-image.jpg",
       "storedPatternImagePresent": false
+    },
+    "malformedPatternImageMapBackup": {
+      "schema": "bead-count-backup",
+      "version": 1,
+      "inventoryCount": 1,
+      "patternCount": 1,
+      "mappingType": "object"
     },
     "dirtyBackup": {
       "schema": "bead-count-backup",

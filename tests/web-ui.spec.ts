@@ -44,6 +44,7 @@ const WEB_MISSING_AMOUNT_EXCEL_PATH = path.join(UI_ARTIFACT_DIR, "web-missing-am
 const WEB_IMPORT_BACKUP_PATH = path.join(UI_ARTIFACT_DIR, "web-import-backup.zip");
 const WEB_DIRTY_BACKUP_PATH = path.join(UI_ARTIFACT_DIR, "web-dirty-backup.zip");
 const WEB_MISSING_PATTERN_IMAGE_BACKUP_PATH = path.join(UI_ARTIFACT_DIR, "web-missing-pattern-image-backup.zip");
+const WEB_MALFORMED_PATTERN_IMAGE_MAP_BACKUP_PATH = path.join(UI_ARTIFACT_DIR, "web-malformed-pattern-image-map-backup.zip");
 const WEB_EMPTY_EXCEL_PATH = path.join(UI_ARTIFACT_DIR, "web-empty-deltas.xlsx");
 const WEB_INVALID_BACKUP_PATH = path.join(UI_ARTIFACT_DIR, "web-invalid-backup.zip");
 const WEB_CORRUPT_MANIFEST_BACKUP_PATH = path.join(UI_ARTIFACT_DIR, "web-corrupt-manifest-backup.zip");
@@ -1058,6 +1059,49 @@ test.beforeAll(async () => {
   );
   const missingPatternImageBackupBase64 = await missingPatternImageBackupZip.generateAsync({ type: "base64" });
   writeFileSync(WEB_MISSING_PATTERN_IMAGE_BACKUP_PATH, Buffer.from(missingPatternImageBackupBase64, "base64"));
+  const malformedPatternImageMapBackupZip = new JSZip();
+  malformedPatternImageMapBackupZip.file(
+    "bead-count-backup.json",
+    JSON.stringify({
+      schema: "bead-count-backup",
+      version: 1,
+      exportedAt: STABLE_BACKUP_FIXTURE_EXPORTED_AT,
+      account: { id: "acct_malformed_image_map", name: "脏图片映射备份", createdAt: "2026-07-27T00:00:00.000Z" },
+      data: {
+        inventory: [
+          { id: "B2", mard: "B2", coco: "F08", count: 4, updatedAt: "2026-07-27T00:00:00.000Z" },
+        ],
+        patterns: [
+          {
+            id: "pattern_malformed_image_map",
+            name: "脏图片映射图纸",
+            imageUri: "file:///malformed-pattern-image-map.jpg",
+            importedAt: "2026-07-27T00:00:00.000Z",
+            beads: [
+              { key: "B2::F08", mard: "B2", coco: "F08", count: 4, colorHex: "#64F343" },
+            ],
+            status: "available",
+            recognitionStatus: "success",
+            recognition: {
+              method: "grid-color-count",
+              confidence: "medium",
+              note: "脏图片映射导入测试图纸。",
+            },
+          },
+        ],
+      },
+      patternImages: {
+        pattern_malformed_image_map: { path: "patterns/malformed-pattern-image-map.jpg" },
+      },
+    }, null, 2),
+    stableBackupZipFileOptions,
+  );
+  malformedPatternImageMapBackupZip.file("patterns/malformed-pattern-image-map.jpg", readFileSync(GENERATED_GRID_PATTERN_PATH, "base64"), {
+    ...stableBackupZipFileOptions,
+    base64: true,
+  });
+  const malformedPatternImageMapBackupBase64 = await malformedPatternImageMapBackupZip.generateAsync({ type: "base64" });
+  writeFileSync(WEB_MALFORMED_PATTERN_IMAGE_MAP_BACKUP_PATH, Buffer.from(malformedPatternImageMapBackupBase64, "base64"));
   const corruptManifestZip = new JSZip();
   corruptManifestZip.file("bead-count-backup.json", "{not valid json", stableBackupZipFileOptions);
   const corruptManifestBase64 = await corruptManifestZip.generateAsync({ type: "base64" });
@@ -4320,6 +4364,23 @@ test("full backup import merges inventory and patterns into the active web accou
   await expect(page.getByText("M C5 / C H07")).toHaveCount(0);
   await page.getByLabel("关闭图纸明细").click();
 
+  await page.getByText("数据", { exact: true }).click();
+  const malformedPatternImageMapChooserPromise = page.waitForEvent("filechooser");
+  await backupImportButton.click();
+  await (await malformedPatternImageMapChooserPromise).setFiles(WEB_MALFORMED_PATTERN_IMAGE_MAP_BACKUP_PATH);
+  await expect(operationNotice(page)).toContainText("数据已导入");
+  await expect(operationNotice(page)).toContainText("导入 1 色、4 个拼豆、1 张图纸、4 个图纸用量。");
+  await expect(operationNotice(page)).toContainText("已合并到 备用账号，当前账号共 4 色、42 个拼豆、4 张图纸、19 个图纸用量。");
+  await expect(operationNotice(page)).toContainText("1 张图纸图片未恢复，可重新导入图片。");
+  await page.getByText("图纸", { exact: true }).click();
+  await expect(page.getByText("脏图片映射图纸")).toBeVisible();
+  await expect(patternActionButton(page, "脏图片映射图纸", "放大")).toHaveAttribute("aria-disabled", "true");
+  await expect(patternActionButton(page, "脏图片映射图纸", "放大")).toContainText("无图片");
+  await patternActionButton(page, "脏图片映射图纸", "明细").click();
+  await expect(page.getByText("脏图片映射导入测试图纸。")).toBeVisible();
+  await expect(page.getByText("M B2 / C F08")).toBeVisible();
+  await page.getByLabel("关闭图纸明细").click();
+
   await page.getByText("账号", { exact: true }).click();
   await page.getByText("主账号", { exact: true }).click();
   await expect(page.getByText("主账号 · 3 色 · 195 个")).toBeVisible();
@@ -4375,6 +4436,7 @@ test("full backup import merges inventory and patterns into the active web accou
         "backup import with missing pattern image keeps a persistent card explanation while usage stays available",
         "dirty backup import sanitizes fractional, negative, and unknown inventory rows",
         "dirty backup import filters invalid pattern beads and empty patterns",
+        "backup import treats malformed pattern image mappings as missing images",
         "source account remains isolated after importing into the backup account",
         "account switch resets pattern filter to all",
         "visible completion notice after backup import",
@@ -4390,6 +4452,7 @@ test("full backup import merges inventory and patterns into the active web accou
       backupFixture: path.relative(process.cwd(), WEB_IMPORT_BACKUP_PATH),
       dirtyBackupFixture: path.relative(process.cwd(), WEB_DIRTY_BACKUP_PATH),
       missingPatternImageBackupFixture: path.relative(process.cwd(), WEB_MISSING_PATTERN_IMAGE_BACKUP_PATH),
+      malformedPatternImageMapBackupFixture: path.relative(process.cwd(), WEB_MALFORMED_PATTERN_IMAGE_MAP_BACKUP_PATH),
       invalidBackupFixture: path.relative(process.cwd(), WEB_INVALID_BACKUP_PATH),
       corruptManifestBackupFixture: path.relative(process.cwd(), WEB_CORRUPT_MANIFEST_BACKUP_PATH),
       missingManifestBackupFixture: path.relative(process.cwd(), WEB_MISSING_MANIFEST_BACKUP_PATH),

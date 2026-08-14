@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-14T16:54:04.051Z",
+  "generatedAt": "2026-08-14T17:55:10.378Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "a6c402e841a0ca37502a34fefa235cd920972d8bd0dc57a6d42bce5729ad38bb"
+      "sha256": "c4bb14943450b44883fab9e49de7eea73d8880753096c31ee10cf8e2df6752c3"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "797c7367c74da2595ccee2d2caad77c5e44b3f4611fcd37f6f85dde24a9e4a9d"
+      "sha256": "eb2893ef1b1203dc73c18a0e4fd30bd60cee1609e35b72d8a1c0b263242976b6"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "6366de8c8d9b2b91782b23610d1b8615f5d9b399f59d75ca8e4626037c7d0fbd"
+      "sha256": "13243452a46de3ad480870f43e6dfc261df0ecb31eb2b8c9d3dbfaf98874cc5d"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -39,7 +39,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 33891,
+      "bytes": 33053,
       "width": 1280,
       "height": 900
     },
@@ -47,7 +47,7 @@
       "file": "docs/test-cases/ui/desktop-accounts.png",
       "project": "desktop",
       "view": "accounts",
-      "bytes": 36300,
+      "bytes": 35152,
       "width": 1280,
       "height": 900
     },
@@ -79,7 +79,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 33167,
+      "bytes": 33815,
       "width": 1280,
       "height": 900
     },
@@ -119,7 +119,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 70346,
+      "bytes": 67281,
       "width": 1081,
       "height": 1999
     },
@@ -127,7 +127,7 @@
       "file": "docs/test-cases/ui/mobile-accounts.png",
       "project": "mobile",
       "view": "accounts",
-      "bytes": 84955,
+      "bytes": 81666,
       "width": 1081,
       "height": 1999
     },
@@ -301,7 +301,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import-report.json",
       "project": "desktop",
       "kind": "backup-import-report",
-      "checkedCount": 32,
+      "checkedCount": 33,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -451,7 +451,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import-report.json",
       "project": "mobile",
       "kind": "backup-import-report",
-      "checkedCount": 32,
+      "checkedCount": 33,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -522,6 +522,10 @@
     {
       "file": "docs/test-cases/ui/web-missing-pattern-image-backup.zip",
       "bytes": 1298
+    },
+    {
+      "file": "docs/test-cases/ui/web-malformed-pattern-image-map-backup.zip",
+      "bytes": 49097
     },
     {
       "file": "docs/test-cases/ui/web-invalid-backup.zip",
@@ -1494,7 +1498,7 @@
         "id": "backup-restore",
         "operation": "backup import sanitizes rows and restores pattern images sequentially with UI yields",
         "sourceFile": "App.tsx",
-        "sourceCheckCount": 16
+        "sourceCheckCount": 18
       },
       {
         "id": "backup-sanitize",
@@ -2198,6 +2202,7 @@
           "backup import with missing pattern image keeps a persistent card explanation while usage stays available",
           "dirty backup import sanitizes fractional, negative, and unknown inventory rows",
           "dirty backup import filters invalid pattern beads and empty patterns",
+          "backup import treats malformed pattern image mappings as missing images",
           "source account remains isolated after importing into the backup account"
         ],
         "screenshotCount": 4,
@@ -2239,6 +2244,7 @@
     "web Excel missing-amount fixture exists and is non-empty",
     "web backup import ZIP fixture exists and is non-empty",
     "web missing-pattern-image backup fixture exists and is non-empty",
+    "web malformed-pattern-image-map backup fixture exists and is non-empty",
     "web corrupt manifest backup fixture exists and is non-empty",
     "web missing manifest backup fixture exists and is non-empty",
     "web incompatible backup fixture exists and is non-empty",

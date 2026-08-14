@@ -711,6 +711,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "backup import with missing pattern image keeps a persistent card explanation while usage stays available",
     "dirty backup import sanitizes fractional, negative, and unknown inventory rows",
     "dirty backup import filters invalid pattern beads and empty patterns",
+    "backup import treats malformed pattern image mappings as missing images",
     "source account remains isolated after importing into the backup account",
     "account switch resets pattern filter to all",
     "visible completion notice after backup import",
@@ -2793,6 +2794,8 @@ const fileTaskResponsivenessCoverage = [
       "await updateBackupImportRestoreProgress(0);",
       "for (const pattern of imported.patterns)",
       "const restoredPatternId = createEntityId('pattern');",
+      "const rawZipPath = manifest.patternImages?.[pattern.id];",
+      "const zipPath = typeof rawZipPath === 'string' && rawZipPath.trim().length > 0 ? rawZipPath : '';",
       "await waitForUiPaint();",
       "await waitForBackupImageRestoreYield();",
       "const base64 = await zip.file(zipPath)?.async('base64');",
@@ -3751,6 +3754,7 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
       "backup import with missing pattern image keeps a persistent card explanation while usage stays available",
       "dirty backup import sanitizes fractional, negative, and unknown inventory rows",
       "dirty backup import filters invalid pattern beads and empty patterns",
+      "backup import treats malformed pattern image mappings as missing images",
       "source account remains isolated after importing into the backup account",
     ],
   },
@@ -4019,6 +4023,7 @@ const summary = {
     "web Excel missing-amount fixture exists and is non-empty",
     "web backup import ZIP fixture exists and is non-empty",
     "web missing-pattern-image backup fixture exists and is non-empty",
+    "web malformed-pattern-image-map backup fixture exists and is non-empty",
     "web corrupt manifest backup fixture exists and is non-empty",
     "web missing manifest backup fixture exists and is non-empty",
     "web incompatible backup fixture exists and is non-empty",
@@ -4053,6 +4058,7 @@ for (const project of projects) {
 const backupFixturePath = path.join(UI_DIR, "web-import-backup.zip");
 const dirtyBackupFixturePath = path.join(UI_DIR, "web-dirty-backup.zip");
 const missingPatternImageBackupFixturePath = path.join(UI_DIR, "web-missing-pattern-image-backup.zip");
+const malformedPatternImageMapBackupFixturePath = path.join(UI_DIR, "web-malformed-pattern-image-map-backup.zip");
 const excelFixturePath = path.join(UI_DIR, "web-import-deltas.xlsx");
 const missingAmountExcelFixturePath = path.join(UI_DIR, "web-missing-amount-deltas.xlsx");
 const emptyExcelFixturePath = path.join(UI_DIR, "web-empty-deltas.xlsx");
@@ -4102,6 +4108,16 @@ assert(missingPatternImageBackupFixture.length > 1024, "web missing-pattern-imag
 summary.fixtures.push({
   file: path.relative(process.cwd(), missingPatternImageBackupFixturePath),
   bytes: missingPatternImageBackupFixture.length,
+});
+
+const malformedPatternImageMapBackupFixture = readFileSync(malformedPatternImageMapBackupFixturePath);
+assert(
+  malformedPatternImageMapBackupFixture.length > 1024,
+  "web malformed-pattern-image-map backup fixture is unexpectedly small",
+);
+summary.fixtures.push({
+  file: path.relative(process.cwd(), malformedPatternImageMapBackupFixturePath),
+  bytes: malformedPatternImageMapBackupFixture.length,
 });
 
 const invalidBackupFixture = readFileSync(invalidBackupFixturePath);

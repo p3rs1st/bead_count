@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-14T17:00:30.303Z",
+  "generatedAt": "2026-08-14T18:20:21.217Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "6a30f44903ec50872b0298662a7d76493cd72ff118721b37b180ff2f1bf9416b"
+      "sha256": "9d7908ffdce57dbf23eb330235486c7e2b543266ffdeb27497e4fb2863e230ab"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -19,11 +19,11 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
-      "sha256": "370393ab68cd9956a7e8635abc2009e1a9d3b9076e7796b2605644fb5a3de7bb"
+      "sha256": "9650885280f92ae4a3086403a6d731e8da18ee51960cbf0ded90cd257d237f2d"
     },
     {
       "file": "docs/test-cases/manual-native-results.template.json",
-      "sha256": "b126c81edd8603bf6bf904880d9fe2cfb0b240af1063e5d04142ef4d65bde6f2"
+      "sha256": "3fe64857e8ec36dbb5d5494bed9cc00023a3243e9605e0c28b0daf79d552d0c6"
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
@@ -32,7 +32,7 @@
   ],
   "appSourceFingerprint": {
     "algorithm": "sha256",
-    "value": "450495d605f9bbfe1e8736054d15efd4ccee184a46d4c3cbde1617960bd125df",
+    "value": "1dbb845ccf71ce04506395dac23ad03cc46963d965ac680bf4a2346a89bcbb23",
     "files": [
       "App.tsx",
       "app.json",
@@ -64,7 +64,7 @@
       "native-zoom-gesture",
       "human-visual-review"
     ],
-    "fixtureCount": 15,
+    "fixtureCount": 16,
     "fixtureIds": [
       "generated-grid-pattern",
       "pixelbeads-cute-cat-webp",
@@ -75,6 +75,7 @@
       "web-import-backup",
       "web-incomplete-backup",
       "web-missing-pattern-image-backup",
+      "web-malformed-pattern-image-map-backup",
       "web-dirty-backup",
       "web-invalid-backup",
       "web-corrupt-manifest-backup",
@@ -111,6 +112,9 @@
         "native-backup-import"
       ],
       "web-missing-pattern-image-backup": [
+        "native-backup-import"
+      ],
+      "web-malformed-pattern-image-map-backup": [
         "native-backup-import"
       ],
       "web-dirty-backup": [
@@ -186,13 +190,14 @@
         "E2: Screenshot and UI hierarchy before import showing target account",
         "E3: Screenshot and UI hierarchy after import showing inventory or pattern merge",
         "E4: Screenshot and UI hierarchy of missing-pattern-image warning and retained pattern detail",
-        "E5: Screenshot and UI hierarchy showing dirty backup sanitization results",
-        "E6: Screenshot and UI hierarchy showing invalid non-ZIP backup failure result",
-        "E7: Screenshot and UI hierarchy showing corrupt-manifest backup failure result",
-        "E8: Screenshot and UI hierarchy showing missing-manifest backup failure result",
-        "E9: Screenshot and UI hierarchy showing incompatible-version backup failure result",
-        "E10: Screenshot and UI hierarchy of incomplete-backup failure notice",
-        "E11: Tester notes on picker and responsiveness"
+        "E5: Screenshot and UI hierarchy of malformed-pattern-image-map warning and retained pattern detail",
+        "E6: Screenshot and UI hierarchy showing dirty backup sanitization results",
+        "E7: Screenshot and UI hierarchy showing invalid non-ZIP backup failure result",
+        "E8: Screenshot and UI hierarchy showing corrupt-manifest backup failure result",
+        "E9: Screenshot and UI hierarchy showing missing-manifest backup failure result",
+        "E10: Screenshot and UI hierarchy showing incompatible-version backup failure result",
+        "E11: Screenshot and UI hierarchy of incomplete-backup failure notice",
+        "E12: Tester notes on picker and responsiveness"
       ],
       "native-export-share-sheets": [
         "E1: Device or simulator platform and OS version",
@@ -262,12 +267,14 @@
         "S4: Inspect inventory and imported pattern detail after merge.",
         "S5: Import the missing-pattern-image backup ZIP fixture through the document picker.",
         "S6: Confirm the app keeps the inventory and pattern records while warning that one pattern image was not restored.",
-        "S7: Import the dirty backup ZIP fixture through the document picker.",
-        "S8: Confirm fractional, negative, and unknown inventory rows are sanitized and invalid or empty pattern rows are filtered.",
-        "S9: Import the invalid non-ZIP, corrupt-manifest, missing-manifest, and incompatible-version backup fixtures through the document picker.",
-        "S10: Confirm each invalid backup shows the expected friendly failure notice and keeps the account data unchanged.",
-        "S11: Import the incomplete backup ZIP fixture through the document picker.",
-        "S12: Confirm the app shows the incomplete-backup failure notice and keeps the account data unchanged."
+        "S7: Import the malformed-pattern-image-map backup ZIP fixture through the document picker.",
+        "S8: Confirm the app treats the malformed pattern image mapping as a missing image while keeping pattern detail available.",
+        "S9: Import the dirty backup ZIP fixture through the document picker.",
+        "S10: Confirm fractional, negative, and unknown inventory rows are sanitized and invalid or empty pattern rows are filtered.",
+        "S11: Import the invalid non-ZIP, corrupt-manifest, missing-manifest, and incompatible-version backup fixtures through the document picker.",
+        "S12: Confirm each invalid backup shows the expected friendly failure notice and keeps the account data unchanged.",
+        "S13: Import the incomplete backup ZIP fixture through the document picker.",
+        "S14: Confirm the app shows the incomplete-backup failure notice and keeps the account data unchanged."
       ],
       "native-export-share-sheets": [
         "S1: Run the Expo app on a native simulator or real device with at least one recognized pattern.",
@@ -322,13 +329,14 @@
         "R3: Inventory and patterns from the ZIP merge into the active account.",
         "R4: Other accounts remain isolated.",
         "R5: The missing-pattern-image backup imports inventory and pattern data, disables the missing image zoom entry, and shows a visible one-image-not-restored warning.",
-        "R6: The dirty backup imports only valid positive inventory rows and only retains non-empty valid pattern beads.",
-        "R7: The invalid non-ZIP backup fails with the unreadable-backup friendly error and leaves account data unchanged.",
-        "R8: The corrupt-manifest backup fails with the manifest-parse friendly error and leaves account data unchanged.",
-        "R9: The missing-manifest backup fails with the missing-manifest friendly error and leaves account data unchanged.",
-        "R10: The incompatible-version backup fails with the incompatible-format friendly error and leaves account data unchanged.",
-        "R11: The incomplete backup fails with a visible friendly error.",
-        "R12: The failed incomplete backup import does not change inventory, patterns, or the active account."
+        "R6: The malformed-pattern-image-map backup imports inventory and pattern data, treats the malformed image mapping as missing, disables the missing image zoom entry, and shows a visible one-image-not-restored warning.",
+        "R7: The dirty backup imports only valid positive inventory rows and only retains non-empty valid pattern beads.",
+        "R8: The invalid non-ZIP backup fails with the unreadable-backup friendly error and leaves account data unchanged.",
+        "R9: The corrupt-manifest backup fails with the manifest-parse friendly error and leaves account data unchanged.",
+        "R10: The missing-manifest backup fails with the missing-manifest friendly error and leaves account data unchanged.",
+        "R11: The incompatible-version backup fails with the incompatible-format friendly error and leaves account data unchanged.",
+        "R12: The incomplete backup fails with a visible friendly error.",
+        "R13: The failed incomplete backup import does not change inventory, patterns, or the active account."
       ],
       "native-export-share-sheets": [
         "R1: Each export opens a native share sheet when sharing is available.",
@@ -380,15 +388,16 @@
         "Q3: Describe the imported inventory or pattern merge result.",
         "Q4: State whether other accounts remained isolated.",
         "Q5: Record the missing-pattern-image backup warning and confirm the pattern detail remains available.",
-        "Q6: State whether the missing image zoom entry is disabled.",
-        "Q7: Record the dirty backup sanitization result, including filtered fractional, negative, unknown, invalid, or empty rows.",
-        "Q8: Confirm the valid dirty backup pattern remains available after sanitization.",
-        "Q9: Record the invalid non-ZIP backup unreadable-file failure notice and unchanged account data.",
-        "Q10: Record the corrupt-manifest backup parse failure notice and unchanged account data.",
-        "Q11: Record the missing-manifest backup failure notice and unchanged account data.",
-        "Q12: Record the incompatible-version backup failure notice and unchanged account data.",
-        "Q13: Record the incomplete backup failure notice.",
-        "Q14: State whether inventory, patterns, and active account stayed unchanged after the incomplete backup failure."
+        "Q6: Record the malformed-pattern-image-map backup warning and confirm the pattern detail remains available.",
+        "Q7: State whether the missing image zoom entry is disabled.",
+        "Q8: Record the dirty backup sanitization result, including filtered fractional, negative, unknown, invalid, or empty rows.",
+        "Q9: Confirm the valid dirty backup pattern remains available after sanitization.",
+        "Q10: Record the invalid non-ZIP backup unreadable-file failure notice and unchanged account data.",
+        "Q11: Record the corrupt-manifest backup parse failure notice and unchanged account data.",
+        "Q12: Record the missing-manifest backup failure notice and unchanged account data.",
+        "Q13: Record the incompatible-version backup failure notice and unchanged account data.",
+        "Q14: Record the incomplete backup failure notice.",
+        "Q15: State whether inventory, patterns, and active account stayed unchanged after the incomplete backup failure."
       ],
       "native-export-share-sheets": [
         "Q1: List inventory export, backup export, and pattern export outcomes.",

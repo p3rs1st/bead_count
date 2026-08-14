@@ -103,7 +103,7 @@ This collector records adb, device, package, foreground, screenshot, UI hierarch
 npm run test:native-fixture-staging
 ```
 
-When a target is online, this pushes `generated-grid-pattern.jpg`, `pixelbeads-cute-cat.webp`, `pixelbeads-spongebob.webp`, `web-import-deltas.xlsx`, `web-missing-amount-deltas.xlsx`, `web-empty-deltas.xlsx`, `web-import-backup.zip`, `web-incomplete-backup.zip`, `web-missing-pattern-image-backup.zip`, `web-dirty-backup.zip`, `web-invalid-backup.zip`, `web-corrupt-manifest-backup.zip`, `web-missing-manifest-backup.zip`, and `web-incompatible-backup.zip` to `/sdcard/Download/bead-count-test-fixtures/`. It only prepares files for picker selection and does not execute the manual cases.
+When a target is online, this pushes `generated-grid-pattern.jpg`, `pixelbeads-cute-cat.webp`, `pixelbeads-spongebob.webp`, `web-import-deltas.xlsx`, `web-missing-amount-deltas.xlsx`, `web-empty-deltas.xlsx`, `web-import-backup.zip`, `web-incomplete-backup.zip`, `web-missing-pattern-image-backup.zip`, `web-malformed-pattern-image-map-backup.zip`, `web-dirty-backup.zip`, `web-invalid-backup.zip`, `web-corrupt-manifest-backup.zip`, `web-missing-manifest-backup.zip`, and `web-incompatible-backup.zip` to `/sdcard/Download/bead-count-test-fixtures/`. It only prepares files for picker selection and does not execute the manual cases.
 
 7. Regenerate the pending result-entry draft:
 
@@ -344,6 +344,7 @@ For each case, follow the `steps` and `expectedResults` in `manual-native-plan.j
 - Switch to or create an account that does not already contain the backup data.
 - Import `docs/test-cases/ui/web-import-backup.zip` through the native document picker.
 - Import `docs/test-cases/ui/web-missing-pattern-image-backup.zip` through the native document picker.
+- Import `docs/test-cases/ui/web-malformed-pattern-image-map-backup.zip` through the native document picker.
 - Import `docs/test-cases/ui/web-dirty-backup.zip` through the native document picker.
 - Import `docs/test-cases/ui/web-invalid-backup.zip`, `docs/test-cases/ui/web-corrupt-manifest-backup.zip`, `docs/test-cases/ui/web-missing-manifest-backup.zip`, and `docs/test-cases/ui/web-incompatible-backup.zip` through the native document picker.
 - Import `docs/test-cases/ui/web-incomplete-backup.zip` through the native document picker.
@@ -351,6 +352,7 @@ For each case, follow the `steps` and `expectedResults` in `manual-native-plan.j
 - Keep the screenshot, matching screenshot status, UI hierarchy XML, and matching UI hierarchy status for each backup state: before, after, missing-image-warning, dirty-sanitized, invalid-nonzip, corrupt-manifest, missing-manifest, incompatible-version, and incomplete-failure.
 - Capture the target account before import and inventory or pattern detail after merge.
 - Capture the missing-pattern-image warning, confirm the pattern detail remains available, and confirm the missing image zoom entry is disabled.
+- Capture the malformed-pattern-image-map warning, confirm the pattern detail remains available, and confirm the missing image zoom entry is disabled.
 - Capture the dirty backup sanitization result, confirm invalid fractional, negative, unknown, and empty rows are filtered, and confirm the valid dirty backup pattern remains available.
 - Capture invalid, corrupt-manifest, missing-manifest, and incompatible-version backup failure notices, and confirm each one leaves inventory, patterns, and active account unchanged.
 - Capture the incomplete-backup failure notice and confirm inventory, patterns, and active account stay unchanged.
