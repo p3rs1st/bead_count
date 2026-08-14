@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-14T06:24:11.834Z",
+  "generatedAt": "2026-08-14T06:56:48.315Z",
   "sourceSnapshots": [
     {
       "file": "scripts/prepare-native-app-launch.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
-      "sha256": "1a5a602f319d2084ca8d919aadba2c3f0076ba45363ac0c2727f6805b7ab63aa"
+      "sha256": "ab9747bb5b84a443195ede93587d0f54e16fb37db6a83c18bc7a3f2ae3f59606"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "478fc4e035e980556b9039d1ebc353e317fcf87586df8266da6bf40b611e2597"
+      "sha256": "978561b00233b1fab592e3afa6219e251649efbc41a336bc3e9235a54e86f1ae"
     }
   ],
   "passed": true,
@@ -55,7 +55,7 @@
     },
     "currentAppSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "a916e33e780c6ee3f3580ad18d0e83160c6591b7f175bb89632dac4d3693adb5",
+      "value": "f4a81004389999579f817d2bb61bbb7a526779a1ba9294d4be79483e5ce5c265",
       "files": [
         "App.tsx",
         "app.json",
@@ -95,6 +95,6 @@
   "assessment": {
     "launchReady": false,
     "result": "apk_stale_for_native_app_launch",
-    "reason": "APK at /tmp/bead_count_prebuild_1786338261/android/app/build/outputs/apk/release/app-release.apk was built from app source fingerprint 17f88c9bc2dfa72d246b524c38f7f6ef47378d50514063dc273493651ed0d1bb, but the current workspace fingerprint is a916e33e780c6ee3f3580ad18d0e83160c6591b7f175bb89632dac4d3693adb5. Rebuild the native APK from current sources before adb install or provide a separately verified APK_PATH."
+    "reason": "APK at /tmp/bead_count_prebuild_1786338261/android/app/build/outputs/apk/release/app-release.apk was built from app source fingerprint 17f88c9bc2dfa72d246b524c38f7f6ef47378d50514063dc273493651ed0d1bb, but the current workspace fingerprint is f4a81004389999579f817d2bb61bbb7a526779a1ba9294d4be79483e5ce5c265. Rebuild the native APK from current sources before adb install or provide a separately verified APK_PATH."
   }
 }

@@ -116,6 +116,40 @@ const backupExportPatternProgressLabelPrefix = '打包图纸 ';
 const backupImportProgressBusyLabels = new Set(['解析备份', '整理备份', '还原图纸', '保存数据']);
 const backupImportRestoreProgressLabel = (restoredCount: number, totalCount: number) => `还原图纸 ${restoredCount}/${totalCount}`;
 const appendCompletionFeedbackHint = (text: string) => `${text}完成或失败都会提示。`;
+const inventoryMutationBusyLabels = new Set(['保存库存', '解析批量输入', '应用批量库存', '选择 Excel', '解析 Excel']);
+const batchDraftBusyLabels = new Set(['生成色卡', '整理色卡', '生成查询补货', '整理查询补货', '生成查询缺口', '整理查询缺口', '生成补库存', '整理补货']);
+const patternMutationBusyLabels = new Set(['选择图纸', '准备图纸', '识别图纸', '保存识别结果', '保存图纸', '准备扣减', '计算扣减', '计算回退', '准备明细', '生成缺口', '整理缺口', '生成筛选缺口', '整理筛选缺口', '计算删除']);
+const accountMutationBusyLabels = new Set(['保存账号', '检查账号', '整理账号', '整理删除']);
+const backupImportBusyLabels = new Set(['选择备份', '解析备份', '整理备份', '保存数据']);
+const formatCaughtErrorMessage = (error: unknown) => error instanceof Error ? error.message : String(error);
+const formatBusyFailureRecoveryText = (label: string) => {
+  if (inventoryMutationBusyLabels.has(label)) {
+    return '已停止本次库存更新，当前页面草稿已保留；保存失败会回滚本次库存变化，库存、图纸、账号列表和当前账号保持原状，可修正后重试。';
+  }
+  if (batchDraftBusyLabels.has(label)) {
+    return '已停止生成批量输入草稿；库存数量、图纸和账号数据均未改变，原输入尽量保留，可检查后重试。';
+  }
+  if (patternMutationBusyLabels.has(label)) {
+    return '已停止本次图纸操作；保存失败会回滚本次图纸或库存变化，已保留可用图纸和页面草稿，可检查后重试。';
+  }
+  if (inventoryExportBusyLabels.has(label)) {
+    return '库存导出已停止，只生成文件的操作未完成；库存、图纸、账号数据和页面草稿均未改变，可重新导出。';
+  }
+  if (patternExportBusyLabels.has(label)) {
+    return '图纸导出已停止，只生成文件的操作未完成；库存、图纸、账号数据和页面草稿均未改变，可重新导出。';
+  }
+  if (backupExportBusyLabels.has(label) || label.startsWith(backupExportPatternProgressLabelPrefix)) {
+    return '完整备份导出已停止，只生成文件的操作未完成；库存、图纸、账号列表、当前账号和页面草稿均未改变，可重新导出。';
+  }
+  if (backupImportBusyLabels.has(label) || label.startsWith('还原图纸 ')) {
+    return '已停止本次备份导入；保存失败会回滚本次合并，当前账号库存、图纸、账号列表和页面草稿保持原状，可检查备份文件后重试。';
+  }
+  if (accountMutationBusyLabels.has(label)) {
+    return '已停止本次账号操作；保存失败会回滚本次账号变化，账号列表、当前账号、库存和图纸保持原状，已保留可继续编辑的输入或确认状态。';
+  }
+  return '已停止本次操作并清除处理中状态；未确认完成的变更不会继续应用，可检查输入后重试。';
+};
+const formatBusyFailureMessage = (label: string, error: unknown) => `${formatCaughtErrorMessage(error)}。${formatBusyFailureRecoveryText(label)}`;
 const dropdownPanelShadow =
   Platform.OS === 'web'
     ? { boxShadow: '0px 8px 14px rgba(0, 0, 0, 0.18)' }
@@ -3486,7 +3520,8 @@ function AppContent() {
       }
       return true;
     } catch (error) {
-      notify(busyRef.current || label, error instanceof Error ? error.message : String(error), 'error');
+      const currentBusyLabel = busyRef.current || label;
+      notify(currentBusyLabel, formatBusyFailureMessage(currentBusyLabel, error), 'error');
       return false;
     } finally {
       busyRef.current = '';

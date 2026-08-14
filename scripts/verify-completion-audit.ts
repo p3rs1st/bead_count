@@ -4734,7 +4734,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "busy-runner-contract",
-    sourceCheckCount: 360,
+    sourceCheckCount: 367,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 10,

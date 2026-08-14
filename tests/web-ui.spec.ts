@@ -1188,6 +1188,8 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await inventoryExportButton.click();
   await expect(operationNotice(page)).toContainText("准备库存文件");
   await expect(operationNotice(page)).toContainText("模拟库存导出下载失败");
+  await expect(operationNotice(page)).toContainText("库存导出已停止，只生成文件的操作未完成");
+  await expect(operationNotice(page)).toContainText("库存、图纸、账号数据和页面草稿均未改变，可重新导出");
   await expect(page.getByLabel("正在处理：准备库存文件")).toHaveCount(0);
   await expect(inventoryExportButton).not.toHaveAttribute("aria-disabled", "true");
   await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforeInventoryExportFailure);
@@ -1740,6 +1742,8 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByLabel("应用单色库存").click();
   await expect(operationNotice(page)).toContainText("保存库存");
   await expect(operationNotice(page)).toContainText("模拟保存失败");
+  await expect(operationNotice(page)).toContainText("已停止本次库存更新，当前页面草稿已保留");
+  await expect(operationNotice(page)).toContainText("保存失败会回滚本次库存变化，库存、图纸、账号列表和当前账号保持原状，可修正后重试");
   await expect(page.getByLabel("正在处理：保存库存")).toHaveCount(0);
   await expect(singleDeltaInput).toHaveValue("5");
   await expect(singleDeltaInput).toBeEditable();
@@ -1786,6 +1790,8 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByLabel("应用批量库存").click();
   await expect(operationNotice(page)).toContainText("应用批量库存");
   await expect(operationNotice(page)).toContainText("模拟批量保存失败");
+  await expect(operationNotice(page)).toContainText("已停止本次库存更新，当前页面草稿已保留");
+  await expect(operationNotice(page)).toContainText("保存失败会回滚本次库存变化，库存、图纸、账号列表和当前账号保持原状，可修正后重试");
   await expect(page.getByLabel("正在处理：应用批量库存")).toHaveCount(0);
   await expect(batchCodesInput(page)).toHaveValue("B2 F08\nC5 H07");
   await expect(batchDeltaInput(page)).toHaveValue("10");
@@ -2545,6 +2551,8 @@ test("single and batch inventory edits plus account creation work from UI contro
   await createAndSwitchAccountButton.click();
   await expect(operationNotice(page)).toContainText("保存账号");
   await expect(operationNotice(page)).toContainText("模拟账号创建保存失败");
+  await expect(operationNotice(page)).toContainText("已停止本次账号操作");
+  await expect(operationNotice(page)).toContainText("保存失败会回滚本次账号变化，账号列表、当前账号、库存和图纸保持原状");
   await expect(page.getByLabel("正在处理：保存账号")).toHaveCount(0);
   await expect(newAccountNameInput).toHaveValue("失败账号");
   await expect(newAccountNameInput).toBeEditable();
@@ -2615,6 +2623,8 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByLabel("默认账号 切换账号").click();
   await expect(operationNotice(page)).toContainText("保存账号");
   await expect(operationNotice(page)).toContainText("模拟账号切换保存失败");
+  await expect(operationNotice(page)).toContainText("已停止本次账号操作");
+  await expect(operationNotice(page)).toContainText("保存失败会回滚本次账号变化，账号列表、当前账号、库存和图纸保持原状");
   await expect(page.getByLabel("正在处理：保存账号")).toHaveCount(0);
   await expect(page.getByText("新账号 · 0 色 · 0 个")).toBeVisible();
   await expect(page.getByLabel("新账号 当前账号，重新选择")).toHaveAttribute("aria-selected", "true");
@@ -3522,6 +3532,8 @@ test("Excel inventory import merges deltas from the web file picker", async ({ p
   await (await failedImportChooserPromise).setFiles(WEB_IMPORT_EXCEL_PATH);
   await expect(operationNotice(page)).toContainText("保存库存");
   await expect(operationNotice(page)).toContainText("模拟 Excel 导入保存失败");
+  await expect(operationNotice(page)).toContainText("已停止本次库存更新，当前页面草稿已保留");
+  await expect(operationNotice(page)).toContainText("保存失败会回滚本次库存变化，库存、图纸、账号列表和当前账号保持原状，可修正后重试");
   await expect(operationNotice(page)).not.toContainText("已处理 3 种拼豆");
   await expect(page.getByLabel("正在处理：保存库存")).toHaveCount(0);
   await expect(page.getByText("默认账号 · 3 色 · 30 个")).toBeVisible();
@@ -4166,6 +4178,8 @@ test("full backup import merges inventory and patterns into the active web accou
   await (await failedBackupChooserPromise).setFiles(WEB_IMPORT_BACKUP_PATH);
   await expect(operationNotice(page)).toContainText("保存数据");
   await expect(operationNotice(page)).toContainText("模拟备份导入保存失败");
+  await expect(operationNotice(page)).toContainText("已停止本次备份导入");
+  await expect(operationNotice(page)).toContainText("保存失败会回滚本次合并，当前账号库存、图纸、账号列表和页面草稿保持原状");
   await expect(page.getByLabel("正在处理：保存数据")).toHaveCount(0);
   await expect(page.getByText("备用账号 · 1 色 · 7 个")).toBeVisible();
   await page.getByText("库存", { exact: true }).click();
