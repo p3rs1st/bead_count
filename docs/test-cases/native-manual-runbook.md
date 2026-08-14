@@ -1,6 +1,6 @@
 # Native Manual Verification Runbook
 
-Updated: 2026-08-10
+Updated: 2026-08-14
 
 This runbook is the execution checklist for the native/manual gaps that cannot be proved by Web automation, static native-contract checks, APK build success, or the local no-KVM emulator probes. It is only complete when every required case in `manual-native-plan.json` is executed on a real device or stable simulator, recorded in `docs/test-cases/manual-native-results.completed-candidate.json`, accepted by readiness, written to `docs/test-cases/manual-native-results.json` by the apply helper, and confirmed by `npm run test:completion-audit`.
 
