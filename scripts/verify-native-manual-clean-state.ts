@@ -89,6 +89,7 @@ const knownNativeManualTempEntries = [
 ] as const;
 const forbiddenNativeManualEvidenceEntries = [
   "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+  "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-empty-artifact-status.txt",
 ] as const;
 const assertions = [
   "the default completed native/manual result candidate is absent",

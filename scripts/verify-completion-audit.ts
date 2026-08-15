@@ -22418,6 +22418,10 @@ assert.deepEqual(
       path: "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
       exists: false,
     },
+    {
+      path: "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-empty-artifact-status.txt",
+      exists: false,
+    },
   ],
   "native manual clean-state report must verify forbidden native/manual evidence notes are absent",
 );
@@ -29496,7 +29500,7 @@ assert.deepEqual(
     passed: true,
     residualTempEntryCount: 0,
     knownTempEntriesAbsent: true,
-    forbiddenEvidenceEntryCount: 1,
+    forbiddenEvidenceEntryCount: nativeManualCleanStateReport.forbiddenEvidenceEntries.length,
     forbiddenEvidenceEntriesAbsent: true,
     liveResults: nativeManualCleanStateLiveResults,
   },
