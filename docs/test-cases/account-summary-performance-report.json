@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-15T05:27:31.436Z",
+  "generatedAt": "2026-08-15T10:22:08.048Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-account-summary-performance.ts",
-      "sha256": "ce8da6a221552d2f71c3a0d6d8f17c9f2eb11764711aaffbf7ecc6936c9fcce3"
+      "sha256": "35b88c23d59777b741dfe22fd552c3f6af20dd9dfbff08abeac6ab93942c8f3c"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-pattern-summary-performance.ts",
-      "sha256": "34051e8d0887641b5d62091613848cfe775cd4cc9619d039a488e94dfa8e5349"
+      "sha256": "d1791fb04e00e6fffdf989a6c15e39b68dc4904cd4577a28d61d4c8a35b53af9"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -96,6 +96,9 @@
     "staticSourceContractOnly": true,
     "executesNativeRuntime": false,
     "executesNativeManualCases": false,
+    "collectsNativeEvidence": false,
+    "createsOrAppliesCompletedCandidate": false,
+    "editsLiveManualResults": false,
     "measuresNativeFrameTiming": false,
     "observesRealDeviceResponsiveness": false,
     "replacesRealDeviceResponsiveness": false,

@@ -646,6 +646,9 @@ type ResponsivenessProxyCompletionBoundary = {
   staticSourceContractOnly: boolean;
   executesNativeRuntime: boolean;
   executesNativeManualCases: boolean;
+  collectsNativeEvidence: boolean;
+  createsOrAppliesCompletedCandidate: boolean;
+  editsLiveManualResults: boolean;
   measuresNativeFrameTiming: boolean;
   observesRealDeviceResponsiveness: boolean;
   replacesRealDeviceResponsiveness: boolean;
@@ -735,6 +738,9 @@ const expectedResponsivenessProxyCompletionBoundary: ResponsivenessProxyCompleti
   staticSourceContractOnly: true,
   executesNativeRuntime: false,
   executesNativeManualCases: false,
+  collectsNativeEvidence: false,
+  createsOrAppliesCompletedCandidate: false,
+  editsLiveManualResults: false,
   measuresNativeFrameTiming: false,
   observesRealDeviceResponsiveness: false,
   replacesRealDeviceResponsiveness: false,
@@ -916,6 +922,13 @@ function assertResponsivenessProxyCompletionBoundary(reportName: string, boundar
   assert.equal(boundary.staticSourceContractOnly, true, `${reportName} must identify static source-contract scope`);
   assert.equal(boundary.executesNativeRuntime, false, `${reportName} must not execute native runtime flows`);
   assert.equal(boundary.executesNativeManualCases, false, `${reportName} must not execute native/manual cases`);
+  assert.equal(boundary.collectsNativeEvidence, false, `${reportName} must not collect native evidence`);
+  assert.equal(
+    boundary.createsOrAppliesCompletedCandidate,
+    false,
+    `${reportName} must not create or apply completed candidates`,
+  );
+  assert.equal(boundary.editsLiveManualResults, false, `${reportName} must not edit live manual results`);
   assert.equal(boundary.measuresNativeFrameTiming, false, `${reportName} must not measure native frame timing`);
   assert.equal(boundary.observesRealDeviceResponsiveness, false, `${reportName} must not observe real-device responsiveness`);
   assert.equal(boundary.replacesRealDeviceResponsiveness, false, `${reportName} must not replace real-device responsiveness evidence`);

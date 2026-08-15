@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-15T10:09:03.485Z",
+  "generatedAt": "2026-08-15T10:22:00.486Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-inventory-summary-performance.ts",
-      "sha256": "4ad2ab3b4f6ab8d5dfe053e387086b2eb6bebc0806fc4516afa1c32acc0d31d7"
+      "sha256": "db6c2d793841cdc6d2a8719e3468f864cfe575f27c3c7a9f8772e8eeb8f9928e"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -113,6 +113,9 @@
     "staticSourceContractOnly": true,
     "executesNativeRuntime": false,
     "executesNativeManualCases": false,
+    "collectsNativeEvidence": false,
+    "createsOrAppliesCompletedCandidate": false,
+    "editsLiveManualResults": false,
     "measuresNativeFrameTiming": false,
     "observesRealDeviceResponsiveness": false,
     "replacesRealDeviceResponsiveness": false,

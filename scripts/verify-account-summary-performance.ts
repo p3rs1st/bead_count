@@ -349,6 +349,9 @@ const completionBoundary = {
   staticSourceContractOnly: true,
   executesNativeRuntime: false,
   executesNativeManualCases: false,
+  collectsNativeEvidence: false,
+  createsOrAppliesCompletedCandidate: false,
+  editsLiveManualResults: false,
   measuresNativeFrameTiming: false,
   observesRealDeviceResponsiveness: false,
   replacesRealDeviceResponsiveness: false,
@@ -358,6 +361,15 @@ const completionBoundary = {
 };
 assert.equal(completionBoundary.isCompletionEvidence, false, "account summary performance report must not be completion evidence");
 assert.equal(completionBoundary.staticSourceContractOnly, true, "account summary performance report must identify static source scope");
+assert.equal(completionBoundary.executesNativeRuntime, false, "account summary performance report must not execute native runtime flows");
+assert.equal(completionBoundary.executesNativeManualCases, false, "account summary performance report must not execute native/manual cases");
+assert.equal(completionBoundary.collectsNativeEvidence, false, "account summary performance report must not collect native evidence");
+assert.equal(
+  completionBoundary.createsOrAppliesCompletedCandidate,
+  false,
+  "account summary performance report must not create or apply completed candidates",
+);
+assert.equal(completionBoundary.editsLiveManualResults, false, "account summary performance report must not edit live manual results");
 assert.equal(completionBoundary.measuresNativeFrameTiming, false, "account summary performance report must not measure native frame timing");
 assert.equal(
   completionBoundary.observesRealDeviceResponsiveness,

@@ -149,6 +149,9 @@ const completionBoundary = {
   staticSourceContractOnly: true,
   executesNativeRuntime: false,
   executesNativeManualCases: false,
+  collectsNativeEvidence: false,
+  createsOrAppliesCompletedCandidate: false,
+  editsLiveManualResults: false,
   measuresNativeFrameTiming: false,
   observesRealDeviceResponsiveness: false,
   replacesRealDeviceResponsiveness: false,
@@ -158,6 +161,15 @@ const completionBoundary = {
 };
 assert.equal(completionBoundary.isCompletionEvidence, false, "recognition responsiveness report must not be completion evidence");
 assert.equal(completionBoundary.staticSourceContractOnly, true, "recognition responsiveness report must identify static source scope");
+assert.equal(completionBoundary.executesNativeRuntime, false, "recognition responsiveness report must not execute native runtime flows");
+assert.equal(completionBoundary.executesNativeManualCases, false, "recognition responsiveness report must not execute native/manual cases");
+assert.equal(completionBoundary.collectsNativeEvidence, false, "recognition responsiveness report must not collect native evidence");
+assert.equal(
+  completionBoundary.createsOrAppliesCompletedCandidate,
+  false,
+  "recognition responsiveness report must not create or apply completed candidates",
+);
+assert.equal(completionBoundary.editsLiveManualResults, false, "recognition responsiveness report must not edit live manual results");
 assert.equal(completionBoundary.measuresNativeFrameTiming, false, "recognition responsiveness report must not measure native frame timing");
 assert.equal(
   completionBoundary.observesRealDeviceResponsiveness,
