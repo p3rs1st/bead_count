@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-15T18:10:26.010Z",
+  "generatedAt": "2026-08-15T18:27:58.509Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-target-handoff-consistency.ts",
-      "sha256": "34f705da636ebc697c2af7409c4d2b3a651135522fddb631506ea75147b555fd"
+      "sha256": "b97daa3f36778942823af68d8eb6ed616b7905f2d26ee0d3ecd103bc6a0b7380"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -19,11 +19,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "efcac885433121808f189c0533721d3807b48d1025faf469ab7f4efacc209328"
+      "sha256": "252242f09cd32394eeb7a3b7d2b63cb57e6fc357899be5455d6ecf73fc4e4d26"
     },
     {
       "file": "docs/test-cases/native-manual-handoff.md",
-      "sha256": "69160a9f9c113dd58ae98342ef6655b55c69d29392db3f522f05c0995752a977"
+      "sha256": "c7aa0bb7d6354d29bd833545e1c901a152a4e54610b54c23148644891b05ef77"
     },
     {
       "file": "docs/verification.md",
@@ -144,6 +144,13 @@
       "action": "Run the bounded native-target wait helper while connecting a real Android device, moving to a KVM-capable host, or providing a stable simulator session.",
       "command": "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
       "evidence": "docs/test-cases/native-target-signal-wait-report.json",
+      "executableNow": true
+    },
+    "blockedGateAction": {
+      "id": "wait-for-native-target",
+      "action": "Run the bounded native-target wait helper while connecting a real Android device, moving to a KVM-capable host, or providing a stable simulator session.",
+      "command": "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
+      "evidence": "docs/test-cases/native-target-signal-wait-report.json",
       "executableNow": false
     },
     "afterTargetSignalActions": [
@@ -200,6 +207,20 @@
       "npm run test:completion-audit"
     ],
     "detail": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+  },
+  "currentWaitAction": {
+    "id": "wait-for-native-target",
+    "action": "Run the bounded native-target wait helper while connecting a real Android device, moving to a KVM-capable host, or providing a stable simulator session.",
+    "command": "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
+    "evidence": "docs/test-cases/native-target-signal-wait-report.json",
+    "executableNow": true
+  },
+  "blockedGateAction": {
+    "id": "wait-for-native-target",
+    "action": "Run the bounded native-target wait helper while connecting a real Android device, moving to a KVM-capable host, or providing a stable simulator session.",
+    "command": "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
+    "evidence": "docs/test-cases/native-target-signal-wait-report.json",
+    "executableNow": false
   },
   "nextRecommendedCapture": {
     "caseId": "native-pattern-generated-grid",

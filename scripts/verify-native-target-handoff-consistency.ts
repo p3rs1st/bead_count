@@ -136,6 +136,7 @@ type CompletionAuditReport = {
     command: string;
     evidence: string;
     currentWaitAction: NativeTargetUnblockStep;
+    blockedGateAction: NativeTargetUnblockStep;
     afterTargetSignalActions: NativeTargetUnblockStep[];
     verificationCommandsAfterNewSignal: string[];
     detail: string;
@@ -148,6 +149,7 @@ type CompletionAuditReport = {
     acceptableNewSignals: string[];
   };
   currentWaitAction: NativeTargetUnblockStep;
+  blockedGateAction: NativeTargetUnblockStep;
   afterTargetSignalActions: NativeTargetUnblockStep[];
   verificationCommandsAfterNewSignal: string[];
   conclusion: string;
@@ -279,7 +281,27 @@ assert.equal(targetSignalReport.waitEvidenceBoundary.command, NATIVE_TARGET_WAIT
 assert.equal(targetSignalReport.waitEvidenceBoundary.evidence, NATIVE_TARGET_WAIT_EVIDENCE);
 assert.equal(targetSignalReport.waitEvidenceBoundary.completionEvidence, false);
 assert.equal(targetSignalReport.waitEvidenceBoundary.requiresPostSignalRefresh, true);
-assert.deepEqual(completionAuditReport.currentWaitAction, targetSignalReport.unblockSequence[0]);
+assert.deepEqual(completionAuditReport.blockedGateAction, targetSignalReport.unblockSequence[0]);
+assert.equal(
+  completionAuditReport.currentWaitAction.command,
+  targetSignalReport.unblockSequence[0].command,
+  "completion audit current wait helper must use the same bounded wait command as the blocked gate action",
+);
+assert.equal(
+  completionAuditReport.currentWaitAction.evidence,
+  targetSignalReport.unblockSequence[0].evidence,
+  "completion audit current wait helper must use the same wait evidence as the blocked gate action",
+);
+assert.equal(
+  completionAuditReport.currentWaitAction.executableNow,
+  true,
+  "completion audit current wait helper must stay executable while the native target gate is closed",
+);
+assert.equal(
+  completionAuditReport.blockedGateAction.executableNow,
+  false,
+  "completion audit blocked gate action must stay non-executable until a native target signal exists",
+);
 assert.equal(
   completionAuditReport.nextRequiredGate.id,
   "native-target-signal",
@@ -299,6 +321,11 @@ assert.deepEqual(
   completionAuditReport.nextRequiredGate.currentWaitAction,
   completionAuditReport.currentWaitAction,
   "completion audit next required gate must mirror the top-level current wait action",
+);
+assert.deepEqual(
+  completionAuditReport.nextRequiredGate.blockedGateAction,
+  completionAuditReport.blockedGateAction,
+  "completion audit next required gate must mirror the top-level blocked gate action",
 );
 assert.deepEqual(
   completionAuditReport.nextRequiredGate.afterTargetSignalActions,
@@ -514,6 +541,8 @@ let report = {
   handoffPostSignalFullCommands: handoffPostSignalCommands,
   connectedDeviceSequence: handoffReport.recommendedSession.recommendedConnectedDeviceSequence,
   nextRequiredGate: completionAuditReport.nextRequiredGate,
+  currentWaitAction: completionAuditReport.currentWaitAction,
+  blockedGateAction: completionAuditReport.blockedGateAction,
   nextRecommendedCapture: handoffReport.recommendedSession.nextRecommendedCapture,
   completionStatus: {
     targetSignal: targetSignalReport.completionBoundary,

@@ -1459,15 +1459,23 @@ const collectNativeTargetWaitStepMismatches = (
   }
   if (value && typeof value === "object") {
     const entries = Object.entries(value);
+    const actualStep = value as Partial<NativeTargetUnblockStep>;
+    const isWaitHelperPath = /(^|\.)currentWaitAction$/.test(valuePath);
+    const expectedExecutableNow = isWaitHelperPath ? true : expectedStep.executableNow;
     const current =
-      (value as { id?: unknown }).id === "wait-for-native-target"
-        ? JSON.stringify(value) === JSON.stringify(expectedStep)
+      actualStep.id === "wait-for-native-target"
+        ? actualStep.action === expectedStep.action &&
+          actualStep.command === expectedStep.command &&
+          actualStep.evidence === expectedStep.evidence &&
+          actualStep.executableNow === expectedExecutableNow
           ? []
           : [
               {
                 file,
                 path: valuePath || "(root)",
-                reason: "wait_for_native_target_step_mismatch",
+                reason: isWaitHelperPath
+                  ? "wait_for_native_target_helper_mismatch"
+                  : "wait_for_native_target_step_mismatch",
                 actual: value,
               },
             ]
@@ -34303,6 +34311,13 @@ const closedNativeTargetGateBoundaryAudit: ClosedNativeTargetGateBoundaryAudit =
     requiresZeroBlockerCompletionAudit: true,
   },
 };
+const currentWaitHelperAction: NativeTargetUnblockStep = {
+  id: currentWaitAction.id,
+  action: currentWaitAction.action,
+  command: closedNativeTargetGateBoundaryAudit.waitHelper.command,
+  evidence: closedNativeTargetGateBoundaryAudit.waitHelper.evidence,
+  executableNow: closedNativeTargetGateBoundaryAudit.waitHelper.executableNow,
+};
 assert.equal(
   currentNativeTargetSignalStatus.localTargetSignalAvailable,
   currentNativeTargetSignalStatus.onlineAdbDeviceCount > 0 ||
@@ -34785,10 +34800,31 @@ assert.equal(
   true,
   "current action boundary summary must expose that the bounded wait probe can run while blocked",
 );
+assert.deepEqual(
+  currentWaitHelperAction,
+  {
+    id: "wait-for-native-target",
+    action: currentWaitAction.action,
+    command: nativeTargetWaitCommand,
+    evidence: nativeTargetWaitEvidence,
+    executableNow: currentActionBoundarySummary.executionSemantics.waitProbeExecutableNow,
+  },
+  "current wait helper action must expose the executable bounded wait probe separately from the blocked completion gate",
+);
+assert.notEqual(
+  currentWaitHelperAction.executableNow,
+  currentWaitAction.executableNow,
+  "current wait helper executability must stay distinct from the blocked target-signal gate action",
+);
 assert.equal(
   currentActionBoundarySummary.executionSemantics.completionGateExecutableNow,
   false,
   "current action boundary summary must expose that the completion gate remains closed",
+);
+assert.equal(
+  currentWaitAction.executableNow,
+  currentActionBoundarySummary.executionSemantics.completionGateExecutableNow,
+  "current wait gate action must mirror completion-gate executability, not bounded wait helper executability",
 );
 assert.equal(
   currentActionBoundarySummary.executionSemantics.diagnosticProbeExecutableNowCount,
@@ -35092,6 +35128,8 @@ const finalCompletionDecisionAudit = {
     currentActionBoundarySummaryCount: currentActionBoundarySummary.allowedNowActionCount,
     currentWaitActionExecutableNow: currentWaitAction.executableNow,
     currentWaitActionDetail: currentWaitAction,
+    currentWaitHelperActionExecutableNow: currentWaitHelperAction.executableNow,
+    currentWaitHelperActionDetail: currentWaitHelperAction,
     diagnosticActionsAllowedNow: closedNativeTargetGateBoundaryAudit.diagnosticActionsAllowedNow,
     diagnosticActionCount: nativeManualTargetSignalIntakeAudit.currentDiagnosticActions.length,
     currentDiagnosticActionList: nativeManualTargetSignalIntakeAudit.currentDiagnosticActions,
@@ -35810,7 +35848,8 @@ const finalCompletionDecisionAudit = {
     id: firstBlockedExitCriterion?.id ?? "none",
     command: firstBlockedExitCriterion?.command ?? "none",
     evidence: firstBlockedExitCriterion?.evidence ?? "none",
-    currentWaitAction,
+    currentWaitAction: currentWaitHelperAction,
+    blockedGateAction: currentWaitAction,
     afterTargetSignalActions,
     verificationCommandsAfterNewSignal,
     detail: firstBlockedExitCriterion?.detail ?? "none",
@@ -36303,12 +36342,12 @@ assert(
 assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionExecutableNow,
   currentWaitAction.executableNow,
-  "final completion decision audit must inspect the current wait action executability",
+  "final completion decision audit must inspect the blocked current wait gate action executability",
 );
 assert.deepEqual(
   finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionDetail,
   currentWaitAction,
-  "final completion decision audit must expose current wait action details",
+  "final completion decision audit must expose blocked current wait gate action details",
 );
 assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionDetail.command,
@@ -36319,6 +36358,31 @@ assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionDetail.evidence,
   nativeTargetWaitEvidence,
   "final completion decision audit current wait action detail must expose the canonical wait evidence",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.currentWaitHelperActionExecutableNow,
+  currentWaitHelperAction.executableNow,
+  "final completion decision audit must inspect executable bounded wait helper availability",
+);
+assert.deepEqual(
+  finalCompletionDecisionAudit.inspectedEvidence.currentWaitHelperActionDetail,
+  currentWaitHelperAction,
+  "final completion decision audit must expose executable bounded wait helper details",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.currentWaitHelperActionDetail.executableNow,
+  finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.executionSemantics.waitProbeExecutableNow,
+  "final completion decision audit wait helper detail must mirror wait-probe execution semantics",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionDetail.executableNow,
+  finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.executionSemantics.completionGateExecutableNow,
+  "final completion decision audit wait gate detail must mirror blocked completion-gate execution semantics",
+);
+assert.notEqual(
+  finalCompletionDecisionAudit.inspectedEvidence.currentWaitHelperActionDetail.executableNow,
+  finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionDetail.executableNow,
+  "final completion decision audit must keep wait helper and blocked gate executability distinct",
 );
 assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionsAllowedNow,
@@ -37910,6 +37974,7 @@ let report = {
   guardedNativeSessionCommand,
   closedNativeTargetGateBoundaryAudit,
   currentWaitAction: finalCompletionDecisionAudit.nextRequiredGate.currentWaitAction,
+  blockedGateAction: finalCompletionDecisionAudit.nextRequiredGate.blockedGateAction,
   afterTargetSignalActions: finalCompletionDecisionAudit.nextRequiredGate.afterTargetSignalActions,
   verificationCommandsAfterNewSignal: finalCompletionDecisionAudit.nextRequiredGate.verificationCommandsAfterNewSignal,
   postSignalGuidanceSurfaceAudit,
@@ -38565,7 +38630,27 @@ assert.deepEqual(
 assert.deepEqual(
   report.currentWaitAction,
   finalCompletionDecisionAudit.nextRequiredGate.currentWaitAction,
-  "completion audit report top-level wait action must mirror final decision audit",
+  "completion audit report top-level wait action must mirror the executable wait helper from final decision audit",
+);
+assert.deepEqual(
+  report.blockedGateAction,
+  finalCompletionDecisionAudit.nextRequiredGate.blockedGateAction,
+  "completion audit report top-level blocked gate action must mirror final decision audit",
+);
+assert.equal(
+  report.currentWaitAction.executableNow,
+  true,
+  "completion audit report top-level current wait action must expose the executable bounded wait helper",
+);
+assert.equal(
+  report.blockedGateAction.executableNow,
+  false,
+  "completion audit report top-level blocked gate action must expose the still-closed target-signal gate",
+);
+assert.equal(
+  report.currentWaitAction.command,
+  report.blockedGateAction.command,
+  "completion audit report wait helper and blocked gate action must reference the same bounded wait command",
 );
 assert.deepEqual(
   report.currentNativeTargetSignalStatus,
@@ -38938,8 +39023,12 @@ const completionAuditMarkdown = [
     }) =>
       `      - ${protection.id}: gate=${protection.protectedGate}; artifacts=${protection.protectedArtifacts.map((artifact) => `\`${artifact}\``).join(", ")}; absent=${protection.protectedArtifactsAbsent}; blockedUntil=${protection.blockedUntil}; requiresTarget=${protection.requiresTargetSignal}; completionEvidence=${protection.completionEvidence}`,
   ),
-  `  - Current wait/diagnostic/guarded-session executable now: ${finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionExecutableNow}/${finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionsAllowedNow}/${finalCompletionDecisionAudit.inspectedEvidence.guardedNativeSessionExecutableNow}`,
-  "  - Current wait action:",
+  `  - Current wait helper/blocked-gate/diagnostic/guarded-session executable now: ${finalCompletionDecisionAudit.inspectedEvidence.currentWaitHelperActionExecutableNow}/${finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionExecutableNow}/${finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionsAllowedNow}/${finalCompletionDecisionAudit.inspectedEvidence.guardedNativeSessionExecutableNow}`,
+  "  - Current wait helper action:",
+  `    - ${finalCompletionDecisionAudit.inspectedEvidence.currentWaitHelperActionDetail.id}: executableNow=${finalCompletionDecisionAudit.inspectedEvidence.currentWaitHelperActionDetail.executableNow}`,
+  `      - Command: \`${finalCompletionDecisionAudit.inspectedEvidence.currentWaitHelperActionDetail.command}\``,
+  `      - Evidence: \`${finalCompletionDecisionAudit.inspectedEvidence.currentWaitHelperActionDetail.evidence}\``,
+  "  - Blocked wait gate action:",
   `    - ${finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionDetail.id}: executableNow=${finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionDetail.executableNow}`,
   `      - Command: \`${finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionDetail.command}\``,
   `      - Evidence: \`${finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionDetail.evidence}\``,
@@ -40612,8 +40701,19 @@ assert(
         ),
     ) &&
     completionAuditMarkdown.includes(
-      `  - Current wait/diagnostic/guarded-session executable now: ${finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionExecutableNow}/${finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionsAllowedNow}/${finalCompletionDecisionAudit.inspectedEvidence.guardedNativeSessionExecutableNow}`,
+      `  - Current wait helper/blocked-gate/diagnostic/guarded-session executable now: ${finalCompletionDecisionAudit.inspectedEvidence.currentWaitHelperActionExecutableNow}/${finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionExecutableNow}/${finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionsAllowedNow}/${finalCompletionDecisionAudit.inspectedEvidence.guardedNativeSessionExecutableNow}`,
     ) &&
+    completionAuditMarkdown.includes("  - Current wait helper action:") &&
+    completionAuditMarkdown.includes(
+      `    - ${finalCompletionDecisionAudit.inspectedEvidence.currentWaitHelperActionDetail.id}: executableNow=${finalCompletionDecisionAudit.inspectedEvidence.currentWaitHelperActionDetail.executableNow}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `      - Command: \`${finalCompletionDecisionAudit.inspectedEvidence.currentWaitHelperActionDetail.command}\``,
+    ) &&
+    completionAuditMarkdown.includes(
+      `      - Evidence: \`${finalCompletionDecisionAudit.inspectedEvidence.currentWaitHelperActionDetail.evidence}\``,
+    ) &&
+    completionAuditMarkdown.includes("  - Blocked wait gate action:") &&
     completionAuditMarkdown.includes(
       `    - ${finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionDetail.id}: executableNow=${finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionDetail.executableNow}`,
     ) &&
