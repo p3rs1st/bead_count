@@ -33943,7 +33943,9 @@ const finalCompletionDecisionAudit = {
     finalizationRequiresZeroBlockerAudit:
       nativeManualFinalizationSequenceAudit.finalizationHandoff.guardrails.completionEvidenceRequiresZeroBlockerAudit,
     deferredUntilTargetSignalCommands: closedNativeTargetGateBoundaryAudit.deferredUntilTargetSignalCommands.length,
+    deferredUntilTargetSignalCommandList: closedNativeTargetGateBoundaryAudit.deferredUntilTargetSignalCommands,
     prohibitedPreSignalActions: closedNativeTargetGateBoundaryAudit.prohibitedPreSignalActions.length,
+    prohibitedPreSignalActionList: closedNativeTargetGateBoundaryAudit.prohibitedPreSignalActions,
     requiredSignalSources: closedNativeTargetGateBoundaryAudit.requiredSignalSources.length,
     completionBoundaryRequirements: Object.values(closedNativeTargetGateBoundaryAudit.completionBoundary).filter(Boolean)
       .length,
@@ -34459,6 +34461,26 @@ assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.nativeTargetRequiredSignalSourceCount,
   finalCompletionDecisionAudit.inspectedEvidence.requiredSignalSources,
   "final completion decision audit native target signal source count must align with the closed-gate count",
+);
+assert.deepEqual(
+  finalCompletionDecisionAudit.inspectedEvidence.deferredUntilTargetSignalCommandList,
+  closedNativeTargetGateBoundaryAudit.deferredUntilTargetSignalCommands,
+  "final completion decision audit must expose deferred pre-signal command details",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.deferredUntilTargetSignalCommandList.length,
+  finalCompletionDecisionAudit.inspectedEvidence.deferredUntilTargetSignalCommands,
+  "final completion decision audit deferred command list must align with its count",
+);
+assert.deepEqual(
+  finalCompletionDecisionAudit.inspectedEvidence.prohibitedPreSignalActionList,
+  closedNativeTargetGateBoundaryAudit.prohibitedPreSignalActions,
+  "final completion decision audit must expose prohibited pre-signal action details",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.prohibitedPreSignalActionList.length,
+  finalCompletionDecisionAudit.inspectedEvidence.prohibitedPreSignalActions,
+  "final completion decision audit prohibited action list must align with its count",
 );
 assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionExecutableNow,
@@ -36580,6 +36602,10 @@ const completionAuditMarkdown = [
   `  - Finalization first/last command: \`${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstCommand}\` / \`${finalCompletionDecisionAudit.inspectedEvidence.finalizationLastCommand}\``,
   `  - Finalization session/all-in-one/audit commands: \`${finalCompletionDecisionAudit.inspectedEvidence.finalizationFinalizeSessionCommand}\` / \`${finalCompletionDecisionAudit.inspectedEvidence.finalizationAllInOneSessionCommand}\` / \`${finalCompletionDecisionAudit.inspectedEvidence.finalizationCompletionAuditCommand}\``,
   `  - Closed-gate deferred/prohibited/signal/boundary counts: ${finalCompletionDecisionAudit.inspectedEvidence.deferredUntilTargetSignalCommands}/${finalCompletionDecisionAudit.inspectedEvidence.prohibitedPreSignalActions}/${finalCompletionDecisionAudit.inspectedEvidence.requiredSignalSources}/${finalCompletionDecisionAudit.inspectedEvidence.completionBoundaryRequirements}`,
+  "  - Deferred until native target signal commands:",
+  formatMarkdownCommandSequence(finalCompletionDecisionAudit.inspectedEvidence.deferredUntilTargetSignalCommandList),
+  "  - Prohibited pre-signal actions:",
+  formatMarkdownList(finalCompletionDecisionAudit.inspectedEvidence.prohibitedPreSignalActionList),
   "- Proxy signals rejected as completion evidence:",
   ...finalCompletionDecisionAudit.proxySignalsRejected.flatMap((signal) => [
     `  - ${signal.signal}: value=${signal.value}; completionEvidence=${signal.completionEvidence}`,
@@ -37781,6 +37807,12 @@ assert(
     ) &&
     completionAuditMarkdown.includes(
       `  - Closed-gate deferred/prohibited/signal/boundary counts: ${finalCompletionDecisionAudit.inspectedEvidence.deferredUntilTargetSignalCommands}/${finalCompletionDecisionAudit.inspectedEvidence.prohibitedPreSignalActions}/${finalCompletionDecisionAudit.inspectedEvidence.requiredSignalSources}/${finalCompletionDecisionAudit.inspectedEvidence.completionBoundaryRequirements}`,
+    ) &&
+    finalCompletionDecisionAudit.inspectedEvidence.deferredUntilTargetSignalCommandList.every((command: string) =>
+      completionAuditMarkdown.includes(`  - \`${command}\``),
+    ) &&
+    finalCompletionDecisionAudit.inspectedEvidence.prohibitedPreSignalActionList.every((action: string) =>
+      completionAuditMarkdown.includes(`  - ${action}`),
     ) &&
     finalCompletionDecisionAudit.objectiveRestatement.successCriteria.every((criterion) =>
       completionAuditMarkdown.includes(`  - ${criterion}`),
