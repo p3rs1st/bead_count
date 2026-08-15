@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { nativeManualResultArtifacts } from "./nativeManualResultArtifacts";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type SourceSnapshot = {
@@ -33,10 +34,11 @@ const DIRECT_BUILD_REPORT = path.join(ARTIFACT_DIR, "native-direct-build-attempt
 const CLEAN_STATE_REPORT = path.join(ARTIFACT_DIR, "native-manual-clean-state-report.json");
 const PREFLIGHT_REPORT = path.join(ARTIFACT_DIR, "native-manual-session-preflight-report.json");
 const MANUAL_PLAN_REPORT = path.join(ARTIFACT_DIR, "manual-native-plan-report.json");
-const DEFAULT_CANDIDATE = path.join(ARTIFACT_DIR, "manual-native-results.completed-candidate.json");
+const DEFAULT_CANDIDATE = path.join(process.cwd(), nativeManualResultArtifacts.completedCandidate);
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-session-preflight-negative.ts",
   "scripts/verify-native-manual-session-preflight.ts",
+  "scripts/nativeManualResultArtifacts.ts",
   "scripts/stableGeneratedReport.ts",
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
