@@ -3,7 +3,7 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { nativeManualResultArtifactCommands } from "./nativeManualResultArtifacts";
+import { nativeManualResultArtifactCommands, nativeManualResultArtifacts } from "./nativeManualResultArtifacts";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type SourceSnapshot = {
@@ -463,9 +463,11 @@ type ManualPlanReportGate = {
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-session-preflight-report.json");
-const CANDIDATE_SKELETON_PATH = path.join(ARTIFACT_DIR, "manual-native-results.completed-candidate.skeleton.json");
-const DEFAULT_CANDIDATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.completed-candidate.json");
+const CANDIDATE_SKELETON_PATH = path.join(process.cwd(), nativeManualResultArtifacts.completedCandidateSkeleton);
+const DEFAULT_CANDIDATE_PATH = path.join(process.cwd(), nativeManualResultArtifacts.completedCandidate);
 const NATIVE_TARGET_SIGNAL_REPORT_ARTIFACT = "docs/test-cases/native-target-signal-report.json";
+const FINALIZE_SESSION_COMMAND = `NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=${nativeManualResultArtifacts.completedCandidatePlaceholder} bash docs/test-cases/native-manual-device-session.sh`;
+const ALL_IN_ONE_SESSION_COMMAND = `NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=${nativeManualResultArtifacts.completedCandidatePlaceholder} bash docs/test-cases/native-manual-device-session.sh`;
 const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
 const PLATFORM_TOOLS = path.join(SDK_ROOT, "platform-tools");
 const ADB = path.join(PLATFORM_TOOLS, "adb");
@@ -732,7 +734,7 @@ assert.deepEqual(
       .replace("<label>", firstCaptureLabel),
     notesTemplate: firstCaptureCase.notesTemplate,
     canonicalNotesFile: firstCaptureCase.canonicalNotesFile,
-    suggestedCandidateFile: "docs/test-cases/manual-native-results.completed-candidate.json",
+    suggestedCandidateFile: nativeManualResultArtifacts.completedCandidate,
     readyForResultEntry: firstCaptureCase.readyForResultEntry,
     candidateCheckStatus: firstCaptureCase.candidateCheckStatus,
     candidateCheckBlockedReason: firstCaptureCase.candidateCheckBlockedReason,
@@ -798,14 +800,12 @@ assert.deepEqual(
     },
     {
       phase: "finalize",
-      command:
-        "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+      command: FINALIZE_SESSION_COMMAND,
       requiresConnectedDevice: false,
     },
     {
       phase: "all",
-      command:
-        "NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+      command: ALL_IN_ONE_SESSION_COMMAND,
       requiresConnectedDevice: true,
     },
   ],
@@ -836,7 +836,7 @@ assert.deepEqual(
     nativeManualResultArtifactCommands.completedCandidateInit,
     nativeManualResultArtifactCommands.completedCandidateReadiness,
     nativeManualResultArtifactCommands.completedCandidateApply,
-    "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+    FINALIZE_SESSION_COMMAND,
     "npm run test:completion-audit",
   ],
   "session preflight requires next-actions to expose the phase-by-phase connected-device, candidate initialization, and completion audit sequence",
@@ -854,7 +854,7 @@ assert.deepEqual(
 );
 assert.equal(
   nextActionsReport.recommendedSession.guardedAllInOneCommand,
-  "NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+  ALL_IN_ONE_SESSION_COMMAND,
   "session preflight requires next-actions to expose the guarded all-in-one command",
 );
 assert.deepEqual(
@@ -1360,7 +1360,7 @@ let report = {
       path: path.relative(process.cwd(), CANDIDATE_SKELETON_PATH),
       exists: candidateSkeletonExists,
       bytes: candidateSkeletonBytes,
-      sha256: sha256File("docs/test-cases/manual-native-results.completed-candidate.skeleton.json"),
+      sha256: sha256File(nativeManualResultArtifacts.completedCandidateSkeleton),
       status: "template_only",
     },
     defaultCandidate: {
