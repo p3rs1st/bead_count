@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { nativeManualResultArtifactCommands, nativeManualResultArtifacts } from "./nativeManualResultArtifacts";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type SourceSnapshot = {
@@ -149,6 +150,8 @@ const WIRELESS_ADB_CONNECT_COMMAND =
   "WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target";
 const WIRELESS_ADB_RETRY_HISTORICAL_COMMAND =
   "WIRELESS_ADB_RETRY_HISTORICAL=1 RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target";
+const FINALIZE_SESSION_COMMAND = `NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=${nativeManualResultArtifacts.completedCandidatePlaceholder} bash docs/test-cases/native-manual-device-session.sh`;
+const ALL_IN_ONE_SESSION_COMMAND = `NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=${nativeManualResultArtifacts.completedCandidatePlaceholder} bash docs/test-cases/native-manual-device-session.sh`;
 const BASE_DEVICE_EVIDENCE = [
   `${DEVICE_EVIDENCE_DIR}/adb-devices.txt`,
   `${DEVICE_EVIDENCE_DIR}/device-props.txt`,
@@ -320,6 +323,7 @@ const buildSourceSnapshots = () =>
     "scripts/verify-manual-plan.ts",
     "scripts/nativeManualCaptureProvenance.ts",
     "scripts/nativeManualMediaEvidence.ts",
+    "scripts/nativeManualResultArtifacts.ts",
     "docs/test-cases/native-manual-runbook.md",
     "docs/test-cases/manual-native-plan.json",
     "docs/test-cases/manual-native-results.device-draft.json",
@@ -706,19 +710,19 @@ const requiredCommands = [
   "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
   "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
   "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
-  "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
-  "NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+  FINALIZE_SESSION_COMMAND,
+  ALL_IN_ONE_SESSION_COMMAND,
   "STALE_SOURCE_ONLY=1 NATIVE_SESSION_PHASE=capture-dry-run bash docs/test-cases/native-manual-device-session.sh",
   "STALE_SOURCE_ONLY=1 NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
   "STALE_SOURCE_ONLY=1 NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
   "npm run test:native-manual-session-preflight",
   "npm run test:native-result-draft",
   "npm run test:native-manual-result-entry-checklist",
-  "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
-  "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
-  "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
-  "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-readiness",
-  "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply",
+  nativeManualResultArtifactCommands.completedCandidateInit,
+  nativeManualResultArtifactCommands.completedCandidateReadiness,
+  nativeManualResultArtifactCommands.completedCandidateApply,
+  nativeManualResultArtifactCommands.placeholderReadiness,
+  nativeManualResultArtifactCommands.placeholderApply,
   "npm run test:native-result-readiness",
   "npm run test:native-result-readiness-negative",
   "npm run test:native-result-apply-negative",
@@ -868,9 +872,9 @@ const postSignalVerificationCommands = [
   "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
   "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
   "npm run test:native-manual-result-entry-checklist",
-  "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
-  "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
-  "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+  nativeManualResultArtifactCommands.completedCandidateInit,
+  nativeManualResultArtifactCommands.completedCandidateReadiness,
+  nativeManualResultArtifactCommands.completedCandidateApply,
   "npm run test:completion-audit",
 ] as const;
 assert(
@@ -906,9 +910,9 @@ const finalizationSequenceCommands = [
   "npm run test:native-unblocker",
   "npm run test:native-manual-session-preflight",
   "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
-  "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
-  "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
-  "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+  nativeManualResultArtifactCommands.completedCandidateInit,
+  nativeManualResultArtifactCommands.completedCandidateReadiness,
+  nativeManualResultArtifactCommands.completedCandidateApply,
   "npm run test:completion-audit",
 ] as const;
 for (const command of finalizationSequenceCommands) {
@@ -1760,9 +1764,7 @@ for (const caseGap of evidenceGapsReport.caseGaps) {
 }
 assert(
   evidenceGapsReport.nextCommands.includes("npm run test:native-manual-evidence-gaps") &&
-    evidenceGapsReport.nextCommands.includes(
-      "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply",
-    ),
+    evidenceGapsReport.nextCommands.includes(nativeManualResultArtifactCommands.placeholderApply),
   "evidence gap report must expose rerun and safe apply commands",
 );
 assert(

@@ -2834,6 +2834,7 @@ const expectedNativeManualRunbookSourceSnapshotFiles = [
   "scripts/verify-manual-plan.ts",
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
+  "scripts/nativeManualResultArtifacts.ts",
   "docs/test-cases/native-manual-runbook.md",
   "docs/test-cases/manual-native-plan.json",
   "docs/test-cases/manual-native-results.device-draft.json",
