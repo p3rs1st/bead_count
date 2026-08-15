@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { nativeManualResultArtifactCommands, nativeManualResultArtifacts } from "./nativeManualResultArtifacts";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type SourceSnapshot = {
@@ -174,11 +175,11 @@ const WIRELESS_ADB_CONNECT_COMMAND =
   "WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target";
 const WIRELESS_ADB_RETRY_HISTORICAL_COMMAND =
   "WIRELESS_ADB_RETRY_HISTORICAL=1 RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target";
-const NATIVE_SESSION_FINALIZE_COMMAND =
-  "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh";
+const NATIVE_SESSION_FINALIZE_COMMAND = `NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=${nativeManualResultArtifacts.completedCandidatePlaceholder} bash docs/test-cases/native-manual-device-session.sh`;
 const sourceSnapshotPaths = [
   "scripts/verify-native-target-handoff-consistency.ts",
   "scripts/stableGeneratedReport.ts",
+  "scripts/nativeManualResultArtifacts.ts",
   TARGET_SIGNAL_REPORT_PATH,
   TARGET_SIGNAL_MARKDOWN_PATH,
   HANDOFF_REPORT_PATH,
@@ -378,15 +379,11 @@ assert(
   "handoff sequence must include interactive native/manual capture after post-signal gates",
 );
 assert(
-  auditPostSignalCommands.includes(
-    "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
-  ),
+  auditPostSignalCommands.includes(nativeManualResultArtifactCommands.completedCandidateReadiness),
   "completion audit post-signal commands must include candidate readiness",
 );
 assert(
-  auditPostSignalCommands.includes(
-    "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
-  ),
+  auditPostSignalCommands.includes(nativeManualResultArtifactCommands.completedCandidateApply),
   "completion audit post-signal commands must include candidate apply",
 );
 assert.equal(targetSignalReport.completionBoundary.isCompletionEvidence, false);

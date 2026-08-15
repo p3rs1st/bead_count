@@ -13627,6 +13627,7 @@ assertSourceSnapshotsCurrent(
   [
     "scripts/verify-native-target-handoff-consistency.ts",
     "scripts/stableGeneratedReport.ts",
+    "scripts/nativeManualResultArtifacts.ts",
     "docs/test-cases/native-target-signal-report.json",
     "docs/test-cases/native-target-signal.md",
     "docs/test-cases/native-manual-handoff-report.json",
