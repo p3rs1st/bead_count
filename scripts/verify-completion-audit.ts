@@ -29741,6 +29741,8 @@ const nativeManualBlockerClosureAuditItems: NativeManualBlockerClosureAuditItem[
     });
     const closureGates = {
       resultEntryReady: coverage.readyCaseCount === coverage.caseCount,
+      captureArtifactsMissing: readinessCases.some((manualCase) => manualCase.missingCaptureArtifactCount > 0),
+      captureArtifactsInvalid: readinessCases.some((manualCase) => manualCase.invalidCaptureArtifactCount > 0),
       captureArtifactsReady: readinessCases.every(
         (manualCase) => manualCase.missingCaptureArtifactCount === 0 && manualCase.invalidCaptureArtifactCount === 0,
       ),
@@ -29752,10 +29754,8 @@ const nativeManualBlockerClosureAuditItems: NativeManualBlockerClosureAuditItem[
     };
     const blockingSignals = [
       ...(closureGates.resultEntryReady ? [] : ["result_entry_not_ready"]),
-      ...(closureGates.captureArtifactsReady ? [] : ["capture_artifacts_missing"]),
-      ...(readinessCases.some((manualCase) => manualCase.invalidCaptureArtifactCount > 0)
-        ? ["capture_artifacts_invalid"]
-        : []),
+      ...(closureGates.captureArtifactsMissing ? ["capture_artifacts_missing"] : []),
+      ...(closureGates.captureArtifactsInvalid ? ["capture_artifacts_invalid"] : []),
       ...(closureGates.completedCandidateExists ? [] : ["completed_candidate_absent"]),
       ...(closureGates.candidateReadyForApply ? [] : ["candidate_not_ready_for_apply"]),
       ...(closureGates.candidateApplied ? [] : ["candidate_not_applied"]),
