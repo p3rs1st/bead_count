@@ -33331,7 +33331,50 @@ const currentNativeTargetSignalStatus = {
   completionEvidence: nativeTargetSignalWaitReport.completionBoundary.isCompletionEvidence,
   blockingSignals: nativeManualTargetSignalIntakeAudit.blockingSignals,
   acceptableNewSignals: nativeUnblockerReport.rerunGate.acceptableNewSignals,
+  hostCapability: {
+    evidence: nativeHostCapabilityEvidence,
+    localNativeTargetSignalAvailable: nativeHostCapabilityReport.localNativeTargetSignalAvailable,
+    onlineAdbDeviceCount: nativeHostCapabilityReport.adb.onlineDeviceCount,
+    devKvmExists: nativeHostCapabilityReport.kvm.devKvmExists,
+    hardwareAcceleratedEmulatorAvailable: nativeHostCapabilityReport.kvm.hardwareAcceleratedEmulatorAvailable,
+    nestedVirtualizationExposedToGuest: nativeHostCapabilityReport.kvm.nestedVirtualizationExposedToGuest,
+    recommendedRoute: nativeHostCapabilityReport.recommendedRoute,
+    completionEvidence: nativeHostCapabilityReport.completionBoundary.isCompletionEvidence,
+  },
+  wirelessAdb: {
+    evidence: "docs/test-cases/wireless-adb-target-report.json",
+    status: wirelessAdbTargetReport.status,
+    executionEnabled: wirelessAdbTargetReport.executionGate.enabled,
+    localNativeTargetSignalAvailable: wirelessAdbTargetReport.localNativeTargetSignalAvailable,
+    onlineAdbDeviceCount: wirelessAdbTargetReport.after.adbDevices.onlineDeviceCount,
+    mdnsServiceCount: wirelessAdbTargetReport.after.adbMdns.discoveredServiceCount,
+    connectServiceCount: wirelessAdbTargetReport.after.adbMdns.connectServiceCount,
+    pairingServiceCount: wirelessAdbTargetReport.after.adbMdns.pairingServiceCount,
+    completionEvidence: wirelessAdbTargetReport.completionBoundary.isCompletionEvidence,
+  },
 };
+assert.equal(
+  currentNativeTargetSignalStatus.hostCapability.completionEvidence,
+  false,
+  "current native target signal status must keep host diagnostics out of completion evidence",
+);
+assert.equal(
+  currentNativeTargetSignalStatus.wirelessAdb.completionEvidence,
+  false,
+  "current native target signal status must keep wireless adb diagnostics out of completion evidence",
+);
+assert.equal(
+  currentNativeTargetSignalStatus.hostCapability.localNativeTargetSignalAvailable,
+  currentNativeTargetSignalStatus.hostCapability.onlineAdbDeviceCount > 0 ||
+    (currentNativeTargetSignalStatus.hostCapability.devKvmExists &&
+      currentNativeTargetSignalStatus.hostCapability.hardwareAcceleratedEmulatorAvailable),
+  "current native target signal status host summary must preserve the host capability target-signal rule",
+);
+assert.equal(
+  currentNativeTargetSignalStatus.wirelessAdb.localNativeTargetSignalAvailable,
+  currentNativeTargetSignalStatus.wirelessAdb.onlineAdbDeviceCount > 0,
+  "current native target signal status wireless summary must preserve the wireless adb target-signal rule",
+);
 const guardedNativeSessionCommand = {
   id: "guarded-native-session-all",
   action:
@@ -35543,6 +35586,8 @@ const completionAuditMarkdown = [
   `- Native target signal status: ${currentNativeTargetSignalStatus.status}`,
   `- Native target wait status: ${currentNativeTargetSignalStatus.waitReportStatus}`,
   `- Native target signals: onlineAdb=${currentNativeTargetSignalStatus.onlineAdbDeviceCount}; devKvm=${currentNativeTargetSignalStatus.devKvmExists}; accel=${currentNativeTargetSignalStatus.hardwareAcceleratedEmulatorAvailable}; localSignal=${currentNativeTargetSignalStatus.localTargetSignalAvailable}`,
+  `- Host capability signals: onlineAdb=${currentNativeTargetSignalStatus.hostCapability.onlineAdbDeviceCount}; devKvm=${currentNativeTargetSignalStatus.hostCapability.devKvmExists}; accel=${currentNativeTargetSignalStatus.hostCapability.hardwareAcceleratedEmulatorAvailable}; nestedVirt=${currentNativeTargetSignalStatus.hostCapability.nestedVirtualizationExposedToGuest}; route=${currentNativeTargetSignalStatus.hostCapability.recommendedRoute}`,
+  `- Wireless ADB signals: status=${currentNativeTargetSignalStatus.wirelessAdb.status}; runGate=${currentNativeTargetSignalStatus.wirelessAdb.executionEnabled}; onlineAdb=${currentNativeTargetSignalStatus.wirelessAdb.onlineAdbDeviceCount}; mdns=${currentNativeTargetSignalStatus.wirelessAdb.mdnsServiceCount}; connect=${currentNativeTargetSignalStatus.wirelessAdb.connectServiceCount}; pair=${currentNativeTargetSignalStatus.wirelessAdb.pairingServiceCount}`,
   `- Guarded native session command: \`${guardedNativeSessionCommand.command}\``,
   `- Guarded native session executable now: ${guardedNativeSessionCommand.executableNow}`,
   `- Closed native target gate boundary: ${closedNativeTargetGateBoundaryAudit.status}`,
@@ -35635,6 +35680,10 @@ const completionAuditMarkdown = [
   `  - Evidence: \`${finalCompletionDecisionAudit.nextRequiredGate.evidence}\``,
   `  - Native target signal status: ${currentNativeTargetSignalStatus.status}`,
   `  - Native target wait status: ${currentNativeTargetSignalStatus.waitReportStatus}`,
+  `  - Host capability evidence: \`${currentNativeTargetSignalStatus.hostCapability.evidence}\``,
+  `  - Host capability signals: onlineAdb=${currentNativeTargetSignalStatus.hostCapability.onlineAdbDeviceCount}; devKvm=${currentNativeTargetSignalStatus.hostCapability.devKvmExists}; accel=${currentNativeTargetSignalStatus.hostCapability.hardwareAcceleratedEmulatorAvailable}; nestedVirt=${currentNativeTargetSignalStatus.hostCapability.nestedVirtualizationExposedToGuest}; route=${currentNativeTargetSignalStatus.hostCapability.recommendedRoute}`,
+  `  - Wireless ADB evidence: \`${currentNativeTargetSignalStatus.wirelessAdb.evidence}\``,
+  `  - Wireless ADB signals: status=${currentNativeTargetSignalStatus.wirelessAdb.status}; runGate=${currentNativeTargetSignalStatus.wirelessAdb.executionEnabled}; onlineAdb=${currentNativeTargetSignalStatus.wirelessAdb.onlineAdbDeviceCount}; mdns=${currentNativeTargetSignalStatus.wirelessAdb.mdnsServiceCount}; connect=${currentNativeTargetSignalStatus.wirelessAdb.connectServiceCount}; pair=${currentNativeTargetSignalStatus.wirelessAdb.pairingServiceCount}`,
   `  - Guarded native session command: \`${guardedNativeSessionCommand.command}\``,
   `  - Guarded native session executable now: ${guardedNativeSessionCommand.executableNow}`,
   `  - Closed native target gate boundary: ${closedNativeTargetGateBoundaryAudit.status}`,
@@ -36501,6 +36550,18 @@ assert(
     completionAuditMarkdown.includes(`- Native target wait status: ${currentNativeTargetSignalStatus.waitReportStatus}`) &&
     completionAuditMarkdown.includes(
       `- Native target signals: onlineAdb=${currentNativeTargetSignalStatus.onlineAdbDeviceCount}; devKvm=${currentNativeTargetSignalStatus.devKvmExists}; accel=${currentNativeTargetSignalStatus.hardwareAcceleratedEmulatorAvailable}; localSignal=${currentNativeTargetSignalStatus.localTargetSignalAvailable}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Host capability signals: onlineAdb=${currentNativeTargetSignalStatus.hostCapability.onlineAdbDeviceCount}; devKvm=${currentNativeTargetSignalStatus.hostCapability.devKvmExists}; accel=${currentNativeTargetSignalStatus.hostCapability.hardwareAcceleratedEmulatorAvailable}; nestedVirt=${currentNativeTargetSignalStatus.hostCapability.nestedVirtualizationExposedToGuest}; route=${currentNativeTargetSignalStatus.hostCapability.recommendedRoute}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Wireless ADB signals: status=${currentNativeTargetSignalStatus.wirelessAdb.status}; runGate=${currentNativeTargetSignalStatus.wirelessAdb.executionEnabled}; onlineAdb=${currentNativeTargetSignalStatus.wirelessAdb.onlineAdbDeviceCount}; mdns=${currentNativeTargetSignalStatus.wirelessAdb.mdnsServiceCount}; connect=${currentNativeTargetSignalStatus.wirelessAdb.connectServiceCount}; pair=${currentNativeTargetSignalStatus.wirelessAdb.pairingServiceCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Host capability evidence: \`${currentNativeTargetSignalStatus.hostCapability.evidence}\``,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Wireless ADB evidence: \`${currentNativeTargetSignalStatus.wirelessAdb.evidence}\``,
     ) &&
     completionAuditMarkdown.includes(`- Guarded native session command: \`${guardedNativeSessionCommand.command}\``) &&
     completionAuditMarkdown.includes(
