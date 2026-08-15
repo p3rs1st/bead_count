@@ -33772,6 +33772,12 @@ const finalCompletionDecisionAudit = {
     nativeManualCaptureManifestReadyCommandCount: nativeManualBlockerSummary.captureManifestReadyCommandCount,
     nativeManualCaptureManifestMissingArtifactCount: nativeManualBlockerSummary.captureManifestMissingArtifactCount,
     nativeManualCaptureManifestInvalidArtifactCount: nativeManualBlockerSummary.captureManifestInvalidArtifactCount,
+    nativeManualStaleAppSourceFingerprintEvidence: nativeManualBlockerSummary.staleAppSourceFingerprintEvidence,
+    nativeManualStaleAppSourceRecaptureCases: nativeManualBlockerSummary.staleAppSourceRecapture.caseCount,
+    nativeManualStaleSourceOnlyCaptureCases: nativeManualBlockerSummary.staleSourceOnlyCapture.caseCount,
+    nativeManualStaleSourceOnlyCaptureCommands: nativeManualBlockerSummary.staleSourceOnlyCapture.commandCount,
+    nativeManualShortcutExcludedCaptureCases: nativeManualBlockerSummary.shortcutExcludedCapture.caseCount,
+    nativeManualShortcutExcludedCaptureCommands: nativeManualBlockerSummary.shortcutExcludedCapture.commandCount,
     nativeManualBlockerGroups: nativeManualBlockerClosureAudit.blockerCount,
     nativeManualClosedBlockerGroups: nativeManualBlockerClosureAudit.gateClosedCount,
     nativeManualReadyBlockerGroups: nativeManualBlockerClosureAudit.readyBlockerCount,
@@ -35888,6 +35894,8 @@ const completionAuditMarkdown = [
   `  - Native/manual temp/forbidden/readiness/apply: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualKnownTempEntriesPresent}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualResidualTempEntries}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualForbiddenEvidenceEntriesPresent}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualReadinessReadyForApply}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualApplyApplied}`,
   `  - Native/manual missing evidence/steps/expected/outcome/files: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredEvidence}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredSteps}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingExpectedResults}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredOutcomeNotes}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingEvidenceFiles}`,
   `  - Native/manual capture commands ready/missing/invalid: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaptureManifestReadyCommandCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaptureManifestMissingArtifactCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaptureManifestInvalidArtifactCount}`,
+  `  - Native/manual stale-source evidence/recapture/shortcut cases: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleAppSourceFingerprintEvidence}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleAppSourceRecaptureCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleSourceOnlyCaptureCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualShortcutExcludedCaptureCases}`,
+  `  - Native/manual stale-source shortcut/excluded commands: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleSourceOnlyCaptureCommands}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualShortcutExcludedCaptureCommands}`,
   `  - Blocked exit scopes target/preflight/capture/candidate/readiness/apply/audit: ${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetSignalBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.sessionPreflightBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.captureEvidenceBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.completedCandidateBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.candidateReadinessBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.candidateApplyBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.zeroBlockerCompletionAuditBlockedExitCriteria}`,
   `  - App feature/UX/runtime vs testing blocker groups: ${finalCompletionDecisionAudit.inspectedEvidence.appFeatureUxRuntimeBlockerGroups}/${finalCompletionDecisionAudit.inspectedEvidence.testingCoverageBlockerGroups}`,
   `  - Local audit steps/artifacts/missing: ${finalCompletionDecisionAudit.inspectedEvidence.localAuditSteps}/${finalCompletionDecisionAudit.inspectedEvidence.localRequiredArtifacts}/${finalCompletionDecisionAudit.inspectedEvidence.localMissingArtifacts}`,
@@ -36981,6 +36989,12 @@ assert(
     ) &&
     completionAuditMarkdown.includes(
       `  - Native/manual capture commands ready/missing/invalid: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaptureManifestReadyCommandCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaptureManifestMissingArtifactCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaptureManifestInvalidArtifactCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Native/manual stale-source evidence/recapture/shortcut cases: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleAppSourceFingerprintEvidence}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleAppSourceRecaptureCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleSourceOnlyCaptureCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualShortcutExcludedCaptureCases}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Native/manual stale-source shortcut/excluded commands: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleSourceOnlyCaptureCommands}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualShortcutExcludedCaptureCommands}`,
     ) &&
     completionAuditMarkdown.includes(
       `  - Blocked exit scopes target/preflight/capture/candidate/readiness/apply/audit: ${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetSignalBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.sessionPreflightBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.captureEvidenceBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.completedCandidateBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.candidateReadinessBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.candidateApplyBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.zeroBlockerCompletionAuditBlockedExitCriteria}`,
