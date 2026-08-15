@@ -34981,6 +34981,63 @@ assert.equal(
   false,
   "protected native/manual artifact summary must not claim completion evidence",
 );
+const finalizationFirstBlockedGateSummary = {
+  stepId: nativeManualFinalizationSequenceAudit.firstBlockedStep.id,
+  exitCriterionId: nativeManualFinalizationSequenceAudit.firstBlockedStep.exitCriterionId,
+  blockingSignal: nativeManualFinalizationSequenceAudit.firstBlockedStep.currentBlockingSignal,
+  command: nativeManualFinalizationSequenceAudit.firstBlockedStep.command,
+  evidenceArtifacts: nativeManualFinalizationSequenceAudit.firstBlockedStep.evidenceArtifacts,
+  detail: nativeManualFinalizationSequenceAudit.firstBlockedStep.detail,
+  requiresConnectedNativeTarget:
+    nativeManualFinalizationSequenceAudit.firstBlockedStep.requiresConnectedNativeTarget,
+  requiresCompletedCandidate: nativeManualFinalizationSequenceAudit.firstBlockedStep.requiresCompletedCandidate,
+  requiresAppliedResults: nativeManualFinalizationSequenceAudit.firstBlockedStep.requiresAppliedResults,
+  relatedSignalSourceIds: nativeTargetSignalSourceSummary.map((source) => source.id),
+  unavailableSignalSourceCount: nativeTargetSignalSourceSummary.filter((source) => !source.observedAvailable).length,
+  allowedNowActionIds: currentActionBoundarySummary.allowedNowActionEvidence.map((action) => action.id),
+  deferredActionIds: currentActionBoundarySummary.deferredActionEvidence.map((action) => action.id),
+  prohibitedProtectionIds: currentActionBoundarySummary.prohibitedActionProtection.map((protection) => protection.id),
+  nextAllowedCommands: currentActionBoundarySummary.allowedNowCommands,
+  nextDeferredCommands: currentActionBoundarySummary.deferredCommands,
+  blockedUntil: "new_native_target_signal",
+  completionEvidence: nativeManualFinalizationSequenceAudit.firstBlockedStep.completionEvidence,
+};
+assert.equal(
+  finalizationFirstBlockedGateSummary.stepId,
+  "connect-native-target",
+  "finalization first blocked gate summary must identify the native target connection step",
+);
+assert.equal(
+  finalizationFirstBlockedGateSummary.exitCriterionId,
+  "native-target-signal",
+  "finalization first blocked gate summary must identify the native-target-signal criterion",
+);
+assert.equal(
+  finalizationFirstBlockedGateSummary.blockingSignal,
+  "native_rerun_gate_blocked",
+  "finalization first blocked gate summary must identify the native rerun gate blocker",
+);
+assert.equal(
+  finalizationFirstBlockedGateSummary.unavailableSignalSourceCount,
+  finalizationFirstBlockedGateSummary.relatedSignalSourceIds.length,
+  "finalization first blocked gate summary must show every target signal source unavailable",
+);
+assert.deepEqual(
+  finalizationFirstBlockedGateSummary.evidenceArtifacts,
+  nativeManualFinalizationSequenceAudit.firstBlockedStep.evidenceArtifacts,
+  "finalization first blocked gate summary must preserve first blocked evidence artifacts",
+);
+assert(
+  finalizationFirstBlockedGateSummary.nextAllowedCommands.length > 0 &&
+    finalizationFirstBlockedGateSummary.nextDeferredCommands.length > 0 &&
+    finalizationFirstBlockedGateSummary.prohibitedProtectionIds.length > 0,
+  "finalization first blocked gate summary must link allowed, deferred, and prohibited current actions",
+);
+assert.equal(
+  finalizationFirstBlockedGateSummary.completionEvidence,
+  false,
+  "finalization first blocked gate summary must not claim completion evidence",
+);
 const finalCompletionDecisionAudit = {
   status: blockerCount === 0 ? "achieved" : "not_achieved",
   objectiveRestatement: {
@@ -35250,6 +35307,7 @@ const finalCompletionDecisionAudit = {
       nativeManualFinalizationSequenceAudit.firstBlockedStep.requiresAppliedResults,
     finalizationFirstBlockedCompletionEvidence:
       nativeManualFinalizationSequenceAudit.firstBlockedStep.completionEvidence,
+    finalizationFirstBlockedGateSummary,
     finalizationCandidateInitCompletionEvidence:
       !nativeManualFinalizationSequenceAudit.finalizationHandoff.guardrails.initializationDoesNotCreateCompletionEvidence,
     finalizationFinalizeSessionCommand:
@@ -36999,6 +37057,36 @@ assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedCompletionEvidence,
   false,
   "final completion decision audit must prove the first blocked finalization step is not completion evidence",
+);
+assert.deepEqual(
+  finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedGateSummary,
+  finalizationFirstBlockedGateSummary,
+  "final completion decision audit must expose first blocked finalization gate summary",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedGateSummary.stepId,
+  finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedStepId,
+  "final completion decision audit first blocked gate summary step must align with scalar field",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedGateSummary.exitCriterionId,
+  finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedExitCriterion,
+  "final completion decision audit first blocked gate summary criterion must align with scalar field",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedGateSummary.blockingSignal,
+  finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedSignal,
+  "final completion decision audit first blocked gate summary signal must align with scalar field",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedGateSummary.unavailableSignalSourceCount,
+  finalCompletionDecisionAudit.inspectedEvidence.nativeTargetSignalSourceSummaryCount,
+  "final completion decision audit first blocked gate summary must link all unavailable target signal sources",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedGateSummary.completionEvidence,
+  false,
+  "final completion decision audit first blocked gate summary must not claim completion evidence",
 );
 assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.finalizationCandidateInitCompletionEvidence,
@@ -39086,6 +39174,14 @@ const completionAuditMarkdown = [
   `  - Finalization first blocked evidence/target/candidate/applied/completion-evidence: ${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedEvidenceArtifacts}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedRequiresConnectedTarget}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedRequiresCandidate}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedRequiresAppliedResults}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedCompletionEvidence}`,
   `  - Finalization first blocked artifacts: ${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedEvidenceArtifactList.map((artifact: string) => `\`${artifact}\``).join(", ")}`,
   `  - Finalization first blocked detail: ${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedDetail}`,
+  "  - Finalization first blocked gate summary:",
+  `    - step=${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedGateSummary.stepId}; criterion=${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedGateSummary.exitCriterionId}; signal=${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedGateSummary.blockingSignal}; unavailableSignals=${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedGateSummary.unavailableSignalSourceCount}; allowedActions=${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedGateSummary.allowedNowActionIds.length}; deferredActions=${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedGateSummary.deferredActionIds.length}; protections=${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedGateSummary.prohibitedProtectionIds.length}; blockedUntil=${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedGateSummary.blockedUntil}; completionEvidence=${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedGateSummary.completionEvidence}`,
+  `    - command=\`${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedGateSummary.command}\``,
+  `    - evidence=${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedGateSummary.evidenceArtifacts.map((artifact: string) => `\`${artifact}\``).join(", ")}`,
+  `    - relatedSignals=${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedGateSummary.relatedSignalSourceIds.join(", ")}`,
+  `    - allowed=${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedGateSummary.allowedNowActionIds.join(", ")}`,
+  `    - deferred=${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedGateSummary.deferredActionIds.join(", ")}`,
+  `    - protections=${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedGateSummary.prohibitedProtectionIds.join(", ")}`,
   `  - Finalization commands/init-completion-evidence/zero-blocker-required: ${finalCompletionDecisionAudit.inspectedEvidence.finalizationCommandCount}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationCandidateInitCompletionEvidence}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationRequiresZeroBlockerAudit}`,
   `  - Finalization candidate guardrails exist/separate/not-placeholder: ${finalCompletionDecisionAudit.inspectedEvidence.finalizationCandidateMustExist}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationCandidateMustBeSeparateFromLiveResults}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationCandidateMustNotBePlaceholder}`,
   `  - Finalization ordering guardrails readiness-before-apply/apply-before-audit: ${finalCompletionDecisionAudit.inspectedEvidence.finalizationReadinessRequiredBeforeApply}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationApplyRequiredBeforeCompletionAudit}`,
@@ -40732,6 +40828,28 @@ assert(
     ) &&
     completionAuditMarkdown.includes(
       `  - Finalization first blocked detail: ${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedDetail}`,
+    ) &&
+    completionAuditMarkdown.includes("  - Finalization first blocked gate summary:") &&
+    completionAuditMarkdown.includes(
+      `    - step=${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedGateSummary.stepId}; criterion=${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedGateSummary.exitCriterionId}; signal=${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedGateSummary.blockingSignal}; unavailableSignals=${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedGateSummary.unavailableSignalSourceCount}; allowedActions=${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedGateSummary.allowedNowActionIds.length}; deferredActions=${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedGateSummary.deferredActionIds.length}; protections=${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedGateSummary.prohibitedProtectionIds.length}; blockedUntil=${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedGateSummary.blockedUntil}; completionEvidence=${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedGateSummary.completionEvidence}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `    - command=\`${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedGateSummary.command}\``,
+    ) &&
+    completionAuditMarkdown.includes(
+      `    - evidence=${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedGateSummary.evidenceArtifacts.map((artifact: string) => `\`${artifact}\``).join(", ")}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `    - relatedSignals=${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedGateSummary.relatedSignalSourceIds.join(", ")}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `    - allowed=${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedGateSummary.allowedNowActionIds.join(", ")}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `    - deferred=${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedGateSummary.deferredActionIds.join(", ")}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `    - protections=${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedGateSummary.prohibitedProtectionIds.join(", ")}`,
     ) &&
     completionAuditMarkdown.includes(
       `  - Finalization commands/init-completion-evidence/zero-blocker-required: ${finalCompletionDecisionAudit.inspectedEvidence.finalizationCommandCount}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationCandidateInitCompletionEvidence}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationRequiresZeroBlockerAudit}`,
