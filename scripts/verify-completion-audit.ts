@@ -33798,6 +33798,18 @@ const finalCompletionDecisionAudit = {
     nativeManualRequiredCases: nativeManualExecutionQueueReport.plan.requiredCaseCount,
     nativeManualReadyCases: nativeManualNextActionReadinessAudit.readyCaseCount,
     nativeManualBlockedCases: nativeManualNextActionReadinessAudit.blockedCaseCount,
+    nativeManualCaseCoverageCaseCount: nativeManualCaseCoverageSummary.caseCount,
+    nativeManualCaseCoverageMissingEvidence: nativeManualCaseCoverageSummary.missingEvidence,
+    nativeManualCaseCoverageMissingRequiredEvidence: nativeManualCaseCoverageSummary.missingRequiredEvidence,
+    nativeManualCaseCoverageMissingRequiredSteps: nativeManualCaseCoverageSummary.missingRequiredSteps,
+    nativeManualCaseCoverageMissingExpectedResults: nativeManualCaseCoverageSummary.missingExpectedResults,
+    nativeManualCaseCoverageMissingRequiredOutcomeNotes:
+      nativeManualCaseCoverageSummary.missingRequiredOutcomeNotes,
+    nativeManualCaseCoverageCaptureCommands: nativeManualCaseCoverageSummary.captureCommandCount,
+    nativeManualCaseCoverageReadyCaptureCommands:
+      nativeManualCaseCoverageSummary.captureManifestReadyCommandCount,
+    nativeManualCaseCoverageInvalidCaptureArtifacts:
+      nativeManualCaseCoverageSummary.captureManifestInvalidArtifactCount,
     nativeManualExecutionBucketCount: nativeManualExecutionBucketAudit.bucketCount,
     nativeManualExecutionBucketsAllCasesAssigned: nativeManualExecutionBucketAudit.allCasesAssigned,
     nativeManualCommandMatrixComplete: nativeManualCommandCoverageSummary.commandMatrixComplete,
@@ -34512,6 +34524,51 @@ assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.nativeManualResultEntryBlockedCases,
   nativeManualResultEntryCoverageSummary.blockedResultEntryCaseCount,
   "final completion decision audit must inspect blocked result-entry case count",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseCoverageCaseCount,
+  nativeManualCaseCoverageSummary.caseCount,
+  "final completion decision audit must inspect native/manual case coverage case count",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseCoverageMissingEvidence,
+  nativeManualCaseCoverageSummary.missingEvidence,
+  "final completion decision audit must inspect native/manual case coverage missing evidence count",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseCoverageMissingRequiredEvidence,
+  nativeManualCaseCoverageSummary.missingRequiredEvidence,
+  "final completion decision audit must inspect native/manual case coverage missing required evidence count",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseCoverageMissingRequiredSteps,
+  nativeManualCaseCoverageSummary.missingRequiredSteps,
+  "final completion decision audit must inspect native/manual case coverage missing required steps",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseCoverageMissingExpectedResults,
+  nativeManualCaseCoverageSummary.missingExpectedResults,
+  "final completion decision audit must inspect native/manual case coverage missing expected results",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseCoverageMissingRequiredOutcomeNotes,
+  nativeManualCaseCoverageSummary.missingRequiredOutcomeNotes,
+  "final completion decision audit must inspect native/manual case coverage missing required outcome notes",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseCoverageCaptureCommands,
+  nativeManualCaseCoverageSummary.captureCommandCount,
+  "final completion decision audit must inspect native/manual case coverage capture command count",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseCoverageReadyCaptureCommands,
+  nativeManualCaseCoverageSummary.captureManifestReadyCommandCount,
+  "final completion decision audit must inspect native/manual case coverage ready capture commands",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseCoverageInvalidCaptureArtifacts,
+  nativeManualCaseCoverageSummary.captureManifestInvalidArtifactCount,
+  "final completion decision audit must inspect native/manual case coverage invalid capture artifacts",
 );
 assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.nativeManualArtifactMatrixComplete,
@@ -36209,6 +36266,8 @@ const completionAuditMarkdown = [
   `  - Completion claim mismatches: ${finalCompletionDecisionAudit.inspectedEvidence.completionClaimMismatches}`,
   `  - Proxy artifact groups/mapped/rejected/missing: ${finalCompletionDecisionAudit.inspectedEvidence.proxyArtifactGroups}/${finalCompletionDecisionAudit.inspectedEvidence.proxyMappedArtifactGroups}/${finalCompletionDecisionAudit.inspectedEvidence.rejectedProxySignals}/${finalCompletionDecisionAudit.inspectedEvidence.missingProxyArtifactGroups + finalCompletionDecisionAudit.inspectedEvidence.missingRejectedProxySignals}`,
   `  - Native/manual required/ready/blocked cases: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualRequiredCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualReadyCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualBlockedCases}`,
+  `  - Native/manual case coverage cases/missing/required/steps/expected/outcome: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseCoverageCaseCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseCoverageMissingEvidence}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseCoverageMissingRequiredEvidence}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseCoverageMissingRequiredSteps}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseCoverageMissingExpectedResults}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseCoverageMissingRequiredOutcomeNotes}`,
+  `  - Native/manual case coverage capture commands/ready/invalid: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseCoverageCaptureCommands}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseCoverageReadyCaptureCommands}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseCoverageInvalidCaptureArtifacts}`,
   `  - Native/manual execution buckets/assigned/command-matrix/commands: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketsAllCasesAssigned}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCommandMatrixComplete}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCommandReferenceCount}`,
   `  - Native/manual connected-device commands/result-entry matrix/fields/blocked: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualConnectedDeviceSequenceCommands}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualResultEntryMatrixComplete}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualResultEntryRequiredFieldReferences}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualResultEntryBlockedCases}`,
   `  - Native/manual blocker groups/closed/ready/gate refs: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualBlockerGroups}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualClosedBlockerGroups}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualReadyBlockerGroups}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualClosedGateReferences + finalCompletionDecisionAudit.inspectedEvidence.nativeManualOpenGateReferences}`,
@@ -37273,6 +37332,12 @@ assert(
     ) &&
     completionAuditMarkdown.includes(
       `  - Native/manual required/ready/blocked cases: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualRequiredCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualReadyCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualBlockedCases}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Native/manual case coverage cases/missing/required/steps/expected/outcome: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseCoverageCaseCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseCoverageMissingEvidence}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseCoverageMissingRequiredEvidence}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseCoverageMissingRequiredSteps}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseCoverageMissingExpectedResults}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseCoverageMissingRequiredOutcomeNotes}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Native/manual case coverage capture commands/ready/invalid: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseCoverageCaptureCommands}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseCoverageReadyCaptureCommands}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseCoverageInvalidCaptureArtifacts}`,
     ) &&
     completionAuditMarkdown.includes(
       `  - Native/manual execution buckets/assigned/command-matrix/commands: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketsAllCasesAssigned}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCommandMatrixComplete}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCommandReferenceCount}`,
