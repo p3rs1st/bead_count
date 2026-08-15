@@ -539,6 +539,38 @@ type ManualPlanNegativeCompletionBoundary = {
   blockedUntil: string;
 };
 
+type LocalAuditCompletionBoundary = {
+  isCompletionEvidence: boolean;
+  localPrerequisiteAuditOnly: boolean;
+  startsWebServer: boolean;
+  executesWebPlaywrightRerun: boolean;
+  executesNativeManualCases: boolean;
+  collectsNativeEvidence: boolean;
+  repeatsBlockedNativeAttempts: boolean;
+  createsOrAppliesCompletedCandidate: boolean;
+  editsLiveManualResults: boolean;
+  clearsCompletionAuditBlockers: boolean;
+  requiresWebUiRerunOrSavedWebEvidence: boolean;
+  requiresRealNativeManualEvidence: boolean;
+  requiresZeroBlockerCompletionAudit: boolean;
+  blockedUntil: string;
+};
+
+type TestEvidenceIntegrityCompletionBoundary = {
+  isCompletionEvidence: boolean;
+  savedEvidenceIntegrityOnly: boolean;
+  executesAppWorkflows: boolean;
+  executesNativeManualCases: boolean;
+  collectsNativeEvidence: boolean;
+  judgesBlockedNativeEvidenceComplete: boolean;
+  createsOrAppliesCompletedCandidate: boolean;
+  editsLiveManualResults: boolean;
+  clearsCompletionAuditBlockers: boolean;
+  requiresRealNativeManualEvidence: boolean;
+  requiresZeroBlockerCompletionAudit: boolean;
+  blockedUntil: string;
+};
+
 type NativeAppLaunchPrepCompletionBoundary = {
   isCompletionEvidence: boolean;
   launchPrepOnly: boolean;
@@ -5161,6 +5193,7 @@ const localAuditReport = JSON.parse(readText("docs/test-cases/local-audit-report
     durationMs: number;
   }>;
   intentionallyExcluded: Array<{ command: string; reason: string }>;
+  completionBoundary: LocalAuditCompletionBoundary;
   limitation: string;
 };
 const readmeEntrypointReport = JSON.parse(readText("docs/test-cases/readme-entrypoint-report.json")) as {
@@ -5667,6 +5700,7 @@ const testEvidenceIntegrityReport = JSON.parse(readText("docs/test-cases/test-ev
     allowedEmpty: boolean;
     allowedInvalidSignature: boolean;
   }>;
+  completionBoundary: TestEvidenceIntegrityCompletionBoundary;
   assertions: string[];
   limitation: string;
 };
@@ -9360,6 +9394,42 @@ assert(
   localAuditReport.steps.every((step) => Number.isInteger(step.durationMs) && step.durationMs >= 0),
   "local audit report must include per-step durations",
 );
+assert.deepEqual(
+  localAuditReport.completionBoundary,
+  {
+    isCompletionEvidence: false,
+    localPrerequisiteAuditOnly: true,
+    startsWebServer: false,
+    executesWebPlaywrightRerun: false,
+    executesNativeManualCases: false,
+    collectsNativeEvidence: false,
+    repeatsBlockedNativeAttempts: false,
+    createsOrAppliesCompletedCandidate: false,
+    editsLiveManualResults: false,
+    clearsCompletionAuditBlockers: false,
+    requiresWebUiRerunOrSavedWebEvidence: true,
+    requiresRealNativeManualEvidence: true,
+    requiresZeroBlockerCompletionAudit: true,
+    blockedUntil: "saved Web evidence plus real native/manual execution, completed result candidate apply, and zero-blocker completion audit",
+  },
+  "local audit completion boundary must keep prerequisite verification separate from final completion evidence",
+);
+assert.equal(localAuditReport.completionBoundary.isCompletionEvidence, false, "local audit must not be completion evidence");
+assert.equal(
+  localAuditReport.completionBoundary.executesNativeManualCases,
+  false,
+  "local audit must not claim native/manual execution",
+);
+assert.equal(
+  localAuditReport.completionBoundary.repeatsBlockedNativeAttempts,
+  false,
+  "local audit must not repeat blocked native attempts",
+);
+assert(
+  localAuditReport.completionBoundary.blockedUntil.includes("real native/manual execution") &&
+    localAuditReport.completionBoundary.blockedUntil.includes("zero-blocker completion audit"),
+  "local audit completion boundary must name real execution and final audit gates",
+);
 assert.equal(readmeEntrypointReport.passed, true, "README entrypoint report must pass");
 assertSourceSnapshotsCurrent(
   "README entrypoint report",
@@ -10770,6 +10840,45 @@ assert.deepEqual(
   testEvidenceIntegrityReport.assertions,
   [...expectedTestEvidenceIntegrityAssertions],
   "test evidence integrity report assertion list changed unexpectedly",
+);
+assert.deepEqual(
+  testEvidenceIntegrityReport.completionBoundary,
+  {
+    isCompletionEvidence: false,
+    savedEvidenceIntegrityOnly: true,
+    executesAppWorkflows: false,
+    executesNativeManualCases: false,
+    collectsNativeEvidence: false,
+    judgesBlockedNativeEvidenceComplete: false,
+    createsOrAppliesCompletedCandidate: false,
+    editsLiveManualResults: false,
+    clearsCompletionAuditBlockers: false,
+    requiresRealNativeManualEvidence: true,
+    requiresZeroBlockerCompletionAudit: true,
+    blockedUntil:
+      "real native/manual execution, complete saved native evidence, completed result candidate apply, and zero-blocker completion audit",
+  },
+  "test evidence integrity completion boundary must keep saved-file checks separate from final completion evidence",
+);
+assert.equal(
+  testEvidenceIntegrityReport.completionBoundary.isCompletionEvidence,
+  false,
+  "test evidence integrity must not be completion evidence",
+);
+assert.equal(
+  testEvidenceIntegrityReport.completionBoundary.executesNativeManualCases,
+  false,
+  "test evidence integrity must not execute native/manual cases",
+);
+assert.equal(
+  testEvidenceIntegrityReport.completionBoundary.judgesBlockedNativeEvidenceComplete,
+  false,
+  "test evidence integrity must not judge blocked native evidence complete",
+);
+assert(
+  testEvidenceIntegrityReport.completionBoundary.blockedUntil.includes("real native/manual execution") &&
+    testEvidenceIntegrityReport.completionBoundary.blockedUntil.includes("zero-blocker completion audit"),
+  "test evidence integrity completion boundary must name real execution and final audit gates",
 );
 assert(
   /does not execute native\/manual workflows/.test(testEvidenceIntegrityReport.limitation),

@@ -48,6 +48,23 @@ type NativeDirectBuildAttemptReport = {
   };
 };
 
+type LocalAuditCompletionBoundary = {
+  isCompletionEvidence: boolean;
+  localPrerequisiteAuditOnly: boolean;
+  startsWebServer: boolean;
+  executesWebPlaywrightRerun: boolean;
+  executesNativeManualCases: boolean;
+  collectsNativeEvidence: boolean;
+  repeatsBlockedNativeAttempts: boolean;
+  createsOrAppliesCompletedCandidate: boolean;
+  editsLiveManualResults: boolean;
+  clearsCompletionAuditBlockers: boolean;
+  requiresWebUiRerunOrSavedWebEvidence: boolean;
+  requiresRealNativeManualEvidence: boolean;
+  requiresZeroBlockerCompletionAudit: boolean;
+  blockedUntil: string;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "local-audit-report.json");
 const NATIVE_DIRECT_BUILD_ATTEMPT_REPORT_PATH = path.join(ARTIFACT_DIR, "native-direct-build-attempt-report.json");
@@ -1052,6 +1069,65 @@ const main = async () => {
   const auditDurationMs = Date.now() - auditStartedAtMs;
   const failedSteps = stepResults.filter((step) => !step.passed);
 
+  const completionBoundary: LocalAuditCompletionBoundary = {
+    isCompletionEvidence: false,
+    localPrerequisiteAuditOnly: true,
+    startsWebServer: false,
+    executesWebPlaywrightRerun: false,
+    executesNativeManualCases: false,
+    collectsNativeEvidence: false,
+    repeatsBlockedNativeAttempts: false,
+    createsOrAppliesCompletedCandidate: false,
+    editsLiveManualResults: false,
+    clearsCompletionAuditBlockers: false,
+    requiresWebUiRerunOrSavedWebEvidence: true,
+    requiresRealNativeManualEvidence: true,
+    requiresZeroBlockerCompletionAudit: true,
+    blockedUntil: "saved Web evidence plus real native/manual execution, completed result candidate apply, and zero-blocker completion audit",
+  };
+
+  assert.equal(completionBoundary.isCompletionEvidence, false, "local audit must not be final completion evidence");
+  assert.equal(completionBoundary.localPrerequisiteAuditOnly, true, "local audit must identify itself as prerequisite-only");
+  assert.equal(completionBoundary.startsWebServer, false, "local audit must not claim to start the Web server");
+  assert.equal(
+    completionBoundary.executesWebPlaywrightRerun,
+    false,
+    "local audit must not claim to rerun Web Playwright directly",
+  );
+  assert.equal(completionBoundary.executesNativeManualCases, false, "local audit must not execute native/manual cases");
+  assert.equal(completionBoundary.collectsNativeEvidence, false, "local audit must not collect native evidence");
+  assert.equal(
+    completionBoundary.repeatsBlockedNativeAttempts,
+    false,
+    "local audit must not repeat blocked native attempts",
+  );
+  assert.equal(
+    completionBoundary.createsOrAppliesCompletedCandidate,
+    false,
+    "local audit must not create or apply completed candidates",
+  );
+  assert.equal(completionBoundary.editsLiveManualResults, false, "local audit must not edit live manual results");
+  assert.equal(
+    completionBoundary.clearsCompletionAuditBlockers,
+    false,
+    "local audit must not clear completion audit blockers",
+  );
+  assert.equal(
+    completionBoundary.requiresRealNativeManualEvidence,
+    true,
+    "local audit must require real native/manual evidence",
+  );
+  assert.equal(
+    completionBoundary.requiresZeroBlockerCompletionAudit,
+    true,
+    "local audit must require a zero-blocker completion audit",
+  );
+  assert(
+    /real native\/manual execution/.test(completionBoundary.blockedUntil) &&
+      /zero-blocker completion audit/.test(completionBoundary.blockedUntil),
+    "local audit completion boundary must name real native/manual execution and final audit gates",
+  );
+
   const report = {
     generatedAt: new Date().toISOString(),
     sourceSnapshots: buildSourceSnapshots(),
@@ -1071,6 +1147,7 @@ const main = async () => {
           "Native picker, share-sheet, gesture, and runtime responsiveness validation requires Android/iOS tooling or a real device. This wrapper records readiness and current blocked results only.",
       },
     ],
+    completionBoundary,
     limitation:
       "This local audit runs all prerequisite verification that can execute directly in this shell without an externally running Web server or native device. It records optional QA tooling availability, and reuses the existing Android emulator probe report instead of repeating the known no-KVM emulator launch. It does not replace Web Playwright reruns, native/manual execution, or the final completion audit.",
   };

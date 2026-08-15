@@ -73,6 +73,21 @@ type NativeTargetSignalReport = {
   };
 };
 
+type TestEvidenceIntegrityCompletionBoundary = {
+  isCompletionEvidence: boolean;
+  savedEvidenceIntegrityOnly: boolean;
+  executesAppWorkflows: boolean;
+  executesNativeManualCases: boolean;
+  collectsNativeEvidence: boolean;
+  judgesBlockedNativeEvidenceComplete: boolean;
+  createsOrAppliesCompletedCandidate: boolean;
+  editsLiveManualResults: boolean;
+  clearsCompletionAuditBlockers: boolean;
+  requiresRealNativeManualEvidence: boolean;
+  requiresZeroBlockerCompletionAudit: boolean;
+  blockedUntil: string;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "test-evidence-integrity-report.json");
 const DEFAULT_COMPLETED_CANDIDATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.completed-candidate.json");
@@ -574,6 +589,66 @@ assert.deepEqual(
   "saved test evidence extension matrix changed unexpectedly",
 );
 
+const completionBoundary: TestEvidenceIntegrityCompletionBoundary = {
+  isCompletionEvidence: false,
+  savedEvidenceIntegrityOnly: true,
+  executesAppWorkflows: false,
+  executesNativeManualCases: false,
+  collectsNativeEvidence: false,
+  judgesBlockedNativeEvidenceComplete: false,
+  createsOrAppliesCompletedCandidate: false,
+  editsLiveManualResults: false,
+  clearsCompletionAuditBlockers: false,
+  requiresRealNativeManualEvidence: true,
+  requiresZeroBlockerCompletionAudit: true,
+  blockedUntil: "real native/manual execution, complete saved native evidence, completed result candidate apply, and zero-blocker completion audit",
+};
+
+assert.equal(completionBoundary.isCompletionEvidence, false, "test evidence integrity must not be final completion evidence");
+assert.equal(
+  completionBoundary.savedEvidenceIntegrityOnly,
+  true,
+  "test evidence integrity must identify itself as saved-evidence integrity only",
+);
+assert.equal(completionBoundary.executesAppWorkflows, false, "test evidence integrity must not execute app workflows");
+assert.equal(
+  completionBoundary.executesNativeManualCases,
+  false,
+  "test evidence integrity must not execute native/manual cases",
+);
+assert.equal(completionBoundary.collectsNativeEvidence, false, "test evidence integrity must not collect native evidence");
+assert.equal(
+  completionBoundary.judgesBlockedNativeEvidenceComplete,
+  false,
+  "test evidence integrity must not judge blocked native evidence complete",
+);
+assert.equal(
+  completionBoundary.createsOrAppliesCompletedCandidate,
+  false,
+  "test evidence integrity must not create or apply completed candidates",
+);
+assert.equal(completionBoundary.editsLiveManualResults, false, "test evidence integrity must not edit live manual results");
+assert.equal(
+  completionBoundary.clearsCompletionAuditBlockers,
+  false,
+  "test evidence integrity must not clear completion audit blockers",
+);
+assert.equal(
+  completionBoundary.requiresRealNativeManualEvidence,
+  true,
+  "test evidence integrity must require real native/manual evidence",
+);
+assert.equal(
+  completionBoundary.requiresZeroBlockerCompletionAudit,
+  true,
+  "test evidence integrity must require a zero-blocker completion audit",
+);
+assert(
+  /real native\/manual execution/.test(completionBoundary.blockedUntil) &&
+    /zero-blocker completion audit/.test(completionBoundary.blockedUntil),
+  "test evidence integrity completion boundary must name real native/manual execution and final audit gates",
+);
+
 let report = {
   generatedAt: new Date().toISOString(),
   passed: true,
@@ -622,6 +697,7 @@ let report = {
     volatileScriptReasons: volatileGeneratedAtScriptReasons,
   },
   files: evidenceFiles,
+  completionBoundary,
   assertions: [
     "all saved test evidence files are non-empty except known zero-output native command captures",
     "all JSON evidence files parse successfully",
