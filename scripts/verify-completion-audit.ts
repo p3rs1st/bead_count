@@ -483,6 +483,8 @@ type ExitCriterionUnblockPlan = {
   relatedBlockerRequirementCount: number;
   requiredNativeCaseCount: number;
   missingCaptureArtifactCount: number;
+  invalidCaptureArtifactCount: number;
+  captureArtifactBlockerCount: number;
   detail: string;
 };
 
@@ -496,6 +498,8 @@ type DeliverableExitCriterionCoverage = {
   dependsOnNativeManualEvidence: boolean;
   relatedClosurePhase: string | null;
   missingCaptureArtifactCount: number;
+  invalidCaptureArtifactCount: number;
+  captureArtifactBlockerCount: number;
 };
 
 type DeliverableExitCriteriaCoverageRow = {
@@ -505,6 +509,9 @@ type DeliverableExitCriteriaCoverageRow = {
   nativeCaseCount: number;
   blockedExitCriteriaCount: number;
   nativeManualDependentBlockedCount: number;
+  missingCaptureArtifactCount: number;
+  invalidCaptureArtifactCount: number;
+  captureArtifactBlockerCount: number;
   blockedExitCriteriaIds: string[];
   criteria: DeliverableExitCriterionCoverage[];
 };
@@ -518,6 +525,9 @@ type PromptExitCriteriaCoverageRow = {
   nativeCaseCount: number;
   blockedExitCriteriaCount: number;
   nativeManualDependentBlockedCount: number;
+  missingCaptureArtifactCount: number;
+  invalidCaptureArtifactCount: number;
+  captureArtifactBlockerCount: number;
   blockedExitCriteriaIds: string[];
   criteria: DeliverableExitCriterionCoverage[];
 };
@@ -30847,6 +30857,12 @@ const exitCriterionClosureSignalById = {
   "candidate-applied": "candidate_not_applied",
   "zero-blocker-completion-audit": "manual_cases_still_required",
 } as const;
+const nativeManualCaptureManifestMissingArtifactCount =
+  nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount;
+const nativeManualCaptureManifestInvalidArtifactCount =
+  nativeManualExecutionQueueReport.captureEvidenceManifestSummary.invalidArtifactCount ?? 0;
+const nativeManualCaptureManifestBlockerCount =
+  nativeManualCaptureManifestMissingArtifactCount + nativeManualCaptureManifestInvalidArtifactCount;
 const exitCriteriaClosureTrace = completionExitCriteria.map((criterion) => {
   const phase = exitCriterionClosurePhaseById[criterion.id as keyof typeof exitCriterionClosurePhaseById];
   const closureBlockingSignal =
@@ -30898,6 +30914,8 @@ const exitCriterionUnblockPlanById = {
     dependsOnNativeManualEvidence: false,
     requiredNativeCaseCount: 0,
     missingCaptureArtifactCount: 0,
+    invalidCaptureArtifactCount: 0,
+    captureArtifactBlockerCount: 0,
   },
   "session-preflight-ready": {
     unblockScope: "session-preflight",
@@ -30907,6 +30925,8 @@ const exitCriterionUnblockPlanById = {
     dependsOnNativeManualEvidence: true,
     requiredNativeCaseCount: nativeManualExecutionQueueReport.totals.caseCount,
     missingCaptureArtifactCount: 0,
+    invalidCaptureArtifactCount: 0,
+    captureArtifactBlockerCount: 0,
   },
   "capture-artifacts-complete": {
     unblockScope: "capture-evidence",
@@ -30915,7 +30935,9 @@ const exitCriterionUnblockPlanById = {
     prerequisiteCriteria: ["native-target-signal", "session-preflight-ready"],
     dependsOnNativeManualEvidence: true,
     requiredNativeCaseCount: nativeManualExecutionQueueReport.totals.caseCount,
-    missingCaptureArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
+    missingCaptureArtifactCount: nativeManualCaptureManifestMissingArtifactCount,
+    invalidCaptureArtifactCount: nativeManualCaptureManifestInvalidArtifactCount,
+    captureArtifactBlockerCount: nativeManualCaptureManifestBlockerCount,
   },
   "completed-candidate-present": {
     unblockScope: "completed-candidate",
@@ -30924,7 +30946,9 @@ const exitCriterionUnblockPlanById = {
     prerequisiteCriteria: ["native-target-signal", "session-preflight-ready", "capture-artifacts-complete"],
     dependsOnNativeManualEvidence: true,
     requiredNativeCaseCount: nativeManualExecutionQueueReport.totals.caseCount,
-    missingCaptureArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
+    missingCaptureArtifactCount: nativeManualCaptureManifestMissingArtifactCount,
+    invalidCaptureArtifactCount: nativeManualCaptureManifestInvalidArtifactCount,
+    captureArtifactBlockerCount: nativeManualCaptureManifestBlockerCount,
   },
   "candidate-ready-for-apply": {
     unblockScope: "candidate-readiness",
@@ -30938,7 +30962,9 @@ const exitCriterionUnblockPlanById = {
     ],
     dependsOnNativeManualEvidence: true,
     requiredNativeCaseCount: nativeManualExecutionQueueReport.totals.caseCount,
-    missingCaptureArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
+    missingCaptureArtifactCount: nativeManualCaptureManifestMissingArtifactCount,
+    invalidCaptureArtifactCount: nativeManualCaptureManifestInvalidArtifactCount,
+    captureArtifactBlockerCount: nativeManualCaptureManifestBlockerCount,
   },
   "candidate-applied": {
     unblockScope: "candidate-apply",
@@ -30953,7 +30979,9 @@ const exitCriterionUnblockPlanById = {
     ],
     dependsOnNativeManualEvidence: true,
     requiredNativeCaseCount: nativeManualExecutionQueueReport.totals.caseCount,
-    missingCaptureArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
+    missingCaptureArtifactCount: nativeManualCaptureManifestMissingArtifactCount,
+    invalidCaptureArtifactCount: nativeManualCaptureManifestInvalidArtifactCount,
+    captureArtifactBlockerCount: nativeManualCaptureManifestBlockerCount,
   },
   "zero-blocker-completion-audit": {
     unblockScope: "completion-audit",
@@ -30969,7 +30997,9 @@ const exitCriterionUnblockPlanById = {
     ],
     dependsOnNativeManualEvidence: true,
     requiredNativeCaseCount: nativeManualExecutionQueueReport.totals.caseCount,
-    missingCaptureArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
+    missingCaptureArtifactCount: nativeManualCaptureManifestMissingArtifactCount,
+    invalidCaptureArtifactCount: nativeManualCaptureManifestInvalidArtifactCount,
+    captureArtifactBlockerCount: nativeManualCaptureManifestBlockerCount,
   },
 } satisfies Record<
   string,
@@ -31005,6 +31035,8 @@ const exitCriteriaUnblockPlans: ExitCriterionUnblockPlan[] = completionExitCrite
     relatedBlockerRequirementCount: trace.matchingPhaseReferenceCount,
     requiredNativeCaseCount: plan.requiredNativeCaseCount,
     missingCaptureArtifactCount: plan.missingCaptureArtifactCount,
+    invalidCaptureArtifactCount: plan.invalidCaptureArtifactCount,
+    captureArtifactBlockerCount: plan.captureArtifactBlockerCount,
     detail: criterion.detail,
   };
 });
@@ -31018,7 +31050,9 @@ const exitCriteriaUnblockPlanSummary = {
   globalTargetGateCount: exitCriteriaUnblockPlans.filter((plan) => plan.unblockScope === "global-native-target").length,
   maxPrerequisiteDepth: Math.max(...exitCriteriaUnblockPlans.map((plan) => plan.prerequisiteCriteria.length)),
   requiredNativeCaseCount: nativeManualExecutionQueueReport.totals.caseCount,
-  missingCaptureArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
+  missingCaptureArtifactCount: nativeManualCaptureManifestMissingArtifactCount,
+  invalidCaptureArtifactCount: nativeManualCaptureManifestInvalidArtifactCount,
+  captureArtifactBlockerCount: nativeManualCaptureManifestBlockerCount,
   plans: exitCriteriaUnblockPlans,
 };
 const finalizationSequenceStepByCriterionId = {
@@ -31172,10 +31206,14 @@ const exitCriterionCoverageFromPlan = (plan: ExitCriterionUnblockPlan): Delivera
   dependsOnNativeManualEvidence: plan.dependsOnNativeManualEvidence,
   relatedClosurePhase: plan.relatedClosurePhase,
   missingCaptureArtifactCount: plan.missingCaptureArtifactCount,
+  invalidCaptureArtifactCount: plan.invalidCaptureArtifactCount,
+  captureArtifactBlockerCount: plan.captureArtifactBlockerCount,
 });
 const deliverableExitCriteriaCoverageRows: DeliverableExitCriteriaCoverageRow[] = objectiveDeliverables.map((deliverable) => {
   const blockedPlans =
     deliverable.status === "covered" ? [] : exitCriteriaUnblockPlans.filter((plan) => plan.status === "blocked");
+  const blockedCapturePlans = blockedPlans.filter((plan) => plan.captureArtifactBlockerCount > 0);
+  const hasCaptureArtifactBlocker = blockedCapturePlans.length > 0;
   return {
     deliverableId: deliverable.id,
     status: deliverable.status,
@@ -31183,6 +31221,9 @@ const deliverableExitCriteriaCoverageRows: DeliverableExitCriteriaCoverageRow[] 
     nativeCaseCount: deliverable.nativeCaseIds?.length ?? 0,
     blockedExitCriteriaCount: blockedPlans.length,
     nativeManualDependentBlockedCount: blockedPlans.filter((plan) => plan.dependsOnNativeManualEvidence).length,
+    missingCaptureArtifactCount: hasCaptureArtifactBlocker ? nativeManualCaptureManifestMissingArtifactCount : 0,
+    invalidCaptureArtifactCount: hasCaptureArtifactBlocker ? nativeManualCaptureManifestInvalidArtifactCount : 0,
+    captureArtifactBlockerCount: hasCaptureArtifactBlocker ? nativeManualCaptureManifestBlockerCount : 0,
     blockedExitCriteriaIds: blockedPlans.map((plan) => plan.id),
     criteria: blockedPlans.map(exitCriterionCoverageFromPlan),
   };
@@ -31192,11 +31233,22 @@ const deliverableExitCriteriaCoverageSummary = {
   blockedDeliverableCount: deliverableExitCriteriaCoverageRows.filter((row) => row.blockedExitCriteriaCount > 0).length,
   blockedExitCriteriaCount: exitCriteriaUnblockPlanSummary.blockedCount,
   nativeManualDependentBlockedCount: exitCriteriaUnblockPlanSummary.nativeManualDependentCount,
+  missingCaptureArtifactCount: deliverableExitCriteriaCoverageRows.some((row) => row.captureArtifactBlockerCount > 0)
+    ? nativeManualCaptureManifestMissingArtifactCount
+    : 0,
+  invalidCaptureArtifactCount: deliverableExitCriteriaCoverageRows.some((row) => row.captureArtifactBlockerCount > 0)
+    ? nativeManualCaptureManifestInvalidArtifactCount
+    : 0,
+  captureArtifactBlockerCount: deliverableExitCriteriaCoverageRows.some((row) => row.captureArtifactBlockerCount > 0)
+    ? nativeManualCaptureManifestBlockerCount
+    : 0,
   rows: deliverableExitCriteriaCoverageRows,
 };
 const promptExitCriteriaCoverageRows: PromptExitCriteriaCoverageRow[] = promptToArtifactChecklist.map((promptItem) => {
   const blockedPlans =
     promptItem.status === "covered" ? [] : exitCriteriaUnblockPlans.filter((plan) => plan.status === "blocked");
+  const blockedCapturePlans = blockedPlans.filter((plan) => plan.captureArtifactBlockerCount > 0);
+  const hasCaptureArtifactBlocker = blockedCapturePlans.length > 0;
   return {
     promptId: promptItem.id,
     promptItem: promptItem.promptItem,
@@ -31206,6 +31258,9 @@ const promptExitCriteriaCoverageRows: PromptExitCriteriaCoverageRow[] = promptTo
     nativeCaseCount: promptItem.nativeCaseIds?.length ?? 0,
     blockedExitCriteriaCount: blockedPlans.length,
     nativeManualDependentBlockedCount: blockedPlans.filter((plan) => plan.dependsOnNativeManualEvidence).length,
+    missingCaptureArtifactCount: hasCaptureArtifactBlocker ? nativeManualCaptureManifestMissingArtifactCount : 0,
+    invalidCaptureArtifactCount: hasCaptureArtifactBlocker ? nativeManualCaptureManifestInvalidArtifactCount : 0,
+    captureArtifactBlockerCount: hasCaptureArtifactBlocker ? nativeManualCaptureManifestBlockerCount : 0,
     blockedExitCriteriaIds: blockedPlans.map((plan) => plan.id),
     criteria: blockedPlans.map(exitCriterionCoverageFromPlan),
   };
@@ -31215,6 +31270,15 @@ const promptExitCriteriaCoverageSummary = {
   blockedPromptCount: promptExitCriteriaCoverageRows.filter((row) => row.blockedExitCriteriaCount > 0).length,
   blockedExitCriteriaCount: exitCriteriaUnblockPlanSummary.blockedCount,
   nativeManualDependentBlockedCount: exitCriteriaUnblockPlanSummary.nativeManualDependentCount,
+  missingCaptureArtifactCount: promptExitCriteriaCoverageRows.some((row) => row.captureArtifactBlockerCount > 0)
+    ? nativeManualCaptureManifestMissingArtifactCount
+    : 0,
+  invalidCaptureArtifactCount: promptExitCriteriaCoverageRows.some((row) => row.captureArtifactBlockerCount > 0)
+    ? nativeManualCaptureManifestInvalidArtifactCount
+    : 0,
+  captureArtifactBlockerCount: promptExitCriteriaCoverageRows.some((row) => row.captureArtifactBlockerCount > 0)
+    ? nativeManualCaptureManifestBlockerCount
+    : 0,
   rows: promptExitCriteriaCoverageRows,
 };
 const completionEvidenceBoundaryAudit = {
@@ -31334,8 +31398,18 @@ assert.equal(
 );
 assert.equal(
   exitCriteriaUnblockPlanSummary.missingCaptureArtifactCount,
-  nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
+  nativeManualCaptureManifestMissingArtifactCount,
   "exit criteria unblock plan missing capture artifacts must mirror the execution queue",
+);
+assert.equal(
+  exitCriteriaUnblockPlanSummary.invalidCaptureArtifactCount,
+  nativeManualCaptureManifestInvalidArtifactCount,
+  "exit criteria unblock plan invalid capture artifacts must mirror the execution queue",
+);
+assert.equal(
+  exitCriteriaUnblockPlanSummary.captureArtifactBlockerCount,
+  nativeManualCaptureManifestBlockerCount,
+  "exit criteria unblock plan capture artifact blockers must include missing plus invalid artifacts",
 );
 assert.deepEqual(
   exitCriteriaUnblockPlanSummary.plans.map((plan) => plan.id),
@@ -31384,7 +31458,18 @@ for (const [index, plan] of exitCriteriaUnblockPlanSummary.plans.entries()) {
   } else {
     assert.equal(plan.requiredNativeCaseCount, 0, `${plan.id} non-native unblock plan must not claim native/manual cases`);
     assert.equal(plan.missingCaptureArtifactCount, 0, `${plan.id} non-native unblock plan must not claim capture artifacts`);
+    assert.equal(plan.invalidCaptureArtifactCount, 0, `${plan.id} non-native unblock plan must not claim invalid artifacts`);
+    assert.equal(
+      plan.captureArtifactBlockerCount,
+      0,
+      `${plan.id} non-native unblock plan must not claim capture artifact blockers`,
+    );
   }
+  assert.equal(
+    plan.captureArtifactBlockerCount,
+    plan.missingCaptureArtifactCount + plan.invalidCaptureArtifactCount,
+    `${plan.id} capture artifact blocker count must combine missing and invalid artifacts`,
+  );
 }
 assert.equal(
   nativeManualFinalizationSequenceAudit.status,
@@ -31588,6 +31673,21 @@ assert.equal(
   exitCriteriaUnblockPlanSummary.nativeManualDependentCount,
   "deliverable exit criteria coverage must mirror native/manual-dependent criterion count",
 );
+assert.equal(
+  deliverableExitCriteriaCoverageSummary.missingCaptureArtifactCount,
+  nativeManualCaptureManifestMissingArtifactCount,
+  "deliverable exit criteria coverage must expose unique missing capture artifact blockers",
+);
+assert.equal(
+  deliverableExitCriteriaCoverageSummary.invalidCaptureArtifactCount,
+  nativeManualCaptureManifestInvalidArtifactCount,
+  "deliverable exit criteria coverage must expose unique invalid capture artifact blockers",
+);
+assert.equal(
+  deliverableExitCriteriaCoverageSummary.captureArtifactBlockerCount,
+  nativeManualCaptureManifestBlockerCount,
+  "deliverable exit criteria coverage must not multiply capture artifact blockers by row or gate count",
+);
 assert.deepEqual(
   deliverableExitCriteriaCoverageSummary.rows.map((row) => row.deliverableId),
   objectiveDeliverables.map((deliverable) => deliverable.id),
@@ -31627,6 +31727,11 @@ for (const row of deliverableExitCriteriaCoverageSummary.rows) {
     row.blockedExitCriteriaCount,
     `${row.deliverableId} exit criteria coverage criteria count mismatch`,
   );
+  assert.equal(
+    row.captureArtifactBlockerCount,
+    row.missingCaptureArtifactCount + row.invalidCaptureArtifactCount,
+    `${row.deliverableId} exit criteria coverage artifact blocker count must combine missing and invalid artifacts`,
+  );
   if (deliverable.status === "covered") {
     assert.equal(
       row.blockedExitCriteriaCount,
@@ -31638,6 +31743,10 @@ for (const row of deliverableExitCriteriaCoverageSummary.rows) {
     assert(
       row.criteria.some((criterion) => criterion.dependsOnNativeManualEvidence),
       `${row.deliverableId} unfinished deliverable must expose native/manual-dependent exit criteria`,
+    );
+    assert(
+      row.invalidCaptureArtifactCount > 0,
+      `${row.deliverableId} unfinished deliverable must expose invalid native/manual capture artifact blockers`,
     );
   }
   for (const criterionCoverage of row.criteria) {
@@ -31683,6 +31792,16 @@ for (const row of deliverableExitCriteriaCoverageSummary.rows) {
       plan.missingCaptureArtifactCount,
       `${row.deliverableId} ${criterionCoverage.id} coverage missing artifact count mismatch`,
     );
+    assert.equal(
+      criterionCoverage.invalidCaptureArtifactCount,
+      plan.invalidCaptureArtifactCount,
+      `${row.deliverableId} ${criterionCoverage.id} coverage invalid artifact count mismatch`,
+    );
+    assert.equal(
+      criterionCoverage.captureArtifactBlockerCount,
+      plan.captureArtifactBlockerCount,
+      `${row.deliverableId} ${criterionCoverage.id} coverage capture artifact blocker count mismatch`,
+    );
     assertKnownUnblockCommand(criterionCoverage.primaryCommand, `${row.deliverableId} ${criterionCoverage.id} exit criteria coverage`);
     assertArtifactReadyOrGeneratedByCompletionAudit(
       criterionCoverage.evidenceArtifact,
@@ -31709,6 +31828,21 @@ assert.equal(
   promptExitCriteriaCoverageSummary.nativeManualDependentBlockedCount,
   exitCriteriaUnblockPlanSummary.nativeManualDependentCount,
   "prompt exit criteria coverage must mirror native/manual-dependent criterion count",
+);
+assert.equal(
+  promptExitCriteriaCoverageSummary.missingCaptureArtifactCount,
+  nativeManualCaptureManifestMissingArtifactCount,
+  "prompt exit criteria coverage must expose unique missing capture artifact blockers",
+);
+assert.equal(
+  promptExitCriteriaCoverageSummary.invalidCaptureArtifactCount,
+  nativeManualCaptureManifestInvalidArtifactCount,
+  "prompt exit criteria coverage must expose unique invalid capture artifact blockers",
+);
+assert.equal(
+  promptExitCriteriaCoverageSummary.captureArtifactBlockerCount,
+  nativeManualCaptureManifestBlockerCount,
+  "prompt exit criteria coverage must not multiply capture artifact blockers by row or gate count",
 );
 assert.deepEqual(
   promptExitCriteriaCoverageSummary.rows.map((row) => row.promptId),
@@ -31763,6 +31897,11 @@ for (const row of promptExitCriteriaCoverageSummary.rows) {
     row.blockedExitCriteriaCount,
     `${row.promptId} exit criteria coverage criteria count mismatch`,
   );
+  assert.equal(
+    row.captureArtifactBlockerCount,
+    row.missingCaptureArtifactCount + row.invalidCaptureArtifactCount,
+    `${row.promptId} exit criteria coverage artifact blocker count must combine missing and invalid artifacts`,
+  );
   if (promptItem.status === "covered") {
     assert.equal(
       row.blockedExitCriteriaCount,
@@ -31774,6 +31913,10 @@ for (const row of promptExitCriteriaCoverageSummary.rows) {
     assert(
       row.criteria.some((criterion) => criterion.dependsOnNativeManualEvidence),
       `${row.promptId} unfinished prompt item must expose native/manual-dependent exit criteria`,
+    );
+    assert(
+      row.invalidCaptureArtifactCount > 0,
+      `${row.promptId} unfinished prompt item must expose invalid native/manual capture artifact blockers`,
     );
   }
   for (const criterionCoverage of row.criteria) {
@@ -35445,6 +35588,8 @@ const completionAuditMarkdown = [
   `- Max prerequisite depth: ${exitCriteriaUnblockPlanSummary.maxPrerequisiteDepth}`,
   `- Required native/manual cases: ${exitCriteriaUnblockPlanSummary.requiredNativeCaseCount}`,
   `- Missing capture artifacts: ${exitCriteriaUnblockPlanSummary.missingCaptureArtifactCount}`,
+  `- Invalid capture artifacts: ${exitCriteriaUnblockPlanSummary.invalidCaptureArtifactCount}`,
+  `- Capture artifact blockers: ${exitCriteriaUnblockPlanSummary.captureArtifactBlockerCount}`,
   "- Ordered unblock steps:",
   ...exitCriteriaUnblockPlanSummary.plans.flatMap((plan, index) => [
     `  - ${index + 1}. ${plan.id}: ${plan.status}`,
@@ -35456,6 +35601,7 @@ const completionAuditMarkdown = [
     `    - Prerequisites: ${plan.prerequisiteCriteria.length ? plan.prerequisiteCriteria.join(", ") : "None"}`,
     `    - Native/manual dependent: ${plan.dependsOnNativeManualEvidence}`,
     `    - Related blocker requirements: ${plan.relatedBlockerRequirementCount}`,
+    `    - Capture artifact blockers: missing=${plan.missingCaptureArtifactCount}; invalid=${plan.invalidCaptureArtifactCount}; total=${plan.captureArtifactBlockerCount}`,
     `    - Detail: ${plan.detail}`,
   ]),
   "",
@@ -35482,17 +35628,19 @@ const completionAuditMarkdown = [
   `- Covered prompt items without blocked exit criteria: ${
     promptExitCriteriaCoverageSummary.promptCount - promptExitCriteriaCoverageSummary.blockedPromptCount
   }`,
+  `- Deliverable capture artifact blockers: missing=${deliverableExitCriteriaCoverageSummary.missingCaptureArtifactCount}; invalid=${deliverableExitCriteriaCoverageSummary.invalidCaptureArtifactCount}; total=${deliverableExitCriteriaCoverageSummary.captureArtifactBlockerCount}`,
+  `- Prompt capture artifact blockers: missing=${promptExitCriteriaCoverageSummary.missingCaptureArtifactCount}; invalid=${promptExitCriteriaCoverageSummary.invalidCaptureArtifactCount}; total=${promptExitCriteriaCoverageSummary.captureArtifactBlockerCount}`,
   "- Deliverable rows:",
   ...deliverableExitCriteriaCoverageSummary.rows.map(
     (row) =>
-      `  - ${row.deliverableId}: status=${row.status}; native cases=${row.nativeCaseCount}; blocked criteria=${row.blockedExitCriteriaCount}; native/manual-dependent=${row.nativeManualDependentBlockedCount}; ids=${row.blockedExitCriteriaIds.length ? row.blockedExitCriteriaIds.join(", ") : "None"}`,
+      `  - ${row.deliverableId}: status=${row.status}; native cases=${row.nativeCaseCount}; blocked criteria=${row.blockedExitCriteriaCount}; native/manual-dependent=${row.nativeManualDependentBlockedCount}; captureBlockers=${row.missingCaptureArtifactCount}/${row.invalidCaptureArtifactCount}/${row.captureArtifactBlockerCount}; ids=${row.blockedExitCriteriaIds.length ? row.blockedExitCriteriaIds.join(", ") : "None"}`,
   ),
   "- Blocked prompt rows:",
   ...promptExitCriteriaCoverageSummary.rows
     .filter((row) => row.blockedExitCriteriaCount > 0)
     .map(
       (row) =>
-        `  - ${row.promptId} ${row.promptItem}: status=${row.status}; native cases=${row.nativeCaseCount}; blocked criteria=${row.blockedExitCriteriaCount}; native/manual-dependent=${row.nativeManualDependentBlockedCount}; ids=${row.blockedExitCriteriaIds.join(", ")}`,
+        `  - ${row.promptId} ${row.promptItem}: status=${row.status}; native cases=${row.nativeCaseCount}; blocked criteria=${row.blockedExitCriteriaCount}; native/manual-dependent=${row.nativeManualDependentBlockedCount}; captureBlockers=${row.missingCaptureArtifactCount}/${row.invalidCaptureArtifactCount}/${row.captureArtifactBlockerCount}; ids=${row.blockedExitCriteriaIds.join(", ")}`,
     ),
   "",
   "## Native Manual Finalization Sequence",
@@ -36449,7 +36597,10 @@ assert(
     completionAuditMarkdown.includes(`- Satisfied criteria: ${exitCriteriaUnblockPlanSummary.satisfiedCount}`) &&
     completionAuditMarkdown.includes(`- Global target gates: ${exitCriteriaUnblockPlanSummary.globalTargetGateCount}`) &&
     completionAuditMarkdown.includes(`- Max prerequisite depth: ${exitCriteriaUnblockPlanSummary.maxPrerequisiteDepth}`) &&
-    completionAuditMarkdown.includes(`- Required native/manual cases: ${exitCriteriaUnblockPlanSummary.requiredNativeCaseCount}`),
+    completionAuditMarkdown.includes(`- Required native/manual cases: ${exitCriteriaUnblockPlanSummary.requiredNativeCaseCount}`) &&
+    completionAuditMarkdown.includes(`- Missing capture artifacts: ${exitCriteriaUnblockPlanSummary.missingCaptureArtifactCount}`) &&
+    completionAuditMarkdown.includes(`- Invalid capture artifacts: ${exitCriteriaUnblockPlanSummary.invalidCaptureArtifactCount}`) &&
+    completionAuditMarkdown.includes(`- Capture artifact blockers: ${exitCriteriaUnblockPlanSummary.captureArtifactBlockerCount}`),
   "completion audit markdown summary must expose exit criteria unblock plan counts",
 );
 assert(
@@ -36461,6 +36612,9 @@ assert(
       completionAuditMarkdown.includes(`    - Evidence: \`${plan.evidenceArtifact}\``) &&
       completionAuditMarkdown.includes(
         `    - Prerequisites: ${plan.prerequisiteCriteria.length ? plan.prerequisiteCriteria.join(", ") : "None"}`,
+      ) &&
+      completionAuditMarkdown.includes(
+        `    - Capture artifact blockers: missing=${plan.missingCaptureArtifactCount}; invalid=${plan.invalidCaptureArtifactCount}; total=${plan.captureArtifactBlockerCount}`,
       ) &&
       completionAuditMarkdown.includes(`    - Detail: ${plan.detail}`),
   ),
@@ -36508,13 +36662,19 @@ assert(
       `- Covered prompt items without blocked exit criteria: ${
         promptExitCriteriaCoverageSummary.promptCount - promptExitCriteriaCoverageSummary.blockedPromptCount
       }`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Deliverable capture artifact blockers: missing=${deliverableExitCriteriaCoverageSummary.missingCaptureArtifactCount}; invalid=${deliverableExitCriteriaCoverageSummary.invalidCaptureArtifactCount}; total=${deliverableExitCriteriaCoverageSummary.captureArtifactBlockerCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Prompt capture artifact blockers: missing=${promptExitCriteriaCoverageSummary.missingCaptureArtifactCount}; invalid=${promptExitCriteriaCoverageSummary.invalidCaptureArtifactCount}; total=${promptExitCriteriaCoverageSummary.captureArtifactBlockerCount}`,
     ),
   "completion audit markdown summary must expose exit criteria coverage matrix counts",
 );
 assert(
   deliverableExitCriteriaCoverageSummary.rows.every((row) =>
     completionAuditMarkdown.includes(
-      `  - ${row.deliverableId}: status=${row.status}; native cases=${row.nativeCaseCount}; blocked criteria=${row.blockedExitCriteriaCount}; native/manual-dependent=${row.nativeManualDependentBlockedCount}; ids=${row.blockedExitCriteriaIds.length ? row.blockedExitCriteriaIds.join(", ") : "None"}`,
+      `  - ${row.deliverableId}: status=${row.status}; native cases=${row.nativeCaseCount}; blocked criteria=${row.blockedExitCriteriaCount}; native/manual-dependent=${row.nativeManualDependentBlockedCount}; captureBlockers=${row.missingCaptureArtifactCount}/${row.invalidCaptureArtifactCount}/${row.captureArtifactBlockerCount}; ids=${row.blockedExitCriteriaIds.length ? row.blockedExitCriteriaIds.join(", ") : "None"}`,
     ),
   ),
   "completion audit markdown summary must expose every deliverable exit criteria coverage row",
@@ -36524,7 +36684,7 @@ assert(
     .filter((row) => row.blockedExitCriteriaCount > 0)
     .every((row) =>
       completionAuditMarkdown.includes(
-        `  - ${row.promptId} ${row.promptItem}: status=${row.status}; native cases=${row.nativeCaseCount}; blocked criteria=${row.blockedExitCriteriaCount}; native/manual-dependent=${row.nativeManualDependentBlockedCount}; ids=${row.blockedExitCriteriaIds.join(", ")}`,
+        `  - ${row.promptId} ${row.promptItem}: status=${row.status}; native cases=${row.nativeCaseCount}; blocked criteria=${row.blockedExitCriteriaCount}; native/manual-dependent=${row.nativeManualDependentBlockedCount}; captureBlockers=${row.missingCaptureArtifactCount}/${row.invalidCaptureArtifactCount}/${row.captureArtifactBlockerCount}; ids=${row.blockedExitCriteriaIds.join(", ")}`,
       ),
     ),
   "completion audit markdown summary must expose every blocked prompt exit criteria coverage row",

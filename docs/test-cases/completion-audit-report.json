@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-15T13:34:59.772Z",
+  "generatedAt": "2026-08-15T13:44:54.690Z",
   "sourceSnapshots": [
     {
       "file": "App.tsx",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "4440fedd0428dbb745bea3aa91b2aaa19de94937bc939c98f20e71f1e690e88e"
+      "sha256": "6983496156d494966bf7584318a316d8bf103f16adeef962b2220a711085d7ec"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -315,7 +315,7 @@
     },
     {
       "file": "docs/test-cases/test-evidence-integrity-report.json",
-      "sha256": "802fbba98b00e62577e2dc957f22860748ed1290c2a6cfe8557f831e2ee177da"
+      "sha256": "89214d22b390f8a5108c6387680b035546bd29091d5d273e52e89411a576071e"
     },
     {
       "file": "docs/test-cases/disabled-state-consistency-report.json",
@@ -367,7 +367,7 @@
     },
     {
       "file": "docs/test-cases/native-target-handoff-consistency-report.json",
-      "sha256": "339dee01f1a0e4347a1a0e0ce0bba76040fbd9f27e724a701ec8cfaaf2bc52d4"
+      "sha256": "1dea5fea3222340c9191e556bd215f531482f7d7e2187a32dbf5a8289ac37ee3"
     },
     {
       "file": "docs/test-cases/native-target-signal-wait-report.json",
@@ -427,11 +427,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-handoff.md",
-      "sha256": "fb590f56562b48ee4f9419c1d81702188ec1b6535fe1a1ce41d433f910c799ae"
+      "sha256": "4c2a38a1454bb814e4a2eb51f7ec9b697ce5734d16e245ff017a67bb07ed4061"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "a8ab028af53d444839a9905329a706967b4841b7901b100c0c24097b9c201c79"
+      "sha256": "f8830f5eaefcf55f82e5a820044415baff5cf5bd803a95fbf335a3388a539efa"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
@@ -451,7 +451,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-negative-report.json",
-      "sha256": "e47bef4cbc0c5940566a4646354ffd1afac7d1f80e652de14bed032cb8b5cc9f"
+      "sha256": "1d2c14e2536a8d0266deb659886cba7df3b2fcb121f0409c1922bc3be47834c0"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
@@ -9444,7 +9444,7 @@
     },
     "savedEvidenceIntegrity": {
       "fileCount": 732,
-      "totalBytes": 33905495,
+      "totalBytes": 33979312,
       "downloadedPatternFormat": "webp",
       "downloadedPatternTotalBeads": 680,
       "downloadedPatternColorCount": 15,
@@ -16802,6 +16802,8 @@
       "maxPrerequisiteDepth": 6,
       "requiredNativeCaseCount": 8,
       "missingCaptureArtifactCount": 0,
+      "invalidCaptureArtifactCount": 31,
+      "captureArtifactBlockerCount": 31,
       "plans": [
         {
           "id": "native-target-signal",
@@ -16818,6 +16820,8 @@
           "relatedBlockerRequirementCount": 0,
           "requiredNativeCaseCount": 0,
           "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 0,
+          "captureArtifactBlockerCount": 0,
           "detail": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
         },
         {
@@ -16837,6 +16841,8 @@
           "relatedBlockerRequirementCount": 9,
           "requiredNativeCaseCount": 8,
           "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 0,
+          "captureArtifactBlockerCount": 0,
           "detail": "blocked_no_adb_device"
         },
         {
@@ -16857,6 +16863,8 @@
           "relatedBlockerRequirementCount": 9,
           "requiredNativeCaseCount": 8,
           "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 31,
+          "captureArtifactBlockerCount": 31,
           "detail": "0 capture artifact(s) still missing, 31 invalid"
         },
         {
@@ -16878,6 +16886,8 @@
           "relatedBlockerRequirementCount": 0,
           "requiredNativeCaseCount": 8,
           "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 31,
+          "captureArtifactBlockerCount": 31,
           "detail": "default completed-candidate target requires all current native/manual capture artifacts to exist with current app-source provenance before initialization; run the connected-device capture flow first"
         },
         {
@@ -16900,6 +16910,8 @@
           "relatedBlockerRequirementCount": 9,
           "requiredNativeCaseCount": 8,
           "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 31,
+          "captureArtifactBlockerCount": 31,
           "detail": "not_requested"
         },
         {
@@ -16923,6 +16935,8 @@
           "relatedBlockerRequirementCount": 9,
           "requiredNativeCaseCount": 8,
           "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 31,
+          "captureArtifactBlockerCount": 31,
           "detail": "not_requested"
         },
         {
@@ -16947,6 +16961,8 @@
           "relatedBlockerRequirementCount": 9,
           "requiredNativeCaseCount": 8,
           "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 31,
+          "captureArtifactBlockerCount": 31,
           "detail": "9 blocker group(s) remain"
         }
       ]
@@ -17184,6 +17200,9 @@
       "blockedDeliverableCount": 4,
       "blockedExitCriteriaCount": 7,
       "nativeManualDependentBlockedCount": 6,
+      "missingCaptureArtifactCount": 0,
+      "invalidCaptureArtifactCount": 31,
+      "captureArtifactBlockerCount": 31,
       "rows": [
         {
           "deliverableId": "core-inventory-and-pattern-workflows",
@@ -17197,6 +17216,9 @@
           "nativeCaseCount": 4,
           "blockedExitCriteriaCount": 7,
           "nativeManualDependentBlockedCount": 6,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 31,
+          "captureArtifactBlockerCount": 31,
           "blockedExitCriteriaIds": [
             "native-target-signal",
             "session-preflight-ready",
@@ -17216,7 +17238,9 @@
               "prerequisiteCriteria": [],
               "dependsOnNativeManualEvidence": false,
               "relatedClosurePhase": null,
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 0,
+              "captureArtifactBlockerCount": 0
             },
             {
               "id": "session-preflight-ready",
@@ -17229,7 +17253,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "session-preflight",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 0,
+              "captureArtifactBlockerCount": 0
             },
             {
               "id": "capture-artifacts-complete",
@@ -17243,7 +17269,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "capture-evidence",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "completed-candidate-present",
@@ -17258,7 +17286,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": null,
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "candidate-ready-for-apply",
@@ -17274,7 +17304,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "candidate-readiness",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "candidate-applied",
@@ -17291,7 +17323,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "candidate-apply",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "zero-blocker-completion-audit",
@@ -17309,7 +17343,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "completion-audit",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             }
           ]
         },
@@ -17329,6 +17365,9 @@
           "nativeCaseCount": 8,
           "blockedExitCriteriaCount": 7,
           "nativeManualDependentBlockedCount": 6,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 31,
+          "captureArtifactBlockerCount": 31,
           "blockedExitCriteriaIds": [
             "native-target-signal",
             "session-preflight-ready",
@@ -17348,7 +17387,9 @@
               "prerequisiteCriteria": [],
               "dependsOnNativeManualEvidence": false,
               "relatedClosurePhase": null,
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 0,
+              "captureArtifactBlockerCount": 0
             },
             {
               "id": "session-preflight-ready",
@@ -17361,7 +17402,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "session-preflight",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 0,
+              "captureArtifactBlockerCount": 0
             },
             {
               "id": "capture-artifacts-complete",
@@ -17375,7 +17418,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "capture-evidence",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "completed-candidate-present",
@@ -17390,7 +17435,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": null,
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "candidate-ready-for-apply",
@@ -17406,7 +17453,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "candidate-readiness",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "candidate-applied",
@@ -17423,7 +17472,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "candidate-apply",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "zero-blocker-completion-audit",
@@ -17441,7 +17492,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "completion-audit",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             }
           ]
         },
@@ -17455,6 +17508,9 @@
           "nativeCaseCount": 2,
           "blockedExitCriteriaCount": 7,
           "nativeManualDependentBlockedCount": 6,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 31,
+          "captureArtifactBlockerCount": 31,
           "blockedExitCriteriaIds": [
             "native-target-signal",
             "session-preflight-ready",
@@ -17474,7 +17530,9 @@
               "prerequisiteCriteria": [],
               "dependsOnNativeManualEvidence": false,
               "relatedClosurePhase": null,
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 0,
+              "captureArtifactBlockerCount": 0
             },
             {
               "id": "session-preflight-ready",
@@ -17487,7 +17545,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "session-preflight",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 0,
+              "captureArtifactBlockerCount": 0
             },
             {
               "id": "capture-artifacts-complete",
@@ -17501,7 +17561,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "capture-evidence",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "completed-candidate-present",
@@ -17516,7 +17578,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": null,
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "candidate-ready-for-apply",
@@ -17532,7 +17596,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "candidate-readiness",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "candidate-applied",
@@ -17549,7 +17615,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "candidate-apply",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "zero-blocker-completion-audit",
@@ -17567,7 +17635,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "completion-audit",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             }
           ]
         },
@@ -17587,6 +17657,9 @@
           "nativeCaseCount": 8,
           "blockedExitCriteriaCount": 7,
           "nativeManualDependentBlockedCount": 6,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 31,
+          "captureArtifactBlockerCount": 31,
           "blockedExitCriteriaIds": [
             "native-target-signal",
             "session-preflight-ready",
@@ -17606,7 +17679,9 @@
               "prerequisiteCriteria": [],
               "dependsOnNativeManualEvidence": false,
               "relatedClosurePhase": null,
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 0,
+              "captureArtifactBlockerCount": 0
             },
             {
               "id": "session-preflight-ready",
@@ -17619,7 +17694,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "session-preflight",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 0,
+              "captureArtifactBlockerCount": 0
             },
             {
               "id": "capture-artifacts-complete",
@@ -17633,7 +17710,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "capture-evidence",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "completed-candidate-present",
@@ -17648,7 +17727,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": null,
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "candidate-ready-for-apply",
@@ -17664,7 +17745,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "candidate-readiness",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "candidate-applied",
@@ -17681,7 +17764,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "candidate-apply",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "zero-blocker-completion-audit",
@@ -17699,7 +17784,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "completion-audit",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             }
           ]
         }
@@ -17710,6 +17797,9 @@
       "blockedPromptCount": 14,
       "blockedExitCriteriaCount": 7,
       "nativeManualDependentBlockedCount": 6,
+      "missingCaptureArtifactCount": 0,
+      "invalidCaptureArtifactCount": 31,
+      "captureArtifactBlockerCount": 31,
       "rows": [
         {
           "promptId": "prompt-01",
@@ -17727,6 +17817,9 @@
           "nativeCaseCount": 4,
           "blockedExitCriteriaCount": 7,
           "nativeManualDependentBlockedCount": 6,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 31,
+          "captureArtifactBlockerCount": 31,
           "blockedExitCriteriaIds": [
             "native-target-signal",
             "session-preflight-ready",
@@ -17746,7 +17839,9 @@
               "prerequisiteCriteria": [],
               "dependsOnNativeManualEvidence": false,
               "relatedClosurePhase": null,
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 0,
+              "captureArtifactBlockerCount": 0
             },
             {
               "id": "session-preflight-ready",
@@ -17759,7 +17854,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "session-preflight",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 0,
+              "captureArtifactBlockerCount": 0
             },
             {
               "id": "capture-artifacts-complete",
@@ -17773,7 +17870,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "capture-evidence",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "completed-candidate-present",
@@ -17788,7 +17887,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": null,
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "candidate-ready-for-apply",
@@ -17804,7 +17905,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "candidate-readiness",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "candidate-applied",
@@ -17821,7 +17924,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "candidate-apply",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "zero-blocker-completion-audit",
@@ -17839,7 +17944,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "completion-audit",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             }
           ]
         },
@@ -17863,6 +17970,9 @@
           "nativeCaseCount": 8,
           "blockedExitCriteriaCount": 7,
           "nativeManualDependentBlockedCount": 6,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 31,
+          "captureArtifactBlockerCount": 31,
           "blockedExitCriteriaIds": [
             "native-target-signal",
             "session-preflight-ready",
@@ -17882,7 +17992,9 @@
               "prerequisiteCriteria": [],
               "dependsOnNativeManualEvidence": false,
               "relatedClosurePhase": null,
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 0,
+              "captureArtifactBlockerCount": 0
             },
             {
               "id": "session-preflight-ready",
@@ -17895,7 +18007,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "session-preflight",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 0,
+              "captureArtifactBlockerCount": 0
             },
             {
               "id": "capture-artifacts-complete",
@@ -17909,7 +18023,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "capture-evidence",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "completed-candidate-present",
@@ -17924,7 +18040,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": null,
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "candidate-ready-for-apply",
@@ -17940,7 +18058,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "candidate-readiness",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "candidate-applied",
@@ -17957,7 +18077,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "candidate-apply",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "zero-blocker-completion-audit",
@@ -17975,7 +18097,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "completion-audit",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             }
           ]
         },
@@ -17992,6 +18116,9 @@
           "nativeCaseCount": 1,
           "blockedExitCriteriaCount": 7,
           "nativeManualDependentBlockedCount": 6,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 31,
+          "captureArtifactBlockerCount": 31,
           "blockedExitCriteriaIds": [
             "native-target-signal",
             "session-preflight-ready",
@@ -18011,7 +18138,9 @@
               "prerequisiteCriteria": [],
               "dependsOnNativeManualEvidence": false,
               "relatedClosurePhase": null,
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 0,
+              "captureArtifactBlockerCount": 0
             },
             {
               "id": "session-preflight-ready",
@@ -18024,7 +18153,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "session-preflight",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 0,
+              "captureArtifactBlockerCount": 0
             },
             {
               "id": "capture-artifacts-complete",
@@ -18038,7 +18169,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "capture-evidence",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "completed-candidate-present",
@@ -18053,7 +18186,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": null,
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "candidate-ready-for-apply",
@@ -18069,7 +18204,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "candidate-readiness",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "candidate-applied",
@@ -18086,7 +18223,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "candidate-apply",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "zero-blocker-completion-audit",
@@ -18104,7 +18243,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "completion-audit",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             }
           ]
         },
@@ -18122,6 +18263,9 @@
           "nativeCaseCount": 2,
           "blockedExitCriteriaCount": 7,
           "nativeManualDependentBlockedCount": 6,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 31,
+          "captureArtifactBlockerCount": 31,
           "blockedExitCriteriaIds": [
             "native-target-signal",
             "session-preflight-ready",
@@ -18141,7 +18285,9 @@
               "prerequisiteCriteria": [],
               "dependsOnNativeManualEvidence": false,
               "relatedClosurePhase": null,
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 0,
+              "captureArtifactBlockerCount": 0
             },
             {
               "id": "session-preflight-ready",
@@ -18154,7 +18300,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "session-preflight",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 0,
+              "captureArtifactBlockerCount": 0
             },
             {
               "id": "capture-artifacts-complete",
@@ -18168,7 +18316,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "capture-evidence",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "completed-candidate-present",
@@ -18183,7 +18333,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": null,
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "candidate-ready-for-apply",
@@ -18199,7 +18351,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "candidate-readiness",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "candidate-applied",
@@ -18216,7 +18370,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "candidate-apply",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "zero-blocker-completion-audit",
@@ -18234,7 +18390,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "completion-audit",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             }
           ]
         },
@@ -18249,6 +18407,9 @@
           "nativeCaseCount": 0,
           "blockedExitCriteriaCount": 0,
           "nativeManualDependentBlockedCount": 0,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 0,
+          "captureArtifactBlockerCount": 0,
           "blockedExitCriteriaIds": [],
           "criteria": []
         },
@@ -18263,6 +18424,9 @@
           "nativeCaseCount": 0,
           "blockedExitCriteriaCount": 0,
           "nativeManualDependentBlockedCount": 0,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 0,
+          "captureArtifactBlockerCount": 0,
           "blockedExitCriteriaIds": [],
           "criteria": []
         },
@@ -18277,6 +18441,9 @@
           "nativeCaseCount": 0,
           "blockedExitCriteriaCount": 0,
           "nativeManualDependentBlockedCount": 0,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 0,
+          "captureArtifactBlockerCount": 0,
           "blockedExitCriteriaIds": [],
           "criteria": []
         },
@@ -18291,6 +18458,9 @@
           "nativeCaseCount": 0,
           "blockedExitCriteriaCount": 0,
           "nativeManualDependentBlockedCount": 0,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 0,
+          "captureArtifactBlockerCount": 0,
           "blockedExitCriteriaIds": [],
           "criteria": []
         },
@@ -18308,6 +18478,9 @@
           "nativeCaseCount": 2,
           "blockedExitCriteriaCount": 7,
           "nativeManualDependentBlockedCount": 6,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 31,
+          "captureArtifactBlockerCount": 31,
           "blockedExitCriteriaIds": [
             "native-target-signal",
             "session-preflight-ready",
@@ -18327,7 +18500,9 @@
               "prerequisiteCriteria": [],
               "dependsOnNativeManualEvidence": false,
               "relatedClosurePhase": null,
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 0,
+              "captureArtifactBlockerCount": 0
             },
             {
               "id": "session-preflight-ready",
@@ -18340,7 +18515,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "session-preflight",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 0,
+              "captureArtifactBlockerCount": 0
             },
             {
               "id": "capture-artifacts-complete",
@@ -18354,7 +18531,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "capture-evidence",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "completed-candidate-present",
@@ -18369,7 +18548,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": null,
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "candidate-ready-for-apply",
@@ -18385,7 +18566,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "candidate-readiness",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "candidate-applied",
@@ -18402,7 +18585,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "candidate-apply",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "zero-blocker-completion-audit",
@@ -18420,7 +18605,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "completion-audit",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             }
           ]
         },
@@ -18438,6 +18625,9 @@
           "nativeCaseCount": 2,
           "blockedExitCriteriaCount": 7,
           "nativeManualDependentBlockedCount": 6,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 31,
+          "captureArtifactBlockerCount": 31,
           "blockedExitCriteriaIds": [
             "native-target-signal",
             "session-preflight-ready",
@@ -18457,7 +18647,9 @@
               "prerequisiteCriteria": [],
               "dependsOnNativeManualEvidence": false,
               "relatedClosurePhase": null,
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 0,
+              "captureArtifactBlockerCount": 0
             },
             {
               "id": "session-preflight-ready",
@@ -18470,7 +18662,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "session-preflight",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 0,
+              "captureArtifactBlockerCount": 0
             },
             {
               "id": "capture-artifacts-complete",
@@ -18484,7 +18678,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "capture-evidence",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "completed-candidate-present",
@@ -18499,7 +18695,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": null,
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "candidate-ready-for-apply",
@@ -18515,7 +18713,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "candidate-readiness",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "candidate-applied",
@@ -18532,7 +18732,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "candidate-apply",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "zero-blocker-completion-audit",
@@ -18550,7 +18752,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "completion-audit",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             }
           ]
         },
@@ -18565,6 +18769,9 @@
           "nativeCaseCount": 0,
           "blockedExitCriteriaCount": 0,
           "nativeManualDependentBlockedCount": 0,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 0,
+          "captureArtifactBlockerCount": 0,
           "blockedExitCriteriaIds": [],
           "criteria": []
         },
@@ -18579,6 +18786,9 @@
           "nativeCaseCount": 0,
           "blockedExitCriteriaCount": 0,
           "nativeManualDependentBlockedCount": 0,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 0,
+          "captureArtifactBlockerCount": 0,
           "blockedExitCriteriaIds": [],
           "criteria": []
         },
@@ -18593,6 +18803,9 @@
           "nativeCaseCount": 0,
           "blockedExitCriteriaCount": 0,
           "nativeManualDependentBlockedCount": 0,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 0,
+          "captureArtifactBlockerCount": 0,
           "blockedExitCriteriaIds": [],
           "criteria": []
         },
@@ -18610,6 +18823,9 @@
           "nativeCaseCount": 2,
           "blockedExitCriteriaCount": 7,
           "nativeManualDependentBlockedCount": 6,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 31,
+          "captureArtifactBlockerCount": 31,
           "blockedExitCriteriaIds": [
             "native-target-signal",
             "session-preflight-ready",
@@ -18629,7 +18845,9 @@
               "prerequisiteCriteria": [],
               "dependsOnNativeManualEvidence": false,
               "relatedClosurePhase": null,
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 0,
+              "captureArtifactBlockerCount": 0
             },
             {
               "id": "session-preflight-ready",
@@ -18642,7 +18860,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "session-preflight",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 0,
+              "captureArtifactBlockerCount": 0
             },
             {
               "id": "capture-artifacts-complete",
@@ -18656,7 +18876,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "capture-evidence",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "completed-candidate-present",
@@ -18671,7 +18893,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": null,
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "candidate-ready-for-apply",
@@ -18687,7 +18911,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "candidate-readiness",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "candidate-applied",
@@ -18704,7 +18930,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "candidate-apply",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "zero-blocker-completion-audit",
@@ -18722,7 +18950,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "completion-audit",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             }
           ]
         },
@@ -18739,6 +18969,9 @@
           "nativeCaseCount": 1,
           "blockedExitCriteriaCount": 7,
           "nativeManualDependentBlockedCount": 6,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 31,
+          "captureArtifactBlockerCount": 31,
           "blockedExitCriteriaIds": [
             "native-target-signal",
             "session-preflight-ready",
@@ -18758,7 +18991,9 @@
               "prerequisiteCriteria": [],
               "dependsOnNativeManualEvidence": false,
               "relatedClosurePhase": null,
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 0,
+              "captureArtifactBlockerCount": 0
             },
             {
               "id": "session-preflight-ready",
@@ -18771,7 +19006,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "session-preflight",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 0,
+              "captureArtifactBlockerCount": 0
             },
             {
               "id": "capture-artifacts-complete",
@@ -18785,7 +19022,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "capture-evidence",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "completed-candidate-present",
@@ -18800,7 +19039,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": null,
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "candidate-ready-for-apply",
@@ -18816,7 +19057,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "candidate-readiness",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "candidate-applied",
@@ -18833,7 +19076,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "candidate-apply",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "zero-blocker-completion-audit",
@@ -18851,7 +19096,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "completion-audit",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             }
           ]
         },
@@ -18868,6 +19115,9 @@
           "nativeCaseCount": 1,
           "blockedExitCriteriaCount": 7,
           "nativeManualDependentBlockedCount": 6,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 31,
+          "captureArtifactBlockerCount": 31,
           "blockedExitCriteriaIds": [
             "native-target-signal",
             "session-preflight-ready",
@@ -18887,7 +19137,9 @@
               "prerequisiteCriteria": [],
               "dependsOnNativeManualEvidence": false,
               "relatedClosurePhase": null,
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 0,
+              "captureArtifactBlockerCount": 0
             },
             {
               "id": "session-preflight-ready",
@@ -18900,7 +19152,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "session-preflight",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 0,
+              "captureArtifactBlockerCount": 0
             },
             {
               "id": "capture-artifacts-complete",
@@ -18914,7 +19168,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "capture-evidence",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "completed-candidate-present",
@@ -18929,7 +19185,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": null,
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "candidate-ready-for-apply",
@@ -18945,7 +19203,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "candidate-readiness",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "candidate-applied",
@@ -18962,7 +19222,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "candidate-apply",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "zero-blocker-completion-audit",
@@ -18980,7 +19242,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "completion-audit",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             }
           ]
         },
@@ -18998,6 +19262,9 @@
           "nativeCaseCount": 2,
           "blockedExitCriteriaCount": 7,
           "nativeManualDependentBlockedCount": 6,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 31,
+          "captureArtifactBlockerCount": 31,
           "blockedExitCriteriaIds": [
             "native-target-signal",
             "session-preflight-ready",
@@ -19017,7 +19284,9 @@
               "prerequisiteCriteria": [],
               "dependsOnNativeManualEvidence": false,
               "relatedClosurePhase": null,
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 0,
+              "captureArtifactBlockerCount": 0
             },
             {
               "id": "session-preflight-ready",
@@ -19030,7 +19299,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "session-preflight",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 0,
+              "captureArtifactBlockerCount": 0
             },
             {
               "id": "capture-artifacts-complete",
@@ -19044,7 +19315,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "capture-evidence",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "completed-candidate-present",
@@ -19059,7 +19332,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": null,
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "candidate-ready-for-apply",
@@ -19075,7 +19350,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "candidate-readiness",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "candidate-applied",
@@ -19092,7 +19369,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "candidate-apply",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "zero-blocker-completion-audit",
@@ -19110,7 +19389,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "completion-audit",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             }
           ]
         },
@@ -19125,6 +19406,9 @@
           "nativeCaseCount": 0,
           "blockedExitCriteriaCount": 0,
           "nativeManualDependentBlockedCount": 0,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 0,
+          "captureArtifactBlockerCount": 0,
           "blockedExitCriteriaIds": [],
           "criteria": []
         },
@@ -19148,6 +19432,9 @@
           "nativeCaseCount": 8,
           "blockedExitCriteriaCount": 7,
           "nativeManualDependentBlockedCount": 6,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 31,
+          "captureArtifactBlockerCount": 31,
           "blockedExitCriteriaIds": [
             "native-target-signal",
             "session-preflight-ready",
@@ -19167,7 +19454,9 @@
               "prerequisiteCriteria": [],
               "dependsOnNativeManualEvidence": false,
               "relatedClosurePhase": null,
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 0,
+              "captureArtifactBlockerCount": 0
             },
             {
               "id": "session-preflight-ready",
@@ -19180,7 +19469,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "session-preflight",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 0,
+              "captureArtifactBlockerCount": 0
             },
             {
               "id": "capture-artifacts-complete",
@@ -19194,7 +19485,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "capture-evidence",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "completed-candidate-present",
@@ -19209,7 +19502,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": null,
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "candidate-ready-for-apply",
@@ -19225,7 +19520,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "candidate-readiness",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "candidate-applied",
@@ -19242,7 +19539,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "candidate-apply",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "zero-blocker-completion-audit",
@@ -19260,7 +19559,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "completion-audit",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             }
           ]
         },
@@ -19284,6 +19585,9 @@
           "nativeCaseCount": 8,
           "blockedExitCriteriaCount": 7,
           "nativeManualDependentBlockedCount": 6,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 31,
+          "captureArtifactBlockerCount": 31,
           "blockedExitCriteriaIds": [
             "native-target-signal",
             "session-preflight-ready",
@@ -19303,7 +19607,9 @@
               "prerequisiteCriteria": [],
               "dependsOnNativeManualEvidence": false,
               "relatedClosurePhase": null,
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 0,
+              "captureArtifactBlockerCount": 0
             },
             {
               "id": "session-preflight-ready",
@@ -19316,7 +19622,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "session-preflight",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 0,
+              "captureArtifactBlockerCount": 0
             },
             {
               "id": "capture-artifacts-complete",
@@ -19330,7 +19638,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "capture-evidence",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "completed-candidate-present",
@@ -19345,7 +19655,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": null,
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "candidate-ready-for-apply",
@@ -19361,7 +19673,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "candidate-readiness",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "candidate-applied",
@@ -19378,7 +19692,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "candidate-apply",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "zero-blocker-completion-audit",
@@ -19396,7 +19712,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "completion-audit",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             }
           ]
         },
@@ -19420,6 +19738,9 @@
           "nativeCaseCount": 8,
           "blockedExitCriteriaCount": 7,
           "nativeManualDependentBlockedCount": 6,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 31,
+          "captureArtifactBlockerCount": 31,
           "blockedExitCriteriaIds": [
             "native-target-signal",
             "session-preflight-ready",
@@ -19439,7 +19760,9 @@
               "prerequisiteCriteria": [],
               "dependsOnNativeManualEvidence": false,
               "relatedClosurePhase": null,
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 0,
+              "captureArtifactBlockerCount": 0
             },
             {
               "id": "session-preflight-ready",
@@ -19452,7 +19775,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "session-preflight",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 0,
+              "captureArtifactBlockerCount": 0
             },
             {
               "id": "capture-artifacts-complete",
@@ -19466,7 +19791,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "capture-evidence",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "completed-candidate-present",
@@ -19481,7 +19808,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": null,
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "candidate-ready-for-apply",
@@ -19497,7 +19826,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "candidate-readiness",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "candidate-applied",
@@ -19514,7 +19845,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "candidate-apply",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "zero-blocker-completion-audit",
@@ -19532,7 +19865,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "completion-audit",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             }
           ]
         },
@@ -19547,6 +19882,9 @@
           "nativeCaseCount": 0,
           "blockedExitCriteriaCount": 0,
           "nativeManualDependentBlockedCount": 0,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 0,
+          "captureArtifactBlockerCount": 0,
           "blockedExitCriteriaIds": [],
           "criteria": []
         },
@@ -19561,6 +19899,9 @@
           "nativeCaseCount": 0,
           "blockedExitCriteriaCount": 0,
           "nativeManualDependentBlockedCount": 0,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 0,
+          "captureArtifactBlockerCount": 0,
           "blockedExitCriteriaIds": [],
           "criteria": []
         },
@@ -19584,6 +19925,9 @@
           "nativeCaseCount": 8,
           "blockedExitCriteriaCount": 7,
           "nativeManualDependentBlockedCount": 6,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 31,
+          "captureArtifactBlockerCount": 31,
           "blockedExitCriteriaIds": [
             "native-target-signal",
             "session-preflight-ready",
@@ -19603,7 +19947,9 @@
               "prerequisiteCriteria": [],
               "dependsOnNativeManualEvidence": false,
               "relatedClosurePhase": null,
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 0,
+              "captureArtifactBlockerCount": 0
             },
             {
               "id": "session-preflight-ready",
@@ -19616,7 +19962,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "session-preflight",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 0,
+              "captureArtifactBlockerCount": 0
             },
             {
               "id": "capture-artifacts-complete",
@@ -19630,7 +19978,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "capture-evidence",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "completed-candidate-present",
@@ -19645,7 +19995,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": null,
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "candidate-ready-for-apply",
@@ -19661,7 +20013,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "candidate-readiness",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "candidate-applied",
@@ -19678,7 +20032,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "candidate-apply",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             },
             {
               "id": "zero-blocker-completion-audit",
@@ -19696,7 +20052,9 @@
               ],
               "dependsOnNativeManualEvidence": true,
               "relatedClosurePhase": "completion-audit",
-              "missingCaptureArtifactCount": 0
+              "missingCaptureArtifactCount": 0,
+              "invalidCaptureArtifactCount": 31,
+              "captureArtifactBlockerCount": 31
             }
           ]
         }
@@ -19708,6 +20066,9 @@
     "blockedDeliverableCount": 4,
     "blockedExitCriteriaCount": 7,
     "nativeManualDependentBlockedCount": 6,
+    "missingCaptureArtifactCount": 0,
+    "invalidCaptureArtifactCount": 31,
+    "captureArtifactBlockerCount": 31,
     "rows": [
       {
         "deliverableId": "core-inventory-and-pattern-workflows",
@@ -19721,6 +20082,9 @@
         "nativeCaseCount": 4,
         "blockedExitCriteriaCount": 7,
         "nativeManualDependentBlockedCount": 6,
+        "missingCaptureArtifactCount": 0,
+        "invalidCaptureArtifactCount": 31,
+        "captureArtifactBlockerCount": 31,
         "blockedExitCriteriaIds": [
           "native-target-signal",
           "session-preflight-ready",
@@ -19740,7 +20104,9 @@
             "prerequisiteCriteria": [],
             "dependsOnNativeManualEvidence": false,
             "relatedClosurePhase": null,
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 0,
+            "captureArtifactBlockerCount": 0
           },
           {
             "id": "session-preflight-ready",
@@ -19753,7 +20119,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "session-preflight",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 0,
+            "captureArtifactBlockerCount": 0
           },
           {
             "id": "capture-artifacts-complete",
@@ -19767,7 +20135,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "capture-evidence",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "completed-candidate-present",
@@ -19782,7 +20152,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": null,
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "candidate-ready-for-apply",
@@ -19798,7 +20170,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "candidate-readiness",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "candidate-applied",
@@ -19815,7 +20189,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "candidate-apply",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "zero-blocker-completion-audit",
@@ -19833,7 +20209,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "completion-audit",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           }
         ]
       },
@@ -19853,6 +20231,9 @@
         "nativeCaseCount": 8,
         "blockedExitCriteriaCount": 7,
         "nativeManualDependentBlockedCount": 6,
+        "missingCaptureArtifactCount": 0,
+        "invalidCaptureArtifactCount": 31,
+        "captureArtifactBlockerCount": 31,
         "blockedExitCriteriaIds": [
           "native-target-signal",
           "session-preflight-ready",
@@ -19872,7 +20253,9 @@
             "prerequisiteCriteria": [],
             "dependsOnNativeManualEvidence": false,
             "relatedClosurePhase": null,
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 0,
+            "captureArtifactBlockerCount": 0
           },
           {
             "id": "session-preflight-ready",
@@ -19885,7 +20268,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "session-preflight",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 0,
+            "captureArtifactBlockerCount": 0
           },
           {
             "id": "capture-artifacts-complete",
@@ -19899,7 +20284,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "capture-evidence",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "completed-candidate-present",
@@ -19914,7 +20301,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": null,
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "candidate-ready-for-apply",
@@ -19930,7 +20319,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "candidate-readiness",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "candidate-applied",
@@ -19947,7 +20338,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "candidate-apply",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "zero-blocker-completion-audit",
@@ -19965,7 +20358,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "completion-audit",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           }
         ]
       },
@@ -19979,6 +20374,9 @@
         "nativeCaseCount": 2,
         "blockedExitCriteriaCount": 7,
         "nativeManualDependentBlockedCount": 6,
+        "missingCaptureArtifactCount": 0,
+        "invalidCaptureArtifactCount": 31,
+        "captureArtifactBlockerCount": 31,
         "blockedExitCriteriaIds": [
           "native-target-signal",
           "session-preflight-ready",
@@ -19998,7 +20396,9 @@
             "prerequisiteCriteria": [],
             "dependsOnNativeManualEvidence": false,
             "relatedClosurePhase": null,
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 0,
+            "captureArtifactBlockerCount": 0
           },
           {
             "id": "session-preflight-ready",
@@ -20011,7 +20411,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "session-preflight",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 0,
+            "captureArtifactBlockerCount": 0
           },
           {
             "id": "capture-artifacts-complete",
@@ -20025,7 +20427,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "capture-evidence",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "completed-candidate-present",
@@ -20040,7 +20444,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": null,
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "candidate-ready-for-apply",
@@ -20056,7 +20462,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "candidate-readiness",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "candidate-applied",
@@ -20073,7 +20481,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "candidate-apply",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "zero-blocker-completion-audit",
@@ -20091,7 +20501,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "completion-audit",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           }
         ]
       },
@@ -20111,6 +20523,9 @@
         "nativeCaseCount": 8,
         "blockedExitCriteriaCount": 7,
         "nativeManualDependentBlockedCount": 6,
+        "missingCaptureArtifactCount": 0,
+        "invalidCaptureArtifactCount": 31,
+        "captureArtifactBlockerCount": 31,
         "blockedExitCriteriaIds": [
           "native-target-signal",
           "session-preflight-ready",
@@ -20130,7 +20545,9 @@
             "prerequisiteCriteria": [],
             "dependsOnNativeManualEvidence": false,
             "relatedClosurePhase": null,
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 0,
+            "captureArtifactBlockerCount": 0
           },
           {
             "id": "session-preflight-ready",
@@ -20143,7 +20560,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "session-preflight",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 0,
+            "captureArtifactBlockerCount": 0
           },
           {
             "id": "capture-artifacts-complete",
@@ -20157,7 +20576,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "capture-evidence",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "completed-candidate-present",
@@ -20172,7 +20593,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": null,
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "candidate-ready-for-apply",
@@ -20188,7 +20611,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "candidate-readiness",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "candidate-applied",
@@ -20205,7 +20630,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "candidate-apply",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "zero-blocker-completion-audit",
@@ -20223,7 +20650,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "completion-audit",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           }
         ]
       }
@@ -20234,6 +20663,9 @@
     "blockedPromptCount": 14,
     "blockedExitCriteriaCount": 7,
     "nativeManualDependentBlockedCount": 6,
+    "missingCaptureArtifactCount": 0,
+    "invalidCaptureArtifactCount": 31,
+    "captureArtifactBlockerCount": 31,
     "rows": [
       {
         "promptId": "prompt-01",
@@ -20251,6 +20683,9 @@
         "nativeCaseCount": 4,
         "blockedExitCriteriaCount": 7,
         "nativeManualDependentBlockedCount": 6,
+        "missingCaptureArtifactCount": 0,
+        "invalidCaptureArtifactCount": 31,
+        "captureArtifactBlockerCount": 31,
         "blockedExitCriteriaIds": [
           "native-target-signal",
           "session-preflight-ready",
@@ -20270,7 +20705,9 @@
             "prerequisiteCriteria": [],
             "dependsOnNativeManualEvidence": false,
             "relatedClosurePhase": null,
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 0,
+            "captureArtifactBlockerCount": 0
           },
           {
             "id": "session-preflight-ready",
@@ -20283,7 +20720,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "session-preflight",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 0,
+            "captureArtifactBlockerCount": 0
           },
           {
             "id": "capture-artifacts-complete",
@@ -20297,7 +20736,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "capture-evidence",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "completed-candidate-present",
@@ -20312,7 +20753,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": null,
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "candidate-ready-for-apply",
@@ -20328,7 +20771,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "candidate-readiness",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "candidate-applied",
@@ -20345,7 +20790,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "candidate-apply",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "zero-blocker-completion-audit",
@@ -20363,7 +20810,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "completion-audit",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           }
         ]
       },
@@ -20387,6 +20836,9 @@
         "nativeCaseCount": 8,
         "blockedExitCriteriaCount": 7,
         "nativeManualDependentBlockedCount": 6,
+        "missingCaptureArtifactCount": 0,
+        "invalidCaptureArtifactCount": 31,
+        "captureArtifactBlockerCount": 31,
         "blockedExitCriteriaIds": [
           "native-target-signal",
           "session-preflight-ready",
@@ -20406,7 +20858,9 @@
             "prerequisiteCriteria": [],
             "dependsOnNativeManualEvidence": false,
             "relatedClosurePhase": null,
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 0,
+            "captureArtifactBlockerCount": 0
           },
           {
             "id": "session-preflight-ready",
@@ -20419,7 +20873,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "session-preflight",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 0,
+            "captureArtifactBlockerCount": 0
           },
           {
             "id": "capture-artifacts-complete",
@@ -20433,7 +20889,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "capture-evidence",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "completed-candidate-present",
@@ -20448,7 +20906,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": null,
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "candidate-ready-for-apply",
@@ -20464,7 +20924,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "candidate-readiness",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "candidate-applied",
@@ -20481,7 +20943,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "candidate-apply",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "zero-blocker-completion-audit",
@@ -20499,7 +20963,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "completion-audit",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           }
         ]
       },
@@ -20516,6 +20982,9 @@
         "nativeCaseCount": 1,
         "blockedExitCriteriaCount": 7,
         "nativeManualDependentBlockedCount": 6,
+        "missingCaptureArtifactCount": 0,
+        "invalidCaptureArtifactCount": 31,
+        "captureArtifactBlockerCount": 31,
         "blockedExitCriteriaIds": [
           "native-target-signal",
           "session-preflight-ready",
@@ -20535,7 +21004,9 @@
             "prerequisiteCriteria": [],
             "dependsOnNativeManualEvidence": false,
             "relatedClosurePhase": null,
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 0,
+            "captureArtifactBlockerCount": 0
           },
           {
             "id": "session-preflight-ready",
@@ -20548,7 +21019,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "session-preflight",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 0,
+            "captureArtifactBlockerCount": 0
           },
           {
             "id": "capture-artifacts-complete",
@@ -20562,7 +21035,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "capture-evidence",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "completed-candidate-present",
@@ -20577,7 +21052,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": null,
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "candidate-ready-for-apply",
@@ -20593,7 +21070,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "candidate-readiness",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "candidate-applied",
@@ -20610,7 +21089,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "candidate-apply",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "zero-blocker-completion-audit",
@@ -20628,7 +21109,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "completion-audit",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           }
         ]
       },
@@ -20646,6 +21129,9 @@
         "nativeCaseCount": 2,
         "blockedExitCriteriaCount": 7,
         "nativeManualDependentBlockedCount": 6,
+        "missingCaptureArtifactCount": 0,
+        "invalidCaptureArtifactCount": 31,
+        "captureArtifactBlockerCount": 31,
         "blockedExitCriteriaIds": [
           "native-target-signal",
           "session-preflight-ready",
@@ -20665,7 +21151,9 @@
             "prerequisiteCriteria": [],
             "dependsOnNativeManualEvidence": false,
             "relatedClosurePhase": null,
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 0,
+            "captureArtifactBlockerCount": 0
           },
           {
             "id": "session-preflight-ready",
@@ -20678,7 +21166,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "session-preflight",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 0,
+            "captureArtifactBlockerCount": 0
           },
           {
             "id": "capture-artifacts-complete",
@@ -20692,7 +21182,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "capture-evidence",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "completed-candidate-present",
@@ -20707,7 +21199,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": null,
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "candidate-ready-for-apply",
@@ -20723,7 +21217,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "candidate-readiness",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "candidate-applied",
@@ -20740,7 +21236,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "candidate-apply",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "zero-blocker-completion-audit",
@@ -20758,7 +21256,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "completion-audit",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           }
         ]
       },
@@ -20773,6 +21273,9 @@
         "nativeCaseCount": 0,
         "blockedExitCriteriaCount": 0,
         "nativeManualDependentBlockedCount": 0,
+        "missingCaptureArtifactCount": 0,
+        "invalidCaptureArtifactCount": 0,
+        "captureArtifactBlockerCount": 0,
         "blockedExitCriteriaIds": [],
         "criteria": []
       },
@@ -20787,6 +21290,9 @@
         "nativeCaseCount": 0,
         "blockedExitCriteriaCount": 0,
         "nativeManualDependentBlockedCount": 0,
+        "missingCaptureArtifactCount": 0,
+        "invalidCaptureArtifactCount": 0,
+        "captureArtifactBlockerCount": 0,
         "blockedExitCriteriaIds": [],
         "criteria": []
       },
@@ -20801,6 +21307,9 @@
         "nativeCaseCount": 0,
         "blockedExitCriteriaCount": 0,
         "nativeManualDependentBlockedCount": 0,
+        "missingCaptureArtifactCount": 0,
+        "invalidCaptureArtifactCount": 0,
+        "captureArtifactBlockerCount": 0,
         "blockedExitCriteriaIds": [],
         "criteria": []
       },
@@ -20815,6 +21324,9 @@
         "nativeCaseCount": 0,
         "blockedExitCriteriaCount": 0,
         "nativeManualDependentBlockedCount": 0,
+        "missingCaptureArtifactCount": 0,
+        "invalidCaptureArtifactCount": 0,
+        "captureArtifactBlockerCount": 0,
         "blockedExitCriteriaIds": [],
         "criteria": []
       },
@@ -20832,6 +21344,9 @@
         "nativeCaseCount": 2,
         "blockedExitCriteriaCount": 7,
         "nativeManualDependentBlockedCount": 6,
+        "missingCaptureArtifactCount": 0,
+        "invalidCaptureArtifactCount": 31,
+        "captureArtifactBlockerCount": 31,
         "blockedExitCriteriaIds": [
           "native-target-signal",
           "session-preflight-ready",
@@ -20851,7 +21366,9 @@
             "prerequisiteCriteria": [],
             "dependsOnNativeManualEvidence": false,
             "relatedClosurePhase": null,
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 0,
+            "captureArtifactBlockerCount": 0
           },
           {
             "id": "session-preflight-ready",
@@ -20864,7 +21381,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "session-preflight",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 0,
+            "captureArtifactBlockerCount": 0
           },
           {
             "id": "capture-artifacts-complete",
@@ -20878,7 +21397,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "capture-evidence",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "completed-candidate-present",
@@ -20893,7 +21414,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": null,
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "candidate-ready-for-apply",
@@ -20909,7 +21432,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "candidate-readiness",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "candidate-applied",
@@ -20926,7 +21451,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "candidate-apply",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "zero-blocker-completion-audit",
@@ -20944,7 +21471,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "completion-audit",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           }
         ]
       },
@@ -20962,6 +21491,9 @@
         "nativeCaseCount": 2,
         "blockedExitCriteriaCount": 7,
         "nativeManualDependentBlockedCount": 6,
+        "missingCaptureArtifactCount": 0,
+        "invalidCaptureArtifactCount": 31,
+        "captureArtifactBlockerCount": 31,
         "blockedExitCriteriaIds": [
           "native-target-signal",
           "session-preflight-ready",
@@ -20981,7 +21513,9 @@
             "prerequisiteCriteria": [],
             "dependsOnNativeManualEvidence": false,
             "relatedClosurePhase": null,
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 0,
+            "captureArtifactBlockerCount": 0
           },
           {
             "id": "session-preflight-ready",
@@ -20994,7 +21528,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "session-preflight",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 0,
+            "captureArtifactBlockerCount": 0
           },
           {
             "id": "capture-artifacts-complete",
@@ -21008,7 +21544,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "capture-evidence",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "completed-candidate-present",
@@ -21023,7 +21561,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": null,
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "candidate-ready-for-apply",
@@ -21039,7 +21579,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "candidate-readiness",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "candidate-applied",
@@ -21056,7 +21598,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "candidate-apply",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "zero-blocker-completion-audit",
@@ -21074,7 +21618,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "completion-audit",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           }
         ]
       },
@@ -21089,6 +21635,9 @@
         "nativeCaseCount": 0,
         "blockedExitCriteriaCount": 0,
         "nativeManualDependentBlockedCount": 0,
+        "missingCaptureArtifactCount": 0,
+        "invalidCaptureArtifactCount": 0,
+        "captureArtifactBlockerCount": 0,
         "blockedExitCriteriaIds": [],
         "criteria": []
       },
@@ -21103,6 +21652,9 @@
         "nativeCaseCount": 0,
         "blockedExitCriteriaCount": 0,
         "nativeManualDependentBlockedCount": 0,
+        "missingCaptureArtifactCount": 0,
+        "invalidCaptureArtifactCount": 0,
+        "captureArtifactBlockerCount": 0,
         "blockedExitCriteriaIds": [],
         "criteria": []
       },
@@ -21117,6 +21669,9 @@
         "nativeCaseCount": 0,
         "blockedExitCriteriaCount": 0,
         "nativeManualDependentBlockedCount": 0,
+        "missingCaptureArtifactCount": 0,
+        "invalidCaptureArtifactCount": 0,
+        "captureArtifactBlockerCount": 0,
         "blockedExitCriteriaIds": [],
         "criteria": []
       },
@@ -21134,6 +21689,9 @@
         "nativeCaseCount": 2,
         "blockedExitCriteriaCount": 7,
         "nativeManualDependentBlockedCount": 6,
+        "missingCaptureArtifactCount": 0,
+        "invalidCaptureArtifactCount": 31,
+        "captureArtifactBlockerCount": 31,
         "blockedExitCriteriaIds": [
           "native-target-signal",
           "session-preflight-ready",
@@ -21153,7 +21711,9 @@
             "prerequisiteCriteria": [],
             "dependsOnNativeManualEvidence": false,
             "relatedClosurePhase": null,
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 0,
+            "captureArtifactBlockerCount": 0
           },
           {
             "id": "session-preflight-ready",
@@ -21166,7 +21726,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "session-preflight",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 0,
+            "captureArtifactBlockerCount": 0
           },
           {
             "id": "capture-artifacts-complete",
@@ -21180,7 +21742,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "capture-evidence",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "completed-candidate-present",
@@ -21195,7 +21759,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": null,
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "candidate-ready-for-apply",
@@ -21211,7 +21777,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "candidate-readiness",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "candidate-applied",
@@ -21228,7 +21796,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "candidate-apply",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "zero-blocker-completion-audit",
@@ -21246,7 +21816,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "completion-audit",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           }
         ]
       },
@@ -21263,6 +21835,9 @@
         "nativeCaseCount": 1,
         "blockedExitCriteriaCount": 7,
         "nativeManualDependentBlockedCount": 6,
+        "missingCaptureArtifactCount": 0,
+        "invalidCaptureArtifactCount": 31,
+        "captureArtifactBlockerCount": 31,
         "blockedExitCriteriaIds": [
           "native-target-signal",
           "session-preflight-ready",
@@ -21282,7 +21857,9 @@
             "prerequisiteCriteria": [],
             "dependsOnNativeManualEvidence": false,
             "relatedClosurePhase": null,
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 0,
+            "captureArtifactBlockerCount": 0
           },
           {
             "id": "session-preflight-ready",
@@ -21295,7 +21872,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "session-preflight",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 0,
+            "captureArtifactBlockerCount": 0
           },
           {
             "id": "capture-artifacts-complete",
@@ -21309,7 +21888,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "capture-evidence",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "completed-candidate-present",
@@ -21324,7 +21905,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": null,
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "candidate-ready-for-apply",
@@ -21340,7 +21923,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "candidate-readiness",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "candidate-applied",
@@ -21357,7 +21942,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "candidate-apply",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "zero-blocker-completion-audit",
@@ -21375,7 +21962,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "completion-audit",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           }
         ]
       },
@@ -21392,6 +21981,9 @@
         "nativeCaseCount": 1,
         "blockedExitCriteriaCount": 7,
         "nativeManualDependentBlockedCount": 6,
+        "missingCaptureArtifactCount": 0,
+        "invalidCaptureArtifactCount": 31,
+        "captureArtifactBlockerCount": 31,
         "blockedExitCriteriaIds": [
           "native-target-signal",
           "session-preflight-ready",
@@ -21411,7 +22003,9 @@
             "prerequisiteCriteria": [],
             "dependsOnNativeManualEvidence": false,
             "relatedClosurePhase": null,
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 0,
+            "captureArtifactBlockerCount": 0
           },
           {
             "id": "session-preflight-ready",
@@ -21424,7 +22018,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "session-preflight",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 0,
+            "captureArtifactBlockerCount": 0
           },
           {
             "id": "capture-artifacts-complete",
@@ -21438,7 +22034,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "capture-evidence",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "completed-candidate-present",
@@ -21453,7 +22051,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": null,
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "candidate-ready-for-apply",
@@ -21469,7 +22069,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "candidate-readiness",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "candidate-applied",
@@ -21486,7 +22088,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "candidate-apply",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "zero-blocker-completion-audit",
@@ -21504,7 +22108,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "completion-audit",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           }
         ]
       },
@@ -21522,6 +22128,9 @@
         "nativeCaseCount": 2,
         "blockedExitCriteriaCount": 7,
         "nativeManualDependentBlockedCount": 6,
+        "missingCaptureArtifactCount": 0,
+        "invalidCaptureArtifactCount": 31,
+        "captureArtifactBlockerCount": 31,
         "blockedExitCriteriaIds": [
           "native-target-signal",
           "session-preflight-ready",
@@ -21541,7 +22150,9 @@
             "prerequisiteCriteria": [],
             "dependsOnNativeManualEvidence": false,
             "relatedClosurePhase": null,
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 0,
+            "captureArtifactBlockerCount": 0
           },
           {
             "id": "session-preflight-ready",
@@ -21554,7 +22165,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "session-preflight",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 0,
+            "captureArtifactBlockerCount": 0
           },
           {
             "id": "capture-artifacts-complete",
@@ -21568,7 +22181,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "capture-evidence",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "completed-candidate-present",
@@ -21583,7 +22198,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": null,
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "candidate-ready-for-apply",
@@ -21599,7 +22216,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "candidate-readiness",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "candidate-applied",
@@ -21616,7 +22235,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "candidate-apply",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "zero-blocker-completion-audit",
@@ -21634,7 +22255,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "completion-audit",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           }
         ]
       },
@@ -21649,6 +22272,9 @@
         "nativeCaseCount": 0,
         "blockedExitCriteriaCount": 0,
         "nativeManualDependentBlockedCount": 0,
+        "missingCaptureArtifactCount": 0,
+        "invalidCaptureArtifactCount": 0,
+        "captureArtifactBlockerCount": 0,
         "blockedExitCriteriaIds": [],
         "criteria": []
       },
@@ -21672,6 +22298,9 @@
         "nativeCaseCount": 8,
         "blockedExitCriteriaCount": 7,
         "nativeManualDependentBlockedCount": 6,
+        "missingCaptureArtifactCount": 0,
+        "invalidCaptureArtifactCount": 31,
+        "captureArtifactBlockerCount": 31,
         "blockedExitCriteriaIds": [
           "native-target-signal",
           "session-preflight-ready",
@@ -21691,7 +22320,9 @@
             "prerequisiteCriteria": [],
             "dependsOnNativeManualEvidence": false,
             "relatedClosurePhase": null,
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 0,
+            "captureArtifactBlockerCount": 0
           },
           {
             "id": "session-preflight-ready",
@@ -21704,7 +22335,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "session-preflight",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 0,
+            "captureArtifactBlockerCount": 0
           },
           {
             "id": "capture-artifacts-complete",
@@ -21718,7 +22351,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "capture-evidence",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "completed-candidate-present",
@@ -21733,7 +22368,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": null,
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "candidate-ready-for-apply",
@@ -21749,7 +22386,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "candidate-readiness",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "candidate-applied",
@@ -21766,7 +22405,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "candidate-apply",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "zero-blocker-completion-audit",
@@ -21784,7 +22425,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "completion-audit",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           }
         ]
       },
@@ -21808,6 +22451,9 @@
         "nativeCaseCount": 8,
         "blockedExitCriteriaCount": 7,
         "nativeManualDependentBlockedCount": 6,
+        "missingCaptureArtifactCount": 0,
+        "invalidCaptureArtifactCount": 31,
+        "captureArtifactBlockerCount": 31,
         "blockedExitCriteriaIds": [
           "native-target-signal",
           "session-preflight-ready",
@@ -21827,7 +22473,9 @@
             "prerequisiteCriteria": [],
             "dependsOnNativeManualEvidence": false,
             "relatedClosurePhase": null,
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 0,
+            "captureArtifactBlockerCount": 0
           },
           {
             "id": "session-preflight-ready",
@@ -21840,7 +22488,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "session-preflight",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 0,
+            "captureArtifactBlockerCount": 0
           },
           {
             "id": "capture-artifacts-complete",
@@ -21854,7 +22504,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "capture-evidence",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "completed-candidate-present",
@@ -21869,7 +22521,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": null,
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "candidate-ready-for-apply",
@@ -21885,7 +22539,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "candidate-readiness",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "candidate-applied",
@@ -21902,7 +22558,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "candidate-apply",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "zero-blocker-completion-audit",
@@ -21920,7 +22578,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "completion-audit",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           }
         ]
       },
@@ -21944,6 +22604,9 @@
         "nativeCaseCount": 8,
         "blockedExitCriteriaCount": 7,
         "nativeManualDependentBlockedCount": 6,
+        "missingCaptureArtifactCount": 0,
+        "invalidCaptureArtifactCount": 31,
+        "captureArtifactBlockerCount": 31,
         "blockedExitCriteriaIds": [
           "native-target-signal",
           "session-preflight-ready",
@@ -21963,7 +22626,9 @@
             "prerequisiteCriteria": [],
             "dependsOnNativeManualEvidence": false,
             "relatedClosurePhase": null,
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 0,
+            "captureArtifactBlockerCount": 0
           },
           {
             "id": "session-preflight-ready",
@@ -21976,7 +22641,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "session-preflight",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 0,
+            "captureArtifactBlockerCount": 0
           },
           {
             "id": "capture-artifacts-complete",
@@ -21990,7 +22657,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "capture-evidence",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "completed-candidate-present",
@@ -22005,7 +22674,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": null,
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "candidate-ready-for-apply",
@@ -22021,7 +22692,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "candidate-readiness",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "candidate-applied",
@@ -22038,7 +22711,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "candidate-apply",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "zero-blocker-completion-audit",
@@ -22056,7 +22731,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "completion-audit",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           }
         ]
       },
@@ -22071,6 +22748,9 @@
         "nativeCaseCount": 0,
         "blockedExitCriteriaCount": 0,
         "nativeManualDependentBlockedCount": 0,
+        "missingCaptureArtifactCount": 0,
+        "invalidCaptureArtifactCount": 0,
+        "captureArtifactBlockerCount": 0,
         "blockedExitCriteriaIds": [],
         "criteria": []
       },
@@ -22085,6 +22765,9 @@
         "nativeCaseCount": 0,
         "blockedExitCriteriaCount": 0,
         "nativeManualDependentBlockedCount": 0,
+        "missingCaptureArtifactCount": 0,
+        "invalidCaptureArtifactCount": 0,
+        "captureArtifactBlockerCount": 0,
         "blockedExitCriteriaIds": [],
         "criteria": []
       },
@@ -22108,6 +22791,9 @@
         "nativeCaseCount": 8,
         "blockedExitCriteriaCount": 7,
         "nativeManualDependentBlockedCount": 6,
+        "missingCaptureArtifactCount": 0,
+        "invalidCaptureArtifactCount": 31,
+        "captureArtifactBlockerCount": 31,
         "blockedExitCriteriaIds": [
           "native-target-signal",
           "session-preflight-ready",
@@ -22127,7 +22813,9 @@
             "prerequisiteCriteria": [],
             "dependsOnNativeManualEvidence": false,
             "relatedClosurePhase": null,
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 0,
+            "captureArtifactBlockerCount": 0
           },
           {
             "id": "session-preflight-ready",
@@ -22140,7 +22828,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "session-preflight",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 0,
+            "captureArtifactBlockerCount": 0
           },
           {
             "id": "capture-artifacts-complete",
@@ -22154,7 +22844,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "capture-evidence",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "completed-candidate-present",
@@ -22169,7 +22861,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": null,
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "candidate-ready-for-apply",
@@ -22185,7 +22879,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "candidate-readiness",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "candidate-applied",
@@ -22202,7 +22898,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "candidate-apply",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           },
           {
             "id": "zero-blocker-completion-audit",
@@ -22220,7 +22918,9 @@
             ],
             "dependsOnNativeManualEvidence": true,
             "relatedClosurePhase": "completion-audit",
-            "missingCaptureArtifactCount": 0
+            "missingCaptureArtifactCount": 0,
+            "invalidCaptureArtifactCount": 31,
+            "captureArtifactBlockerCount": 31
           }
         ]
       }
@@ -33319,11 +34019,11 @@
         },
         {
           "file": "docs/test-cases/native-manual-blocker-action-matrix.json",
-          "sha256": "c7a90bb415434b91b76e746af09e739a01d8748043c10b5df7af79985f371544"
+          "sha256": "ff06beac427bfac3827f1df0c8739549d2a4b3b455f25a559349a1093e2e6d99"
         },
         {
           "file": "docs/test-cases/native-manual-blocker-action-matrix.md",
-          "sha256": "b5a32b20aaaeebb34c4a117536a6ab01ce030fe15f678c5104ef0043879be887"
+          "sha256": "e7da0ef48f313bcceca9f929535962da74964556775a76621a389348e336ecc8"
         },
         {
           "file": "docs/test-cases/patterns/pixelbeads-cute-cat.json",
@@ -33497,7 +34197,7 @@
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "4440fedd0428dbb745bea3aa91b2aaa19de94937bc939c98f20e71f1e690e88e"
+          "sha256": "6983496156d494966bf7584318a316d8bf103f16adeef962b2220a711085d7ec"
         },
         {
           "file": "scripts/verify-native-target-handoff-consistency.ts",
@@ -33749,7 +34449,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "a8ab028af53d444839a9905329a706967b4841b7901b100c0c24097b9c201c79"
+          "sha256": "f8830f5eaefcf55f82e5a820044415baff5cf5bd803a95fbf335a3388a539efa"
         },
         {
           "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -34447,11 +35147,11 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "a8ab028af53d444839a9905329a706967b4841b7901b100c0c24097b9c201c79"
+          "sha256": "f8830f5eaefcf55f82e5a820044415baff5cf5bd803a95fbf335a3388a539efa"
         },
         {
           "file": "docs/test-cases/native-manual-handoff.md",
-          "sha256": "fb590f56562b48ee4f9419c1d81702188ec1b6535fe1a1ce41d433f910c799ae"
+          "sha256": "4c2a38a1454bb814e4a2eb51f7ec9b697ce5734d16e245ff017a67bb07ed4061"
         },
         {
           "file": "docs/verification.md",
@@ -35944,7 +36644,7 @@
         ".jpg": 9,
         ".webp": 2
       },
-      "totalBytes": 33905495,
+      "totalBytes": 33979312,
       "allowedEmptyFileCount": 12,
       "allowedInvalidSignatureFiles": [
         "docs/test-cases/ui/web-invalid-backup.zip"
@@ -37065,7 +37765,7 @@
         "candidateSkeleton": "d9a7bd7dea73b53039ce4e5e6875679fa8a64486f3ae29871060aa7d77eefbb0",
         "draftReport": "f07704ae843cd5335a3f9c750870b64eb2a0f165778af4f032c369e9149d46c2",
         "evidenceGapsReport": "e1c463e2b8c23605235657bd7822d929ee309c8a5f866fcbb32f71d2968aefb7",
-        "handoffReport": "a8ab028af53d444839a9905329a706967b4841b7901b100c0c24097b9c201c79"
+        "handoffReport": "f8830f5eaefcf55f82e5a820044415baff5cf5bd803a95fbf335a3388a539efa"
       }
     },
     "nativeManualExecutionQueueNegativeLimitation": "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence, incomplete capture manifests fail queue generation, duplicated upstream capture commands are rejected before result entry, and malformed upstream capture labels are rejected before result entry. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",
