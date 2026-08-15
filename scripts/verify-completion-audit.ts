@@ -2862,6 +2862,7 @@ const expectedNativeManualHandoffSourceSnapshotFiles = [
   "scripts/apply-native-manual-results.ts",
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
+  "scripts/nativeManualResultArtifacts.ts",
   "docs/test-cases/manual-native-plan.json",
   "docs/test-cases/manual-native-plan-report.json",
   "docs/test-cases/native-manual-runbook.md",
