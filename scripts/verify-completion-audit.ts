@@ -34517,6 +34517,18 @@ assert.deepEqual(
   },
   "closed native target gate boundary audit must not claim completion while native/manual gates remain closed",
 );
+const currentActionBoundarySummaryAllowedEvidenceArtifacts = [
+  ...(closedNativeTargetGateBoundaryAudit.waitHelper.executableNow
+    ? [closedNativeTargetGateBoundaryAudit.waitHelper.evidence]
+    : []),
+  ...nativeManualTargetSignalIntakeAudit.currentDiagnosticActions
+    .filter((action) => action.executableNow)
+    .map((action) => action.evidence),
+];
+const currentActionBoundarySummaryDeferredEvidenceArtifacts = [
+  ...afterTargetSignalActions.map((action) => action.evidence),
+  ...guardedNativeSessionCommand.evidence,
+];
 const currentActionBoundarySummary = {
   status: closedNativeTargetGateBoundaryAudit.status,
   gateClosed: closedNativeTargetGateBoundaryAudit.gateClosed,
@@ -34601,6 +34613,54 @@ const currentActionBoundarySummary = {
   ],
   prohibitedActionCount: closedNativeTargetGateBoundaryAudit.prohibitedPreSignalActions.length,
   prohibitedActions: closedNativeTargetGateBoundaryAudit.prohibitedPreSignalActions,
+  prohibitedActionProtection: [
+    {
+      id: "no-repeat-blocked-native-attempts-before-target-signal",
+      action: closedNativeTargetGateBoundaryAudit.prohibitedPreSignalActions[0],
+      protectedGate: "native-target-signal",
+      protectedArtifacts: nativeManualCleanStateReport.forbiddenEvidenceEntries.map((entry) => entry.path),
+      protectedArtifactsAbsent: nativeManualCleanStateReport.forbiddenEvidenceEntries.every((entry) => !entry.exists),
+      blockedUntil: "new_native_target_signal",
+      requiresTargetSignal: true,
+      completionEvidence: false,
+    },
+    {
+      id: "no-completed-candidate-before-real-capture",
+      action: closedNativeTargetGateBoundaryAudit.prohibitedPreSignalActions[1],
+      protectedGate: "native-result-candidate-init",
+      protectedArtifacts: [nativeManualCleanStateReport.defaultCandidate.path],
+      protectedArtifactsAbsent: !nativeManualCleanStateReport.defaultCandidate.exists,
+      blockedUntil: "real_native_manual_capture_artifacts_and_completed_canonical_notes",
+      requiresTargetSignal: true,
+      completionEvidence: false,
+    },
+    {
+      id: "no-live-manual-results-edit-before-candidate-apply",
+      action: closedNativeTargetGateBoundaryAudit.prohibitedPreSignalActions[2],
+      protectedGate: "native-result-apply",
+      protectedArtifacts: [nativeManualCleanStateReport.liveResults.path],
+      protectedArtifactsAbsent: false,
+      liveResultsMatchesGitHead: nativeManualCleanStateReport.liveResults.matchesGitHead,
+      protectedUntilCompletedCandidateApply:
+        nativeManualCleanStateReport.liveResults.protectedUntilCompletedCandidateApply,
+      blockedUntil: "readiness_accepted_completed_candidate_apply",
+      requiresTargetSignal: true,
+      completionEvidence: false,
+    },
+    {
+      id: "no-proxy-evidence-as-native-manual-completion",
+      action: closedNativeTargetGateBoundaryAudit.prohibitedPreSignalActions[3],
+      protectedGate: "completion-audit",
+      protectedArtifacts: [
+        ...currentActionBoundarySummaryAllowedEvidenceArtifacts,
+        ...currentActionBoundarySummaryDeferredEvidenceArtifacts,
+      ],
+      protectedArtifactsAbsent: false,
+      blockedUntil: "real_native_manual_evidence_completed_candidate_apply_and_zero_blocker_audit",
+      requiresTargetSignal: true,
+      completionEvidence: false,
+    },
+  ],
   postSignalActionsExecutableNow: closedNativeTargetGateBoundaryAudit.postSignalActionsExecutableNow,
   guardedNativeSessionExecutableNow: closedNativeTargetGateBoundaryAudit.guardedNativeSessionExecutableNow,
   requiresPostSignalRefresh: closedNativeTargetGateBoundaryAudit.waitHelper.requiresPostSignalRefresh,
@@ -34708,6 +34768,45 @@ assert.equal(
   currentActionBoundarySummary.prohibitedActions.length,
   "current action boundary summary prohibited count must align with action list",
 );
+assert.equal(
+  currentActionBoundarySummary.prohibitedActionProtection.length,
+  currentActionBoundarySummary.prohibitedActionCount,
+  "current action boundary summary prohibited protection list must align with prohibited action count",
+);
+assert.deepEqual(
+  currentActionBoundarySummary.prohibitedActionProtection.map((protection) => protection.action),
+  currentActionBoundarySummary.prohibitedActions,
+  "current action boundary summary prohibited protection must preserve prohibited action ordering",
+);
+assert(
+  currentActionBoundarySummary.prohibitedActionProtection.every(
+    (protection) => protection.requiresTargetSignal === true && protection.completionEvidence === false,
+  ),
+  "current action boundary summary prohibited protections must require target signal and avoid completion evidence",
+);
+assert.equal(
+  currentActionBoundarySummary.prohibitedActionProtection[0].protectedArtifactsAbsent,
+  true,
+  "current action boundary summary must keep forbidden native evidence artifacts absent",
+);
+assert.equal(
+  currentActionBoundarySummary.prohibitedActionProtection[1].protectedArtifactsAbsent,
+  true,
+  "current action boundary summary must keep completed candidate creation blocked",
+);
+assert.equal(
+  currentActionBoundarySummary.prohibitedActionProtection[2].liveResultsMatchesGitHead,
+  true,
+  "current action boundary summary must keep live manual results matched to HEAD",
+);
+assert.equal(
+  currentActionBoundarySummary.prohibitedActionProtection[2].protectedUntilCompletedCandidateApply,
+  true,
+  "current action boundary summary must keep live manual results protected until candidate apply",
+);
+for (const artifact of currentActionBoundarySummary.prohibitedActionProtection[3].protectedArtifacts) {
+  assertArtifactReadyOrGeneratedByCompletionAudit(artifact, "proxy evidence prohibited action protected artifact");
+}
 assert.equal(
   currentActionBoundarySummary.postSignalActionsExecutableNow,
   false,
@@ -35922,6 +36021,23 @@ assert(
       action.executableNow === false && action.requiresTargetSignal === true && action.completionEvidence === false,
   ),
   "final completion decision audit current action boundary deferred evidence must stay target-signal-blocked and non-completion",
+);
+assert.deepEqual(
+  finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.prohibitedActionProtection,
+  currentActionBoundarySummary.prohibitedActionProtection,
+  "final completion decision audit current action boundary must expose prohibited action protections",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.prohibitedActionProtection.length,
+  finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.prohibitedActionCount,
+  "final completion decision audit current action boundary prohibited protection count must align with prohibited actions",
+);
+assert(
+  finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.prohibitedActionProtection.every(
+    (protection: { requiresTargetSignal: boolean; completionEvidence: boolean }) =>
+      protection.requiresTargetSignal === true && protection.completionEvidence === false,
+  ),
+  "final completion decision audit current action boundary prohibited protections must stay gated and non-completion",
 );
 assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.gateClosed,
@@ -38599,6 +38715,19 @@ const completionAuditMarkdown = [
     }) =>
       `      - ${action.id}: command=\`${action.command}\`; evidence=${(Array.isArray(action.evidence) ? action.evidence : [action.evidence]).map((artifact) => `\`${artifact}\``).join(", ")}; executable=${action.executableNow}; blockedUntil=${action.blockedUntil}; requiresTarget=${action.requiresTargetSignal}; completionEvidence=${action.completionEvidence}`,
   ),
+  "    - Prohibited action protections:",
+  ...finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.prohibitedActionProtection.map(
+    (protection: {
+      id: string;
+      protectedGate: string;
+      protectedArtifacts: string[];
+      protectedArtifactsAbsent: boolean;
+      blockedUntil: string;
+      requiresTargetSignal: boolean;
+      completionEvidence: boolean;
+    }) =>
+      `      - ${protection.id}: gate=${protection.protectedGate}; artifacts=${protection.protectedArtifacts.map((artifact) => `\`${artifact}\``).join(", ")}; absent=${protection.protectedArtifactsAbsent}; blockedUntil=${protection.blockedUntil}; requiresTarget=${protection.requiresTargetSignal}; completionEvidence=${protection.completionEvidence}`,
+  ),
   `  - Current wait/diagnostic/guarded-session executable now: ${finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionExecutableNow}/${finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionsAllowedNow}/${finalCompletionDecisionAudit.inspectedEvidence.guardedNativeSessionExecutableNow}`,
   "  - Current wait action:",
   `    - ${finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionDetail.id}: executableNow=${finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionDetail.executableNow}`,
@@ -40233,6 +40362,21 @@ assert(
       }) =>
         completionAuditMarkdown.includes(
           `      - ${action.id}: command=\`${action.command}\`; evidence=${(Array.isArray(action.evidence) ? action.evidence : [action.evidence]).map((artifact) => `\`${artifact}\``).join(", ")}; executable=${action.executableNow}; blockedUntil=${action.blockedUntil}; requiresTarget=${action.requiresTargetSignal}; completionEvidence=${action.completionEvidence}`,
+        ),
+    ) &&
+    completionAuditMarkdown.includes("    - Prohibited action protections:") &&
+    finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.prohibitedActionProtection.every(
+      (protection: {
+        id: string;
+        protectedGate: string;
+        protectedArtifacts: string[];
+        protectedArtifactsAbsent: boolean;
+        blockedUntil: string;
+        requiresTargetSignal: boolean;
+        completionEvidence: boolean;
+      }) =>
+        completionAuditMarkdown.includes(
+          `      - ${protection.id}: gate=${protection.protectedGate}; artifacts=${protection.protectedArtifacts.map((artifact) => `\`${artifact}\``).join(", ")}; absent=${protection.protectedArtifactsAbsent}; blockedUntil=${protection.blockedUntil}; requiresTarget=${protection.requiresTargetSignal}; completionEvidence=${protection.completionEvidence}`,
         ),
     ) &&
     completionAuditMarkdown.includes(
