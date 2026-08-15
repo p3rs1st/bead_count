@@ -588,6 +588,24 @@ type NativeManualAuditRefreshCompletionBoundary = {
   blockedUntil: string;
 };
 
+type QaToolingCompletionBoundary = {
+  isCompletionEvidence: boolean;
+  toolingDiscoveryOnly: boolean;
+  executesProductTestCases: boolean;
+  executesWebWorkflows: boolean;
+  connectsToDevice: boolean;
+  executesNativeManualCases: boolean;
+  collectsNativeEvidence: boolean;
+  createsOrAppliesCompletedCandidate: boolean;
+  editsLiveManualResults: boolean;
+  substitutesForManualNativeEvidence: boolean;
+  replacesVisualReview: boolean;
+  replacesResponsivenessEvidence: boolean;
+  requiresRealNativeManualEvidence: boolean;
+  requiresZeroBlockerCompletionAudit: boolean;
+  blockedUntil: string;
+};
+
 type TestEvidenceIntegrityCompletionBoundary = {
   isCompletionEvidence: boolean;
   savedEvidenceIntegrityOnly: boolean;
@@ -723,6 +741,25 @@ const expectedWebVisualProxyCompletionBoundary: VisualProxyCompletionBoundary = 
   requiresRealNativeManualEvidence: true,
   requiresZeroBlockerCompletionAudit: true,
   blockedUntil: "real native/manual visual review evidence plus zero-blocker completion audit",
+};
+
+const expectedQaToolingCompletionBoundary: QaToolingCompletionBoundary = {
+  isCompletionEvidence: false,
+  toolingDiscoveryOnly: true,
+  executesProductTestCases: false,
+  executesWebWorkflows: false,
+  connectsToDevice: false,
+  executesNativeManualCases: false,
+  collectsNativeEvidence: false,
+  createsOrAppliesCompletedCandidate: false,
+  editsLiveManualResults: false,
+  substitutesForManualNativeEvidence: false,
+  replacesVisualReview: false,
+  replacesResponsivenessEvidence: false,
+  requiresRealNativeManualEvidence: true,
+  requiresZeroBlockerCompletionAudit: true,
+  blockedUntil:
+    "Product workflows, Web UI checks, native/manual picker, share-sheet, gesture, responsiveness, and visual-review cases run with saved evidence, completed candidate readiness/apply succeeds, and completion audit has zero blockers.",
 };
 
 const expectedNativeManualResultCandidateGateBoundary: NativeManualResultCandidateBoundary = {
@@ -967,14 +1004,7 @@ type QaToolingReport = {
       };
     };
   };
-  completionBoundary: {
-    isCompletionEvidence: boolean;
-    executesProductTestCases: boolean;
-    connectsToDevice: boolean;
-    collectsNativeEvidence: boolean;
-    substitutesForManualNativeEvidence: boolean;
-    reason: string;
-  };
+  completionBoundary: QaToolingCompletionBoundary;
   limitation: string;
 };
 
@@ -10046,21 +10076,82 @@ assert.equal(
 );
 assert(
   /does not execute product test cases/.test(qaToolingReport.limitation) &&
+    /native picker, share-sheet, gesture, responsiveness, or visual-review workflows/.test(qaToolingReport.limitation) &&
     /must not be treated as completion evidence/.test(qaToolingReport.limitation),
   "QA tooling limitation must keep its evidence boundary explicit",
 );
 assert.deepEqual(
   qaToolingReport.completionBoundary,
-  {
-    isCompletionEvidence: false,
-    executesProductTestCases: false,
-    connectsToDevice: false,
-    collectsNativeEvidence: false,
-    substitutesForManualNativeEvidence: false,
-    reason:
-      "QA tooling discovery only records whether bytedcli aitest can be used; it cannot satisfy Web, native/manual, visual, gesture, or responsiveness completion evidence.",
-  },
+  expectedQaToolingCompletionBoundary,
   "QA tooling completion boundary must prevent availability discovery from being treated as product evidence",
+);
+assert.equal(qaToolingReport.completionBoundary.isCompletionEvidence, false, "QA tooling report must not be completion evidence");
+assert.equal(
+  qaToolingReport.completionBoundary.toolingDiscoveryOnly,
+  true,
+  "QA tooling report must identify tooling-discovery-only scope",
+);
+assert.equal(
+  qaToolingReport.completionBoundary.executesProductTestCases,
+  false,
+  "QA tooling report must not claim product test execution",
+);
+assert.equal(
+  qaToolingReport.completionBoundary.executesWebWorkflows,
+  false,
+  "QA tooling report must not claim Web workflow execution",
+);
+assert.equal(qaToolingReport.completionBoundary.connectsToDevice, false, "QA tooling report must not claim device connection");
+assert.equal(
+  qaToolingReport.completionBoundary.executesNativeManualCases,
+  false,
+  "QA tooling report must not claim native/manual execution",
+);
+assert.equal(
+  qaToolingReport.completionBoundary.collectsNativeEvidence,
+  false,
+  "QA tooling report must not claim native evidence collection",
+);
+assert.equal(
+  qaToolingReport.completionBoundary.createsOrAppliesCompletedCandidate,
+  false,
+  "QA tooling report must not claim completed-candidate creation or apply",
+);
+assert.equal(
+  qaToolingReport.completionBoundary.editsLiveManualResults,
+  false,
+  "QA tooling report must not claim live manual result edits",
+);
+assert.equal(
+  qaToolingReport.completionBoundary.substitutesForManualNativeEvidence,
+  false,
+  "QA tooling report must not substitute for manual/native evidence",
+);
+assert.equal(
+  qaToolingReport.completionBoundary.replacesVisualReview,
+  false,
+  "QA tooling report must not replace visual review",
+);
+assert.equal(
+  qaToolingReport.completionBoundary.replacesResponsivenessEvidence,
+  false,
+  "QA tooling report must not replace responsiveness evidence",
+);
+assert.equal(
+  qaToolingReport.completionBoundary.requiresRealNativeManualEvidence,
+  true,
+  "QA tooling report must require real native/manual evidence",
+);
+assert.equal(
+  qaToolingReport.completionBoundary.requiresZeroBlockerCompletionAudit,
+  true,
+  "QA tooling report must require final zero-blocker completion audit",
+);
+assert(
+  qaToolingReport.completionBoundary.blockedUntil.includes("Product workflows") &&
+    qaToolingReport.completionBoundary.blockedUntil.includes("native/manual picker") &&
+    qaToolingReport.completionBoundary.blockedUntil.includes("zero blockers"),
+  "QA tooling completion boundary must name product, native/manual, and final audit gates",
 );
 const localAndroidProbeStep = localAuditReport.steps.find((step) => step.id === "android-emulator-probe");
 assert(localAndroidProbeStep, "local audit must include Android emulator probe evidence");

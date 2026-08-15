@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-14T20:27:31.990Z",
+  "generatedAt": "2026-08-15T09:15:26.917Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-qa-tooling.ts",
-      "sha256": "00fed0e6931b4ae8d5c131f94176044b1d4272780f1de7e6974dbf33907a5405"
+      "sha256": "c30be36eceb28504ebb72d5fbddcb717634bdef75e87160ab32af66755786bef"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -104,11 +104,20 @@
   },
   "completionBoundary": {
     "isCompletionEvidence": false,
+    "toolingDiscoveryOnly": true,
     "executesProductTestCases": false,
+    "executesWebWorkflows": false,
     "connectsToDevice": false,
+    "executesNativeManualCases": false,
     "collectsNativeEvidence": false,
+    "createsOrAppliesCompletedCandidate": false,
+    "editsLiveManualResults": false,
     "substitutesForManualNativeEvidence": false,
-    "reason": "QA tooling discovery only records whether bytedcli aitest can be used; it cannot satisfy Web, native/manual, visual, gesture, or responsiveness completion evidence."
+    "replacesVisualReview": false,
+    "replacesResponsivenessEvidence": false,
+    "requiresRealNativeManualEvidence": true,
+    "requiresZeroBlockerCompletionAudit": true,
+    "blockedUntil": "Product workflows, Web UI checks, native/manual picker, share-sheet, gesture, responsiveness, and visual-review cases run with saved evidence, completed candidate readiness/apply succeeds, and completion audit has zero blockers."
   },
   "limitation": "This report only records local QA tooling availability. It does not execute product test cases, native picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it must not be treated as completion evidence."
 }

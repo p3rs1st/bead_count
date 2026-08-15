@@ -17,6 +17,24 @@ type CommandProbe = {
 
 type AitestUnavailableReason = "bytedcli_missing" | "help_returned_generic_bytedcli" | "skill_list_rejected_aitest";
 
+type CompletionBoundary = {
+  isCompletionEvidence: boolean;
+  toolingDiscoveryOnly: boolean;
+  executesProductTestCases: boolean;
+  executesWebWorkflows: boolean;
+  connectsToDevice: boolean;
+  executesNativeManualCases: boolean;
+  collectsNativeEvidence: boolean;
+  createsOrAppliesCompletedCandidate: boolean;
+  editsLiveManualResults: boolean;
+  substitutesForManualNativeEvidence: boolean;
+  replacesVisualReview: boolean;
+  replacesResponsivenessEvidence: boolean;
+  requiresRealNativeManualEvidence: boolean;
+  requiresZeroBlockerCompletionAudit: boolean;
+  blockedUntil: string;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "qa-tooling-report.json");
 const sourceSnapshotPaths = [
@@ -118,6 +136,24 @@ const unavailableReasons: AitestUnavailableReason[] = [
   ...(helpReturnedGenericBytedcli ? (["help_returned_generic_bytedcli"] satisfies AitestUnavailableReason[]) : []),
   ...(skillListRejectedAitest ? (["skill_list_rejected_aitest"] satisfies AitestUnavailableReason[]) : []),
 ];
+const completionBoundary: CompletionBoundary = {
+  isCompletionEvidence: false,
+  toolingDiscoveryOnly: true,
+  executesProductTestCases: false,
+  executesWebWorkflows: false,
+  connectsToDevice: false,
+  executesNativeManualCases: false,
+  collectsNativeEvidence: false,
+  createsOrAppliesCompletedCandidate: false,
+  editsLiveManualResults: false,
+  substitutesForManualNativeEvidence: false,
+  replacesVisualReview: false,
+  replacesResponsivenessEvidence: false,
+  requiresRealNativeManualEvidence: true,
+  requiresZeroBlockerCompletionAudit: true,
+  blockedUntil:
+    "Product workflows, Web UI checks, native/manual picker, share-sheet, gesture, responsiveness, and visual-review cases run with saved evidence, completed candidate readiness/apply succeeds, and completion audit has zero blockers.",
+};
 
 assert(
   !bytedcliAvailable || aitestCommandAvailable || helpReturnedGenericBytedcli || skillListRejectedAitest,
@@ -126,6 +162,36 @@ assert(
 assert(
   (aitestCommandAvailable && unavailableReasons.length === 0) || (!aitestCommandAvailable && unavailableReasons.length > 0),
   "QA tooling report must expose structured aitest unavailable reasons whenever aitest cannot be used",
+);
+assert.equal(completionBoundary.isCompletionEvidence, false, "QA tooling report must not be completion evidence");
+assert.equal(completionBoundary.toolingDiscoveryOnly, true, "QA tooling report must identify tooling-discovery-only scope");
+assert.equal(completionBoundary.executesProductTestCases, false, "QA tooling report must not claim product test execution");
+assert.equal(completionBoundary.executesWebWorkflows, false, "QA tooling report must not claim Web workflow execution");
+assert.equal(completionBoundary.connectsToDevice, false, "QA tooling report must not claim device connection");
+assert.equal(completionBoundary.executesNativeManualCases, false, "QA tooling report must not claim native/manual execution");
+assert.equal(completionBoundary.collectsNativeEvidence, false, "QA tooling report must not claim native evidence collection");
+assert.equal(
+  completionBoundary.createsOrAppliesCompletedCandidate,
+  false,
+  "QA tooling report must not claim candidate creation or apply",
+);
+assert.equal(completionBoundary.editsLiveManualResults, false, "QA tooling report must not edit live manual results");
+assert.equal(
+  completionBoundary.substitutesForManualNativeEvidence,
+  false,
+  "QA tooling report must not substitute for manual/native evidence",
+);
+assert.equal(completionBoundary.replacesVisualReview, false, "QA tooling report must not replace visual review");
+assert.equal(
+  completionBoundary.replacesResponsivenessEvidence,
+  false,
+  "QA tooling report must not replace responsiveness evidence",
+);
+assert.equal(completionBoundary.requiresRealNativeManualEvidence, true, "QA tooling report must require real native/manual evidence");
+assert.equal(
+  completionBoundary.requiresZeroBlockerCompletionAudit,
+  true,
+  "QA tooling report must require final zero-blocker completion audit",
 );
 
 let report = {
@@ -162,15 +228,7 @@ let report = {
       },
     },
   },
-  completionBoundary: {
-    isCompletionEvidence: false,
-    executesProductTestCases: false,
-    connectsToDevice: false,
-    collectsNativeEvidence: false,
-    substitutesForManualNativeEvidence: false,
-    reason:
-      "QA tooling discovery only records whether bytedcli aitest can be used; it cannot satisfy Web, native/manual, visual, gesture, or responsiveness completion evidence.",
-  },
+  completionBoundary,
   limitation:
     "This report only records local QA tooling availability. It does not execute product test cases, native picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it must not be treated as completion evidence.",
 };
