@@ -184,6 +184,16 @@ type NativeCaseEvidenceCaptureReport = {
     reason: string;
   };
   manualCasesStillRequired: boolean;
+  completionBoundary: {
+    isCompletionEvidence: boolean;
+    resultEntryAidOnly: boolean;
+    connectsToDevice: boolean;
+    collectsNativeEvidence: boolean;
+    createsOrAppliesCompletedCandidate: boolean;
+    editsLiveManualResults: boolean;
+    requiresRealNativeManualEvidence: boolean;
+    blockedUntil: string;
+  };
   limitation: string;
 };
 
@@ -1098,6 +1108,16 @@ const baseReport = {
     adbDevices: adbDevicesArtifact,
   },
   manualCasesStillRequired: true,
+  completionBoundary: {
+    isCompletionEvidence: false,
+    resultEntryAidOnly: false,
+    connectsToDevice: false,
+    collectsNativeEvidence: false,
+    createsOrAppliesCompletedCandidate: false,
+    editsLiveManualResults: false,
+    requiresRealNativeManualEvidence: true,
+    blockedUntil: "native-target-signal",
+  },
   limitation:
     "This helper captures current-device artifacts for a named manual case only. It does not execute native picker, document picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it never marks manual-native-results.json cases as passed.",
 };

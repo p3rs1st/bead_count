@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-15T02:09:57.801Z",
+  "generatedAt": "2026-08-15T02:25:10.308Z",
   "sourceSnapshots": [
     {
       "file": "scripts/capture-native-case-evidence.ts",
-      "sha256": "24839950e5b5b82e77a90f9499ef7a9fd511f50c0bd690621198a8b3058869e7"
+      "sha256": "a025122d6da139a493cd342d6e965d518be1456eb1374980fcebb2bcdbe6625f"
     },
     {
       "file": "scripts/native-manual-prompts.ts",
@@ -183,6 +183,16 @@
     "adbDevices": "docs/test-cases/native-device-evidence/adb-devices.txt"
   },
   "manualCasesStillRequired": true,
+  "completionBoundary": {
+    "isCompletionEvidence": false,
+    "resultEntryAidOnly": false,
+    "connectsToDevice": false,
+    "collectsNativeEvidence": false,
+    "createsOrAppliesCompletedCandidate": false,
+    "editsLiveManualResults": false,
+    "requiresRealNativeManualEvidence": true,
+    "blockedUntil": "native-target-signal"
+  },
   "limitation": "This helper captures current-device artifacts for a named manual case only. It does not execute native picker, document picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it never marks manual-native-results.json cases as passed.",
   "status": "blocked",
   "assessment": {

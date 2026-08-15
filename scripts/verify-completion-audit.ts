@@ -8790,6 +8790,7 @@ const nativeCaseEvidenceCaptureReport = JSON.parse(readText("docs/test-cases/nat
     reason: string;
   };
   manualCasesStillRequired: boolean;
+  completionBoundary: CompletionBoundary;
   limitation: string;
 };
 const nativeCaseEvidenceNegativeReport = JSON.parse(readText("docs/test-cases/native-case-evidence-negative-report.json")) as {
@@ -13130,6 +13131,20 @@ assert(
   /does not execute native picker/.test(nativeCaseEvidenceCaptureReport.limitation) &&
     /never marks manual-native-results\.json cases as passed/.test(nativeCaseEvidenceCaptureReport.limitation),
   "native case evidence capture limitation must keep manual execution gap explicit",
+);
+assert.deepEqual(
+  nativeCaseEvidenceCaptureReport.completionBoundary,
+  {
+    isCompletionEvidence: false,
+    resultEntryAidOnly: false,
+    connectsToDevice: false,
+    collectsNativeEvidence: false,
+    createsOrAppliesCompletedCandidate: false,
+    editsLiveManualResults: false,
+    requiresRealNativeManualEvidence: true,
+    blockedUntil: "native-target-signal",
+  },
+  "native case evidence capture report must expose a structured non-completion boundary",
 );
 const nativeCaseEvidenceCaptureSource = readText("scripts/capture-native-case-evidence.ts");
 assert(
