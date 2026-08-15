@@ -917,6 +917,7 @@ const evidenceGapsReport = readJson<{
   }>;
   nextCommands: string[];
   manualCasesStillRequired: boolean;
+  completionBoundary: CompletionBoundary;
   limitation: string;
 }>("docs/test-cases/native-manual-evidence-gaps-report.json");
 const resultEntryChecklistReport = readJson<{
@@ -1692,6 +1693,20 @@ assert.equal(
 );
 assert.equal(evidenceGapsReport.caseCount, REQUIRED_CASE_IDS.length, "evidence gap report case count changed");
 assert.equal(evidenceGapsReport.manualCasesStillRequired, true, "evidence gap report must keep manual cases required");
+assert.deepEqual(
+  evidenceGapsReport.completionBoundary,
+  {
+    isCompletionEvidence: false,
+    resultEntryAidOnly: false,
+    connectsToDevice: false,
+    collectsNativeEvidence: false,
+    createsOrAppliesCompletedCandidate: false,
+    editsLiveManualResults: false,
+    requiresRealNativeManualEvidence: true,
+    blockedUntil: "real-native-manual-evidence-result-candidate-apply-and-zero-blocker-audit",
+  },
+  "evidence gap report must expose its read-only non-completion boundary",
+);
 assert(evidenceGapsReport.totals.draftEvidence > 0, "evidence gap report must count draft evidence");
 assert(evidenceGapsReport.totals.missingEvidence > 0, "evidence gap report must expose missing evidence before native execution");
 assert(evidenceGapsReport.totals.missingRequiredEvidence > 0, "evidence gap report must expose missing E prompts before native execution");

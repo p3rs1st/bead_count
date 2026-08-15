@@ -7128,6 +7128,7 @@ const nativeManualEvidenceGapsReport = JSON.parse(readText("docs/test-cases/nati
     candidateBlockedWhileCaseReports: string;
     candidateCheckBlockedReason: string;
   }>;
+  completionBoundary: CompletionBoundary;
   resultEntryCompletionBoundary: CompletionBoundary;
   nextCommands: string[];
   manualCasesStillRequired: boolean;
@@ -14374,6 +14375,20 @@ assert.equal(
   nativeManualEvidenceGapsReport.manualCasesStillRequired,
   true,
   "native manual evidence gap report must keep manual cases required",
+);
+assert.deepEqual(
+  nativeManualEvidenceGapsReport.completionBoundary,
+  {
+    isCompletionEvidence: false,
+    resultEntryAidOnly: false,
+    connectsToDevice: false,
+    collectsNativeEvidence: false,
+    createsOrAppliesCompletedCandidate: false,
+    editsLiveManualResults: false,
+    requiresRealNativeManualEvidence: true,
+    blockedUntil: "real-native-manual-evidence-result-candidate-apply-and-zero-blocker-audit",
+  },
+  "native manual evidence gap report must expose its read-only non-completion boundary",
 );
 assert.deepEqual(
   nativeManualEvidenceGapsReport.resultEntryCompletionBoundary,

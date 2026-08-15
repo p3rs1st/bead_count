@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { nativeManualResultEntryCompletionBoundary } from "./nativeManualCompletionBoundary";
+import { nativeManualResultEntryCompletionBoundary, type NativeManualCompletionBoundary } from "./nativeManualCompletionBoundary";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type ManualCase = {
@@ -354,6 +354,16 @@ const totalStaleAppSourceFingerprintEvidence = caseGaps.reduce(
   0,
 );
 const executableCaptureCommands = caseGaps.map((manualCase) => manualCase.nextCaptureCommand);
+const nativeManualEvidenceGapCompletionBoundary: NativeManualCompletionBoundary = {
+  isCompletionEvidence: false,
+  resultEntryAidOnly: false,
+  connectsToDevice: false,
+  collectsNativeEvidence: false,
+  createsOrAppliesCompletedCandidate: false,
+  editsLiveManualResults: false,
+  requiresRealNativeManualEvidence: true,
+  blockedUntil: "real-native-manual-evidence-result-candidate-apply-and-zero-blocker-audit",
+};
 
 assert.equal(caseGaps.length, requiredCases.length, "gap report must include every required case");
 assert(totalDraftEvidence > 0, "gap report must inspect generated draft evidence paths");
@@ -431,6 +441,7 @@ let report = {
     notesTemplates: caseEvidenceCaptureReport.notesTemplates,
   },
   caseGaps,
+  completionBoundary: nativeManualEvidenceGapCompletionBoundary,
   resultEntryCompletionBoundary: nativeManualResultEntryCompletionBoundary,
   nextCommands: [
     "npm run test:native-fixture-staging",
@@ -449,6 +460,11 @@ assert.equal(
   report.rerunGate.shouldRepeatBlockedNativeAttempts,
   report.rerunGate.status === "native_target_signal_available",
   "native/manual gap report rerun flag must follow current target availability",
+);
+assert.deepEqual(
+  report.completionBoundary,
+  nativeManualEvidenceGapCompletionBoundary,
+  "native/manual gap report must expose its read-only non-completion boundary",
 );
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });

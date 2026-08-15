@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-15T02:46:05.824Z",
+  "generatedAt": "2026-08-15T03:01:41.137Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-evidence-gaps.ts",
-      "sha256": "f17513e32fdb2249d17ef97b626ab296d2f19f7aa12fd5e2e185941da25a1162"
+      "sha256": "5ed6b9940b2b6e041e0aeccfcbb8b6b32b1afbc9095621510bf0147f79abde8e"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -27,7 +27,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "0f5200adf04e0272af47fd94bd1f51421b2a63388d4e479907881a2dbbe6d028"
+      "sha256": "8d0a58847d25b6fde527a2f23a4241b57e0334cc9b061bbefa34c5742ea92a40"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -35,7 +35,7 @@
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "9ed65eaedc7ece1fdd2e1335c6b087d479899d04e25b02f8c25213e707b1aefe"
+      "sha256": "fb1d847772acde9716a11bf1571bbfe491bf3d51bcaeda0e0e2c56e24e8df765"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
@@ -2939,6 +2939,16 @@
       "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for human-visual-review until every listed capture artifact exists and manual observations for docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt are complete."
     }
   ],
+  "completionBoundary": {
+    "isCompletionEvidence": false,
+    "resultEntryAidOnly": false,
+    "connectsToDevice": false,
+    "collectsNativeEvidence": false,
+    "createsOrAppliesCompletedCandidate": false,
+    "editsLiveManualResults": false,
+    "requiresRealNativeManualEvidence": true,
+    "blockedUntil": "real-native-manual-evidence-result-candidate-apply-and-zero-blocker-audit"
+  },
   "resultEntryCompletionBoundary": {
     "isCompletionEvidence": false,
     "resultEntryAidOnly": true,
