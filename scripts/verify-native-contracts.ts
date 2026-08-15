@@ -225,6 +225,7 @@ const completionBoundary = {
   observesRuntimeResponsiveness: false,
   recordsManualCaseEvidence: false,
   requiresRealNativeManualEvidence: true,
+  requiresZeroBlockerCompletionAudit: true,
   blockedUntil:
     "A real device or stable simulator executes native picker, share-sheet, gesture, responsiveness, and visual-review cases, result apply succeeds, and completion audit has zero blockers.",
 };
@@ -243,6 +244,11 @@ assert.equal(report.completionBoundary.staticContractOnly, true, "native contrac
 assert.equal(report.completionBoundary.launchesApp, false, "native contract report must not claim app launch");
 assert.equal(report.completionBoundary.runsPicker, false, "native contract report must not claim picker execution");
 assert.equal(report.completionBoundary.recordsManualCaseEvidence, false, "native contract report must not record native/manual case evidence");
+assert.equal(
+  report.completionBoundary.requiresZeroBlockerCompletionAudit,
+  true,
+  "native contract report must require the final zero-blocker completion audit",
+);
 assert(
   /completion audit has zero blockers/.test(report.completionBoundary.blockedUntil),
   "native contract completion boundary must point to the zero-blocker audit",

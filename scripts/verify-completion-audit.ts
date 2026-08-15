@@ -6467,6 +6467,7 @@ const nativeFileHelperReport = JSON.parse(readText("docs/test-cases/native-file-
     recordsManualCaseEvidence: boolean;
     writesManualResults: boolean;
     requiresRealNativeManualEvidence: boolean;
+    requiresZeroBlockerCompletionAudit: boolean;
     blockedUntil: string;
   };
   limitation: string;
@@ -11729,6 +11730,7 @@ assert.deepEqual(
     observesRuntimeResponsiveness: false,
     recordsManualCaseEvidence: false,
     requiresRealNativeManualEvidence: true,
+    requiresZeroBlockerCompletionAudit: true,
     blockedUntil:
       "A real device or stable simulator executes native picker, share-sheet, gesture, responsiveness, and visual-review cases, result apply succeeds, and completion audit has zero blockers.",
   },
@@ -11891,6 +11893,7 @@ assert.deepEqual(
     recordsManualCaseEvidence: false,
     writesManualResults: false,
     requiresRealNativeManualEvidence: true,
+    requiresZeroBlockerCompletionAudit: true,
     blockedUntil:
       "A real device or stable simulator executes the native DocumentPicker, FileSystem, share-sheet, picker, gesture, responsiveness, and visual-review cases, result apply succeeds, and completion audit has zero blockers.",
   },
