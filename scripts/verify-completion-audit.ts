@@ -7632,6 +7632,7 @@ const nativeManualSessionScriptReport = JSON.parse(
     defaultCandidateExists: boolean;
   };
   resultEntryCompletionBoundary: CompletionBoundary;
+  completionBoundary: CompletionBoundary;
   resultEntryCaseSummaries: Array<{
     id: string;
     missingEvidenceRecoveryInstructions?: MissingEvidenceRecoveryInstruction[];
@@ -16394,6 +16395,20 @@ assert.equal(
   nativeManualSessionScriptReport.resultEntryCompletionBoundary.isCompletionEvidence,
   false,
   "native manual session script must not treat result-entry checklist as completion evidence",
+);
+assert.deepEqual(
+  nativeManualSessionScriptReport.completionBoundary,
+  {
+    isCompletionEvidence: false,
+    resultEntryAidOnly: false,
+    connectsToDevice: false,
+    collectsNativeEvidence: false,
+    createsOrAppliesCompletedCandidate: false,
+    editsLiveManualResults: false,
+    requiresRealNativeManualEvidence: true,
+    blockedUntil: "native-target-signal",
+  },
+  "native manual session script report must expose a structured non-completion boundary",
 );
 assert.deepEqual(
   nativeManualSessionScriptReport.resultEntryCaseSummaries,

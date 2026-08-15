@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-15T00:41:45.053Z",
+  "generatedAt": "2026-08-15T00:57:22.289Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "d6b3664615b8d93441eb005f7280e35309fb069fc151e03c7165c0db99ed133d"
+      "sha256": "62145a50d79ce5afa8edb32b7c87a8f3239b672b810a4fe5a33869f12fa1f02e"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -23,19 +23,19 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "c083fe07b274ab9ef1d9cd680fa74419d2809109d556a70a5bd9fb568c15d436"
+      "sha256": "fe4f0f7b3249ad7e11954b9d2134a72cce4e51146e4e373b50b67474f2d5138f"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "a366e59c9c6d0f83603b7910a225e2b750171cb4b493497482f5b73f31589766"
+      "sha256": "312bc9351701dfce27dda9fda5b051e42ceb8951a6a64d5f3dc2ad29b7d48a21"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "a074066c27c1f393a751c5127b582c5ece6d188d757f5e93c0f3dcdb2a43be7e"
+      "sha256": "e50137497cbbebb3895ba8014be61696d4a6a1855a355bc96f111a5eae6ad41b"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "c546b3c2e061c2baccd02513a45635dcedc17b90b1b2b3691fdef2aa9c3a90e8"
+      "sha256": "d25af2e7138d4c3b785366ae34f26bb514427181d698cc51a9a97cb2b23a8c18"
     }
   ],
   "passed": true,
@@ -362,6 +362,16 @@
     "editsLiveManualResults": false,
     "requiresRealNativeManualEvidence": true,
     "blockedUntil": "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
+  },
+  "completionBoundary": {
+    "isCompletionEvidence": false,
+    "resultEntryAidOnly": false,
+    "connectsToDevice": false,
+    "collectsNativeEvidence": false,
+    "createsOrAppliesCompletedCandidate": false,
+    "editsLiveManualResults": false,
+    "requiresRealNativeManualEvidence": true,
+    "blockedUntil": "native-target-signal"
   },
   "resultEntryCaseSummaries": [
     {
