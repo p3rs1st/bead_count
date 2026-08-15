@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { nativeManualResultArtifacts } from "./nativeManualResultArtifacts";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type SourceSnapshot = {
@@ -117,7 +118,7 @@ const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-execution-queue-negative-report.json");
 const QUEUE_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-execution-queue-report.json");
 const QUEUE_CHECKLIST_PATH = path.join(ARTIFACT_DIR, "native-manual-execution-queue.md");
-const CANDIDATE_SKELETON_PATH = path.join(ARTIFACT_DIR, "manual-native-results.completed-candidate.skeleton.json");
+const CANDIDATE_SKELETON_PATH = path.join(process.cwd(), nativeManualResultArtifacts.completedCandidateSkeleton);
 const DRAFT_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-draft-report.json");
 const EVIDENCE_GAPS_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-evidence-gaps-report.json");
 const HANDOFF_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-handoff-report.json");
@@ -125,13 +126,14 @@ const sourceSnapshotPaths = [
   "scripts/verify-native-manual-execution-queue-negative.ts",
   "scripts/stableGeneratedReport.ts",
   "scripts/verify-native-manual-execution-queue.ts",
+  "scripts/nativeManualResultArtifacts.ts",
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
   "docs/test-cases/native-manual-result-draft-report.json",
   "docs/test-cases/native-manual-evidence-gaps-report.json",
   "docs/test-cases/native-manual-handoff-report.json",
   "docs/test-cases/native-manual-execution-queue-report.json",
-  "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
+  nativeManualResultArtifacts.completedCandidateSkeleton,
 ] as const;
 
 const sha256Path = (filePath: string) => createHash("sha256").update(readFileSync(filePath)).digest("hex");

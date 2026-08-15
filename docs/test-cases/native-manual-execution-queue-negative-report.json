@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-15T23:12:38.624Z",
+  "generatedAt": "2026-08-15T23:44:04.858Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue-negative.ts",
-      "sha256": "b287390c5f21f3fe84b3e3d7c4009a5a77986aa4f6cf24196fbb434ffab7e016"
+      "sha256": "c6f389ace8be1335cd6128cf639fa17828d8de92611b9214770e00e0086fe5d4"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,6 +12,10 @@
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
       "sha256": "e9ed6904d3ae4a4d92625fc84e6008d0a07e256505938c44ea61f89b33f2d746"
+    },
+    {
+      "file": "scripts/nativeManualResultArtifacts.ts",
+      "sha256": "b187bc779e3f5062ac4b0937605286dead50f442ec9f6811ccf6c21f3b312856"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -27,11 +31,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-      "sha256": "154f2765535de2d68278b7011b66d15918aae58bdc06df47f8322074ef6eada2"
+      "sha256": "ec25046d7c334ab9fb64a8aac3b9cff46438aae20ac3958ba2ac6006c2de6fa8"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "673922a02b5ee26c3ef99e6fe0c1315a8353dc498b86aec5e05f3a7b8a0e8b4b"
+      "sha256": "c8c48a71c350f62b237c5b728af28a2b0cfa883bcc05ef2962ef9c4c676bc65b"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -168,8 +172,8 @@
     "queueChecklist": "65e1879ea8840cc7cc1d62a80f6a2506d0fd462d5f22e03bc00676a5c02ab1f8",
     "candidateSkeleton": "d9a7bd7dea73b53039ce4e5e6875679fa8a64486f3ae29871060aa7d77eefbb0",
     "draftReport": "f07704ae843cd5335a3f9c750870b64eb2a0f165778af4f032c369e9149d46c2",
-    "evidenceGapsReport": "154f2765535de2d68278b7011b66d15918aae58bdc06df47f8322074ef6eada2",
-    "handoffReport": "673922a02b5ee26c3ef99e6fe0c1315a8353dc498b86aec5e05f3a7b8a0e8b4b"
+    "evidenceGapsReport": "ec25046d7c334ab9fb64a8aac3b9cff46438aae20ac3958ba2ac6006c2de6fa8",
+    "handoffReport": "c8c48a71c350f62b237c5b728af28a2b0cfa883bcc05ef2962ef9c4c676bc65b"
   },
   "assertions": [
     "a zero-byte expected capture artifact remains in missingArtifacts",

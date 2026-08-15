@@ -3081,13 +3081,14 @@ const expectedNativeManualExecutionQueueNegativeSourceSnapshotFiles = [
   "scripts/verify-native-manual-execution-queue-negative.ts",
   "scripts/stableGeneratedReport.ts",
   "scripts/verify-native-manual-execution-queue.ts",
+  "scripts/nativeManualResultArtifacts.ts",
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
   "docs/test-cases/native-manual-result-draft-report.json",
   "docs/test-cases/native-manual-evidence-gaps-report.json",
   "docs/test-cases/native-manual-handoff-report.json",
   "docs/test-cases/native-manual-execution-queue-report.json",
-  "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
+  nativeManualResultArtifacts.completedCandidateSkeleton,
 ] as const;
 const expectedNativeManualExecutionQueueNegativeAssertions = [
   "a zero-byte expected capture artifact remains in missingArtifacts",
