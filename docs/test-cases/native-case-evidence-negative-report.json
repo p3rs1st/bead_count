@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-15T01:39:08.368Z",
+  "generatedAt": "2026-08-15T01:55:04.148Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-case-evidence-negative.ts",
-      "sha256": "2a204f404e3d36048458c2004ea0f46e2fcf2647928e8a98e8d1eec242b7f9d9"
+      "sha256": "7aa7e6475255b16d919d4626b981fdcb04f3ff2e38d77067057da8dde868ed9b"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -31,7 +31,7 @@
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "47ce5ff38d4af91e257e4b0158de063e88056c8276f1bdbf305f6bd4713fef2f"
+      "sha256": "4afde0fa4ea64785d3c826dcdbd262d865e5e784ca71bb45d6f564f31db6ec29"
     }
   ],
   "passed": true,
@@ -453,7 +453,7 @@
   ],
   "preservedReport": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
-    "sha256": "47ce5ff38d4af91e257e4b0158de063e88056c8276f1bdbf305f6bd4713fef2f",
+    "sha256": "4afde0fa4ea64785d3c826dcdbd262d865e5e784ca71bb45d6f564f31db6ec29",
     "appSourceFingerprint": {
       "algorithm": "sha256",
       "value": "1dbb845ccf71ce04506395dac23ad03cc46963d965ac680bf4a2346a89bcbb23",
@@ -471,6 +471,16 @@
         "src/lib/types.ts"
       ]
     }
+  },
+  "completionBoundary": {
+    "isCompletionEvidence": false,
+    "resultEntryAidOnly": false,
+    "connectsToDevice": false,
+    "collectsNativeEvidence": false,
+    "createsOrAppliesCompletedCandidate": false,
+    "editsLiveManualResults": false,
+    "requiresRealNativeManualEvidence": true,
+    "blockedUntil": "native-target-signal"
   },
   "limitation": "This negative verifier only checks native case evidence capture parameter validation. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows."
 }

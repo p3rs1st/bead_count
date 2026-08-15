@@ -208,6 +208,16 @@ let report = {
     sha256: captureReportBeforeSha256,
     appSourceFingerprint: captureReport.appSourceFingerprint,
   },
+  completionBoundary: {
+    isCompletionEvidence: false,
+    resultEntryAidOnly: false,
+    connectsToDevice: false,
+    collectsNativeEvidence: false,
+    createsOrAppliesCompletedCandidate: false,
+    editsLiveManualResults: false,
+    requiresRealNativeManualEvidence: true,
+    blockedUntil: "native-target-signal",
+  },
   limitation:
     "This negative verifier only checks native case evidence capture parameter validation. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",
 };

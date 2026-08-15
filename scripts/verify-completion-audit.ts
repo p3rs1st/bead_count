@@ -8810,6 +8810,7 @@ const nativeCaseEvidenceNegativeReport = JSON.parse(readText("docs/test-cases/na
     sha256: string;
     appSourceFingerprint: AppSourceFingerprint;
   };
+  completionBoundary: CompletionBoundary;
   limitation: string;
 };
 const nativeCaseEvidenceQueuePreflightReport = JSON.parse(readText("docs/test-cases/native-case-evidence-queue-preflight-report.json")) as {
@@ -13719,6 +13720,20 @@ const assertNativeCaseEvidenceNegativeReport = () => {
     /only checks native case evidence capture parameter validation/.test(nativeCaseEvidenceNegativeReport.limitation) &&
       /does not execute native picker/.test(nativeCaseEvidenceNegativeReport.limitation),
     "native case evidence negative report limitation must keep native execution boundary explicit",
+  );
+  assert.deepEqual(
+    nativeCaseEvidenceNegativeReport.completionBoundary,
+    {
+      isCompletionEvidence: false,
+      resultEntryAidOnly: false,
+      connectsToDevice: false,
+      collectsNativeEvidence: false,
+      createsOrAppliesCompletedCandidate: false,
+      editsLiveManualResults: false,
+      requiresRealNativeManualEvidence: true,
+      blockedUntil: "native-target-signal",
+    },
+    "native case evidence negative report must expose a structured non-completion boundary",
   );
 };
 assertNativeCaseEvidenceNegativeReport();
