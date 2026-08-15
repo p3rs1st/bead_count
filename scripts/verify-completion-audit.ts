@@ -319,6 +319,38 @@ type NativeManualTargetSignalIntakeAudit = {
   limitation: string;
 };
 
+type ClosedNativeTargetGateBoundaryAudit = {
+  status: "closed_until_new_native_target_signal" | "open_for_post_signal_refresh";
+  gateClosed: boolean;
+  localTargetSignalAvailable: boolean;
+  canRepeatBlockedNativeAttempts: boolean;
+  diagnosticActionsAllowedNow: boolean;
+  diagnosticCommands: string[];
+  waitHelper: {
+    command: string;
+    evidence: string;
+    recommendedWhenBlocked: boolean;
+    executableNow: boolean;
+    completionEvidence: boolean;
+    requiresPostSignalRefresh: boolean;
+  };
+  postSignalActionsExecutableNow: boolean;
+  postSignalCommands: string[];
+  guardedNativeSessionExecutableNow: boolean;
+  guardedNativeSessionCommand: string;
+  deferredUntilTargetSignalCommands: string[];
+  prohibitedPreSignalActions: string[];
+  requiredSignalSources: string[];
+  completionBoundary: {
+    completionEvidence: boolean;
+    clearsCompletionAuditBlockers: boolean;
+    requiresTargetSignal: boolean;
+    requiresNativeManualEvidence: boolean;
+    requiresCompletedCandidateApply: boolean;
+    requiresZeroBlockerCompletionAudit: boolean;
+  };
+};
+
 type NativeTargetWaitReport = {
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
@@ -32851,6 +32883,49 @@ const guardedNativeSessionCommand = {
   requiresConnectedNativeTarget: true,
   requiresCompletedCandidatePath: true,
 };
+const closedNativeTargetGateBoundaryAudit: ClosedNativeTargetGateBoundaryAudit = {
+  status: nativeManualTargetSignalIntakeAudit.canRepeatBlockedNativeAttempts
+    ? "open_for_post_signal_refresh"
+    : "closed_until_new_native_target_signal",
+  gateClosed: !nativeManualTargetSignalIntakeAudit.canRepeatBlockedNativeAttempts,
+  localTargetSignalAvailable: currentNativeTargetSignalStatus.localTargetSignalAvailable,
+  canRepeatBlockedNativeAttempts: nativeManualTargetSignalIntakeAudit.canRepeatBlockedNativeAttempts,
+  diagnosticActionsAllowedNow: nativeManualTargetSignalIntakeAudit.currentDiagnosticActions.every(
+    (action) => action.executableNow && action.completionEvidence === false,
+  ),
+  diagnosticCommands: nativeManualTargetSignalIntakeAudit.currentDiagnosticActions.map((action) => action.command),
+  waitHelper: {
+    command: currentWaitAction.command,
+    evidence: currentWaitAction.evidence,
+    recommendedWhenBlocked: nativeTargetSignalReport.waitEvidenceBoundary.recommendedWhenBlocked,
+    executableNow: !nativeManualTargetSignalIntakeAudit.canRepeatBlockedNativeAttempts,
+    completionEvidence: nativeTargetSignalReport.waitEvidenceBoundary.completionEvidence,
+    requiresPostSignalRefresh: nativeTargetSignalReport.waitEvidenceBoundary.requiresPostSignalRefresh,
+  },
+  postSignalActionsExecutableNow: afterTargetSignalActions.every((action) => action.executableNow),
+  postSignalCommands: afterTargetSignalActions.map((action) => action.command),
+  guardedNativeSessionExecutableNow: guardedNativeSessionCommand.executableNow,
+  guardedNativeSessionCommand: guardedNativeSessionCommand.command,
+  deferredUntilTargetSignalCommands: [
+    ...afterTargetSignalActions.map((action) => action.command),
+    guardedNativeSessionCommand.command,
+  ],
+  prohibitedPreSignalActions: [
+    "Do not rerun blocked emulator, package-reuse, quick-capture, picker, share-sheet, gesture, responsiveness, or visual-review attempts before a new native target signal exists.",
+    "Do not initialize docs/test-cases/manual-native-results.completed-candidate.json before real native/manual capture artifacts and canonical notes exist.",
+    "Do not edit docs/test-cases/manual-native-results.json or apply manual results while the native/manual execution queue is still blocked.",
+    "Do not treat wait, diagnostic, handoff, dry-run, Web, static, or generated-report evidence as native/manual completion evidence.",
+  ],
+  requiredSignalSources: nativeManualTargetSignalIntakeAudit.acceptableNewSignals,
+  completionBoundary: {
+    completionEvidence: false,
+    clearsCompletionAuditBlockers: false,
+    requiresTargetSignal: true,
+    requiresNativeManualEvidence: true,
+    requiresCompletedCandidateApply: true,
+    requiresZeroBlockerCompletionAudit: true,
+  },
+};
 assert.equal(
   currentNativeTargetSignalStatus.localTargetSignalAvailable,
   currentNativeTargetSignalStatus.onlineAdbDeviceCount > 0 ||
@@ -32892,6 +32967,97 @@ assert(
     guardedNativeSessionCommand.command.includes("MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json") &&
     guardedNativeSessionCommand.command.includes(guardedNativeSessionCommand.script),
   "guarded native session command must keep finalize, candidate path, and script guardrails visible",
+);
+assert.equal(
+  closedNativeTargetGateBoundaryAudit.gateClosed,
+  !closedNativeTargetGateBoundaryAudit.canRepeatBlockedNativeAttempts,
+  "closed native target gate boundary audit gate state must mirror rerun permission",
+);
+assert.equal(
+  closedNativeTargetGateBoundaryAudit.localTargetSignalAvailable,
+  currentNativeTargetSignalStatus.localTargetSignalAvailable,
+  "closed native target gate boundary audit must mirror current target signal availability",
+);
+assert.equal(
+  closedNativeTargetGateBoundaryAudit.status,
+  closedNativeTargetGateBoundaryAudit.gateClosed
+    ? "closed_until_new_native_target_signal"
+    : "open_for_post_signal_refresh",
+  "closed native target gate boundary audit status must derive from gate state",
+);
+assert.deepEqual(
+  closedNativeTargetGateBoundaryAudit.diagnosticCommands,
+  nativeManualTargetSignalIntakeAudit.currentDiagnosticActions.map((action) => action.command),
+  "closed native target gate boundary audit must expose only current diagnostic commands as allowed-now actions",
+);
+assert.deepEqual(
+  closedNativeTargetGateBoundaryAudit.postSignalCommands,
+  afterTargetSignalActions.map((action) => action.command),
+  "closed native target gate boundary audit must mirror post-signal action commands",
+);
+assert.equal(
+  closedNativeTargetGateBoundaryAudit.waitHelper.command,
+  currentWaitAction.command,
+  "closed native target gate boundary audit wait helper must mirror current wait action",
+);
+assert.equal(
+  closedNativeTargetGateBoundaryAudit.waitHelper.evidence,
+  currentWaitAction.evidence,
+  "closed native target gate boundary audit wait helper evidence must mirror current wait action",
+);
+assert.equal(
+  closedNativeTargetGateBoundaryAudit.waitHelper.completionEvidence,
+  false,
+  "closed native target gate boundary audit wait helper must not claim completion evidence",
+);
+assert.equal(
+  closedNativeTargetGateBoundaryAudit.waitHelper.requiresPostSignalRefresh,
+  true,
+  "closed native target gate boundary audit wait helper must require post-signal refresh",
+);
+assert.equal(
+  closedNativeTargetGateBoundaryAudit.postSignalActionsExecutableNow,
+  !closedNativeTargetGateBoundaryAudit.gateClosed,
+  "closed native target gate boundary audit post-signal actions must remain deferred while the gate is closed",
+);
+assert.equal(
+  closedNativeTargetGateBoundaryAudit.guardedNativeSessionExecutableNow,
+  !closedNativeTargetGateBoundaryAudit.gateClosed,
+  "closed native target gate boundary audit guarded session must remain deferred while the gate is closed",
+);
+assert(
+  closedNativeTargetGateBoundaryAudit.deferredUntilTargetSignalCommands.includes(guardedNativeSessionCommand.command) &&
+    afterTargetSignalActions.every((action) =>
+      closedNativeTargetGateBoundaryAudit.deferredUntilTargetSignalCommands.includes(action.command),
+    ),
+  "closed native target gate boundary audit must list deferred post-signal and guarded-session commands",
+);
+assert.deepEqual(
+  closedNativeTargetGateBoundaryAudit.requiredSignalSources,
+  nativeManualTargetSignalIntakeAudit.acceptableNewSignals,
+  "closed native target gate boundary audit must expose canonical target signal sources",
+);
+assert(
+  closedNativeTargetGateBoundaryAudit.prohibitedPreSignalActions.length >= 4 &&
+    closedNativeTargetGateBoundaryAudit.prohibitedPreSignalActions.some((item) =>
+      item.includes("manual-native-results.completed-candidate.json"),
+    ) &&
+    closedNativeTargetGateBoundaryAudit.prohibitedPreSignalActions.some((item) =>
+      item.includes("manual-native-results.json"),
+    ),
+  "closed native target gate boundary audit must spell out protected native/manual result boundaries",
+);
+assert.deepEqual(
+  closedNativeTargetGateBoundaryAudit.completionBoundary,
+  {
+    completionEvidence: false,
+    clearsCompletionAuditBlockers: false,
+    requiresTargetSignal: true,
+    requiresNativeManualEvidence: true,
+    requiresCompletedCandidateApply: true,
+    requiresZeroBlockerCompletionAudit: true,
+  },
+  "closed native target gate boundary audit must not claim completion while native/manual gates remain closed",
 );
 const finalCompletionDecisionAudit = {
   status: blockerCount === 0 ? "achieved" : "not_achieved",
@@ -34133,6 +34299,7 @@ let report = {
   nextRequiredGate: finalCompletionDecisionAudit.nextRequiredGate,
   currentNativeTargetSignalStatus,
   guardedNativeSessionCommand,
+  closedNativeTargetGateBoundaryAudit,
   currentWaitAction: finalCompletionDecisionAudit.nextRequiredGate.currentWaitAction,
   afterTargetSignalActions: finalCompletionDecisionAudit.nextRequiredGate.afterTargetSignalActions,
   verificationCommandsAfterNewSignal: finalCompletionDecisionAudit.nextRequiredGate.verificationCommandsAfterNewSignal,
@@ -34906,6 +35073,11 @@ const completionAuditMarkdown = [
   `- Native target signals: onlineAdb=${currentNativeTargetSignalStatus.onlineAdbDeviceCount}; devKvm=${currentNativeTargetSignalStatus.devKvmExists}; accel=${currentNativeTargetSignalStatus.hardwareAcceleratedEmulatorAvailable}; localSignal=${currentNativeTargetSignalStatus.localTargetSignalAvailable}`,
   `- Guarded native session command: \`${guardedNativeSessionCommand.command}\``,
   `- Guarded native session executable now: ${guardedNativeSessionCommand.executableNow}`,
+  `- Closed native target gate boundary: ${closedNativeTargetGateBoundaryAudit.status}`,
+  `- Diagnostic actions allowed now: ${closedNativeTargetGateBoundaryAudit.diagnosticActionsAllowedNow}`,
+  `- Wait helper executable now: ${closedNativeTargetGateBoundaryAudit.waitHelper.executableNow}`,
+  `- Post-signal actions executable now: ${closedNativeTargetGateBoundaryAudit.postSignalActionsExecutableNow}`,
+  `- Closed gate completion evidence: ${closedNativeTargetGateBoundaryAudit.completionBoundary.completionEvidence}`,
   "- Current diagnostic actions:",
   formatMarkdownCommandSequence(nativeManualTargetSignalIntakeAudit.currentDiagnosticActions.map((action) => action.command)),
   `- Current wait command: \`${nativeManualTargetSignalIntakeAudit.unblockSequence[0].command}\``,
@@ -34966,6 +35138,11 @@ const completionAuditMarkdown = [
   `  - Native target wait status: ${currentNativeTargetSignalStatus.waitReportStatus}`,
   `  - Guarded native session command: \`${guardedNativeSessionCommand.command}\``,
   `  - Guarded native session executable now: ${guardedNativeSessionCommand.executableNow}`,
+  `  - Closed native target gate boundary: ${closedNativeTargetGateBoundaryAudit.status}`,
+  `  - Diagnostic actions allowed now: ${closedNativeTargetGateBoundaryAudit.diagnosticActionsAllowedNow}`,
+  `  - Wait helper executable now: ${closedNativeTargetGateBoundaryAudit.waitHelper.executableNow}`,
+  `  - Post-signal actions executable now: ${closedNativeTargetGateBoundaryAudit.postSignalActionsExecutableNow}`,
+  `  - Closed gate completion evidence: ${closedNativeTargetGateBoundaryAudit.completionBoundary.completionEvidence}`,
   "  - Current diagnostic actions:",
   formatMarkdownCommandSequence(nativeManualTargetSignalIntakeAudit.currentDiagnosticActions.map((action) => action.command)),
   `  - Current wait command: \`${nativeManualTargetSignalIntakeAudit.unblockSequence[0].command}\``,
@@ -35316,6 +35493,41 @@ const completionAuditMarkdown = [
   formatMarkdownList(nativeManualTargetSignalIntakeAudit.blockingSignals),
   `- Completion evidence: ${nativeManualTargetSignalIntakeAudit.completionBoundary.isCompletionEvidence}`,
   `- Limitation: ${nativeManualTargetSignalIntakeAudit.limitation}`,
+  "",
+  "## Closed Native Target Gate Boundary",
+  "",
+  `- Status: ${closedNativeTargetGateBoundaryAudit.status}`,
+  `- Gate closed: ${closedNativeTargetGateBoundaryAudit.gateClosed}`,
+  `- Local target signal available: ${closedNativeTargetGateBoundaryAudit.localTargetSignalAvailable}`,
+  `- Can repeat blocked native attempts: ${closedNativeTargetGateBoundaryAudit.canRepeatBlockedNativeAttempts}`,
+  `- Diagnostic actions allowed now: ${closedNativeTargetGateBoundaryAudit.diagnosticActionsAllowedNow}`,
+  "- Diagnostic commands:",
+  formatMarkdownCommandSequence(closedNativeTargetGateBoundaryAudit.diagnosticCommands),
+  "- Wait helper:",
+  `  - Command: \`${closedNativeTargetGateBoundaryAudit.waitHelper.command}\``,
+  `  - Evidence: \`${closedNativeTargetGateBoundaryAudit.waitHelper.evidence}\``,
+  `  - Recommended when blocked: ${closedNativeTargetGateBoundaryAudit.waitHelper.recommendedWhenBlocked}`,
+  `  - Executable now: ${closedNativeTargetGateBoundaryAudit.waitHelper.executableNow}`,
+  `  - Completion evidence: ${closedNativeTargetGateBoundaryAudit.waitHelper.completionEvidence}`,
+  `  - Requires post-signal refresh: ${closedNativeTargetGateBoundaryAudit.waitHelper.requiresPostSignalRefresh}`,
+  `- Post-signal actions executable now: ${closedNativeTargetGateBoundaryAudit.postSignalActionsExecutableNow}`,
+  "- Post-signal commands:",
+  formatMarkdownCommandSequence(closedNativeTargetGateBoundaryAudit.postSignalCommands),
+  `- Guarded native session executable now: ${closedNativeTargetGateBoundaryAudit.guardedNativeSessionExecutableNow}`,
+  `- Guarded native session command: \`${closedNativeTargetGateBoundaryAudit.guardedNativeSessionCommand}\``,
+  "- Deferred until target signal commands:",
+  formatMarkdownCommandSequence(closedNativeTargetGateBoundaryAudit.deferredUntilTargetSignalCommands),
+  "- Prohibited pre-signal actions:",
+  formatMarkdownList(closedNativeTargetGateBoundaryAudit.prohibitedPreSignalActions),
+  "- Required signal sources:",
+  formatMarkdownList(closedNativeTargetGateBoundaryAudit.requiredSignalSources),
+  "- Completion boundary:",
+  `  - Completion evidence: ${closedNativeTargetGateBoundaryAudit.completionBoundary.completionEvidence}`,
+  `  - Clears completion audit blockers: ${closedNativeTargetGateBoundaryAudit.completionBoundary.clearsCompletionAuditBlockers}`,
+  `  - Requires target signal: ${closedNativeTargetGateBoundaryAudit.completionBoundary.requiresTargetSignal}`,
+  `  - Requires native/manual evidence: ${closedNativeTargetGateBoundaryAudit.completionBoundary.requiresNativeManualEvidence}`,
+  `  - Requires completed candidate apply: ${closedNativeTargetGateBoundaryAudit.completionBoundary.requiresCompletedCandidateApply}`,
+  `  - Requires zero-blocker completion audit: ${closedNativeTargetGateBoundaryAudit.completionBoundary.requiresZeroBlockerCompletionAudit}`,
   "",
   "## Native Manual Completion Gate Matrix",
   "",
@@ -35710,6 +35922,7 @@ assert(
     completionAuditMarkdown.includes("## Native Manual Finalization Sequence") &&
     completionAuditMarkdown.includes("## Native Manual Next Action Readiness") &&
     completionAuditMarkdown.includes("## Native Target Signal Intake") &&
+    completionAuditMarkdown.includes("## Closed Native Target Gate Boundary") &&
     completionAuditMarkdown.includes("## Native Manual Completion Gate Matrix") &&
     completionAuditMarkdown.includes("## Native Artifact Freshness Matrix") &&
     completionAuditMarkdown.includes("## Native Manual Coverage Matrices") &&
@@ -35734,6 +35947,21 @@ assert(
     completionAuditMarkdown.includes(`- Guarded native session command: \`${guardedNativeSessionCommand.command}\``) &&
     completionAuditMarkdown.includes(
       `- Guarded native session executable now: ${guardedNativeSessionCommand.executableNow}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Closed native target gate boundary: ${closedNativeTargetGateBoundaryAudit.status}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Diagnostic actions allowed now: ${closedNativeTargetGateBoundaryAudit.diagnosticActionsAllowedNow}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Wait helper executable now: ${closedNativeTargetGateBoundaryAudit.waitHelper.executableNow}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Post-signal actions executable now: ${closedNativeTargetGateBoundaryAudit.postSignalActionsExecutableNow}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Closed gate completion evidence: ${closedNativeTargetGateBoundaryAudit.completionBoundary.completionEvidence}`,
     ) &&
     completionAuditMarkdown.includes(
       `  - Current wait command: \`${nativeManualTargetSignalIntakeAudit.unblockSequence[0].command}\``,
@@ -36367,6 +36595,63 @@ assert(
     ) &&
     nativeManualTargetSignalIntakeAudit.blockingSignals.every((signal) => completionAuditMarkdown.includes(`  - ${signal}`)),
   "completion audit markdown summary must expose native target signal intake commands, artifacts, target signals, and blockers",
+);
+assert(
+  completionAuditMarkdown.includes("## Closed Native Target Gate Boundary") &&
+    completionAuditMarkdown.includes(`- Status: ${closedNativeTargetGateBoundaryAudit.status}`) &&
+    completionAuditMarkdown.includes(`- Gate closed: ${closedNativeTargetGateBoundaryAudit.gateClosed}`) &&
+    completionAuditMarkdown.includes(
+      `- Diagnostic actions allowed now: ${closedNativeTargetGateBoundaryAudit.diagnosticActionsAllowedNow}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Command: \`${closedNativeTargetGateBoundaryAudit.waitHelper.command}\``,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Evidence: \`${closedNativeTargetGateBoundaryAudit.waitHelper.evidence}\``,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Completion evidence: ${closedNativeTargetGateBoundaryAudit.waitHelper.completionEvidence}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Post-signal actions executable now: ${closedNativeTargetGateBoundaryAudit.postSignalActionsExecutableNow}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Guarded native session executable now: ${closedNativeTargetGateBoundaryAudit.guardedNativeSessionExecutableNow}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Guarded native session command: \`${closedNativeTargetGateBoundaryAudit.guardedNativeSessionCommand}\``,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Completion evidence: ${closedNativeTargetGateBoundaryAudit.completionBoundary.completionEvidence}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Requires target signal: ${closedNativeTargetGateBoundaryAudit.completionBoundary.requiresTargetSignal}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Requires native/manual evidence: ${closedNativeTargetGateBoundaryAudit.completionBoundary.requiresNativeManualEvidence}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Requires completed candidate apply: ${closedNativeTargetGateBoundaryAudit.completionBoundary.requiresCompletedCandidateApply}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Requires zero-blocker completion audit: ${closedNativeTargetGateBoundaryAudit.completionBoundary.requiresZeroBlockerCompletionAudit}`,
+    ) &&
+    closedNativeTargetGateBoundaryAudit.diagnosticCommands.every((command) =>
+      completionAuditMarkdown.includes(`  - \`${command}\``),
+    ) &&
+    closedNativeTargetGateBoundaryAudit.postSignalCommands.every((command) =>
+      completionAuditMarkdown.includes(`  - \`${command}\``),
+    ) &&
+    closedNativeTargetGateBoundaryAudit.deferredUntilTargetSignalCommands.every((command) =>
+      completionAuditMarkdown.includes(`  - \`${command}\``),
+    ) &&
+    closedNativeTargetGateBoundaryAudit.prohibitedPreSignalActions.every((action) =>
+      completionAuditMarkdown.includes(`- ${action}`),
+    ) &&
+    closedNativeTargetGateBoundaryAudit.requiredSignalSources.every((signal) =>
+      completionAuditMarkdown.includes(`- ${signal}`),
+    ),
+  "completion audit markdown summary must expose closed native target gate boundaries",
 );
 assert(
   completionAuditMarkdown.includes(`- Status: ${nativeManualCompletionBlockerGateMatrix.status}`) &&
