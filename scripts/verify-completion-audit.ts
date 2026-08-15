@@ -33696,6 +33696,12 @@ const finalCompletionDecisionAudit = {
   inspectedEvidence: {
     promptItems: promptToArtifactChecklist.length,
     deliverables: objectiveDeliverables.length,
+    blockedPromptItems: promptExitCriteriaCoverageSummary.blockedPromptCount,
+    blockedDeliverables: deliverableExitCriteriaCoverageSummary.blockedDeliverableCount,
+    blockedExitCriteria: completionEvidenceBoundaryAudit.completionExitCriteriaSummary.blockedCount,
+    exitCriteria: completionEvidenceBoundaryAudit.completionExitCriteriaSummary.total,
+    appFeatureUxRuntimeBlockerGroups: blockerCategorySummary.appFeatureUxRuntime,
+    testingCoverageBlockerGroups: blockerCategorySummary.testingCoverage,
     localAuditSteps: localAuditReport.steps.length,
     localRequiredArtifacts: localAuditRequiredArtifactCount,
     localMissingArtifacts: localAuditMissingArtifactCount,
@@ -35799,6 +35805,8 @@ const completionAuditMarkdown = [
   formatMarkdownList(finalCompletionDecisionAudit.objectiveRestatement.successCriteria),
   "- Evidence inspected:",
   `  - Prompt items/deliverables: ${finalCompletionDecisionAudit.inspectedEvidence.promptItems}/${finalCompletionDecisionAudit.inspectedEvidence.deliverables}`,
+  `  - Blocked prompt items/deliverables/exit criteria: ${finalCompletionDecisionAudit.inspectedEvidence.blockedPromptItems}/${finalCompletionDecisionAudit.inspectedEvidence.blockedDeliverables}/${finalCompletionDecisionAudit.inspectedEvidence.blockedExitCriteria}`,
+  `  - App feature/UX/runtime vs testing blocker groups: ${finalCompletionDecisionAudit.inspectedEvidence.appFeatureUxRuntimeBlockerGroups}/${finalCompletionDecisionAudit.inspectedEvidence.testingCoverageBlockerGroups}`,
   `  - Local audit steps/artifacts/missing: ${finalCompletionDecisionAudit.inspectedEvidence.localAuditSteps}/${finalCompletionDecisionAudit.inspectedEvidence.localRequiredArtifacts}/${finalCompletionDecisionAudit.inspectedEvidence.localMissingArtifacts}`,
   `  - Source snapshot sets/snapshots/mismatches: ${finalCompletionDecisionAudit.inspectedEvidence.sourceSnapshotSets}/${finalCompletionDecisionAudit.inspectedEvidence.sourceSnapshotCount}/${finalCompletionDecisionAudit.inspectedEvidence.sourceSnapshotMismatches}`,
   `  - Completion claim mismatches: ${finalCompletionDecisionAudit.inspectedEvidence.completionClaimMismatches}`,
@@ -36864,6 +36872,12 @@ assert(
     ) &&
     completionAuditMarkdown.includes(
       `  - Native/manual required/ready/blocked cases: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualRequiredCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualReadyCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualBlockedCases}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Blocked prompt items/deliverables/exit criteria: ${finalCompletionDecisionAudit.inspectedEvidence.blockedPromptItems}/${finalCompletionDecisionAudit.inspectedEvidence.blockedDeliverables}/${finalCompletionDecisionAudit.inspectedEvidence.blockedExitCriteria}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - App feature/UX/runtime vs testing blocker groups: ${finalCompletionDecisionAudit.inspectedEvidence.appFeatureUxRuntimeBlockerGroups}/${finalCompletionDecisionAudit.inspectedEvidence.testingCoverageBlockerGroups}`,
     ) &&
     completionAuditMarkdown.includes(
       `  - Native/manual blocker groups/closed/ready/gate refs: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualBlockerGroups}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualClosedBlockerGroups}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualReadyBlockerGroups}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualClosedGateReferences + finalCompletionDecisionAudit.inspectedEvidence.nativeManualOpenGateReferences}`,
