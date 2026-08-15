@@ -60,6 +60,7 @@ type NativeManualNextActionReadinessAuditCase = {
   candidateCheckStatus: string;
   candidateBlockedWhileCaseReports: string;
   candidateCheckBlockedReason: string;
+  firstBlockedCaptureCommand: string;
   firstMissingCaptureCommand: string;
   captureCommandCount: number;
   readyCaptureCommandCount: number;
@@ -26495,6 +26496,7 @@ const nativeManualNextActionReadinessAudit: NativeManualNextActionReadinessAudit
     candidateCheckStatus: action.candidateCheckStatus,
     candidateBlockedWhileCaseReports: action.candidateBlockedWhileCaseReports,
     candidateCheckBlockedReason: action.candidateCheckBlockedReason,
+    firstBlockedCaptureCommand: action.nextCaptureCommand,
     firstMissingCaptureCommand: action.nextCaptureCommand,
     captureCommandCount: action.allCaptureCommands.length,
     readyCaptureCommandCount: action.captureEvidenceManifestSummary.readyCommandCount,
@@ -26572,6 +26574,16 @@ for (const auditCase of nativeManualNextActionReadinessAudit.cases) {
     auditCase.readyForResultEntry,
     queueAction.readyForResultEntry,
     `${auditCase.id} readiness audit case readiness must match execution queue`,
+  );
+  assert.equal(
+    auditCase.firstBlockedCaptureCommand,
+    queueAction.nextCaptureCommand,
+    `${auditCase.id} readiness audit blocked command must mirror execution queue`,
+  );
+  assert.equal(
+    auditCase.firstBlockedCaptureCommand,
+    auditCase.firstMissingCaptureCommand,
+    `${auditCase.id} readiness audit keeps firstMissingCaptureCommand as a compatibility alias for firstBlockedCaptureCommand`,
   );
   assert.equal(
     auditCase.firstMissingCaptureCommand,
@@ -35799,7 +35811,7 @@ const completionAuditMarkdown = [
   "- Case readiness rows:",
   ...nativeManualNextActionReadinessAudit.cases.map(
     (manualCase) =>
-      `  - ${manualCase.id}: ready=${manualCase.readyForResultEntry}; candidate=${manualCase.candidateCheckStatus}; first=\`${manualCase.firstMissingCaptureCommand}\`; capturesReady=${manualCase.readyCaptureCommandCount}/${manualCase.captureCommandCount}; missingArtifacts=${manualCase.missingCaptureArtifactCount}; invalidArtifacts=${manualCase.invalidCaptureArtifactCount}; missingPrompts=${manualCase.missingRequiredEvidenceCount}/${manualCase.missingRequiredStepCount}/${manualCase.missingExpectedResultCount}/${manualCase.missingRequiredOutcomeNoteCount}; notes=\`${manualCase.canonicalNotesFile}\`; blockedUntil=${manualCase.blockedUntil}`,
+      `  - ${manualCase.id}: ready=${manualCase.readyForResultEntry}; candidate=${manualCase.candidateCheckStatus}; firstBlocked=\`${manualCase.firstBlockedCaptureCommand}\`; capturesReady=${manualCase.readyCaptureCommandCount}/${manualCase.captureCommandCount}; missingArtifacts=${manualCase.missingCaptureArtifactCount}; invalidArtifacts=${manualCase.invalidCaptureArtifactCount}; missingPrompts=${manualCase.missingRequiredEvidenceCount}/${manualCase.missingRequiredStepCount}/${manualCase.missingExpectedResultCount}/${manualCase.missingRequiredOutcomeNoteCount}; notes=\`${manualCase.canonicalNotesFile}\`; blockedUntil=${manualCase.blockedUntil}`,
   ),
   "",
   "## Native Target Signal Intake",
@@ -36929,7 +36941,7 @@ assert(
 assert(
   nativeManualNextActionReadinessAudit.cases.every((manualCase) =>
     completionAuditMarkdown.includes(
-      `  - ${manualCase.id}: ready=${manualCase.readyForResultEntry}; candidate=${manualCase.candidateCheckStatus}; first=\`${manualCase.firstMissingCaptureCommand}\`; capturesReady=${manualCase.readyCaptureCommandCount}/${manualCase.captureCommandCount}; missingArtifacts=${manualCase.missingCaptureArtifactCount}; invalidArtifacts=${manualCase.invalidCaptureArtifactCount}; missingPrompts=${manualCase.missingRequiredEvidenceCount}/${manualCase.missingRequiredStepCount}/${manualCase.missingExpectedResultCount}/${manualCase.missingRequiredOutcomeNoteCount}; notes=\`${manualCase.canonicalNotesFile}\`; blockedUntil=${manualCase.blockedUntil}`,
+      `  - ${manualCase.id}: ready=${manualCase.readyForResultEntry}; candidate=${manualCase.candidateCheckStatus}; firstBlocked=\`${manualCase.firstBlockedCaptureCommand}\`; capturesReady=${manualCase.readyCaptureCommandCount}/${manualCase.captureCommandCount}; missingArtifacts=${manualCase.missingCaptureArtifactCount}; invalidArtifacts=${manualCase.invalidCaptureArtifactCount}; missingPrompts=${manualCase.missingRequiredEvidenceCount}/${manualCase.missingRequiredStepCount}/${manualCase.missingExpectedResultCount}/${manualCase.missingRequiredOutcomeNoteCount}; notes=\`${manualCase.canonicalNotesFile}\`; blockedUntil=${manualCase.blockedUntil}`,
     ),
   ),
   "completion audit markdown summary must expose every native/manual next-action readiness row",
