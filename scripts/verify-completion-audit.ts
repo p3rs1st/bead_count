@@ -34517,6 +34517,83 @@ assert.deepEqual(
   },
   "closed native target gate boundary audit must not claim completion while native/manual gates remain closed",
 );
+const currentActionBoundarySummary = {
+  status: closedNativeTargetGateBoundaryAudit.status,
+  gateClosed: closedNativeTargetGateBoundaryAudit.gateClosed,
+  allowedNowActionCount:
+    nativeManualTargetSignalIntakeAudit.currentDiagnosticActions.filter((action) => action.executableNow).length +
+    (closedNativeTargetGateBoundaryAudit.waitHelper.executableNow ? 1 : 0),
+  allowedNowCommands: [
+    ...(closedNativeTargetGateBoundaryAudit.waitHelper.executableNow
+      ? [closedNativeTargetGateBoundaryAudit.waitHelper.command]
+      : []),
+    ...nativeManualTargetSignalIntakeAudit.currentDiagnosticActions
+      .filter((action) => action.executableNow)
+      .map((action) => action.command),
+  ],
+  allowedNowCompletionEvidenceCount:
+    (closedNativeTargetGateBoundaryAudit.waitHelper.completionEvidence ? 1 : 0) +
+    nativeManualTargetSignalIntakeAudit.currentDiagnosticActions.filter((action) => action.completionEvidence).length,
+  deferredCommandCount: closedNativeTargetGateBoundaryAudit.deferredUntilTargetSignalCommands.length,
+  deferredCommands: closedNativeTargetGateBoundaryAudit.deferredUntilTargetSignalCommands,
+  prohibitedActionCount: closedNativeTargetGateBoundaryAudit.prohibitedPreSignalActions.length,
+  prohibitedActions: closedNativeTargetGateBoundaryAudit.prohibitedPreSignalActions,
+  postSignalActionsExecutableNow: closedNativeTargetGateBoundaryAudit.postSignalActionsExecutableNow,
+  guardedNativeSessionExecutableNow: closedNativeTargetGateBoundaryAudit.guardedNativeSessionExecutableNow,
+  requiresPostSignalRefresh: closedNativeTargetGateBoundaryAudit.waitHelper.requiresPostSignalRefresh,
+  completionEvidence: false,
+};
+assert.equal(
+  currentActionBoundarySummary.gateClosed,
+  true,
+  "current action boundary summary must keep the native target gate closed",
+);
+assert.equal(
+  currentActionBoundarySummary.allowedNowActionCount,
+  currentActionBoundarySummary.allowedNowCommands.length,
+  "current action boundary summary allowed-now count must align with command list",
+);
+assert.equal(
+  currentActionBoundarySummary.allowedNowCompletionEvidenceCount,
+  0,
+  "current action boundary summary must keep allowed-now actions out of completion evidence",
+);
+assert.equal(
+  currentActionBoundarySummary.deferredCommandCount,
+  currentActionBoundarySummary.deferredCommands.length,
+  "current action boundary summary deferred count must align with command list",
+);
+assert.equal(
+  currentActionBoundarySummary.prohibitedActionCount,
+  currentActionBoundarySummary.prohibitedActions.length,
+  "current action boundary summary prohibited count must align with action list",
+);
+assert.equal(
+  currentActionBoundarySummary.postSignalActionsExecutableNow,
+  false,
+  "current action boundary summary must keep post-signal actions blocked while the gate is closed",
+);
+assert.equal(
+  currentActionBoundarySummary.guardedNativeSessionExecutableNow,
+  false,
+  "current action boundary summary must keep guarded native session blocked while the gate is closed",
+);
+assert.equal(
+  currentActionBoundarySummary.requiresPostSignalRefresh,
+  true,
+  "current action boundary summary must require post-signal refresh after waiting",
+);
+assert.equal(
+  currentActionBoundarySummary.completionEvidence,
+  false,
+  "current action boundary summary must not claim completion evidence",
+);
+for (const command of currentActionBoundarySummary.allowedNowCommands) {
+  assertKnownUnblockCommand(command, "current action boundary allowed-now command");
+}
+for (const command of currentActionBoundarySummary.deferredCommands) {
+  assertKnownUnblockCommand(command, "current action boundary deferred command");
+}
 const protectedNativeManualArtifactSummary = {
   defaultCompletedCandidate: {
     path: nativeManualCleanStateReport.defaultCandidate.path,
@@ -34629,6 +34706,8 @@ const finalCompletionDecisionAudit = {
     nativeTargetAcceptableNewSignals: nativeManualTargetSignalIntakeAudit.acceptableNewSignals,
     nativeTargetAcceptableNewSignalCount: nativeManualTargetSignalIntakeAudit.acceptableNewSignals.length,
     nativeTargetCurrentSignalSummary,
+    currentActionBoundarySummary,
+    currentActionBoundarySummaryCount: currentActionBoundarySummary.allowedNowActionCount,
     currentWaitActionExecutableNow: currentWaitAction.executableNow,
     currentWaitActionDetail: currentWaitAction,
     diagnosticActionsAllowedNow: closedNativeTargetGateBoundaryAudit.diagnosticActionsAllowedNow,
@@ -35659,6 +35738,41 @@ assert(
     finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.hostCapability.completionEvidence === false &&
     finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.wirelessAdb.completionEvidence === false,
   "final completion decision audit native target signal summary must preserve non-completion boundary",
+);
+assert.deepEqual(
+  finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary,
+  currentActionBoundarySummary,
+  "final completion decision audit must expose current action boundary summary",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummaryCount,
+  currentActionBoundarySummary.allowedNowActionCount,
+  "final completion decision audit current action boundary summary count must align with allowed-now actions",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.gateClosed,
+  true,
+  "final completion decision audit current action boundary must keep the native target gate closed",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.allowedNowCompletionEvidenceCount,
+  0,
+  "final completion decision audit current action boundary must keep allowed-now actions out of completion evidence",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.deferredCommandCount,
+  finalCompletionDecisionAudit.inspectedEvidence.deferredUntilTargetSignalCommands,
+  "final completion decision audit current action boundary deferred count must align with closed-gate deferred commands",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.prohibitedActionCount,
+  finalCompletionDecisionAudit.inspectedEvidence.prohibitedPreSignalActions,
+  "final completion decision audit current action boundary prohibited count must align with closed-gate prohibited actions",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.completionEvidence,
+  false,
+  "final completion decision audit current action boundary must not claim completion evidence",
 );
 assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.nativeTargetRequiredSignalSourceCount,
@@ -38259,6 +38373,12 @@ const completionAuditMarkdown = [
   `    - wireless evidence=\`${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.wirelessAdb.evidence}\`; status=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.wirelessAdb.status}; runGate=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.wirelessAdb.executionEnabled}; localSignal=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.wirelessAdb.localNativeTargetSignalAvailable}; onlineAdb=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.wirelessAdb.onlineAdbDeviceCount}; mdns=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.wirelessAdb.mdnsServiceCount}; connect=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.wirelessAdb.connectServiceCount}; pair=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.wirelessAdb.pairingServiceCount}; completionEvidence=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.wirelessAdb.completionEvidence}`,
   `    - diagnostics actions=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.diagnosticBoundary.diagnosticActionCount}; executable=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.diagnosticBoundary.diagnosticActionsExecutableNow}; completionEvidence=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.diagnosticBoundary.diagnosticActionsCompletionEvidence}; canRepeat=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.diagnosticBoundary.canRepeatBlockedNativeAttempts}; localUnblocker=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.diagnosticBoundary.localUnblockerAvailable}`,
   `    - blockingSignals=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.blockingSignalCount}; acceptableSignals=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.acceptableNewSignalCount}; completionEvidence=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.completionEvidence}`,
+  "  - Current action boundary:",
+  `    - status=${finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.status}; gateClosed=${finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.gateClosed}; allowedNow=${finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.allowedNowActionCount}; allowedCompletionEvidence=${finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.allowedNowCompletionEvidenceCount}; deferred=${finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.deferredCommandCount}; prohibited=${finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.prohibitedActionCount}; postSignalExecutable=${finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.postSignalActionsExecutableNow}; guardedExecutable=${finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.guardedNativeSessionExecutableNow}; completionEvidence=${finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.completionEvidence}`,
+  "    - Allowed now:",
+  formatMarkdownCommandSequence(finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.allowedNowCommands),
+  "    - Deferred until target signal:",
+  formatMarkdownCommandSequence(finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.deferredCommands),
   `  - Current wait/diagnostic/guarded-session executable now: ${finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionExecutableNow}/${finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionsAllowedNow}/${finalCompletionDecisionAudit.inspectedEvidence.guardedNativeSessionExecutableNow}`,
   "  - Current wait action:",
   `    - ${finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionDetail.id}: executableNow=${finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionDetail.executableNow}`,
@@ -39852,6 +39972,16 @@ assert(
     ) &&
     completionAuditMarkdown.includes(
       `    - blockingSignals=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.blockingSignalCount}; acceptableSignals=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.acceptableNewSignalCount}; completionEvidence=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.completionEvidence}`,
+    ) &&
+    completionAuditMarkdown.includes("  - Current action boundary:") &&
+    completionAuditMarkdown.includes(
+      `    - status=${finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.status}; gateClosed=${finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.gateClosed}; allowedNow=${finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.allowedNowActionCount}; allowedCompletionEvidence=${finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.allowedNowCompletionEvidenceCount}; deferred=${finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.deferredCommandCount}; prohibited=${finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.prohibitedActionCount}; postSignalExecutable=${finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.postSignalActionsExecutableNow}; guardedExecutable=${finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.guardedNativeSessionExecutableNow}; completionEvidence=${finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.completionEvidence}`,
+    ) &&
+    finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.allowedNowCommands.every((command: string) =>
+      completionAuditMarkdown.includes(`  - \`${command}\``),
+    ) &&
+    finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.deferredCommands.every((command: string) =>
+      completionAuditMarkdown.includes(`  - \`${command}\``),
     ) &&
     completionAuditMarkdown.includes(
       `  - Current wait/diagnostic/guarded-session executable now: ${finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionExecutableNow}/${finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionsAllowedNow}/${finalCompletionDecisionAudit.inspectedEvidence.guardedNativeSessionExecutableNow}`,
