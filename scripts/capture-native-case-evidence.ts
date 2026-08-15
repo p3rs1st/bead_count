@@ -192,6 +192,7 @@ type NativeCaseEvidenceCaptureReport = {
     createsOrAppliesCompletedCandidate: boolean;
     editsLiveManualResults: boolean;
     requiresRealNativeManualEvidence: boolean;
+    requiresZeroBlockerCompletionAudit: boolean;
     blockedUntil: string;
   };
   limitation: string;
@@ -1116,6 +1117,7 @@ const baseReport = {
     createsOrAppliesCompletedCandidate: false,
     editsLiveManualResults: false,
     requiresRealNativeManualEvidence: true,
+    requiresZeroBlockerCompletionAudit: true,
     blockedUntil: "native-target-signal",
   },
   limitation:

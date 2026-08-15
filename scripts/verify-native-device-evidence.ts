@@ -118,6 +118,7 @@ type NativeDeviceEvidenceReport = {
     createsOrAppliesCompletedCandidate: boolean;
     editsLiveManualResults: boolean;
     requiresRealNativeManualEvidence: boolean;
+    requiresZeroBlockerCompletionAudit: boolean;
     blockedUntil: string;
   };
   limitation: string;
@@ -697,6 +698,7 @@ const buildCompletionBoundary = (connectsToDevice: boolean, collectsNativeEviden
   createsOrAppliesCompletedCandidate: false,
   editsLiveManualResults: false,
   requiresRealNativeManualEvidence: true,
+  requiresZeroBlockerCompletionAudit: true,
   blockedUntil: collectsNativeEvidence
     ? "completed-native-manual-case-evidence-result-apply-and-zero-blocker-audit"
     : nativeRerunGate.status === "native_target_signal_available"

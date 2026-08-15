@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-15T08:12:04.110Z",
+  "generatedAt": "2026-08-15T08:21:42.218Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-device-evidence.ts",
-      "sha256": "5a80db903ce52f72c75958ac03f1881144d6fc0f77059acd292f8e5cb86fd58f"
+      "sha256": "3105526228d1562e468f88d35aa00282e5cd6256c8c7a147f2bb91e439e6697f"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -19,7 +19,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "04e19f8d94f7ae78f7eda661ffc06bf9c71cac17c8f5c5ba51cffbbbed5911aa"
+      "sha256": "ee7af0b64b9b14345ff7d99e8014e490a4a71f5ea596da76147e94626ff04278"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
@@ -27,7 +27,7 @@
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "c425a163a5e7bd9538f6df75ecf51e803cf23e32a4dfa708d59202abd2c1bc64"
+      "sha256": "ccd62e2a8ad73fe4577f28c69bf62da4dccd3ef58c017b2f9cbf03a51b965f72"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -127,6 +127,7 @@
     "createsOrAppliesCompletedCandidate": false,
     "editsLiveManualResults": false,
     "requiresRealNativeManualEvidence": true,
+    "requiresZeroBlockerCompletionAudit": true,
     "blockedUntil": "native-target-signal"
   },
   "limitation": "This collector only gathers device/runtime artifacts when a real device or stable emulator is already connected. It does not execute the manual native picker, share-sheet, gesture, responsiveness, or visual review cases by itself."

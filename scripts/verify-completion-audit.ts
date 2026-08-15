@@ -13625,6 +13625,11 @@ assert.equal(
   "native device evidence report must still require real native/manual evidence",
 );
 assert.equal(
+  nativeDeviceEvidenceReport.completionBoundary.requiresZeroBlockerCompletionAudit,
+  true,
+  "native device evidence report must require the final zero-blocker completion audit",
+);
+assert.equal(
   nativeDeviceEvidenceReport.completionBoundary.connectsToDevice,
   nativeDeviceEvidenceReport.adb.onlineDeviceCount > 0,
   "native device evidence boundary must mirror whether an adb target was connected",
@@ -13964,6 +13969,7 @@ assert.deepEqual(
     createsOrAppliesCompletedCandidate: false,
     editsLiveManualResults: false,
     requiresRealNativeManualEvidence: true,
+    requiresZeroBlockerCompletionAudit: true,
     blockedUntil: "native-target-signal",
   },
   "native case evidence capture report must expose a structured non-completion boundary",
@@ -14569,6 +14575,7 @@ const assertNativeCaseEvidenceNegativeReport = () => {
       createsOrAppliesCompletedCandidate: false,
       editsLiveManualResults: false,
       requiresRealNativeManualEvidence: true,
+      requiresZeroBlockerCompletionAudit: true,
       blockedUntil: "native-target-signal",
     },
     "native case evidence negative report must expose a structured non-completion boundary",
@@ -14815,6 +14822,7 @@ assert.deepEqual(
     createsOrAppliesCompletedCandidate: false,
     editsLiveManualResults: false,
     requiresRealNativeManualEvidence: true,
+    requiresZeroBlockerCompletionAudit: true,
     blockedUntil: "native-target-signal",
   },
   "native case evidence queue preflight report must expose a structured non-completion boundary",

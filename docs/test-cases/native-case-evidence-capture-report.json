@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-15T08:07:39.854Z",
+  "generatedAt": "2026-08-15T08:17:11.542Z",
   "sourceSnapshots": [
     {
       "file": "scripts/capture-native-case-evidence.ts",
-      "sha256": "a025122d6da139a493cd342d6e965d518be1456eb1374980fcebb2bcdbe6625f"
+      "sha256": "5875b5722b6bcb2b9ddfd2916f20a3301e954fe00f75a91d456ae67f8e29e879"
     },
     {
       "file": "scripts/native-manual-prompts.ts",
@@ -191,6 +191,7 @@
     "createsOrAppliesCompletedCandidate": false,
     "editsLiveManualResults": false,
     "requiresRealNativeManualEvidence": true,
+    "requiresZeroBlockerCompletionAudit": true,
     "blockedUntil": "native-target-signal"
   },
   "limitation": "This helper captures current-device artifacts for a named manual case only. It does not execute native picker, document picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it never marks manual-native-results.json cases as passed.",
