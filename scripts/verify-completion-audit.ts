@@ -34533,6 +34533,32 @@ const currentActionBoundarySummary = {
     executableNowDoesNotClearBlockers: true,
     completionEvidence: false,
   },
+  allowedNowActionEvidence: [
+    ...(closedNativeTargetGateBoundaryAudit.waitHelper.executableNow
+      ? [
+          {
+            id: currentWaitAction.id,
+            action: currentWaitAction.action,
+            command: closedNativeTargetGateBoundaryAudit.waitHelper.command,
+            evidence: closedNativeTargetGateBoundaryAudit.waitHelper.evidence,
+            executableNow: closedNativeTargetGateBoundaryAudit.waitHelper.executableNow,
+            requiresPostSignalRefresh: closedNativeTargetGateBoundaryAudit.waitHelper.requiresPostSignalRefresh,
+            completionEvidence: closedNativeTargetGateBoundaryAudit.waitHelper.completionEvidence,
+          },
+        ]
+      : []),
+    ...nativeManualTargetSignalIntakeAudit.currentDiagnosticActions
+      .filter((action) => action.executableNow)
+      .map((action) => ({
+        id: action.id,
+        action: action.action,
+        command: action.command,
+        evidence: action.evidence,
+        executableNow: action.executableNow,
+        requiresPostSignalRefresh: true,
+        completionEvidence: action.completionEvidence,
+      })),
+  ],
   allowedNowActionCount:
     nativeManualTargetSignalIntakeAudit.currentDiagnosticActions.filter((action) => action.executableNow).length +
     (closedNativeTargetGateBoundaryAudit.waitHelper.executableNow ? 1 : 0),
@@ -34566,6 +34592,26 @@ assert.equal(
   currentActionBoundarySummary.allowedNowCommands.length,
   "current action boundary summary allowed-now count must align with command list",
 );
+assert.equal(
+  currentActionBoundarySummary.allowedNowActionEvidence.length,
+  currentActionBoundarySummary.allowedNowActionCount,
+  "current action boundary summary allowed-now evidence list must align with allowed action count",
+);
+assert.deepEqual(
+  currentActionBoundarySummary.allowedNowActionEvidence.map((action) => action.command),
+  currentActionBoundarySummary.allowedNowCommands,
+  "current action boundary summary allowed-now evidence must preserve command ordering",
+);
+assert(
+  currentActionBoundarySummary.allowedNowActionEvidence.every(
+    (action) => action.executableNow === true && action.requiresPostSignalRefresh === true && action.completionEvidence === false,
+  ),
+  "current action boundary summary allowed-now evidence must keep runnable actions non-completion and refresh-bound",
+);
+for (const action of currentActionBoundarySummary.allowedNowActionEvidence) {
+  assertKnownUnblockCommand(action.command, `${action.id} current action boundary evidence command`);
+  assertArtifactReadyOrGeneratedByCompletionAudit(action.evidence, `${action.id} current action boundary evidence artifact`);
+}
 assert.equal(
   currentActionBoundarySummary.executionSemantics.waitProbeExecutableNow,
   true,
@@ -35796,6 +35842,23 @@ assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummaryCount,
   currentActionBoundarySummary.allowedNowActionCount,
   "final completion decision audit current action boundary summary count must align with allowed-now actions",
+);
+assert.deepEqual(
+  finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.allowedNowActionEvidence,
+  currentActionBoundarySummary.allowedNowActionEvidence,
+  "final completion decision audit current action boundary must expose allowed-now action evidence",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.allowedNowActionEvidence.length,
+  finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.allowedNowActionCount,
+  "final completion decision audit current action boundary allowed-now evidence count must align with allowed actions",
+);
+assert(
+  finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.allowedNowActionEvidence.every(
+    (action: { executableNow: boolean; requiresPostSignalRefresh: boolean; completionEvidence: boolean }) =>
+      action.executableNow === true && action.requiresPostSignalRefresh === true && action.completionEvidence === false,
+  ),
+  "final completion decision audit current action boundary allowed-now evidence must stay non-completion and refresh-bound",
 );
 assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.gateClosed,
@@ -38446,6 +38509,18 @@ const completionAuditMarkdown = [
   `    - executionSemantics allowedScope=${finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.executionSemantics.allowedNowScope}; deferredScope=${finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.executionSemantics.deferredScope}; waitProbeExecutable=${finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.executionSemantics.waitProbeExecutableNow}; completionGateExecutable=${finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.executionSemantics.completionGateExecutableNow}; diagnosticProbeExecutable=${finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.executionSemantics.diagnosticProbeExecutableNowCount}; postSignalGateExecutable=${finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.executionSemantics.postSignalGateExecutableNow}; guardedSessionExecutable=${finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.executionSemantics.guardedNativeSessionExecutableNow}; executableClearsBlockers=${!finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.executionSemantics.executableNowDoesNotClearBlockers}; completionEvidence=${finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.executionSemantics.completionEvidence}`,
   "    - Allowed now:",
   formatMarkdownCommandSequence(finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.allowedNowCommands),
+  "    - Allowed-now evidence:",
+  ...finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.allowedNowActionEvidence.map(
+    (action: {
+      id: string;
+      command: string;
+      evidence: string;
+      executableNow: boolean;
+      requiresPostSignalRefresh: boolean;
+      completionEvidence: boolean;
+    }) =>
+      `      - ${action.id}: command=\`${action.command}\`; evidence=\`${action.evidence}\`; executable=${action.executableNow}; refresh=${action.requiresPostSignalRefresh}; completionEvidence=${action.completionEvidence}`,
+  ),
   "    - Deferred until target signal:",
   formatMarkdownCommandSequence(finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.deferredCommands),
   `  - Current wait/diagnostic/guarded-session executable now: ${finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionExecutableNow}/${finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionsAllowedNow}/${finalCompletionDecisionAudit.inspectedEvidence.guardedNativeSessionExecutableNow}`,
@@ -40051,6 +40126,20 @@ assert(
     ) &&
     finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.allowedNowCommands.every((command: string) =>
       completionAuditMarkdown.includes(`  - \`${command}\``),
+    ) &&
+    completionAuditMarkdown.includes("    - Allowed-now evidence:") &&
+    finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.allowedNowActionEvidence.every(
+      (action: {
+        id: string;
+        command: string;
+        evidence: string;
+        executableNow: boolean;
+        requiresPostSignalRefresh: boolean;
+        completionEvidence: boolean;
+      }) =>
+        completionAuditMarkdown.includes(
+          `      - ${action.id}: command=\`${action.command}\`; evidence=\`${action.evidence}\`; executable=${action.executableNow}; refresh=${action.requiresPostSignalRefresh}; completionEvidence=${action.completionEvidence}`,
+        ),
     ) &&
     finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.deferredCommands.every((command: string) =>
       completionAuditMarkdown.includes(`  - \`${command}\``),

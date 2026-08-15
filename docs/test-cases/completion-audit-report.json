@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-15T17:55:45.001Z",
+  "generatedAt": "2026-08-15T17:58:11.599Z",
   "sourceSnapshots": [
     {
       "file": "App.tsx",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "ff9e2af6136fd228f0e6a90874a65c26cf3b7080666cb2ed29e32e4361a5bf64"
+      "sha256": "6080d9a92a0c5d3f6a0b38dd171490dd7ccf0f1658d38aa2a53b1463664ebbfa"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -315,7 +315,7 @@
     },
     {
       "file": "docs/test-cases/test-evidence-integrity-report.json",
-      "sha256": "16bd33cb9006fa77350c3117b7d5a8ec96937fb825da77da33dc77cc442a66c8"
+      "sha256": "38186c8a8c60c0ee43e6502a7cdc2d38cb374114146d0151dafc130a0d65add0"
     },
     {
       "file": "docs/test-cases/disabled-state-consistency-report.json",
@@ -367,7 +367,7 @@
     },
     {
       "file": "docs/test-cases/native-target-handoff-consistency-report.json",
-      "sha256": "e9e4cda823e252a0d6e28b442fd9bd675ff426fbfe1515f47929744ef1854f99"
+      "sha256": "0cc21d8ab0f26080978683122f89766b3988a9adf292954e52d3f50f0a73b2a7"
     },
     {
       "file": "docs/test-cases/native-target-signal-wait-report.json",
@@ -427,11 +427,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-handoff.md",
-      "sha256": "a22667874fc3063be9467d420733619917ebf1907ab22d79817cd84db7cb31f5"
+      "sha256": "1b46faef8310a2e1b7483f19aba3058beffb2718d5148304d581a1b56412832c"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "61e0ce842b84923e58901d0190f94f2327b76f85546d7d9685a171beaa0dfcc3"
+      "sha256": "96cbd554a86ed659fff7836159923671059ba81954acf0d0ee3bcad753c5ee05"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
@@ -451,7 +451,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-negative-report.json",
-      "sha256": "2c6df319df6298b8bc69da0cdf48ce694317fe003bfc609509efd91719406228"
+      "sha256": "8cfc31586ea5ad7ea4f09c48da64ea3a0fc1945441ad5a049af72f1b90d1728a"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
@@ -9547,7 +9547,7 @@
     },
     "savedEvidenceIntegrity": {
       "fileCount": 732,
-      "totalBytes": 34230969,
+      "totalBytes": 34231843,
       "downloadedPatternFormat": "webp",
       "downloadedPatternTotalBeads": 680,
       "downloadedPatternColorCount": 15,
@@ -11310,6 +11310,35 @@
           "executableNowDoesNotClearBlockers": true,
           "completionEvidence": false
         },
+        "allowedNowActionEvidence": [
+          {
+            "id": "wait-for-native-target",
+            "action": "Run the bounded native-target wait helper while connecting a real Android device, moving to a KVM-capable host, or providing a stable simulator session.",
+            "command": "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
+            "evidence": "docs/test-cases/native-target-signal-wait-report.json",
+            "executableNow": true,
+            "requiresPostSignalRefresh": true,
+            "completionEvidence": false
+          },
+          {
+            "id": "check-native-host-capability",
+            "action": "Refresh host adb, CPU virtualization, KVM, and emulator acceleration diagnostics while waiting for a native target signal.",
+            "command": "npm run test:native-host-capability",
+            "evidence": "docs/test-cases/native-host-capability-report.json",
+            "executableNow": true,
+            "requiresPostSignalRefresh": true,
+            "completionEvidence": false
+          },
+          {
+            "id": "discover-wireless-adb-target",
+            "action": "Discover wireless adb mDNS services and print guarded pair/connect/historical retry commands for a real Android device.",
+            "command": "npm run test:wireless-adb-target",
+            "evidence": "docs/test-cases/wireless-adb-target-report.json",
+            "executableNow": true,
+            "requiresPostSignalRefresh": true,
+            "completionEvidence": false
+          }
+        ],
         "allowedNowActionCount": 3,
         "allowedNowCommands": [
           "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
@@ -37228,11 +37257,11 @@
         },
         {
           "file": "docs/test-cases/native-manual-blocker-action-matrix.json",
-          "sha256": "2f6a496bf3aa470f366d6d14f1f80b2b465972c8c2cc7e43a67e6e6d65118992"
+          "sha256": "2a8d4675c7e1dc0010929d2901a869ac228379cf2999a83b291e5306ae1ebc8c"
         },
         {
           "file": "docs/test-cases/native-manual-blocker-action-matrix.md",
-          "sha256": "384d8fab5dbf7751257332697daa130afb71e1cc49f967c7cb43e034d14e00c4"
+          "sha256": "b0f46dd917f197bc6570e42a13d97368fdb04989869896b7be693ec4a6a2a6e0"
         },
         {
           "file": "docs/test-cases/patterns/pixelbeads-cute-cat.json",
@@ -37406,7 +37435,7 @@
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "ff9e2af6136fd228f0e6a90874a65c26cf3b7080666cb2ed29e32e4361a5bf64"
+          "sha256": "6080d9a92a0c5d3f6a0b38dd171490dd7ccf0f1658d38aa2a53b1463664ebbfa"
         },
         {
           "file": "scripts/verify-native-target-handoff-consistency.ts",
@@ -37658,7 +37687,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "61e0ce842b84923e58901d0190f94f2327b76f85546d7d9685a171beaa0dfcc3"
+          "sha256": "96cbd554a86ed659fff7836159923671059ba81954acf0d0ee3bcad753c5ee05"
         },
         {
           "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -38356,11 +38385,11 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "61e0ce842b84923e58901d0190f94f2327b76f85546d7d9685a171beaa0dfcc3"
+          "sha256": "96cbd554a86ed659fff7836159923671059ba81954acf0d0ee3bcad753c5ee05"
         },
         {
           "file": "docs/test-cases/native-manual-handoff.md",
-          "sha256": "a22667874fc3063be9467d420733619917ebf1907ab22d79817cd84db7cb31f5"
+          "sha256": "1b46faef8310a2e1b7483f19aba3058beffb2718d5148304d581a1b56412832c"
         },
         {
           "file": "docs/verification.md",
@@ -39853,7 +39882,7 @@
         ".jpg": 9,
         ".webp": 2
       },
-      "totalBytes": 34230969,
+      "totalBytes": 34231843,
       "allowedEmptyFileCount": 12,
       "allowedInvalidSignatureFiles": [
         "docs/test-cases/ui/web-invalid-backup.zip"
@@ -40975,7 +41004,7 @@
         "candidateSkeleton": "d9a7bd7dea73b53039ce4e5e6875679fa8a64486f3ae29871060aa7d77eefbb0",
         "draftReport": "f07704ae843cd5335a3f9c750870b64eb2a0f165778af4f032c369e9149d46c2",
         "evidenceGapsReport": "1bcc9d8301631132d30fcae4f19cbc0b74dace1af2bd3ad0e25947aa830fd3af",
-        "handoffReport": "61e0ce842b84923e58901d0190f94f2327b76f85546d7d9685a171beaa0dfcc3"
+        "handoffReport": "96cbd554a86ed659fff7836159923671059ba81954acf0d0ee3bcad753c5ee05"
       }
     },
     "nativeManualExecutionQueueNegativeLimitation": "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence, incomplete capture manifests fail queue generation, duplicated upstream capture commands are rejected before result entry, and malformed upstream capture labels are rejected before result entry. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",
