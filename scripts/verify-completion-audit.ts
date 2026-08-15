@@ -8508,6 +8508,7 @@ const nativeManualNextActionsReport = JSON.parse(readText("docs/test-cases/nativ
     },
   ];
   assertions: string[];
+  completionBoundary: CompletionBoundary;
   limitation: string;
 };
 const nativeManualNextActionConnectPhase = nativeManualNextActionsReport.recommendedSequence.find(
@@ -21161,6 +21162,20 @@ assert(
     /does not.*create a completed result candidate/.test(nativeManualNextActionsReport.limitation) &&
     /provide native\/manual completion evidence/.test(nativeManualNextActionsReport.limitation),
   "native manual next-actions limitation must keep handoff and completion boundaries explicit",
+);
+assert.deepEqual(
+  nativeManualNextActionsReport.completionBoundary,
+  {
+    isCompletionEvidence: false,
+    resultEntryAidOnly: false,
+    connectsToDevice: false,
+    collectsNativeEvidence: false,
+    createsOrAppliesCompletedCandidate: false,
+    editsLiveManualResults: false,
+    requiresRealNativeManualEvidence: true,
+    blockedUntil: "native-target-signal",
+  },
+  "native manual next-actions report must expose a structured non-completion boundary",
 );
 assertSourceSnapshotsCurrent(
   "native manual result-entry checklist report",

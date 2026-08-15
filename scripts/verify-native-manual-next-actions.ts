@@ -1356,6 +1356,16 @@ let report = {
   recommendedSession,
   recommendedSequence,
   assertions,
+  completionBoundary: {
+    isCompletionEvidence: false,
+    resultEntryAidOnly: false,
+    connectsToDevice: false,
+    collectsNativeEvidence: false,
+    createsOrAppliesCompletedCandidate: false,
+    editsLiveManualResults: false,
+    requiresRealNativeManualEvidence: true,
+    blockedUntil: "native-target-signal",
+  },
   limitation:
     "This report summarizes the next native/manual device execution actions from existing queue and blocker reports. It does not connect to a device, execute native picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows, edit manual-native-results.json, create a completed result candidate, or provide native/manual completion evidence.",
 };
