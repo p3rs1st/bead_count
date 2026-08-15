@@ -33715,6 +33715,13 @@ const finalCompletionDecisionAudit = {
     nativeTargetHardwareAccelerationAvailable: currentNativeTargetSignalStatus.hardwareAcceleratedEmulatorAvailable,
     nativeTargetLocalUnblockerAvailable: currentNativeTargetSignalStatus.localUnblockerAvailable,
     nativeTargetBlockingSignals: currentNativeTargetSignalStatus.blockingSignals.length,
+    currentWaitActionExecutableNow: currentWaitAction.executableNow,
+    diagnosticActionsAllowedNow: closedNativeTargetGateBoundaryAudit.diagnosticActionsAllowedNow,
+    postSignalActionCount: afterTargetSignalActions.length,
+    postSignalActionsExecutableNow: afterTargetSignalActions.filter((action) => action.executableNow).length,
+    postSignalActionsBlockedNow: afterTargetSignalActions.filter((action) => !action.executableNow).length,
+    verificationCommandsAfterNewSignalCount: verificationCommandsAfterNewSignal.length,
+    guardedNativeSessionExecutableNow: guardedNativeSessionCommand.executableNow,
     nativeManualCleanStatePassed: nativeManualCleanStateReport.passed,
     nativeManualDefaultCompletedCandidateExists: nativeManualCleanStateReport.defaultCandidate.exists,
     nativeManualKnownTempEntries: nativeManualCleanStateReport.knownTempEntries.length,
@@ -34291,6 +34298,41 @@ assert.equal(finalCompletionDecisionAudit.objectiveRestatement.deliverableCount,
 assert.equal(finalCompletionDecisionAudit.objectiveRestatement.promptChecklistItems, 24, "final completion decision audit must cover every prompt checklist item");
 assert.equal(finalCompletionDecisionAudit.inspectedEvidence.localMissingArtifacts, 0, "final completion decision audit must inspect local missing artifacts");
 assert.equal(finalCompletionDecisionAudit.inspectedEvidence.sourceSnapshotMismatches, 0, "final completion decision audit must inspect source snapshot freshness");
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionExecutableNow,
+  currentWaitAction.executableNow,
+  "final completion decision audit must inspect the current wait action executability",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionsAllowedNow,
+  closedNativeTargetGateBoundaryAudit.diagnosticActionsAllowedNow,
+  "final completion decision audit must inspect current diagnostic action availability",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.postSignalActionCount,
+  afterTargetSignalActions.length,
+  "final completion decision audit must inspect post-signal action count",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.postSignalActionsExecutableNow,
+  afterTargetSignalActions.filter((action) => action.executableNow).length,
+  "final completion decision audit must inspect executable post-signal action count",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.postSignalActionsBlockedNow,
+  afterTargetSignalActions.filter((action) => !action.executableNow).length,
+  "final completion decision audit must inspect blocked post-signal action count",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.verificationCommandsAfterNewSignalCount,
+  verificationCommandsAfterNewSignal.length,
+  "final completion decision audit must inspect the post-signal verification command count",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.guardedNativeSessionExecutableNow,
+  guardedNativeSessionCommand.executableNow,
+  "final completion decision audit must inspect guarded native session executability",
+);
 assert.equal(finalCompletionDecisionAudit.proxySignalsRejected.length, 72, "final completion decision audit must list rejected proxy signals");
 assert(
   finalCompletionDecisionAudit.proxySignalsRejected.every((signal) => signal.completionEvidence === false),
@@ -35890,6 +35932,9 @@ const completionAuditMarkdown = [
   `  - Satisfied/local-actionable/native-manual exit criteria: ${finalCompletionDecisionAudit.inspectedEvidence.satisfiedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.localActionableBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetOrManualBlockedExitCriteria}`,
   `  - Native target signal/repeat/wait attempts/blocking signals: ${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetSignalAvailable}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetRerunGateRepeatAllowed}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetWaitAttemptCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetBlockingSignals}`,
   `  - Native target adb/kvm/accel/unblocker: ${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetOnlineAdbDeviceCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetDevKvmExists}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetHardwareAccelerationAvailable}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetLocalUnblockerAvailable}`,
+  `  - Current wait/diagnostic/guarded-session executable now: ${finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionExecutableNow}/${finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionsAllowedNow}/${finalCompletionDecisionAudit.inspectedEvidence.guardedNativeSessionExecutableNow}`,
+  `  - Post-signal actions count/executable/blocked: ${finalCompletionDecisionAudit.inspectedEvidence.postSignalActionCount}/${finalCompletionDecisionAudit.inspectedEvidence.postSignalActionsExecutableNow}/${finalCompletionDecisionAudit.inspectedEvidence.postSignalActionsBlockedNow}`,
+  `  - Verification commands after new signal: ${finalCompletionDecisionAudit.inspectedEvidence.verificationCommandsAfterNewSignalCount}`,
   `  - Native/manual clean state/candidate/live protected: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCleanStatePassed}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualDefaultCompletedCandidateExists}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualLiveResultsMatchesGitHead}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualLiveResultsProtectedUntilCandidateApply}`,
   `  - Native/manual temp/forbidden/readiness/apply: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualKnownTempEntriesPresent}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualResidualTempEntries}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualForbiddenEvidenceEntriesPresent}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualReadinessReadyForApply}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualApplyApplied}`,
   `  - Native/manual missing evidence/steps/expected/outcome/files: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredEvidence}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredSteps}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingExpectedResults}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredOutcomeNotes}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingEvidenceFiles}`,
@@ -36977,6 +37022,15 @@ assert(
     ) &&
     completionAuditMarkdown.includes(
       `  - Native target adb/kvm/accel/unblocker: ${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetOnlineAdbDeviceCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetDevKvmExists}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetHardwareAccelerationAvailable}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetLocalUnblockerAvailable}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Current wait/diagnostic/guarded-session executable now: ${finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionExecutableNow}/${finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionsAllowedNow}/${finalCompletionDecisionAudit.inspectedEvidence.guardedNativeSessionExecutableNow}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Post-signal actions count/executable/blocked: ${finalCompletionDecisionAudit.inspectedEvidence.postSignalActionCount}/${finalCompletionDecisionAudit.inspectedEvidence.postSignalActionsExecutableNow}/${finalCompletionDecisionAudit.inspectedEvidence.postSignalActionsBlockedNow}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Verification commands after new signal: ${finalCompletionDecisionAudit.inspectedEvidence.verificationCommandsAfterNewSignalCount}`,
     ) &&
     completionAuditMarkdown.includes(
       `  - Native/manual clean state/candidate/live protected: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCleanStatePassed}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualDefaultCompletedCandidateExists}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualLiveResultsMatchesGitHead}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualLiveResultsProtectedUntilCandidateApply}`,
