@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-15T06:11:50.061Z",
+  "generatedAt": "2026-08-15T06:30:30.600Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-next-actions.ts",
@@ -27,7 +27,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-      "sha256": "f18b11a3abb45bdfb990410e5561e19ddb5ea21c843ed7a0d228b26762c9dfbe"
+      "sha256": "8fa4a918789cab2118148f2db8f6252558e1b87aaf752d4aa245ca06cac55ee0"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -35,11 +35,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "2d5fe985fdab9c0a1b1a480afe6280a012f1e7b98e31ebeb97188e4a26b92488"
+      "sha256": "02cd140bae3004e3305f3b72a4d2a3cf519de57acac6e339b1bf4f2f58fa0dcd"
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "47b3a795ef53cc72e935a3439d97437c930559850d08e347fe16b993fb63261e"
+      "sha256": "b4cc93acf9d5f0fd14d7d901ca94169dd6880998d844a6ce73e14af17ce72c29"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
@@ -51,11 +51,11 @@
     },
     {
       "file": "docs/test-cases/wireless-adb-target-report.json",
-      "sha256": "f60cffa33085250a53fd5d6d396660fbf69a0ea77052074247bd398255e8a10f"
+      "sha256": "07e66703f09c680d6caefa30aac21fb501f04f6bede838a7e6e20631c4c0a04b"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "4cc85afaaa460483db618bc499a23caeaa69acb5ea8d8791216d9a500c950092"
+      "sha256": "73450e535c1efbbc486db1045b6a61493f3b7d0261329af9cb856036df0c2129"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
@@ -67,7 +67,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "e161920b1e714446c8e732988f93669e0752d28004efdab9e051c166c96f0e29"
+      "sha256": "9bbc23a475699b1f749364bd58dbc14f8da0f3e29d6a532bfbd2c3aecb6b961d"
     }
   ],
   "manualPlanReport": {
@@ -515,12 +515,18 @@
       },
       "completionBoundary": {
         "isCompletionEvidence": false,
+        "targetDiscoveryOnly": true,
+        "pairOrConnectOnly": true,
         "launchesApp": false,
+        "installsApp": false,
         "runsPicker": false,
         "runsShareSheet": false,
+        "testsGestures": false,
         "recordsManualCaseEvidence": false,
+        "appliesManualResults": false,
         "requiresRealNativeManualEvidence": true,
-        "requiresZeroBlockerCompletionAudit": true
+        "requiresZeroBlockerCompletionAudit": true,
+        "blockedUntil": "A wireless or USB adb target is connected, post-signal native target gates refresh, native/manual picker, share-sheet, gesture, responsiveness, and visual-review cases run on a real device or stable simulator, results are applied from a readiness-accepted completed candidate, and completion audit has zero blockers."
       },
       "limitation": "This helper only discovers wireless adb services and optionally runs adb pair/connect when RUN_WIRELESS_ADB=1 is set. It does not install or launch the app, run native/manual workflows, record case evidence, apply manual results, or replace the zero-blocker completion audit."
     },

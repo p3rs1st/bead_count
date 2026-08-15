@@ -278,12 +278,19 @@ let report = {
   },
   completionBoundary: {
     isCompletionEvidence: false,
+    targetDiscoveryOnly: true,
+    pairOrConnectOnly: true,
     launchesApp: false,
+    installsApp: false,
     runsPicker: false,
     runsShareSheet: false,
+    testsGestures: false,
     recordsManualCaseEvidence: false,
+    appliesManualResults: false,
     requiresRealNativeManualEvidence: true,
     requiresZeroBlockerCompletionAudit: true,
+    blockedUntil:
+      "A wireless or USB adb target is connected, post-signal native target gates refresh, native/manual picker, share-sheet, gesture, responsiveness, and visual-review cases run on a real device or stable simulator, results are applied from a readiness-accepted completed candidate, and completion audit has zero blockers.",
   },
   limitation:
     "This helper only discovers wireless adb services and optionally runs adb pair/connect when RUN_WIRELESS_ADB=1 is set. It does not install or launch the app, run native/manual workflows, record case evidence, apply manual results, or replace the zero-blocker completion audit.",
@@ -293,7 +300,30 @@ report = reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report);
 
 assert.equal(existsSync(ADB), true, "wireless adb helper requires the configured adb binary");
 assert.equal(report.completionBoundary.isCompletionEvidence, false, "wireless adb helper must not be completion evidence");
+assert.equal(report.completionBoundary.targetDiscoveryOnly, true, "wireless adb helper must identify itself as target discovery only");
+assert.equal(report.completionBoundary.pairOrConnectOnly, true, "wireless adb helper must identify pair/connect scope only");
+assert.equal(report.completionBoundary.launchesApp, false, "wireless adb helper must not claim app launch");
+assert.equal(report.completionBoundary.installsApp, false, "wireless adb helper must not claim app install");
+assert.equal(report.completionBoundary.runsPicker, false, "wireless adb helper must not claim native picker execution");
+assert.equal(report.completionBoundary.runsShareSheet, false, "wireless adb helper must not claim native share-sheet execution");
+assert.equal(report.completionBoundary.testsGestures, false, "wireless adb helper must not claim native gesture testing");
+assert.equal(
+  report.completionBoundary.recordsManualCaseEvidence,
+  false,
+  "wireless adb helper must not record native/manual case evidence",
+);
+assert.equal(report.completionBoundary.appliesManualResults, false, "wireless adb helper must not apply manual results");
 assert.equal(report.completionBoundary.requiresRealNativeManualEvidence, true, "wireless adb helper must keep native/manual evidence required");
+assert.equal(
+  report.completionBoundary.requiresZeroBlockerCompletionAudit,
+  true,
+  "wireless adb helper must require final zero-blocker audit",
+);
+assert(
+  /real device or stable simulator/.test(report.completionBoundary.blockedUntil) &&
+    /completion audit has zero blockers/.test(report.completionBoundary.blockedUntil),
+  "wireless adb completion boundary must name native/manual execution and final audit gates",
+);
 assert.equal(report.after.adbDevices.onlineDeviceCount, report.after.adbDevices.devices.filter((device) => device.state === "device").length);
 assert.equal(report.after.adbMdns.discoveredServiceCount, report.after.adbMdns.services.length);
 assert.equal(report.after.adbMdns.connectServiceCount, connectServices.length);
@@ -371,9 +401,7 @@ assert.equal(
   true,
   "historical retry sidecar must reflect the guarded retry execution state",
 );
-if (retryHistoricalEndpoints || !existsSync(HISTORICAL_RETRY_OUTPUT_PATH)) {
-  writeFileSync(HISTORICAL_RETRY_OUTPUT_PATH, `${JSON.stringify(historicalRetryReport, null, 2)}\n`);
-}
+writeFileSync(HISTORICAL_RETRY_OUTPUT_PATH, `${JSON.stringify(historicalRetryReport, null, 2)}\n`);
 const markdown = [
   "# Wireless ADB Target",
   "",

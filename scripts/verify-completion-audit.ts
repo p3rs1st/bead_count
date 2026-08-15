@@ -7093,12 +7093,18 @@ const wirelessAdbTargetReport = JSON.parse(readText("docs/test-cases/wireless-ad
   };
   completionBoundary: {
     isCompletionEvidence: boolean;
+    targetDiscoveryOnly: boolean;
+    pairOrConnectOnly: boolean;
     launchesApp: boolean;
+    installsApp: boolean;
     runsPicker: boolean;
     runsShareSheet: boolean;
+    testsGestures: boolean;
     recordsManualCaseEvidence: boolean;
+    appliesManualResults: boolean;
     requiresRealNativeManualEvidence: boolean;
     requiresZeroBlockerCompletionAudit: boolean;
+    blockedUntil: string;
   };
   limitation: string;
 };
@@ -13149,14 +13155,38 @@ assert.deepEqual(
   wirelessAdbTargetReport.completionBoundary,
   {
     isCompletionEvidence: false,
+    targetDiscoveryOnly: true,
+    pairOrConnectOnly: true,
     launchesApp: false,
+    installsApp: false,
     runsPicker: false,
     runsShareSheet: false,
+    testsGestures: false,
     recordsManualCaseEvidence: false,
+    appliesManualResults: false,
     requiresRealNativeManualEvidence: true,
     requiresZeroBlockerCompletionAudit: true,
+    blockedUntil:
+      "A wireless or USB adb target is connected, post-signal native target gates refresh, native/manual picker, share-sheet, gesture, responsiveness, and visual-review cases run on a real device or stable simulator, results are applied from a readiness-accepted completed candidate, and completion audit has zero blockers.",
   },
   "wireless adb helper must keep the completion boundary explicit",
+);
+assert(
+  wirelessAdbTargetReport.completionBoundary.targetDiscoveryOnly &&
+    wirelessAdbTargetReport.completionBoundary.pairOrConnectOnly &&
+    !wirelessAdbTargetReport.completionBoundary.launchesApp &&
+    !wirelessAdbTargetReport.completionBoundary.installsApp &&
+    !wirelessAdbTargetReport.completionBoundary.runsPicker &&
+    !wirelessAdbTargetReport.completionBoundary.runsShareSheet &&
+    !wirelessAdbTargetReport.completionBoundary.testsGestures &&
+    !wirelessAdbTargetReport.completionBoundary.recordsManualCaseEvidence &&
+    !wirelessAdbTargetReport.completionBoundary.appliesManualResults,
+  "wireless adb helper boundary must stay limited to target discovery and guarded pair/connect",
+);
+assert(
+  /real device or stable simulator/.test(wirelessAdbTargetReport.completionBoundary.blockedUntil) &&
+    /completion audit has zero blockers/.test(wirelessAdbTargetReport.completionBoundary.blockedUntil),
+  "wireless adb helper blockedUntil must preserve real native/manual and final audit requirements",
 );
 assert(
   wirelessAdbTargetReport.recommendedCommands.connect.includes("RUN_WIRELESS_ADB=1") &&
