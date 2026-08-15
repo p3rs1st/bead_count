@@ -7048,11 +7048,18 @@ const nativeHostCapabilityReport = JSON.parse(readText("docs/test-cases/native-h
   recommendedRoute: string;
   completionBoundary: {
     isCompletionEvidence: boolean;
+    hostDiagnosticOnly: boolean;
     launchesApp: boolean;
+    installsApp: boolean;
     runsPicker: boolean;
     runsShareSheet: boolean;
+    testsGestures: boolean;
+    measuresRuntimeResponsiveness: boolean;
     recordsManualCaseEvidence: boolean;
+    appliesManualResults: boolean;
     requiresRealNativeManualEvidence: boolean;
+    requiresZeroBlockerCompletionAudit: boolean;
+    blockedUntil: string;
   };
   limitation: string;
 };
@@ -13108,13 +13115,38 @@ assert.deepEqual(
   nativeHostCapabilityReport.completionBoundary,
   {
     isCompletionEvidence: false,
+    hostDiagnosticOnly: true,
     launchesApp: false,
+    installsApp: false,
     runsPicker: false,
     runsShareSheet: false,
+    testsGestures: false,
+    measuresRuntimeResponsiveness: false,
     recordsManualCaseEvidence: false,
+    appliesManualResults: false,
     requiresRealNativeManualEvidence: true,
+    requiresZeroBlockerCompletionAudit: true,
+    blockedUntil:
+      "A real device or stable simulator target signal is available, post-signal native target gates refresh, native/manual picker, share-sheet, gesture, responsiveness, and visual-review cases run, results are applied from a readiness-accepted completed candidate, and completion audit has zero blockers.",
   },
   "native host capability report must keep the completion boundary explicit",
+);
+assert(
+  nativeHostCapabilityReport.completionBoundary.hostDiagnosticOnly &&
+    !nativeHostCapabilityReport.completionBoundary.launchesApp &&
+    !nativeHostCapabilityReport.completionBoundary.installsApp &&
+    !nativeHostCapabilityReport.completionBoundary.runsPicker &&
+    !nativeHostCapabilityReport.completionBoundary.runsShareSheet &&
+    !nativeHostCapabilityReport.completionBoundary.testsGestures &&
+    !nativeHostCapabilityReport.completionBoundary.measuresRuntimeResponsiveness &&
+    !nativeHostCapabilityReport.completionBoundary.recordsManualCaseEvidence &&
+    !nativeHostCapabilityReport.completionBoundary.appliesManualResults,
+  "native host capability boundary must stay limited to host adb/KVM/emulator diagnostics",
+);
+assert(
+  /real device or stable simulator/.test(nativeHostCapabilityReport.completionBoundary.blockedUntil) &&
+    /completion audit has zero blockers/.test(nativeHostCapabilityReport.completionBoundary.blockedUntil),
+  "native host capability blockedUntil must preserve real native/manual and final audit requirements",
 );
 assert(
   /does not install or launch the app/.test(nativeHostCapabilityReport.limitation),

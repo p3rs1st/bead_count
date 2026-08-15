@@ -159,17 +159,52 @@ let report = {
   recommendedRoute,
   completionBoundary: {
     isCompletionEvidence: false,
+    hostDiagnosticOnly: true,
     launchesApp: false,
+    installsApp: false,
     runsPicker: false,
     runsShareSheet: false,
+    testsGestures: false,
+    measuresRuntimeResponsiveness: false,
     recordsManualCaseEvidence: false,
+    appliesManualResults: false,
     requiresRealNativeManualEvidence: true,
+    requiresZeroBlockerCompletionAudit: true,
+    blockedUntil:
+      "A real device or stable simulator target signal is available, post-signal native target gates refresh, native/manual picker, share-sheet, gesture, responsiveness, and visual-review cases run, results are applied from a readiness-accepted completed candidate, and completion audit has zero blockers.",
   },
   limitation:
     "This diagnostic only records host CPU, KVM, adb, and emulator acceleration capability. It does not install or launch the app, run native/manual workflows, or replace completion evidence.",
 };
 
 assert.equal(report.completionBoundary.isCompletionEvidence, false, "host capability report must not be completion evidence");
+assert.equal(report.completionBoundary.hostDiagnosticOnly, true, "host capability report must identify itself as host diagnostics only");
+assert.equal(report.completionBoundary.launchesApp, false, "host capability report must not claim app launch");
+assert.equal(report.completionBoundary.installsApp, false, "host capability report must not claim app install");
+assert.equal(report.completionBoundary.runsPicker, false, "host capability report must not claim native picker execution");
+assert.equal(report.completionBoundary.runsShareSheet, false, "host capability report must not claim native share-sheet execution");
+assert.equal(report.completionBoundary.testsGestures, false, "host capability report must not claim native gesture testing");
+assert.equal(
+  report.completionBoundary.measuresRuntimeResponsiveness,
+  false,
+  "host capability report must not claim native runtime responsiveness measurement",
+);
+assert.equal(
+  report.completionBoundary.recordsManualCaseEvidence,
+  false,
+  "host capability report must not record native/manual case evidence",
+);
+assert.equal(report.completionBoundary.appliesManualResults, false, "host capability report must not apply manual results");
+assert.equal(
+  report.completionBoundary.requiresZeroBlockerCompletionAudit,
+  true,
+  "host capability report must require final zero-blocker audit",
+);
+assert(
+  /real device or stable simulator/.test(report.completionBoundary.blockedUntil) &&
+    /completion audit has zero blockers/.test(report.completionBoundary.blockedUntil),
+  "host capability completion boundary must name native/manual execution and final audit gates",
+);
 assert.equal(
   report.localNativeTargetSignalAvailable,
   report.adb.onlineDeviceCount > 0 || report.kvm.hardwareAcceleratedEmulatorAvailable,
