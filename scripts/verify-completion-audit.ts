@@ -6260,6 +6260,7 @@ const nativeContractReport = JSON.parse(readText("docs/test-cases/native-contrac
     observesRuntimeResponsiveness: boolean;
     recordsManualCaseEvidence: boolean;
     requiresRealNativeManualEvidence: boolean;
+    requiresZeroBlockerCompletionAudit: boolean;
     blockedUntil: string;
   };
   limitation: string;
@@ -11937,6 +11938,7 @@ assert.deepEqual(
     observesRuntimeResponsiveness: false,
     recordsManualCaseEvidence: false,
     requiresRealNativeManualEvidence: true,
+    requiresZeroBlockerCompletionAudit: true,
     blockedUntil:
       "A real device or stable simulator installs and launches the app, native/manual picker, share-sheet, gesture, responsiveness, and visual-review cases run, result apply succeeds, and completion audit has zero blockers.",
   },

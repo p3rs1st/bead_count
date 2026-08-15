@@ -115,6 +115,7 @@ const completionBoundary = {
   observesRuntimeResponsiveness: false,
   recordsManualCaseEvidence: false,
   requiresRealNativeManualEvidence: true,
+  requiresZeroBlockerCompletionAudit: true,
   blockedUntil:
     "A real device or stable simulator installs and launches the app, native/manual picker, share-sheet, gesture, responsiveness, and visual-review cases run, result apply succeeds, and completion audit has zero blockers.",
 };
@@ -139,6 +140,11 @@ assert.equal(report.completionBoundary.bundleGenerationOnly, true, "native bundl
 assert.equal(report.completionBoundary.installsApp, false, "native bundle generation must not claim app installation");
 assert.equal(report.completionBoundary.launchesApp, false, "native bundle generation must not claim app launch");
 assert.equal(report.completionBoundary.recordsManualCaseEvidence, false, "native bundle generation must not record native/manual case evidence");
+assert.equal(
+  report.completionBoundary.requiresZeroBlockerCompletionAudit,
+  true,
+  "native bundle generation must require the final zero-blocker completion audit",
+);
 assert(
   /completion audit has zero blockers/.test(report.completionBoundary.blockedUntil),
   "native bundle completion boundary must point to the zero-blocker audit",
