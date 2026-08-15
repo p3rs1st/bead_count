@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-14T17:38:19.139Z",
+  "generatedAt": "2026-08-15T05:09:51.015Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-text-input-disabled-consistency.ts",
-      "sha256": "025d70e480fc0ccc8a3c27e694236a6768815bebc7b3adb9d8c650d01d2eab74"
+      "sha256": "67db454c9fdc3deab4e2da086eb3f5228e3e764aa6b503782e0c287a111710e2"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -264,6 +264,21 @@
       "查询 MARD 色号",
       "查询 COCO 色号"
     ]
+  },
+  "completionBoundary": {
+    "isCompletionEvidence": false,
+    "sourceOrSavedWebOnly": true,
+    "executesNativeRuntime": false,
+    "executesNativeTouchHandling": false,
+    "executesNativeKeyboardFocus": false,
+    "executesNativeScreenReader": false,
+    "measuresNativeFrameTiming": false,
+    "replacesRealDeviceResponsiveness": false,
+    "replacesNativeVisualReview": false,
+    "replacesHumanVisualJudgment": false,
+    "requiresRealNativeManualEvidence": true,
+    "requiresZeroBlockerCompletionAudit": true,
+    "blockedUntil": "real native/manual UI, accessibility, responsiveness, and visual review evidence plus zero-blocker completion audit"
   },
   "assertions": [
     "busy-disabled TextInput controls share the same visual disabled style",

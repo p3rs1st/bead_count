@@ -540,6 +540,46 @@ const busyInputAccessibilityHints: BusyInputAccessibilityHints = {
   ],
 };
 
+const completionBoundary = {
+  isCompletionEvidence: false,
+  sourceOrSavedWebOnly: true,
+  executesNativeRuntime: false,
+  executesNativeTouchHandling: false,
+  executesNativeKeyboardFocus: false,
+  executesNativeScreenReader: false,
+  measuresNativeFrameTiming: false,
+  replacesRealDeviceResponsiveness: false,
+  replacesNativeVisualReview: false,
+  replacesHumanVisualJudgment: false,
+  requiresRealNativeManualEvidence: true,
+  requiresZeroBlockerCompletionAudit: true,
+  blockedUntil:
+    "real native/manual UI, accessibility, responsiveness, and visual review evidence plus zero-blocker completion audit",
+};
+
+assert.equal(completionBoundary.isCompletionEvidence, false, "TextInput consistency report must not be completion evidence");
+assert.equal(completionBoundary.sourceOrSavedWebOnly, true, "TextInput consistency report must identify source or saved-Web scope");
+assert.equal(
+  completionBoundary.executesNativeKeyboardFocus,
+  false,
+  "TextInput consistency report must not execute native keyboard focus",
+);
+assert.equal(
+  completionBoundary.executesNativeTouchHandling,
+  false,
+  "TextInput consistency report must not execute native touch handling",
+);
+assert.equal(
+  completionBoundary.requiresRealNativeManualEvidence,
+  true,
+  "TextInput consistency report must require native/manual evidence",
+);
+assert.equal(
+  completionBoundary.requiresZeroBlockerCompletionAudit,
+  true,
+  "TextInput consistency report must require a zero-blocker completion audit",
+);
+
 let report = {
   generatedAt: new Date().toISOString(),
   passed: true,
@@ -580,6 +620,7 @@ let report = {
   inventoryEditInputHints,
   colorCodeInputHints,
   busyInputAccessibilityHints,
+  completionBoundary,
   assertions: [
     "busy-disabled TextInput controls share the same visual disabled style",
     "busy-disabled TextInput controls become non-editable with the same condition",

@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-14T17:38:17.753Z",
+  "generatedAt": "2026-08-15T05:09:23.475Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "a6850320593e06af74fe37aead0cc2b070e5f1fd4173fa786d3e0fc7181ec568"
+      "sha256": "2efb76e3fcbd8e954e46ab8b7ce4963b8476f4eb6c2ed7acc11394694ccdacf5"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -1286,5 +1286,20 @@
       ]
     }
   ],
+  "completionBoundary": {
+    "isCompletionEvidence": false,
+    "sourceOrSavedWebOnly": true,
+    "executesNativeRuntime": false,
+    "executesNativeTouchHandling": false,
+    "executesNativeKeyboardFocus": false,
+    "executesNativeScreenReader": false,
+    "measuresNativeFrameTiming": false,
+    "replacesRealDeviceResponsiveness": false,
+    "replacesNativeVisualReview": false,
+    "replacesHumanVisualJudgment": false,
+    "requiresRealNativeManualEvidence": true,
+    "requiresZeroBlockerCompletionAudit": true,
+    "blockedUntil": "real native/manual UI, accessibility, responsiveness, and visual review evidence plus zero-blocker completion audit"
+  },
   "limitation": "This source and saved-Web-report verifier proves visible feedback contracts for locally executable flows. It does not execute native picker, share-sheet, gesture, or real-device responsiveness cases."
 }

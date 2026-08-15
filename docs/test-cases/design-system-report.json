@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-14T17:38:19.445Z",
+  "generatedAt": "2026-08-15T05:09:57.689Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-design-system.ts",
-      "sha256": "65650ea863a9cf7c05ffd497612ddce903dd5b4a490bccdc2646a41b4fc483bd"
+      "sha256": "ed75ad16b1c4a0da40985ee7292768a936ab2d854a71d727e7846920d017bb71"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -121,6 +121,21 @@
         "issueCount": 0
       }
     ]
+  },
+  "completionBoundary": {
+    "isCompletionEvidence": false,
+    "sourceOrSavedWebOnly": true,
+    "executesNativeRuntime": false,
+    "executesNativeTouchHandling": false,
+    "executesNativeKeyboardFocus": false,
+    "executesNativeScreenReader": false,
+    "measuresNativeFrameTiming": false,
+    "replacesRealDeviceResponsiveness": false,
+    "replacesNativeVisualReview": false,
+    "replacesHumanVisualJudgment": false,
+    "requiresRealNativeManualEvidence": true,
+    "requiresZeroBlockerCompletionAudit": true,
+    "blockedUntil": "real native/manual UI, accessibility, responsiveness, and visual review evidence plus zero-blocker completion audit"
   },
   "limitation": "This source and saved-Web-layout verifier checks design-system guardrails for the Web-rendered app. It does not replace native screen review or final human visual judgment."
 }

@@ -464,6 +464,34 @@ const layoutReports = ["desktop-layout-audit-report.json", "mobile-layout-audit-
   };
 });
 
+const completionBoundary = {
+  isCompletionEvidence: false,
+  sourceOrSavedWebOnly: true,
+  executesNativeRuntime: false,
+  executesNativeTouchHandling: false,
+  executesNativeKeyboardFocus: false,
+  executesNativeScreenReader: false,
+  measuresNativeFrameTiming: false,
+  replacesRealDeviceResponsiveness: false,
+  replacesNativeVisualReview: false,
+  replacesHumanVisualJudgment: false,
+  requiresRealNativeManualEvidence: true,
+  requiresZeroBlockerCompletionAudit: true,
+  blockedUntil:
+    "real native/manual UI, accessibility, responsiveness, and visual review evidence plus zero-blocker completion audit",
+};
+
+assert.equal(completionBoundary.isCompletionEvidence, false, "design system report must not be completion evidence");
+assert.equal(completionBoundary.sourceOrSavedWebOnly, true, "design system report must identify source or saved-Web scope");
+assert.equal(completionBoundary.replacesNativeVisualReview, false, "design system report must not replace native visual review");
+assert.equal(completionBoundary.replacesHumanVisualJudgment, false, "design system report must not replace human visual judgment");
+assert.equal(completionBoundary.requiresRealNativeManualEvidence, true, "design system report must require native/manual evidence");
+assert.equal(
+  completionBoundary.requiresZeroBlockerCompletionAudit,
+  true,
+  "design system report must require a zero-blocker completion audit",
+);
+
 let report = {
   generatedAt: new Date().toISOString(),
   passed: true,
@@ -539,6 +567,7 @@ let report = {
     ],
     layoutReports,
   },
+  completionBoundary,
   limitation:
     "This source and saved-Web-layout verifier checks design-system guardrails for the Web-rendered app. It does not replace native screen review or final human visual judgment.",
 };

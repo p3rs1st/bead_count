@@ -2705,6 +2705,38 @@ const countCheckedItems = (items: Array<{ reportEvidence: VerifiedReportEvidence
   );
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
+const completionBoundary = {
+  isCompletionEvidence: false,
+  sourceOrSavedWebOnly: true,
+  executesNativeRuntime: false,
+  executesNativeTouchHandling: false,
+  executesNativeKeyboardFocus: false,
+  executesNativeScreenReader: false,
+  measuresNativeFrameTiming: false,
+  replacesRealDeviceResponsiveness: false,
+  replacesNativeVisualReview: false,
+  replacesHumanVisualJudgment: false,
+  requiresRealNativeManualEvidence: true,
+  requiresZeroBlockerCompletionAudit: true,
+  blockedUntil:
+    "real native/manual UI, accessibility, responsiveness, and visual review evidence plus zero-blocker completion audit",
+};
+
+assert.equal(completionBoundary.isCompletionEvidence, false, "interaction feedback report must not be completion evidence");
+assert.equal(completionBoundary.sourceOrSavedWebOnly, true, "interaction feedback report must identify source or saved-Web scope");
+assert.equal(completionBoundary.executesNativeRuntime, false, "interaction feedback report must not execute native runtime flows");
+assert.equal(completionBoundary.executesNativeTouchHandling, false, "interaction feedback report must not execute native touch handling");
+assert.equal(
+  completionBoundary.replacesRealDeviceResponsiveness,
+  false,
+  "interaction feedback report must not replace real-device responsiveness evidence",
+);
+assert.equal(completionBoundary.requiresRealNativeManualEvidence, true, "interaction feedback report must require native/manual evidence");
+assert.equal(
+  completionBoundary.requiresZeroBlockerCompletionAudit,
+  true,
+  "interaction feedback report must require a zero-blocker completion audit",
+);
 let report = {
   generatedAt: new Date().toISOString(),
   passed: true,
@@ -2720,6 +2752,7 @@ let report = {
   },
   contracts: verifiedContracts,
   longActionEntryPoints: verifiedLongActionEntryPoints,
+  completionBoundary,
   limitation:
     "This source and saved-Web-report verifier proves visible feedback contracts for locally executable flows. It does not execute native picker, share-sheet, gesture, or real-device responsiveness cases.",
 };

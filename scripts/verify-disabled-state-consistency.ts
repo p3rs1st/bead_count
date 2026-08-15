@@ -289,6 +289,38 @@ assert(
 );
 assert.deepEqual(issues, [], "complex Pressable disabled state consistency issues were found");
 
+const completionBoundary = {
+  isCompletionEvidence: false,
+  sourceOrSavedWebOnly: true,
+  executesNativeRuntime: false,
+  executesNativeTouchHandling: false,
+  executesNativeKeyboardFocus: false,
+  executesNativeScreenReader: false,
+  measuresNativeFrameTiming: false,
+  replacesRealDeviceResponsiveness: false,
+  replacesNativeVisualReview: false,
+  replacesHumanVisualJudgment: false,
+  requiresRealNativeManualEvidence: true,
+  requiresZeroBlockerCompletionAudit: true,
+  blockedUntil:
+    "real native/manual UI, accessibility, responsiveness, and visual review evidence plus zero-blocker completion audit",
+};
+
+assert.equal(completionBoundary.isCompletionEvidence, false, "disabled-state report must not be completion evidence");
+assert.equal(completionBoundary.sourceOrSavedWebOnly, true, "disabled-state report must identify source or saved-Web scope");
+assert.equal(completionBoundary.executesNativeTouchHandling, false, "disabled-state report must not execute native touch handling");
+assert.equal(
+  completionBoundary.replacesRealDeviceResponsiveness,
+  false,
+  "disabled-state report must not replace real-device responsiveness evidence",
+);
+assert.equal(completionBoundary.requiresRealNativeManualEvidence, true, "disabled-state report must require native/manual evidence");
+assert.equal(
+  completionBoundary.requiresZeroBlockerCompletionAudit,
+  true,
+  "disabled-state report must require a zero-blocker completion audit",
+);
+
 let report = {
   generatedAt: new Date().toISOString(),
   passed: true,
@@ -307,6 +339,7 @@ let report = {
     disabledReasonLabel: labelContract.disabledReasonLabel,
     variableName: labelContract.variableName,
   })),
+  completionBoundary,
   assertions: [
     "complex Pressable disabled conditions share the same visual disabled style",
     "complex Pressable disabled conditions share the same disabled text style",

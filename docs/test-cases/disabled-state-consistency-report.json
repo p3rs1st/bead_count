@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-14T17:38:18.840Z",
+  "generatedAt": "2026-08-15T05:09:41.680Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-disabled-state-consistency.ts",
-      "sha256": "4218dbc9dc3ba06f949934461a5e22ca498d9e512e4c6f4a693beeb427a4d780"
+      "sha256": "02292de95ac11c3aecfc4eec90c0a3d089cce3af99c286435db9d50b8bfddec2"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -537,6 +537,21 @@
       "variableName": "renameClearAccessibilityLabel"
     }
   ],
+  "completionBoundary": {
+    "isCompletionEvidence": false,
+    "sourceOrSavedWebOnly": true,
+    "executesNativeRuntime": false,
+    "executesNativeTouchHandling": false,
+    "executesNativeKeyboardFocus": false,
+    "executesNativeScreenReader": false,
+    "measuresNativeFrameTiming": false,
+    "replacesRealDeviceResponsiveness": false,
+    "replacesNativeVisualReview": false,
+    "replacesHumanVisualJudgment": false,
+    "requiresRealNativeManualEvidence": true,
+    "requiresZeroBlockerCompletionAudit": true,
+    "blockedUntil": "real native/manual UI, accessibility, responsiveness, and visual review evidence plus zero-blocker completion audit"
+  },
   "assertions": [
     "complex Pressable disabled conditions share the same visual disabled style",
     "complex Pressable disabled conditions share the same disabled text style",

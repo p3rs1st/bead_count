@@ -571,6 +571,63 @@ type TestEvidenceIntegrityCompletionBoundary = {
   blockedUntil: string;
 };
 
+type UiInteractionProxyCompletionBoundary = {
+  isCompletionEvidence: boolean;
+  sourceOrSavedWebOnly: boolean;
+  executesNativeRuntime: boolean;
+  executesNativeTouchHandling: boolean;
+  executesNativeKeyboardFocus: boolean;
+  executesNativeScreenReader: boolean;
+  measuresNativeFrameTiming: boolean;
+  replacesRealDeviceResponsiveness: boolean;
+  replacesNativeVisualReview: boolean;
+  replacesHumanVisualJudgment: boolean;
+  requiresRealNativeManualEvidence: boolean;
+  requiresZeroBlockerCompletionAudit: boolean;
+  blockedUntil: string;
+};
+
+const expectedUiInteractionProxyCompletionBoundary: UiInteractionProxyCompletionBoundary = {
+  isCompletionEvidence: false,
+  sourceOrSavedWebOnly: true,
+  executesNativeRuntime: false,
+  executesNativeTouchHandling: false,
+  executesNativeKeyboardFocus: false,
+  executesNativeScreenReader: false,
+  measuresNativeFrameTiming: false,
+  replacesRealDeviceResponsiveness: false,
+  replacesNativeVisualReview: false,
+  replacesHumanVisualJudgment: false,
+  requiresRealNativeManualEvidence: true,
+  requiresZeroBlockerCompletionAudit: true,
+  blockedUntil:
+    "real native/manual UI, accessibility, responsiveness, and visual review evidence plus zero-blocker completion audit",
+};
+
+function assertUiInteractionProxyCompletionBoundary(reportName: string, boundary: UiInteractionProxyCompletionBoundary) {
+  assert.deepEqual(
+    boundary,
+    expectedUiInteractionProxyCompletionBoundary,
+    `${reportName} completion boundary must keep UI proxy checks separate from final native/manual completion evidence`,
+  );
+  assert.equal(boundary.isCompletionEvidence, false, `${reportName} must not be completion evidence`);
+  assert.equal(boundary.sourceOrSavedWebOnly, true, `${reportName} must identify source or saved-Web scope`);
+  assert.equal(boundary.executesNativeRuntime, false, `${reportName} must not execute native runtime flows`);
+  assert.equal(boundary.executesNativeTouchHandling, false, `${reportName} must not execute native touch handling`);
+  assert.equal(boundary.executesNativeKeyboardFocus, false, `${reportName} must not execute native keyboard focus`);
+  assert.equal(boundary.executesNativeScreenReader, false, `${reportName} must not execute native screen-reader flows`);
+  assert.equal(boundary.measuresNativeFrameTiming, false, `${reportName} must not measure native frame timing`);
+  assert.equal(boundary.replacesRealDeviceResponsiveness, false, `${reportName} must not replace real-device responsiveness evidence`);
+  assert.equal(boundary.replacesNativeVisualReview, false, `${reportName} must not replace native visual review`);
+  assert.equal(boundary.replacesHumanVisualJudgment, false, `${reportName} must not replace human visual judgment`);
+  assert.equal(boundary.requiresRealNativeManualEvidence, true, `${reportName} must require real native/manual evidence`);
+  assert.equal(boundary.requiresZeroBlockerCompletionAudit, true, `${reportName} must require zero-blocker completion audit`);
+  assert(
+    boundary.blockedUntil.includes("real native/manual") && boundary.blockedUntil.includes("zero-blocker completion audit"),
+    `${reportName} completion boundary must name real native/manual evidence and final audit gates`,
+  );
+}
+
 type NativeAppLaunchPrepCompletionBoundary = {
   isCompletionEvidence: boolean;
   launchPrepOnly: boolean;
@@ -5598,6 +5655,7 @@ const interactionFeedbackReport = JSON.parse(readText("docs/test-cases/interacti
     }>;
   }>;
   limitation: string;
+  completionBoundary: UiInteractionProxyCompletionBoundary;
 };
 const interactiveAccessibilityReport = JSON.parse(readText("docs/test-cases/interactive-accessibility-report.json")) as {
   passed: boolean;
@@ -5639,6 +5697,7 @@ const interactiveAccessibilityReport = JSON.parse(readText("docs/test-cases/inte
   };
   assertions: string[];
   limitation: string;
+  completionBoundary: UiInteractionProxyCompletionBoundary;
 };
 const testEvidenceIntegrityReport = JSON.parse(readText("docs/test-cases/test-evidence-integrity-report.json")) as {
   passed: boolean;
@@ -5733,6 +5792,7 @@ const disabledStateConsistencyReport = JSON.parse(readText("docs/test-cases/disa
   }>;
   assertions: string[];
   limitation: string;
+  completionBoundary: UiInteractionProxyCompletionBoundary;
 };
 const textInputDisabledConsistencyReport = JSON.parse(readText("docs/test-cases/text-input-disabled-consistency-report.json")) as {
   passed: boolean;
@@ -5838,6 +5898,7 @@ const textInputDisabledConsistencyReport = JSON.parse(readText("docs/test-cases/
   };
   assertions: string[];
   limitation: string;
+  completionBoundary: UiInteractionProxyCompletionBoundary;
 };
 const designSystemReport = JSON.parse(readText("docs/test-cases/design-system-report.json")) as {
   passed: boolean;
@@ -5867,6 +5928,7 @@ const designSystemReport = JSON.parse(readText("docs/test-cases/design-system-re
     }>;
   };
   limitation: string;
+  completionBoundary: UiInteractionProxyCompletionBoundary;
 };
 const expectedDesignSystemRadius = {
   count: 42,
@@ -10566,6 +10628,7 @@ assert(
   ),
   "interaction feedback limitation must keep native/manual gap explicit",
 );
+assertUiInteractionProxyCompletionBoundary("interaction feedback report", interactionFeedbackReport.completionBoundary);
 assert.equal(interactiveAccessibilityReport.passed, true, "interactive accessibility report must pass");
 assertSourceSnapshotsCurrent(
   "interactive accessibility report",
@@ -10655,6 +10718,7 @@ assert(
   /does not replace native screen-reader or device accessibility testing/.test(interactiveAccessibilityReport.limitation),
   "interactive accessibility limitation must keep native/accessibility gap explicit",
 );
+assertUiInteractionProxyCompletionBoundary("interactive accessibility report", interactiveAccessibilityReport.completionBoundary);
 assert.equal(testEvidenceIntegrityReport.passed, true, "test evidence integrity report must pass");
 assertSourceSnapshotsCurrent(
   "test evidence integrity report",
@@ -10937,6 +11001,7 @@ assert(
   ),
   "disabled-state consistency limitation must keep native/accessibility gap explicit",
 );
+assertUiInteractionProxyCompletionBoundary("disabled-state consistency report", disabledStateConsistencyReport.completionBoundary);
 assert.equal(textInputDisabledConsistencyReport.passed, true, "TextInput disabled-state consistency report must pass");
 assertSourceSnapshotsCurrent(
   "TextInput disabled-state consistency report",
@@ -11138,6 +11203,10 @@ assert(
   ),
   "TextInput disabled-state consistency limitation must keep native/accessibility gap explicit",
 );
+assertUiInteractionProxyCompletionBoundary(
+  "TextInput disabled-state consistency report",
+  textInputDisabledConsistencyReport.completionBoundary,
+);
 assert.equal(designSystemReport.passed, true, "design system report must pass");
 assertSourceSnapshotsCurrent(
   "design system report",
@@ -11178,6 +11247,7 @@ assert(
   /does not replace native screen review or final human visual judgment/.test(designSystemReport.limitation),
   "design system limitation must keep native/manual visual gap explicit",
 );
+assertUiInteractionProxyCompletionBoundary("design system report", designSystemReport.completionBoundary);
 assert.equal(
   visualReviewReport.screenshots.length,
   expectedUiScreenshotIds.length,

@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-14T17:38:18.109Z",
+  "generatedAt": "2026-08-15T05:09:32.379Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interactive-accessibility.ts",
-      "sha256": "b4f9f4e6e417b7ddf038b9e007d8f30a1a7d40239313d23b8ce7977e6ac41f25"
+      "sha256": "8ba18f05ce83a57782d89be33207d4e3c3459a2ea6042dd10808c0d60ed3b875"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -930,6 +930,21 @@
       "main editable content",
       "pattern detail content"
     ]
+  },
+  "completionBoundary": {
+    "isCompletionEvidence": false,
+    "sourceOrSavedWebOnly": true,
+    "executesNativeRuntime": false,
+    "executesNativeTouchHandling": false,
+    "executesNativeKeyboardFocus": false,
+    "executesNativeScreenReader": false,
+    "measuresNativeFrameTiming": false,
+    "replacesRealDeviceResponsiveness": false,
+    "replacesNativeVisualReview": false,
+    "replacesHumanVisualJudgment": false,
+    "requiresRealNativeManualEvidence": true,
+    "requiresZeroBlockerCompletionAudit": true,
+    "blockedUntil": "real native/manual UI, accessibility, responsiveness, and visual review evidence plus zero-blocker completion audit"
   },
   "assertions": [
     "all Pressable controls expose accessibility labels and button roles",

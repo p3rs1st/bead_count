@@ -599,6 +599,50 @@ const keyboardTapPersistence: KeyboardTapPersistence = {
   dragDismissContainers: ["main editable content", "pattern detail content"],
 };
 
+const completionBoundary = {
+  isCompletionEvidence: false,
+  sourceOrSavedWebOnly: true,
+  executesNativeRuntime: false,
+  executesNativeTouchHandling: false,
+  executesNativeKeyboardFocus: false,
+  executesNativeScreenReader: false,
+  measuresNativeFrameTiming: false,
+  replacesRealDeviceResponsiveness: false,
+  replacesNativeVisualReview: false,
+  replacesHumanVisualJudgment: false,
+  requiresRealNativeManualEvidence: true,
+  requiresZeroBlockerCompletionAudit: true,
+  blockedUntil:
+    "real native/manual UI, accessibility, responsiveness, and visual review evidence plus zero-blocker completion audit",
+};
+
+assert.equal(completionBoundary.isCompletionEvidence, false, "interactive accessibility report must not be completion evidence");
+assert.equal(
+  completionBoundary.sourceOrSavedWebOnly,
+  true,
+  "interactive accessibility report must identify source or saved-Web scope",
+);
+assert.equal(
+  completionBoundary.executesNativeScreenReader,
+  false,
+  "interactive accessibility report must not execute native screen-reader testing",
+);
+assert.equal(
+  completionBoundary.executesNativeTouchHandling,
+  false,
+  "interactive accessibility report must not execute native touch handling",
+);
+assert.equal(
+  completionBoundary.requiresRealNativeManualEvidence,
+  true,
+  "interactive accessibility report must require native/manual evidence",
+);
+assert.equal(
+  completionBoundary.requiresZeroBlockerCompletionAudit,
+  true,
+  "interactive accessibility report must require a zero-blocker completion audit",
+);
+
 let report = {
   generatedAt: new Date().toISOString(),
   passed: true,
@@ -615,6 +659,7 @@ let report = {
   checkedLiveRegionCount: checkedLiveRegions.length,
   checkedLiveRegions,
   keyboardTapPersistence,
+  completionBoundary,
   assertions: [
     "all Pressable controls expose accessibility labels and button roles",
     "all disabled Pressable controls expose accessibility disabled state",
