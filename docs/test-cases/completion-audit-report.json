@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-15T16:48:39.671Z",
+  "generatedAt": "2026-08-15T16:52:52.570Z",
   "sourceSnapshots": [
     {
       "file": "App.tsx",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "f26fcd6222f0b4ffde28107481678cc7579414296031ef7c84e65984ce9b88da"
+      "sha256": "4dfa2dea1150fb437f2e22ea399c8c56f27136fed6a5c7349a5a77e12a2099e2"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -315,7 +315,7 @@
     },
     {
       "file": "docs/test-cases/test-evidence-integrity-report.json",
-      "sha256": "23d08fc1604b3a75140976f6b91983d6c2c291486900a6f1d14386991711ceb1"
+      "sha256": "fcfe6abbea65941a3f5b5688cbb4205c14954ce15d1218bbcd52b69ca7a03d76"
     },
     {
       "file": "docs/test-cases/disabled-state-consistency-report.json",
@@ -367,7 +367,7 @@
     },
     {
       "file": "docs/test-cases/native-target-handoff-consistency-report.json",
-      "sha256": "531e3ac1b0cedd82e4000abb3fd172e222f1d62889afe352a0f233cdcaea3916"
+      "sha256": "ba60c5c5f71a8024e80bb828637dfea1c1f19225ae822919663192013936033d"
     },
     {
       "file": "docs/test-cases/native-target-signal-wait-report.json",
@@ -427,11 +427,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-handoff.md",
-      "sha256": "5ac6970ff650ee3aadd445ab70c69448a63ffbbe43e283c6f25cf15f73ae05fc"
+      "sha256": "a055f9f2dd62004bc861b593d92d23936b1b9c2d019f7fa6c7ec6f68d2ffc154"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "2b8383bb7fdf4897f4052b5ff417c574303183fae826344ae0168715e3a496c6"
+      "sha256": "5c2d2891ee7ba65565dee4a74a2c5a4138f51be88a364b41b581df42160313d7"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
@@ -451,7 +451,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-negative-report.json",
-      "sha256": "82a643c57b003ce6a606c10234ce5443cd2c03e03ceeb6588b3752c5930cb963"
+      "sha256": "ce927fc8d8607e4b07e9f658ac137baa73590ea51933c540099db1b9addd7cef"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
@@ -9547,7 +9547,7 @@
     },
     "savedEvidenceIntegrity": {
       "fileCount": 732,
-      "totalBytes": 34060655,
+      "totalBytes": 34198121,
       "downloadedPatternFormat": "webp",
       "downloadedPatternTotalBeads": 680,
       "downloadedPatternColorCount": 15,
@@ -9628,6 +9628,399 @@
       "blockedPromptItems": 14,
       "blockedDeliverables": 4,
       "blockedExitCriteria": 7,
+      "blockedExitCriteriaList": [
+        {
+          "id": "native-target-signal",
+          "blockingSignal": "native_rerun_gate_blocked",
+          "command": "npm run test:native-target-signal",
+          "evidence": "docs/test-cases/native-target-signal-report.json",
+          "detail": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+        },
+        {
+          "id": "session-preflight-ready",
+          "blockingSignal": "session_preflight_gate_closed",
+          "command": "npm run test:native-manual-session-preflight",
+          "evidence": "docs/test-cases/native-manual-session-preflight-report.json",
+          "detail": "blocked_no_adb_device"
+        },
+        {
+          "id": "capture-artifacts-complete",
+          "blockingSignal": "native_capture_artifacts_invalid",
+          "command": "npm run test:native-manual-execution-queue",
+          "evidence": "docs/test-cases/native-manual-execution-queue-report.json",
+          "detail": "0 capture artifact(s) still missing, 31 invalid"
+        },
+        {
+          "id": "completed-candidate-present",
+          "blockingSignal": "default_completed_candidate_absent",
+          "command": "npm run test:native-result-candidate-init",
+          "evidence": "docs/test-cases/native-manual-clean-state-report.json",
+          "detail": "default completed-candidate target requires all current native/manual capture artifacts to exist with current app-source provenance before initialization; run the connected-device capture flow first"
+        },
+        {
+          "id": "candidate-ready-for-apply",
+          "blockingSignal": "readiness_not_ready_for_apply",
+          "command": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+          "evidence": "docs/test-cases/native-manual-result-readiness-report.json",
+          "detail": "not_requested"
+        },
+        {
+          "id": "candidate-applied",
+          "blockingSignal": "manual_native_results_not_applied",
+          "command": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+          "evidence": "docs/test-cases/native-manual-result-apply-report.json",
+          "detail": "not_requested"
+        },
+        {
+          "id": "zero-blocker-completion-audit",
+          "blockingSignal": "manual_cases_still_required",
+          "command": "npm run test:completion-audit",
+          "evidence": "docs/test-cases/completion-audit-report.json",
+          "detail": "9 blocker group(s) remain"
+        }
+      ],
+      "blockedDeliverableList": [
+        {
+          "deliverableId": "core-inventory-and-pattern-workflows",
+          "status": "partial",
+          "blockedExitCriteriaCount": 7,
+          "nativeManualDependentBlockedCount": 6,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 31,
+          "captureArtifactBlockerCount": 31,
+          "blockedExitCriteriaIds": [
+            "native-target-signal",
+            "session-preflight-ready",
+            "capture-artifacts-complete",
+            "completed-candidate-present",
+            "candidate-ready-for-apply",
+            "candidate-applied",
+            "zero-blocker-completion-audit"
+          ]
+        },
+        {
+          "deliverableId": "usable-and-responsive-experience",
+          "status": "partial",
+          "blockedExitCriteriaCount": 7,
+          "nativeManualDependentBlockedCount": 6,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 31,
+          "captureArtifactBlockerCount": 31,
+          "blockedExitCriteriaIds": [
+            "native-target-signal",
+            "session-preflight-ready",
+            "capture-artifacts-complete",
+            "completed-candidate-present",
+            "candidate-ready-for-apply",
+            "candidate-applied",
+            "zero-blocker-completion-audit"
+          ]
+        },
+        {
+          "deliverableId": "modern-readable-ui",
+          "status": "partial",
+          "blockedExitCriteriaCount": 7,
+          "nativeManualDependentBlockedCount": 6,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 31,
+          "captureArtifactBlockerCount": 31,
+          "blockedExitCriteriaIds": [
+            "native-target-signal",
+            "session-preflight-ready",
+            "capture-artifacts-complete",
+            "completed-candidate-present",
+            "candidate-ready-for-apply",
+            "candidate-applied",
+            "zero-blocker-completion-audit"
+          ]
+        },
+        {
+          "deliverableId": "saved-broad-verification",
+          "status": "partial",
+          "blockedExitCriteriaCount": 7,
+          "nativeManualDependentBlockedCount": 6,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 31,
+          "captureArtifactBlockerCount": 31,
+          "blockedExitCriteriaIds": [
+            "native-target-signal",
+            "session-preflight-ready",
+            "capture-artifacts-complete",
+            "completed-candidate-present",
+            "candidate-ready-for-apply",
+            "candidate-applied",
+            "zero-blocker-completion-audit"
+          ]
+        }
+      ],
+      "blockedPromptItemList": [
+        {
+          "promptId": "prompt-01",
+          "promptItem": "基础功能正常",
+          "status": "partial",
+          "blockedExitCriteriaCount": 7,
+          "nativeManualDependentBlockedCount": 6,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 31,
+          "captureArtifactBlockerCount": 31,
+          "blockedExitCriteriaIds": [
+            "native-target-signal",
+            "session-preflight-ready",
+            "capture-artifacts-complete",
+            "completed-candidate-present",
+            "candidate-ready-for-apply",
+            "candidate-applied",
+            "zero-blocker-completion-audit"
+          ]
+        },
+        {
+          "promptId": "prompt-02",
+          "promptItem": "方便使用",
+          "status": "partial",
+          "blockedExitCriteriaCount": 7,
+          "nativeManualDependentBlockedCount": 6,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 31,
+          "captureArtifactBlockerCount": 31,
+          "blockedExitCriteriaIds": [
+            "native-target-signal",
+            "session-preflight-ready",
+            "capture-artifacts-complete",
+            "completed-candidate-present",
+            "candidate-ready-for-apply",
+            "candidate-applied",
+            "zero-blocker-completion-audit"
+          ]
+        },
+        {
+          "promptId": "prompt-03",
+          "promptItem": "使用过程无卡顿",
+          "status": "partial",
+          "blockedExitCriteriaCount": 7,
+          "nativeManualDependentBlockedCount": 6,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 31,
+          "captureArtifactBlockerCount": 31,
+          "blockedExitCriteriaIds": [
+            "native-target-signal",
+            "session-preflight-ready",
+            "capture-artifacts-complete",
+            "completed-candidate-present",
+            "candidate-ready-for-apply",
+            "candidate-applied",
+            "zero-blocker-completion-audit"
+          ]
+        },
+        {
+          "promptId": "prompt-04",
+          "promptItem": "UI符合现代审美",
+          "status": "partial",
+          "blockedExitCriteriaCount": 7,
+          "nativeManualDependentBlockedCount": 6,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 31,
+          "captureArtifactBlockerCount": 31,
+          "blockedExitCriteriaIds": [
+            "native-target-signal",
+            "session-preflight-ready",
+            "capture-artifacts-complete",
+            "completed-candidate-present",
+            "candidate-ready-for-apply",
+            "candidate-applied",
+            "zero-blocker-completion-audit"
+          ]
+        },
+        {
+          "promptId": "prompt-09",
+          "promptItem": "导入拼豆图纸",
+          "status": "partial",
+          "blockedExitCriteriaCount": 7,
+          "nativeManualDependentBlockedCount": 6,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 31,
+          "captureArtifactBlockerCount": 31,
+          "blockedExitCriteriaIds": [
+            "native-target-signal",
+            "session-preflight-ready",
+            "capture-artifacts-complete",
+            "completed-candidate-present",
+            "candidate-ready-for-apply",
+            "candidate-applied",
+            "zero-blocker-completion-audit"
+          ]
+        },
+        {
+          "promptId": "prompt-10",
+          "promptItem": "自动识别拼豆图纸中的拼豆数量",
+          "status": "partial",
+          "blockedExitCriteriaCount": 7,
+          "nativeManualDependentBlockedCount": 6,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 31,
+          "captureArtifactBlockerCount": 31,
+          "blockedExitCriteriaIds": [
+            "native-target-signal",
+            "session-preflight-ready",
+            "capture-artifacts-complete",
+            "completed-candidate-present",
+            "candidate-ready-for-apply",
+            "candidate-applied",
+            "zero-blocker-completion-audit"
+          ]
+        },
+        {
+          "promptId": "prompt-14",
+          "promptItem": "支持导入导出账号内容",
+          "status": "partial",
+          "blockedExitCriteriaCount": 7,
+          "nativeManualDependentBlockedCount": 6,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 31,
+          "captureArtifactBlockerCount": 31,
+          "blockedExitCriteriaIds": [
+            "native-target-signal",
+            "session-preflight-ready",
+            "capture-artifacts-complete",
+            "completed-candidate-present",
+            "candidate-ready-for-apply",
+            "candidate-applied",
+            "zero-blocker-completion-audit"
+          ]
+        },
+        {
+          "promptId": "prompt-15",
+          "promptItem": "在使用任何功能按钮时不能出现突然卡住且无提示的情况",
+          "status": "partial",
+          "blockedExitCriteriaCount": 7,
+          "nativeManualDependentBlockedCount": 6,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 31,
+          "captureArtifactBlockerCount": 31,
+          "blockedExitCriteriaIds": [
+            "native-target-signal",
+            "session-preflight-ready",
+            "capture-artifacts-complete",
+            "completed-candidate-present",
+            "candidate-ready-for-apply",
+            "candidate-applied",
+            "zero-blocker-completion-audit"
+          ]
+        },
+        {
+          "promptId": "prompt-16",
+          "promptItem": "较长时间的操作放在后台，完成时提示",
+          "status": "partial",
+          "blockedExitCriteriaCount": 7,
+          "nativeManualDependentBlockedCount": 6,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 31,
+          "captureArtifactBlockerCount": 31,
+          "blockedExitCriteriaIds": [
+            "native-target-signal",
+            "session-preflight-ready",
+            "capture-artifacts-complete",
+            "completed-candidate-present",
+            "candidate-ready-for-apply",
+            "candidate-applied",
+            "zero-blocker-completion-audit"
+          ]
+        },
+        {
+          "promptId": "prompt-17",
+          "promptItem": "参考流行app的ui配色、框架",
+          "status": "partial",
+          "blockedExitCriteriaCount": 7,
+          "nativeManualDependentBlockedCount": 6,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 31,
+          "captureArtifactBlockerCount": 31,
+          "blockedExitCriteriaIds": [
+            "native-target-signal",
+            "session-preflight-ready",
+            "capture-artifacts-complete",
+            "completed-candidate-present",
+            "candidate-ready-for-apply",
+            "candidate-applied",
+            "zero-blocker-completion-audit"
+          ]
+        },
+        {
+          "promptId": "prompt-19",
+          "promptItem": "多次测试，要求保证功能的正确性",
+          "status": "partial",
+          "blockedExitCriteriaCount": 7,
+          "nativeManualDependentBlockedCount": 6,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 31,
+          "captureArtifactBlockerCount": 31,
+          "blockedExitCriteriaIds": [
+            "native-target-signal",
+            "session-preflight-ready",
+            "capture-artifacts-complete",
+            "completed-candidate-present",
+            "candidate-ready-for-apply",
+            "candidate-applied",
+            "zero-blocker-completion-audit"
+          ]
+        },
+        {
+          "promptId": "prompt-20",
+          "promptItem": "测试所有功能",
+          "status": "partial",
+          "blockedExitCriteriaCount": 7,
+          "nativeManualDependentBlockedCount": 6,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 31,
+          "captureArtifactBlockerCount": 31,
+          "blockedExitCriteriaIds": [
+            "native-target-signal",
+            "session-preflight-ready",
+            "capture-artifacts-complete",
+            "completed-candidate-present",
+            "candidate-ready-for-apply",
+            "candidate-applied",
+            "zero-blocker-completion-audit"
+          ]
+        },
+        {
+          "promptId": "prompt-21",
+          "promptItem": "测试所有ui",
+          "status": "partial",
+          "blockedExitCriteriaCount": 7,
+          "nativeManualDependentBlockedCount": 6,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 31,
+          "captureArtifactBlockerCount": 31,
+          "blockedExitCriteriaIds": [
+            "native-target-signal",
+            "session-preflight-ready",
+            "capture-artifacts-complete",
+            "completed-candidate-present",
+            "candidate-ready-for-apply",
+            "candidate-applied",
+            "zero-blocker-completion-audit"
+          ]
+        },
+        {
+          "promptId": "prompt-24",
+          "promptItem": "测试用例要求尽可能覆盖",
+          "status": "partial",
+          "blockedExitCriteriaCount": 7,
+          "nativeManualDependentBlockedCount": 6,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 31,
+          "captureArtifactBlockerCount": 31,
+          "blockedExitCriteriaIds": [
+            "native-target-signal",
+            "session-preflight-ready",
+            "capture-artifacts-complete",
+            "completed-candidate-present",
+            "candidate-ready-for-apply",
+            "candidate-applied",
+            "zero-blocker-completion-audit"
+          ]
+        }
+      ],
       "exitCriteria": 7,
       "satisfiedExitCriteria": 0,
       "localActionableBlockedExitCriteria": 0,
@@ -34603,11 +34996,11 @@
         },
         {
           "file": "docs/test-cases/native-manual-blocker-action-matrix.json",
-          "sha256": "f99ea53e0fb530b2e0bf44ce1c95f8bbaadaed9df011117967aa774f82070d44"
+          "sha256": "2ef84a55c0c14daee53a17cfecf00bad7d27f1aaf7e93e6b25990ee1c808d603"
         },
         {
           "file": "docs/test-cases/native-manual-blocker-action-matrix.md",
-          "sha256": "f6c7e29c5746878bc560ac1b752300563bb5442b3a875b9d0ba39e4ead7b5e99"
+          "sha256": "493c8c359fb6c9f0a4c795a1b7379754a7452b1805eae1d9a303017973f26535"
         },
         {
           "file": "docs/test-cases/patterns/pixelbeads-cute-cat.json",
@@ -34781,7 +35174,7 @@
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "f26fcd6222f0b4ffde28107481678cc7579414296031ef7c84e65984ce9b88da"
+          "sha256": "4dfa2dea1150fb437f2e22ea399c8c56f27136fed6a5c7349a5a77e12a2099e2"
         },
         {
           "file": "scripts/verify-native-target-handoff-consistency.ts",
@@ -35033,7 +35426,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "2b8383bb7fdf4897f4052b5ff417c574303183fae826344ae0168715e3a496c6"
+          "sha256": "5c2d2891ee7ba65565dee4a74a2c5a4138f51be88a364b41b581df42160313d7"
         },
         {
           "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -35731,11 +36124,11 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "2b8383bb7fdf4897f4052b5ff417c574303183fae826344ae0168715e3a496c6"
+          "sha256": "5c2d2891ee7ba65565dee4a74a2c5a4138f51be88a364b41b581df42160313d7"
         },
         {
           "file": "docs/test-cases/native-manual-handoff.md",
-          "sha256": "5ac6970ff650ee3aadd445ab70c69448a63ffbbe43e283c6f25cf15f73ae05fc"
+          "sha256": "a055f9f2dd62004bc861b593d92d23936b1b9c2d019f7fa6c7ec6f68d2ffc154"
         },
         {
           "file": "docs/verification.md",
@@ -37228,7 +37621,7 @@
         ".jpg": 9,
         ".webp": 2
       },
-      "totalBytes": 34060655,
+      "totalBytes": 34198121,
       "allowedEmptyFileCount": 12,
       "allowedInvalidSignatureFiles": [
         "docs/test-cases/ui/web-invalid-backup.zip"
@@ -38350,7 +38743,7 @@
         "candidateSkeleton": "d9a7bd7dea73b53039ce4e5e6875679fa8a64486f3ae29871060aa7d77eefbb0",
         "draftReport": "f07704ae843cd5335a3f9c750870b64eb2a0f165778af4f032c369e9149d46c2",
         "evidenceGapsReport": "1bcc9d8301631132d30fcae4f19cbc0b74dace1af2bd3ad0e25947aa830fd3af",
-        "handoffReport": "2b8383bb7fdf4897f4052b5ff417c574303183fae826344ae0168715e3a496c6"
+        "handoffReport": "5c2d2891ee7ba65565dee4a74a2c5a4138f51be88a364b41b581df42160313d7"
       }
     },
     "nativeManualExecutionQueueNegativeLimitation": "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence, incomplete capture manifests fail queue generation, duplicated upstream capture commands are rejected before result entry, and malformed upstream capture labels are rejected before result entry. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",
