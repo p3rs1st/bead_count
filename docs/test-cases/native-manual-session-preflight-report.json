@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-15T00:57:56.517Z",
+  "generatedAt": "2026-08-15T01:15:02.251Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-preflight.ts",
-      "sha256": "d4e9aafdb23a89b65e66cf5dd72b5e5d4fcd53e328291bc95541ab826aa728fe"
+      "sha256": "ff0e442322a27cac56528cc8013a3b7ae04cb3631a66f340c546117297189b8f"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -23,7 +23,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "fe4f0f7b3249ad7e11954b9d2134a72cce4e51146e4e373b50b67474f2d5138f"
+      "sha256": "54fc4ce119ee64fe97e99fce84c7f163e71349518a3726df182c5f0860d492e8"
     },
     {
       "file": "docs/test-cases/native-manual-device-session.sh",
@@ -31,15 +31,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-session-script-report.json",
-      "sha256": "174acd3d6ca8af1c080433c217114e94b6e959fd505928a3e45a16655d730020"
+      "sha256": "6eb0385bfce1dc00bbbfbfbde0a28c52bdba96b4605dc5921040dd073a21d124"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "312bc9351701dfce27dda9fda5b051e42ceb8951a6a64d5f3dc2ad29b7d48a21"
+      "sha256": "1cbee293e6248b07e5d462ffe2eb702abd32c31932a9f742a32445fa796de04e"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "e50137497cbbebb3895ba8014be61696d4a6a1855a355bc96f111a5eae6ad41b"
+      "sha256": "830cb372addd2c82b4b9b7c68b564df50fa99db66c67cc607035471754b97e00"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
@@ -51,11 +51,11 @@
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "45f1f5ccd5ffc85ac32bd6fd621f75ee9cac3ff42fb8030c0b9b4d58c8cb9f46"
+      "sha256": "3caf25ff4ce6231d70ba90eabe1264c846313603991c12d54e5c6e2587cdafbd"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "961ed696f4a0b11eb5a19d12098544be2957cccad62d687925bd26c8b1635bd0"
+      "sha256": "a137e325025a5986ab4dece1ecd2cbfa52f4779c48ed4d8c83d0ab655fa2a33c"
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
@@ -541,6 +541,16 @@
     "editsLiveManualResults": false,
     "requiresRealNativeManualEvidence": true,
     "blockedUntil": "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
+  },
+  "completionBoundary": {
+    "isCompletionEvidence": false,
+    "resultEntryAidOnly": false,
+    "connectsToDevice": false,
+    "collectsNativeEvidence": false,
+    "createsOrAppliesCompletedCandidate": false,
+    "editsLiveManualResults": false,
+    "requiresRealNativeManualEvidence": true,
+    "blockedUntil": "native-target-signal"
   },
   "resultCandidateSafety": {
     "skeleton": {

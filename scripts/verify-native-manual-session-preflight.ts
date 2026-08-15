@@ -1289,6 +1289,16 @@ let report = {
   sessionCommands: nextActionsReport.recommendedSession,
   resultEntrySummary: sessionScriptReport.resultEntrySummary,
   resultEntryCompletionBoundary: sessionScriptReport.resultEntryCompletionBoundary,
+  completionBoundary: {
+    isCompletionEvidence: false,
+    resultEntryAidOnly: false,
+    connectsToDevice: false,
+    collectsNativeEvidence: false,
+    createsOrAppliesCompletedCandidate: false,
+    editsLiveManualResults: false,
+    requiresRealNativeManualEvidence: true,
+    blockedUntil: "native-target-signal",
+  },
   resultCandidateSafety: {
     skeleton: {
       path: path.relative(process.cwd(), CANDIDATE_SKELETON_PATH),

@@ -7808,6 +7808,7 @@ const nativeManualSessionPreflightReport = JSON.parse(
     defaultCandidateExists: boolean;
   };
   resultEntryCompletionBoundary: CompletionBoundary;
+  completionBoundary: CompletionBoundary;
   resultCandidateSafety: {
     skeleton: {
       path: string;
@@ -17252,6 +17253,20 @@ assert.equal(
   nativeManualSessionPreflightReport.resultEntryCompletionBoundary.isCompletionEvidence,
   false,
   "native manual session preflight must not treat result-entry checklist as completion evidence",
+);
+assert.deepEqual(
+  nativeManualSessionPreflightReport.completionBoundary,
+  {
+    isCompletionEvidence: false,
+    resultEntryAidOnly: false,
+    connectsToDevice: false,
+    collectsNativeEvidence: false,
+    createsOrAppliesCompletedCandidate: false,
+    editsLiveManualResults: false,
+    requiresRealNativeManualEvidence: true,
+    blockedUntil: "native-target-signal",
+  },
+  "native manual session preflight report must expose a structured non-completion boundary",
 );
 assert.deepEqual(
   nativeManualSessionPreflightReport.resultCandidateSafety,
