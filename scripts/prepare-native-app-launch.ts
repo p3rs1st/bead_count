@@ -89,6 +89,7 @@ type NativeAppLaunchPrepCompletionBoundary = {
   createsOrAppliesCompletedCandidate: boolean;
   editsLiveManualResults: boolean;
   requiresRealNativeManualEvidence: boolean;
+  requiresZeroBlockerCompletionAudit: boolean;
   blockedUntil: string;
 };
 
@@ -170,6 +171,7 @@ const nativeAppLaunchPrepCompletionBoundary: NativeAppLaunchPrepCompletionBounda
   createsOrAppliesCompletedCandidate: false,
   editsLiveManualResults: false,
   requiresRealNativeManualEvidence: true,
+  requiresZeroBlockerCompletionAudit: true,
   blockedUntil:
     "A real device or stable simulator has completed every native/manual case capture, canonical notes, result candidate readiness, result apply, and a zero-blocker completion audit.",
 };
@@ -643,6 +645,11 @@ assert.equal(report.completionBoundary.collectsNativeEvidence, false, "native ap
 assert.equal(report.completionBoundary.executesNativeManualCases, false, "native app launch prep must not claim native/manual case execution");
 assert.equal(report.completionBoundary.createsOrAppliesCompletedCandidate, false, "native app launch prep must not create or apply result candidates");
 assert.equal(report.completionBoundary.editsLiveManualResults, false, "native app launch prep must not edit live manual results");
+assert.equal(
+  report.completionBoundary.requiresZeroBlockerCompletionAudit,
+  true,
+  "native app launch prep must require the final zero-blocker completion audit",
+);
 assert.equal(
   report.apk.source === "native-direct-build-attempt-report" && report.apk.rebuildRequired === true,
   report.assessment.result === "apk_stale_for_native_app_launch",

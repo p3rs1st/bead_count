@@ -51,6 +51,7 @@ type CompletionBoundary = {
   createsOrAppliesCompletedCandidate: boolean;
   editsLiveManualResults: boolean;
   requiresRealNativeManualEvidence: boolean;
+  requiresZeroBlockerCompletionAudit: boolean;
   blockedUntil: string;
 };
 
@@ -64,6 +65,7 @@ type NativeAppLaunchPrepCompletionBoundary = {
   createsOrAppliesCompletedCandidate: boolean;
   editsLiveManualResults: boolean;
   requiresRealNativeManualEvidence: boolean;
+  requiresZeroBlockerCompletionAudit: boolean;
   blockedUntil: string;
 };
 
@@ -2139,6 +2141,11 @@ assert.equal(appLaunchPrepReport.completionBoundary.collectsNativeEvidence, fals
 assert.equal(appLaunchPrepReport.completionBoundary.executesNativeManualCases, false, "native app launch prep must not claim native/manual case execution");
 assert.equal(appLaunchPrepReport.completionBoundary.createsOrAppliesCompletedCandidate, false, "native app launch prep must not create or apply result candidates");
 assert.equal(appLaunchPrepReport.completionBoundary.editsLiveManualResults, false, "native app launch prep must not edit live manual results");
+assert.equal(
+  appLaunchPrepReport.completionBoundary.requiresZeroBlockerCompletionAudit,
+  true,
+  "native app launch prep must require final zero-blocker completion audit",
+);
 assert(
   /does not execute native picker/.test(appLaunchPrepReport.limitation) &&
     /must not be treated as completion evidence/.test(appLaunchPrepReport.limitation),
