@@ -547,6 +547,10 @@ const completionBoundary = {
   executesNativeTouchHandling: false,
   executesNativeKeyboardFocus: false,
   executesNativeScreenReader: false,
+  executesNativeManualCases: false,
+  collectsNativeEvidence: false,
+  createsOrAppliesCompletedCandidate: false,
+  editsLiveManualResults: false,
   measuresNativeFrameTiming: false,
   replacesRealDeviceResponsiveness: false,
   replacesNativeVisualReview: false,
@@ -568,6 +572,26 @@ assert.equal(
   completionBoundary.executesNativeTouchHandling,
   false,
   "TextInput consistency report must not execute native touch handling",
+);
+assert.equal(
+  completionBoundary.executesNativeManualCases,
+  false,
+  "TextInput consistency report must not execute native/manual cases",
+);
+assert.equal(
+  completionBoundary.collectsNativeEvidence,
+  false,
+  "TextInput consistency report must not collect native evidence",
+);
+assert.equal(
+  completionBoundary.createsOrAppliesCompletedCandidate,
+  false,
+  "TextInput consistency report must not create or apply completed candidates",
+);
+assert.equal(
+  completionBoundary.editsLiveManualResults,
+  false,
+  "TextInput consistency report must not edit live manual results",
 );
 assert.equal(
   completionBoundary.requiresRealNativeManualEvidence,

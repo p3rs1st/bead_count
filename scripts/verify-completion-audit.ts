@@ -628,6 +628,10 @@ type UiInteractionProxyCompletionBoundary = {
   executesNativeTouchHandling: boolean;
   executesNativeKeyboardFocus: boolean;
   executesNativeScreenReader: boolean;
+  executesNativeManualCases: boolean;
+  collectsNativeEvidence: boolean;
+  createsOrAppliesCompletedCandidate: boolean;
+  editsLiveManualResults: boolean;
   measuresNativeFrameTiming: boolean;
   replacesRealDeviceResponsiveness: boolean;
   replacesNativeVisualReview: boolean;
@@ -712,6 +716,10 @@ const expectedUiInteractionProxyCompletionBoundary: UiInteractionProxyCompletion
   executesNativeTouchHandling: false,
   executesNativeKeyboardFocus: false,
   executesNativeScreenReader: false,
+  executesNativeManualCases: false,
+  collectsNativeEvidence: false,
+  createsOrAppliesCompletedCandidate: false,
+  editsLiveManualResults: false,
   measuresNativeFrameTiming: false,
   replacesRealDeviceResponsiveness: false,
   replacesNativeVisualReview: false,
@@ -878,6 +886,14 @@ function assertUiInteractionProxyCompletionBoundary(reportName: string, boundary
   assert.equal(boundary.executesNativeTouchHandling, false, `${reportName} must not execute native touch handling`);
   assert.equal(boundary.executesNativeKeyboardFocus, false, `${reportName} must not execute native keyboard focus`);
   assert.equal(boundary.executesNativeScreenReader, false, `${reportName} must not execute native screen-reader flows`);
+  assert.equal(boundary.executesNativeManualCases, false, `${reportName} must not execute native/manual cases`);
+  assert.equal(boundary.collectsNativeEvidence, false, `${reportName} must not collect native evidence`);
+  assert.equal(
+    boundary.createsOrAppliesCompletedCandidate,
+    false,
+    `${reportName} must not create or apply completed candidates`,
+  );
+  assert.equal(boundary.editsLiveManualResults, false, `${reportName} must not edit live manual results`);
   assert.equal(boundary.measuresNativeFrameTiming, false, `${reportName} must not measure native frame timing`);
   assert.equal(boundary.replacesRealDeviceResponsiveness, false, `${reportName} must not replace real-device responsiveness evidence`);
   assert.equal(boundary.replacesNativeVisualReview, false, `${reportName} must not replace native visual review`);

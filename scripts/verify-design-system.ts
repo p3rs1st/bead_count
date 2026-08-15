@@ -471,6 +471,10 @@ const completionBoundary = {
   executesNativeTouchHandling: false,
   executesNativeKeyboardFocus: false,
   executesNativeScreenReader: false,
+  executesNativeManualCases: false,
+  collectsNativeEvidence: false,
+  createsOrAppliesCompletedCandidate: false,
+  editsLiveManualResults: false,
   measuresNativeFrameTiming: false,
   replacesRealDeviceResponsiveness: false,
   replacesNativeVisualReview: false,
@@ -483,6 +487,14 @@ const completionBoundary = {
 
 assert.equal(completionBoundary.isCompletionEvidence, false, "design system report must not be completion evidence");
 assert.equal(completionBoundary.sourceOrSavedWebOnly, true, "design system report must identify source or saved-Web scope");
+assert.equal(completionBoundary.executesNativeManualCases, false, "design system report must not execute native/manual cases");
+assert.equal(completionBoundary.collectsNativeEvidence, false, "design system report must not collect native evidence");
+assert.equal(
+  completionBoundary.createsOrAppliesCompletedCandidate,
+  false,
+  "design system report must not create or apply completed candidates",
+);
+assert.equal(completionBoundary.editsLiveManualResults, false, "design system report must not edit live manual results");
 assert.equal(completionBoundary.replacesNativeVisualReview, false, "design system report must not replace native visual review");
 assert.equal(completionBoundary.replacesHumanVisualJudgment, false, "design system report must not replace human visual judgment");
 assert.equal(completionBoundary.requiresRealNativeManualEvidence, true, "design system report must require native/manual evidence");

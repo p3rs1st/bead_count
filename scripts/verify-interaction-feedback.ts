@@ -2712,6 +2712,10 @@ const completionBoundary = {
   executesNativeTouchHandling: false,
   executesNativeKeyboardFocus: false,
   executesNativeScreenReader: false,
+  executesNativeManualCases: false,
+  collectsNativeEvidence: false,
+  createsOrAppliesCompletedCandidate: false,
+  editsLiveManualResults: false,
   measuresNativeFrameTiming: false,
   replacesRealDeviceResponsiveness: false,
   replacesNativeVisualReview: false,
@@ -2726,6 +2730,14 @@ assert.equal(completionBoundary.isCompletionEvidence, false, "interaction feedba
 assert.equal(completionBoundary.sourceOrSavedWebOnly, true, "interaction feedback report must identify source or saved-Web scope");
 assert.equal(completionBoundary.executesNativeRuntime, false, "interaction feedback report must not execute native runtime flows");
 assert.equal(completionBoundary.executesNativeTouchHandling, false, "interaction feedback report must not execute native touch handling");
+assert.equal(completionBoundary.executesNativeManualCases, false, "interaction feedback report must not execute native/manual cases");
+assert.equal(completionBoundary.collectsNativeEvidence, false, "interaction feedback report must not collect native evidence");
+assert.equal(
+  completionBoundary.createsOrAppliesCompletedCandidate,
+  false,
+  "interaction feedback report must not create or apply completed candidates",
+);
+assert.equal(completionBoundary.editsLiveManualResults, false, "interaction feedback report must not edit live manual results");
 assert.equal(
   completionBoundary.replacesRealDeviceResponsiveness,
   false,

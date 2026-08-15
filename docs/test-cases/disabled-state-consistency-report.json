@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-15T05:09:41.680Z",
+  "generatedAt": "2026-08-15T10:08:16.217Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-disabled-state-consistency.ts",
-      "sha256": "02292de95ac11c3aecfc4eec90c0a3d089cce3af99c286435db9d50b8bfddec2"
+      "sha256": "68ff438b74b5c5efbbd54ebc73c9688371205d2e7150fdff2a7ac4a16773869b"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -544,6 +544,10 @@
     "executesNativeTouchHandling": false,
     "executesNativeKeyboardFocus": false,
     "executesNativeScreenReader": false,
+    "executesNativeManualCases": false,
+    "collectsNativeEvidence": false,
+    "createsOrAppliesCompletedCandidate": false,
+    "editsLiveManualResults": false,
     "measuresNativeFrameTiming": false,
     "replacesRealDeviceResponsiveness": false,
     "replacesNativeVisualReview": false,

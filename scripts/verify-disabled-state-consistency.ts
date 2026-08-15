@@ -296,6 +296,10 @@ const completionBoundary = {
   executesNativeTouchHandling: false,
   executesNativeKeyboardFocus: false,
   executesNativeScreenReader: false,
+  executesNativeManualCases: false,
+  collectsNativeEvidence: false,
+  createsOrAppliesCompletedCandidate: false,
+  editsLiveManualResults: false,
   measuresNativeFrameTiming: false,
   replacesRealDeviceResponsiveness: false,
   replacesNativeVisualReview: false,
@@ -309,6 +313,14 @@ const completionBoundary = {
 assert.equal(completionBoundary.isCompletionEvidence, false, "disabled-state report must not be completion evidence");
 assert.equal(completionBoundary.sourceOrSavedWebOnly, true, "disabled-state report must identify source or saved-Web scope");
 assert.equal(completionBoundary.executesNativeTouchHandling, false, "disabled-state report must not execute native touch handling");
+assert.equal(completionBoundary.executesNativeManualCases, false, "disabled-state report must not execute native/manual cases");
+assert.equal(completionBoundary.collectsNativeEvidence, false, "disabled-state report must not collect native evidence");
+assert.equal(
+  completionBoundary.createsOrAppliesCompletedCandidate,
+  false,
+  "disabled-state report must not create or apply completed candidates",
+);
+assert.equal(completionBoundary.editsLiveManualResults, false, "disabled-state report must not edit live manual results");
 assert.equal(
   completionBoundary.replacesRealDeviceResponsiveness,
   false,
