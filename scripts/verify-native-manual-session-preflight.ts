@@ -239,23 +239,39 @@ type SessionScriptReport = {
   };
   rerunGateExecutionBlockCheck: {
     name: string;
+    phase?: string;
     skipped: boolean;
     exitCode: number | null;
     signal: NodeJS.Signals | null;
     stdoutTail: string[];
     stderrTail: string[];
     stderrIncludesClosedGateReason: boolean;
+    stoppedBeforePhaseWork?: boolean;
     stoppedBeforePrepareMessage: boolean;
     acceptableNewSignalsPrinted: boolean;
   };
-  capturePreflightRerunGateBlockCheck: {
+  rerunGateExecutionBlockChecks?: Array<{
     name: string;
+    phase: "prepare" | "capture-preflight" | "capture-interactive" | "capture-continuous";
     skipped: boolean;
     exitCode: number | null;
     signal: NodeJS.Signals | null;
     stdoutTail: string[];
     stderrTail: string[];
     stderrIncludesClosedGateReason: boolean;
+    stoppedBeforePhaseWork: boolean;
+    acceptableNewSignalsPrinted: boolean;
+  }>;
+  capturePreflightRerunGateBlockCheck: {
+    name: string;
+    phase?: string;
+    skipped: boolean;
+    exitCode: number | null;
+    signal: NodeJS.Signals | null;
+    stdoutTail: string[];
+    stderrTail: string[];
+    stderrIncludesClosedGateReason: boolean;
+    stoppedBeforePhaseWork?: boolean;
     stoppedBeforeCaptureHelper: boolean;
     acceptableNewSignalsPrinted: boolean;
   };
@@ -1044,6 +1060,35 @@ assert.equal(
   "session preflight requires rerun gate execution block check to follow native rerun gate status",
 );
 if (!sessionScriptReport.deviceReadinessSummary.rerunGate.shouldRepeatBlockedNativeAttempts) {
+  assert.deepEqual(
+    sessionScriptReport.rerunGateExecutionBlockChecks?.map((check) => check.name),
+    [
+      "prepare-rerun-gate-closed",
+      "capture-preflight-rerun-gate-closed",
+      "capture-interactive-rerun-gate-closed",
+      "capture-continuous-rerun-gate-closed",
+    ],
+    "session preflight requires every adb-backed session phase to check the closed native rerun gate",
+  );
+  for (const check of sessionScriptReport.rerunGateExecutionBlockChecks ?? []) {
+    assert.equal(check.skipped, false, `session preflight requires ${check.phase} closed-gate check to run`);
+    assert.equal(check.exitCode, 1, `session preflight requires ${check.phase} to fail while native rerun gate is closed`);
+    assert.equal(
+      check.stderrIncludesClosedGateReason,
+      true,
+      `session preflight requires ${check.phase} to print the closed native rerun gate reason`,
+    );
+    assert.equal(
+      check.stoppedBeforePhaseWork,
+      true,
+      `session preflight requires ${check.phase} to stop before adb-backed phase work`,
+    );
+    assert.equal(
+      check.acceptableNewSignalsPrinted,
+      true,
+      `session preflight requires ${check.phase} block to print acceptable target signals`,
+    );
+  }
   assert.equal(
     sessionScriptReport.rerunGateExecutionBlockCheck.name,
     "prepare-rerun-gate-closed",
@@ -1093,6 +1138,11 @@ if (!sessionScriptReport.deviceReadinessSummary.rerunGate.shouldRepeatBlockedNat
     sessionScriptReport.capturePreflightRerunGateBlockCheck.acceptableNewSignalsPrinted,
     true,
     "session preflight requires capture-preflight execution to print acceptable target signals",
+  );
+} else {
+  assert(
+    (sessionScriptReport.rerunGateExecutionBlockChecks ?? []).every((check) => check.skipped === true),
+    "session preflight requires closed-gate phase checks to skip when a native target signal is available",
   );
 }
 assert.equal(captureCommandsReport.script.defaultMode, "dry-run");
@@ -1377,6 +1427,7 @@ let report = {
       finalizationCommandCount: sessionScriptReport.commandSummary.finalizationCommandCount,
       rerunGate: sessionScriptReport.deviceReadinessSummary.rerunGate,
       rerunGateExecutionBlockCheck: sessionScriptReport.rerunGateExecutionBlockCheck,
+      rerunGateExecutionBlockChecks: sessionScriptReport.rerunGateExecutionBlockChecks ?? [],
       resultEntrySummary: sessionScriptReport.resultEntrySummary,
       parserNegativeChecks: sessionScriptReport.parserNegativeChecks.map((check) => ({
         name: check.name,

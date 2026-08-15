@@ -19091,6 +19091,7 @@ assert.deepEqual(
     finalizationCommandCount: nativeManualSessionScriptReport.commandSummary.finalizationCommandCount,
     rerunGate: nativeManualSessionScriptReport.deviceReadinessSummary.rerunGate,
     rerunGateExecutionBlockCheck: nativeManualSessionScriptReport.rerunGateExecutionBlockCheck,
+    rerunGateExecutionBlockChecks: nativeManualSessionScriptReport.rerunGateExecutionBlockChecks ?? [],
     resultEntrySummary: nativeManualSessionScriptReport.resultEntrySummary,
     parserNegativeChecks: nativeManualSessionScriptReport.parserNegativeChecks.map((check) => ({
       name: check.name,
