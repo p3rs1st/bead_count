@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-15T14:11:54.680Z",
+  "generatedAt": "2026-08-15T14:19:27.853Z",
   "sourceSnapshots": [
     {
       "file": "App.tsx",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "e35f781c959fa2966de1426d7804135010e292d6f5bd95533ddd42e906a74e0c"
+      "sha256": "3e25ee2928fa1d7b4ea315e662342a9bff4dbb8769df8007aa883cb25188d832"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -315,7 +315,7 @@
     },
     {
       "file": "docs/test-cases/test-evidence-integrity-report.json",
-      "sha256": "ff133714660aa3a7610d8888ba2d01308ef9c0d8c0f5d6ab26982bfcff18c131"
+      "sha256": "b0197e5c84eb8a753438be0cc0cea70586a44a03fe4a61b763db2379c9c2b42b"
     },
     {
       "file": "docs/test-cases/disabled-state-consistency-report.json",
@@ -367,7 +367,7 @@
     },
     {
       "file": "docs/test-cases/native-target-handoff-consistency-report.json",
-      "sha256": "bdff499f29f0c5ce8f2a63a565babd381698bd45911cfdfc9042b45ba778233f"
+      "sha256": "7d2d16e0ea8c1f58a763e5a659a8ed723129ca0bb5b543185345f50b02cc7b2e"
     },
     {
       "file": "docs/test-cases/native-target-signal-wait-report.json",
@@ -427,11 +427,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-handoff.md",
-      "sha256": "4b8ea1a5fa5c63f9da069c8526e662bf2c61818f2de1da653c5b5e746b401077"
+      "sha256": "ec58bfa26be98a8a495805cfd8f6ea94e2263c324f58567a216cf8e4ced328b8"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "eb90da7dc19045d2b8020eebad394ce7a14ba7cdef15149686ee5ad3727c0d38"
+      "sha256": "f218de0e53498046fa35fa62f60ed686d4e1fbfe055056feac623fc9af13ee72"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
@@ -451,7 +451,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-negative-report.json",
-      "sha256": "5f65a4f134a8b29b40ae015f3e0a7b8ca3d0281ce38eba58d7cb5b39e3291127"
+      "sha256": "7424f878cf1a3a23b5e3da27ea832e17b452bfa0953ca6ff6848dde3c4638425"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
@@ -9549,6 +9549,44 @@
       "canRepeatBlockedNativeAttempts": false
     },
     "limitation": "Local, Web, static, and saved-evidence checks are strong supporting evidence, but they do not execute native picker, share-sheet, gesture, runtime responsiveness, or human visual-review workflows."
+  },
+  "localActionableGapSummary": {
+    "status": "no_local_actionable_completion_gaps",
+    "completionAchieved": false,
+    "nextRequiredGate": "native-target-signal",
+    "nextRequiredGateIsNativeTargetSignal": true,
+    "localActionableBlockedExitCriteriaCount": 0,
+    "nativeTargetOrManualBlockedExitCriteriaCount": 7,
+    "blockedExitCriteriaCount": 7,
+    "localActionableBlockedExitCriteriaIds": [],
+    "nativeTargetOrManualBlockedExitCriteriaIds": [
+      "native-target-signal",
+      "session-preflight-ready",
+      "capture-artifacts-complete",
+      "completed-candidate-present",
+      "candidate-ready-for-apply",
+      "candidate-applied",
+      "zero-blocker-completion-audit"
+    ],
+    "deliverables": {
+      "incompleteCount": 4,
+      "localActionableGapCount": 0,
+      "allIncompleteBlockedByNativeTargetOrManualEvidence": true,
+      "localActionableGapDeliverableIds": []
+    },
+    "promptChecklist": {
+      "incompleteCount": 14,
+      "localActionableGapCount": 0,
+      "allIncompleteBlockedByNativeTargetOrManualEvidence": true,
+      "localActionableGapPromptIds": []
+    },
+    "guardrails": {
+      "localAuditMissingArtifacts": 0,
+      "sourceSnapshotMismatches": 0,
+      "canRepeatBlockedNativeAttempts": false,
+      "currentWaitCommand": "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait"
+    },
+    "conclusion": "No completion gap is currently actionable by local code or report refresh alone; remaining incomplete deliverables and prompt items are blocked behind a native target signal and native/manual evidence."
   },
   "finalCompletionDecisionAudit": {
     "status": "not_achieved",
@@ -20261,6 +20299,44 @@
           ]
         }
       ]
+    },
+    "localActionableGapSummary": {
+      "status": "no_local_actionable_completion_gaps",
+      "completionAchieved": false,
+      "nextRequiredGate": "native-target-signal",
+      "nextRequiredGateIsNativeTargetSignal": true,
+      "localActionableBlockedExitCriteriaCount": 0,
+      "nativeTargetOrManualBlockedExitCriteriaCount": 7,
+      "blockedExitCriteriaCount": 7,
+      "localActionableBlockedExitCriteriaIds": [],
+      "nativeTargetOrManualBlockedExitCriteriaIds": [
+        "native-target-signal",
+        "session-preflight-ready",
+        "capture-artifacts-complete",
+        "completed-candidate-present",
+        "candidate-ready-for-apply",
+        "candidate-applied",
+        "zero-blocker-completion-audit"
+      ],
+      "deliverables": {
+        "incompleteCount": 4,
+        "localActionableGapCount": 0,
+        "allIncompleteBlockedByNativeTargetOrManualEvidence": true,
+        "localActionableGapDeliverableIds": []
+      },
+      "promptChecklist": {
+        "incompleteCount": 14,
+        "localActionableGapCount": 0,
+        "allIncompleteBlockedByNativeTargetOrManualEvidence": true,
+        "localActionableGapPromptIds": []
+      },
+      "guardrails": {
+        "localAuditMissingArtifacts": 0,
+        "sourceSnapshotMismatches": 0,
+        "canRepeatBlockedNativeAttempts": false,
+        "currentWaitCommand": "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait"
+      },
+      "conclusion": "No completion gap is currently actionable by local code or report refresh alone; remaining incomplete deliverables and prompt items are blocked behind a native target signal and native/manual evidence."
     }
   },
   "deliverableExitCriteriaCoverageSummary": {
@@ -34221,11 +34297,11 @@
         },
         {
           "file": "docs/test-cases/native-manual-blocker-action-matrix.json",
-          "sha256": "1e98a44b8886b002b1d416b4e2398a124dd15b0a9344a15f14093cfdfb67e211"
+          "sha256": "2317fe83b83494024fa6d15a4234828078eda2a00a1f686fee20cd260b845fde"
         },
         {
           "file": "docs/test-cases/native-manual-blocker-action-matrix.md",
-          "sha256": "0beab8b8fef5cf6f3c6fca3a11c40dbb86476f3f1bcafb19f0075a04e79f65de"
+          "sha256": "2aac175f3d3bb97a83f6b88d4f535df17be26d7a8f870e66be2de0e33dca9f7c"
         },
         {
           "file": "docs/test-cases/patterns/pixelbeads-cute-cat.json",
@@ -34399,7 +34475,7 @@
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "e35f781c959fa2966de1426d7804135010e292d6f5bd95533ddd42e906a74e0c"
+          "sha256": "3e25ee2928fa1d7b4ea315e662342a9bff4dbb8769df8007aa883cb25188d832"
         },
         {
           "file": "scripts/verify-native-target-handoff-consistency.ts",
@@ -34651,7 +34727,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "eb90da7dc19045d2b8020eebad394ce7a14ba7cdef15149686ee5ad3727c0d38"
+          "sha256": "f218de0e53498046fa35fa62f60ed686d4e1fbfe055056feac623fc9af13ee72"
         },
         {
           "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -35349,11 +35425,11 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "eb90da7dc19045d2b8020eebad394ce7a14ba7cdef15149686ee5ad3727c0d38"
+          "sha256": "f218de0e53498046fa35fa62f60ed686d4e1fbfe055056feac623fc9af13ee72"
         },
         {
           "file": "docs/test-cases/native-manual-handoff.md",
-          "sha256": "4b8ea1a5fa5c63f9da069c8526e662bf2c61818f2de1da653c5b5e746b401077"
+          "sha256": "ec58bfa26be98a8a495805cfd8f6ea94e2263c324f58567a216cf8e4ced328b8"
         },
         {
           "file": "docs/verification.md",
@@ -37968,7 +38044,7 @@
         "candidateSkeleton": "d9a7bd7dea73b53039ce4e5e6875679fa8a64486f3ae29871060aa7d77eefbb0",
         "draftReport": "f07704ae843cd5335a3f9c750870b64eb2a0f165778af4f032c369e9149d46c2",
         "evidenceGapsReport": "183832d64ddd727bfffa4925188b03d197a89864eef769f22844c37fbc85d197",
-        "handoffReport": "eb90da7dc19045d2b8020eebad394ce7a14ba7cdef15149686ee5ad3727c0d38"
+        "handoffReport": "f218de0e53498046fa35fa62f60ed686d4e1fbfe055056feac623fc9af13ee72"
       }
     },
     "nativeManualExecutionQueueNegativeLimitation": "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence, incomplete capture manifests fail queue generation, duplicated upstream capture commands are rejected before result entry, and malformed upstream capture labels are rejected before result entry. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",

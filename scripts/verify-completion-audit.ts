@@ -31344,6 +31344,103 @@ const promptExitCriteriaCoverageSummary = {
     : 0,
   rows: promptExitCriteriaCoverageRows,
 };
+const nativeTargetSignalExitCriterionIds = new Set(["native-target-signal"]);
+const isNativeTargetOrManualBlockedExitCriterion = (criterion: DeliverableExitCriterionCoverage) =>
+  criterion.dependsOnNativeManualEvidence || nativeTargetSignalExitCriterionIds.has(criterion.id);
+const localActionableBlockedExitCriteria = exitCriteriaUnblockPlans.filter(
+  (plan) =>
+    plan.status === "blocked" &&
+    !plan.dependsOnNativeManualEvidence &&
+    !nativeTargetSignalExitCriterionIds.has(plan.id),
+);
+const nativeTargetOrManualBlockedExitCriteria = exitCriteriaUnblockPlans.filter(
+  (plan) =>
+    plan.status === "blocked" &&
+    (plan.dependsOnNativeManualEvidence || nativeTargetSignalExitCriterionIds.has(plan.id)),
+);
+const incompleteDeliverableExitCriteriaRows = deliverableExitCriteriaCoverageRows.filter(
+  (row) => row.status !== "covered",
+);
+const incompletePromptExitCriteriaRows = promptExitCriteriaCoverageRows.filter((row) => row.status !== "covered");
+const deliverableRowsWithLocalActionableGaps = incompleteDeliverableExitCriteriaRows.filter((row) =>
+  row.criteria.some((criterion) => !isNativeTargetOrManualBlockedExitCriterion(criterion)),
+);
+const promptRowsWithLocalActionableGaps = incompletePromptExitCriteriaRows.filter((row) =>
+  row.criteria.some((criterion) => !isNativeTargetOrManualBlockedExitCriterion(criterion)),
+);
+const localActionableGapSummary = {
+  status:
+    localActionableBlockedExitCriteria.length === 0
+      ? "no_local_actionable_completion_gaps"
+      : "local_actionable_completion_gaps",
+  completionAchieved: blockerCount === 0,
+  nextRequiredGate: completionExitCriteriaSummary.blockedIds[0] ?? "none",
+  nextRequiredGateIsNativeTargetSignal: completionExitCriteriaSummary.blockedIds[0] === "native-target-signal",
+  localActionableBlockedExitCriteriaCount: localActionableBlockedExitCriteria.length,
+  nativeTargetOrManualBlockedExitCriteriaCount: nativeTargetOrManualBlockedExitCriteria.length,
+  blockedExitCriteriaCount: completionExitCriteriaSummary.blockedCount,
+  localActionableBlockedExitCriteriaIds: localActionableBlockedExitCriteria.map((plan) => plan.id),
+  nativeTargetOrManualBlockedExitCriteriaIds: nativeTargetOrManualBlockedExitCriteria.map((plan) => plan.id),
+  deliverables: {
+    incompleteCount: incompleteDeliverableExitCriteriaRows.length,
+    localActionableGapCount: deliverableRowsWithLocalActionableGaps.length,
+    allIncompleteBlockedByNativeTargetOrManualEvidence: incompleteDeliverableExitCriteriaRows.every(
+      (row) => row.criteria.length > 0 && row.criteria.every(isNativeTargetOrManualBlockedExitCriterion),
+    ),
+    localActionableGapDeliverableIds: deliverableRowsWithLocalActionableGaps.map((row) => row.deliverableId),
+  },
+  promptChecklist: {
+    incompleteCount: incompletePromptExitCriteriaRows.length,
+    localActionableGapCount: promptRowsWithLocalActionableGaps.length,
+    allIncompleteBlockedByNativeTargetOrManualEvidence: incompletePromptExitCriteriaRows.every(
+      (row) => row.criteria.length > 0 && row.criteria.every(isNativeTargetOrManualBlockedExitCriterion),
+    ),
+    localActionableGapPromptIds: promptRowsWithLocalActionableGaps.map((row) => row.promptId),
+  },
+  guardrails: {
+    localAuditMissingArtifacts: localAuditMissingArtifactCount,
+    sourceSnapshotMismatches: sourceSnapshotAuditMismatches.length,
+    canRepeatBlockedNativeAttempts: nativeManualTargetSignalIntakeAudit.canRepeatBlockedNativeAttempts,
+    currentWaitCommand: nativeManualTargetSignalIntakeAudit.unblockSequence[0].command,
+  },
+  conclusion:
+    "No completion gap is currently actionable by local code or report refresh alone; remaining incomplete deliverables and prompt items are blocked behind a native target signal and native/manual evidence.",
+};
+assert.equal(
+  localActionableGapSummary.nextRequiredGate,
+  "native-target-signal",
+  "local actionable gap summary must expose the native target signal as the current first gate",
+);
+assert.equal(
+  localActionableGapSummary.localActionableBlockedExitCriteriaCount,
+  0,
+  "local actionable gap summary must expose zero local-actionable blocked completion criteria",
+);
+assert.equal(
+  localActionableGapSummary.blockedExitCriteriaCount,
+  localActionableGapSummary.nativeTargetOrManualBlockedExitCriteriaCount,
+  "local actionable gap summary must classify all blocked completion criteria as native-target or native/manual gated",
+);
+assert.equal(
+  localActionableGapSummary.deliverables.allIncompleteBlockedByNativeTargetOrManualEvidence,
+  true,
+  "local actionable gap summary must classify all incomplete deliverables as native-target or native/manual gated",
+);
+assert.equal(
+  localActionableGapSummary.promptChecklist.allIncompleteBlockedByNativeTargetOrManualEvidence,
+  true,
+  "local actionable gap summary must classify all incomplete prompt items as native-target or native/manual gated",
+);
+assert.equal(
+  localActionableGapSummary.deliverables.localActionableGapCount,
+  0,
+  "local actionable gap summary must expose zero deliverables with local-actionable gaps",
+);
+assert.equal(
+  localActionableGapSummary.promptChecklist.localActionableGapCount,
+  0,
+  "local actionable gap summary must expose zero prompt items with local-actionable gaps",
+);
 const completionEvidenceBoundaryAudit = {
   ...completionEvidenceBoundaryAuditBase,
   completionExitCriteriaSummary,
@@ -31352,6 +31449,7 @@ const completionEvidenceBoundaryAudit = {
   nativeManualFinalizationSequenceAudit,
   deliverableExitCriteriaCoverageSummary,
   promptExitCriteriaCoverageSummary,
+  localActionableGapSummary,
 };
 assert.equal(
   completionExitCriteriaSummary.allSatisfied,
@@ -34698,6 +34796,7 @@ let report = {
   nativeManualFinalizationSequenceAudit,
   evidenceIntegrityGuardrailAudit,
   localEvidenceCoverageAudit,
+  localActionableGapSummary,
   finalCompletionDecisionAudit,
   proxySignalCoverageAudit,
   localAuditPassed: localAuditReport.passed,
@@ -35437,6 +35536,10 @@ const completionAuditMarkdown = [
   `- Next required gate: ${report.nextRequiredGate.id}`,
   `- Next required command: \`${report.nextRequiredGate.command}\``,
   `- Next required evidence: \`${report.nextRequiredGate.evidence}\``,
+  `- Local-actionable completion gaps: ${localActionableGapSummary.localActionableBlockedExitCriteriaCount}`,
+  `- Native-target/manual blocked exit criteria: ${localActionableGapSummary.nativeTargetOrManualBlockedExitCriteriaCount}/${localActionableGapSummary.blockedExitCriteriaCount}`,
+  `- Incomplete deliverables blocked by native-target/manual evidence: ${localActionableGapSummary.deliverables.allIncompleteBlockedByNativeTargetOrManualEvidence}`,
+  `- Incomplete prompt items blocked by native-target/manual evidence: ${localActionableGapSummary.promptChecklist.allIncompleteBlockedByNativeTargetOrManualEvidence}`,
   `- Native target signal status: ${currentNativeTargetSignalStatus.status}`,
   `- Native target wait status: ${currentNativeTargetSignalStatus.waitReportStatus}`,
   `- Native target signals: onlineAdb=${currentNativeTargetSignalStatus.onlineAdbDeviceCount}; devKvm=${currentNativeTargetSignalStatus.devKvmExists}; accel=${currentNativeTargetSignalStatus.hardwareAcceleratedEmulatorAvailable}; localSignal=${currentNativeTargetSignalStatus.localTargetSignalAvailable}`,
@@ -35463,6 +35566,33 @@ const completionAuditMarkdown = [
     (surface) =>
       `  - ${surface.id}: complete=${surface.complete}; sequenceOrdered=${surface.sequenceOrdered}; artifact=\`${surface.artifact}\`; missing=${surface.missingCommands.length}`,
   ),
+  "",
+  "## Local-Actionable Gap Summary",
+  "",
+  `- Status: ${localActionableGapSummary.status}`,
+  `- Completion achieved: ${localActionableGapSummary.completionAchieved}`,
+  `- Next required gate: ${localActionableGapSummary.nextRequiredGate}`,
+  `- Next required gate is native target signal: ${localActionableGapSummary.nextRequiredGateIsNativeTargetSignal}`,
+  `- Local-actionable blocked exit criteria: ${localActionableGapSummary.localActionableBlockedExitCriteriaCount}`,
+  `- Native-target/manual blocked exit criteria: ${localActionableGapSummary.nativeTargetOrManualBlockedExitCriteriaCount}/${localActionableGapSummary.blockedExitCriteriaCount}`,
+  "- Local-actionable exit criterion ids:",
+  formatMarkdownList(localActionableGapSummary.localActionableBlockedExitCriteriaIds),
+  "- Native-target/manual exit criterion ids:",
+  formatMarkdownList(localActionableGapSummary.nativeTargetOrManualBlockedExitCriteriaIds),
+  "- Deliverables:",
+  `  - Incomplete: ${localActionableGapSummary.deliverables.incompleteCount}`,
+  `  - Local-actionable gaps: ${localActionableGapSummary.deliverables.localActionableGapCount}`,
+  `  - All incomplete blocked by native-target/manual evidence: ${localActionableGapSummary.deliverables.allIncompleteBlockedByNativeTargetOrManualEvidence}`,
+  "- Prompt checklist:",
+  `  - Incomplete: ${localActionableGapSummary.promptChecklist.incompleteCount}`,
+  `  - Local-actionable gaps: ${localActionableGapSummary.promptChecklist.localActionableGapCount}`,
+  `  - All incomplete blocked by native-target/manual evidence: ${localActionableGapSummary.promptChecklist.allIncompleteBlockedByNativeTargetOrManualEvidence}`,
+  "- Guardrails:",
+  `  - Local audit missing artifacts: ${localActionableGapSummary.guardrails.localAuditMissingArtifacts}`,
+  `  - Source snapshot mismatches: ${localActionableGapSummary.guardrails.sourceSnapshotMismatches}`,
+  `  - Can repeat blocked native attempts: ${localActionableGapSummary.guardrails.canRepeatBlockedNativeAttempts}`,
+  `  - Current wait command: \`${localActionableGapSummary.guardrails.currentWaitCommand}\``,
+  `- Conclusion: ${localActionableGapSummary.conclusion}`,
   "",
   "## Final Completion Decision Audit",
   "",
@@ -36317,6 +36447,7 @@ assert(
   completionAuditMarkdown.includes("# Completion Audit Summary") &&
     completionAuditMarkdown.includes("## Prompt-To-Artifact Checklist") &&
     completionAuditMarkdown.includes("## Final Completion Decision Audit") &&
+    completionAuditMarkdown.includes("## Local-Actionable Gap Summary") &&
     completionAuditMarkdown.includes("## Local Evidence Coverage") &&
     completionAuditMarkdown.includes("## Verified Artifact Paths") &&
     completionAuditMarkdown.includes("## Remaining Blocker Overview") &&
@@ -36338,6 +36469,26 @@ assert(
     completionAuditMarkdown.includes("## Completion Guardrails") &&
     completionAuditMarkdown.includes("## Completion Boundary"),
   "completion audit markdown summary must expose status, prompt checklist, and boundary sections",
+);
+assert(
+  completionAuditMarkdown.includes(
+    `- Local-actionable completion gaps: ${localActionableGapSummary.localActionableBlockedExitCriteriaCount}`,
+  ) &&
+    completionAuditMarkdown.includes(`- Status: ${localActionableGapSummary.status}`) &&
+    completionAuditMarkdown.includes(
+      `- Native-target/manual blocked exit criteria: ${localActionableGapSummary.nativeTargetOrManualBlockedExitCriteriaCount}/${localActionableGapSummary.blockedExitCriteriaCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - All incomplete blocked by native-target/manual evidence: ${localActionableGapSummary.deliverables.allIncompleteBlockedByNativeTargetOrManualEvidence}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - All incomplete blocked by native-target/manual evidence: ${localActionableGapSummary.promptChecklist.allIncompleteBlockedByNativeTargetOrManualEvidence}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Current wait command: \`${localActionableGapSummary.guardrails.currentWaitCommand}\``,
+    ) &&
+    completionAuditMarkdown.includes(`- Conclusion: ${localActionableGapSummary.conclusion}`),
+  "completion audit markdown summary must expose local-actionable versus native/manual blocked gap classification",
 );
 assert(
   completionAuditMarkdown.includes(`- Current wait command: \`${nativeManualTargetSignalIntakeAudit.unblockSequence[0].command}\``) &&
