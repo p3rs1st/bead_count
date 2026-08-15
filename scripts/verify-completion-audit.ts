@@ -8341,23 +8341,39 @@ const nativeManualSessionScriptReport = JSON.parse(
   };
   rerunGateExecutionBlockCheck: {
     name: string;
+    phase?: string;
     skipped: boolean;
     exitCode: number | null;
     signal: NodeJS.Signals | null;
     stdoutTail: string[];
     stderrTail: string[];
     stderrIncludesClosedGateReason: boolean;
+    stoppedBeforePhaseWork?: boolean;
     stoppedBeforePrepareMessage: boolean;
     acceptableNewSignalsPrinted: boolean;
   };
-  capturePreflightRerunGateBlockCheck: {
+  rerunGateExecutionBlockChecks?: Array<{
     name: string;
+    phase: "prepare" | "capture-preflight" | "capture-interactive" | "capture-continuous";
     skipped: boolean;
     exitCode: number | null;
     signal: NodeJS.Signals | null;
     stdoutTail: string[];
     stderrTail: string[];
     stderrIncludesClosedGateReason: boolean;
+    stoppedBeforePhaseWork: boolean;
+    acceptableNewSignalsPrinted: boolean;
+  }>;
+  capturePreflightRerunGateBlockCheck: {
+    name: string;
+    phase?: string;
+    skipped: boolean;
+    exitCode: number | null;
+    signal: NodeJS.Signals | null;
+    stdoutTail: string[];
+    stderrTail: string[];
+    stderrIncludesClosedGateReason: boolean;
+    stoppedBeforePhaseWork?: boolean;
     stoppedBeforeCaptureHelper: boolean;
     acceptableNewSignalsPrinted: boolean;
   };
@@ -18408,6 +18424,35 @@ assert.equal(
   "native manual session script rerun gate execution block check must follow native rerun gate status",
 );
 if (!nativeManualSessionScriptReport.deviceReadinessSummary.rerunGate.shouldRepeatBlockedNativeAttempts) {
+  assert.deepEqual(
+    nativeManualSessionScriptReport.rerunGateExecutionBlockChecks?.map((check) => check.name),
+    [
+      "prepare-rerun-gate-closed",
+      "capture-preflight-rerun-gate-closed",
+      "capture-interactive-rerun-gate-closed",
+      "capture-continuous-rerun-gate-closed",
+    ],
+    "native manual session script report must cover every adb-backed closed-gate phase",
+  );
+  for (const check of nativeManualSessionScriptReport.rerunGateExecutionBlockChecks ?? []) {
+    assert.equal(check.skipped, false, `native manual session script ${check.phase} closed-gate check must not be skipped`);
+    assert.equal(check.exitCode, 1, `native manual session script ${check.phase} must fail while rerun gate is closed`);
+    assert.equal(
+      check.stderrIncludesClosedGateReason,
+      true,
+      `native manual session script ${check.phase} must print the native rerun gate reason`,
+    );
+    assert.equal(
+      check.stoppedBeforePhaseWork,
+      true,
+      `native manual session script ${check.phase} must stop before adb-backed phase work`,
+    );
+    assert.equal(
+      check.acceptableNewSignalsPrinted,
+      true,
+      `native manual session script ${check.phase} block must print acceptable target signals`,
+    );
+  }
   assert.equal(
     nativeManualSessionScriptReport.rerunGateExecutionBlockCheck.name,
     "prepare-rerun-gate-closed",
@@ -18457,6 +18502,11 @@ if (!nativeManualSessionScriptReport.deviceReadinessSummary.rerunGate.shouldRepe
     nativeManualSessionScriptReport.capturePreflightRerunGateBlockCheck.acceptableNewSignalsPrinted,
     true,
     "native manual session script capture preflight block must print acceptable target signals",
+  );
+} else {
+  assert(
+    (nativeManualSessionScriptReport.rerunGateExecutionBlockChecks ?? []).every((check) => check.skipped === true),
+    "native manual session script report must skip closed-gate phase checks when a native target signal is available",
   );
 }
 assert.deepEqual(
