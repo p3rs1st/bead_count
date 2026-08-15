@@ -33956,6 +33956,63 @@ assert(
     ),
   "requirement artifact summary must expose native/manual blockers for every unfinished requirement",
 );
+const requirementNextActionSummary = requirementArtifactSummary
+  .filter((row) => row.status !== "covered")
+  .map((row) => {
+    const actionRow = nativeManualBlockerActionMatrix.rows.find((matrixRow) => matrixRow.requirement === row.requirement);
+    assert(actionRow, `${row.requirement} requirement next-action summary must map to blocker action matrix`);
+    return {
+      requirement: row.requirement,
+      status: row.status,
+      currentGateId: firstBlockedExitCriterion?.id ?? "none",
+      currentGateCommand: firstBlockedExitCriterion?.command ?? "none",
+      currentGateEvidence: firstBlockedExitCriterion?.evidence ?? "none",
+      currentWaitCommand: nativeTargetWaitCommand,
+      firstBlockedCaseId: actionRow.firstBlockedCaseId,
+      firstBlockedCaptureCommand: actionRow.firstBlockedCaptureCommand,
+      candidateReadinessCommand: actionRow.candidateReadinessCommand,
+      candidateApplyCommand: actionRow.candidateApplyCommand,
+      finalizationFirstCommand: actionRow.finalizationFirstCommand,
+      finalizationLastCommand: actionRow.finalizationLastCommand,
+      nativeManualCaseCount: row.nativeManualCaseCount,
+      blockedExitCriteriaCount: row.blockedExitCriteriaCount,
+      blockedUntil: actionRow.blockedUntil,
+      completionEvidence: false,
+      gap: row.gap,
+    };
+  });
+assert.equal(
+  requirementNextActionSummary.length,
+  requirementArtifactSummary.filter((row) => row.status !== "covered").length,
+  "requirement next-action summary must cover every unfinished requirement",
+);
+assert(
+  requirementNextActionSummary.every(
+    (row) =>
+      row.currentGateId === "native-target-signal" &&
+      row.currentGateCommand === "npm run test:native-target-signal" &&
+      row.currentWaitCommand === nativeTargetWaitCommand &&
+      row.firstBlockedCaseId !== "None" &&
+      row.firstBlockedCaptureCommand !== "None" &&
+      row.candidateReadinessCommand !== "None" &&
+      row.candidateApplyCommand !== "None" &&
+      row.nativeManualCaseCount > 0 &&
+      row.blockedExitCriteriaCount > 0 &&
+      row.completionEvidence === false &&
+      row.gap &&
+      row.gap.length > 0,
+  ),
+  "requirement next-action summary must expose current gate, post-gate commands, and non-completion boundaries",
+);
+for (const row of requirementNextActionSummary) {
+  assertKnownUnblockCommand(row.currentGateCommand, `${row.requirement} requirement next-action current gate`);
+  assertKnownUnblockCommand(row.currentWaitCommand, `${row.requirement} requirement next-action wait command`);
+  assertKnownExecutionCommand(row.firstBlockedCaptureCommand, `${row.requirement} requirement next-action first capture command`);
+  assertKnownExecutionCommand(row.candidateReadinessCommand, `${row.requirement} requirement next-action readiness command`);
+  assertKnownExecutionCommand(row.candidateApplyCommand, `${row.requirement} requirement next-action apply command`);
+  assertKnownExecutionCommand(row.finalizationFirstCommand, `${row.requirement} requirement next-action first finalization command`);
+  assertKnownExecutionCommand(row.finalizationLastCommand, `${row.requirement} requirement next-action last finalization command`);
+}
 const finalDecisionNativeManualCaseList = nativeManualNextActionReadinessAudit.cases.map((manualCase) => ({
   id: manualCase.id,
   category: manualCase.category,
@@ -34485,6 +34542,8 @@ const finalCompletionDecisionAudit = {
     blockedPromptArtifactSummaryCount: blockedPromptArtifactSummary.length,
     requirementArtifactSummary,
     requirementArtifactSummaryCount: requirementArtifactSummary.length,
+    requirementNextActionSummary,
+    requirementNextActionSummaryCount: requirementNextActionSummary.length,
     exitCriteria: completionEvidenceBoundaryAudit.completionExitCriteriaSummary.total,
     satisfiedExitCriteria: exitCriteriaUnblockPlanSummary.satisfiedCount,
     localActionableBlockedExitCriteria: localActionableGapSummary.localActionableBlockedExitCriteriaCount,
@@ -35431,6 +35490,42 @@ assert(
         row.gap.length > 0,
     ),
   "final completion decision audit requirement artifact summary must preserve blockers for unfinished requirements",
+);
+assert.deepEqual(
+  finalCompletionDecisionAudit.inspectedEvidence.requirementNextActionSummary,
+  requirementNextActionSummary,
+  "final completion decision audit must expose unfinished requirement next-action summaries",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.requirementNextActionSummary.length,
+  finalCompletionDecisionAudit.inspectedEvidence.requirementNextActionSummaryCount,
+  "final completion decision audit requirement next-action summary must align with its count",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.requirementNextActionSummary.length,
+  finalCompletionDecisionAudit.inspectedEvidence.requirementArtifactSummary.filter(
+    (row: { status: string }) => row.status !== "covered",
+  ).length,
+  "final completion decision audit requirement next-action summary must cover every unfinished requirement",
+);
+assert(
+  finalCompletionDecisionAudit.inspectedEvidence.requirementNextActionSummary.every(
+    (row: {
+      currentGateId: string;
+      currentWaitCommand: string;
+      firstBlockedCaptureCommand: string;
+      candidateReadinessCommand: string;
+      candidateApplyCommand: string;
+      completionEvidence: boolean;
+    }) =>
+      row.currentGateId === "native-target-signal" &&
+      row.currentWaitCommand === nativeTargetWaitCommand &&
+      row.firstBlockedCaptureCommand !== "None" &&
+      row.candidateReadinessCommand !== "None" &&
+      row.candidateApplyCommand !== "None" &&
+      row.completionEvidence === false,
+  ),
+  "final completion decision audit requirement next-action summary must expose gated post-signal actions without claiming completion",
 );
 assert.deepEqual(
   finalCompletionDecisionAudit.inspectedEvidence.nativeTargetRequiredSignalSources,
@@ -38031,6 +38126,23 @@ const completionAuditMarkdown = [
     }) =>
       `    - ${row.requirement}: status=${row.status}; evidence=${row.evidenceDescriptionCount}; artifacts=${row.artifactCount}; commands=${row.commandCount}; prompts=${row.promptItemCount}; deliverables=${row.deliverableCount}; gates=${row.blockedGateCount}/${row.gateCount} blocked; nativeCases=${row.nativeManualCaseCount}; blockedCriteria=${row.blockedExitCriteriaCount}; completionEvidence=${row.completionEvidence}; gap=${row.gap ?? "None"}`,
   ),
+  "  - Requirement next-action summary:",
+  ...finalCompletionDecisionAudit.inspectedEvidence.requirementNextActionSummary.map(
+    (row: {
+      requirement: string;
+      currentGateId: string;
+      currentGateCommand: string;
+      currentWaitCommand: string;
+      firstBlockedCaseId: string;
+      firstBlockedCaptureCommand: string;
+      candidateReadinessCommand: string;
+      candidateApplyCommand: string;
+      nativeManualCaseCount: number;
+      blockedExitCriteriaCount: number;
+      completionEvidence: boolean;
+    }) =>
+      `    - ${row.requirement}: currentGate=${row.currentGateId}; gateCommand=\`${row.currentGateCommand}\`; wait=\`${row.currentWaitCommand}\`; firstCase=${row.firstBlockedCaseId}; capture=\`${row.firstBlockedCaptureCommand}\`; readiness=\`${row.candidateReadinessCommand}\`; apply=\`${row.candidateApplyCommand}\`; nativeCases=${row.nativeManualCaseCount}; blockedCriteria=${row.blockedExitCriteriaCount}; completionEvidence=${row.completionEvidence}`,
+  ),
   `  - Satisfied/local-actionable/native-manual exit criteria: ${finalCompletionDecisionAudit.inspectedEvidence.satisfiedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.localActionableBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetOrManualBlockedExitCriteria}`,
   `  - Native target signal/repeat/wait attempts/blocking signals: ${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetSignalAvailable}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetRerunGateRepeatAllowed}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetWaitAttemptCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetBlockingSignals}`,
   `  - Native target adb/kvm/accel/unblocker: ${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetOnlineAdbDeviceCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetDevKvmExists}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetHardwareAccelerationAvailable}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetLocalUnblockerAvailable}`,
@@ -39572,6 +39684,25 @@ assert(
       }) =>
         completionAuditMarkdown.includes(
           `    - ${row.requirement}: status=${row.status}; evidence=${row.evidenceDescriptionCount}; artifacts=${row.artifactCount}; commands=${row.commandCount}; prompts=${row.promptItemCount}; deliverables=${row.deliverableCount}; gates=${row.blockedGateCount}/${row.gateCount} blocked; nativeCases=${row.nativeManualCaseCount}; blockedCriteria=${row.blockedExitCriteriaCount}; completionEvidence=${row.completionEvidence}; gap=${row.gap ?? "None"}`,
+        ),
+    ) &&
+    completionAuditMarkdown.includes("  - Requirement next-action summary:") &&
+    finalCompletionDecisionAudit.inspectedEvidence.requirementNextActionSummary.every(
+      (row: {
+        requirement: string;
+        currentGateId: string;
+        currentGateCommand: string;
+        currentWaitCommand: string;
+        firstBlockedCaseId: string;
+        firstBlockedCaptureCommand: string;
+        candidateReadinessCommand: string;
+        candidateApplyCommand: string;
+        nativeManualCaseCount: number;
+        blockedExitCriteriaCount: number;
+        completionEvidence: boolean;
+      }) =>
+        completionAuditMarkdown.includes(
+          `    - ${row.requirement}: currentGate=${row.currentGateId}; gateCommand=\`${row.currentGateCommand}\`; wait=\`${row.currentWaitCommand}\`; firstCase=${row.firstBlockedCaseId}; capture=\`${row.firstBlockedCaptureCommand}\`; readiness=\`${row.candidateReadinessCommand}\`; apply=\`${row.candidateApplyCommand}\`; nativeCases=${row.nativeManualCaseCount}; blockedCriteria=${row.blockedExitCriteriaCount}; completionEvidence=${row.completionEvidence}`,
         ),
     ) &&
     completionAuditMarkdown.includes(

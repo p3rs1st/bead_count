@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-15T17:42:33.230Z",
+  "generatedAt": "2026-08-15T17:45:43.176Z",
   "sourceSnapshots": [
     {
       "file": "App.tsx",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "ffe3ce0aa7f682d1346ade9bdd7402e7d562fb5fbac798afb341654df987a017"
+      "sha256": "19bf02cfe6d038e2646fdd62dd1050f2d8ce916fbc93cbff56163d262d6b632d"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -315,7 +315,7 @@
     },
     {
       "file": "docs/test-cases/test-evidence-integrity-report.json",
-      "sha256": "0bdb5566ab7e84bb5e53a29d7b8c1b5e513bab29d41a42b7ba4f204f7467b39c"
+      "sha256": "67ba03b71435178b5f7656805fea08b61d8657f6a8541306381e1e7eef2415be"
     },
     {
       "file": "docs/test-cases/disabled-state-consistency-report.json",
@@ -367,7 +367,7 @@
     },
     {
       "file": "docs/test-cases/native-target-handoff-consistency-report.json",
-      "sha256": "da00370900d35280609551170c8e30a08d00497a6446a300c909162b35fcab29"
+      "sha256": "cc5e74c0ddb2fa9b0c86cc11dbce55a5f1352965a673b7df9aac2465d211b603"
     },
     {
       "file": "docs/test-cases/native-target-signal-wait-report.json",
@@ -427,11 +427,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-handoff.md",
-      "sha256": "0e94f8daf1a080bf37843d716a79963878e22fc583ddd3fff45904d4377b316b"
+      "sha256": "1ff4fdc27ed78c531e152d3741fd3dad1ad7000d1bbfda64ff4f9b7e5d1508d9"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "c9d3633a41308a026ac1e7a20760478926d13bf2d0f38c8d3928411e6123c75b"
+      "sha256": "131db789547be40958cab38f0b2c73186a53da0f9bbd22d7d60647895ef75d98"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
@@ -451,7 +451,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-negative-report.json",
-      "sha256": "fa0e1c59dcc0abdc10552a75b29acd036f5b52a01b0d78a8ceb49d63acc95024"
+      "sha256": "936060663c8b56889853f1e15305b87921ea5d4465737e63edaf4b98d28b3074"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
@@ -9547,7 +9547,7 @@
     },
     "savedEvidenceIntegrity": {
       "fileCount": 732,
-      "totalBytes": 34209904,
+      "totalBytes": 34204325,
       "downloadedPatternFormat": "webp",
       "downloadedPatternTotalBeads": 680,
       "downloadedPatternColorCount": 15,
@@ -11049,6 +11049,180 @@
         }
       ],
       "requirementArtifactSummaryCount": 19,
+      "requirementNextActionSummary": [
+        {
+          "requirement": "方便使用：常用流程可快捷完成且状态清晰",
+          "status": "partial",
+          "currentGateId": "native-target-signal",
+          "currentGateCommand": "npm run test:native-target-signal",
+          "currentGateEvidence": "docs/test-cases/native-target-signal-report.json",
+          "currentWaitCommand": "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
+          "firstBlockedCaseId": "native-pattern-generated-grid",
+          "firstBlockedCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+          "candidateReadinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+          "candidateApplyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+          "finalizationFirstCommand": "npm run test:native-target-signal",
+          "finalizationLastCommand": "npm run test:completion-audit",
+          "nativeManualCaseCount": 8,
+          "blockedExitCriteriaCount": 7,
+          "blockedUntil": "native target signal, session preflight, real capture evidence, completed candidate readiness, candidate apply, and zero-blocker completion audit all pass",
+          "completionEvidence": false,
+          "gap": "Native picker, share-sheet, gesture, and runtime usability still need device or simulator observation before app-level convenience is fully verified."
+        },
+        {
+          "requirement": "导入拼豆图纸并自动识别数量",
+          "status": "partial",
+          "currentGateId": "native-target-signal",
+          "currentGateCommand": "npm run test:native-target-signal",
+          "currentGateEvidence": "docs/test-cases/native-target-signal-report.json",
+          "currentWaitCommand": "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
+          "firstBlockedCaseId": "native-pattern-generated-grid",
+          "firstBlockedCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+          "candidateReadinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+          "candidateApplyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+          "finalizationFirstCommand": "npm run test:native-target-signal",
+          "finalizationLastCommand": "npm run test:completion-audit",
+          "nativeManualCaseCount": 2,
+          "blockedExitCriteriaCount": 7,
+          "blockedUntil": "native target signal, session preflight, real capture evidence, completed candidate readiness, candidate apply, and zero-blocker completion audit all pass",
+          "completionEvidence": false,
+          "gap": "Native ImagePicker import still needs a simulator or real-device run."
+        },
+        {
+          "requirement": "支持导入导出账号内容",
+          "status": "partial",
+          "currentGateId": "native-target-signal",
+          "currentGateCommand": "npm run test:native-target-signal",
+          "currentGateEvidence": "docs/test-cases/native-target-signal-report.json",
+          "currentWaitCommand": "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
+          "firstBlockedCaseId": "native-backup-import",
+          "firstBlockedCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+          "candidateReadinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+          "candidateApplyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+          "finalizationFirstCommand": "npm run test:native-target-signal",
+          "finalizationLastCommand": "npm run test:completion-audit",
+          "nativeManualCaseCount": 2,
+          "blockedExitCriteriaCount": 7,
+          "blockedUntil": "native target signal, session preflight, real capture evidence, completed candidate readiness, candidate apply, and zero-blocker completion audit all pass",
+          "completionEvidence": false,
+          "gap": "Native backup import/export picker and share-sheet behavior still need simulator or real-device execution."
+        },
+        {
+          "requirement": "使用功能按钮时不能无提示卡住，长操作完成时提示",
+          "status": "partial",
+          "currentGateId": "native-target-signal",
+          "currentGateCommand": "npm run test:native-target-signal",
+          "currentGateEvidence": "docs/test-cases/native-target-signal-report.json",
+          "currentWaitCommand": "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
+          "firstBlockedCaseId": "native-runtime-responsiveness",
+          "firstBlockedCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
+          "candidateReadinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+          "candidateApplyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+          "finalizationFirstCommand": "npm run test:native-target-signal",
+          "finalizationLastCommand": "npm run test:completion-audit",
+          "nativeManualCaseCount": 1,
+          "blockedExitCriteriaCount": 7,
+          "blockedUntil": "native target signal, session preflight, real capture evidence, completed candidate readiness, candidate apply, and zero-blocker completion audit all pass",
+          "completionEvidence": false,
+          "gap": "Native runtime responsiveness still needs device or simulator observation."
+        },
+        {
+          "requirement": "UI 符合现代审美且可读",
+          "status": "partial",
+          "currentGateId": "native-target-signal",
+          "currentGateCommand": "npm run test:native-target-signal",
+          "currentGateEvidence": "docs/test-cases/native-target-signal-report.json",
+          "currentWaitCommand": "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
+          "firstBlockedCaseId": "native-zoom-gesture",
+          "firstBlockedCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+          "candidateReadinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+          "candidateApplyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+          "finalizationFirstCommand": "npm run test:native-target-signal",
+          "finalizationLastCommand": "npm run test:completion-audit",
+          "nativeManualCaseCount": 2,
+          "blockedExitCriteriaCount": 7,
+          "blockedUntil": "native target signal, session preflight, real capture evidence, completed candidate readiness, candidate apply, and zero-blocker completion audit all pass",
+          "completionEvidence": false,
+          "gap": "Native screen review, touch gesture review, and real-device visual judgment still need simulator or device evidence."
+        },
+        {
+          "requirement": "多次测试并保证功能正确性",
+          "status": "partial",
+          "currentGateId": "native-target-signal",
+          "currentGateCommand": "npm run test:native-target-signal",
+          "currentGateEvidence": "docs/test-cases/native-target-signal-report.json",
+          "currentWaitCommand": "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
+          "firstBlockedCaseId": "native-pattern-generated-grid",
+          "firstBlockedCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+          "candidateReadinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+          "candidateApplyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+          "finalizationFirstCommand": "npm run test:native-target-signal",
+          "finalizationLastCommand": "npm run test:completion-audit",
+          "nativeManualCaseCount": 8,
+          "blockedExitCriteriaCount": 7,
+          "blockedUntil": "native target signal, session preflight, real capture evidence, completed candidate readiness, candidate apply, and zero-blocker completion audit all pass",
+          "completionEvidence": false,
+          "gap": "Native/manual cases still need real-device or stable-simulator execution before all objective behavior is repeatedly verified."
+        },
+        {
+          "requirement": "测试所有功能",
+          "status": "partial",
+          "currentGateId": "native-target-signal",
+          "currentGateCommand": "npm run test:native-target-signal",
+          "currentGateEvidence": "docs/test-cases/native-target-signal-report.json",
+          "currentWaitCommand": "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
+          "firstBlockedCaseId": "native-pattern-generated-grid",
+          "firstBlockedCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+          "candidateReadinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+          "candidateApplyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+          "finalizationFirstCommand": "npm run test:native-target-signal",
+          "finalizationLastCommand": "npm run test:completion-audit",
+          "nativeManualCaseCount": 8,
+          "blockedExitCriteriaCount": 7,
+          "blockedUntil": "native target signal, session preflight, real capture evidence, completed candidate readiness, candidate apply, and zero-blocker completion audit all pass",
+          "completionEvidence": false,
+          "gap": "All Web/core/static function checks pass, but native picker, document picker, share sheet, gesture, and runtime responsiveness remain unexecuted."
+        },
+        {
+          "requirement": "测试所有 UI",
+          "status": "partial",
+          "currentGateId": "native-target-signal",
+          "currentGateCommand": "npm run test:native-target-signal",
+          "currentGateEvidence": "docs/test-cases/native-target-signal-report.json",
+          "currentWaitCommand": "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
+          "firstBlockedCaseId": "native-pattern-generated-grid",
+          "firstBlockedCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+          "candidateReadinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+          "candidateApplyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+          "finalizationFirstCommand": "npm run test:native-target-signal",
+          "finalizationLastCommand": "npm run test:completion-audit",
+          "nativeManualCaseCount": 8,
+          "blockedExitCriteriaCount": 7,
+          "blockedUntil": "native target signal, session preflight, real capture evidence, completed candidate readiness, candidate apply, and zero-blocker completion audit all pass",
+          "completionEvidence": false,
+          "gap": "Web desktop/mobile UI is covered, but native app screens, touch gesture, and real-device visual review remain unexecuted."
+        },
+        {
+          "requirement": "测试用例尽可能覆盖",
+          "status": "partial",
+          "currentGateId": "native-target-signal",
+          "currentGateCommand": "npm run test:native-target-signal",
+          "currentGateEvidence": "docs/test-cases/native-target-signal-report.json",
+          "currentWaitCommand": "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
+          "firstBlockedCaseId": "native-pattern-generated-grid",
+          "firstBlockedCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+          "candidateReadinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+          "candidateApplyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+          "finalizationFirstCommand": "npm run test:native-target-signal",
+          "finalizationLastCommand": "npm run test:completion-audit",
+          "nativeManualCaseCount": 8,
+          "blockedExitCriteriaCount": 7,
+          "blockedUntil": "native target signal, session preflight, real capture evidence, completed candidate readiness, candidate apply, and zero-blocker completion audit all pass",
+          "completionEvidence": false,
+          "gap": "Coverage is broad for local, Web, static, and negative-result paths, but native/manual coverage remains missing until a usable target is available."
+        }
+      ],
+      "requirementNextActionSummaryCount": 9,
       "exitCriteria": 7,
       "satisfiedExitCriteria": 0,
       "localActionableBlockedExitCriteria": 0,
@@ -36962,11 +37136,11 @@
         },
         {
           "file": "docs/test-cases/native-manual-blocker-action-matrix.json",
-          "sha256": "8c43eb10d9123fff88ce7e9407a21da4234ef0adab018adcbf25319310d887a9"
+          "sha256": "44f01975a57e6b08c758ef1b28baf764a7d860acdabada9a13df7b9fca1862fe"
         },
         {
           "file": "docs/test-cases/native-manual-blocker-action-matrix.md",
-          "sha256": "c120e41abf04531ed1b39ba744c61479597a8eabec945c9ebc2f9496f6f07bb6"
+          "sha256": "05cc01fc3ce34d6503eb67181677625e2dd499bea64178d9ac1d01db438d9cff"
         },
         {
           "file": "docs/test-cases/patterns/pixelbeads-cute-cat.json",
@@ -37140,7 +37314,7 @@
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "ffe3ce0aa7f682d1346ade9bdd7402e7d562fb5fbac798afb341654df987a017"
+          "sha256": "19bf02cfe6d038e2646fdd62dd1050f2d8ce916fbc93cbff56163d262d6b632d"
         },
         {
           "file": "scripts/verify-native-target-handoff-consistency.ts",
@@ -37392,7 +37566,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "c9d3633a41308a026ac1e7a20760478926d13bf2d0f38c8d3928411e6123c75b"
+          "sha256": "131db789547be40958cab38f0b2c73186a53da0f9bbd22d7d60647895ef75d98"
         },
         {
           "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -38090,11 +38264,11 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "c9d3633a41308a026ac1e7a20760478926d13bf2d0f38c8d3928411e6123c75b"
+          "sha256": "131db789547be40958cab38f0b2c73186a53da0f9bbd22d7d60647895ef75d98"
         },
         {
           "file": "docs/test-cases/native-manual-handoff.md",
-          "sha256": "0e94f8daf1a080bf37843d716a79963878e22fc583ddd3fff45904d4377b316b"
+          "sha256": "1ff4fdc27ed78c531e152d3741fd3dad1ad7000d1bbfda64ff4f9b7e5d1508d9"
         },
         {
           "file": "docs/verification.md",
@@ -39587,7 +39761,7 @@
         ".jpg": 9,
         ".webp": 2
       },
-      "totalBytes": 34209904,
+      "totalBytes": 34204325,
       "allowedEmptyFileCount": 12,
       "allowedInvalidSignatureFiles": [
         "docs/test-cases/ui/web-invalid-backup.zip"
@@ -40709,7 +40883,7 @@
         "candidateSkeleton": "d9a7bd7dea73b53039ce4e5e6875679fa8a64486f3ae29871060aa7d77eefbb0",
         "draftReport": "f07704ae843cd5335a3f9c750870b64eb2a0f165778af4f032c369e9149d46c2",
         "evidenceGapsReport": "1bcc9d8301631132d30fcae4f19cbc0b74dace1af2bd3ad0e25947aa830fd3af",
-        "handoffReport": "c9d3633a41308a026ac1e7a20760478926d13bf2d0f38c8d3928411e6123c75b"
+        "handoffReport": "131db789547be40958cab38f0b2c73186a53da0f9bbd22d7d60647895ef75d98"
       }
     },
     "nativeManualExecutionQueueNegativeLimitation": "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence, incomplete capture manifests fail queue generation, duplicated upstream capture commands are rejected before result entry, and malformed upstream capture labels are rejected before result entry. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",
