@@ -28921,6 +28921,55 @@ for (const resultEntryCoverage of nativeManualResultEntryCoverageAudit.cases) {
     `${resultEntryCoverage.caseId} result-entry coverage mirror flags must be true`,
   );
 }
+const nativeManualResultEntryCaseSummary = nativeManualResultEntryCoverageAudit.cases.map((manualCase) => ({
+  caseId: manualCase.caseId,
+  status: manualCase.status,
+  readyForResultEntry: manualCase.readyForResultEntry,
+  requiredFieldCount: manualCase.requiredFieldCount,
+  promptCounts: {
+    requiredEvidence: manualCase.requiredEvidencePromptCount,
+    requiredSteps: manualCase.requiredStepPromptCount,
+    expectedResults: manualCase.expectedResultPromptCount,
+    outcomeNotes: manualCase.requiredOutcomeNoteCount,
+  },
+  evidenceToListCount: manualCase.evidenceToListCount,
+  queueArtifactEvidenceCount: manualCase.queueArtifactEvidenceCount,
+  canonicalNotesFile: manualCase.canonicalNotesFile,
+  notesReviewGuardrailCount: manualCase.notesReviewGuardrailCount,
+  completionBlockerReferenceCount: manualCase.completionBlockerReferenceCount,
+  candidateCheckStatus: manualCase.candidateCheckStatus,
+  candidateBlockedWhileCaseReports: manualCase.candidateBlockedWhileCaseReports,
+  completionEvidence: nativeManualResultEntryCoverageAudit.completionBoundary.isCompletionEvidence,
+}));
+assert.equal(
+  nativeManualResultEntryCaseSummary.length,
+  nativeManualResultEntryCoverageSummary.caseCount,
+  "native manual result-entry case summary must align with case count",
+);
+assert.equal(
+  nativeManualResultEntryCaseSummary.reduce((total, manualCase) => total + manualCase.requiredFieldCount, 0),
+  nativeManualResultEntryCoverageSummary.totalRequiredFieldReferences,
+  "native manual result-entry case summary must account for required field references",
+);
+assert.equal(
+  nativeManualResultEntryCaseSummary.reduce((total, manualCase) => total + manualCase.evidenceToListCount, 0),
+  nativeManualResultEntryCoverageSummary.evidenceToListCount,
+  "native manual result-entry case summary must account for evidence-to-list entries",
+);
+assert.equal(
+  nativeManualResultEntryCaseSummary.reduce((total, manualCase) => total + manualCase.queueArtifactEvidenceCount, 0),
+  nativeManualResultEntryCoverageSummary.queueArtifactEvidenceCount,
+  "native manual result-entry case summary must account for queue artifact evidence",
+);
+assert(
+  nativeManualResultEntryCaseSummary.every(
+    (manualCase) =>
+      manualCase.canonicalNotesFile.length > 0 &&
+      manualCase.candidateCheckStatus.length > 0 &&
+      manualCase.completionEvidence === false,
+  ),
+  "native manual result-entry case summary must expose compact blocked cases without claiming completion evidence",
+);
 const nativeManualArtifactCoverageAuditCases: NativeManualArtifactCoverageAuditCase[] =
   nativeManualExecutionQueueReport.caseQueue.map((queueCase) => {
     const manualCase = nativeManualResultEntryChecklistReport.cases.find((item) => item.id === queueCase.id);
@@ -34185,6 +34234,7 @@ const finalCompletionDecisionAudit = {
     nativeManualResultEntryRequiredFieldReferences:
       nativeManualResultEntryCoverageSummary.totalRequiredFieldReferences,
     nativeManualResultEntryBlockedCases: nativeManualResultEntryCoverageSummary.blockedResultEntryCaseCount,
+    nativeManualResultEntryCaseSummary,
     nativeManualMissingRequiredEvidence: nativeManualBlockerSummary.missingRequiredEvidence,
     nativeManualMissingRequiredSteps: nativeManualBlockerSummary.missingRequiredSteps,
     nativeManualMissingExpectedResults: nativeManualBlockerSummary.missingExpectedResults,
@@ -35150,6 +35200,41 @@ assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.nativeManualResultEntryBlockedCases,
   nativeManualResultEntryCoverageSummary.blockedResultEntryCaseCount,
   "final completion decision audit must inspect blocked result-entry case count",
+);
+assert.deepEqual(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualResultEntryCaseSummary,
+  nativeManualResultEntryCaseSummary,
+  "final completion decision audit must expose compact native/manual result-entry case summaries",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualResultEntryCaseSummary.length,
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualResultEntryBlockedCases,
+  "final completion decision audit result-entry case summary must align with blocked case count",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualResultEntryCaseSummary.reduce(
+    (total: number, manualCase: { requiredFieldCount: number }) => total + manualCase.requiredFieldCount,
+    0,
+  ),
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualResultEntryRequiredFieldReferences,
+  "final completion decision audit result-entry case summary must account for required field references",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualResultEntryCaseSummary.reduce(
+    (total: number, manualCase: { evidenceToListCount: number }) => total + manualCase.evidenceToListCount,
+    0,
+  ),
+  nativeManualResultEntryCoverageSummary.evidenceToListCount,
+  "final completion decision audit result-entry case summary must account for evidence-to-list entries",
+);
+assert(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualResultEntryCaseSummary.every(
+    (manualCase: { canonicalNotesFile: string; candidateCheckStatus: string; completionEvidence: boolean }) =>
+      manualCase.canonicalNotesFile.length > 0 &&
+      manualCase.candidateCheckStatus.length > 0 &&
+      manualCase.completionEvidence === false,
+  ),
+  "final completion decision audit result-entry case summary must preserve non-completion boundary",
 );
 assert.deepEqual(
   finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseList,
@@ -37423,6 +37508,30 @@ const completionAuditMarkdown = [
     }) =>
       `    - ${entry.order}. \`${entry.command}\`; first=${entry.isFirstCommand}; last=${entry.isLastCommand}; completionEvidence=${entry.completionEvidence}`,
   ),
+  "  - Native/manual result-entry case summary:",
+  ...finalCompletionDecisionAudit.inspectedEvidence.nativeManualResultEntryCaseSummary.map(
+    (manualCase: {
+      caseId: string;
+      status: string;
+      readyForResultEntry: string;
+      requiredFieldCount: number;
+      promptCounts: {
+        requiredEvidence: number;
+        requiredSteps: number;
+        expectedResults: number;
+        outcomeNotes: number;
+      };
+      evidenceToListCount: number;
+      queueArtifactEvidenceCount: number;
+      canonicalNotesFile: string;
+      notesReviewGuardrailCount: number;
+      completionBlockerReferenceCount: number;
+      candidateCheckStatus: string;
+      candidateBlockedWhileCaseReports: string;
+      completionEvidence: boolean;
+    }) =>
+      `    - ${manualCase.caseId}: status=${manualCase.status}; ready=${manualCase.readyForResultEntry}; requiredFields=${manualCase.requiredFieldCount}; prompts=${manualCase.promptCounts.requiredEvidence}/${manualCase.promptCounts.requiredSteps}/${manualCase.promptCounts.expectedResults}/${manualCase.promptCounts.outcomeNotes}; evidence=${manualCase.evidenceToListCount}; queueArtifacts=${manualCase.queueArtifactEvidenceCount}; notes=\`${manualCase.canonicalNotesFile}\`; notesGuardrails=${manualCase.notesReviewGuardrailCount}; blockers=${manualCase.completionBlockerReferenceCount}; candidate=${manualCase.candidateCheckStatus}; caseReports=${manualCase.candidateBlockedWhileCaseReports}; completionEvidence=${manualCase.completionEvidence}`,
+  ),
   `  - Native/manual blocker groups/closed/ready/gate refs: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualBlockerGroups}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualClosedBlockerGroups}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualReadyBlockerGroups}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualClosedGateReferences + finalCompletionDecisionAudit.inspectedEvidence.nativeManualOpenGateReferences}`,
   `  - Native/manual blocker case/evidence refs: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseReferences}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredEvidenceReferences}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredStepReferences}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingExpectedResultReferences}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredOutcomeNoteReferences}`,
   `  - Native/manual blocker capture refs missing/invalid: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingCaptureArtifactReferences}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureArtifactReferences}`,
@@ -38599,6 +38708,31 @@ assert(
       }) =>
         completionAuditMarkdown.includes(
           `    - ${entry.order}. \`${entry.command}\`; first=${entry.isFirstCommand}; last=${entry.isLastCommand}; completionEvidence=${entry.completionEvidence}`,
+        ),
+    ) &&
+    finalCompletionDecisionAudit.inspectedEvidence.nativeManualResultEntryCaseSummary.every(
+      (manualCase: {
+        caseId: string;
+        status: string;
+        readyForResultEntry: string;
+        requiredFieldCount: number;
+        promptCounts: {
+          requiredEvidence: number;
+          requiredSteps: number;
+          expectedResults: number;
+          outcomeNotes: number;
+        };
+        evidenceToListCount: number;
+        queueArtifactEvidenceCount: number;
+        canonicalNotesFile: string;
+        notesReviewGuardrailCount: number;
+        completionBlockerReferenceCount: number;
+        candidateCheckStatus: string;
+        candidateBlockedWhileCaseReports: string;
+        completionEvidence: boolean;
+      }) =>
+        completionAuditMarkdown.includes(
+          `    - ${manualCase.caseId}: status=${manualCase.status}; ready=${manualCase.readyForResultEntry}; requiredFields=${manualCase.requiredFieldCount}; prompts=${manualCase.promptCounts.requiredEvidence}/${manualCase.promptCounts.requiredSteps}/${manualCase.promptCounts.expectedResults}/${manualCase.promptCounts.outcomeNotes}; evidence=${manualCase.evidenceToListCount}; queueArtifacts=${manualCase.queueArtifactEvidenceCount}; notes=\`${manualCase.canonicalNotesFile}\`; notesGuardrails=${manualCase.notesReviewGuardrailCount}; blockers=${manualCase.completionBlockerReferenceCount}; candidate=${manualCase.candidateCheckStatus}; caseReports=${manualCase.candidateBlockedWhileCaseReports}; completionEvidence=${manualCase.completionEvidence}`,
         ),
     ) &&
     completionAuditMarkdown.includes(
