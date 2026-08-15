@@ -9,6 +9,7 @@ type BlockerActionMatrixCase = {
   readyForResultEntry: string;
   candidateCheckStatus: string;
   candidateBlockedWhileCaseReports: string;
+  firstBlockedCaptureCommand: string;
   firstMissingCaptureCommand: string;
   canonicalNotesFile: string;
   readinessCommand: string;
@@ -25,6 +26,7 @@ type BlockerActionMatrixRow = {
   blockedCaseCount: number;
   readyCaseCount: number;
   firstBlockedCaseId: string;
+  firstBlockedCaptureCommand: string;
   firstCaptureCommand: string;
   captureCommandCount: number;
   candidateReadinessCommand: string;
@@ -55,6 +57,7 @@ type BlockerActionMatrix = {
 type NativeCaseActionIndexEntry = {
   caseId: string;
   blockerRequirements: string[];
+  firstBlockedCaptureCommands: string[];
   firstCaptureCommands: string[];
   allCaptureCommands: string[];
   allCaptureCommandCount: number;
@@ -309,7 +312,7 @@ assertUnique("matrix requirements", matrix.rows.map((row) => row.requirement));
 assertUnique("matrix finalization commands", matrix.finalizationOrderedCommands);
 
 const uniqueCaseIds = [...new Set(matrix.rows.flatMap((row) => row.nativeCaseIds))];
-const uniqueCaptureCommands = [...new Set(matrix.rows.flatMap((row) => row.cases.map((manualCase) => manualCase.firstMissingCaptureCommand)))];
+const uniqueCaptureCommands = [...new Set(matrix.rows.flatMap((row) => row.cases.map((manualCase) => manualCase.firstBlockedCaptureCommand)))];
 const captureCommandsByCase = new Map(executionQueueReport.caseQueue.map((manualCase) => [manualCase.id, manualCase.allCaptureCommands]));
 assert.equal(executionQueueReport.passed, true, "execution queue must pass before building standalone native case action index");
 assert.equal(executionQueueReport.totals.caseCount, matrix.uniqueNativeCaseCount, "execution queue case count must match action matrix");
@@ -349,7 +352,8 @@ const nativeCaseActionIndex = uniqueCaseIds.map((caseId): NativeCaseActionIndexE
   return {
     caseId,
     blockerRequirements: uniqueSorted(rowsForCase.map((row) => row.requirement)),
-    firstCaptureCommands: uniqueSorted(casesForCase.map((manualCase) => manualCase.firstMissingCaptureCommand)),
+    firstBlockedCaptureCommands: uniqueSorted(casesForCase.map((manualCase) => manualCase.firstBlockedCaptureCommand)),
+    firstCaptureCommands: uniqueSorted(casesForCase.map((manualCase) => manualCase.firstBlockedCaptureCommand)),
     allCaptureCommands,
     allCaptureCommandCount: allCaptureCommands.length,
     canonicalNotesFile: canonicalNotesFiles[0],
@@ -366,6 +370,11 @@ assert.equal(
   nativeCaseActionIndex.reduce((total, entry) => total + entry.firstCaptureCommands.length, 0),
   matrix.uniqueCaptureCommandCount,
   "native case action index first capture command count must match the matrix",
+);
+assert.deepEqual(
+  nativeCaseActionIndex.map((entry) => entry.firstCaptureCommands),
+  nativeCaseActionIndex.map((entry) => entry.firstBlockedCaptureCommands),
+  "native case action index must keep firstCaptureCommands as a compatibility alias for firstBlockedCaptureCommands",
 );
 assert.equal(
   nativeCaseActionIndex.reduce((total, entry) => total + entry.allCaptureCommandCount, 0),
@@ -465,7 +474,8 @@ for (const row of matrix.rows) {
   assert.equal(row.blockedCaseCount + row.readyCaseCount, row.caseCount, `${row.requirement} case status counts must add up`);
   assert.deepEqual(row.nativeCaseIds, row.cases.map((manualCase) => manualCase.caseId), `${row.requirement} case order mismatch`);
   assert(row.firstBlockedCaseId !== "None", `${row.requirement} must expose a first blocked case`);
-  assert.equal(row.firstCaptureCommand, row.cases[0].firstMissingCaptureCommand, `${row.requirement} first capture mismatch`);
+  assert.equal(row.firstBlockedCaptureCommand, row.cases[0].firstBlockedCaptureCommand, `${row.requirement} first blocked capture mismatch`);
+  assert.equal(row.firstCaptureCommand, row.firstBlockedCaptureCommand, `${row.requirement} first capture must stay a compatibility alias`);
   assert(row.blockedUntil.includes("zero-blocker completion audit"), `${row.requirement} must name final audit boundary`);
   assert.equal(row.finalizationCommandCount, matrix.finalizationCommandCount, `${row.requirement} finalization count mismatch`);
   assert.equal(row.finalizationFirstCommand, matrix.finalizationFirstCommand, `${row.requirement} finalization first command mismatch`);
@@ -475,7 +485,12 @@ for (const row of matrix.rows) {
       manualCase.completionBlockersCoveredWhenPassed.includes(row.requirement),
       `${manualCase.caseId} must list ${row.requirement} as covered when passed`,
     );
-    assert(manualCase.firstMissingCaptureCommand.startsWith(`CASE_ID=${manualCase.caseId} `));
+    assert.equal(
+      manualCase.firstMissingCaptureCommand,
+      manualCase.firstBlockedCaptureCommand,
+      `${manualCase.caseId} first missing capture must stay a compatibility alias`,
+    );
+    assert(manualCase.firstBlockedCaptureCommand.startsWith(`CASE_ID=${manualCase.caseId} `));
     assert(manualCase.canonicalNotesFile.endsWith(`${manualCase.caseId}-notes.txt`));
     assert.equal(manualCase.readinessCommand, row.candidateReadinessCommand);
     assert.equal(manualCase.applyCommand, row.candidateApplyCommand);
@@ -581,8 +596,8 @@ const markdown = [
   ...nativeCaseActionIndex.flatMap((entry) => [
     `- ${entry.caseId}`,
     `  - Blocking requirements: ${entry.blockerRequirements.join("; ")}`,
-    `  - First capture commands:`,
-    formatNestedCommandSequence(entry.firstCaptureCommands),
+    `  - First blocked capture commands:`,
+    formatNestedCommandSequence(entry.firstBlockedCaptureCommands),
     `  - Full capture commands (${entry.allCaptureCommandCount}):`,
     formatNestedCommandSequence(entry.allCaptureCommands),
     `  - Canonical notes file: \`${entry.canonicalNotesFile}\``,
@@ -601,7 +616,7 @@ const markdown = [
     `  - Status: ${row.status}`,
     `  - Cases blocked: ${row.blockedCaseCount}/${row.caseCount}`,
     `  - First blocked case: ${row.firstBlockedCaseId}`,
-    `  - First capture: \`${row.firstCaptureCommand}\``,
+    `  - First blocked capture: \`${row.firstBlockedCaptureCommand}\``,
     `  - Candidate readiness: \`${row.candidateReadinessCommand}\``,
     `  - Candidate apply: \`${row.candidateApplyCommand}\``,
     `  - Native cases: ${row.nativeCaseIds.join(", ")}`,

@@ -27221,6 +27221,7 @@ type NativeManualBlockerActionMatrixCase = {
   readyForResultEntry: string;
   candidateCheckStatus: string;
   candidateBlockedWhileCaseReports: string;
+  firstBlockedCaptureCommand: string;
   firstMissingCaptureCommand: string;
   canonicalNotesFile: string;
   readinessCommand: string;
@@ -27238,6 +27239,7 @@ type NativeManualBlockerActionMatrixRow = {
   blockedCaseCount: number;
   readyCaseCount: number;
   firstBlockedCaseId: string;
+  firstBlockedCaptureCommand: string;
   firstCaptureCommand: string;
   captureCommandCount: number;
   candidateReadinessCommand: string;
@@ -30442,6 +30444,7 @@ const nativeManualBlockerActionMatrixRows: NativeManualBlockerActionMatrixRow[] 
         readyForResultEntry: readinessCase.readyForResultEntry,
         candidateCheckStatus: readinessCase.candidateCheckStatus,
         candidateBlockedWhileCaseReports: readinessCase.candidateBlockedWhileCaseReports,
+        firstBlockedCaptureCommand: readinessCase.firstBlockedCaptureCommand,
         firstMissingCaptureCommand: readinessCase.firstMissingCaptureCommand,
         canonicalNotesFile: readinessCase.canonicalNotesFile,
         readinessCommand: readinessCase.readinessCommand,
@@ -30459,6 +30462,7 @@ const nativeManualBlockerActionMatrixRows: NativeManualBlockerActionMatrixRow[] 
       blockedCaseCount: blocker.blockedCaseCount,
       readyCaseCount: blocker.readyCaseCount,
       firstBlockedCaseId: actionCases.find((manualCase) => manualCase.readyForResultEntry !== "ready")?.caseId ?? "None",
+      firstBlockedCaptureCommand: actionCases[0]?.firstBlockedCaptureCommand ?? "None",
       firstCaptureCommand: actionCases[0]?.firstMissingCaptureCommand ?? "None",
       captureCommandCount: blocker.nextCaptureCommands.length,
       candidateReadinessCommand: blocker.candidateReadinessCommands[0] ?? "None",
@@ -30623,9 +30627,14 @@ for (const row of nativeManualBlockerActionMatrix.rows) {
     `${row.requirement} action matrix capture command count mismatch`,
   );
   assert.equal(
+    row.firstBlockedCaptureCommand,
+    row.cases[0]?.firstBlockedCaptureCommand ?? "None",
+    `${row.requirement} action matrix first blocked capture command mismatch`,
+  );
+  assert.equal(
     row.firstCaptureCommand,
-    row.cases[0]?.firstMissingCaptureCommand ?? "None",
-    `${row.requirement} action matrix first capture command mismatch`,
+    row.firstBlockedCaptureCommand,
+    `${row.requirement} action matrix keeps firstCaptureCommand as a compatibility alias for firstBlockedCaptureCommand`,
   );
   assert.equal(
     row.candidateReadinessCommand,
@@ -30639,7 +30648,7 @@ for (const row of nativeManualBlockerActionMatrix.rows) {
   );
   assert(row.blockedUntil.includes("zero-blocker completion audit"), `${row.requirement} action matrix must name final audit boundary`);
   assert(row.cases.length > 0, `${row.requirement} action matrix must expose at least one native case`);
-  assertKnownExecutionCommand(row.firstCaptureCommand, `${row.requirement} action matrix first capture command`);
+  assertKnownExecutionCommand(row.firstBlockedCaptureCommand, `${row.requirement} action matrix first blocked capture command`);
   assertKnownExecutionCommand(row.candidateReadinessCommand, `${row.requirement} action matrix readiness command`);
   assertKnownExecutionCommand(row.candidateApplyCommand, `${row.requirement} action matrix apply command`);
   for (const manualCase of row.cases) {
@@ -30651,16 +30660,21 @@ for (const row of nativeManualBlockerActionMatrix.rows) {
       `${manualCase.caseId} action matrix must show it covers ${row.requirement}`,
     );
     assert.equal(
+      manualCase.firstBlockedCaptureCommand,
+      readinessCase.firstBlockedCaptureCommand,
+      `${manualCase.caseId} action matrix blocked capture command mismatch`,
+    );
+    assert.equal(
       manualCase.firstMissingCaptureCommand,
-      readinessCase.firstMissingCaptureCommand,
-      `${manualCase.caseId} action matrix capture command mismatch`,
+      manualCase.firstBlockedCaptureCommand,
+      `${manualCase.caseId} action matrix keeps firstMissingCaptureCommand as a compatibility alias for firstBlockedCaptureCommand`,
     );
     assert.equal(
       manualCase.canonicalNotesFile,
       readinessCase.canonicalNotesFile,
       `${manualCase.caseId} action matrix canonical notes mismatch`,
     );
-    assertKnownExecutionCommand(manualCase.firstMissingCaptureCommand, `${manualCase.caseId} action matrix capture command`);
+    assertKnownExecutionCommand(manualCase.firstBlockedCaptureCommand, `${manualCase.caseId} action matrix blocked capture command`);
     assertKnownExecutionCommand(manualCase.readinessCommand, `${manualCase.caseId} action matrix readiness command`);
     assertKnownExecutionCommand(manualCase.applyCommand, `${manualCase.caseId} action matrix apply command`);
   }
@@ -35612,7 +35626,7 @@ const completionAuditMarkdown = [
   "- Blocker action rows:",
   ...nativeManualBlockerActionMatrix.rows.flatMap((row) => [
     `  - ${row.requirement}: status=${row.status}; cases=${row.blockedCaseCount}/${row.caseCount} blocked; firstBlocked=${row.firstBlockedCaseId}`,
-    `    - First capture: \`${row.firstCaptureCommand}\``,
+    `    - First blocked capture: \`${row.firstBlockedCaptureCommand}\``,
     `    - Candidate readiness: \`${row.candidateReadinessCommand}\``,
     `    - Candidate apply: \`${row.candidateApplyCommand}\``,
     `    - Blocked until: ${row.blockedUntil}`,
@@ -36450,7 +36464,7 @@ assert(
         completionAuditMarkdown.includes(
           `  - ${row.requirement}: status=${row.status}; cases=${row.blockedCaseCount}/${row.caseCount} blocked; firstBlocked=${row.firstBlockedCaseId}`,
         ) &&
-        completionAuditMarkdown.includes(`    - First capture: \`${row.firstCaptureCommand}\``) &&
+        completionAuditMarkdown.includes(`    - First blocked capture: \`${row.firstBlockedCaptureCommand}\``) &&
         completionAuditMarkdown.includes(`    - Candidate readiness: \`${row.candidateReadinessCommand}\``) &&
         completionAuditMarkdown.includes(`    - Candidate apply: \`${row.candidateApplyCommand}\``) &&
         completionAuditMarkdown.includes(`    - Blocked until: ${row.blockedUntil}`) &&

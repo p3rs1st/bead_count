@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-15T14:00:46.294Z",
+  "generatedAt": "2026-08-15T14:11:51.938Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-blocker-action-matrix.ts",
-      "sha256": "11e6285c9a9c211574df7df18656a3ee502c6f6e85dbeac2634df0f5d7d3ffc5"
+      "sha256": "9edd2c29645da681c4e7e5fd0a0cb7201f8f208aca763bd0f864ef6c39af62d8"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -16,15 +16,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "df00ed68921c8354900250eb6f2c3bcdf9afe70975beca617e324c274370d090"
+      "sha256": "268198ed4d762d0e8371e3d2c2facba6a1732b4bad7a91f4a9759814c571c0b2"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "db5f31eb533c4f368637e05dfebb48f0bfb7558eaaa502eea78faa94a9189652"
+      "sha256": "eb90da7dc19045d2b8020eebad394ce7a14ba7cdef15149686ee5ad3727c0d38"
     },
     {
       "file": "docs/test-cases/native-manual-session-script-report.json",
-      "sha256": "52cae2b133016589683489c89f60c9b47b798dc78321f212ee50bc980fc5a2fb"
+      "sha256": "e03f66808167c329123b9b114c24a9a48f6e562e3ebded0b0e444d26f6b5f5ad"
     }
   ],
   "summary": {
@@ -90,6 +90,7 @@
         "blockedCaseCount": 8,
         "readyCaseCount": 0,
         "firstBlockedCaseId": "native-pattern-generated-grid",
+        "firstBlockedCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
         "firstCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
         "captureCommandCount": 8,
         "candidateReadinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -104,6 +105,7 @@
             "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
             "candidateCheckStatus": "blocked_missing_evidence_files",
             "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstBlockedCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
             "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -122,6 +124,7 @@
             "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
             "candidateCheckStatus": "blocked_missing_evidence_files",
             "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstBlockedCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
             "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -140,6 +143,7 @@
             "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
             "candidateCheckStatus": "blocked_missing_evidence_files",
             "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstBlockedCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
             "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -157,6 +161,7 @@
             "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
             "candidateCheckStatus": "blocked_missing_evidence_files",
             "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstBlockedCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
             "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -175,6 +180,7 @@
             "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
             "candidateCheckStatus": "blocked_missing_evidence_files",
             "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstBlockedCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
             "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -193,6 +199,7 @@
             "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
             "candidateCheckStatus": "blocked_missing_evidence_files",
             "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstBlockedCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
             "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -211,6 +218,7 @@
             "readyForResultEntry": "missing_evidence_files",
             "candidateCheckStatus": "blocked_missing_evidence_files",
             "candidateBlockedWhileCaseReports": "missing_evidence_files",
+            "firstBlockedCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
             "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -229,6 +237,7 @@
             "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
             "candidateCheckStatus": "blocked_missing_evidence_files",
             "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstBlockedCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
             "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -256,6 +265,7 @@
         "blockedCaseCount": 2,
         "readyCaseCount": 0,
         "firstBlockedCaseId": "native-pattern-generated-grid",
+        "firstBlockedCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
         "firstCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
         "captureCommandCount": 2,
         "candidateReadinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -270,6 +280,7 @@
             "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
             "candidateCheckStatus": "blocked_missing_evidence_files",
             "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstBlockedCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
             "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -288,6 +299,7 @@
             "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
             "candidateCheckStatus": "blocked_missing_evidence_files",
             "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstBlockedCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
             "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -315,6 +327,7 @@
         "blockedCaseCount": 2,
         "readyCaseCount": 0,
         "firstBlockedCaseId": "native-backup-import",
+        "firstBlockedCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
         "firstCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
         "captureCommandCount": 2,
         "candidateReadinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -329,6 +342,7 @@
             "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
             "candidateCheckStatus": "blocked_missing_evidence_files",
             "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstBlockedCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
             "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -347,6 +361,7 @@
             "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
             "candidateCheckStatus": "blocked_missing_evidence_files",
             "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstBlockedCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
             "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -373,6 +388,7 @@
         "blockedCaseCount": 1,
         "readyCaseCount": 0,
         "firstBlockedCaseId": "native-runtime-responsiveness",
+        "firstBlockedCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
         "firstCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
         "captureCommandCount": 1,
         "candidateReadinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -387,6 +403,7 @@
             "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
             "candidateCheckStatus": "blocked_missing_evidence_files",
             "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstBlockedCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
             "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -414,6 +431,7 @@
         "blockedCaseCount": 2,
         "readyCaseCount": 0,
         "firstBlockedCaseId": "native-zoom-gesture",
+        "firstBlockedCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
         "firstCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
         "captureCommandCount": 2,
         "candidateReadinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -428,6 +446,7 @@
             "readyForResultEntry": "missing_evidence_files",
             "candidateCheckStatus": "blocked_missing_evidence_files",
             "candidateBlockedWhileCaseReports": "missing_evidence_files",
+            "firstBlockedCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
             "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -446,6 +465,7 @@
             "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
             "candidateCheckStatus": "blocked_missing_evidence_files",
             "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstBlockedCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
             "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -479,6 +499,7 @@
         "blockedCaseCount": 8,
         "readyCaseCount": 0,
         "firstBlockedCaseId": "native-pattern-generated-grid",
+        "firstBlockedCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
         "firstCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
         "captureCommandCount": 8,
         "candidateReadinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -493,6 +514,7 @@
             "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
             "candidateCheckStatus": "blocked_missing_evidence_files",
             "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstBlockedCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
             "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -511,6 +533,7 @@
             "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
             "candidateCheckStatus": "blocked_missing_evidence_files",
             "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstBlockedCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
             "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -529,6 +552,7 @@
             "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
             "candidateCheckStatus": "blocked_missing_evidence_files",
             "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstBlockedCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
             "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -546,6 +570,7 @@
             "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
             "candidateCheckStatus": "blocked_missing_evidence_files",
             "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstBlockedCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
             "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -564,6 +589,7 @@
             "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
             "candidateCheckStatus": "blocked_missing_evidence_files",
             "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstBlockedCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
             "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -582,6 +608,7 @@
             "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
             "candidateCheckStatus": "blocked_missing_evidence_files",
             "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstBlockedCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
             "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -600,6 +627,7 @@
             "readyForResultEntry": "missing_evidence_files",
             "candidateCheckStatus": "blocked_missing_evidence_files",
             "candidateBlockedWhileCaseReports": "missing_evidence_files",
+            "firstBlockedCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
             "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -618,6 +646,7 @@
             "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
             "candidateCheckStatus": "blocked_missing_evidence_files",
             "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstBlockedCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
             "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -651,6 +680,7 @@
         "blockedCaseCount": 8,
         "readyCaseCount": 0,
         "firstBlockedCaseId": "native-pattern-generated-grid",
+        "firstBlockedCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
         "firstCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
         "captureCommandCount": 8,
         "candidateReadinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -665,6 +695,7 @@
             "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
             "candidateCheckStatus": "blocked_missing_evidence_files",
             "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstBlockedCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
             "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -683,6 +714,7 @@
             "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
             "candidateCheckStatus": "blocked_missing_evidence_files",
             "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstBlockedCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
             "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -701,6 +733,7 @@
             "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
             "candidateCheckStatus": "blocked_missing_evidence_files",
             "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstBlockedCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
             "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -718,6 +751,7 @@
             "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
             "candidateCheckStatus": "blocked_missing_evidence_files",
             "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstBlockedCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
             "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -736,6 +770,7 @@
             "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
             "candidateCheckStatus": "blocked_missing_evidence_files",
             "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstBlockedCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
             "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -754,6 +789,7 @@
             "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
             "candidateCheckStatus": "blocked_missing_evidence_files",
             "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstBlockedCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
             "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -772,6 +808,7 @@
             "readyForResultEntry": "missing_evidence_files",
             "candidateCheckStatus": "blocked_missing_evidence_files",
             "candidateBlockedWhileCaseReports": "missing_evidence_files",
+            "firstBlockedCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
             "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -790,6 +827,7 @@
             "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
             "candidateCheckStatus": "blocked_missing_evidence_files",
             "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstBlockedCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
             "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -823,6 +861,7 @@
         "blockedCaseCount": 8,
         "readyCaseCount": 0,
         "firstBlockedCaseId": "native-pattern-generated-grid",
+        "firstBlockedCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
         "firstCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
         "captureCommandCount": 8,
         "candidateReadinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -837,6 +876,7 @@
             "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
             "candidateCheckStatus": "blocked_missing_evidence_files",
             "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstBlockedCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
             "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -855,6 +895,7 @@
             "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
             "candidateCheckStatus": "blocked_missing_evidence_files",
             "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstBlockedCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
             "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -873,6 +914,7 @@
             "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
             "candidateCheckStatus": "blocked_missing_evidence_files",
             "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstBlockedCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
             "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -890,6 +932,7 @@
             "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
             "candidateCheckStatus": "blocked_missing_evidence_files",
             "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstBlockedCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
             "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -908,6 +951,7 @@
             "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
             "candidateCheckStatus": "blocked_missing_evidence_files",
             "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstBlockedCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
             "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -926,6 +970,7 @@
             "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
             "candidateCheckStatus": "blocked_missing_evidence_files",
             "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstBlockedCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
             "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -944,6 +989,7 @@
             "readyForResultEntry": "missing_evidence_files",
             "candidateCheckStatus": "blocked_missing_evidence_files",
             "candidateBlockedWhileCaseReports": "missing_evidence_files",
+            "firstBlockedCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
             "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -962,6 +1008,7 @@
             "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
             "candidateCheckStatus": "blocked_missing_evidence_files",
             "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstBlockedCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
             "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -995,6 +1042,7 @@
         "blockedCaseCount": 8,
         "readyCaseCount": 0,
         "firstBlockedCaseId": "native-pattern-generated-grid",
+        "firstBlockedCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
         "firstCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
         "captureCommandCount": 8,
         "candidateReadinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -1009,6 +1057,7 @@
             "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
             "candidateCheckStatus": "blocked_missing_evidence_files",
             "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstBlockedCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
             "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -1027,6 +1076,7 @@
             "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
             "candidateCheckStatus": "blocked_missing_evidence_files",
             "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstBlockedCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
             "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -1045,6 +1095,7 @@
             "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
             "candidateCheckStatus": "blocked_missing_evidence_files",
             "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstBlockedCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
             "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -1062,6 +1113,7 @@
             "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
             "candidateCheckStatus": "blocked_missing_evidence_files",
             "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstBlockedCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
             "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -1080,6 +1132,7 @@
             "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
             "candidateCheckStatus": "blocked_missing_evidence_files",
             "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstBlockedCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
             "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -1098,6 +1151,7 @@
             "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
             "candidateCheckStatus": "blocked_missing_evidence_files",
             "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstBlockedCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
             "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -1116,6 +1170,7 @@
             "readyForResultEntry": "missing_evidence_files",
             "candidateCheckStatus": "blocked_missing_evidence_files",
             "candidateBlockedWhileCaseReports": "missing_evidence_files",
+            "firstBlockedCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
             "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -1134,6 +1189,7 @@
             "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
             "candidateCheckStatus": "blocked_missing_evidence_files",
             "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+            "firstBlockedCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
             "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -1161,6 +1217,9 @@
         "测试所有 UI",
         "测试所有功能",
         "测试用例尽可能覆盖"
+      ],
+      "firstBlockedCaptureCommands": [
+        "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence"
       ],
       "firstCaptureCommands": [
         "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence"
@@ -1194,6 +1253,9 @@
         "测试所有功能",
         "测试用例尽可能覆盖"
       ],
+      "firstBlockedCaptureCommands": [
+        "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence"
+      ],
       "firstCaptureCommands": [
         "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence"
       ],
@@ -1224,6 +1286,9 @@
         "测试所有 UI",
         "测试所有功能",
         "测试用例尽可能覆盖"
+      ],
+      "firstBlockedCaptureCommands": [
+        "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence"
       ],
       "firstCaptureCommands": [
         "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence"
@@ -1258,6 +1323,9 @@
         "测试所有 UI",
         "测试所有功能",
         "测试用例尽可能覆盖"
+      ],
+      "firstBlockedCaptureCommands": [
+        "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence"
       ],
       "firstCaptureCommands": [
         "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence"
@@ -1298,6 +1366,9 @@
         "测试所有功能",
         "测试用例尽可能覆盖"
       ],
+      "firstBlockedCaptureCommands": [
+        "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence"
+      ],
       "firstCaptureCommands": [
         "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence"
       ],
@@ -1332,6 +1403,9 @@
         "测试所有功能",
         "测试用例尽可能覆盖"
       ],
+      "firstBlockedCaptureCommands": [
+        "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence"
+      ],
       "firstCaptureCommands": [
         "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence"
       ],
@@ -1364,6 +1438,9 @@
         "测试所有 UI",
         "测试所有功能",
         "测试用例尽可能覆盖"
+      ],
+      "firstBlockedCaptureCommands": [
+        "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence"
       ],
       "firstCaptureCommands": [
         "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence"
@@ -1398,6 +1475,9 @@
         "测试所有 UI",
         "测试所有功能",
         "测试用例尽可能覆盖"
+      ],
+      "firstBlockedCaptureCommands": [
+        "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence"
       ],
       "firstCaptureCommands": [
         "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence"

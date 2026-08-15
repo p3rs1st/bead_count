@@ -1,6 +1,6 @@
 # Native Manual Blocker Action Matrix
 
-Generated: 2026-08-15T14:00:46.294Z
+Generated: 2026-08-15T14:11:51.938Z
 
 This file is generated from `docs/test-cases/completion-audit-report.json` and is not completion evidence.
 
@@ -60,7 +60,7 @@ This file is generated from `docs/test-cases/completion-audit-report.json` and i
 
 - native-pattern-generated-grid
   - Blocking requirements: 多次测试并保证功能正确性; 导入拼豆图纸并自动识别数量; 方便使用：常用流程可快捷完成且状态清晰; 测试所有 UI; 测试所有功能; 测试用例尽可能覆盖
-  - First capture commands:
+  - First blocked capture commands:
     - `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
   - Full capture commands (2):
     - `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
@@ -74,7 +74,7 @@ This file is generated from `docs/test-cases/completion-audit-report.json` and i
   - Blocked until: native target signal, session preflight, real capture evidence, completed candidate readiness, candidate apply, and zero-blocker completion audit all pass
 - native-pattern-downloaded-webp
   - Blocking requirements: 多次测试并保证功能正确性; 导入拼豆图纸并自动识别数量; 方便使用：常用流程可快捷完成且状态清晰; 测试所有 UI; 测试所有功能; 测试用例尽可能覆盖
-  - First capture commands:
+  - First blocked capture commands:
     - `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence`
   - Full capture commands (2):
     - `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence`
@@ -88,7 +88,7 @@ This file is generated from `docs/test-cases/completion-audit-report.json` and i
   - Blocked until: native target signal, session preflight, real capture evidence, completed candidate readiness, candidate apply, and zero-blocker completion audit all pass
 - native-excel-import
   - Blocking requirements: 多次测试并保证功能正确性; 方便使用：常用流程可快捷完成且状态清晰; 测试所有 UI; 测试所有功能; 测试用例尽可能覆盖
-  - First capture commands:
+  - First blocked capture commands:
     - `CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence`
   - Full capture commands (4):
     - `CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence`
@@ -104,7 +104,7 @@ This file is generated from `docs/test-cases/completion-audit-report.json` and i
   - Blocked until: native target signal, session preflight, real capture evidence, completed candidate readiness, candidate apply, and zero-blocker completion audit all pass
 - native-backup-import
   - Blocking requirements: 多次测试并保证功能正确性; 支持导入导出账号内容; 方便使用：常用流程可快捷完成且状态清晰; 测试所有 UI; 测试所有功能; 测试用例尽可能覆盖
-  - First capture commands:
+  - First blocked capture commands:
     - `CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence`
   - Full capture commands (9):
     - `CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence`
@@ -125,7 +125,7 @@ This file is generated from `docs/test-cases/completion-audit-report.json` and i
   - Blocked until: native target signal, session preflight, real capture evidence, completed candidate readiness, candidate apply, and zero-blocker completion audit all pass
 - native-export-share-sheets
   - Blocking requirements: 多次测试并保证功能正确性; 支持导入导出账号内容; 方便使用：常用流程可快捷完成且状态清晰; 测试所有 UI; 测试所有功能; 测试用例尽可能覆盖
-  - First capture commands:
+  - First blocked capture commands:
     - `CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence`
   - Full capture commands (4):
     - `CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence`
@@ -141,7 +141,7 @@ This file is generated from `docs/test-cases/completion-audit-report.json` and i
   - Blocked until: native target signal, session preflight, real capture evidence, completed candidate readiness, candidate apply, and zero-blocker completion audit all pass
 - native-runtime-responsiveness
   - Blocking requirements: 使用功能按钮时不能无提示卡住，长操作完成时提示; 多次测试并保证功能正确性; 方便使用：常用流程可快捷完成且状态清晰; 测试所有 UI; 测试所有功能; 测试用例尽可能覆盖
-  - First capture commands:
+  - First blocked capture commands:
     - `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence`
   - Full capture commands (3):
     - `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence`
@@ -156,7 +156,7 @@ This file is generated from `docs/test-cases/completion-audit-report.json` and i
   - Blocked until: native target signal, session preflight, real capture evidence, completed candidate readiness, candidate apply, and zero-blocker completion audit all pass
 - native-zoom-gesture
   - Blocking requirements: UI 符合现代审美且可读; 多次测试并保证功能正确性; 方便使用：常用流程可快捷完成且状态清晰; 测试所有 UI; 测试所有功能; 测试用例尽可能覆盖
-  - First capture commands:
+  - First blocked capture commands:
     - `CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence`
   - Full capture commands (4):
     - `CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence`
@@ -172,7 +172,7 @@ This file is generated from `docs/test-cases/completion-audit-report.json` and i
   - Blocked until: native target signal, session preflight, real capture evidence, completed candidate readiness, candidate apply, and zero-blocker completion audit all pass
 - human-visual-review
   - Blocking requirements: UI 符合现代审美且可读; 多次测试并保证功能正确性; 方便使用：常用流程可快捷完成且状态清晰; 测试所有 UI; 测试所有功能; 测试用例尽可能覆盖
-  - First capture commands:
+  - First blocked capture commands:
     - `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence`
   - Full capture commands (3):
     - `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence`
@@ -192,7 +192,7 @@ This file is generated from `docs/test-cases/completion-audit-report.json` and i
   - Status: partial
   - Cases blocked: 8/8
   - First blocked case: native-pattern-generated-grid
-  - First capture: `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
+  - First blocked capture: `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
   - Candidate readiness: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
   - Candidate apply: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
   - Native cases: native-pattern-generated-grid, native-pattern-downloaded-webp, native-excel-import, native-backup-import, native-export-share-sheets, native-runtime-responsiveness, native-zoom-gesture, human-visual-review
@@ -201,7 +201,7 @@ This file is generated from `docs/test-cases/completion-audit-report.json` and i
   - Status: partial
   - Cases blocked: 2/2
   - First blocked case: native-pattern-generated-grid
-  - First capture: `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
+  - First blocked capture: `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
   - Candidate readiness: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
   - Candidate apply: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
   - Native cases: native-pattern-generated-grid, native-pattern-downloaded-webp
@@ -210,7 +210,7 @@ This file is generated from `docs/test-cases/completion-audit-report.json` and i
   - Status: partial
   - Cases blocked: 2/2
   - First blocked case: native-backup-import
-  - First capture: `CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence`
+  - First blocked capture: `CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence`
   - Candidate readiness: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
   - Candidate apply: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
   - Native cases: native-backup-import, native-export-share-sheets
@@ -219,7 +219,7 @@ This file is generated from `docs/test-cases/completion-audit-report.json` and i
   - Status: partial
   - Cases blocked: 1/1
   - First blocked case: native-runtime-responsiveness
-  - First capture: `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence`
+  - First blocked capture: `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence`
   - Candidate readiness: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
   - Candidate apply: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
   - Native cases: native-runtime-responsiveness
@@ -228,7 +228,7 @@ This file is generated from `docs/test-cases/completion-audit-report.json` and i
   - Status: partial
   - Cases blocked: 2/2
   - First blocked case: native-zoom-gesture
-  - First capture: `CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence`
+  - First blocked capture: `CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence`
   - Candidate readiness: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
   - Candidate apply: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
   - Native cases: native-zoom-gesture, human-visual-review
@@ -237,7 +237,7 @@ This file is generated from `docs/test-cases/completion-audit-report.json` and i
   - Status: partial
   - Cases blocked: 8/8
   - First blocked case: native-pattern-generated-grid
-  - First capture: `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
+  - First blocked capture: `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
   - Candidate readiness: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
   - Candidate apply: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
   - Native cases: native-pattern-generated-grid, native-pattern-downloaded-webp, native-excel-import, native-backup-import, native-export-share-sheets, native-runtime-responsiveness, native-zoom-gesture, human-visual-review
@@ -246,7 +246,7 @@ This file is generated from `docs/test-cases/completion-audit-report.json` and i
   - Status: partial
   - Cases blocked: 8/8
   - First blocked case: native-pattern-generated-grid
-  - First capture: `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
+  - First blocked capture: `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
   - Candidate readiness: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
   - Candidate apply: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
   - Native cases: native-pattern-generated-grid, native-pattern-downloaded-webp, native-excel-import, native-backup-import, native-export-share-sheets, native-runtime-responsiveness, native-zoom-gesture, human-visual-review
@@ -255,7 +255,7 @@ This file is generated from `docs/test-cases/completion-audit-report.json` and i
   - Status: partial
   - Cases blocked: 8/8
   - First blocked case: native-pattern-generated-grid
-  - First capture: `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
+  - First blocked capture: `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
   - Candidate readiness: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
   - Candidate apply: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
   - Native cases: native-pattern-generated-grid, native-pattern-downloaded-webp, native-excel-import, native-backup-import, native-export-share-sheets, native-runtime-responsiveness, native-zoom-gesture, human-visual-review
@@ -264,7 +264,7 @@ This file is generated from `docs/test-cases/completion-audit-report.json` and i
   - Status: partial
   - Cases blocked: 8/8
   - First blocked case: native-pattern-generated-grid
-  - First capture: `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
+  - First blocked capture: `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
   - Candidate readiness: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
   - Candidate apply: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
   - Native cases: native-pattern-generated-grid, native-pattern-downloaded-webp, native-excel-import, native-backup-import, native-export-share-sheets, native-runtime-responsiveness, native-zoom-gesture, human-visual-review
