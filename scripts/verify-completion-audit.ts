@@ -34401,6 +34401,90 @@ assert(
   "native target current signal summary must keep all diagnostic signals out of completion evidence",
 );
 assert.equal(
+  currentNativeTargetSignalStatus.acceptableNewSignals.length,
+  3,
+  "native target signal source summary must be built from the canonical three acceptable signal sources",
+);
+const nativeTargetSignalSourceSummary = [
+  {
+    id: "online-adb-device",
+    acceptableSignal: currentNativeTargetSignalStatus.acceptableNewSignals[0],
+    evidenceArtifacts: [
+      "docs/test-cases/native-target-signal-report.json",
+      currentNativeTargetSignalStatus.waitReportEvidence,
+      currentNativeTargetSignalStatus.hostCapability.evidence,
+      currentNativeTargetSignalStatus.wirelessAdb.evidence,
+    ],
+    observedAvailable: currentNativeTargetSignalStatus.onlineAdbDeviceCount > 0,
+    observedDetail: {
+      targetSignalOnlineAdbDeviceCount: currentNativeTargetSignalStatus.onlineAdbDeviceCount,
+      hostCapabilityOnlineAdbDeviceCount: currentNativeTargetSignalStatus.hostCapability.onlineAdbDeviceCount,
+      wirelessAdbOnlineDeviceCount: currentNativeTargetSignalStatus.wirelessAdb.onlineAdbDeviceCount,
+      wirelessAdbMdnsServiceCount: currentNativeTargetSignalStatus.wirelessAdb.mdnsServiceCount,
+    },
+    nextAction: "Connect a real Android device, or pair/connect one through the guarded wireless adb helper.",
+    completionEvidence: false,
+  },
+  {
+    id: "kvm-accelerated-emulator",
+    acceptableSignal: currentNativeTargetSignalStatus.acceptableNewSignals[1],
+    evidenceArtifacts: [
+      "docs/test-cases/native-target-signal-report.json",
+      currentNativeTargetSignalStatus.waitReportEvidence,
+      currentNativeTargetSignalStatus.hostCapability.evidence,
+    ],
+    observedAvailable:
+      currentNativeTargetSignalStatus.devKvmExists &&
+      currentNativeTargetSignalStatus.hardwareAcceleratedEmulatorAvailable,
+    observedDetail: {
+      targetSignalDevKvmExists: currentNativeTargetSignalStatus.devKvmExists,
+      targetSignalHardwareAccelerationAvailable:
+        currentNativeTargetSignalStatus.hardwareAcceleratedEmulatorAvailable,
+      hostCapabilityDevKvmExists: currentNativeTargetSignalStatus.hostCapability.devKvmExists,
+      hostCapabilityHardwareAccelerationAvailable:
+        currentNativeTargetSignalStatus.hostCapability.hardwareAcceleratedEmulatorAvailable,
+      nestedVirtualizationExposedToGuest:
+        currentNativeTargetSignalStatus.hostCapability.nestedVirtualizationExposedToGuest,
+    },
+    nextAction: "Move to a host where /dev/kvm exists and emulator -accel-check succeeds.",
+    completionEvidence: false,
+  },
+  {
+    id: "stable-simulator-session",
+    acceptableSignal: currentNativeTargetSignalStatus.acceptableNewSignals[2],
+    evidenceArtifacts: [
+      "docs/test-cases/native-target-signal-report.json",
+      "docs/test-cases/native-unblocker-report.json",
+      "docs/test-cases/native-manual-session-preflight-report.json",
+    ],
+    observedAvailable: false,
+    observedDetail: {
+      localTargetSignalAvailable: currentNativeTargetSignalStatus.localTargetSignalAvailable,
+      priorPackageReuseAlreadyBlocked: nativeUnblockerReport.priorRuntimeEvidence.packageReuseAlreadyTriedAndBlocked,
+      priorQuickCaptureAlreadyBlocked: nativeUnblockerReport.priorRuntimeEvidence.quickCaptureAlreadyTriedAndBlocked,
+      postSignalActionsExecutableNow: afterTargetSignalActions.every((action) => action.executableNow),
+    },
+    nextAction:
+      "Provide a stable simulator session that can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
+    completionEvidence: false,
+  },
+];
+assert.deepEqual(
+  nativeTargetSignalSourceSummary.map((source) => source.acceptableSignal),
+  currentNativeTargetSignalStatus.acceptableNewSignals,
+  "native target signal source summary must preserve canonical signal ordering",
+);
+assert(
+  nativeTargetSignalSourceSummary.every((source) => source.observedAvailable === false && source.completionEvidence === false),
+  "native target signal source summary must keep every current source unavailable and non-completion",
+);
+for (const source of nativeTargetSignalSourceSummary) {
+  assert(source.evidenceArtifacts.length > 0, `${source.id} signal source must expose evidence artifacts`);
+  for (const artifact of source.evidenceArtifacts) {
+    assertArtifactReadyOrGeneratedByCompletionAudit(artifact, `${source.id} signal source evidence artifact`);
+  }
+}
+assert.equal(
   guardedNativeSessionCommand.command,
   nativeManualNextActionsReport.recommendedSession.guardedAllInOneCommand,
   "guarded native session command must mirror the canonical next-actions session command",
@@ -34945,6 +35029,8 @@ const finalCompletionDecisionAudit = {
     nativeTargetAcceptableNewSignals: nativeManualTargetSignalIntakeAudit.acceptableNewSignals,
     nativeTargetAcceptableNewSignalCount: nativeManualTargetSignalIntakeAudit.acceptableNewSignals.length,
     nativeTargetCurrentSignalSummary,
+    nativeTargetSignalSourceSummary,
+    nativeTargetSignalSourceSummaryCount: nativeTargetSignalSourceSummary.length,
     currentActionBoundarySummary,
     currentActionBoundarySummaryCount: currentActionBoundarySummary.allowedNowActionCount,
     currentWaitActionExecutableNow: currentWaitAction.executableNow,
@@ -35977,6 +36063,30 @@ assert(
     finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.hostCapability.completionEvidence === false &&
     finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.wirelessAdb.completionEvidence === false,
   "final completion decision audit native target signal summary must preserve non-completion boundary",
+);
+assert.deepEqual(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeTargetSignalSourceSummary,
+  nativeTargetSignalSourceSummary,
+  "final completion decision audit must expose native target signal source summary",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeTargetSignalSourceSummaryCount,
+  finalCompletionDecisionAudit.inspectedEvidence.nativeTargetAcceptableNewSignalCount,
+  "final completion decision audit signal source summary count must align with acceptable signal count",
+);
+assert.deepEqual(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeTargetSignalSourceSummary.map(
+    (source: { acceptableSignal: string }) => source.acceptableSignal,
+  ),
+  finalCompletionDecisionAudit.inspectedEvidence.nativeTargetAcceptableNewSignals,
+  "final completion decision audit signal source summary must preserve acceptable signal ordering",
+);
+assert(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeTargetSignalSourceSummary.every(
+    (source: { observedAvailable: boolean; completionEvidence: boolean; evidenceArtifacts: string[] }) =>
+      source.observedAvailable === false && source.completionEvidence === false && source.evidenceArtifacts.length > 0,
+  ),
+  "final completion decision audit signal source summary must keep current sources unavailable and non-completion",
 );
 assert.deepEqual(
   finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary,
@@ -38683,6 +38793,18 @@ const completionAuditMarkdown = [
   `    - wireless evidence=\`${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.wirelessAdb.evidence}\`; status=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.wirelessAdb.status}; runGate=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.wirelessAdb.executionEnabled}; localSignal=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.wirelessAdb.localNativeTargetSignalAvailable}; onlineAdb=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.wirelessAdb.onlineAdbDeviceCount}; mdns=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.wirelessAdb.mdnsServiceCount}; connect=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.wirelessAdb.connectServiceCount}; pair=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.wirelessAdb.pairingServiceCount}; completionEvidence=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.wirelessAdb.completionEvidence}`,
   `    - diagnostics actions=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.diagnosticBoundary.diagnosticActionCount}; executable=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.diagnosticBoundary.diagnosticActionsExecutableNow}; completionEvidence=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.diagnosticBoundary.diagnosticActionsCompletionEvidence}; canRepeat=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.diagnosticBoundary.canRepeatBlockedNativeAttempts}; localUnblocker=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.diagnosticBoundary.localUnblockerAvailable}`,
   `    - blockingSignals=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.blockingSignalCount}; acceptableSignals=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.acceptableNewSignalCount}; completionEvidence=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.completionEvidence}`,
+  "  - Native target signal source summary:",
+  ...finalCompletionDecisionAudit.inspectedEvidence.nativeTargetSignalSourceSummary.map(
+    (source: {
+      id: string;
+      acceptableSignal: string;
+      evidenceArtifacts: string[];
+      observedAvailable: boolean;
+      nextAction: string;
+      completionEvidence: boolean;
+    }) =>
+      `    - ${source.id}: available=${source.observedAvailable}; signal=${source.acceptableSignal}; evidence=${source.evidenceArtifacts.map((artifact) => `\`${artifact}\``).join(", ")}; next=${source.nextAction}; completionEvidence=${source.completionEvidence}`,
+  ),
   "  - Current action boundary:",
   `    - status=${finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.status}; gateClosed=${finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.gateClosed}; allowedNow=${finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.allowedNowActionCount}; allowedCompletionEvidence=${finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.allowedNowCompletionEvidenceCount}; deferred=${finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.deferredCommandCount}; prohibited=${finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.prohibitedActionCount}; postSignalExecutable=${finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.postSignalActionsExecutableNow}; guardedExecutable=${finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.guardedNativeSessionExecutableNow}; completionEvidence=${finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.completionEvidence}`,
   `    - executionSemantics allowedScope=${finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.executionSemantics.allowedNowScope}; deferredScope=${finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.executionSemantics.deferredScope}; waitProbeExecutable=${finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.executionSemantics.waitProbeExecutableNow}; completionGateExecutable=${finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.executionSemantics.completionGateExecutableNow}; diagnosticProbeExecutable=${finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.executionSemantics.diagnosticProbeExecutableNowCount}; postSignalGateExecutable=${finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.executionSemantics.postSignalGateExecutableNow}; guardedSessionExecutable=${finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.executionSemantics.guardedNativeSessionExecutableNow}; executableClearsBlockers=${!finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.executionSemantics.executableNowDoesNotClearBlockers}; completionEvidence=${finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.executionSemantics.completionEvidence}`,
@@ -40321,6 +40443,20 @@ assert(
     ) &&
     completionAuditMarkdown.includes(
       `    - blockingSignals=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.blockingSignalCount}; acceptableSignals=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.acceptableNewSignalCount}; completionEvidence=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.completionEvidence}`,
+    ) &&
+    completionAuditMarkdown.includes("  - Native target signal source summary:") &&
+    finalCompletionDecisionAudit.inspectedEvidence.nativeTargetSignalSourceSummary.every(
+      (source: {
+        id: string;
+        acceptableSignal: string;
+        evidenceArtifacts: string[];
+        observedAvailable: boolean;
+        nextAction: string;
+        completionEvidence: boolean;
+      }) =>
+        completionAuditMarkdown.includes(
+          `    - ${source.id}: available=${source.observedAvailable}; signal=${source.acceptableSignal}; evidence=${source.evidenceArtifacts.map((artifact) => `\`${artifact}\``).join(", ")}; next=${source.nextAction}; completionEvidence=${source.completionEvidence}`,
+        ),
     ) &&
     completionAuditMarkdown.includes("  - Current action boundary:") &&
     completionAuditMarkdown.includes(
