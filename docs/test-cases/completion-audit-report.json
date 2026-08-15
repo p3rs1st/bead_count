@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-15T16:56:04.245Z",
+  "generatedAt": "2026-08-15T17:00:25.321Z",
   "sourceSnapshots": [
     {
       "file": "App.tsx",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "f927c1914cee1ca28bf91c7966a230184dee3a3a37748b6d4f5f49009ace2465"
+      "sha256": "26a6eb004a8e4d835ae5870306439ef025175617ebd900a1352bde40048d4d73"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -315,7 +315,7 @@
     },
     {
       "file": "docs/test-cases/test-evidence-integrity-report.json",
-      "sha256": "8e5e489aecc0fa6ca5ea81f05705e3c53cd13bbf959c157e5cdcf172c67aef8e"
+      "sha256": "b82ddb4d8aa69dca67e2116b8920aebebfb9eca5c45ef0a5a6aaafb0cbeb4e5d"
     },
     {
       "file": "docs/test-cases/disabled-state-consistency-report.json",
@@ -367,7 +367,7 @@
     },
     {
       "file": "docs/test-cases/native-target-handoff-consistency-report.json",
-      "sha256": "6f086e4b22153377bd46fc2de99702399c9bbc1444dcae9bcd4e40884aef441d"
+      "sha256": "7e1fadcc176ee7855faf562a98530f031a4dbed0281e5a1d6930bb6a3e192cfd"
     },
     {
       "file": "docs/test-cases/native-target-signal-wait-report.json",
@@ -427,11 +427,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-handoff.md",
-      "sha256": "a1767a404a06f7324e581ab4bc7bb87245d22a842c33f8d5137a8602b6da8615"
+      "sha256": "5cb2e68e14d68c403617d93a762313e770bbb05a2a7fbfa343b8de4104e8aa7f"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "65dd288ac0f34fed7c301b9a1a1518dfc82de7e5e03712c9a7d58c6d84e03d62"
+      "sha256": "a35c1d715e9616593687383c963f5e94623648e9754b0976e1d40c85b8edadb8"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
@@ -451,7 +451,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-negative-report.json",
-      "sha256": "d8a8dccfe35938bbb72617c5b7a70b406b009552861090b11eaec08fab17dc19"
+      "sha256": "af3666a6c47b5951cd1a66bbe3be0623cdfaac008684e3484ea39c74287f07a2"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
@@ -9547,7 +9547,7 @@
     },
     "savedEvidenceIntegrity": {
       "fileCount": 732,
-      "totalBytes": 34085915,
+      "totalBytes": 34104973,
       "downloadedPatternFormat": "webp",
       "downloadedPatternTotalBeads": 680,
       "downloadedPatternColorCount": 15,
@@ -10509,6 +10509,105 @@
       "nativeManualInvalidCaptureArtifactReasons": 1,
       "nativeManualInvalidCaptureStaleSourceCount": 31,
       "nativeManualInvalidCaptureCompletionEvidence": false,
+      "nativeManualInvalidCaptureReasonSummary": [
+        {
+          "reasonCategory": "stale_app_source_fingerprint",
+          "count": 31,
+          "staleSourceFingerprint": true,
+          "completionEvidence": false,
+          "requiresRecapture": true
+        }
+      ],
+      "nativeManualInvalidCaptureCaseSummary": [
+        {
+          "caseId": "native-pattern-generated-grid",
+          "invalidArtifactCount": 2,
+          "invalidLabelCount": 2,
+          "firstLabel": "busy",
+          "nextCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+          "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
+          "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+          "completionEvidence": false,
+          "requiresRecapture": true
+        },
+        {
+          "caseId": "native-pattern-downloaded-webp",
+          "invalidArtifactCount": 2,
+          "invalidLabelCount": 2,
+          "firstLabel": "picker",
+          "nextCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
+          "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
+          "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+          "completionEvidence": false,
+          "requiresRecapture": true
+        },
+        {
+          "caseId": "native-excel-import",
+          "invalidArtifactCount": 4,
+          "invalidLabelCount": 4,
+          "firstLabel": "before",
+          "nextCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+          "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
+          "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+          "completionEvidence": false,
+          "requiresRecapture": true
+        },
+        {
+          "caseId": "native-backup-import",
+          "invalidArtifactCount": 9,
+          "invalidLabelCount": 9,
+          "firstLabel": "before",
+          "nextCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+          "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+          "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+          "completionEvidence": false,
+          "requiresRecapture": true
+        },
+        {
+          "caseId": "native-export-share-sheets",
+          "invalidArtifactCount": 4,
+          "invalidLabelCount": 4,
+          "firstLabel": "inventory-share-sheet",
+          "nextCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
+          "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
+          "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+          "completionEvidence": false,
+          "requiresRecapture": true
+        },
+        {
+          "caseId": "native-runtime-responsiveness",
+          "invalidArtifactCount": 3,
+          "invalidLabelCount": 3,
+          "firstLabel": "recognition",
+          "nextCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
+          "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
+          "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+          "completionEvidence": false,
+          "requiresRecapture": true
+        },
+        {
+          "caseId": "native-zoom-gesture",
+          "invalidArtifactCount": 4,
+          "invalidLabelCount": 4,
+          "firstLabel": "viewer-open",
+          "nextCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+          "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+          "readyForResultEntry": "missing_evidence_files",
+          "completionEvidence": false,
+          "requiresRecapture": true
+        },
+        {
+          "caseId": "human-visual-review",
+          "invalidArtifactCount": 3,
+          "invalidLabelCount": 3,
+          "firstLabel": "native-visual-review-inventory",
+          "nextCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
+          "canonicalNotesFile": "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
+          "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+          "completionEvidence": false,
+          "requiresRecapture": true
+        }
+      ],
       "nativeManualStaleAppSourceFingerprintEvidence": 38,
       "nativeManualStaleAppSourceRecaptureCases": 8,
       "nativeManualStaleSourceOnlyCaptureCases": 7,
@@ -35272,11 +35371,11 @@
         },
         {
           "file": "docs/test-cases/native-manual-blocker-action-matrix.json",
-          "sha256": "2d3019a2668529a6aed8a585ebdde1d284f732653df5a0bacf0ba55e0a2f6d83"
+          "sha256": "0dff50a076e857782700260a7aa74b674445dfd2fd5647ef8f984773f8d59f8f"
         },
         {
           "file": "docs/test-cases/native-manual-blocker-action-matrix.md",
-          "sha256": "147ccfcedad4ea676577e419379b4092d6f613c29650ba5a3b77fc203114a8bf"
+          "sha256": "77eeb3a896000fa0df6c1f536f5cee7fe701170e464bb013981b4da888d1f587"
         },
         {
           "file": "docs/test-cases/patterns/pixelbeads-cute-cat.json",
@@ -35450,7 +35549,7 @@
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "f927c1914cee1ca28bf91c7966a230184dee3a3a37748b6d4f5f49009ace2465"
+          "sha256": "26a6eb004a8e4d835ae5870306439ef025175617ebd900a1352bde40048d4d73"
         },
         {
           "file": "scripts/verify-native-target-handoff-consistency.ts",
@@ -35702,7 +35801,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "65dd288ac0f34fed7c301b9a1a1518dfc82de7e5e03712c9a7d58c6d84e03d62"
+          "sha256": "a35c1d715e9616593687383c963f5e94623648e9754b0976e1d40c85b8edadb8"
         },
         {
           "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -36400,11 +36499,11 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "65dd288ac0f34fed7c301b9a1a1518dfc82de7e5e03712c9a7d58c6d84e03d62"
+          "sha256": "a35c1d715e9616593687383c963f5e94623648e9754b0976e1d40c85b8edadb8"
         },
         {
           "file": "docs/test-cases/native-manual-handoff.md",
-          "sha256": "a1767a404a06f7324e581ab4bc7bb87245d22a842c33f8d5137a8602b6da8615"
+          "sha256": "5cb2e68e14d68c403617d93a762313e770bbb05a2a7fbfa343b8de4104e8aa7f"
         },
         {
           "file": "docs/verification.md",
@@ -37897,7 +37996,7 @@
         ".jpg": 9,
         ".webp": 2
       },
-      "totalBytes": 34085915,
+      "totalBytes": 34104973,
       "allowedEmptyFileCount": 12,
       "allowedInvalidSignatureFiles": [
         "docs/test-cases/ui/web-invalid-backup.zip"
@@ -39019,7 +39118,7 @@
         "candidateSkeleton": "d9a7bd7dea73b53039ce4e5e6875679fa8a64486f3ae29871060aa7d77eefbb0",
         "draftReport": "f07704ae843cd5335a3f9c750870b64eb2a0f165778af4f032c369e9149d46c2",
         "evidenceGapsReport": "1bcc9d8301631132d30fcae4f19cbc0b74dace1af2bd3ad0e25947aa830fd3af",
-        "handoffReport": "65dd288ac0f34fed7c301b9a1a1518dfc82de7e5e03712c9a7d58c6d84e03d62"
+        "handoffReport": "a35c1d715e9616593687383c963f5e94623648e9754b0976e1d40c85b8edadb8"
       }
     },
     "nativeManualExecutionQueueNegativeLimitation": "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence, incomplete capture manifests fail queue generation, duplicated upstream capture commands are rejected before result entry, and malformed upstream capture labels are rejected before result entry. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",

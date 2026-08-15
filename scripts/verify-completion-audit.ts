@@ -28894,6 +28894,60 @@ assert.deepEqual(
   },
   "native manual invalid capture artifact audit must not claim completion evidence",
 );
+const nativeManualInvalidCaptureReasonSummary = Object.entries(
+  nativeManualInvalidCaptureArtifactAudit.reasonCategoryCounts,
+).map(([reasonCategory, count]) => ({
+  reasonCategory,
+  count,
+  staleSourceFingerprint: reasonCategory === "stale_app_source_fingerprint",
+  completionEvidence: nativeManualInvalidCaptureArtifactAudit.completionBoundary.completionEvidence,
+  requiresRecapture: nativeManualInvalidCaptureArtifactAudit.completionBoundary.requiresRecapture,
+}));
+const nativeManualInvalidCaptureCaseSummary = nativeManualInvalidCaptureArtifactAudit.caseRows.map((caseRow) => {
+  const readinessCase = nativeManualNextActionReadinessAudit.cases.find((item) => item.id === caseRow.caseId);
+  return {
+    caseId: caseRow.caseId,
+    invalidArtifactCount: caseRow.invalidArtifactCount,
+    invalidLabelCount: caseRow.labels.length,
+    firstLabel: caseRow.labels[0] ?? "none",
+    nextCaptureCommand: caseRow.firstRecaptureCommand,
+    canonicalNotesFile: readinessCase?.canonicalNotesFile ?? "unknown",
+    readyForResultEntry: readinessCase?.readyForResultEntry ?? "unknown",
+    completionEvidence: nativeManualInvalidCaptureArtifactAudit.completionBoundary.completionEvidence,
+    requiresRecapture: nativeManualInvalidCaptureArtifactAudit.completionBoundary.requiresRecapture,
+  };
+});
+assert.equal(
+  nativeManualInvalidCaptureReasonSummary.reduce((total, row) => total + row.count, 0),
+  nativeManualInvalidCaptureArtifactAudit.invalidArtifactCount,
+  "native manual invalid capture reason summary must account for every invalid artifact",
+);
+assert(
+  nativeManualInvalidCaptureReasonSummary.every((row) => row.completionEvidence === false && row.requiresRecapture),
+  "native manual invalid capture reason summary must preserve completion boundary",
+);
+assert.deepEqual(
+  nativeManualInvalidCaptureCaseSummary.map((row) => row.caseId),
+  nativeManualInvalidCaptureArtifactAudit.caseRows.map((row) => row.caseId),
+  "native manual invalid capture case summary must preserve invalid capture case order",
+);
+assert.equal(
+  nativeManualInvalidCaptureCaseSummary.reduce((total, row) => total + row.invalidArtifactCount, 0),
+  nativeManualInvalidCaptureArtifactAudit.invalidArtifactCount,
+  "native manual invalid capture case summary must account for every invalid artifact",
+);
+assert(
+  nativeManualInvalidCaptureCaseSummary.every(
+    (row) =>
+      row.invalidArtifactCount > 0 &&
+      row.invalidLabelCount > 0 &&
+      row.nextCaptureCommand !== "none" &&
+      row.canonicalNotesFile !== "unknown" &&
+      row.completionEvidence === false &&
+      row.requiresRecapture,
+  ),
+  "native manual invalid capture case summary must expose compact recapture rows without claiming completion evidence",
+);
 assert.deepEqual(
   nativeManualArtifactCoverageAudit.cases.map((item) => item.caseId),
   nativeManualExecutionQueueReport.plan.caseIds,
@@ -33927,6 +33981,8 @@ const finalCompletionDecisionAudit = {
       nativeManualInvalidCaptureArtifactAudit.reasonCategoryCounts.stale_app_source_fingerprint ?? 0,
     nativeManualInvalidCaptureCompletionEvidence:
       nativeManualInvalidCaptureArtifactAudit.completionBoundary.completionEvidence,
+    nativeManualInvalidCaptureReasonSummary,
+    nativeManualInvalidCaptureCaseSummary,
     nativeManualStaleAppSourceFingerprintEvidence: nativeManualBlockerSummary.staleAppSourceFingerprintEvidence,
     nativeManualStaleAppSourceRecaptureCases: nativeManualBlockerSummary.staleAppSourceRecapture.caseCount,
     nativeManualStaleSourceOnlyCaptureCases: nativeManualBlockerSummary.staleSourceOnlyCapture.caseCount,
@@ -34974,6 +35030,49 @@ assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureCompletionEvidence,
   false,
   "final completion decision audit must prove invalid capture artifact audit is not completion evidence",
+);
+assert.deepEqual(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureReasonSummary,
+  nativeManualInvalidCaptureReasonSummary,
+  "final completion decision audit must expose compact invalid capture reason summaries",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureReasonSummary.length,
+  nativeManualInvalidCaptureArtifactAudit.reasonCount,
+  "final completion decision audit invalid capture reason summary must align with reason count",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureReasonSummary.reduce(
+    (total: number, row: { count: number }) => total + row.count,
+    0,
+  ),
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureArtifactCount,
+  "final completion decision audit invalid capture reason summary must account for every invalid artifact",
+);
+assert.deepEqual(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureCaseSummary,
+  nativeManualInvalidCaptureCaseSummary,
+  "final completion decision audit must expose compact invalid capture case summaries",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureCaseSummary.length,
+  nativeManualInvalidCaptureArtifactAudit.invalidCaseCount,
+  "final completion decision audit invalid capture case summary must align with invalid case count",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureCaseSummary.reduce(
+    (total: number, row: { invalidArtifactCount: number }) => total + row.invalidArtifactCount,
+    0,
+  ),
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureArtifactCount,
+  "final completion decision audit invalid capture case summary must account for every invalid artifact",
+);
+assert(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureCaseSummary.every(
+    (row: { completionEvidence: boolean; requiresRecapture: boolean }) =>
+      row.completionEvidence === false && row.requiresRecapture,
+  ),
+  "final completion decision audit invalid capture case summary must preserve completion boundary",
 );
 assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.finalizationCommandCount,
@@ -36764,6 +36863,32 @@ const completionAuditMarkdown = [
   `  - Native/manual capture commands ready/missing/invalid: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaptureManifestReadyCommandCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaptureManifestMissingArtifactCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaptureManifestInvalidArtifactCount}`,
   `  - Native/manual artifact matrix expected/present/missing/invalid/candidate/notes/ready/blocked: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualArtifactMatrixComplete}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualExpectedCaptureArtifacts}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualPresentCaptureArtifacts}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingCaptureArtifacts}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureArtifacts}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCandidateEvidenceArtifacts}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCanonicalNotesFiles}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualArtifactReadyCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualArtifactBlockedCases}`,
   `  - Native/manual invalid capture artifacts/cases/commands/reasons/stale/completion-evidence: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureArtifactCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureArtifactCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureArtifactCommands}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureArtifactReasons}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureStaleSourceCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureCompletionEvidence}`,
+  "  - Native/manual invalid capture reason summary:",
+  ...finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureReasonSummary.map(
+    (row: {
+      reasonCategory: string;
+      count: number;
+      staleSourceFingerprint: boolean;
+      completionEvidence: boolean;
+      requiresRecapture: boolean;
+    }) =>
+      `    - ${row.reasonCategory}: count=${row.count}; staleSource=${row.staleSourceFingerprint}; completionEvidence=${row.completionEvidence}; requiresRecapture=${row.requiresRecapture}`,
+  ),
+  "  - Native/manual invalid capture case summary:",
+  ...finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureCaseSummary.map(
+    (row: {
+      caseId: string;
+      invalidArtifactCount: number;
+      invalidLabelCount: number;
+      firstLabel: string;
+      nextCaptureCommand: string;
+      canonicalNotesFile: string;
+      readyForResultEntry: string;
+      completionEvidence: boolean;
+      requiresRecapture: boolean;
+    }) =>
+      `    - ${row.caseId}: invalid=${row.invalidArtifactCount}; labels=${row.invalidLabelCount}; firstLabel=${row.firstLabel}; nextCapture=\`${row.nextCaptureCommand}\`; notes=\`${row.canonicalNotesFile}\`; ready=${row.readyForResultEntry}; completionEvidence=${row.completionEvidence}; requiresRecapture=${row.requiresRecapture}`,
+  ),
   `  - Native/manual stale-source evidence/recapture/shortcut cases: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleAppSourceFingerprintEvidence}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleAppSourceRecaptureCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleSourceOnlyCaptureCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualShortcutExcludedCaptureCases}`,
   `  - Native/manual stale-source shortcut/excluded commands: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleSourceOnlyCaptureCommands}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualShortcutExcludedCaptureCommands}`,
   `  - Blocked exit scopes target/preflight/capture/candidate/readiness/apply/audit: ${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetSignalBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.sessionPreflightBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.captureEvidenceBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.completedCandidateBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.candidateReadinessBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.candidateApplyBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.zeroBlockerCompletionAuditBlockedExitCriteria}`,
@@ -38027,6 +38152,34 @@ assert(
     ) &&
     completionAuditMarkdown.includes(
       `  - Native/manual invalid capture artifacts/cases/commands/reasons/stale/completion-evidence: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureArtifactCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureArtifactCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureArtifactCommands}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureArtifactReasons}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureStaleSourceCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureCompletionEvidence}`,
+    ) &&
+    finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureReasonSummary.every(
+      (row: {
+        reasonCategory: string;
+        count: number;
+        staleSourceFingerprint: boolean;
+        completionEvidence: boolean;
+        requiresRecapture: boolean;
+      }) =>
+        completionAuditMarkdown.includes(
+          `    - ${row.reasonCategory}: count=${row.count}; staleSource=${row.staleSourceFingerprint}; completionEvidence=${row.completionEvidence}; requiresRecapture=${row.requiresRecapture}`,
+        ),
+    ) &&
+    finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureCaseSummary.every(
+      (row: {
+        caseId: string;
+        invalidArtifactCount: number;
+        invalidLabelCount: number;
+        firstLabel: string;
+        nextCaptureCommand: string;
+        canonicalNotesFile: string;
+        readyForResultEntry: string;
+        completionEvidence: boolean;
+        requiresRecapture: boolean;
+      }) =>
+        completionAuditMarkdown.includes(
+          `    - ${row.caseId}: invalid=${row.invalidArtifactCount}; labels=${row.invalidLabelCount}; firstLabel=${row.firstLabel}; nextCapture=\`${row.nextCaptureCommand}\`; notes=\`${row.canonicalNotesFile}\`; ready=${row.readyForResultEntry}; completionEvidence=${row.completionEvidence}; requiresRecapture=${row.requiresRecapture}`,
+        ),
     ) &&
     completionAuditMarkdown.includes(
       `  - Native/manual stale-source evidence/recapture/shortcut cases: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleAppSourceFingerprintEvidence}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleAppSourceRecaptureCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleSourceOnlyCaptureCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualShortcutExcludedCaptureCases}`,
