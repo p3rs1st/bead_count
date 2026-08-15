@@ -3312,6 +3312,7 @@ const expectedManualPlanNegativeSourceSnapshotFiles = [
 const expectedNativeUnblockerSourceSnapshotFiles = [
   "scripts/verify-native-unblocker.ts",
   "scripts/stableGeneratedReport.ts",
+  "scripts/nativeManualResultArtifacts.ts",
   "docs/test-cases/native-launch-attempt-report.json",
 ] as const;
 const expectedNativeHostCapabilitySourceSnapshotFiles = [
@@ -13405,6 +13406,7 @@ assertSourceSnapshotsCurrent(
   [
     "scripts/verify-native-target-signal.ts",
     "scripts/stableGeneratedReport.ts",
+    "scripts/nativeManualResultArtifacts.ts",
     "docs/test-cases/native-unblocker-report.json",
   ],
 );

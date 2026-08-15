@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
+import { nativeManualResultArtifactCommands } from "./nativeManualResultArtifacts";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type CommandResult = {
@@ -68,6 +69,7 @@ const EMULATOR = path.join(SDK_ROOT, "emulator", "emulator");
 const sourceSnapshotPaths = [
   "scripts/verify-native-target-signal.ts",
   "scripts/stableGeneratedReport.ts",
+  "scripts/nativeManualResultArtifacts.ts",
   "docs/test-cases/native-unblocker-report.json",
 ] as const;
 
@@ -141,9 +143,9 @@ const postSignalVerificationCommands = [
   "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
   "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
   "npm run test:native-manual-result-entry-checklist",
-  "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
-  "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
-  "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+  nativeManualResultArtifactCommands.completedCandidateInit,
+  nativeManualResultArtifactCommands.completedCandidateReadiness,
+  nativeManualResultArtifactCommands.completedCandidateApply,
   "npm run test:completion-audit",
 ] as const;
 
@@ -667,15 +669,9 @@ assert(
 );
 assert(
   report.rerunGate.shouldRepeatBlockedNativeAttempts
-    ? report.nextCommands.includes(
-        "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
-      ) &&
-        report.nextCommands.includes(
-          "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
-        ) &&
-        report.nextCommands.includes(
-          "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
-        )
+    ? report.nextCommands.includes(nativeManualResultArtifactCommands.completedCandidateInit) &&
+        report.nextCommands.includes(nativeManualResultArtifactCommands.completedCandidateReadiness) &&
+        report.nextCommands.includes(nativeManualResultArtifactCommands.completedCandidateApply)
     : report.nextCommands.every((command) => !command.includes("manual-native-results.completed-candidate.json")),
   "native target signal next commands must include completed-candidate finalization only when a native target signal is available",
 );

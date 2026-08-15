@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
+import { nativeManualResultArtifactCommands } from "./nativeManualResultArtifacts";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type CommandResult = {
@@ -34,6 +35,7 @@ const NATIVE_LAUNCH_REPORT = path.join(ARTIFACT_DIR, "native-launch-attempt-repo
 const sourceSnapshotPaths = [
   "scripts/verify-native-unblocker.ts",
   "scripts/stableGeneratedReport.ts",
+  "scripts/nativeManualResultArtifacts.ts",
   "docs/test-cases/native-launch-attempt-report.json",
 ] as const;
 
@@ -208,9 +210,9 @@ const verificationCommandsAfterNewSignal = [
   "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
   "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
   "npm run test:native-manual-result-entry-checklist",
-  "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
-  "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
-  "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+  nativeManualResultArtifactCommands.completedCandidateInit,
+  nativeManualResultArtifactCommands.completedCandidateReadiness,
+  nativeManualResultArtifactCommands.completedCandidateApply,
   "npm run test:completion-audit",
 ];
 const afterTargetSignalActions = [
@@ -571,15 +573,9 @@ assert(
   "native target gate markdown must include per-case and stale-source command source references",
 );
 assert(
-  nativeTargetGateMarkdown.includes(
-    "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
-  ) &&
-    nativeTargetGateMarkdown.includes(
-      "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
-    ) &&
-    nativeTargetGateMarkdown.includes(
-      "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
-    ),
+  nativeTargetGateMarkdown.includes(nativeManualResultArtifactCommands.completedCandidateInit) &&
+    nativeTargetGateMarkdown.includes(nativeManualResultArtifactCommands.completedCandidateReadiness) &&
+    nativeTargetGateMarkdown.includes(nativeManualResultArtifactCommands.completedCandidateApply),
   "native target gate markdown must include completed-candidate init, readiness, and apply commands before completion audit",
 );
 assert(
