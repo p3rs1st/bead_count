@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-15T18:58:07.110Z",
+  "generatedAt": "2026-08-15T19:10:40.950Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-clean-state.ts",
-      "sha256": "fd135c4993bb7637b29d87af440be3b513b59087f7dd43848643bea142d99fd6"
+      "sha256": "bf8d0d21e207a43e4dbc1a99909623d5211aaa627ce271f6e0092438bca49f55"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -43,19 +43,19 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-readiness-report.json",
-      "sha256": "efcabff4a8a3f2676bbb6dc1dc521ce810b95ceadbaecdd09c6a6924814ac48c"
+      "sha256": "55b7973872391477586bbe240571bc875bf7cf38a6ce10a0d13f3d53690f1e92"
     },
     {
       "file": "docs/test-cases/native-manual-result-readiness-negative-report.json",
-      "sha256": "f22c6264efcf2218eff00e19073e59e087b96b565cd61ed0be2e318f2a59ab74"
+      "sha256": "7f982f716f1244b993d0bc6b4b005e274c69b76c0a89538dd6286052d8efbf42"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "fd4ce4fbb12b331cc3a8ddfe5502063568eacc5330bf13f70c5b074a87e906a8"
+      "sha256": "a83eae1b4cf79983383ca2751424f26eb2c954d814c10b0215ed1bcb78bfd923"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
-      "sha256": "1dbe1a68127de7577bdf14ea9fc30646baea8e5eb80e39c7ad55d5433456dc78"
+      "sha256": "a151aa0ccb84973cd3950828b15634c16cc65b10c219db1366c7eb0b9e106d65"
     }
   ],
   "passed": true,
@@ -142,7 +142,7 @@
     "known native/manual negative-verifier temporary directories are absent",
     "no docs/test-cases .tmp-* entries remain after guardrail runs",
     "no transient manual-native-results.json.tmp-* apply files remain under docs/test-cases after guardrail runs",
-    "forbidden native/manual evidence note files are absent until real execution creates them",
+    "forbidden native/manual evidence files are absent until real execution creates them",
     "the protected live native/manual results file matches the tracked git HEAD copy",
     "readiness remains a no-op and not ready for apply without a tester candidate",
     "apply remains a no-op and does not update manual-native-results.json without a tester candidate",
@@ -167,5 +167,5 @@
     "requiresZeroBlockerCompletionAudit": true,
     "blockedUntil": "A clean local native/manual state is only a guardrail; completion still requires real native/manual evidence, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
   },
-  "limitation": "This verifier checks that native/manual result guardrails leave a clean local state: no default completed candidate, no temporary native/manual result directories or apply files anywhere under docs/test-cases, no forbidden native/manual evidence note files, no readiness candidate, and no applied result. It does not execute native/manual workflows and must not be treated as native/manual completion evidence."
+  "limitation": "This verifier checks that native/manual result guardrails leave a clean local state: no default completed candidate, no temporary native/manual result directories or apply files anywhere under docs/test-cases, no forbidden native/manual evidence files, no readiness candidate, and no applied result. It does not execute native/manual workflows and must not be treated as native/manual completion evidence."
 }

@@ -96,7 +96,7 @@ const assertions = [
   "known native/manual negative-verifier temporary directories are absent",
   "no docs/test-cases .tmp-* entries remain after guardrail runs",
   "no transient manual-native-results.json.tmp-* apply files remain under docs/test-cases after guardrail runs",
-  "forbidden native/manual evidence note files are absent until real execution creates them",
+  "forbidden native/manual evidence files are absent until real execution creates them",
   "the protected live native/manual results file matches the tracked git HEAD copy",
   "readiness remains a no-op and not ready for apply without a tester candidate",
   "apply remains a no-op and does not update manual-native-results.json without a tester candidate",
@@ -181,7 +181,7 @@ assert.deepEqual(
 assert.deepEqual(
   forbiddenEvidenceEntries.filter((entry) => entry.exists),
   [],
-  "forbidden native/manual evidence note files must not exist until real execution creates them",
+  "forbidden native/manual evidence files must not exist until real execution creates them",
 );
 assert.equal(
   liveResultsSha256,
@@ -277,7 +277,7 @@ let report = {
   assertions,
   completionBoundary: nativeManualCleanStateBoundary,
   limitation:
-    "This verifier checks that native/manual result guardrails leave a clean local state: no default completed candidate, no temporary native/manual result directories or apply files anywhere under docs/test-cases, no forbidden native/manual evidence note files, no readiness candidate, and no applied result. It does not execute native/manual workflows and must not be treated as native/manual completion evidence.",
+    "This verifier checks that native/manual result guardrails leave a clean local state: no default completed candidate, no temporary native/manual result directories or apply files anywhere under docs/test-cases, no forbidden native/manual evidence files, no readiness candidate, and no applied result. It does not execute native/manual workflows and must not be treated as native/manual completion evidence.",
 };
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });

@@ -152,6 +152,7 @@ const VOLATILE_GENERATED_AT_REPORT_SCRIPTS = [
 ] as const;
 const forbiddenNativeManualEvidenceFiles = [
   "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+  "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-empty-artifact-status.txt",
 ] as const;
 const DOWNLOADED_PATTERN_FIXTURE_SPECS = [
   {
@@ -391,7 +392,7 @@ assert.equal(
 assert.deepEqual(
   forbiddenNativeManualEvidenceEntries.filter((entry) => entry.exists),
   [],
-  "forbidden native/manual evidence note files must remain absent until real native/manual execution",
+  "forbidden native/manual evidence files must remain absent until real native/manual execution",
 );
 assert.deepEqual(residualTempEntries, [], "saved test evidence must not include residual native/manual temp entries");
 
@@ -703,7 +704,7 @@ let report = {
     "all JSON evidence files parse successfully",
     "all text evidence files are valid UTF-8",
     "all image and archive evidence files have expected signatures except named negative fixtures",
-    "default completed native/manual result candidate, forbidden native/manual evidence note files, and temp entries under docs/test-cases are absent from saved evidence",
+    "default completed native/manual result candidate, forbidden native/manual evidence files, and temp entries under docs/test-cases are absent from saved evidence",
     "downloaded Pixelbeads WebP fixture metadata entries match their local images, source URLs, expected color counts, and expected bead totals",
     "downloaded Pixelbeads WebP fixture metadata entries pin local image sha256 values and byte sizes",
     "every verifier using stable generatedAt reuse snapshots scripts/stableGeneratedReport.ts",

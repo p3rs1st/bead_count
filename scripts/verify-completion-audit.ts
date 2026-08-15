@@ -2773,7 +2773,7 @@ const expectedTestEvidenceIntegrityAssertions = [
   "all JSON evidence files parse successfully",
   "all text evidence files are valid UTF-8",
   "all image and archive evidence files have expected signatures except named negative fixtures",
-  "default completed native/manual result candidate, forbidden native/manual evidence note files, and temp entries under docs/test-cases are absent from saved evidence",
+  "default completed native/manual result candidate, forbidden native/manual evidence files, and temp entries under docs/test-cases are absent from saved evidence",
   "downloaded Pixelbeads WebP fixture metadata entries match their local images, source URLs, expected color counts, and expected bead totals",
   "downloaded Pixelbeads WebP fixture metadata entries pin local image sha256 values and byte sizes",
   "every verifier using stable generatedAt reuse snapshots scripts/stableGeneratedReport.ts",
@@ -3166,7 +3166,7 @@ const expectedNativeManualCleanStateAssertions = [
   "known native/manual negative-verifier temporary directories are absent",
   "no docs/test-cases .tmp-* entries remain after guardrail runs",
   "no transient manual-native-results.json.tmp-* apply files remain under docs/test-cases after guardrail runs",
-  "forbidden native/manual evidence note files are absent until real execution creates them",
+  "forbidden native/manual evidence files are absent until real execution creates them",
   "the protected live native/manual results file matches the tracked git HEAD copy",
   "readiness remains a no-op and not ready for apply without a tester candidate",
   "apply remains a no-op and does not update manual-native-results.json without a tester candidate",
@@ -11575,8 +11575,12 @@ assert.deepEqual(
       path: "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
       exists: false,
     },
+    {
+      path: "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-empty-artifact-status.txt",
+      exists: false,
+    },
   ],
-  "test evidence integrity report must keep forbidden native/manual evidence notes absent",
+  "test evidence integrity report must keep forbidden native/manual evidence files absent",
 );
 assert.deepEqual(
   testEvidenceIntegrityReport.nativeManualResultCleanState.residualTempEntries,
@@ -22423,7 +22427,7 @@ assert.deepEqual(
       exists: false,
     },
   ],
-  "native manual clean-state report must verify forbidden native/manual evidence notes are absent",
+  "native manual clean-state report must verify forbidden native/manual evidence files are absent",
 );
 assert.deepEqual(
   nativeManualCleanStateReport.residualTempEntries,
@@ -22495,7 +22499,7 @@ assert(
     /no temporary native\/manual result directories or apply files anywhere under docs\/test-cases/.test(
       nativeManualCleanStateReport.limitation,
     ) &&
-    /no forbidden native\/manual evidence note files/.test(nativeManualCleanStateReport.limitation) &&
+    /no forbidden native\/manual evidence files/.test(nativeManualCleanStateReport.limitation) &&
     /does not execute native\/manual workflows/.test(nativeManualCleanStateReport.limitation) &&
     /must not be treated as native\/manual completion evidence/.test(nativeManualCleanStateReport.limitation),
   "native manual clean-state limitation must keep cleanup and completion boundaries explicit",
