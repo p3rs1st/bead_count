@@ -28398,6 +28398,65 @@ assert.equal(
   false,
   "native manual execution bucket audit finalization must not claim completion evidence before apply",
 );
+const nativeManualExecutionBucketSummary = {
+  status: nativeManualExecutionBucketAudit.status,
+  caseCount: nativeManualExecutionBucketAudit.caseCount,
+  bucketCount: nativeManualExecutionBucketAudit.bucketCount,
+  connectTargetFirst: nativeManualExecutionBucketAudit.connectTargetFirst,
+  allCasesAssigned: nativeManualExecutionBucketAudit.allCasesAssigned,
+  firstCommand: nativeManualExecutionBucketAudit.firstCommand,
+  buckets: nativeManualExecutionBucketAudit.buckets.map((bucket) => ({
+    id: bucket.id,
+    label: bucket.label,
+    caseIds: bucket.caseIds,
+    caseCount: bucket.caseCount,
+    commandCount: bucket.commandCount,
+    dryRunCommand: bucket.dryRunCommand,
+    preflightCommand: bucket.preflightCommand,
+    interactiveCommand: bucket.interactiveCommand,
+    completionEvidence: false,
+    rule: bucket.rule,
+  })),
+  finalization: {
+    resultEntryChecklistCommand: nativeManualExecutionBucketAudit.finalization.resultEntryChecklistCommand,
+    candidateInitializationCommand: nativeManualExecutionBucketAudit.finalization.candidateInitializationCommand,
+    candidateReadinessCommand: nativeManualExecutionBucketAudit.finalization.candidateReadinessCommand,
+    candidateApplyCommand: nativeManualExecutionBucketAudit.finalization.candidateApplyCommand,
+    completionEvidence: nativeManualExecutionBucketAudit.finalization.completionBoundary.isCompletionEvidence,
+    blockedUntil: nativeManualExecutionBucketAudit.finalization.completionBoundary.blockedUntil,
+  },
+};
+assert.equal(
+  nativeManualExecutionBucketSummary.buckets.length,
+  nativeManualExecutionBucketAudit.bucketCount,
+  "native manual execution bucket summary must align with bucket count",
+);
+assert.equal(
+  nativeManualExecutionBucketSummary.buckets.reduce((total, bucket) => total + bucket.caseCount, 0),
+  nativeManualExecutionBucketAudit.caseCount,
+  "native manual execution bucket summary case counts must cover every required case",
+);
+assert.equal(
+  nativeManualExecutionBucketSummary.buckets.reduce((total, bucket) => total + bucket.commandCount, 0),
+  nativeManualBlockerSummary.captureCommandCount,
+  "native manual execution bucket summary command counts must cover every capture command",
+);
+assert(
+  nativeManualExecutionBucketSummary.buckets.every(
+    (bucket) =>
+      bucket.caseIds.length === bucket.caseCount &&
+      bucket.dryRunCommand.length > 0 &&
+      bucket.preflightCommand.length > 0 &&
+      bucket.interactiveCommand.length > 0 &&
+      bucket.completionEvidence === false,
+  ),
+  "native manual execution bucket summary must expose concrete bucket commands without claiming completion evidence",
+);
+assert.equal(
+  nativeManualExecutionBucketSummary.finalization.completionEvidence,
+  false,
+  "native manual execution bucket summary finalization must not claim completion evidence",
+);
 const nativeManualCommandCoverageAuditCases: NativeManualCommandCoverageAuditCase[] =
   nativeManualExecutionQueueReport.caseQueue.map((queueCase) => {
     const manualCase = nativeManualResultEntryChecklistReport.cases.find((item) => item.id === queueCase.id);
@@ -34088,6 +34147,7 @@ const finalCompletionDecisionAudit = {
       nativeManualCaseCoverageSummary.captureManifestInvalidArtifactCount,
     nativeManualExecutionBucketCount: nativeManualExecutionBucketAudit.bucketCount,
     nativeManualExecutionBucketsAllCasesAssigned: nativeManualExecutionBucketAudit.allCasesAssigned,
+    nativeManualExecutionBucketSummary,
     nativeManualCommandMatrixComplete: nativeManualCommandCoverageSummary.commandMatrixComplete,
     nativeManualCommandReferenceCount: nativeManualCommandCoverageSummary.totalCommandReferenceCount,
     nativeManualConnectedDeviceSequenceCommands:
@@ -34951,6 +35011,57 @@ assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketsAllCasesAssigned,
   true,
   "final completion decision audit must prove native/manual execution buckets assign all cases",
+);
+assert.deepEqual(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketSummary,
+  nativeManualExecutionBucketSummary,
+  "final completion decision audit must expose compact native/manual execution bucket summaries",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketSummary.bucketCount,
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketCount,
+  "final completion decision audit execution bucket summary must align with bucket count",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketSummary.caseCount,
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualRequiredCases,
+  "final completion decision audit execution bucket summary must align with required case count",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketSummary.firstCommand,
+  nativeTargetWaitCommand,
+  "final completion decision audit execution bucket summary must preserve the target-wait first command",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketSummary.buckets.reduce(
+    (total: number, bucket: { caseCount: number }) => total + bucket.caseCount,
+    0,
+  ),
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualRequiredCases,
+  "final completion decision audit execution bucket summary must assign every required case",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketSummary.buckets.reduce(
+    (total: number, bucket: { commandCount: number }) => total + bucket.commandCount,
+    0,
+  ),
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaptureCommandCount,
+  "final completion decision audit execution bucket summary must cover every capture command",
+);
+assert(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketSummary.buckets.every(
+    (bucket: { completionEvidence: boolean; dryRunCommand: string; preflightCommand: string; interactiveCommand: string }) =>
+      bucket.completionEvidence === false &&
+      bucket.dryRunCommand.length > 0 &&
+      bucket.preflightCommand.length > 0 &&
+      bucket.interactiveCommand.length > 0,
+  ),
+  "final completion decision audit execution bucket summary must preserve non-completion bucket commands",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketSummary.finalization.completionEvidence,
+  false,
+  "final completion decision audit execution bucket summary finalization must not claim completion evidence",
 );
 assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.nativeManualCommandMatrixComplete,
@@ -37212,6 +37323,36 @@ const completionAuditMarkdown = [
   `  - Native/manual case coverage cases/missing/required/steps/expected/outcome: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseCoverageCaseCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseCoverageMissingEvidence}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseCoverageMissingRequiredEvidence}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseCoverageMissingRequiredSteps}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseCoverageMissingExpectedResults}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseCoverageMissingRequiredOutcomeNotes}`,
   `  - Native/manual case coverage capture commands/ready/missing/invalid: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseCoverageCaptureCommands}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseCoverageReadyCaptureCommands}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseCoverageMissingCaptureArtifacts}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseCoverageInvalidCaptureArtifacts}`,
   `  - Native/manual execution buckets/assigned/command-matrix/commands: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketsAllCasesAssigned}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCommandMatrixComplete}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCommandReferenceCount}`,
+  "  - Native/manual execution bucket summary:",
+  `    - status=${finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketSummary.status}; cases=${finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketSummary.caseCount}; buckets=${finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketSummary.bucketCount}; connectTargetFirst=${finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketSummary.connectTargetFirst}; allCasesAssigned=${finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketSummary.allCasesAssigned}`,
+  `    - firstCommand=\`${finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketSummary.firstCommand}\``,
+  ...finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketSummary.buckets.flatMap(
+    (bucket: {
+      id: string;
+      label: string;
+      caseIds: string[];
+      caseCount: number;
+      commandCount: number;
+      dryRunCommand: string;
+      preflightCommand: string;
+      interactiveCommand: string;
+      completionEvidence: boolean;
+      rule: string;
+    }) => [
+      `    - ${bucket.id}: cases=${bucket.caseCount}; commands=${bucket.commandCount}; completionEvidence=${bucket.completionEvidence}; label=${bucket.label}`,
+      `      - caseIds=${bucket.caseIds.join(", ")}`,
+      `      - dryRun=\`${bucket.dryRunCommand}\``,
+      `      - preflight=\`${bucket.preflightCommand}\``,
+      `      - interactive=\`${bucket.interactiveCommand}\``,
+      `      - rule=${bucket.rule}`,
+    ],
+  ),
+  "  - Native/manual execution bucket finalization:",
+  `    - resultEntry=\`${finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketSummary.finalization.resultEntryChecklistCommand}\``,
+  `    - candidateInit=\`${finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketSummary.finalization.candidateInitializationCommand}\``,
+  `    - candidateReadiness=\`${finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketSummary.finalization.candidateReadinessCommand}\``,
+  `    - candidateApply=\`${finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketSummary.finalization.candidateApplyCommand}\``,
+  `    - completionEvidence=${finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketSummary.finalization.completionEvidence}; blockedUntil=${finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketSummary.finalization.blockedUntil}`,
   `  - Native/manual connected-device commands/result-entry matrix/fields/blocked: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualConnectedDeviceSequenceCommands}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualResultEntryMatrixComplete}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualResultEntryRequiredFieldReferences}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualResultEntryBlockedCases}`,
   `  - Native/manual blocker groups/closed/ready/gate refs: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualBlockerGroups}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualClosedBlockerGroups}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualReadyBlockerGroups}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualClosedGateReferences + finalCompletionDecisionAudit.inspectedEvidence.nativeManualOpenGateReferences}`,
   `  - Native/manual blocker case/evidence refs: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseReferences}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredEvidenceReferences}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredStepReferences}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingExpectedResultReferences}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredOutcomeNoteReferences}`,
@@ -38332,6 +38473,49 @@ assert(
     ) &&
     completionAuditMarkdown.includes(
       `  - Native/manual execution buckets/assigned/command-matrix/commands: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketsAllCasesAssigned}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCommandMatrixComplete}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCommandReferenceCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `    - status=${finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketSummary.status}; cases=${finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketSummary.caseCount}; buckets=${finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketSummary.bucketCount}; connectTargetFirst=${finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketSummary.connectTargetFirst}; allCasesAssigned=${finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketSummary.allCasesAssigned}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `    - firstCommand=\`${finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketSummary.firstCommand}\``,
+    ) &&
+    finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketSummary.buckets.every(
+      (bucket: {
+        id: string;
+        label: string;
+        caseIds: string[];
+        caseCount: number;
+        commandCount: number;
+        dryRunCommand: string;
+        preflightCommand: string;
+        interactiveCommand: string;
+        completionEvidence: boolean;
+        rule: string;
+      }) =>
+        completionAuditMarkdown.includes(
+          `    - ${bucket.id}: cases=${bucket.caseCount}; commands=${bucket.commandCount}; completionEvidence=${bucket.completionEvidence}; label=${bucket.label}`,
+        ) &&
+        completionAuditMarkdown.includes(`      - caseIds=${bucket.caseIds.join(", ")}`) &&
+        completionAuditMarkdown.includes(`      - dryRun=\`${bucket.dryRunCommand}\``) &&
+        completionAuditMarkdown.includes(`      - preflight=\`${bucket.preflightCommand}\``) &&
+        completionAuditMarkdown.includes(`      - interactive=\`${bucket.interactiveCommand}\``) &&
+        completionAuditMarkdown.includes(`      - rule=${bucket.rule}`),
+    ) &&
+    completionAuditMarkdown.includes(
+      `    - resultEntry=\`${finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketSummary.finalization.resultEntryChecklistCommand}\``,
+    ) &&
+    completionAuditMarkdown.includes(
+      `    - candidateInit=\`${finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketSummary.finalization.candidateInitializationCommand}\``,
+    ) &&
+    completionAuditMarkdown.includes(
+      `    - candidateReadiness=\`${finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketSummary.finalization.candidateReadinessCommand}\``,
+    ) &&
+    completionAuditMarkdown.includes(
+      `    - candidateApply=\`${finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketSummary.finalization.candidateApplyCommand}\``,
+    ) &&
+    completionAuditMarkdown.includes(
+      `    - completionEvidence=${finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketSummary.finalization.completionEvidence}; blockedUntil=${finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketSummary.finalization.blockedUntil}`,
     ) &&
     completionAuditMarkdown.includes(
       `  - Native/manual connected-device commands/result-entry matrix/fields/blocked: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualConnectedDeviceSequenceCommands}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualResultEntryMatrixComplete}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualResultEntryRequiredFieldReferences}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualResultEntryBlockedCases}`,
