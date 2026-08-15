@@ -865,6 +865,7 @@ const draftReport = readJson<{
   expectedResultChecklist: Record<string, string[]>;
   requiredOutcomeNotes: Record<string, string[]>;
   observations: Record<string, string>;
+  completionBoundary: CompletionBoundary;
   limitation: string;
 }>("docs/test-cases/native-manual-result-draft-report.json");
 const evidenceGapsReport = readJson<{
@@ -1340,6 +1341,11 @@ assert.equal(draftReport.resultStatus.pending, REQUIRED_CASE_IDS.length, "draft 
 assert.equal(draftReport.resultStatus.passed, 0, "draft report must not pass cases");
 assert.equal(draftReport.resultStatus.blocked, 0, "draft report must not block cases");
 assert.equal(draftReport.resultStatus.failed, 0, "draft report must not fail cases");
+assert.deepEqual(
+  draftReport.completionBoundary,
+  resultEntryChecklistReport.completionBoundary,
+  "draft report completion boundary must match the result-entry checklist boundary",
+);
 assert(/must not be treated as completion evidence/.test(draftReport.limitation), "draft report must keep completion boundary explicit");
 assert(draftSource.includes("baseDeviceEvidence"), "draft generator must include base device evidence");
 assert(draftSource.includes("suggestedEvidenceByCase"), "draft generator must include per-case evidence suggestions");

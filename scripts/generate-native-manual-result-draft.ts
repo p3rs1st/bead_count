@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { requiredOutcomeNotesByCase } from "./native-manual-prompts";
+import { nativeManualResultEntryCompletionBoundary } from "./nativeManualCompletionBoundary";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type ManualCase = {
@@ -525,6 +526,7 @@ let report = {
   ),
   requiredOutcomeNotes: Object.fromEntries(draft.results.map((result) => [result.caseId, result.requiredOutcomeNotes])),
   observations: Object.fromEntries(draft.results.map((result) => [result.caseId, result.observations])),
+  completionBoundary: nativeManualResultEntryCompletionBoundary,
   limitation:
     "This generated draft is a result-entry aid only. Its requiredEvidenceChecklist, requiredStepChecklist, expectedResultChecklist, and requiredOutcomeNotes are prompts for the human tester, not execution evidence. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review cases, and it must not be treated as completion evidence.",
 };

@@ -8946,6 +8946,7 @@ const nativeManualDraftReport = JSON.parse(readText("docs/test-cases/native-manu
   expectedResultChecklist: Record<string, string[]>;
   requiredOutcomeNotes: Record<string, string[]>;
   observations: Record<string, string>;
+  completionBoundary: CompletionBoundary;
   limitation: string;
 };
 const nativeDirectBuildAttemptReport = JSON.parse(readText("docs/test-cases/native-direct-build-attempt-report.json")) as {
@@ -19334,6 +19335,11 @@ assert.equal(
 );
 assert.equal(nativeManualDraftReport.resultStatus.blocked, 0, "native manual result draft must not block cases");
 assert.equal(nativeManualDraftReport.resultStatus.failed, 0, "native manual result draft must not fail cases");
+assert.deepEqual(
+  nativeManualDraftReport.completionBoundary,
+  nativeManualResultEntryChecklistReport.completionBoundary,
+  "native manual result draft completion boundary must match the result-entry checklist boundary",
+);
 assert.equal(
   Object.keys(nativeManualDraftReport.evidenceCounts).length,
   manualPlanReport.plan.requiredCaseCount,

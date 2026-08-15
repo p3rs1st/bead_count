@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-14T17:31:22.182Z",
+  "generatedAt": "2026-08-15T03:11:50.308Z",
   "sourceSnapshots": [
     {
       "file": "scripts/generate-native-manual-result-draft.ts",
-      "sha256": "f57233459fef323b0f1c89f239eac267ecc2df2ef65aa1c0a827f101c21dc69c"
+      "sha256": "3d628798543ef78a4642b64de4be08f8daabb6d05e14f37c31ea9ecc09902e9b"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -767,6 +767,16 @@
     "native-runtime-responsiveness": "TODO: execute 'Native long-action responsiveness' on a real device or stable simulator, write the Evidence reviewed summary, list Reviewed evidence files, answer every requiredEvidenceChecklist item with the exact E-number prefix, every requiredStepChecklist item with the exact S-number prefix, every expectedResultChecklist item with the exact R-number prefix, and every requiredOutcomeNotes item with the exact Q-number prefix, replace this note with observed results, then change status only after the evidence files exist.",
     "native-zoom-gesture": "TODO: execute 'Native full-screen pattern image pinch zoom and drag' on a real device or stable simulator, write the Evidence reviewed summary, list Reviewed evidence files, answer every requiredEvidenceChecklist item with the exact E-number prefix, every requiredStepChecklist item with the exact S-number prefix, every expectedResultChecklist item with the exact R-number prefix, and every requiredOutcomeNotes item with the exact Q-number prefix, replace this note with observed results, then change status only after the evidence files exist.",
     "human-visual-review": "TODO: execute 'Human review of saved Web screenshots and native screens' on a real device or stable simulator, write the Evidence reviewed summary, list Reviewed evidence files, answer every requiredEvidenceChecklist item with the exact E-number prefix, every requiredStepChecklist item with the exact S-number prefix, every expectedResultChecklist item with the exact R-number prefix, and every requiredOutcomeNotes item with the exact Q-number prefix, replace this note with observed results, then change status only after the evidence files exist."
+  },
+  "completionBoundary": {
+    "isCompletionEvidence": false,
+    "resultEntryAidOnly": true,
+    "connectsToDevice": false,
+    "collectsNativeEvidence": false,
+    "createsOrAppliesCompletedCandidate": false,
+    "editsLiveManualResults": false,
+    "requiresRealNativeManualEvidence": true,
+    "blockedUntil": "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
   },
   "limitation": "This generated draft is a result-entry aid only. Its requiredEvidenceChecklist, requiredStepChecklist, expectedResultChecklist, and requiredOutcomeNotes are prompts for the human tester, not execution evidence. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review cases, and it must not be treated as completion evidence."
 }
