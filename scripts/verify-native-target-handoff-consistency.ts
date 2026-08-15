@@ -56,6 +56,8 @@ type NativeTargetSignalReport = {
     runsShareSheet: boolean;
     recordsManualCaseEvidence: boolean;
     requiresRealNativeManualEvidence: boolean;
+    requiresZeroBlockerCompletionAudit: boolean;
+    blockedUntil: string;
   };
 };
 
@@ -292,6 +294,12 @@ assert(
 assert.equal(targetSignalReport.completionBoundary.isCompletionEvidence, false);
 assert.equal(targetSignalReport.completionBoundary.recordsManualCaseEvidence, false);
 assert.equal(targetSignalReport.completionBoundary.requiresRealNativeManualEvidence, true);
+assert.equal(targetSignalReport.completionBoundary.requiresZeroBlockerCompletionAudit, true);
+assert(
+  /real device or stable simulator/.test(targetSignalReport.completionBoundary.blockedUntil) &&
+    /completion audit has zero blockers/.test(targetSignalReport.completionBoundary.blockedUntil),
+  "target signal completion boundary must preserve native/manual execution and zero-blocker audit requirements",
+);
 assert.equal(completionAuditReport.currentNativeTargetSignalStatus.completionEvidence, false);
 assert.equal(completionAuditReport.completionAchieved, false);
 assert(completionAuditReport.blockerCount > 0, "completion audit must still expose blockers");

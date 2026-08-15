@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-15T06:42:33.976Z",
+  "generatedAt": "2026-08-15T06:52:48.873Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-target-handoff-consistency.ts",
-      "sha256": "46fd172dad6affd8cfdff654633e8545d0dd845c8ae6d4646171aa99da418ea6"
+      "sha256": "0201296042ece30157d2a43be2bf527141de1bd1800f7b5c5cc55008b3450880"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,19 +11,19 @@
     },
     {
       "file": "docs/test-cases/native-target-signal-report.json",
-      "sha256": "9868effddc0d842cd18aba240d0ababed5e4c2ddac6ba28683218f064486ec5b"
+      "sha256": "774ac067ed617465a2d4e272e7bc55aaae55afcd03fb43d9877e638600b3c96a"
     },
     {
       "file": "docs/test-cases/native-target-signal.md",
-      "sha256": "fc9a543ed3bde4f0fb08c7453caae9a9630b998457695d2232601c3816107a56"
+      "sha256": "18b32c4ef5cd41037eba2f18c0d1611175679058493de8e27693f4761bd724bc"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "4172fc5ff8f303e3b573809336c69d8da3c949ebc4de89cdc0af7ffabf8dbbdb"
+      "sha256": "69f6f0afcc81b69ae9aad97ece20de4f0aa8bed267c1c8fb0e2b27b082bbc42c"
     },
     {
       "file": "docs/test-cases/native-manual-handoff.md",
-      "sha256": "52ccca838a3e87e80865a010ceb11dbe860084b0a26f36dc15659cac0eb54f28"
+      "sha256": "f84bda96903576cd1235cb713aeedccc7c6381c863f97eedd19217b985e3c913"
     },
     {
       "file": "docs/verification.md",
@@ -256,7 +256,9 @@
       "runsPicker": false,
       "runsShareSheet": false,
       "recordsManualCaseEvidence": false,
-      "requiresRealNativeManualEvidence": true
+      "requiresRealNativeManualEvidence": true,
+      "requiresZeroBlockerCompletionAudit": true,
+      "blockedUntil": "A real device or stable simulator target signal is available, post-signal native target gates refresh, native/manual picker, share-sheet, gesture, responsiveness, and visual-review cases run, results are applied from a readiness-accepted completed candidate, and completion audit has zero blockers."
     },
     "completionAchieved": false,
     "blockerCount": 9,

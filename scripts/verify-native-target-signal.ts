@@ -363,6 +363,9 @@ let report = {
     runsShareSheet: false,
     recordsManualCaseEvidence: false,
     requiresRealNativeManualEvidence: true,
+    requiresZeroBlockerCompletionAudit: true,
+    blockedUntil:
+      "A real device or stable simulator target signal is available, post-signal native target gates refresh, native/manual picker, share-sheet, gesture, responsiveness, and visual-review cases run, results are applied from a readiness-accepted completed candidate, and completion audit has zero blockers.",
   },
   limitation:
     "This target-signal check only reads adb and emulator acceleration signals. It does not install or launch the app, run OS pickers, run share sheets, test gestures, or replace native/manual validation.",
@@ -456,6 +459,16 @@ assert(
   "target signal unblock sequence executable flags must follow target availability",
 );
 assert.equal(report.completionBoundary.isCompletionEvidence, false, "target signal check must not be completion evidence");
+assert.equal(
+  report.completionBoundary.requiresZeroBlockerCompletionAudit,
+  true,
+  "target signal check must require final zero-blocker completion audit",
+);
+assert(
+  /real device or stable simulator/.test(report.completionBoundary.blockedUntil) &&
+    /completion audit has zero blockers/.test(report.completionBoundary.blockedUntil),
+  "target signal completion boundary must preserve native/manual execution and final audit requirements",
+);
 assert(/does not install or launch the app/.test(report.limitation), "target signal limitation must keep app execution gap explicit");
 assert.deepEqual(
   report.rerunGate.acceptableNewSignals,
@@ -557,6 +570,7 @@ const nativeTargetSignalMarkdown = [
   "- This target-signal check does not install or launch the app.",
   "- It does not run native pickers, share sheets, gestures, responsiveness checks, or visual review.",
   "- Completion still requires real device or stable simulator evidence, completed notes, readiness, apply, and a zero-blocker completion audit.",
+  `- Blocked until: ${report.completionBoundary.blockedUntil}`,
   `- Canonical JSON report: \`${NATIVE_TARGET_SIGNAL_REPORT_ARTIFACT}\``,
   `- Generated Markdown signal: \`${NATIVE_TARGET_SIGNAL_MARKDOWN_ARTIFACT}\``,
   `- Upstream gate source: \`${NATIVE_UNBLOCKER_REPORT_ARTIFACT}\``,

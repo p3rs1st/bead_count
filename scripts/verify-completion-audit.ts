@@ -6980,6 +6980,8 @@ const nativeTargetSignalReport = JSON.parse(readText("docs/test-cases/native-tar
     runsShareSheet: boolean;
     recordsManualCaseEvidence: boolean;
     requiresRealNativeManualEvidence: boolean;
+    requiresZeroBlockerCompletionAudit: boolean;
+    blockedUntil: string;
   };
   limitation: string;
 };
@@ -12998,8 +13000,16 @@ assert.deepEqual(
     runsShareSheet: false,
     recordsManualCaseEvidence: false,
     requiresRealNativeManualEvidence: true,
+    requiresZeroBlockerCompletionAudit: true,
+    blockedUntil:
+      "A real device or stable simulator target signal is available, post-signal native target gates refresh, native/manual picker, share-sheet, gesture, responsiveness, and visual-review cases run, results are applied from a readiness-accepted completed candidate, and completion audit has zero blockers.",
   },
   "native target signal report must keep the completion boundary explicit",
+);
+assert(
+  /real device or stable simulator/.test(nativeTargetSignalReport.completionBoundary.blockedUntil) &&
+    /completion audit has zero blockers/.test(nativeTargetSignalReport.completionBoundary.blockedUntil),
+  "native target signal blockedUntil must preserve real native/manual and final audit requirements",
 );
 assert(
   /does not install or launch the app/.test(nativeTargetSignalReport.limitation),
