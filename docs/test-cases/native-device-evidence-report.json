@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-15T02:30:05.332Z",
+  "generatedAt": "2026-08-15T02:47:08.719Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-device-evidence.ts",
-      "sha256": "f220e8969042161317666da908afa28bfcb0c42f7b090ae93675cfd719600c39"
+      "sha256": "5a80db903ce52f72c75958ac03f1881144d6fc0f77059acd292f8e5cb86fd58f"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -19,7 +19,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "f3f5b68ace058c256fe590e18958549236ecd8fa4161d5eb4f6cf89ba61a0e8e"
+      "sha256": "0f5200adf04e0272af47fd94bd1f51421b2a63388d4e479907881a2dbbe6d028"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
@@ -27,7 +27,7 @@
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "d981fd1abc4b2c331d0e5583ae028d2ef9440baf128413a14a50fbe7e118764f"
+      "sha256": "9ed65eaedc7ece1fdd2e1335c6b087d479899d04e25b02f8c25213e707b1aefe"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -119,5 +119,15 @@
     "reason": "No adb device is currently online, so native picker/share/gesture/manual evidence cannot be collected from this workstation."
   },
   "manualCasesStillRequired": true,
+  "completionBoundary": {
+    "isCompletionEvidence": false,
+    "resultEntryAidOnly": false,
+    "connectsToDevice": false,
+    "collectsNativeEvidence": false,
+    "createsOrAppliesCompletedCandidate": false,
+    "editsLiveManualResults": false,
+    "requiresRealNativeManualEvidence": true,
+    "blockedUntil": "native-target-signal"
+  },
   "limitation": "This collector only gathers device/runtime artifacts when a real device or stable emulator is already connected. It does not execute the manual native picker, share-sheet, gesture, responsiveness, or visual review cases by itself."
 }

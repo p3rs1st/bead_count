@@ -6686,6 +6686,7 @@ const nativeDeviceEvidenceReport = JSON.parse(readText("docs/test-cases/native-d
     reason: string;
   };
   manualCasesStillRequired: boolean;
+  completionBoundary: CompletionBoundary;
   limitation: string;
 };
 const nativeManualRunbookReport = JSON.parse(readText("docs/test-cases/native-manual-runbook-report.json")) as {
@@ -12846,6 +12847,50 @@ assert.equal(
   nativeDeviceEvidenceReport.manualCasesStillRequired,
   true,
   "native device evidence collection must not replace manual native cases",
+);
+assert.equal(
+  nativeDeviceEvidenceReport.completionBoundary.isCompletionEvidence,
+  false,
+  "native device evidence report must not claim completion evidence",
+);
+assert.equal(
+  nativeDeviceEvidenceReport.completionBoundary.resultEntryAidOnly,
+  false,
+  "native device evidence report must not claim result-entry-only scope",
+);
+assert.equal(
+  nativeDeviceEvidenceReport.completionBoundary.createsOrAppliesCompletedCandidate,
+  false,
+  "native device evidence report must not create or apply completed candidates",
+);
+assert.equal(
+  nativeDeviceEvidenceReport.completionBoundary.editsLiveManualResults,
+  false,
+  "native device evidence report must not edit live manual results",
+);
+assert.equal(
+  nativeDeviceEvidenceReport.completionBoundary.requiresRealNativeManualEvidence,
+  true,
+  "native device evidence report must still require real native/manual evidence",
+);
+assert.equal(
+  nativeDeviceEvidenceReport.completionBoundary.connectsToDevice,
+  nativeDeviceEvidenceReport.adb.onlineDeviceCount > 0,
+  "native device evidence boundary must mirror whether an adb target was connected",
+);
+assert.equal(
+  nativeDeviceEvidenceReport.completionBoundary.collectsNativeEvidence,
+  nativeDeviceEvidenceReport.assessment.deviceEvidenceReady,
+  "native device evidence boundary must mirror whether substantive base device evidence was collected",
+);
+assert.equal(
+  nativeDeviceEvidenceReport.completionBoundary.blockedUntil,
+  nativeDeviceEvidenceReport.assessment.deviceEvidenceReady
+    ? "completed-native-manual-case-evidence-result-apply-and-zero-blocker-audit"
+    : nativeDeviceEvidenceReport.rerunGate.status === "native_target_signal_available"
+      ? "foregrounded-installed-app-and-substantive-device-artifacts"
+      : "native-target-signal",
+  "native device evidence boundary must expose the next non-completion blocker",
 );
 if (nativeDeviceEvidenceReport.status === "evidence_collected") {
   assert(nativeDeviceEvidenceReport.selectedSerial, "native device evidence must record selected serial");

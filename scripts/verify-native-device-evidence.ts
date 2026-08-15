@@ -110,6 +110,16 @@ type NativeDeviceEvidenceReport = {
     reason: string;
   };
   manualCasesStillRequired: boolean;
+  completionBoundary: {
+    isCompletionEvidence: boolean;
+    resultEntryAidOnly: boolean;
+    connectsToDevice: boolean;
+    collectsNativeEvidence: boolean;
+    createsOrAppliesCompletedCandidate: boolean;
+    editsLiveManualResults: boolean;
+    requiresRealNativeManualEvidence: boolean;
+    blockedUntil: string;
+  };
   limitation: string;
 };
 
@@ -679,6 +689,21 @@ const commandArtifacts = {
   adbDevices: writeCommand("adb-devices.txt", adbDevicesResult),
 };
 
+const buildCompletionBoundary = (connectsToDevice: boolean, collectsNativeEvidence: boolean) => ({
+  isCompletionEvidence: false,
+  resultEntryAidOnly: false,
+  connectsToDevice,
+  collectsNativeEvidence,
+  createsOrAppliesCompletedCandidate: false,
+  editsLiveManualResults: false,
+  requiresRealNativeManualEvidence: true,
+  blockedUntil: collectsNativeEvidence
+    ? "completed-native-manual-case-evidence-result-apply-and-zero-blocker-audit"
+    : nativeRerunGate.status === "native_target_signal_available"
+      ? "foregrounded-installed-app-and-substantive-device-artifacts"
+      : "native-target-signal",
+});
+
 const blockedReport: NativeDeviceEvidenceReport = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(),
@@ -708,6 +733,7 @@ const blockedReport: NativeDeviceEvidenceReport = {
     reason: "No adb device is currently online, so native picker/share/gesture/manual evidence cannot be collected from this workstation.",
   },
   manualCasesStillRequired: true,
+  completionBoundary: buildCompletionBoundary(false, false),
   limitation:
     "This collector only gathers device/runtime artifacts when a real device or stable emulator is already connected. It does not execute the manual native picker, share-sheet, gesture, responsiveness, or visual review cases by itself.",
 };
@@ -764,6 +790,7 @@ if (selectedSerial) {
   const uiHierarchy = uiHierarchyArtifact(uiHierarchyRelativePath);
   const deviceEvidenceReady =
     packageInstalled && mainActivityForeground && pngIsSubstantive(screenshotArtifact) && uiHierarchyIsSubstantive(uiHierarchy);
+  const selectedOnlineDevice = onlineDevices.some((device) => device.serial === selectedSerial);
   const blockedResult = !packageInstalled
     ? "adb_device_online_but_app_package_not_installed"
     : !mainActivityForeground
@@ -848,6 +875,7 @@ if (selectedSerial) {
               : `A native target is online (${selectedSerial}) and ${PACKAGE_NAME} is installed and foregrounded, but the collected screenshot is not a valid substantive PNG.`,
     },
     manualCasesStillRequired: true,
+    completionBoundary: buildCompletionBoundary(selectedOnlineDevice, deviceEvidenceReady),
     limitation:
       "This collector captures environment, package, foreground, screenshot, and log artifacts only. It does not execute the manual native picker, share-sheet, gesture, responsiveness, or visual review cases by itself.",
   };
@@ -910,6 +938,14 @@ for (const [caseId, templatePath] of Object.entries(report.caseNoteTemplates)) {
   assert(templateText.includes(`${caseId}-notes.txt`), `${caseId} template must point to the real notes evidence name`);
 }
 assert.equal(report.manualCasesStillRequired, true, "device evidence collection must not replace manual native cases");
+assert.deepEqual(
+  report.completionBoundary,
+  buildCompletionBoundary(
+    report.adb.devices.some((device) => device.serial === report.selectedSerial && device.state === "device"),
+    report.assessment.deviceEvidenceReady,
+  ),
+  "native device evidence report must expose its non-completion boundary",
+);
 assert(
   /does not execute the manual native picker/.test(report.limitation),
   "native device evidence limitation must keep manual execution gap explicit",
