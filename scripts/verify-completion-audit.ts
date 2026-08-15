@@ -26342,6 +26342,7 @@ const nativeManualBlockerSummary = {
       missingRequiredOutcomeNoteCount: action.missingRequiredOutcomeNoteCount,
       captureCommandCount: action.allCaptureCommands.length,
       captureManifestMissingArtifactCount: action.captureEvidenceManifestSummary.missingArtifactCount,
+      captureManifestInvalidArtifactCount: action.captureEvidenceManifestSummary.invalidArtifactCount ?? 0,
       nextCaptureCommand: action.nextCaptureCommand,
       readyForResultEntry: action.readyForResultEntry,
       candidateCheckStatus: evidenceAction.candidateCheckStatus,
@@ -26434,6 +26435,7 @@ assert.deepEqual(
         missingRequiredOutcomeNoteCount: action.missingRequiredOutcomeNoteCount,
         captureCommandCount: queueAction.allCaptureCommands.length,
         captureManifestMissingArtifactCount: queueAction.captureEvidenceManifestSummary.missingArtifactCount,
+        captureManifestInvalidArtifactCount: queueAction.captureEvidenceManifestSummary.invalidArtifactCount ?? 0,
         nextCaptureCommand: action.nextCaptureCommand,
         readyForResultEntry: action.readyForResultEntry,
         candidateCheckStatus: action.candidateCheckStatus,
@@ -28024,6 +28026,10 @@ const nativeManualCaseCoverageSummary = {
     (total, coverage) => total + coverage.captureManifestMissingArtifactCount,
     0,
   ),
+  captureManifestInvalidArtifactCount: nativeManualCaseCoverageAudit.reduce(
+    (total, coverage) => total + coverage.captureManifestInvalidArtifactCount,
+    0,
+  ),
 };
 assert.deepEqual(
   nativeManualCaseCoverageSummary,
@@ -28037,6 +28043,7 @@ assert.deepEqual(
     captureCommandCount: nativeManualExecutionQueueReport.totals.captureCommandCount,
     captureManifestReadyCommandCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.readyCommandCount,
     captureManifestMissingArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
+    captureManifestInvalidArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.invalidArtifactCount ?? 0,
   },
   "native manual case coverage summary must add up to execution queue totals",
 );
@@ -30676,6 +30683,7 @@ const objectiveCompletionSummary = {
     missingRequiredOutcomeNotes: nativeManualExecutionQueueReport.totals.missingRequiredOutcomeNotes,
     readyCaptureCommands: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.readyCommandCount,
     missingCaptureArtifacts: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
+    invalidCaptureArtifacts: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.invalidArtifactCount ?? 0,
   },
 };
 const nativeManualCaptureArtifactClosureSignal =
@@ -32324,6 +32332,11 @@ assert.equal(
   objectiveCompletionSummary.nativeManual.missingCaptureArtifacts,
   nativeManualBlockerSummary.captureManifestMissingArtifactCount,
   "objective completion summary native manual missing artifact count must mirror blocker summary",
+);
+assert.equal(
+  objectiveCompletionSummary.nativeManual.invalidCaptureArtifacts,
+  nativeManualBlockerSummary.captureManifestInvalidArtifactCount,
+  "objective completion summary native manual invalid artifact count must mirror blocker summary",
 );
 if (!objectiveCompletionSummary.completionAchieved) {
   assert(
@@ -35037,6 +35050,7 @@ let report = {
       captureManifestReadyCommands: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.readyCommandCount,
       captureManifestNotReadyCommands: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.notReadyCommandCount,
       captureManifestMissingArtifacts: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
+      captureManifestInvalidArtifacts: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.invalidArtifactCount ?? 0,
       manualCasesStillRequired: nativeManualExecutionQueueReport.manualCasesStillRequired,
     },
     nativeManualExecutionQueueLimitation: nativeManualExecutionQueueReport.limitation,
@@ -35977,6 +35991,7 @@ const completionAuditMarkdown = [
   `  - Missing required evidence/steps/expected/outcome notes: ${nativeManualCaseCoverageSummary.missingRequiredEvidence}/${nativeManualCaseCoverageSummary.missingRequiredSteps}/${nativeManualCaseCoverageSummary.missingExpectedResults}/${nativeManualCaseCoverageSummary.missingRequiredOutcomeNotes}`,
   `  - Capture commands ready: ${nativeManualCaseCoverageSummary.captureManifestReadyCommandCount}/${nativeManualCaseCoverageSummary.captureCommandCount}`,
   `  - Missing capture artifacts: ${nativeManualCaseCoverageSummary.captureManifestMissingArtifactCount}`,
+  `  - Invalid capture artifacts: ${nativeManualCaseCoverageSummary.captureManifestInvalidArtifactCount}`,
   "- Case coverage rows:",
   ...nativeManualCaseCoverageAudit.map(
     (manualCase) =>
@@ -36092,7 +36107,7 @@ const completionAuditMarkdown = [
   "- Native manual case queue:",
   ...nativeManualBlockerSummary.nextActions.map(
     (manualCase) =>
-      `  - ${manualCase.id}: ready=${manualCase.readyForResultEntry}; candidate=${manualCase.candidateCheckStatus}; missing evidence=${manualCase.missingEvidenceCount}; missing prompts=${manualCase.missingRequiredEvidenceCount}/${manualCase.missingRequiredStepCount}/${manualCase.missingExpectedResultCount}/${manualCase.missingRequiredOutcomeNoteCount}; captures=${manualCase.captureCommandCount}; next \`${manualCase.nextCaptureCommand}\``,
+      `  - ${manualCase.id}: ready=${manualCase.readyForResultEntry}; candidate=${manualCase.candidateCheckStatus}; missing evidence=${manualCase.missingEvidenceCount}; missing prompts=${manualCase.missingRequiredEvidenceCount}/${manualCase.missingRequiredStepCount}/${manualCase.missingExpectedResultCount}/${manualCase.missingRequiredOutcomeNoteCount}; captures=${manualCase.captureCommandCount}; missingArtifacts=${manualCase.captureManifestMissingArtifactCount}; invalidArtifacts=${manualCase.captureManifestInvalidArtifactCount}; next \`${manualCase.nextCaptureCommand}\``,
   ),
   `- Native rerun gate: ${nativeManualBlockerSummary.rerunGate.status}`,
   `- Repeat blocked native attempts: ${nativeManualBlockerSummary.rerunGate.shouldRepeatBlockedNativeAttempts}`,
@@ -37338,6 +37353,9 @@ assert(
     ) &&
     completionAuditMarkdown.includes(
       `  - Missing capture artifacts: ${nativeManualCaseCoverageSummary.captureManifestMissingArtifactCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Invalid capture artifacts: ${nativeManualCaseCoverageSummary.captureManifestInvalidArtifactCount}`,
     ),
   "completion audit markdown summary must expose native/manual case coverage summary",
 );
@@ -37596,7 +37614,7 @@ assert(
 assert(
   nativeManualBlockerSummary.nextActions.every((manualCase) =>
     completionAuditMarkdown.includes(
-      `  - ${manualCase.id}: ready=${manualCase.readyForResultEntry}; candidate=${manualCase.candidateCheckStatus}; missing evidence=${manualCase.missingEvidenceCount}; missing prompts=${manualCase.missingRequiredEvidenceCount}/${manualCase.missingRequiredStepCount}/${manualCase.missingExpectedResultCount}/${manualCase.missingRequiredOutcomeNoteCount}; captures=${manualCase.captureCommandCount}; next \`${manualCase.nextCaptureCommand}\``,
+      `  - ${manualCase.id}: ready=${manualCase.readyForResultEntry}; candidate=${manualCase.candidateCheckStatus}; missing evidence=${manualCase.missingEvidenceCount}; missing prompts=${manualCase.missingRequiredEvidenceCount}/${manualCase.missingRequiredStepCount}/${manualCase.missingExpectedResultCount}/${manualCase.missingRequiredOutcomeNoteCount}; captures=${manualCase.captureCommandCount}; missingArtifacts=${manualCase.captureManifestMissingArtifactCount}; invalidArtifacts=${manualCase.captureManifestInvalidArtifactCount}; next \`${manualCase.nextCaptureCommand}\``,
     ),
   ),
   "completion audit markdown summary must expose every native/manual case queue next action",
