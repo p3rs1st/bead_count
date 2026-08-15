@@ -40,6 +40,17 @@ type ObjectiveCoverageSpec = {
   testTitles: string[];
 };
 
+type SavedUiEvidenceSpec = {
+  id: string;
+  userRequirement: string;
+  reportKinds: string[];
+  checkedItems: string[];
+};
+
+type SavedUiReport = {
+  checked?: string[];
+};
+
 type CommandResult = {
   status: number | null;
   signal: NodeJS.Signals | null;
@@ -50,6 +61,7 @@ type CommandResult = {
 };
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
+const UI_ARTIFACT_DIR = path.join(ARTIFACT_DIR, "ui");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "web-ui-run-report.json");
 const sourceSnapshotPaths = [
   "scripts/verify-web-ui-run.ts",
@@ -179,6 +191,126 @@ const expectedObjectiveCoverage: ObjectiveCoverageSpec[] = [
   },
 ];
 
+const expectedSavedUiEvidence: SavedUiEvidenceSpec[] = [
+  {
+    id: "inventory-and-backup-export-feedback",
+    userRequirement: "Inventory and full-backup exports record download content, start notices, busy progress, completion notices, failure notices, and retry recovery.",
+    reportKinds: ["report"],
+    checkedItems: [
+      "inventory workbook download through UI",
+      "inventory workbook downloaded content matches active account",
+      "inventory export shows busy progress and disables duplicate data actions while preparing workbook",
+      "inventory export download failure shows error notice and clears busy state",
+      "inventory export succeeds after download failure retry",
+      "full backup download through UI",
+      "full backup downloaded content contains account, inventory, pattern, and image",
+      "full backup export shows busy progress and disables duplicate data actions while preparing ZIP",
+      "full backup export download failure shows error notice and clears busy state",
+      "full backup export succeeds after download failure retry",
+    ],
+  },
+  {
+    id: "excel-import-feedback",
+    userRequirement: "Excel inventory import records active-account scope, completion feedback, save-failure recovery, retry success, and invalid-file preservation.",
+    reportKinds: ["excel-import-report"],
+    checkedItems: [
+      "web file picker opens from the Excel import button",
+      "visible completion notice after Excel import",
+      "Excel import save failure restores inventory and clears busy state",
+      "Excel import button recovers after save failure",
+      "Excel import succeeds after save failure retry",
+      "empty Excel import shows actionable failure notice and preserves inventory",
+    ],
+  },
+  {
+    id: "pattern-import-recognition-feedback",
+    userRequirement: "Generated JPEG and downloaded WebP imports record recognition method, totals, completion notices, failure recovery, and real fixture coverage.",
+    reportKinds: ["pattern-import-report", "real-pattern-import-report", "pattern-rerun-report", "failed-pattern-rerun-report"],
+    checkedItems: [
+      "generated JPEG pattern imports into pattern management",
+      "visible completion notice after pattern image import",
+      "pattern import completion notice shows recognition method",
+      "pattern import save failure preserves name and leaves no pattern record",
+      "pattern import succeeds after save failure retry",
+      "invalid pattern image shows failure notice and clears busy state",
+      "real downloaded WebP pattern opens from the web file picker",
+      "visible completion notice after real WebP pattern import",
+      "second downloaded WebP fixture imports through the same browser picker flow",
+      "pattern re-recognition start notice explains background recognition, account scope, and no inventory deduction",
+      "pattern re-recognition completion notice shows recognition method",
+      "failed pattern recovery detail note states the successful recognition method",
+    ],
+  },
+  {
+    id: "backup-import-feedback",
+    userRequirement: "Full-backup import records merge behavior, completion totals, save-failure recovery, invalid backup handling, and account isolation.",
+    reportKinds: ["backup-import-report"],
+    checkedItems: [
+      "web file picker opens from the backup import button",
+      "backup zip fixture imports into the active account",
+      "backup import completion summarizes imported inventory and pattern totals",
+      "backup import save failure restores account data and clears busy state",
+      "backup import button recovers after save failure",
+      "backup import succeeds after save failure retry",
+      "source account remains isolated after importing into the backup account",
+      "invalid backup import shows friendly failure notice and preserves account data",
+      "invalid backup imports preserve active account data snapshot",
+    ],
+  },
+  {
+    id: "long-action-busy-feedback",
+    userRequirement: "Long-running file and save actions record live progress, disabled conflicting controls, cancellation feedback, blocked notice dismissal, and completion feedback.",
+    reportKinds: ["busy-interactions-report"],
+    checkedItems: [
+      "busy live region is exposed as a progressbar",
+      "busy live region explains completion feedback",
+      "busy live region explains failure feedback",
+      "Excel import button is disabled while the file picker is pending",
+      "backup import disables data action buttons while the file picker is pending",
+      "pattern import button is disabled while the file picker is pending",
+      "notice dismissal is blocked with an explicit no-change message while a long action is pending",
+      "file picker cancellation shows a completion notice and clears busy state",
+      "long file-based actions still show completion notices after fixture selection",
+    ],
+  },
+  {
+    id: "pattern-action-feedback",
+    userRequirement: "Pattern deduct, rollback, shortage-fill, force-deduct, export, and delete actions record preview, busy, completion, failure-recovery, and retry evidence.",
+    reportKinds: ["pattern-actions-report"],
+    checkedItems: [
+      "pattern deduct start notice confirms inventory, pattern status, account data, and page drafts stay unchanged before confirmation",
+      "pattern deduct completion summarizes affected colors and bead totals",
+      "pattern deduct succeeds after save failure retry",
+      "pattern rollback completion summarizes restored colors and bead totals",
+      "pattern rollback succeeds after save failure retry",
+      "shortage copy notice summarizes pattern name and total missing bead count",
+      "force pattern deduct clamps missing inventory through UI",
+      "pattern workbook download through UI",
+      "pattern export download failure shows error notice and clears busy state",
+      "pattern export succeeds after download failure retry",
+      "pattern delete succeeds after save failure retry",
+      "visible completion notices after pattern actions",
+    ],
+  },
+  {
+    id: "persistence-layout-and-empty-states",
+    userRequirement: "Persistence, account isolation, layout quality, long lists, and unavailable empty-pattern states are saved as desktop/mobile UI evidence.",
+    reportKinds: ["persistence-report", "layout-audit-report", "windowed-lists-report", "empty-success-pattern-report"],
+    checkedItems: [
+      "startup loading state exposes an accessible progress label",
+      "inventory edit persists after page reload",
+      "secondary account inventory remains isolated from default account",
+      "secondary account patterns remain isolated from default account",
+      "visible text contrast against rendered backgrounds",
+      "interactive element overlap",
+      "inventory show-more expands hidden rows without changing inventory",
+      "pattern detail show-more expands hidden rows without changing patterns or inventory",
+      "account show-more expands hidden rows without switching accounts",
+      "empty successful pattern export action labels no usable pattern usage",
+    ],
+  },
+];
+
 const sha256File = (relativePath: string) =>
   createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
 
@@ -202,6 +334,11 @@ const parseJsonReporterOutput = (stdout: string) => {
   const jsonStart = stdout.indexOf("{");
   assert(jsonStart >= 0, "Playwright JSON reporter output did not contain JSON");
   return JSON.parse(stdout.slice(jsonStart)) as { suites?: JsonReporterSuite[]; stats?: unknown };
+};
+
+const readSavedUiReport = (project: string, reportKind: string) => {
+  const reportPath = path.join(UI_ARTIFACT_DIR, `${project}-${reportKind}.json`);
+  return JSON.parse(readFileSync(reportPath, "utf8")) as SavedUiReport;
 };
 
 const appUrl = process.env.APP_URL ?? "http://localhost:8082";
@@ -366,6 +503,54 @@ const main = async () => {
     "Console diagnostics gate must cover every expected Web UI test execution",
   );
 
+  const savedUiEvidenceGate = expectedSavedUiEvidence.map((item) => {
+    const checkedByReport = expectedProjects.map((project) => {
+      const checkedItems = new Set<string>();
+      const reports = item.reportKinds.map((reportKind) => {
+        const reportFile = `${project}-${reportKind}.json`;
+        const checked = readSavedUiReport(project, reportKind).checked ?? [];
+        for (const checkedItem of checked) {
+          checkedItems.add(checkedItem);
+        }
+        return reportFile;
+      });
+      const missingCheckedItems = item.checkedItems.filter((checkedItem) => !checkedItems.has(checkedItem));
+      assert.deepEqual(
+        missingCheckedItems,
+        [],
+        `${item.id} missing saved checked UI evidence for ${project}`,
+      );
+      return {
+        project,
+        reports,
+        reportCount: reports.length,
+        checkedItemCount: checkedItems.size,
+        status: "passed" as const,
+      };
+    });
+    return {
+      ...item,
+      projects: [...expectedProjects],
+      expectedProjectCount: expectedProjects.length,
+      expectedReportCount: item.reportKinds.length * expectedProjects.length,
+      expectedCheckedItemCount: item.checkedItems.length,
+      checkedByReport,
+      status: "passed" as const,
+    };
+  });
+  const savedUiEvidenceSummary = {
+    rowCount: savedUiEvidenceGate.length,
+    expectedProjectCount: expectedProjects.length,
+    expectedReportReferenceCount: savedUiEvidenceGate.reduce((total, item) => total + item.expectedReportCount, 0),
+    expectedCheckedItemReferenceCount: savedUiEvidenceGate.reduce(
+      (total, item) => total + item.expectedCheckedItemCount * expectedProjects.length,
+      0,
+    ),
+    status: "passed" as const,
+    limitation:
+      "This saved Web UI evidence gate verifies generated Playwright UI report checked items. It does not replace native picker, share-sheet, gesture, responsiveness, or real-device visual-review evidence.",
+  };
+
   const report = {
     generatedAt: new Date().toISOString(),
     sourceSnapshots: buildSourceSnapshots(),
@@ -382,6 +567,8 @@ const main = async () => {
     objectiveCoverageSummary,
     objectiveCoverage,
     consoleDiagnosticsGate,
+    savedUiEvidenceSummary,
+    savedUiEvidenceGate,
     stdoutTail: result.stdout.trim().split(/\r?\n/).slice(-12),
     stderrTail: result.stderr.trim().split(/\r?\n/).filter(Boolean).slice(-12),
     limitation:

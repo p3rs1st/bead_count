@@ -2107,6 +2107,15 @@ const expectedWebUiRunTitles = [
   "empty successful pattern labels unavailable actions as no usage",
   "pattern deduct, rollback, force deduct, and delete work from UI controls",
 ] as const;
+const expectedWebUiSavedEvidenceIds = [
+  "inventory-and-backup-export-feedback",
+  "excel-import-feedback",
+  "pattern-import-recognition-feedback",
+  "backup-import-feedback",
+  "long-action-busy-feedback",
+  "pattern-action-feedback",
+  "persistence-layout-and-empty-states",
+] as const;
 const expectedCoreSourceSnapshotFiles = [
   "scripts/verify-core.ts",
   "src/lib/inventory.ts",
@@ -5948,6 +5957,32 @@ const webUiRunReport = JSON.parse(readText("docs/test-cases/web-ui-run-report.js
   expectedProjects: string[];
   expectedTitles: string[];
   tests: Array<{ project: string; title: string; status: string; durationMs: number }>;
+  savedUiEvidenceSummary: {
+    rowCount: number;
+    expectedProjectCount: number;
+    expectedReportReferenceCount: number;
+    expectedCheckedItemReferenceCount: number;
+    status: string;
+    limitation: string;
+  };
+  savedUiEvidenceGate: Array<{
+    id: string;
+    userRequirement: string;
+    reportKinds: string[];
+    checkedItems: string[];
+    projects: string[];
+    expectedProjectCount: number;
+    expectedReportCount: number;
+    expectedCheckedItemCount: number;
+    checkedByReport: Array<{
+      project: string;
+      reports: string[];
+      reportCount: number;
+      checkedItemCount: number;
+      status: string;
+    }>;
+    status: string;
+  }>;
   consoleDiagnosticsGate: {
     source: string;
     checkedMessageTypes: string[];
@@ -11112,6 +11147,74 @@ assert.match(
   /Every Web UI Playwright test automatically fails on browser console errors, console warnings, or page errors/,
   "Web UI console diagnostics gate assertion changed unexpectedly",
 );
+assert.deepEqual(
+  webUiRunReport.savedUiEvidenceGate.map((item) => item.id),
+  [...expectedWebUiSavedEvidenceIds],
+  "Web UI saved evidence gate row list changed unexpectedly",
+);
+assert.equal(
+  webUiRunReport.savedUiEvidenceSummary.rowCount,
+  expectedWebUiSavedEvidenceIds.length,
+  "Web UI saved evidence summary row count changed unexpectedly",
+);
+assert.equal(
+  webUiRunReport.savedUiEvidenceSummary.expectedProjectCount,
+  expectedUiProjects.length,
+  "Web UI saved evidence summary project count changed unexpectedly",
+);
+const computedSavedUiEvidenceSummary = {
+  expectedReportReferenceCount: webUiRunReport.savedUiEvidenceGate.reduce(
+    (total, item) => total + item.expectedReportCount,
+    0,
+  ),
+  expectedCheckedItemReferenceCount: webUiRunReport.savedUiEvidenceGate.reduce(
+    (total, item) => total + item.expectedCheckedItemCount * expectedUiProjects.length,
+    0,
+  ),
+};
+assert.deepEqual(
+  {
+    expectedReportReferenceCount: webUiRunReport.savedUiEvidenceSummary.expectedReportReferenceCount,
+    expectedCheckedItemReferenceCount: webUiRunReport.savedUiEvidenceSummary.expectedCheckedItemReferenceCount,
+  },
+  computedSavedUiEvidenceSummary,
+  "Web UI saved evidence summary counts must match gate rows",
+);
+assert.equal(webUiRunReport.savedUiEvidenceSummary.status, "passed", "Web UI saved evidence summary must pass");
+assert(
+  /does not replace native picker, share-sheet, gesture, responsiveness, or real-device visual-review evidence/.test(
+    webUiRunReport.savedUiEvidenceSummary.limitation,
+  ),
+  "Web UI saved evidence summary limitation must keep native/manual gap explicit",
+);
+for (const item of webUiRunReport.savedUiEvidenceGate) {
+  assert(item.userRequirement.length > 0, `${item.id} must explain the user requirement it covers`);
+  assert(item.reportKinds.length > 0, `${item.id} must reference at least one saved UI report kind`);
+  assert(item.checkedItems.length > 0, `${item.id} must require saved checked UI evidence items`);
+  assert.deepEqual(item.projects.sort(), [...expectedUiProjects].sort(), `${item.id} saved evidence projects changed`);
+  assert.equal(item.expectedProjectCount, expectedUiProjects.length, `${item.id} saved evidence project count changed`);
+  assert.equal(
+    item.expectedReportCount,
+    item.reportKinds.length * expectedUiProjects.length,
+    `${item.id} saved evidence report count must cover every project`,
+  );
+  assert.equal(
+    item.expectedCheckedItemCount,
+    item.checkedItems.length,
+    `${item.id} saved evidence checked item count must match its required items`,
+  );
+  assert.equal(item.status, "passed", `${item.id} saved evidence gate must pass`);
+  assert.deepEqual(
+    item.checkedByReport.map((entry) => entry.project).sort(),
+    [...expectedUiProjects].sort(),
+    `${item.id} saved evidence checked reports must cover every project`,
+  );
+  for (const entry of item.checkedByReport) {
+    assert.equal(entry.reportCount, item.reportKinds.length, `${item.id}/${entry.project} saved report count changed`);
+    assert(entry.checkedItemCount >= item.checkedItems.length, `${item.id}/${entry.project} must expose all required checked items`);
+    assert.equal(entry.status, "passed", `${item.id}/${entry.project} saved evidence report gate must pass`);
+  }
+}
 assert(
   /does not execute native picker, share-sheet, gesture, or real-device visual review cases/.test(webUiRunReport.limitation),
   "Web UI run limitation must keep native/manual gap explicit",
