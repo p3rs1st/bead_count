@@ -9209,6 +9209,9 @@ const nativeManualResultEntryChecklistReport = JSON.parse(
   assertions: string[];
   limitation: string;
 };
+const nativeManualBlockerActionMatrixReport = JSON.parse(
+  readText("docs/test-cases/native-manual-blocker-action-matrix.json"),
+) as NativeManualBlockerActionMatrixReport;
 const nativeManualResultEntryChecklistText = readText("docs/test-cases/native-manual-result-entry-checklist.md");
 const nativeFixtureStagingReport = JSON.parse(readText("docs/test-cases/native-fixture-staging-report.json")) as {
   sourceSnapshots: SourceSnapshot[];
@@ -26731,6 +26734,50 @@ type NativeManualBlockerActionMatrixRow = {
   cases: NativeManualBlockerActionMatrixCase[];
 };
 
+type NativeManualBlockerActionMatrixCompletionBoundary = {
+  isCompletionEvidence: boolean;
+  actionMatrixOnly: boolean;
+  recapturePlanOnly: boolean;
+  extractsCommandGuidance: boolean;
+  connectsToDevice: boolean;
+  executesNativeManualCases: boolean;
+  collectsNativeEvidence: boolean;
+  createsOrAppliesCompletedCandidate: boolean;
+  editsLiveManualResults: boolean;
+  replacesRealDeviceEvidence: boolean;
+  clearsCompletionAuditBlockers: boolean;
+  requiresNativeTargetSignal: boolean;
+  requiresRealNativeManualEvidence: boolean;
+  requiresZeroBlockerCompletionAudit: boolean;
+  blockedUntil: string;
+};
+
+type NativeManualBlockerActionMatrixReport = {
+  sourceSnapshots: SourceSnapshot[];
+  passed: boolean;
+  summary: {
+    completionAchieved: boolean;
+    status: string;
+    blockerCount: number;
+    rowCount: number;
+    caseReferenceCount: number;
+    blockedCaseReferenceCount: number;
+    readyCaseReferenceCount: number;
+    uniqueNativeCaseCount: number;
+    uniqueCaptureCommandCount: number;
+    fullCaptureCommandCount: number;
+    finalizationCommandCount: number;
+    nextRequiredGate: string;
+    nextRequiredCommand: string;
+    finalizationFirstCommand: string;
+    finalizationLastCommand: string;
+  };
+  recapturePlan: {
+    completionBoundary: NativeManualBlockerActionMatrixCompletionBoundary;
+  };
+  completionBoundary: NativeManualBlockerActionMatrixCompletionBoundary;
+};
+
 type NativeManualCompletionBlockerGateMatrix = {
   status: string;
   blockerCount: number;
@@ -29765,6 +29812,98 @@ assert.equal(
   nativeManualBlockerActionMatrix.finalizationCommandCount,
   7,
   "native manual blocker action matrix finalization command count must expose the full native/manual exit sequence",
+);
+const expectedNativeManualBlockerActionMatrixBoundary = (
+  scope: "action_matrix" | "recapture_plan",
+): NativeManualBlockerActionMatrixCompletionBoundary => ({
+  isCompletionEvidence: false,
+  actionMatrixOnly: scope === "action_matrix",
+  recapturePlanOnly: scope === "recapture_plan",
+  extractsCommandGuidance: true,
+  connectsToDevice: false,
+  executesNativeManualCases: false,
+  collectsNativeEvidence: false,
+  createsOrAppliesCompletedCandidate: false,
+  editsLiveManualResults: false,
+  replacesRealDeviceEvidence: false,
+  clearsCompletionAuditBlockers: false,
+  requiresNativeTargetSignal: true,
+  requiresRealNativeManualEvidence: true,
+  requiresZeroBlockerCompletionAudit: true,
+  blockedUntil:
+    "A native target signal is available, native/manual cases run on a real device or stable simulator with saved capture artifacts and completed notes, completed candidate readiness/apply succeeds, and completion audit has zero blockers.",
+});
+const assertNativeManualBlockerActionMatrixCompletionBoundary = (
+  label: string,
+  boundary: NativeManualBlockerActionMatrixCompletionBoundary,
+  scope: "action_matrix" | "recapture_plan",
+) => {
+  assert.deepEqual(
+    boundary,
+    expectedNativeManualBlockerActionMatrixBoundary(scope),
+    `${label} completion boundary must be structured and scope-specific`,
+  );
+  assert.equal(boundary.isCompletionEvidence, false, `${label} must not be completion evidence`);
+  assert.equal(boundary.actionMatrixOnly, scope === "action_matrix", `${label} action matrix scope flag mismatch`);
+  assert.equal(boundary.recapturePlanOnly, scope === "recapture_plan", `${label} recapture plan scope flag mismatch`);
+  assert.equal(boundary.extractsCommandGuidance, true, `${label} must identify command-guidance-only scope`);
+  assert.equal(boundary.connectsToDevice, false, `${label} must not claim device connection`);
+  assert.equal(boundary.executesNativeManualCases, false, `${label} must not claim native/manual execution`);
+  assert.equal(boundary.collectsNativeEvidence, false, `${label} must not claim native evidence collection`);
+  assert.equal(
+    boundary.createsOrAppliesCompletedCandidate,
+    false,
+    `${label} must not claim completed-candidate creation or apply`,
+  );
+  assert.equal(boundary.editsLiveManualResults, false, `${label} must not claim live manual result edits`);
+  assert.equal(boundary.replacesRealDeviceEvidence, false, `${label} must not replace real device evidence`);
+  assert.equal(boundary.clearsCompletionAuditBlockers, false, `${label} must not clear completion audit blockers`);
+  assert.equal(boundary.requiresNativeTargetSignal, true, `${label} must require a native target signal`);
+  assert.equal(boundary.requiresRealNativeManualEvidence, true, `${label} must require real native/manual evidence`);
+  assert.equal(boundary.requiresZeroBlockerCompletionAudit, true, `${label} must require a zero-blocker completion audit`);
+  assert(
+    boundary.blockedUntil.includes("native target signal") &&
+      boundary.blockedUntil.includes("real device or stable simulator") &&
+      boundary.blockedUntil.includes("zero blockers"),
+    `${label} completion boundary must name native target, real evidence, and final audit gates`,
+  );
+};
+assert.equal(nativeManualBlockerActionMatrixReport.passed, true, "standalone blocker action matrix report must pass");
+assert.equal(
+  nativeManualBlockerActionMatrixReport.summary.completionAchieved,
+  false,
+  "standalone blocker action matrix report must not claim completion while blockers remain",
+);
+assert.deepEqual(
+  nativeManualBlockerActionMatrixReport.summary,
+  {
+    completionAchieved: blockerCount === 0,
+    status: nativeManualBlockerActionMatrix.status,
+    blockerCount: nativeManualBlockerActionMatrix.blockerCount,
+    rowCount: nativeManualBlockerActionMatrix.rowCount,
+    caseReferenceCount: nativeManualBlockerActionMatrix.caseReferenceCount,
+    blockedCaseReferenceCount: nativeManualBlockerActionMatrix.blockedCaseReferenceCount,
+    readyCaseReferenceCount: nativeManualBlockerActionMatrix.readyCaseReferenceCount,
+    uniqueNativeCaseCount: nativeManualBlockerActionMatrix.uniqueNativeCaseCount,
+    uniqueCaptureCommandCount: nativeManualBlockerActionMatrix.uniqueCaptureCommandCount,
+    fullCaptureCommandCount: nativeManualExecutionQueueReport.totals.captureCommandCount,
+    finalizationCommandCount: nativeManualBlockerActionMatrix.finalizationCommandCount,
+    nextRequiredGate: "native-target-signal",
+    nextRequiredCommand: nativeManualBlockerActionMatrix.finalizationFirstCommand,
+    finalizationFirstCommand: nativeManualBlockerActionMatrix.finalizationFirstCommand,
+    finalizationLastCommand: nativeManualBlockerActionMatrix.finalizationLastCommand,
+  },
+  "standalone blocker action matrix report summary must mirror the current completion audit matrix",
+);
+assertNativeManualBlockerActionMatrixCompletionBoundary(
+  "standalone blocker action matrix report",
+  nativeManualBlockerActionMatrixReport.completionBoundary,
+  "action_matrix",
+);
+assertNativeManualBlockerActionMatrixCompletionBoundary(
+  "standalone recapture plan",
+  nativeManualBlockerActionMatrixReport.recapturePlan.completionBoundary,
+  "recapture_plan",
 );
 for (const row of nativeManualBlockerActionMatrix.rows) {
   const closureItem = nativeManualBlockerClosureAudit.blockers.find((blocker) => blocker.requirement === row.requirement);

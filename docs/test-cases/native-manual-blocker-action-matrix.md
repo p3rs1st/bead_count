@@ -1,6 +1,6 @@
 # Native Manual Blocker Action Matrix
 
-Generated: 2026-08-15T09:22:49.513Z
+Generated: 2026-08-15T09:36:23.866Z
 
 This file is generated from `docs/test-cases/completion-audit-report.json` and is not completion evidence.
 
@@ -46,7 +46,11 @@ This file is generated from `docs/test-cases/completion-audit-report.json` and i
 - Shortcut-excluded rule: Do not stop after STALE_SOURCE_ONLY=1 when this list is non-empty; these cases still have invalid capture artifacts but are excluded from the stale-source-only shortcut by a stronger result-entry blocker.
 - Instruction: Present native/manual files with stale App source fingerprints cannot be used as completion evidence. Recapture these cases on a connected target and keep the generated provenance plus canonical notes on the current fingerprint.
 - Completion evidence: false
-- Boundary: The recapture plan groups commands for future connected-device execution only. Completion still requires real capture artifacts, completed notes, readiness, apply, and a zero-blocker completion audit.
+- Action matrix only: false
+- Recapture plan only: true
+- Executes native/manual cases: false
+- Collects native evidence: false
+- Blocked until: A native target signal is available, native/manual cases run on a real device or stable simulator with saved capture artifacts and completed notes, completed candidate readiness/apply succeeds, and completion audit has zero blockers.
 - Cross-report consistency checks: 3
   - docs/test-cases/native-manual-next-actions-report.json: stale-source shortcut and shortcut-excluded guidance match this matrix
   - docs/test-cases/native-manual-handoff-report.json: stale-source shortcut and shortcut-excluded guidance match this matrix
@@ -269,4 +273,17 @@ This file is generated from `docs/test-cases/completion-audit-report.json` and i
 ## Completion Boundary
 
 - Completion evidence: false
-- Reason: This standalone matrix only extracts command guidance from the completion audit. It does not execute native/manual workflows or replace real device evidence.
+- Action matrix only: true
+- Recapture plan only: false
+- Extracts command guidance: true
+- Connects to device: false
+- Executes native/manual cases: false
+- Collects native evidence: false
+- Creates or applies completed candidate: false
+- Edits live manual results: false
+- Replaces real device evidence: false
+- Clears completion audit blockers: false
+- Requires native target signal: true
+- Requires real native/manual evidence: true
+- Requires zero-blocker completion audit: true
+- Blocked until: A native target signal is available, native/manual cases run on a real device or stable simulator with saved capture artifacts and completed notes, completed candidate readiness/apply succeeds, and completion audit has zero blockers.

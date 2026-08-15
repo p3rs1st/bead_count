@@ -102,6 +102,24 @@ type ShortcutExcludedCapture = {
   rule: string;
 };
 
+type CompletionBoundary = {
+  isCompletionEvidence: boolean;
+  actionMatrixOnly: boolean;
+  recapturePlanOnly: boolean;
+  extractsCommandGuidance: boolean;
+  connectsToDevice: boolean;
+  executesNativeManualCases: boolean;
+  collectsNativeEvidence: boolean;
+  createsOrAppliesCompletedCandidate: boolean;
+  editsLiveManualResults: boolean;
+  replacesRealDeviceEvidence: boolean;
+  clearsCompletionAuditBlockers: boolean;
+  requiresNativeTargetSignal: boolean;
+  requiresRealNativeManualEvidence: boolean;
+  requiresZeroBlockerCompletionAudit: boolean;
+  blockedUntil: string;
+};
+
 type StaleAppSourceRecapture = {
   sourceReport: string;
   currentFingerprint: string;
@@ -220,6 +238,51 @@ const normalizeCurrentFingerprintText = (value: unknown): unknown => {
   }
   return value;
 };
+const buildCompletionBoundary = (scope: "action_matrix" | "recapture_plan"): CompletionBoundary => ({
+  isCompletionEvidence: false,
+  actionMatrixOnly: scope === "action_matrix",
+  recapturePlanOnly: scope === "recapture_plan",
+  extractsCommandGuidance: true,
+  connectsToDevice: false,
+  executesNativeManualCases: false,
+  collectsNativeEvidence: false,
+  createsOrAppliesCompletedCandidate: false,
+  editsLiveManualResults: false,
+  replacesRealDeviceEvidence: false,
+  clearsCompletionAuditBlockers: false,
+  requiresNativeTargetSignal: true,
+  requiresRealNativeManualEvidence: true,
+  requiresZeroBlockerCompletionAudit: true,
+  blockedUntil:
+    "A native target signal is available, native/manual cases run on a real device or stable simulator with saved capture artifacts and completed notes, completed candidate readiness/apply succeeds, and completion audit has zero blockers.",
+});
+const assertCompletionBoundary = (label: string, boundary: CompletionBoundary, scope: "action_matrix" | "recapture_plan") => {
+  assert.deepEqual(boundary, buildCompletionBoundary(scope), `${label} completion boundary must stay structured and scope-specific`);
+  assert.equal(boundary.isCompletionEvidence, false, `${label} must not be completion evidence`);
+  assert.equal(boundary.actionMatrixOnly, scope === "action_matrix", `${label} action matrix scope flag mismatch`);
+  assert.equal(boundary.recapturePlanOnly, scope === "recapture_plan", `${label} recapture plan scope flag mismatch`);
+  assert.equal(boundary.extractsCommandGuidance, true, `${label} must identify command-guidance-only scope`);
+  assert.equal(boundary.connectsToDevice, false, `${label} must not claim device connection`);
+  assert.equal(boundary.executesNativeManualCases, false, `${label} must not claim native/manual execution`);
+  assert.equal(boundary.collectsNativeEvidence, false, `${label} must not claim native evidence collection`);
+  assert.equal(
+    boundary.createsOrAppliesCompletedCandidate,
+    false,
+    `${label} must not claim completed-candidate creation or apply`,
+  );
+  assert.equal(boundary.editsLiveManualResults, false, `${label} must not claim live manual result edits`);
+  assert.equal(boundary.replacesRealDeviceEvidence, false, `${label} must not replace real device evidence`);
+  assert.equal(boundary.clearsCompletionAuditBlockers, false, `${label} must not clear completion audit blockers`);
+  assert.equal(boundary.requiresNativeTargetSignal, true, `${label} must require a native target signal`);
+  assert.equal(boundary.requiresRealNativeManualEvidence, true, `${label} must require real native/manual evidence`);
+  assert.equal(boundary.requiresZeroBlockerCompletionAudit, true, `${label} must require a zero-blocker completion audit`);
+  assert(
+    boundary.blockedUntil.includes("native target signal") &&
+      boundary.blockedUntil.includes("real device or stable simulator") &&
+      boundary.blockedUntil.includes("zero blockers"),
+    `${label} boundary must name native target, real evidence, and final audit gates`,
+  );
+};
 
 const completionAudit = readJson<CompletionAuditReport>(COMPLETION_AUDIT_PATH);
 const executionQueueReport = readJson<ExecutionQueueReport>(EXECUTION_QUEUE_REPORT_PATH);
@@ -317,12 +380,9 @@ const recapturePlan = {
   staleSourceOnly: blockerSummary.staleSourceOnlyCapture,
   shortcutExcluded: blockerSummary.shortcutExcludedCapture,
   instruction: blockerSummary.staleAppSourceRecapture.instruction,
-  completionBoundary: {
-    isCompletionEvidence: false,
-    reason:
-      "The recapture plan groups commands for future connected-device execution only. Completion still requires real capture artifacts, completed notes, readiness, apply, and a zero-blocker completion audit.",
-  },
+  completionBoundary: buildCompletionBoundary("recapture_plan"),
 };
+assertCompletionBoundary("recapture plan", recapturePlan.completionBoundary, "recapture_plan");
 assert.equal(
   recapturePlan.staleSourceOnly.caseCount,
   blockerSummary.staleAppSourceRecapture.staleSourceOnlyCaseCount,
@@ -456,12 +516,9 @@ const output = {
     checkedReportCount: recaptureConsistencyChecks.length,
     reports: recaptureConsistencyChecks,
   },
-  completionBoundary: {
-    isCompletionEvidence: false,
-    reason:
-      "This standalone matrix only extracts command guidance from the completion audit. It does not execute native/manual workflows or replace real device evidence.",
-  },
+  completionBoundary: buildCompletionBoundary("action_matrix"),
 };
+assertCompletionBoundary("standalone blocker action matrix", output.completionBoundary, "action_matrix");
 
 const markdown = [
   "# Native Manual Blocker Action Matrix",
@@ -508,7 +565,11 @@ const markdown = [
   `- Shortcut-excluded rule: ${recapturePlan.shortcutExcluded.rule}`,
   `- Instruction: ${recapturePlan.instruction}`,
   `- Completion evidence: ${recapturePlan.completionBoundary.isCompletionEvidence}`,
-  `- Boundary: ${recapturePlan.completionBoundary.reason}`,
+  `- Action matrix only: ${recapturePlan.completionBoundary.actionMatrixOnly}`,
+  `- Recapture plan only: ${recapturePlan.completionBoundary.recapturePlanOnly}`,
+  `- Executes native/manual cases: ${recapturePlan.completionBoundary.executesNativeManualCases}`,
+  `- Collects native evidence: ${recapturePlan.completionBoundary.collectsNativeEvidence}`,
+  `- Blocked until: ${recapturePlan.completionBoundary.blockedUntil}`,
   `- Cross-report consistency checks: ${recaptureConsistencyChecks.length}`,
   ...recaptureConsistencyChecks.map(
     (check) =>
@@ -550,7 +611,20 @@ const markdown = [
   "## Completion Boundary",
   "",
   `- Completion evidence: ${output.completionBoundary.isCompletionEvidence}`,
-  `- Reason: ${output.completionBoundary.reason}`,
+  `- Action matrix only: ${output.completionBoundary.actionMatrixOnly}`,
+  `- Recapture plan only: ${output.completionBoundary.recapturePlanOnly}`,
+  `- Extracts command guidance: ${output.completionBoundary.extractsCommandGuidance}`,
+  `- Connects to device: ${output.completionBoundary.connectsToDevice}`,
+  `- Executes native/manual cases: ${output.completionBoundary.executesNativeManualCases}`,
+  `- Collects native evidence: ${output.completionBoundary.collectsNativeEvidence}`,
+  `- Creates or applies completed candidate: ${output.completionBoundary.createsOrAppliesCompletedCandidate}`,
+  `- Edits live manual results: ${output.completionBoundary.editsLiveManualResults}`,
+  `- Replaces real device evidence: ${output.completionBoundary.replacesRealDeviceEvidence}`,
+  `- Clears completion audit blockers: ${output.completionBoundary.clearsCompletionAuditBlockers}`,
+  `- Requires native target signal: ${output.completionBoundary.requiresNativeTargetSignal}`,
+  `- Requires real native/manual evidence: ${output.completionBoundary.requiresRealNativeManualEvidence}`,
+  `- Requires zero-blocker completion audit: ${output.completionBoundary.requiresZeroBlockerCompletionAudit}`,
+  `- Blocked until: ${output.completionBoundary.blockedUntil}`,
   "",
 ].join("\n");
 

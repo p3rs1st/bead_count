@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-15T09:22:49.513Z",
+  "generatedAt": "2026-08-15T09:36:23.866Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-blocker-action-matrix.ts",
-      "sha256": "2096018e582e9ae15bcdbacafa2cab255880b10428bfa7980a62e48aa8f05d5f"
+      "sha256": "11e6285c9a9c211574df7df18656a3ee502c6f6e85dbeac2634df0f5d7d3ffc5"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -16,15 +16,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "f5374cac1c392294c245c85f2bc707278e820a394ca2c83d9809411e26d0cc58"
+      "sha256": "1db507e1db1ae4002fd25e78228dd56718af9c7457cf51dc75d35536f0ef8ca8"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "f0ce1c2b29da4cc4174142a247bd9edcc0abdc83d01bef39f74b746a97705184"
+      "sha256": "be31748d93380f9dfb02eb9fbfaea065ec8af6c74d6d108aae204f6c5b361161"
     },
     {
       "file": "docs/test-cases/native-manual-session-script-report.json",
-      "sha256": "9696b00ff2fe5736983ada63b26458394dd1dce0af602e8f03db2c236729ff18"
+      "sha256": "1acd11e25703c630f650891565e80fcafbf52a12febc010e3d81f995216fd85a"
     }
   ],
   "summary": {
@@ -1497,7 +1497,20 @@
     "instruction": "Present native/manual files with stale App source fingerprints cannot be used as completion evidence. Recapture these cases on a connected target and keep the generated provenance plus canonical notes on the current fingerprint.",
     "completionBoundary": {
       "isCompletionEvidence": false,
-      "reason": "The recapture plan groups commands for future connected-device execution only. Completion still requires real capture artifacts, completed notes, readiness, apply, and a zero-blocker completion audit."
+      "actionMatrixOnly": false,
+      "recapturePlanOnly": true,
+      "extractsCommandGuidance": true,
+      "connectsToDevice": false,
+      "executesNativeManualCases": false,
+      "collectsNativeEvidence": false,
+      "createsOrAppliesCompletedCandidate": false,
+      "editsLiveManualResults": false,
+      "replacesRealDeviceEvidence": false,
+      "clearsCompletionAuditBlockers": false,
+      "requiresNativeTargetSignal": true,
+      "requiresRealNativeManualEvidence": true,
+      "requiresZeroBlockerCompletionAudit": true,
+      "blockedUntil": "A native target signal is available, native/manual cases run on a real device or stable simulator with saved capture artifacts and completed notes, completed candidate readiness/apply succeeds, and completion audit has zero blockers."
     }
   },
   "recaptureConsistency": {
@@ -1522,6 +1535,19 @@
   },
   "completionBoundary": {
     "isCompletionEvidence": false,
-    "reason": "This standalone matrix only extracts command guidance from the completion audit. It does not execute native/manual workflows or replace real device evidence."
+    "actionMatrixOnly": true,
+    "recapturePlanOnly": false,
+    "extractsCommandGuidance": true,
+    "connectsToDevice": false,
+    "executesNativeManualCases": false,
+    "collectsNativeEvidence": false,
+    "createsOrAppliesCompletedCandidate": false,
+    "editsLiveManualResults": false,
+    "replacesRealDeviceEvidence": false,
+    "clearsCompletionAuditBlockers": false,
+    "requiresNativeTargetSignal": true,
+    "requiresRealNativeManualEvidence": true,
+    "requiresZeroBlockerCompletionAudit": true,
+    "blockedUntil": "A native target signal is available, native/manual cases run on a real device or stable simulator with saved capture artifacts and completed notes, completed candidate readiness/apply succeeds, and completion audit has zero blockers."
   }
 }
