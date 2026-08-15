@@ -33609,6 +33609,93 @@ assert.equal(
   false,
   "local evidence coverage audit must not claim native/manual completion",
 );
+const localEvidenceCommandSummary = [
+  {
+    id: "core-function-evidence",
+    command: "npm run test:core",
+    evidence: "docs/test-cases/core-report.json",
+    coveredItems: [
+      "inventory-deltas",
+      "grid-recognition",
+      "legend-priority",
+      "backup-schema",
+      "downloaded-pattern-fixtures",
+    ],
+    completionEvidence: false,
+  },
+  {
+    id: "web-ui-evidence",
+    command: "npm run test:web-run-report",
+    evidence: "docs/test-cases/web-ui-run-report.json",
+    coveredItems: ["desktop-mobile-ui", "inventory-flows", "pattern-flows", "account-flows", "backup-flows"],
+    completionEvidence: false,
+  },
+  {
+    id: "ui-artifact-evidence",
+    command: "npm run test:ui-artifacts",
+    evidence: "docs/test-cases/ui-artifact-report.json",
+    coveredItems: ["saved-screenshots", "saved-ui-reports", "busy-interaction-reports"],
+    completionEvidence: false,
+  },
+  {
+    id: "visual-design-evidence",
+    command: "npm run test:visual-review && npm run test:web-visual-review && npm run test:design-system",
+    evidence: "docs/test-cases/design-system-report.json",
+    coveredItems: ["nonblank-screenshots", "web-visual-review", "design-system-guardrails"],
+    completionEvidence: false,
+  },
+  {
+    id: "feedback-accessibility-evidence",
+    command:
+      "npm run test:interaction-feedback && npm run test:interactive-accessibility && npm run test:disabled-state-consistency && npm run test:text-input-disabled-consistency",
+    evidence: "docs/test-cases/interaction-feedback-report.json",
+    coveredItems: ["long-action-feedback", "interactive-accessibility", "disabled-state-consistency", "input-ergonomics"],
+    completionEvidence: false,
+  },
+  {
+    id: "responsiveness-performance-evidence",
+    command:
+      "npm run test:recognition-responsiveness && npm run test:pattern-summary-performance && npm run test:inventory-summary-performance && npm run test:account-summary-performance",
+    evidence: "docs/test-cases/recognition-responsiveness-report.json",
+    coveredItems: ["recognition-yielding", "pattern-summary-performance", "inventory-summary-performance", "account-summary-performance"],
+    completionEvidence: false,
+  },
+  {
+    id: "saved-evidence-integrity",
+    command: "npm run test:test-evidence-integrity",
+    evidence: "docs/test-cases/test-evidence-integrity-report.json",
+    coveredItems: ["saved-test-cases", "saved-test-methods", "downloaded-pattern-fixtures", "artifact-signatures"],
+    completionEvidence: false,
+  },
+  {
+    id: "native-boundary-evidence",
+    command: "npm run test:native-target-signal",
+    evidence: "docs/test-cases/native-target-signal-report.json",
+    coveredItems: ["native-target-gate", "native-manual-boundary", "blocked-native-capture"],
+    completionEvidence: false,
+  },
+];
+for (const row of localEvidenceCommandSummary) {
+  for (const command of row.command.split(" && ")) {
+    assertKnownExecutionCommand(command, `${row.id} local evidence command summary`);
+  }
+  assertArtifactReadyOrGeneratedByCompletionAudit(row.evidence, `${row.id} local evidence command summary`);
+  assert(row.coveredItems.length > 0, `${row.id} local evidence command summary must list covered items`);
+  assert.equal(
+    row.completionEvidence,
+    false,
+    `${row.id} local evidence command summary must not claim completion evidence`,
+  );
+}
+assert.equal(
+  localEvidenceCommandSummary.every((row) => row.completionEvidence === false),
+  true,
+  "local evidence command summary must keep all local/proxy evidence out of completion evidence",
+);
+assert(
+  localEvidenceCommandSummary.some((row) => row.id === "native-boundary-evidence"),
+  "local evidence command summary must include native boundary evidence",
+);
 
 const firstBlockedExitCriterion = completionEvidenceBoundaryAudit.completionExitCriteriaSummary.criteria.find(
   (criterion) => !criterion.satisfied,
@@ -34269,6 +34356,8 @@ const finalCompletionDecisionAudit = {
     localAuditSteps: localAuditReport.steps.length,
     localRequiredArtifacts: localAuditRequiredArtifactCount,
     localMissingArtifacts: localAuditMissingArtifactCount,
+    localEvidenceCommandSummary,
+    localEvidenceCommandSummaryCount: localEvidenceCommandSummary.length,
     sourceSnapshotSets: sourceSnapshotAuditArrays.length,
     sourceSnapshotCount: sourceSnapshotAuditArrays.reduce((total, item) => total + item.count, 0),
     sourceSnapshotMismatches: sourceSnapshotAuditMismatches.length,
@@ -35039,6 +35128,29 @@ assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.prohibitedPreSignalActionList.length,
   finalCompletionDecisionAudit.inspectedEvidence.prohibitedPreSignalActions,
   "final completion decision audit prohibited action list must align with its count",
+);
+assert.deepEqual(
+  finalCompletionDecisionAudit.inspectedEvidence.localEvidenceCommandSummary,
+  localEvidenceCommandSummary,
+  "final completion decision audit must expose local evidence command summaries",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.localEvidenceCommandSummary.length,
+  finalCompletionDecisionAudit.inspectedEvidence.localEvidenceCommandSummaryCount,
+  "final completion decision audit local evidence command summary must align with its count",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.localEvidenceCommandSummary.every(
+    (row: { completionEvidence: boolean }) => row.completionEvidence === false,
+  ),
+  true,
+  "final completion decision audit local evidence command summary must preserve non-completion boundary",
+);
+assert(
+  finalCompletionDecisionAudit.inspectedEvidence.localEvidenceCommandSummary.some(
+    (row: { id: string }) => row.id === "native-boundary-evidence",
+  ),
+  "final completion decision audit local evidence command summary must include native boundary evidence",
 );
 assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionExecutableNow,
@@ -37565,6 +37677,17 @@ const completionAuditMarkdown = [
   `  - Blocked exit scopes target/preflight/capture/candidate/readiness/apply/audit: ${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetSignalBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.sessionPreflightBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.captureEvidenceBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.completedCandidateBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.candidateReadinessBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.candidateApplyBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.zeroBlockerCompletionAuditBlockedExitCriteria}`,
   `  - App feature/UX/runtime vs testing blocker groups: ${finalCompletionDecisionAudit.inspectedEvidence.appFeatureUxRuntimeBlockerGroups}/${finalCompletionDecisionAudit.inspectedEvidence.testingCoverageBlockerGroups}`,
   `  - Local audit steps/artifacts/missing: ${finalCompletionDecisionAudit.inspectedEvidence.localAuditSteps}/${finalCompletionDecisionAudit.inspectedEvidence.localRequiredArtifacts}/${finalCompletionDecisionAudit.inspectedEvidence.localMissingArtifacts}`,
+  `  - Local evidence command summaries: ${finalCompletionDecisionAudit.inspectedEvidence.localEvidenceCommandSummaryCount}`,
+  ...finalCompletionDecisionAudit.inspectedEvidence.localEvidenceCommandSummary.map(
+    (row: {
+      id: string;
+      command: string;
+      evidence: string;
+      coveredItems: string[];
+      completionEvidence: boolean;
+    }) =>
+      `    - ${row.id}: command=\`${row.command}\`; evidence=\`${row.evidence}\`; covered=${row.coveredItems.join(", ")}; completionEvidence=${row.completionEvidence}`,
+  ),
   `  - Source snapshot sets/snapshots/mismatches: ${finalCompletionDecisionAudit.inspectedEvidence.sourceSnapshotSets}/${finalCompletionDecisionAudit.inspectedEvidence.sourceSnapshotCount}/${finalCompletionDecisionAudit.inspectedEvidence.sourceSnapshotMismatches}`,
   `  - Completion claim mismatches: ${finalCompletionDecisionAudit.inspectedEvidence.completionClaimMismatches}`,
   `  - Proxy artifact groups/mapped/rejected/missing: ${finalCompletionDecisionAudit.inspectedEvidence.proxyArtifactGroups}/${finalCompletionDecisionAudit.inspectedEvidence.proxyMappedArtifactGroups}/${finalCompletionDecisionAudit.inspectedEvidence.rejectedProxySignals}/${finalCompletionDecisionAudit.inspectedEvidence.missingProxyArtifactGroups + finalCompletionDecisionAudit.inspectedEvidence.missingRejectedProxySignals}`,
@@ -39080,6 +39203,21 @@ assert(
     ) &&
     completionAuditMarkdown.includes(
       `  - App feature/UX/runtime vs testing blocker groups: ${finalCompletionDecisionAudit.inspectedEvidence.appFeatureUxRuntimeBlockerGroups}/${finalCompletionDecisionAudit.inspectedEvidence.testingCoverageBlockerGroups}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Local evidence command summaries: ${finalCompletionDecisionAudit.inspectedEvidence.localEvidenceCommandSummaryCount}`,
+    ) &&
+    finalCompletionDecisionAudit.inspectedEvidence.localEvidenceCommandSummary.every(
+      (row: {
+        id: string;
+        command: string;
+        evidence: string;
+        coveredItems: string[];
+        completionEvidence: boolean;
+      }) =>
+        completionAuditMarkdown.includes(
+          `    - ${row.id}: command=\`${row.command}\`; evidence=\`${row.evidence}\`; covered=${row.coveredItems.join(", ")}; completionEvidence=${row.completionEvidence}`,
+        ),
     ) &&
     completionAuditMarkdown.includes(
       `  - Native/manual blocker groups/closed/ready/gate refs: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualBlockerGroups}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualClosedBlockerGroups}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualReadyBlockerGroups}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualClosedGateReferences + finalCompletionDecisionAudit.inspectedEvidence.nativeManualOpenGateReferences}`,
