@@ -33788,6 +33788,16 @@ const finalCompletionDecisionAudit = {
     nativeManualRequiredCases: nativeManualExecutionQueueReport.plan.requiredCaseCount,
     nativeManualReadyCases: nativeManualNextActionReadinessAudit.readyCaseCount,
     nativeManualBlockedCases: nativeManualNextActionReadinessAudit.blockedCaseCount,
+    nativeManualExecutionBucketCount: nativeManualExecutionBucketAudit.bucketCount,
+    nativeManualExecutionBucketsAllCasesAssigned: nativeManualExecutionBucketAudit.allCasesAssigned,
+    nativeManualCommandMatrixComplete: nativeManualCommandCoverageSummary.commandMatrixComplete,
+    nativeManualCommandReferenceCount: nativeManualCommandCoverageSummary.totalCommandReferenceCount,
+    nativeManualConnectedDeviceSequenceCommands:
+      nativeManualCommandCoverageSummary.connectedDeviceSequenceCommandCount,
+    nativeManualResultEntryMatrixComplete: nativeManualResultEntryCoverageSummary.resultEntryMatrixComplete,
+    nativeManualResultEntryRequiredFieldReferences:
+      nativeManualResultEntryCoverageSummary.totalRequiredFieldReferences,
+    nativeManualResultEntryBlockedCases: nativeManualResultEntryCoverageSummary.blockedResultEntryCaseCount,
     nativeManualMissingRequiredEvidence: nativeManualBlockerSummary.missingRequiredEvidence,
     nativeManualMissingRequiredSteps: nativeManualBlockerSummary.missingRequiredSteps,
     nativeManualMissingExpectedResults: nativeManualBlockerSummary.missingExpectedResults,
@@ -34400,6 +34410,46 @@ assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.guardedNativeSessionExecutableNow,
   guardedNativeSessionCommand.executableNow,
   "final completion decision audit must inspect guarded native session executability",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketCount,
+  nativeManualExecutionBucketAudit.bucketCount,
+  "final completion decision audit must inspect native/manual execution bucket count",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketsAllCasesAssigned,
+  true,
+  "final completion decision audit must prove native/manual execution buckets assign all cases",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualCommandMatrixComplete,
+  true,
+  "final completion decision audit must inspect native/manual command matrix completeness",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualCommandReferenceCount,
+  nativeManualCommandCoverageSummary.totalCommandReferenceCount,
+  "final completion decision audit must inspect native/manual command reference count",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualConnectedDeviceSequenceCommands,
+  nativeManualCommandCoverageSummary.connectedDeviceSequenceCommandCount,
+  "final completion decision audit must inspect connected-device command sequence length",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualResultEntryMatrixComplete,
+  true,
+  "final completion decision audit must inspect native/manual result-entry matrix completeness",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualResultEntryRequiredFieldReferences,
+  nativeManualResultEntryCoverageSummary.totalRequiredFieldReferences,
+  "final completion decision audit must inspect result-entry required field references",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualResultEntryBlockedCases,
+  nativeManualResultEntryCoverageSummary.blockedResultEntryCaseCount,
+  "final completion decision audit must inspect blocked result-entry case count",
 );
 assert.equal(finalCompletionDecisionAudit.proxySignalsRejected.length, 72, "final completion decision audit must list rejected proxy signals");
 assert(
@@ -36019,6 +36069,8 @@ const completionAuditMarkdown = [
   `  - Completion claim mismatches: ${finalCompletionDecisionAudit.inspectedEvidence.completionClaimMismatches}`,
   `  - Proxy artifact groups/mapped/rejected/missing: ${finalCompletionDecisionAudit.inspectedEvidence.proxyArtifactGroups}/${finalCompletionDecisionAudit.inspectedEvidence.proxyMappedArtifactGroups}/${finalCompletionDecisionAudit.inspectedEvidence.rejectedProxySignals}/${finalCompletionDecisionAudit.inspectedEvidence.missingProxyArtifactGroups + finalCompletionDecisionAudit.inspectedEvidence.missingRejectedProxySignals}`,
   `  - Native/manual required/ready/blocked cases: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualRequiredCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualReadyCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualBlockedCases}`,
+  `  - Native/manual execution buckets/assigned/command-matrix/commands: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketsAllCasesAssigned}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCommandMatrixComplete}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCommandReferenceCount}`,
+  `  - Native/manual connected-device commands/result-entry matrix/fields/blocked: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualConnectedDeviceSequenceCommands}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualResultEntryMatrixComplete}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualResultEntryRequiredFieldReferences}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualResultEntryBlockedCases}`,
   `  - Native/manual blocker groups/closed/ready/gate refs: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualBlockerGroups}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualClosedBlockerGroups}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualReadyBlockerGroups}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualClosedGateReferences + finalCompletionDecisionAudit.inspectedEvidence.nativeManualOpenGateReferences}`,
   `  - Native/manual blocker case/evidence refs: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseReferences}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredEvidenceReferences}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredStepReferences}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingExpectedResultReferences}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredOutcomeNoteReferences}`,
   `  - Native/manual blocker capture refs missing/invalid: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingCaptureArtifactReferences}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureArtifactReferences}`,
@@ -37081,6 +37133,12 @@ assert(
     ) &&
     completionAuditMarkdown.includes(
       `  - Native/manual required/ready/blocked cases: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualRequiredCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualReadyCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualBlockedCases}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Native/manual execution buckets/assigned/command-matrix/commands: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketsAllCasesAssigned}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCommandMatrixComplete}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCommandReferenceCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Native/manual connected-device commands/result-entry matrix/fields/blocked: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualConnectedDeviceSequenceCommands}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualResultEntryMatrixComplete}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualResultEntryRequiredFieldReferences}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualResultEntryBlockedCases}`,
     ) &&
     completionAuditMarkdown.includes(
       `  - Blocked prompt items/deliverables/exit criteria: ${finalCompletionDecisionAudit.inspectedEvidence.blockedPromptItems}/${finalCompletionDecisionAudit.inspectedEvidence.blockedDeliverables}/${finalCompletionDecisionAudit.inspectedEvidence.blockedExitCriteria}`,
