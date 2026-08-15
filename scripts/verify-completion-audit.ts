@@ -33700,6 +33700,32 @@ const finalCompletionDecisionAudit = {
     blockedDeliverables: deliverableExitCriteriaCoverageSummary.blockedDeliverableCount,
     blockedExitCriteria: completionEvidenceBoundaryAudit.completionExitCriteriaSummary.blockedCount,
     exitCriteria: completionEvidenceBoundaryAudit.completionExitCriteriaSummary.total,
+    satisfiedExitCriteria: exitCriteriaUnblockPlanSummary.satisfiedCount,
+    localActionableBlockedExitCriteria: localActionableGapSummary.localActionableBlockedExitCriteriaCount,
+    nativeTargetOrManualBlockedExitCriteria: localActionableGapSummary.nativeTargetOrManualBlockedExitCriteriaCount,
+    nativeManualDependentBlockedExitCriteria: exitCriteriaUnblockPlanSummary.nativeManualDependentCount,
+    globalTargetGateExitCriteria: exitCriteriaUnblockPlanSummary.globalTargetGateCount,
+    nativeTargetSignalBlockedExitCriteria: exitCriteriaUnblockPlans.filter(
+      (plan) => plan.status === "blocked" && plan.unblockScope === "global-native-target",
+    ).length,
+    sessionPreflightBlockedExitCriteria: exitCriteriaUnblockPlans.filter(
+      (plan) => plan.status === "blocked" && plan.unblockScope === "session-preflight",
+    ).length,
+    captureEvidenceBlockedExitCriteria: exitCriteriaUnblockPlans.filter(
+      (plan) => plan.status === "blocked" && plan.unblockScope === "capture-evidence",
+    ).length,
+    completedCandidateBlockedExitCriteria: exitCriteriaUnblockPlans.filter(
+      (plan) => plan.status === "blocked" && plan.unblockScope === "completed-candidate",
+    ).length,
+    candidateReadinessBlockedExitCriteria: exitCriteriaUnblockPlans.filter(
+      (plan) => plan.status === "blocked" && plan.unblockScope === "candidate-readiness",
+    ).length,
+    candidateApplyBlockedExitCriteria: exitCriteriaUnblockPlans.filter(
+      (plan) => plan.status === "blocked" && plan.unblockScope === "candidate-apply",
+    ).length,
+    zeroBlockerCompletionAuditBlockedExitCriteria: exitCriteriaUnblockPlans.filter(
+      (plan) => plan.status === "blocked" && plan.unblockScope === "completion-audit",
+    ).length,
     appFeatureUxRuntimeBlockerGroups: blockerCategorySummary.appFeatureUxRuntime,
     testingCoverageBlockerGroups: blockerCategorySummary.testingCoverage,
     localAuditSteps: localAuditReport.steps.length,
@@ -33719,6 +33745,9 @@ const finalCompletionDecisionAudit = {
     nativeManualOpenGateReferences: nativeManualCompletionBlockerGateMatrix.openGateCount,
     finalizationSteps: nativeManualFinalizationSequenceAudit.stepCount,
     blockedFinalizationSteps: nativeManualFinalizationSequenceAudit.blockedStepCount,
+    satisfiedFinalizationSteps: nativeManualFinalizationSequenceAudit.satisfiedStepCount,
+    finalizationStepsRequiringConnectedNativeTarget:
+      nativeManualFinalizationSequenceAudit.requiresConnectedNativeTargetCount,
     finalizationStepsRequiringCandidate: nativeManualFinalizationSequenceAudit.requiresCompletedCandidateCount,
     finalizationStepsRequiringAppliedResults: nativeManualFinalizationSequenceAudit.requiresAppliedResultsCount,
     completionEvidenceFinalizationSteps: nativeManualFinalizationSequenceAudit.completionEvidenceStepCount,
@@ -35806,6 +35835,8 @@ const completionAuditMarkdown = [
   "- Evidence inspected:",
   `  - Prompt items/deliverables: ${finalCompletionDecisionAudit.inspectedEvidence.promptItems}/${finalCompletionDecisionAudit.inspectedEvidence.deliverables}`,
   `  - Blocked prompt items/deliverables/exit criteria: ${finalCompletionDecisionAudit.inspectedEvidence.blockedPromptItems}/${finalCompletionDecisionAudit.inspectedEvidence.blockedDeliverables}/${finalCompletionDecisionAudit.inspectedEvidence.blockedExitCriteria}`,
+  `  - Satisfied/local-actionable/native-manual exit criteria: ${finalCompletionDecisionAudit.inspectedEvidence.satisfiedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.localActionableBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetOrManualBlockedExitCriteria}`,
+  `  - Blocked exit scopes target/preflight/capture/candidate/readiness/apply/audit: ${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetSignalBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.sessionPreflightBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.captureEvidenceBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.completedCandidateBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.candidateReadinessBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.candidateApplyBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.zeroBlockerCompletionAuditBlockedExitCriteria}`,
   `  - App feature/UX/runtime vs testing blocker groups: ${finalCompletionDecisionAudit.inspectedEvidence.appFeatureUxRuntimeBlockerGroups}/${finalCompletionDecisionAudit.inspectedEvidence.testingCoverageBlockerGroups}`,
   `  - Local audit steps/artifacts/missing: ${finalCompletionDecisionAudit.inspectedEvidence.localAuditSteps}/${finalCompletionDecisionAudit.inspectedEvidence.localRequiredArtifacts}/${finalCompletionDecisionAudit.inspectedEvidence.localMissingArtifacts}`,
   `  - Source snapshot sets/snapshots/mismatches: ${finalCompletionDecisionAudit.inspectedEvidence.sourceSnapshotSets}/${finalCompletionDecisionAudit.inspectedEvidence.sourceSnapshotCount}/${finalCompletionDecisionAudit.inspectedEvidence.sourceSnapshotMismatches}`,
@@ -35813,7 +35844,7 @@ const completionAuditMarkdown = [
   `  - Proxy artifact groups/mapped/rejected/missing: ${finalCompletionDecisionAudit.inspectedEvidence.proxyArtifactGroups}/${finalCompletionDecisionAudit.inspectedEvidence.proxyMappedArtifactGroups}/${finalCompletionDecisionAudit.inspectedEvidence.rejectedProxySignals}/${finalCompletionDecisionAudit.inspectedEvidence.missingProxyArtifactGroups + finalCompletionDecisionAudit.inspectedEvidence.missingRejectedProxySignals}`,
   `  - Native/manual required/ready/blocked cases: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualRequiredCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualReadyCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualBlockedCases}`,
   `  - Native/manual blocker groups/closed/ready/gate refs: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualBlockerGroups}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualClosedBlockerGroups}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualReadyBlockerGroups}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualClosedGateReferences + finalCompletionDecisionAudit.inspectedEvidence.nativeManualOpenGateReferences}`,
-  `  - Finalization steps/blocked/candidate/applied/completion-evidence: ${finalCompletionDecisionAudit.inspectedEvidence.finalizationSteps}/${finalCompletionDecisionAudit.inspectedEvidence.blockedFinalizationSteps}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationStepsRequiringCandidate}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationStepsRequiringAppliedResults}/${finalCompletionDecisionAudit.inspectedEvidence.completionEvidenceFinalizationSteps}`,
+  `  - Finalization steps/blocked/satisfied/target/candidate/applied/completion-evidence: ${finalCompletionDecisionAudit.inspectedEvidence.finalizationSteps}/${finalCompletionDecisionAudit.inspectedEvidence.blockedFinalizationSteps}/${finalCompletionDecisionAudit.inspectedEvidence.satisfiedFinalizationSteps}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationStepsRequiringConnectedNativeTarget}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationStepsRequiringCandidate}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationStepsRequiringAppliedResults}/${finalCompletionDecisionAudit.inspectedEvidence.completionEvidenceFinalizationSteps}`,
   `  - Closed-gate deferred/prohibited/signal/boundary counts: ${finalCompletionDecisionAudit.inspectedEvidence.deferredUntilTargetSignalCommands}/${finalCompletionDecisionAudit.inspectedEvidence.prohibitedPreSignalActions}/${finalCompletionDecisionAudit.inspectedEvidence.requiredSignalSources}/${finalCompletionDecisionAudit.inspectedEvidence.completionBoundaryRequirements}`,
   "- Proxy signals rejected as completion evidence:",
   ...finalCompletionDecisionAudit.proxySignalsRejected.flatMap((signal) => [
@@ -36877,13 +36908,19 @@ assert(
       `  - Blocked prompt items/deliverables/exit criteria: ${finalCompletionDecisionAudit.inspectedEvidence.blockedPromptItems}/${finalCompletionDecisionAudit.inspectedEvidence.blockedDeliverables}/${finalCompletionDecisionAudit.inspectedEvidence.blockedExitCriteria}`,
     ) &&
     completionAuditMarkdown.includes(
+      `  - Satisfied/local-actionable/native-manual exit criteria: ${finalCompletionDecisionAudit.inspectedEvidence.satisfiedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.localActionableBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetOrManualBlockedExitCriteria}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Blocked exit scopes target/preflight/capture/candidate/readiness/apply/audit: ${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetSignalBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.sessionPreflightBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.captureEvidenceBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.completedCandidateBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.candidateReadinessBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.candidateApplyBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.zeroBlockerCompletionAuditBlockedExitCriteria}`,
+    ) &&
+    completionAuditMarkdown.includes(
       `  - App feature/UX/runtime vs testing blocker groups: ${finalCompletionDecisionAudit.inspectedEvidence.appFeatureUxRuntimeBlockerGroups}/${finalCompletionDecisionAudit.inspectedEvidence.testingCoverageBlockerGroups}`,
     ) &&
     completionAuditMarkdown.includes(
       `  - Native/manual blocker groups/closed/ready/gate refs: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualBlockerGroups}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualClosedBlockerGroups}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualReadyBlockerGroups}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualClosedGateReferences + finalCompletionDecisionAudit.inspectedEvidence.nativeManualOpenGateReferences}`,
     ) &&
     completionAuditMarkdown.includes(
-      `  - Finalization steps/blocked/candidate/applied/completion-evidence: ${finalCompletionDecisionAudit.inspectedEvidence.finalizationSteps}/${finalCompletionDecisionAudit.inspectedEvidence.blockedFinalizationSteps}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationStepsRequiringCandidate}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationStepsRequiringAppliedResults}/${finalCompletionDecisionAudit.inspectedEvidence.completionEvidenceFinalizationSteps}`,
+      `  - Finalization steps/blocked/satisfied/target/candidate/applied/completion-evidence: ${finalCompletionDecisionAudit.inspectedEvidence.finalizationSteps}/${finalCompletionDecisionAudit.inspectedEvidence.blockedFinalizationSteps}/${finalCompletionDecisionAudit.inspectedEvidence.satisfiedFinalizationSteps}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationStepsRequiringConnectedNativeTarget}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationStepsRequiringCandidate}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationStepsRequiringAppliedResults}/${finalCompletionDecisionAudit.inspectedEvidence.completionEvidenceFinalizationSteps}`,
     ) &&
     completionAuditMarkdown.includes(
       `  - Closed-gate deferred/prohibited/signal/boundary counts: ${finalCompletionDecisionAudit.inspectedEvidence.deferredUntilTargetSignalCommands}/${finalCompletionDecisionAudit.inspectedEvidence.prohibitedPreSignalActions}/${finalCompletionDecisionAudit.inspectedEvidence.requiredSignalSources}/${finalCompletionDecisionAudit.inspectedEvidence.completionBoundaryRequirements}`,
