@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-15T08:22:00.527Z",
+  "generatedAt": "2026-08-15T08:35:33.781Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-next-actions.ts",
-      "sha256": "99d52fbc13d502ff4d23f7ea872300f7a857291d6597a26d48590c73b6d9d1db"
+      "sha256": "3289c1dfba29254875c17567cf75b26431a85181632f420cf275d384c3b1331a"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -27,19 +27,19 @@
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-      "sha256": "06eb3d6561c2e22036ae1894522f1c2008199944d926b96a843a665376e373c2"
+      "sha256": "2d2229e35a361e6a8981b824c49d00fe0f68720d83a3298462d406deb9fe82bb"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "0f1181c8123a6845e156d57849e415b031f7c6b6f1f364e1b00d24854c9ce880"
+      "sha256": "8ab18ea47e51f218c2c204cc56b00297d95679f28f4823d628f3146841b66628"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "b249fbba5187bb53e67b19b476ba65eed4c25b635e586d4c9e65013c91bcc7aa"
+      "sha256": "5586943242009a640fed75e6559090c9dbaa424134e7025fee8c5db24d6743c1"
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "ee7af0b64b9b14345ff7d99e8014e490a4a71f5ea596da76147e94626ff04278"
+      "sha256": "14420231de0d6986d96b3542a69248be94a66d154d9e63daadbba827140fa323"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
@@ -55,7 +55,7 @@
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "b17fb626eb6fa3bab6a8194b34aa114886325bbaf4344163c2e101ce9d6041f3"
+      "sha256": "6133bb458e2bc64d068777b0b74e1fab527eb02f1ffdb14ef5e2f3cc7c1ede83"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
@@ -67,7 +67,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "e7aaba600e05b4b1f7a9906d98bfa2490508365fb450f7a23495ae91c494b27e"
+      "sha256": "bcc0a6fa6eb6a082cd43faee4fdbe6934bfde3ccc5e058eda997c61af71fb51b"
     }
   ],
   "manualPlanReport": {
@@ -1064,6 +1064,7 @@
     "createsOrAppliesCompletedCandidate": false,
     "editsLiveManualResults": false,
     "requiresRealNativeManualEvidence": true,
+    "requiresZeroBlockerCompletionAudit": true,
     "blockedUntil": "native-target-signal"
   },
   "limitation": "This report summarizes the next native/manual device execution actions from existing queue and blocker reports. It does not connect to a device, execute native picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows, edit manual-native-results.json, create a completed result candidate, or provide native/manual completion evidence."

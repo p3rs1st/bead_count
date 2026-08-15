@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-15T08:22:06.568Z",
+  "generatedAt": "2026-08-15T08:35:39.814Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "719ace1c82c8a1f45353f7d33d11cdc2879a6c556cffb26c607b4193c78648da"
+      "sha256": "4303fdf98967e00dc0c4e8e038af15ada5b0bbc992fa171295ee0bb50a1ed598"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -19,7 +19,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "e08a3a62b22c0e81b223804be8036d0cd061d09f55d33400115b31b2420fce57"
+      "sha256": "431bfe124b8ce18881530e8fae330ee2878a394cc11f1181a4f83f54f841e4d1"
     },
     {
       "file": "scripts/verify-native-target-handoff-consistency.ts",
@@ -59,7 +59,7 @@
     },
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
-      "sha256": "a3034308c7d30fb841ea1822330526655c3a0e65b1616010b336a68022b05640"
+      "sha256": "dc5cba282fcd06c5c9026e3bb2c2a0cc5bb155106d8425efb90bdb1e2e270508"
     },
     {
       "file": "scripts/verify-native-manual-result-entry-checklist.ts",
@@ -99,7 +99,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "ee7af0b64b9b14345ff7d99e8014e490a4a71f5ea596da76147e94626ff04278"
+      "sha256": "14420231de0d6986d96b3542a69248be94a66d154d9e63daadbba827140fa323"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -107,15 +107,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "d3e6b42b3521c2960d529671b5ca16a568c88ef08c33c35fcc05baaff9b93041"
+      "sha256": "7d11a5dd392536d1b5a4d23d0e87aad18a62d7623e7817edff96c626b826ec32"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "0f1181c8123a6845e156d57849e415b031f7c6b6f1f364e1b00d24854c9ce880"
+      "sha256": "8ab18ea47e51f218c2c204cc56b00297d95679f28f4823d628f3146841b66628"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "d46e7cbc16f04e94dd98271bf92bce150c3f0a21dab681c0938396adc32be75a"
+      "sha256": "ffeff84dfe5d3556982e2031e2d06d368e53c91bfc61d67ce5c55efcf3329b72"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -3811,6 +3811,7 @@
     "createsOrAppliesCompletedCandidate": false,
     "editsLiveManualResults": false,
     "requiresRealNativeManualEvidence": true,
+    "requiresZeroBlockerCompletionAudit": true,
     "blockedUntil": "native-target-signal"
   },
   "limitation": "This verifier checks that the native/manual execution handoff is synchronized across plan, runbook, draft, apply helpers, and audits. It does not execute native picker, document picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it must not be treated as completion evidence."

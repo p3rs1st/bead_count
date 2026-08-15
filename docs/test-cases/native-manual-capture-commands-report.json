@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-15T08:22:00.227Z",
+  "generatedAt": "2026-08-15T08:35:33.483Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-capture-commands.ts",
-      "sha256": "bc05595a618e3e947b5f50086946b1d3a7f377f45cf549dab8f2099c36ddeda3"
+      "sha256": "94c805814b0ad46ec419aec209db7df12b9a2fc528a08c2e6a7b43f3d0c41e61"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -23,11 +23,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "0f1181c8123a6845e156d57849e415b031f7c6b6f1f364e1b00d24854c9ce880"
+      "sha256": "8ab18ea47e51f218c2c204cc56b00297d95679f28f4823d628f3146841b66628"
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "ee7af0b64b9b14345ff7d99e8014e490a4a71f5ea596da76147e94626ff04278"
+      "sha256": "14420231de0d6986d96b3542a69248be94a66d154d9e63daadbba827140fa323"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
@@ -296,6 +296,7 @@
     "createsOrAppliesCompletedCandidate": false,
     "editsLiveManualResults": false,
     "requiresRealNativeManualEvidence": true,
+    "requiresZeroBlockerCompletionAudit": true,
     "blockedUntil": "native-target-signal"
   },
   "filterExamples": [

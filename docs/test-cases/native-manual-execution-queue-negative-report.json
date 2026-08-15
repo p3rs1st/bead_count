@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-15T08:22:08.396Z",
+  "generatedAt": "2026-08-15T08:35:41.647Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue-negative.ts",
-      "sha256": "5a8e91159b3eb862cccdce613b6d03c13380198ec7dcc281705e8f37e1d4d9d1"
+      "sha256": "b287390c5f21f3fe84b3e3d7c4009a5a77986aa4f6cf24196fbb434ffab7e016"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
-      "sha256": "a3034308c7d30fb841ea1822330526655c3a0e65b1616010b336a68022b05640"
+      "sha256": "dc5cba282fcd06c5c9026e3bb2c2a0cc5bb155106d8425efb90bdb1e2e270508"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -27,15 +27,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-      "sha256": "06eb3d6561c2e22036ae1894522f1c2008199944d926b96a843a665376e373c2"
+      "sha256": "2d2229e35a361e6a8981b824c49d00fe0f68720d83a3298462d406deb9fe82bb"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "0ce24548e7c68f1b0bebee6d3002a5d706ebb44401b9bf891b82365fa052b09b"
+      "sha256": "14d5dd086ac761e565b9f70b87bdfd5114b00c41c9b70bd66d17a4fe15bb18b6"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "0f1181c8123a6845e156d57849e415b031f7c6b6f1f364e1b00d24854c9ce880"
+      "sha256": "8ab18ea47e51f218c2c204cc56b00297d95679f28f4823d628f3146841b66628"
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
@@ -83,7 +83,7 @@
       "    at <anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:618:54)",
       "    at Array.map (<anonymous>)",
       "    at path (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:578:33)",
-      "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:1383:1)",
+      "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:1384:1)",
       "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
       "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
       "    at Module.load (node:internal/modules/cjs/loader:1465:32) {",
@@ -152,7 +152,7 @@
       "    at <anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:618:54)",
       "    at Array.map (<anonymous>)",
       "    at path (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:578:33)",
-      "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:1383:1)",
+      "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:1384:1)",
       "    at Module._compile (node:internal/modules/cjs/loader:1730:14) {",
       "  generatedMessage: false,",
       "  code: 'ERR_ASSERTION',",
@@ -164,12 +164,12 @@
     ]
   },
   "preservedReports": {
-    "queueReport": "0f1181c8123a6845e156d57849e415b031f7c6b6f1f364e1b00d24854c9ce880",
+    "queueReport": "8ab18ea47e51f218c2c204cc56b00297d95679f28f4823d628f3146841b66628",
     "queueChecklist": "eb7bf257c0d8dab58a820e552992c1fec5c60a5b1b0cf0140c5958597a4d4ea7",
     "candidateSkeleton": "d9a7bd7dea73b53039ce4e5e6875679fa8a64486f3ae29871060aa7d77eefbb0",
     "draftReport": "a4cbde014a27d14cdb6c98d420a314cdb00c23629c6582af5269147cd4a1c5ea",
-    "evidenceGapsReport": "06eb3d6561c2e22036ae1894522f1c2008199944d926b96a843a665376e373c2",
-    "handoffReport": "0ce24548e7c68f1b0bebee6d3002a5d706ebb44401b9bf891b82365fa052b09b"
+    "evidenceGapsReport": "2d2229e35a361e6a8981b824c49d00fe0f68720d83a3298462d406deb9fe82bb",
+    "handoffReport": "14d5dd086ac761e565b9f70b87bdfd5114b00c41c9b70bd66d17a4fe15bb18b6"
   },
   "assertions": [
     "a zero-byte expected capture artifact remains in missingArtifacts",
@@ -188,6 +188,7 @@
     "createsOrAppliesCompletedCandidate": false,
     "editsLiveManualResults": false,
     "requiresRealNativeManualEvidence": true,
+    "requiresZeroBlockerCompletionAudit": true,
     "blockedUntil": "native-target-signal"
   },
   "limitation": "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence, incomplete capture manifests fail queue generation, duplicated upstream capture commands are rejected before result entry, and malformed upstream capture labels are rejected before result entry. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows."

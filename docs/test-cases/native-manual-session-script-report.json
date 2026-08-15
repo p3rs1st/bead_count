@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-15T08:22:01.816Z",
+  "generatedAt": "2026-08-15T08:35:35.068Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "62145a50d79ce5afa8edb32b7c87a8f3239b672b810a4fe5a33869f12fa1f02e"
+      "sha256": "65028c129a9ea9a6c678add9b36663e8978a9e22d89366f56b7b0049b1c135a2"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -23,19 +23,19 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "ee7af0b64b9b14345ff7d99e8014e490a4a71f5ea596da76147e94626ff04278"
+      "sha256": "14420231de0d6986d96b3542a69248be94a66d154d9e63daadbba827140fa323"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "d3e6b42b3521c2960d529671b5ca16a568c88ef08c33c35fcc05baaff9b93041"
+      "sha256": "7d11a5dd392536d1b5a4d23d0e87aad18a62d7623e7817edff96c626b826ec32"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "b249fbba5187bb53e67b19b476ba65eed4c25b635e586d4c9e65013c91bcc7aa"
+      "sha256": "5586943242009a640fed75e6559090c9dbaa424134e7025fee8c5db24d6743c1"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "7250e83c428ccb21e0df9becebe028d219e6c8fbb676e33cdf7d1a376ddc2c83"
+      "sha256": "1eb37bdea2873c4b710b10b2d8186341ba638b7b4ddc532f738766946d56445b"
     }
   ],
   "passed": true,
@@ -372,6 +372,7 @@
     "createsOrAppliesCompletedCandidate": false,
     "editsLiveManualResults": false,
     "requiresRealNativeManualEvidence": true,
+    "requiresZeroBlockerCompletionAudit": true,
     "blockedUntil": "native-target-signal"
   },
   "resultEntryCaseSummaries": [

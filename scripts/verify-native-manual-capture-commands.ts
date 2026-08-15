@@ -1089,6 +1089,7 @@ let report = {
     createsOrAppliesCompletedCandidate: false,
     editsLiveManualResults: false,
     requiresRealNativeManualEvidence: true,
+    requiresZeroBlockerCompletionAudit: true,
     blockedUntil: "native-target-signal",
   },
   filterExamples: [
