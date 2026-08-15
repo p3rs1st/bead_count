@@ -33902,6 +33902,12 @@ const finalCompletionDecisionAudit = {
       nativeManualFinalizationSequenceAudit.finalizationHandoff.allInOneSessionCommand,
     finalizationCompletionAuditCommand:
       nativeManualFinalizationSequenceAudit.finalizationHandoff.completionAuditCommand,
+    finalizationCandidatePath: nativeManualFinalizationSequenceAudit.candidatePath,
+    finalizationLiveResultPath: nativeManualFinalizationSequenceAudit.liveResultPath,
+    finalizationCandidatePathPlaceholder:
+      nativeManualFinalizationSequenceAudit.finalizationHandoff.candidatePathPlaceholder,
+    finalizationPreFinalizeChecklistItems:
+      nativeManualFinalizationSequenceAudit.finalizationHandoff.preFinalizeChecklist.length,
     finalizationCandidateMustExist:
       nativeManualFinalizationSequenceAudit.finalizationHandoff.guardrails.candidateMustExist,
     finalizationCandidateMustBeSeparateFromLiveResults:
@@ -34771,6 +34777,26 @@ assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.finalizationCompletionAuditCommand,
   nativeManualFinalizationSequenceAudit.finalizationHandoff.completionAuditCommand,
   "final completion decision audit must inspect the final completion audit command",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.finalizationCandidatePath,
+  nativeManualFinalizationSequenceAudit.candidatePath,
+  "final completion decision audit must inspect the completed candidate path",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.finalizationLiveResultPath,
+  nativeManualFinalizationSequenceAudit.liveResultPath,
+  "final completion decision audit must inspect the live manual results path",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.finalizationCandidatePathPlaceholder,
+  nativeManualFinalizationSequenceAudit.finalizationHandoff.candidatePathPlaceholder,
+  "final completion decision audit must inspect the finalization candidate path placeholder",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.finalizationPreFinalizeChecklistItems,
+  nativeManualFinalizationSequenceAudit.finalizationHandoff.preFinalizeChecklist.length,
+  "final completion decision audit must inspect pre-finalize checklist item count",
 );
 assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.finalizationCandidateMustExist,
@@ -36438,6 +36464,8 @@ const completionAuditMarkdown = [
   `  - Finalization commands/init-completion-evidence/zero-blocker-required: ${finalCompletionDecisionAudit.inspectedEvidence.finalizationCommandCount}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationCandidateInitCompletionEvidence}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationRequiresZeroBlockerAudit}`,
   `  - Finalization candidate guardrails exist/separate/not-placeholder: ${finalCompletionDecisionAudit.inspectedEvidence.finalizationCandidateMustExist}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationCandidateMustBeSeparateFromLiveResults}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationCandidateMustNotBePlaceholder}`,
   `  - Finalization ordering guardrails readiness-before-apply/apply-before-audit: ${finalCompletionDecisionAudit.inspectedEvidence.finalizationReadinessRequiredBeforeApply}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationApplyRequiredBeforeCompletionAudit}`,
+  `  - Finalization candidate/live/placeholder paths: \`${finalCompletionDecisionAudit.inspectedEvidence.finalizationCandidatePath}\` / \`${finalCompletionDecisionAudit.inspectedEvidence.finalizationLiveResultPath}\` / \`${finalCompletionDecisionAudit.inspectedEvidence.finalizationCandidatePathPlaceholder}\``,
+  `  - Finalization pre-finalize checklist items: ${finalCompletionDecisionAudit.inspectedEvidence.finalizationPreFinalizeChecklistItems}`,
   `  - Finalization first/last command: \`${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstCommand}\` / \`${finalCompletionDecisionAudit.inspectedEvidence.finalizationLastCommand}\``,
   `  - Finalization session/all-in-one/audit commands: \`${finalCompletionDecisionAudit.inspectedEvidence.finalizationFinalizeSessionCommand}\` / \`${finalCompletionDecisionAudit.inspectedEvidence.finalizationAllInOneSessionCommand}\` / \`${finalCompletionDecisionAudit.inspectedEvidence.finalizationCompletionAuditCommand}\``,
   `  - Closed-gate deferred/prohibited/signal/boundary counts: ${finalCompletionDecisionAudit.inspectedEvidence.deferredUntilTargetSignalCommands}/${finalCompletionDecisionAudit.inspectedEvidence.prohibitedPreSignalActions}/${finalCompletionDecisionAudit.inspectedEvidence.requiredSignalSources}/${finalCompletionDecisionAudit.inspectedEvidence.completionBoundaryRequirements}`,
@@ -37606,6 +37634,12 @@ assert(
     ) &&
     completionAuditMarkdown.includes(
       `  - Finalization ordering guardrails readiness-before-apply/apply-before-audit: ${finalCompletionDecisionAudit.inspectedEvidence.finalizationReadinessRequiredBeforeApply}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationApplyRequiredBeforeCompletionAudit}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Finalization candidate/live/placeholder paths: \`${finalCompletionDecisionAudit.inspectedEvidence.finalizationCandidatePath}\` / \`${finalCompletionDecisionAudit.inspectedEvidence.finalizationLiveResultPath}\` / \`${finalCompletionDecisionAudit.inspectedEvidence.finalizationCandidatePathPlaceholder}\``,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Finalization pre-finalize checklist items: ${finalCompletionDecisionAudit.inspectedEvidence.finalizationPreFinalizeChecklistItems}`,
     ) &&
     completionAuditMarkdown.includes(
       `  - Finalization first/last command: \`${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstCommand}\` / \`${finalCompletionDecisionAudit.inspectedEvidence.finalizationLastCommand}\``,
