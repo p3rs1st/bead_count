@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { TextDecoder } from "node:util";
+import { forbiddenNativeManualEvidenceFiles } from "./nativeManualProtectedArtifacts";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type EvidenceFile = {
@@ -150,10 +151,6 @@ const VOLATILE_GENERATED_AT_REPORT_SCRIPTS = [
     reason: "records a current native-target wait/polling observation rather than a stable source-derived report",
   },
 ] as const;
-const forbiddenNativeManualEvidenceFiles = [
-  "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
-  "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-empty-artifact-status.txt",
-] as const;
 const DOWNLOADED_PATTERN_FIXTURE_SPECS = [
   {
     metadataPath: "docs/test-cases/patterns/pixelbeads-cute-cat.json",
@@ -180,6 +177,7 @@ const NATIVE_TARGET_SIGNAL_REPORT_PATH = "docs/test-cases/native-target-signal-r
 const NATIVE_TARGET_SIGNAL_MARKDOWN_PATH = "docs/test-cases/native-target-signal.md";
 const sourceSnapshotPaths = [
   "scripts/verify-test-evidence-integrity.ts",
+  "scripts/nativeManualProtectedArtifacts.ts",
   STABLE_GENERATED_REPORT_SOURCE_PATH,
   "scripts/verify-readme-entrypoint.ts",
   "scripts/verify-native-manual-blocker-action-matrix.ts",

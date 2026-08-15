@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { accessSync, constants, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { forbiddenNativeManualEvidenceFiles } from "./nativeManualProtectedArtifacts";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type ChecklistItem = {
@@ -2572,6 +2573,7 @@ const expectedLocalAuditSourceSnapshotFiles = [
   "scripts/verify-interaction-feedback.ts",
   "scripts/verify-interactive-accessibility.ts",
   "scripts/verify-test-evidence-integrity.ts",
+  "scripts/nativeManualProtectedArtifacts.ts",
   "scripts/verify-disabled-state-consistency.ts",
   "scripts/verify-text-input-disabled-consistency.ts",
   "scripts/verify-visual-review.ts",
@@ -2742,6 +2744,7 @@ const expectedInteractiveAccessibilitySourceSnapshotFiles = [
 ] as const;
 const expectedTestEvidenceIntegritySourceSnapshotFiles = [
   "scripts/verify-test-evidence-integrity.ts",
+  "scripts/nativeManualProtectedArtifacts.ts",
   "scripts/stableGeneratedReport.ts",
   "scripts/verify-readme-entrypoint.ts",
   "scripts/verify-native-manual-blocker-action-matrix.ts",
@@ -3147,6 +3150,7 @@ const expectedNativeManualApplyNegativeSourceSnapshotFiles = [
 ] as const;
 const expectedNativeManualCleanStateSourceSnapshotFiles = [
   "scripts/verify-native-manual-clean-state.ts",
+  "scripts/nativeManualProtectedArtifacts.ts",
   "scripts/stableGeneratedReport.ts",
   "scripts/verify-native-manual-result-candidate-init.ts",
   "scripts/verify-native-manual-result-readiness.ts",
@@ -11570,16 +11574,10 @@ assert.deepEqual(
 );
 assert.deepEqual(
   testEvidenceIntegrityReport.nativeManualResultCleanState.forbiddenNativeManualEvidenceEntries,
-  [
-    {
-      path: "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
-      exists: false,
-    },
-    {
-      path: "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-empty-artifact-status.txt",
-      exists: false,
-    },
-  ],
+  forbiddenNativeManualEvidenceFiles.map((relativePath) => ({
+    path: relativePath,
+    exists: false,
+  })),
   "test evidence integrity report must keep forbidden native/manual evidence files absent",
 );
 assert.deepEqual(
@@ -22417,17 +22415,16 @@ assert.deepEqual(
 );
 assert.deepEqual(
   nativeManualCleanStateReport.forbiddenEvidenceEntries,
-  [
-    {
-      path: "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
-      exists: false,
-    },
-    {
-      path: "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-empty-artifact-status.txt",
-      exists: false,
-    },
-  ],
+  forbiddenNativeManualEvidenceFiles.map((relativePath) => ({
+    path: relativePath,
+    exists: false,
+  })),
   "native manual clean-state report must verify forbidden native/manual evidence files are absent",
+);
+assert.deepEqual(
+  nativeManualCleanStateReport.forbiddenEvidenceEntries,
+  testEvidenceIntegrityReport.nativeManualResultCleanState.forbiddenNativeManualEvidenceEntries,
+  "native manual clean-state and test evidence integrity reports must share the same forbidden evidence protection list",
 );
 assert.deepEqual(
   nativeManualCleanStateReport.residualTempEntries,

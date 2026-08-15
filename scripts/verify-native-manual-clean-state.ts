@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { nativeManualCleanStateBoundary } from "./nativeManualCompletionBoundary";
+import { forbiddenNativeManualEvidenceFiles } from "./nativeManualProtectedArtifacts";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type SourceSnapshot = {
@@ -67,6 +68,7 @@ const LIVE_RESULTS_PATH = path.join(process.cwd(), LIVE_RESULTS_RELATIVE_PATH);
 const DEFAULT_CANDIDATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.completed-candidate.json");
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-clean-state.ts",
+  "scripts/nativeManualProtectedArtifacts.ts",
   "scripts/stableGeneratedReport.ts",
   "scripts/verify-native-manual-result-candidate-init.ts",
   "scripts/verify-native-manual-result-readiness.ts",
@@ -86,10 +88,6 @@ const knownNativeManualTempEntries = [
   "docs/test-cases/.tmp-native-result-readiness-negative",
   "docs/test-cases/.tmp-native-result-apply-negative",
   "docs/test-cases/.tmp-manual-negative",
-] as const;
-const forbiddenNativeManualEvidenceEntries = [
-  "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
-  "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-empty-artifact-status.txt",
 ] as const;
 const assertions = [
   "the default completed native/manual result candidate is absent",
@@ -154,7 +152,7 @@ const knownTempEntries = knownNativeManualTempEntries.map((relativePath) => ({
   path: relativePath,
   exists: existsSync(path.join(process.cwd(), relativePath)),
 }));
-const forbiddenEvidenceEntries = forbiddenNativeManualEvidenceEntries.map((relativePath) => {
+const forbiddenEvidenceEntries = forbiddenNativeManualEvidenceFiles.map((relativePath) => {
   const absolutePath = path.join(process.cwd(), relativePath);
   return {
     path: relativePath,
