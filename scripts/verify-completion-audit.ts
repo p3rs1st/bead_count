@@ -8851,6 +8851,7 @@ const nativeCaseEvidenceQueuePreflightReport = JSON.parse(readText("docs/test-ca
     sha256: string;
     appSourceFingerprint: AppSourceFingerprint;
   };
+  completionBoundary: CompletionBoundary;
   limitation: string;
 };
 const nativeNotesTemplateReport = JSON.parse(readText("docs/test-cases/native-notes-template-report.json")) as {
@@ -13966,6 +13967,20 @@ assert(
   /CAPTURE_VALIDATE_ONLY=1/.test(nativeCaseEvidenceQueuePreflightReport.limitation) &&
     /does not execute adb capture/.test(nativeCaseEvidenceQueuePreflightReport.limitation),
   "native case evidence queue preflight limitation must keep adb and manual execution boundary explicit",
+);
+assert.deepEqual(
+  nativeCaseEvidenceQueuePreflightReport.completionBoundary,
+  {
+    isCompletionEvidence: false,
+    resultEntryAidOnly: false,
+    connectsToDevice: false,
+    collectsNativeEvidence: false,
+    createsOrAppliesCompletedCandidate: false,
+    editsLiveManualResults: false,
+    requiresRealNativeManualEvidence: true,
+    blockedUntil: "native-target-signal",
+  },
+  "native case evidence queue preflight report must expose a structured non-completion boundary",
 );
 assertSourceSnapshotsCurrent(
   "native manual runbook report",

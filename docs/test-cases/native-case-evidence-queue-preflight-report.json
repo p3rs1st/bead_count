@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-15T01:59:12.521Z",
+  "generatedAt": "2026-08-15T02:14:09.296Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-case-evidence-queue-preflight.ts",
-      "sha256": "b798bc418a8b7afe7f267c90833269a13750673ade3f79c0a481e6566481b106"
+      "sha256": "e56b9475a601f87da32f5153690cb81a64bd5f21eac8b5177e384201cda74ff2"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -39,7 +39,7 @@
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "4afde0fa4ea64785d3c826dcdbd262d865e5e784ca71bb45d6f564f31db6ec29"
+      "sha256": "e59120210a37471d31a2459e1ddefd8c5166898ba0d1d534abdeb5247566d505"
     }
   ],
   "passed": true,
@@ -773,7 +773,7 @@
   ],
   "preservedReport": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
-    "sha256": "4afde0fa4ea64785d3c826dcdbd262d865e5e784ca71bb45d6f564f31db6ec29",
+    "sha256": "e59120210a37471d31a2459e1ddefd8c5166898ba0d1d534abdeb5247566d505",
     "appSourceFingerprint": {
       "algorithm": "sha256",
       "value": "1dbb845ccf71ce04506395dac23ad03cc46963d965ac680bf4a2346a89bcbb23",
@@ -791,6 +791,16 @@
         "src/lib/types.ts"
       ]
     }
+  },
+  "completionBoundary": {
+    "isCompletionEvidence": false,
+    "resultEntryAidOnly": false,
+    "connectsToDevice": false,
+    "collectsNativeEvidence": false,
+    "createsOrAppliesCompletedCandidate": false,
+    "editsLiveManualResults": false,
+    "requiresRealNativeManualEvidence": true,
+    "blockedUntil": "native-target-signal"
   },
   "limitation": "This preflight only validates native case capture command parameters with CAPTURE_VALIDATE_ONLY=1. It does not execute adb capture, native picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows."
 }
