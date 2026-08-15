@@ -6,6 +6,10 @@ import {
   nativeManualCandidateSkeletonCompletionBoundary,
   nativeManualResultEntryCompletionBoundary,
 } from "./nativeManualCompletionBoundary";
+import {
+  nativeManualResultArtifactCommands,
+  nativeManualResultArtifacts,
+} from "./nativeManualResultArtifacts";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type SourceSnapshot = {
@@ -124,12 +128,12 @@ type NativeUnblockerReport = {
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-execution-queue-report.json");
 const CHECKLIST_OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-execution-queue.md");
-const CANDIDATE_SKELETON_OUTPUT_PATH = path.join(ARTIFACT_DIR, "manual-native-results.completed-candidate.skeleton.json");
-const LIVE_RESULT_FILE = "docs/test-cases/manual-native-results.json";
-const DRAFT_RESULT_FILE = "docs/test-cases/manual-native-results.device-draft.json";
-const SUGGESTED_CANDIDATE_FILE = "docs/test-cases/manual-native-results.completed-candidate.json";
-const CANDIDATE_SKELETON_FILE = "docs/test-cases/manual-native-results.completed-candidate.skeleton.json";
-const CANDIDATE_INIT_COMMAND = `MANUAL_NATIVE_RESULTS_PATH=${SUGGESTED_CANDIDATE_FILE} npm run test:native-result-candidate-init`;
+const CANDIDATE_SKELETON_OUTPUT_PATH = path.join(process.cwd(), nativeManualResultArtifacts.completedCandidateSkeleton);
+const LIVE_RESULT_FILE = nativeManualResultArtifacts.liveResults;
+const DRAFT_RESULT_FILE = nativeManualResultArtifacts.deviceDraft;
+const SUGGESTED_CANDIDATE_FILE = nativeManualResultArtifacts.completedCandidate;
+const CANDIDATE_SKELETON_FILE = nativeManualResultArtifacts.completedCandidateSkeleton;
+const CANDIDATE_INIT_COMMAND = nativeManualResultArtifactCommands.completedCandidateInit;
 const CAPTURE_COMMAND_SCRIPT_FILE = "docs/test-cases/native-manual-capture-commands.sh";
 const CAPTURE_COMMAND_DRY_RUN = `bash ${CAPTURE_COMMAND_SCRIPT_FILE}`;
 const CAPTURE_COMMAND_PREFLIGHT = `RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash ${CAPTURE_COMMAND_SCRIPT_FILE}`;
@@ -141,8 +145,9 @@ const sourceSnapshotPaths = [
   "scripts/nativeManualCompletionBoundary.ts",
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
+  "scripts/nativeManualResultArtifacts.ts",
   "docs/test-cases/manual-native-plan.json",
-  "docs/test-cases/manual-native-results.device-draft.json",
+  nativeManualResultArtifacts.deviceDraft,
   "docs/test-cases/native-unblocker-report.json",
 ] as const;
 const REQUIRED_CASE_IDS = [
@@ -274,7 +279,7 @@ const draftResultFile = readJson<{
     requiredOutcomeNotes: string[];
     observations: string;
   }>;
-}>("docs/test-cases/manual-native-results.device-draft.json");
+}>(nativeManualResultArtifacts.deviceDraft);
 const evidenceGapsReport = readJson<{
   passed: boolean;
   status: string;
@@ -420,16 +425,16 @@ const postSignalVerificationCommands = [
   "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
   "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
   "npm run test:native-manual-result-entry-checklist",
-  "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
-  "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
-  "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+  nativeManualResultArtifactCommands.completedCandidateInit,
+  nativeManualResultArtifactCommands.completedCandidateReadiness,
+  nativeManualResultArtifactCommands.completedCandidateApply,
   "npm run test:completion-audit",
 ] as const;
 const finalizationCommands = [
   "npm run test:native-manual-evidence-gaps",
   "npm run test:native-manual-result-entry-checklist",
-  "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-readiness",
-  "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply",
+  nativeManualResultArtifactCommands.placeholderReadiness,
+  nativeManualResultArtifactCommands.placeholderApply,
   "npm run test:native-manual-handoff",
   "npm run test:manual-plan",
   "npm run test:local-audit",
@@ -566,8 +571,8 @@ const buildResultEntrySummary = (
     evidenceToList: [...evidence],
     queueArtifactEvidence,
     initializationCommand: CANDIDATE_INIT_COMMAND,
-    readinessCommand: `MANUAL_NATIVE_RESULTS_PATH=${SUGGESTED_CANDIDATE_FILE} npm run test:native-result-readiness`,
-    applyCommand: `MANUAL_NATIVE_RESULTS_PATH=${SUGGESTED_CANDIDATE_FILE} npm run test:native-result-apply`,
+    readinessCommand: nativeManualResultArtifactCommands.completedCandidateReadiness,
+    applyCommand: nativeManualResultArtifactCommands.completedCandidateApply,
   };
 };
 

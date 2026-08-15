@@ -3,6 +3,10 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { nativeManualResultEntryCompletionBoundary } from "./nativeManualCompletionBoundary";
+import {
+  nativeManualResultArtifactCommands,
+  nativeManualResultArtifacts,
+} from "./nativeManualResultArtifacts";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 const NATIVE_HOST_CAPABILITY_COMMAND = "npm run test:native-host-capability";
@@ -346,6 +350,7 @@ const sourceSnapshotPaths = [
   "scripts/nativeManualCompletionBoundary.ts",
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
+  "scripts/nativeManualResultArtifacts.ts",
   "package.json",
   "docs/test-cases/native-manual-evidence-gaps-report.json",
   "docs/test-cases/native-manual-execution-queue-report.json",
@@ -385,26 +390,26 @@ const resultEntryChecklist = {
     "Use this checklist while copying real-device observations into a completed result candidate so every required field, evidence path, capture command, checklist prompt, and outcome note is covered before readiness/apply.",
 } as const;
 const candidateInitialization = {
-  command: "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
-  candidate: "docs/test-cases/manual-native-results.completed-candidate.json",
+  command: nativeManualResultArtifactCommands.completedCandidateInit,
+  candidate: nativeManualResultArtifacts.completedCandidate,
   report: "docs/test-cases/native-manual-result-candidate-init-report.json",
   purpose:
     "Initialize the separate completed-candidate file only after every native/manual capture artifact and canonical notes file exists; then replace every TODO with real execution data before readiness/apply.",
 } as const;
 const candidateReadiness = {
-  command: "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
-  candidate: "docs/test-cases/manual-native-results.completed-candidate.json",
+  command: nativeManualResultArtifactCommands.completedCandidateReadiness,
+  candidate: nativeManualResultArtifacts.completedCandidate,
   report: "docs/test-cases/native-manual-result-readiness-report.json",
   purpose: "Verify the completed candidate is ready before applying it to the live manual-native-results.json file.",
 } as const;
 const candidateApply = {
-  command: "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
-  candidate: "docs/test-cases/manual-native-results.completed-candidate.json",
+  command: nativeManualResultArtifactCommands.completedCandidateApply,
+  candidate: nativeManualResultArtifacts.completedCandidate,
   report: "docs/test-cases/native-manual-result-apply-report.json",
   purpose: "Apply the readiness-accepted completed candidate to the live manual-native-results.json file.",
 } as const;
 const completionAuditCommand = "npm run test:completion-audit";
-const candidatePathPlaceholder = "/absolute/path/to/completed-manual-native-results.json";
+const candidatePathPlaceholder = nativeManualResultArtifacts.completedCandidatePlaceholder;
 const requiredCaseIds = [
   "native-pattern-generated-grid",
   "native-pattern-downloaded-webp",
