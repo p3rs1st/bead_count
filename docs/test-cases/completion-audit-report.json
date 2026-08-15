@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-15T13:44:54.690Z",
+  "generatedAt": "2026-08-15T13:48:54.302Z",
   "sourceSnapshots": [
     {
       "file": "App.tsx",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "6983496156d494966bf7584318a316d8bf103f16adeef962b2220a711085d7ec"
+      "sha256": "c672e2611bf389546edf4678c6b8008cd1206097ce125d0c52548454fc8ef392"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -315,7 +315,7 @@
     },
     {
       "file": "docs/test-cases/test-evidence-integrity-report.json",
-      "sha256": "89214d22b390f8a5108c6387680b035546bd29091d5d273e52e89411a576071e"
+      "sha256": "7b07db890c3daad7d8e810c7591f75c90b43003c3fdcdbc9a28181cd3f7f91fe"
     },
     {
       "file": "docs/test-cases/disabled-state-consistency-report.json",
@@ -367,7 +367,7 @@
     },
     {
       "file": "docs/test-cases/native-target-handoff-consistency-report.json",
-      "sha256": "1dea5fea3222340c9191e556bd215f531482f7d7e2187a32dbf5a8289ac37ee3"
+      "sha256": "d7094f9a802edc935cfd659f3bcedd0fb758d21f41e480c583ec094337cff8c6"
     },
     {
       "file": "docs/test-cases/native-target-signal-wait-report.json",
@@ -427,11 +427,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-handoff.md",
-      "sha256": "4c2a38a1454bb814e4a2eb51f7ec9b697ce5734d16e245ff017a67bb07ed4061"
+      "sha256": "77443c516555504eba24de4f0b11d175090e1242a62fb18dbad5921d88196e36"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "f8830f5eaefcf55f82e5a820044415baff5cf5bd803a95fbf335a3388a539efa"
+      "sha256": "bbc753df00d91246c8b920a66a4d25aee9adb92d79f91f51446d09d7aeccc334"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
@@ -451,7 +451,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-negative-report.json",
-      "sha256": "1d2c14e2536a8d0266deb659886cba7df3b2fcb121f0409c1922bc3be47834c0"
+      "sha256": "fa96db89a299a07aa7b9cc29e7d6c6095fd2922c12178e30a1db917669a6a458"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
@@ -4459,6 +4459,7 @@
       "readyCaptureCommandCount": 0,
       "notReadyCaptureCommandCount": 31,
       "missingCaptureArtifactCount": 0,
+      "invalidCaptureArtifactCount": 31,
       "initializationCommandCount": 1,
       "readinessCommandCount": 1,
       "applyCommandCount": 1,
@@ -4545,6 +4546,7 @@
         "captureCommandCount": 2,
         "readyCaptureCommandCount": 0,
         "missingCaptureArtifactCount": 0,
+        "invalidCaptureArtifactCount": 2,
         "initializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
         "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
@@ -4566,6 +4568,7 @@
         "captureCommandCount": 2,
         "readyCaptureCommandCount": 0,
         "missingCaptureArtifactCount": 0,
+        "invalidCaptureArtifactCount": 2,
         "initializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
         "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
@@ -4589,6 +4592,7 @@
         "captureCommandCount": 4,
         "readyCaptureCommandCount": 0,
         "missingCaptureArtifactCount": 0,
+        "invalidCaptureArtifactCount": 4,
         "initializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
         "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
@@ -4617,6 +4621,7 @@
         "captureCommandCount": 9,
         "readyCaptureCommandCount": 0,
         "missingCaptureArtifactCount": 0,
+        "invalidCaptureArtifactCount": 9,
         "initializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
         "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
@@ -4640,6 +4645,7 @@
         "captureCommandCount": 4,
         "readyCaptureCommandCount": 0,
         "missingCaptureArtifactCount": 0,
+        "invalidCaptureArtifactCount": 4,
         "initializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
         "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
@@ -4662,6 +4668,7 @@
         "captureCommandCount": 3,
         "readyCaptureCommandCount": 0,
         "missingCaptureArtifactCount": 0,
+        "invalidCaptureArtifactCount": 3,
         "initializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
         "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
@@ -4685,6 +4692,7 @@
         "captureCommandCount": 4,
         "readyCaptureCommandCount": 0,
         "missingCaptureArtifactCount": 0,
+        "invalidCaptureArtifactCount": 4,
         "initializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
         "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
@@ -4707,6 +4715,7 @@
         "captureCommandCount": 3,
         "readyCaptureCommandCount": 0,
         "missingCaptureArtifactCount": 0,
+        "invalidCaptureArtifactCount": 3,
         "initializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
         "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
@@ -4734,6 +4743,7 @@
     "readyCaptureCommandCount": 0,
     "notReadyCaptureCommandCount": 31,
     "missingCaptureArtifactCount": 0,
+    "invalidCaptureArtifactCount": 31,
     "initializationCommandCount": 1,
     "readinessCommandCount": 1,
     "applyCommandCount": 1,
@@ -9444,7 +9454,7 @@
     },
     "savedEvidenceIntegrity": {
       "fileCount": 732,
-      "totalBytes": 33979312,
+      "totalBytes": 33979186,
       "downloadedPatternFormat": "webp",
       "downloadedPatternTotalBeads": 680,
       "downloadedPatternColorCount": 15,
@@ -10564,6 +10574,7 @@
         "readyCaptureCommandCount": 0,
         "notReadyCaptureCommandCount": 31,
         "missingCaptureArtifactCount": 0,
+        "invalidCaptureArtifactCount": 31,
         "initializationCommandCount": 1,
         "readinessCommandCount": 1,
         "applyCommandCount": 1,
@@ -34019,11 +34030,11 @@
         },
         {
           "file": "docs/test-cases/native-manual-blocker-action-matrix.json",
-          "sha256": "ff06beac427bfac3827f1df0c8739549d2a4b3b455f25a559349a1093e2e6d99"
+          "sha256": "95f70a575ad2a6e8423f9623cc2e620bea6d809912fee4e2c0a37c6424c31a71"
         },
         {
           "file": "docs/test-cases/native-manual-blocker-action-matrix.md",
-          "sha256": "e7da0ef48f313bcceca9f929535962da74964556775a76621a389348e336ecc8"
+          "sha256": "993b021676c82acf99d5fff7cc1448513b054aefa7bdf1586d7405a8bd68db0e"
         },
         {
           "file": "docs/test-cases/patterns/pixelbeads-cute-cat.json",
@@ -34197,7 +34208,7 @@
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "6983496156d494966bf7584318a316d8bf103f16adeef962b2220a711085d7ec"
+          "sha256": "c672e2611bf389546edf4678c6b8008cd1206097ce125d0c52548454fc8ef392"
         },
         {
           "file": "scripts/verify-native-target-handoff-consistency.ts",
@@ -34449,7 +34460,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "f8830f5eaefcf55f82e5a820044415baff5cf5bd803a95fbf335a3388a539efa"
+          "sha256": "bbc753df00d91246c8b920a66a4d25aee9adb92d79f91f51446d09d7aeccc334"
         },
         {
           "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -35147,11 +35158,11 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "f8830f5eaefcf55f82e5a820044415baff5cf5bd803a95fbf335a3388a539efa"
+          "sha256": "bbc753df00d91246c8b920a66a4d25aee9adb92d79f91f51446d09d7aeccc334"
         },
         {
           "file": "docs/test-cases/native-manual-handoff.md",
-          "sha256": "4c2a38a1454bb814e4a2eb51f7ec9b697ce5734d16e245ff017a67bb07ed4061"
+          "sha256": "77443c516555504eba24de4f0b11d175090e1242a62fb18dbad5921d88196e36"
         },
         {
           "file": "docs/verification.md",
@@ -36644,7 +36655,7 @@
         ".jpg": 9,
         ".webp": 2
       },
-      "totalBytes": 33979312,
+      "totalBytes": 33979186,
       "allowedEmptyFileCount": 12,
       "allowedInvalidSignatureFiles": [
         "docs/test-cases/ui/web-invalid-backup.zip"
@@ -37765,7 +37776,7 @@
         "candidateSkeleton": "d9a7bd7dea73b53039ce4e5e6875679fa8a64486f3ae29871060aa7d77eefbb0",
         "draftReport": "f07704ae843cd5335a3f9c750870b64eb2a0f165778af4f032c369e9149d46c2",
         "evidenceGapsReport": "e1c463e2b8c23605235657bd7822d929ee309c8a5f866fcbb32f71d2968aefb7",
-        "handoffReport": "f8830f5eaefcf55f82e5a820044415baff5cf5bd803a95fbf335a3388a539efa"
+        "handoffReport": "bbc753df00d91246c8b920a66a4d25aee9adb92d79f91f51446d09d7aeccc334"
       }
     },
     "nativeManualExecutionQueueNegativeLimitation": "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence, incomplete capture manifests fail queue generation, duplicated upstream capture commands are rejected before result entry, and malformed upstream capture labels are rejected before result entry. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",

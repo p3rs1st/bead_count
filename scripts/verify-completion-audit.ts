@@ -27402,6 +27402,7 @@ type NativeManualCommandCoverageAuditCase = {
   captureCommandCount: number;
   readyCaptureCommandCount: number;
   missingCaptureArtifactCount: number;
+  invalidCaptureArtifactCount: number;
   initializationCommand: string;
   readinessCommand: string;
   applyCommand: string;
@@ -28133,6 +28134,7 @@ const nativeManualCommandCoverageAuditCases: NativeManualCommandCoverageAuditCas
       captureCommandCount: queueCase.allCaptureCommands.length,
       readyCaptureCommandCount: queueCase.captureEvidenceManifestSummary.readyCommandCount,
       missingCaptureArtifactCount: queueCase.captureEvidenceManifestSummary.missingArtifactCount,
+      invalidCaptureArtifactCount: queueCase.captureEvidenceManifestSummary.invalidArtifactCount ?? 0,
       initializationCommand: queueCase.resultEntry.initializationCommand,
       readinessCommand: queueCase.resultEntry.readinessCommand,
       applyCommand: queueCase.resultEntry.applyCommand,
@@ -28148,6 +28150,7 @@ const nativeManualCommandCoverageSummary = {
   readyCaptureCommandCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.readyCommandCount,
   notReadyCaptureCommandCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.notReadyCommandCount,
   missingCaptureArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
+  invalidCaptureArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.invalidArtifactCount ?? 0,
   initializationCommandCount: uniqueStrings(nativeManualCommandCoverageAuditCases.map((item) => item.initializationCommand)).length,
   readinessCommandCount: uniqueStrings(nativeManualCommandCoverageAuditCases.map((item) => item.readinessCommand)).length,
   applyCommandCount: uniqueStrings(nativeManualCommandCoverageAuditCases.map((item) => item.applyCommand)).length,
@@ -28220,6 +28223,7 @@ assert.deepEqual(
     readyCaptureCommandCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.readyCommandCount,
     notReadyCaptureCommandCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.notReadyCommandCount,
     missingCaptureArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
+    invalidCaptureArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.invalidArtifactCount ?? 0,
     initializationCommandCount: 1,
     readinessCommandCount: 1,
     applyCommandCount: 1,
@@ -28289,6 +28293,11 @@ for (const commandCoverage of nativeManualCommandCoverageAudit.cases) {
     commandCoverage.missingCaptureArtifactCount,
     manualCase.captureManifestMissingArtifactCount,
     `${commandCoverage.caseId} missing capture artifact count coverage mismatch`,
+  );
+  assert.equal(
+    commandCoverage.invalidCaptureArtifactCount,
+    manualCase.captureManifestInvalidArtifactCount,
+    `${commandCoverage.caseId} invalid capture artifact count coverage mismatch`,
   );
   assert.equal(
     commandCoverage.candidateCheckStatus,
@@ -36001,6 +36010,7 @@ const completionAuditMarkdown = [
   `  - Preparation commands: ${nativeManualCommandCoverageSummary.preparationCommandCount}`,
   `  - Capture commands ready: ${nativeManualCommandCoverageSummary.readyCaptureCommandCount}/${nativeManualCommandCoverageSummary.captureCommandCount}`,
   `  - Not-ready capture commands: ${nativeManualCommandCoverageSummary.notReadyCaptureCommandCount}`,
+  `  - Missing/invalid capture artifacts: ${nativeManualCommandCoverageSummary.missingCaptureArtifactCount}/${nativeManualCommandCoverageSummary.invalidCaptureArtifactCount}`,
   `  - Candidate init/readiness/apply commands: ${nativeManualCommandCoverageSummary.initializationCommandCount}/${nativeManualCommandCoverageSummary.readinessCommandCount}/${nativeManualCommandCoverageSummary.applyCommandCount}`,
   `  - Finalization commands: ${nativeManualCommandCoverageSummary.finalizationCommandCount}`,
   `  - Connected-device sequence commands: ${nativeManualCommandCoverageSummary.connectedDeviceSequenceCommandCount}`,
@@ -36011,7 +36021,7 @@ const completionAuditMarkdown = [
   "- Command coverage rows:",
   ...nativeManualCommandCoverageAudit.cases.map(
     (manualCase) =>
-      `  - ${manualCase.caseId}: status=${manualCase.status}; ready=${manualCase.readyForResultEntry}; candidate=${manualCase.candidateCheckStatus}; capturesReady=${manualCase.readyCaptureCommandCount}/${manualCase.captureCommandCount}; missingArtifacts=${manualCase.missingCaptureArtifactCount}; next=\`${manualCase.nextCaptureCommand}\`; init=\`${manualCase.initializationCommand}\`; readiness=\`${manualCase.readinessCommand}\`; apply=\`${manualCase.applyCommand}\``,
+      `  - ${manualCase.caseId}: status=${manualCase.status}; ready=${manualCase.readyForResultEntry}; candidate=${manualCase.candidateCheckStatus}; capturesReady=${manualCase.readyCaptureCommandCount}/${manualCase.captureCommandCount}; missingArtifacts=${manualCase.missingCaptureArtifactCount}; invalidArtifacts=${manualCase.invalidCaptureArtifactCount}; next=\`${manualCase.nextCaptureCommand}\`; init=\`${manualCase.initializationCommand}\`; readiness=\`${manualCase.readinessCommand}\`; apply=\`${manualCase.applyCommand}\``,
   ),
   "- Result-entry coverage summary:",
   `  - Status: ${nativeManualResultEntryCoverageSummary.status}`,
@@ -37384,6 +37394,9 @@ assert(
       `  - Not-ready capture commands: ${nativeManualCommandCoverageSummary.notReadyCaptureCommandCount}`,
     ) &&
     completionAuditMarkdown.includes(
+      `  - Missing/invalid capture artifacts: ${nativeManualCommandCoverageSummary.missingCaptureArtifactCount}/${nativeManualCommandCoverageSummary.invalidCaptureArtifactCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
       `  - Candidate init/readiness/apply commands: ${nativeManualCommandCoverageSummary.initializationCommandCount}/${nativeManualCommandCoverageSummary.readinessCommandCount}/${nativeManualCommandCoverageSummary.applyCommandCount}`,
     ) &&
     completionAuditMarkdown.includes(
@@ -37409,7 +37422,7 @@ assert(
 assert(
   nativeManualCommandCoverageAudit.cases.every((manualCase) =>
     completionAuditMarkdown.includes(
-      `  - ${manualCase.caseId}: status=${manualCase.status}; ready=${manualCase.readyForResultEntry}; candidate=${manualCase.candidateCheckStatus}; capturesReady=${manualCase.readyCaptureCommandCount}/${manualCase.captureCommandCount}; missingArtifacts=${manualCase.missingCaptureArtifactCount}; next=\`${manualCase.nextCaptureCommand}\`; init=\`${manualCase.initializationCommand}\`; readiness=\`${manualCase.readinessCommand}\`; apply=\`${manualCase.applyCommand}\``,
+      `  - ${manualCase.caseId}: status=${manualCase.status}; ready=${manualCase.readyForResultEntry}; candidate=${manualCase.candidateCheckStatus}; capturesReady=${manualCase.readyCaptureCommandCount}/${manualCase.captureCommandCount}; missingArtifacts=${manualCase.missingCaptureArtifactCount}; invalidArtifacts=${manualCase.invalidCaptureArtifactCount}; next=\`${manualCase.nextCaptureCommand}\`; init=\`${manualCase.initializationCommand}\`; readiness=\`${manualCase.readinessCommand}\`; apply=\`${manualCase.applyCommand}\``,
     ),
   ),
   "completion audit markdown summary must expose every native/manual command coverage row",
