@@ -3233,6 +3233,7 @@ const expectedNativeManualResultEntryChecklistSourceSnapshotFiles = [
   "scripts/verify-native-manual-result-entry-checklist.ts",
   "scripts/stableGeneratedReport.ts",
   "scripts/nativeManualCompletionBoundary.ts",
+  "scripts/nativeManualResultArtifacts.ts",
   "scripts/verify-native-manual-result-readiness.ts",
   "scripts/apply-native-manual-results.ts",
   "scripts/nativeManualCaptureProvenance.ts",

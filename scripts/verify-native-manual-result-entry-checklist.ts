@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { nativeManualResultEntryCompletionBoundary } from "./nativeManualCompletionBoundary";
+import { nativeManualResultArtifactCommands, nativeManualResultArtifacts } from "./nativeManualResultArtifacts";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type SourceSnapshot = {
@@ -292,6 +293,7 @@ const sourceSnapshotPaths = [
   "scripts/verify-native-manual-result-entry-checklist.ts",
   "scripts/stableGeneratedReport.ts",
   "scripts/nativeManualCompletionBoundary.ts",
+  "scripts/nativeManualResultArtifacts.ts",
   "scripts/verify-native-manual-result-readiness.ts",
   "scripts/apply-native-manual-results.ts",
   "scripts/nativeManualCaptureProvenance.ts",
@@ -300,7 +302,7 @@ const sourceSnapshotPaths = [
   "docs/test-cases/manual-native-plan-report.json",
   "docs/test-cases/native-manual-execution-queue-report.json",
   "docs/test-cases/native-manual-next-actions-report.json",
-  "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
+  nativeManualResultArtifacts.completedCandidateSkeleton,
   "docs/test-cases/native-manual-result-readiness-report.json",
   "docs/test-cases/native-manual-result-apply-report.json",
   "docs/test-cases/native-manual-clean-state-report.json",
@@ -319,10 +321,10 @@ const expectedRequiredFieldsToUpdate = [
   "requiredOutcomeNotes",
   "observations",
 ] as const;
-const EXPECTED_LIVE_RESULT_FILE = "docs/test-cases/manual-native-results.json";
-const EXPECTED_DRAFT_SOURCE_FILE = "docs/test-cases/manual-native-results.device-draft.json";
-const EXPECTED_CANDIDATE_SKELETON_FILE = "docs/test-cases/manual-native-results.completed-candidate.skeleton.json";
-const EXPECTED_COMPLETED_CANDIDATE_FILE = "docs/test-cases/manual-native-results.completed-candidate.json";
+const EXPECTED_LIVE_RESULT_FILE = nativeManualResultArtifacts.liveResults;
+const EXPECTED_DRAFT_SOURCE_FILE = nativeManualResultArtifacts.deviceDraft;
+const EXPECTED_CANDIDATE_SKELETON_FILE = nativeManualResultArtifacts.completedCandidateSkeleton;
+const EXPECTED_COMPLETED_CANDIDATE_FILE = nativeManualResultArtifacts.completedCandidate;
 const assertions = [
   "result entry checklist preserves the native/manual case order from the execution queue",
   "every result entry maps to one pending candidate skeleton result",
@@ -402,7 +404,7 @@ const requireFinalizePhase = (report: NextActionsReport) =>
 const packageJson = readJson<PackageJson>("package.json");
 const queueReport = readJson<QueueReport>("docs/test-cases/native-manual-execution-queue-report.json");
 const nextActionsReport = readJson<NextActionsReport>("docs/test-cases/native-manual-next-actions-report.json");
-const candidateSkeleton = readJson<CandidateSkeleton>("docs/test-cases/manual-native-results.completed-candidate.skeleton.json");
+const candidateSkeleton = readJson<CandidateSkeleton>(nativeManualResultArtifacts.completedCandidateSkeleton);
 const cleanStateReport = readJson<CleanStateReport>("docs/test-cases/native-manual-clean-state-report.json");
 const manualPlanReport = readJson<ManualPlanReport>("docs/test-cases/manual-native-plan-report.json");
 const nativeRerunGate = queueReport.rerunGate;
@@ -897,13 +899,11 @@ const candidateFlow = {
   requiredFieldsToUpdate: [...expectedRequiredFieldsToUpdate],
   initializationCommand:
     queueReport.caseQueue[0]?.resultEntry.initializationCommand ??
-    `MANUAL_NATIVE_RESULTS_PATH=${EXPECTED_COMPLETED_CANDIDATE_FILE} npm run test:native-result-candidate-init`,
+    nativeManualResultArtifactCommands.completedCandidateInit,
   readinessCommand:
     queueReport.caseQueue[0]?.resultEntry.readinessCommand ??
-    `MANUAL_NATIVE_RESULTS_PATH=${EXPECTED_COMPLETED_CANDIDATE_FILE} npm run test:native-result-readiness`,
-  applyCommand:
-    queueReport.caseQueue[0]?.resultEntry.applyCommand ??
-    `MANUAL_NATIVE_RESULTS_PATH=${EXPECTED_COMPLETED_CANDIDATE_FILE} npm run test:native-result-apply`,
+    nativeManualResultArtifactCommands.completedCandidateReadiness,
+  applyCommand: queueReport.caseQueue[0]?.resultEntry.applyCommand ?? nativeManualResultArtifactCommands.completedCandidateApply,
 };
 assertPackageScripts(
   "candidate flow",
