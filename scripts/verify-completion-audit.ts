@@ -388,6 +388,17 @@ type NativeTargetWaitVerifierReport = {
     devKvmExists: boolean;
     hardwareAcceleratedEmulatorAvailable: boolean;
   };
+  completionBoundary: {
+    isCompletionEvidence: boolean;
+    verifierOnly: boolean;
+    waitsForTarget: boolean;
+    launchesApp: boolean;
+    recordsManualCaseEvidence: boolean;
+    writesManualResults: boolean;
+    requiresRecommendedWaitRunOrTargetSignal: boolean;
+    requiresRealNativeManualEvidence: boolean;
+    blockedUntil: string;
+  };
   invalidAttempts: {
     exitCode: number | null;
     stdoutTail: string[];
@@ -6477,6 +6488,18 @@ const nativeUnblockerReport = JSON.parse(readText("docs/test-cases/native-unbloc
     executableNow: boolean;
   }>;
   verificationCommandsAfterNewSignal: string[];
+  completionBoundary: {
+    isCompletionEvidence: boolean;
+    diagnosticOnly: boolean;
+    launchesApp: boolean;
+    runsPicker: boolean;
+    runsShareSheet: boolean;
+    testsGestures: boolean;
+    recordsManualCaseEvidence: boolean;
+    appliesManualResults: boolean;
+    requiresRealNativeManualEvidence: boolean;
+    blockedUntil: string;
+  };
   nextActions: string[];
   limitation: string;
 };
@@ -12197,6 +12220,23 @@ assert(
   /does not launch the app/.test(nativeUnblockerReport.limitation),
   "native unblocker limitation must keep runtime validation gap explicit",
 );
+assert.deepEqual(
+  nativeUnblockerReport.completionBoundary,
+  {
+    isCompletionEvidence: false,
+    diagnosticOnly: true,
+    launchesApp: false,
+    runsPicker: false,
+    runsShareSheet: false,
+    testsGestures: false,
+    recordsManualCaseEvidence: false,
+    appliesManualResults: false,
+    requiresRealNativeManualEvidence: true,
+    blockedUntil:
+      "A real device or stable simulator target signal is available, native/manual picker, share-sheet, gesture, responsiveness, and visual-review cases are executed, results are applied from a readiness-accepted completed candidate, and completion audit has zero blockers.",
+  },
+  "native unblocker report must expose a structured non-completion diagnostic boundary",
+);
 assertSourceSnapshotsCurrent(
   "native target signal report",
   nativeTargetSignalReport.sourceSnapshots,
@@ -12710,6 +12750,22 @@ assert(
       assertionText.includes("does not replace native/manual capture"),
   ),
   "native target wait verifier assertions must preserve the non-completion boundary",
+);
+assert.deepEqual(
+  nativeTargetWaitVerifierReport.completionBoundary,
+  {
+    isCompletionEvidence: false,
+    verifierOnly: true,
+    waitsForTarget: false,
+    launchesApp: false,
+    recordsManualCaseEvidence: false,
+    writesManualResults: false,
+    requiresRecommendedWaitRunOrTargetSignal: true,
+    requiresRealNativeManualEvidence: true,
+    blockedUntil:
+      "The recommended bounded wait observes a native target signal, post-signal native target gates refresh, native/manual cases run on a real device or stable simulator, result apply succeeds, and completion audit has zero blockers.",
+  },
+  "native target wait verifier report must expose a structured non-completion verifier boundary",
 );
 assert(
   /does not wait for or create a native target/.test(nativeTargetWaitVerifierReport.limitation) &&

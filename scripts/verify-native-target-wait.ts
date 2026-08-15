@@ -58,6 +58,18 @@ const SINGLE_PROBE_COMMAND =
 const RECOMMENDED_WAIT_COMMAND =
   "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait";
 const sourceSnapshotPaths = ["scripts/verify-native-target-wait.ts", "scripts/stableGeneratedReport.ts", WAIT_SCRIPT] as const;
+const completionBoundary = {
+  isCompletionEvidence: false,
+  verifierOnly: true,
+  waitsForTarget: false,
+  launchesApp: false,
+  recordsManualCaseEvidence: false,
+  writesManualResults: false,
+  requiresRecommendedWaitRunOrTargetSignal: true,
+  requiresRealNativeManualEvidence: true,
+  blockedUntil:
+    "The recommended bounded wait observes a native target signal, post-signal native target gates refresh, native/manual cases run on a real device or stable simulator, result apply succeeds, and completion audit has zero blockers.",
+};
 
 const sha256File = (relativePath: string) =>
   createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
@@ -257,6 +269,7 @@ try {
       hardwareAcceleratedEmulatorAvailable:
         waitReportAfterDefaultSingleProbe.finalProbe.acceleration.hardwareAcceleratedEmulatorAvailable,
     },
+    completionBoundary,
     invalidAttempts: {
       exitCode: invalidAttempts.status,
       stdoutTail: outputTail(invalidAttempts.stdout),
@@ -281,6 +294,19 @@ try {
   };
 
   report = reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report);
+  assert.equal(report.completionBoundary.isCompletionEvidence, false, "native target wait verifier must not be completion evidence");
+  assert.equal(report.completionBoundary.verifierOnly, true, "native target wait verifier must identify verifier-only mode");
+  assert.equal(report.completionBoundary.waitsForTarget, false, "single-probe verifier must not claim to run the recommended wait");
+  assert.equal(report.completionBoundary.launchesApp, false, "native target wait verifier must not launch the app");
+  assert.equal(
+    report.completionBoundary.recordsManualCaseEvidence,
+    false,
+    "native target wait verifier must not record native/manual case evidence",
+  );
+  assert(
+    /completion audit has zero blockers/.test(report.completionBoundary.blockedUntil),
+    "native target wait verifier boundary must point to the zero-blocker audit",
+  );
 
   mkdirSync(ARTIFACT_DIR, { recursive: true });
   writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);

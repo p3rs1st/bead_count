@@ -245,6 +245,19 @@ const afterTargetSignalActions = [
     executableNow: localUnblockerAvailable,
   },
 ];
+const completionBoundary = {
+  isCompletionEvidence: false,
+  diagnosticOnly: true,
+  launchesApp: false,
+  runsPicker: false,
+  runsShareSheet: false,
+  testsGestures: false,
+  recordsManualCaseEvidence: false,
+  appliesManualResults: false,
+  requiresRealNativeManualEvidence: true,
+  blockedUntil:
+    "A real device or stable simulator target signal is available, native/manual picker, share-sheet, gesture, responsiveness, and visual-review cases are executed, results are applied from a readiness-accepted completed candidate, and completion audit has zero blockers.",
+};
 
 let report = {
   generatedAt: new Date().toISOString(),
@@ -312,6 +325,7 @@ let report = {
   },
   afterTargetSignalActions,
   verificationCommandsAfterNewSignal,
+  completionBoundary,
   nextActions: localUnblockerAvailable
     ? [
         "Run the optimized Android APK or Expo app on the available native target.",
@@ -363,6 +377,19 @@ assert.equal(
 assert(
   /does not launch the app/.test(report.limitation),
   "native unblocker limitation must keep runtime gap explicit",
+);
+assert.equal(report.completionBoundary.isCompletionEvidence, false, "native unblocker must not be completion evidence");
+assert.equal(report.completionBoundary.diagnosticOnly, true, "native unblocker must remain diagnostic only");
+assert.equal(report.completionBoundary.launchesApp, false, "native unblocker must not claim app launch");
+assert.equal(report.completionBoundary.recordsManualCaseEvidence, false, "native unblocker must not record manual case evidence");
+assert.equal(
+  report.completionBoundary.requiresRealNativeManualEvidence,
+  true,
+  "native unblocker must require real native/manual evidence before completion",
+);
+assert(
+  /completion audit has zero blockers/.test(report.completionBoundary.blockedUntil),
+  "native unblocker completion boundary must point to the zero-blocker audit",
 );
 assert.equal(
   report.rerunGate.shouldRepeatBlockedNativeAttempts,

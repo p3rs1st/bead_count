@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-11T16:20:01.162Z",
+  "generatedAt": "2026-08-15T04:08:13.110Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-target-wait.ts",
-      "sha256": "159223a517557c9b1a73b5ebceb0aa873f367b84250b9ffe80aadc9167ff6212"
+      "sha256": "eaa3f76707c295b2ad27c082903cdbe4deb9833ab9b4e8252aac8b647241ba30"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -60,6 +60,17 @@
     "onlineAdbDeviceCount": 0,
     "devKvmExists": false,
     "hardwareAcceleratedEmulatorAvailable": false
+  },
+  "completionBoundary": {
+    "isCompletionEvidence": false,
+    "verifierOnly": true,
+    "waitsForTarget": false,
+    "launchesApp": false,
+    "recordsManualCaseEvidence": false,
+    "writesManualResults": false,
+    "requiresRecommendedWaitRunOrTargetSignal": true,
+    "requiresRealNativeManualEvidence": true,
+    "blockedUntil": "The recommended bounded wait observes a native target signal, post-signal native target gates refresh, native/manual cases run on a real device or stable simulator, result apply succeeds, and completion audit has zero blockers."
   },
   "invalidAttempts": {
     "exitCode": 1,

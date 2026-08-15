@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-14T21:32:02.827Z",
+  "generatedAt": "2026-08-15T04:08:12.789Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-unblocker.ts",
-      "sha256": "1206fb405370e400de65277ce1825ac2398bc8374e35d803940a1605e0453373"
+      "sha256": "9488e479bdabe1d9fdd2743165d7b46b5f09cb3c6b0cf7e3e5cc49ab82e9beb3"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -164,6 +164,18 @@
     "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
     "npm run test:completion-audit"
   ],
+  "completionBoundary": {
+    "isCompletionEvidence": false,
+    "diagnosticOnly": true,
+    "launchesApp": false,
+    "runsPicker": false,
+    "runsShareSheet": false,
+    "testsGestures": false,
+    "recordsManualCaseEvidence": false,
+    "appliesManualResults": false,
+    "requiresRealNativeManualEvidence": true,
+    "blockedUntil": "A real device or stable simulator target signal is available, native/manual picker, share-sheet, gesture, responsiveness, and visual-review cases are executed, results are applied from a readiness-accepted completed candidate, and completion audit has zero blockers."
+  },
   "nextActions": [
     "Use /data00/home/liucaiyu/Android/Sdk/platform-tools/adb directly if adb is not on PATH.",
     "Use a host with hardware virtualization/KVM or connect a real Android device.",
