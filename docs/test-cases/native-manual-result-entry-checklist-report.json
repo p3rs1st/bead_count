@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-15T10:54:33.797Z",
+  "generatedAt": "2026-08-15T12:45:02.837Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-entry-checklist.ts",
-      "sha256": "caf116ab9b736f9e9a765b98d43ca71295d89aedb2d3c2f635a968e94f5c68a8"
+      "sha256": "008ddf93690492c871d0d9ba1028bfd282ba891dd6687de9bea82e0ffcd2d23d"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
-      "sha256": "e9e1447c06fefd36455de08aa33bb1dc87ad00bd2b9d8540cc01c0a84f0f0f57"
+      "sha256": "e9fda36cab63843a245146cfdfec1eac4933cd33a859af5aeb8675a25f05ccb2"
     },
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
@@ -35,15 +35,15 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "0ff6b992a4761770323c46dbed1b00e6319ae991db1051c6c37cd635c4781409"
+      "sha256": "0ab8344133ccfab7529cf1907964fffe5b721c278ce969d56104da0e2af9f42e"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "7e489cb19f9ecbb1649247710192aed0d1de7799cbaf7e999c2cd2f4ff441b78"
+      "sha256": "432ef7cd0ef739a5a6910aabcd5a89d2d836eae6b86525c05a31a588c20a4b33"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "7b2a69c8fbdcb377feefd4e4458682ba1dbbb86297e2f267e1487f925709fb6c"
+      "sha256": "64cc5aeb906a30175243196be178d6c6d33086ecbce2ce8d7670d295ee87f077"
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
@@ -51,15 +51,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-readiness-report.json",
-      "sha256": "8a1232772237c4ac1d3c153145edf7b02545ad8e5698d1eae4d56082c31aa215"
+      "sha256": "888a1697636c84faeb1db0b189dca2c92f6f31763ef1f1f3e367c2e8c882bbb6"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "a87e2672253fd4a9e883d3372caeff498130d15a6fee4001c772bb80e95ba989"
+      "sha256": "9a3340437189f7a70ec16e84f0e577bb6de816b385084a0736e23ca3f3247aac"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "be180a145c10d1a650ec50c5a656dcc5dad3385a27d7a8ec65a60890d1d6c4fa"
+      "sha256": "4047ccc2cb972c54a676a73d97737af64800e078578f256025bfdae579598598"
     }
   ],
   "passed": true,
@@ -121,6 +121,7 @@
     "isCompletionEvidence": false,
     "resultEntryAidOnly": true,
     "connectsToDevice": false,
+    "executesNativeManualCases": false,
     "collectsNativeEvidence": false,
     "createsOrAppliesCompletedCandidate": false,
     "editsLiveManualResults": false,

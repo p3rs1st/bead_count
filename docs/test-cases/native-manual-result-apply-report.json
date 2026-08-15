@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-15T10:49:19.236Z",
+  "generatedAt": "2026-08-15T12:43:29.643Z",
   "sourceSnapshots": [
     {
       "file": "scripts/apply-native-manual-results.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
-      "sha256": "e9e1447c06fefd36455de08aa33bb1dc87ad00bd2b9d8540cc01c0a84f0f0f57"
+      "sha256": "e9fda36cab63843a245146cfdfec1eac4933cd33a859af5aeb8675a25f05ccb2"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -31,7 +31,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "0ff6b992a4761770323c46dbed1b00e6319ae991db1051c6c37cd635c4781409"
+      "sha256": "0ab8344133ccfab7529cf1907964fffe5b721c278ce969d56104da0e2af9f42e"
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
@@ -132,6 +132,7 @@
     "isCompletionEvidence": false,
     "resultEntryAidOnly": true,
     "connectsToDevice": false,
+    "executesNativeManualCases": false,
     "collectsNativeEvidence": false,
     "createsOrAppliesCompletedCandidate": false,
     "editsLiveManualResults": false,

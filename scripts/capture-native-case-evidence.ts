@@ -188,6 +188,7 @@ type NativeCaseEvidenceCaptureReport = {
     isCompletionEvidence: boolean;
     resultEntryAidOnly: boolean;
     connectsToDevice: boolean;
+    executesNativeManualCases: boolean;
     collectsNativeEvidence: boolean;
     createsOrAppliesCompletedCandidate: boolean;
     editsLiveManualResults: boolean;
@@ -1113,6 +1114,7 @@ const baseReport = {
     isCompletionEvidence: false,
     resultEntryAidOnly: false,
     connectsToDevice: false,
+    executesNativeManualCases: false,
     collectsNativeEvidence: false,
     createsOrAppliesCompletedCandidate: false,
     editsLiveManualResults: false,
@@ -1491,6 +1493,9 @@ for (const caseId of manualCaseIds) {
   assert(templateText.includes(`${caseId}-notes.txt`), `${caseId} notes template must point to the passed notes evidence name`);
 }
 assert.equal(report.manualCasesStillRequired, true, "native case capture must not replace manual native cases");
+assert.equal(report.completionBoundary.isCompletionEvidence, false, "native case capture must not be completion evidence");
+assert.equal(report.completionBoundary.executesNativeManualCases, false, "native case capture must not claim native/manual execution");
+assert.equal(report.completionBoundary.collectsNativeEvidence, false, "native case capture must not claim completed evidence collection");
 assert(
   /does not execute native picker/.test(report.limitation) && /never marks manual-native-results\.json cases as passed/.test(report.limitation),
   "native case capture limitation must keep manual execution gap explicit",

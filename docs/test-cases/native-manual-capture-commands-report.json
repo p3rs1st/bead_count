@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-15T10:51:09.559Z",
+  "generatedAt": "2026-08-15T12:45:02.245Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-capture-commands.ts",
-      "sha256": "94c805814b0ad46ec419aec209db7df12b9a2fc528a08c2e6a7b43f3d0c41e61"
+      "sha256": "aac4ea1b86efc3baf904e60d578e6c4e9a5978cb9e2c3db891c5abc0bec4ca48"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
-      "sha256": "e9e1447c06fefd36455de08aa33bb1dc87ad00bd2b9d8540cc01c0a84f0f0f57"
+      "sha256": "e9fda36cab63843a245146cfdfec1eac4933cd33a859af5aeb8675a25f05ccb2"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -23,15 +23,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "7e489cb19f9ecbb1649247710192aed0d1de7799cbaf7e999c2cd2f4ff441b78"
+      "sha256": "432ef7cd0ef739a5a6910aabcd5a89d2d836eae6b86525c05a31a588c20a4b33"
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "0ff6b992a4761770323c46dbed1b00e6319ae991db1051c6c37cd635c4781409"
+      "sha256": "0ab8344133ccfab7529cf1907964fffe5b721c278ce969d56104da0e2af9f42e"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "4eb92cf8fa7053f990fac97b4d62be76243fa1ece51a6e67a2c80c2a4e0153ff"
+      "sha256": "142679832ba0477246dacff59752c62d922c1375f96830c7b556e44aeba9eb39"
     }
   ],
   "manualPlanReport": {
@@ -281,6 +281,7 @@
     "isCompletionEvidence": false,
     "resultEntryAidOnly": true,
     "connectsToDevice": false,
+    "executesNativeManualCases": false,
     "collectsNativeEvidence": false,
     "createsOrAppliesCompletedCandidate": false,
     "editsLiveManualResults": false,
@@ -292,6 +293,7 @@
     "isCompletionEvidence": false,
     "resultEntryAidOnly": false,
     "connectsToDevice": false,
+    "executesNativeManualCases": false,
     "collectsNativeEvidence": false,
     "createsOrAppliesCompletedCandidate": false,
     "editsLiveManualResults": false,

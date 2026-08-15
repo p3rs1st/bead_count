@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-15T10:52:28.373Z",
+  "generatedAt": "2026-08-15T12:45:02.542Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-next-actions.ts",
-      "sha256": "3289c1dfba29254875c17567cf75b26431a85181632f420cf275d384c3b1331a"
+      "sha256": "b868c1973124fd6d6e6a5ff6f2b6502328d014f9e223766226b0b60b28caa391"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
-      "sha256": "e9e1447c06fefd36455de08aa33bb1dc87ad00bd2b9d8540cc01c0a84f0f0f57"
+      "sha256": "e9fda36cab63843a245146cfdfec1eac4933cd33a859af5aeb8675a25f05ccb2"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -27,27 +27,27 @@
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-      "sha256": "39ddcd3dca11f814fb9c9f0b7bc5c332b8973092a9934edbef864cdd0576813a"
+      "sha256": "02fc594bdeb274f53a8a01487ef86d0d07a3ae0a05d616215901f286a352b22a"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "7e489cb19f9ecbb1649247710192aed0d1de7799cbaf7e999c2cd2f4ff441b78"
+      "sha256": "432ef7cd0ef739a5a6910aabcd5a89d2d836eae6b86525c05a31a588c20a4b33"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "89bfcc90cd320ab622ad4907d04dca2a2a5fa204a38dc56777b3b2352b4fbe62"
+      "sha256": "cc85ebd2e3f446971275c3a12e9c221d428619f43b746c377a1e6fca132aef63"
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "0ff6b992a4761770323c46dbed1b00e6319ae991db1051c6c37cd635c4781409"
+      "sha256": "0ab8344133ccfab7529cf1907964fffe5b721c278ce969d56104da0e2af9f42e"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "4eb92cf8fa7053f990fac97b4d62be76243fa1ece51a6e67a2c80c2a4e0153ff"
+      "sha256": "142679832ba0477246dacff59752c62d922c1375f96830c7b556e44aeba9eb39"
     },
     {
       "file": "docs/test-cases/native-target-signal-report.json",
-      "sha256": "684045c49e4628aec4af9c007559de2c02b5ba6f6af6bb4854770ff60884f528"
+      "sha256": "1aff2d2025e8123f6ed6669e26e81d10674807ec99a2c2862af3f0fc094c89fb"
     },
     {
       "file": "docs/test-cases/wireless-adb-target-report.json",
@@ -55,19 +55,19 @@
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "dbdc6fa6e3a7bb77c69002083ec85b84143340cdfd1280191ead7d256c106bc9"
+      "sha256": "399cba94c7c6777d0bbd797982bf4aa1651f2495b3484009a6c57e6080ac6b35"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "d1527c7adaf603821aec5b2272deff9df7dc08dec04fc1da147b084e206d99c6"
+      "sha256": "8fbfe01600ed61146d5d91c7ec36cc30930b995cfe36afb57a77195ba4832340"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "b32ba519b1e2432612e9071a75c447afc7e0c50cc3466431d942980301716e07"
+      "sha256": "de37414839307a46e93ee96d7c99b21e6e8d6f0ac8899c288e7b84446a58a248"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "be180a145c10d1a650ec50c5a656dcc5dad3385a27d7a8ec65a60890d1d6c4fa"
+      "sha256": "4047ccc2cb972c54a676a73d97737af64800e078578f256025bfdae579598598"
     }
   ],
   "manualPlanReport": {
@@ -406,6 +406,7 @@
       "isCompletionEvidence": false,
       "resultEntryAidOnly": true,
       "connectsToDevice": false,
+      "executesNativeManualCases": false,
       "collectsNativeEvidence": false,
       "createsOrAppliesCompletedCandidate": false,
       "editsLiveManualResults": false,
@@ -1023,6 +1024,7 @@
         "isCompletionEvidence": false,
         "resultEntryAidOnly": true,
         "connectsToDevice": false,
+        "executesNativeManualCases": false,
         "collectsNativeEvidence": false,
         "createsOrAppliesCompletedCandidate": false,
         "editsLiveManualResults": false,
@@ -1064,6 +1066,7 @@
     "isCompletionEvidence": false,
     "resultEntryAidOnly": false,
     "connectsToDevice": false,
+    "executesNativeManualCases": false,
     "collectsNativeEvidence": false,
     "createsOrAppliesCompletedCandidate": false,
     "editsLiveManualResults": false,

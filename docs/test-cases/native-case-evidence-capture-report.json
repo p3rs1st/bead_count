@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-15T10:45:26.416Z",
+  "generatedAt": "2026-08-15T12:39:36.849Z",
   "sourceSnapshots": [
     {
       "file": "scripts/capture-native-case-evidence.ts",
-      "sha256": "5875b5722b6bcb2b9ddfd2916f20a3301e954fe00f75a91d456ae67f8e29e879"
+      "sha256": "764b1e83b747814d55646ba8b52beb2adaa86c2638043e068e929f32f9efc3e4"
     },
     {
       "file": "scripts/native-manual-prompts.ts",
@@ -27,11 +27,11 @@
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "4eb92cf8fa7053f990fac97b4d62be76243fa1ece51a6e67a2c80c2a4e0153ff"
+      "sha256": "142679832ba0477246dacff59752c62d922c1375f96830c7b556e44aeba9eb39"
     },
     {
       "file": "docs/test-cases/native-target-signal-report.json",
-      "sha256": "684045c49e4628aec4af9c007559de2c02b5ba6f6af6bb4854770ff60884f528"
+      "sha256": "1aff2d2025e8123f6ed6669e26e81d10674807ec99a2c2862af3f0fc094c89fb"
     }
   ],
   "appSourceFingerprint": {
@@ -187,6 +187,7 @@
     "isCompletionEvidence": false,
     "resultEntryAidOnly": false,
     "connectsToDevice": false,
+    "executesNativeManualCases": false,
     "collectsNativeEvidence": false,
     "createsOrAppliesCompletedCandidate": false,
     "editsLiveManualResults": false,

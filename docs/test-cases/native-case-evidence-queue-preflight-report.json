@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-15T10:49:38.436Z",
+  "generatedAt": "2026-08-15T12:43:48.876Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-case-evidence-queue-preflight.ts",
-      "sha256": "859ba20e3b0940a6a1066220145c4bec1b242a876e3ba6c67127565f48a2595a"
+      "sha256": "cf549ee4ea38a3dcfb10835d67dc0e8b8fd6e1aa9bf3810c12693ba9f2d6f1a0"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/capture-native-case-evidence.ts",
-      "sha256": "5875b5722b6bcb2b9ddfd2916f20a3301e954fe00f75a91d456ae67f8e29e879"
+      "sha256": "764b1e83b747814d55646ba8b52beb2adaa86c2638043e068e929f32f9efc3e4"
     },
     {
       "file": "scripts/native-manual-prompts.ts",
@@ -35,11 +35,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "7e489cb19f9ecbb1649247710192aed0d1de7799cbaf7e999c2cd2f4ff441b78"
+      "sha256": "432ef7cd0ef739a5a6910aabcd5a89d2d836eae6b86525c05a31a588c20a4b33"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "a3558e496be123bacd42d513c20a94623304b68eaf0085d84dcbfc55f12dc88a"
+      "sha256": "e2d39f993eb663743493977a9d6b772502be288143e3a0c28191d2b01cb8b088"
     }
   ],
   "passed": true,
@@ -773,7 +773,7 @@
   ],
   "preservedReport": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
-    "sha256": "a3558e496be123bacd42d513c20a94623304b68eaf0085d84dcbfc55f12dc88a",
+    "sha256": "e2d39f993eb663743493977a9d6b772502be288143e3a0c28191d2b01cb8b088",
     "appSourceFingerprint": {
       "algorithm": "sha256",
       "value": "1dbb845ccf71ce04506395dac23ad03cc46963d965ac680bf4a2346a89bcbb23",
@@ -796,6 +796,7 @@
     "isCompletionEvidence": false,
     "resultEntryAidOnly": false,
     "connectsToDevice": false,
+    "executesNativeManualCases": false,
     "collectsNativeEvidence": false,
     "createsOrAppliesCompletedCandidate": false,
     "editsLiveManualResults": false,

@@ -32,6 +32,7 @@ type CompletionBoundary = {
   isCompletionEvidence: boolean;
   resultEntryAidOnly: boolean;
   connectsToDevice: boolean;
+  executesNativeManualCases: boolean;
   collectsNativeEvidence: boolean;
   createsOrAppliesCompletedCandidate: boolean;
   editsLiveManualResults: boolean;
@@ -1739,6 +1740,7 @@ assert.deepEqual(
     isCompletionEvidence: false,
     resultEntryAidOnly: false,
     connectsToDevice: false,
+    executesNativeManualCases: false,
     collectsNativeEvidence: false,
     createsOrAppliesCompletedCandidate: false,
     editsLiveManualResults: false,

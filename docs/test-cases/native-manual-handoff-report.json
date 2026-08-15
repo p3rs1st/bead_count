@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-15T10:57:54.799Z",
+  "generatedAt": "2026-08-15T12:47:46.769Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "344df55b6a1e151a98da46d14baee0063bc77e8c6707b6ee7fc32e6dba1534a0"
+      "sha256": "34bb20b09143103a8f6148849f995feed4004a5469edb534cf0ff8f3458cb09f"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -19,7 +19,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "58ade6a06591c69204956cde519eb7be6cd378b476cc2aa92b84446f0cf09ca0"
+      "sha256": "c02f724a38ed0d0dbc6882f182807f426d088985a2ec24d847fa5f11d28f7548"
     },
     {
       "file": "scripts/verify-native-target-handoff-consistency.ts",
@@ -55,15 +55,15 @@
     },
     {
       "file": "scripts/verify-native-manual-evidence-gaps.ts",
-      "sha256": "8dcef82f12507faae61effca2f119271e847d2d7d7863a047c1dc89a4f9170f6"
+      "sha256": "198112dc88643b530543553b9b72a77fa2dd8bb994ea620487a239cbd7f8aefe"
     },
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
-      "sha256": "6fdc52c4c96d2f678f242153a36f0ce57a752cea8eb8ceab7458021caceb757e"
+      "sha256": "98f0adf9e4419a029599ddffccd25d34fc7dc5220d8478305d704b2cdb1306cb"
     },
     {
       "file": "scripts/verify-native-manual-result-entry-checklist.ts",
-      "sha256": "caf116ab9b736f9e9a765b98d43ca71295d89aedb2d3c2f635a968e94f5c68a8"
+      "sha256": "008ddf93690492c871d0d9ba1028bfd282ba891dd6687de9bea82e0ffcd2d23d"
     },
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
@@ -99,7 +99,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "0ff6b992a4761770323c46dbed1b00e6319ae991db1051c6c37cd635c4781409"
+      "sha256": "0ab8344133ccfab7529cf1907964fffe5b721c278ce969d56104da0e2af9f42e"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -107,15 +107,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "7b2a69c8fbdcb377feefd4e4458682ba1dbbb86297e2f267e1487f925709fb6c"
+      "sha256": "64cc5aeb906a30175243196be178d6c6d33086ecbce2ce8d7670d295ee87f077"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "7e489cb19f9ecbb1649247710192aed0d1de7799cbaf7e999c2cd2f4ff441b78"
+      "sha256": "432ef7cd0ef739a5a6910aabcd5a89d2d836eae6b86525c05a31a588c20a4b33"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "8bf0ba4e661ac21731e01f54aac4682bb7f8af9006bd9857d6b70c973718eebb"
+      "sha256": "49b315205401f198bdaa36b6f9d3c49595e3b1af79b8e09a308eafa322310f3a"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -586,6 +586,7 @@
       "isCompletionEvidence": false,
       "resultEntryAidOnly": true,
       "connectsToDevice": false,
+      "executesNativeManualCases": false,
       "collectsNativeEvidence": false,
       "createsOrAppliesCompletedCandidate": false,
       "editsLiveManualResults": false,
@@ -3366,6 +3367,7 @@
       "isCompletionEvidence": false,
       "resultEntryAidOnly": true,
       "connectsToDevice": false,
+      "executesNativeManualCases": false,
       "collectsNativeEvidence": false,
       "createsOrAppliesCompletedCandidate": false,
       "editsLiveManualResults": false,

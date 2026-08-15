@@ -848,6 +848,7 @@ const completionBoundary = nativeManualResultEntryCompletionBoundary;
 assert.equal(completionBoundary.isCompletionEvidence, false, "result entry checklist must not mark itself as completion evidence");
 assert.equal(completionBoundary.resultEntryAidOnly, true, "result entry checklist must stay a recording aid");
 assert.equal(completionBoundary.connectsToDevice, false, "result entry checklist must not claim device execution");
+assert.equal(completionBoundary.executesNativeManualCases, false, "result entry checklist must not claim native/manual execution");
 assert.equal(completionBoundary.collectsNativeEvidence, false, "result entry checklist must not claim evidence capture");
 assert.equal(
   completionBoundary.createsOrAppliesCompletedCandidate,

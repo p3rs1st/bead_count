@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-15T10:54:43.298Z",
+  "generatedAt": "2026-08-15T12:45:11.364Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-readiness.ts",
@@ -19,27 +19,27 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "0ff6b992a4761770323c46dbed1b00e6319ae991db1051c6c37cd635c4781409"
+      "sha256": "0ab8344133ccfab7529cf1907964fffe5b721c278ce969d56104da0e2af9f42e"
     },
     {
       "file": "docs/test-cases/android-emulator-probe-report.json",
-      "sha256": "76dfb9f78280fbe3c100c354ff5b123903e3338a7d5e05dda87de5c4486ad519"
+      "sha256": "7d8fdf8af0d0a6fa3d0ab67fd6af0f18d4e802772f56f768443bf2e2a908d1e9"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "7e489cb19f9ecbb1649247710192aed0d1de7799cbaf7e999c2cd2f4ff441b78"
+      "sha256": "432ef7cd0ef739a5a6910aabcd5a89d2d836eae6b86525c05a31a588c20a4b33"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "7b2a69c8fbdcb377feefd4e4458682ba1dbbb86297e2f267e1487f925709fb6c"
+      "sha256": "64cc5aeb906a30175243196be178d6c6d33086ecbce2ce8d7670d295ee87f077"
     },
     {
       "file": "docs/test-cases/native-manual-result-candidate-init-report.json",
-      "sha256": "8a8baa0b6a2b2c5fdf2c8c4feef2585ce15c79d07ef7a53e704858787c6b9e43"
+      "sha256": "76f3ff953cb34bf4ee9e969ee45433d80616a346bdf4bd7505d792ebcd6e540f"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "c7b8ec460f402c28aa3a3647ecad33ea002cba93a54a3b05303e8d44d2b10f2e"
+      "sha256": "212455b43177f0ce98c78b371fc078537556c9b867924a469a54e590c1154cfc"
     }
   ],
   "automatedNativeReady": false,
@@ -974,6 +974,7 @@
       "isCompletionEvidence": false,
       "resultEntryAidOnly": true,
       "connectsToDevice": false,
+      "executesNativeManualCases": false,
       "collectsNativeEvidence": false,
       "createsOrAppliesCompletedCandidate": false,
       "editsLiveManualResults": false,

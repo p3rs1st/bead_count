@@ -2,6 +2,7 @@ export type NativeManualCompletionBoundary = {
   isCompletionEvidence: boolean;
   resultEntryAidOnly: boolean;
   connectsToDevice: boolean;
+  executesNativeManualCases: boolean;
   collectsNativeEvidence: boolean;
   createsOrAppliesCompletedCandidate: boolean;
   editsLiveManualResults: boolean;
@@ -54,6 +55,7 @@ export const nativeManualResultEntryCompletionBoundary: NativeManualCompletionBo
   isCompletionEvidence: false,
   resultEntryAidOnly: true,
   connectsToDevice: false,
+  executesNativeManualCases: false,
   collectsNativeEvidence: false,
   createsOrAppliesCompletedCandidate: false,
   editsLiveManualResults: false,

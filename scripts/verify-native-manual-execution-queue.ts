@@ -1313,6 +1313,7 @@ let report = {
     isCompletionEvidence: false,
     resultEntryAidOnly: false,
     connectsToDevice: false,
+    executesNativeManualCases: false,
     collectsNativeEvidence: false,
     createsOrAppliesCompletedCandidate: false,
     editsLiveManualResults: false,

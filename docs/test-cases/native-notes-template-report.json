@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-15T10:49:38.745Z",
+  "generatedAt": "2026-08-15T12:43:49.184Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-notes-templates.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
-      "sha256": "e9e1447c06fefd36455de08aa33bb1dc87ad00bd2b9d8540cc01c0a84f0f0f57"
+      "sha256": "e9fda36cab63843a245146cfdfec1eac4933cd33a859af5aeb8675a25f05ccb2"
     },
     {
       "file": "scripts/capture-native-case-evidence.ts",
-      "sha256": "5875b5722b6bcb2b9ddfd2916f20a3301e954fe00f75a91d456ae67f8e29e879"
+      "sha256": "764b1e83b747814d55646ba8b52beb2adaa86c2638043e068e929f32f9efc3e4"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -35,19 +35,19 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "0ff6b992a4761770323c46dbed1b00e6319ae991db1051c6c37cd635c4781409"
+      "sha256": "0ab8344133ccfab7529cf1907964fffe5b721c278ce969d56104da0e2af9f42e"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "a3558e496be123bacd42d513c20a94623304b68eaf0085d84dcbfc55f12dc88a"
+      "sha256": "e2d39f993eb663743493977a9d6b772502be288143e3a0c28191d2b01cb8b088"
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "a4cbde014a27d14cdb6c98d420a314cdb00c23629c6582af5269147cd4a1c5ea"
+      "sha256": "f07704ae843cd5335a3f9c750870b64eb2a0f165778af4f032c369e9149d46c2"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "7e489cb19f9ecbb1649247710192aed0d1de7799cbaf7e999c2cd2f4ff441b78"
+      "sha256": "432ef7cd0ef739a5a6910aabcd5a89d2d836eae6b86525c05a31a588c20a4b33"
     }
   ],
   "passed": true,
@@ -290,6 +290,7 @@
     "isCompletionEvidence": false,
     "resultEntryAidOnly": true,
     "connectsToDevice": false,
+    "executesNativeManualCases": false,
     "collectsNativeEvidence": false,
     "createsOrAppliesCompletedCandidate": false,
     "editsLiveManualResults": false,
