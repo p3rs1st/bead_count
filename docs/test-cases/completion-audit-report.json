@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-15T17:32:53.701Z",
+  "generatedAt": "2026-08-15T17:37:56.516Z",
   "sourceSnapshots": [
     {
       "file": "App.tsx",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "947fd174c84bab44626d6c3e3e25c5be9d3fe46dc1d70a37ca6e21ad3c748da1"
+      "sha256": "000238cc8b6bf802867d51666ff7ddba1d3186cec5860501b1af0f2da79e53f1"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -315,7 +315,7 @@
     },
     {
       "file": "docs/test-cases/test-evidence-integrity-report.json",
-      "sha256": "0257f3c59b34db15b44ce74d757d3c2b63ec57542bc2eda41620284856317157"
+      "sha256": "38845443a85387633f08ea9d5cc2f3e33dc933b45c884bb6eca143a6bd71a742"
     },
     {
       "file": "docs/test-cases/disabled-state-consistency-report.json",
@@ -367,7 +367,7 @@
     },
     {
       "file": "docs/test-cases/native-target-handoff-consistency-report.json",
-      "sha256": "981cf714be71c1f829c62d15124619c72374621d32b43b4de353bf212b25891e"
+      "sha256": "a57a5a90e4b0339f1fd987ca5b0055e13a702e7ecc836edec9c68b834209fa3f"
     },
     {
       "file": "docs/test-cases/native-target-signal-wait-report.json",
@@ -427,11 +427,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-handoff.md",
-      "sha256": "874ec4b7b4b9371d79dc5d18a7b8e9f42542b5e71784b5c58dfcf679e45ed3c6"
+      "sha256": "e3a01f30772436b2be792c076ee0362769104e896af760160e68c1eaef8dafa3"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "6029d1d4f54f985297c1c187d315592121c27660a4a4e10555ae1e9cc2a25859"
+      "sha256": "8e84ec2fade1f3afd1c619acbf523d87bed8c1eb9102d98fd91cdbcaa5a604b2"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
@@ -451,7 +451,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-negative-report.json",
-      "sha256": "93f15e4853ac9e7a1eef32f112913b3b85619377e29662203560fa5a24dae80f"
+      "sha256": "15e684cd2246dda51b7f4781449497d7049d9979a5b404d017666e7c8b563b7f"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
@@ -9547,7 +9547,7 @@
     },
     "savedEvidenceIntegrity": {
       "fileCount": 732,
-      "totalBytes": 34163865,
+      "totalBytes": 34166899,
       "downloadedPatternFormat": "webp",
       "downloadedPatternTotalBeads": 680,
       "downloadedPatternColorCount": 15,
@@ -9679,6 +9679,190 @@
           "detail": "9 blocker group(s) remain"
         }
       ],
+      "blockedExitCriteriaArtifactSummary": [
+        {
+          "id": "native-target-signal",
+          "status": "blocked",
+          "blockingSignal": "native_rerun_gate_blocked",
+          "unblockScope": "global-native-target",
+          "nextGate": "native rerun target signal",
+          "command": "npm run test:native-target-signal",
+          "evidence": "docs/test-cases/native-target-signal-report.json",
+          "prerequisiteCount": 0,
+          "prerequisiteCriteria": [],
+          "dependsOnNativeManualEvidence": false,
+          "relatedClosurePhase": null,
+          "relatedClosureSignal": null,
+          "relatedBlockerRequirementCount": 0,
+          "requiredNativeCaseCount": 0,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 0,
+          "captureArtifactBlockerCount": 0,
+          "completionEvidence": false,
+          "blockedUntilPrerequisitesSatisfied": true,
+          "detail": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+        },
+        {
+          "id": "session-preflight-ready",
+          "status": "blocked",
+          "blockingSignal": "session_preflight_gate_closed",
+          "unblockScope": "session-preflight",
+          "nextGate": "native manual session preflight",
+          "command": "npm run test:native-manual-session-preflight",
+          "evidence": "docs/test-cases/native-manual-session-preflight-report.json",
+          "prerequisiteCount": 1,
+          "prerequisiteCriteria": [
+            "native-target-signal"
+          ],
+          "dependsOnNativeManualEvidence": true,
+          "relatedClosurePhase": "session-preflight",
+          "relatedClosureSignal": "session_preflight_gate_closed",
+          "relatedBlockerRequirementCount": 9,
+          "requiredNativeCaseCount": 8,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 0,
+          "captureArtifactBlockerCount": 0,
+          "completionEvidence": false,
+          "blockedUntilPrerequisitesSatisfied": true,
+          "detail": "blocked_no_adb_device"
+        },
+        {
+          "id": "capture-artifacts-complete",
+          "status": "blocked",
+          "blockingSignal": "native_capture_artifacts_invalid",
+          "unblockScope": "capture-evidence",
+          "nextGate": "native manual capture manifest",
+          "command": "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
+          "evidence": "docs/test-cases/native-manual-execution-queue-report.json",
+          "prerequisiteCount": 2,
+          "prerequisiteCriteria": [
+            "native-target-signal",
+            "session-preflight-ready"
+          ],
+          "dependsOnNativeManualEvidence": true,
+          "relatedClosurePhase": "capture-evidence",
+          "relatedClosureSignal": "capture_artifacts_invalid",
+          "relatedBlockerRequirementCount": 9,
+          "requiredNativeCaseCount": 8,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 31,
+          "captureArtifactBlockerCount": 31,
+          "completionEvidence": false,
+          "blockedUntilPrerequisitesSatisfied": true,
+          "detail": "0 capture artifact(s) still missing, 31 invalid"
+        },
+        {
+          "id": "completed-candidate-present",
+          "status": "blocked",
+          "blockingSignal": "default_completed_candidate_absent",
+          "unblockScope": "completed-candidate",
+          "nextGate": "completed result candidate initialization",
+          "command": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+          "evidence": "docs/test-cases/native-manual-clean-state-report.json",
+          "prerequisiteCount": 3,
+          "prerequisiteCriteria": [
+            "native-target-signal",
+            "session-preflight-ready",
+            "capture-artifacts-complete"
+          ],
+          "dependsOnNativeManualEvidence": true,
+          "relatedClosurePhase": null,
+          "relatedClosureSignal": null,
+          "relatedBlockerRequirementCount": 0,
+          "requiredNativeCaseCount": 8,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 31,
+          "captureArtifactBlockerCount": 31,
+          "completionEvidence": false,
+          "blockedUntilPrerequisitesSatisfied": true,
+          "detail": "default completed-candidate target requires all current native/manual capture artifacts to exist with current app-source provenance before initialization; run the connected-device capture flow first"
+        },
+        {
+          "id": "candidate-ready-for-apply",
+          "status": "blocked",
+          "blockingSignal": "readiness_not_ready_for_apply",
+          "unblockScope": "candidate-readiness",
+          "nextGate": "completed result candidate readiness",
+          "command": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+          "evidence": "docs/test-cases/native-manual-result-readiness-report.json",
+          "prerequisiteCount": 4,
+          "prerequisiteCriteria": [
+            "native-target-signal",
+            "session-preflight-ready",
+            "capture-artifacts-complete",
+            "completed-candidate-present"
+          ],
+          "dependsOnNativeManualEvidence": true,
+          "relatedClosurePhase": "candidate-readiness",
+          "relatedClosureSignal": "candidate_not_ready_for_apply",
+          "relatedBlockerRequirementCount": 9,
+          "requiredNativeCaseCount": 8,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 31,
+          "captureArtifactBlockerCount": 31,
+          "completionEvidence": false,
+          "blockedUntilPrerequisitesSatisfied": true,
+          "detail": "not_requested"
+        },
+        {
+          "id": "candidate-applied",
+          "status": "blocked",
+          "blockingSignal": "manual_native_results_not_applied",
+          "unblockScope": "candidate-apply",
+          "nextGate": "completed result candidate apply",
+          "command": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+          "evidence": "docs/test-cases/native-manual-result-apply-report.json",
+          "prerequisiteCount": 5,
+          "prerequisiteCriteria": [
+            "native-target-signal",
+            "session-preflight-ready",
+            "capture-artifacts-complete",
+            "completed-candidate-present",
+            "candidate-ready-for-apply"
+          ],
+          "dependsOnNativeManualEvidence": true,
+          "relatedClosurePhase": "candidate-apply",
+          "relatedClosureSignal": "candidate_not_applied",
+          "relatedBlockerRequirementCount": 9,
+          "requiredNativeCaseCount": 8,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 31,
+          "captureArtifactBlockerCount": 31,
+          "completionEvidence": false,
+          "blockedUntilPrerequisitesSatisfied": true,
+          "detail": "not_requested"
+        },
+        {
+          "id": "zero-blocker-completion-audit",
+          "status": "blocked",
+          "blockingSignal": "manual_cases_still_required",
+          "unblockScope": "completion-audit",
+          "nextGate": "zero-blocker completion audit",
+          "command": "npm run test:completion-audit",
+          "evidence": "docs/test-cases/completion-audit-report.json",
+          "prerequisiteCount": 6,
+          "prerequisiteCriteria": [
+            "native-target-signal",
+            "session-preflight-ready",
+            "capture-artifacts-complete",
+            "completed-candidate-present",
+            "candidate-ready-for-apply",
+            "candidate-applied"
+          ],
+          "dependsOnNativeManualEvidence": true,
+          "relatedClosurePhase": "completion-audit",
+          "relatedClosureSignal": "manual_cases_still_required",
+          "relatedBlockerRequirementCount": 9,
+          "requiredNativeCaseCount": 8,
+          "missingCaptureArtifactCount": 0,
+          "invalidCaptureArtifactCount": 31,
+          "captureArtifactBlockerCount": 31,
+          "completionEvidence": true,
+          "blockedUntilPrerequisitesSatisfied": true,
+          "detail": "9 blocker group(s) remain"
+        }
+      ],
+      "blockedExitCriteriaArtifactSummaryCount": 7,
       "blockedDeliverableList": [
         {
           "deliverableId": "core-inventory-and-pattern-workflows",
@@ -36196,11 +36380,11 @@
         },
         {
           "file": "docs/test-cases/native-manual-blocker-action-matrix.json",
-          "sha256": "245a2af8315c64dbe171b7335cb8f37c9cdefd4e4025661de33deba130d0a2a9"
+          "sha256": "1c2154893f0dbc3f5dbd501d120c89abf42304d7c96defa0b634b920660d5114"
         },
         {
           "file": "docs/test-cases/native-manual-blocker-action-matrix.md",
-          "sha256": "3a1474d489709a9bfe1710e22393ccdf3f26ab4aff58f803ed7f08e9f410271a"
+          "sha256": "c366082453f04b133e2d6a0323844318a192e1acd0fb110f51ceed50ce3b3095"
         },
         {
           "file": "docs/test-cases/patterns/pixelbeads-cute-cat.json",
@@ -36374,7 +36558,7 @@
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "947fd174c84bab44626d6c3e3e25c5be9d3fe46dc1d70a37ca6e21ad3c748da1"
+          "sha256": "000238cc8b6bf802867d51666ff7ddba1d3186cec5860501b1af0f2da79e53f1"
         },
         {
           "file": "scripts/verify-native-target-handoff-consistency.ts",
@@ -36626,7 +36810,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "6029d1d4f54f985297c1c187d315592121c27660a4a4e10555ae1e9cc2a25859"
+          "sha256": "8e84ec2fade1f3afd1c619acbf523d87bed8c1eb9102d98fd91cdbcaa5a604b2"
         },
         {
           "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -37324,11 +37508,11 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "6029d1d4f54f985297c1c187d315592121c27660a4a4e10555ae1e9cc2a25859"
+          "sha256": "8e84ec2fade1f3afd1c619acbf523d87bed8c1eb9102d98fd91cdbcaa5a604b2"
         },
         {
           "file": "docs/test-cases/native-manual-handoff.md",
-          "sha256": "874ec4b7b4b9371d79dc5d18a7b8e9f42542b5e71784b5c58dfcf679e45ed3c6"
+          "sha256": "e3a01f30772436b2be792c076ee0362769104e896af760160e68c1eaef8dafa3"
         },
         {
           "file": "docs/verification.md",
@@ -38821,7 +39005,7 @@
         ".jpg": 9,
         ".webp": 2
       },
-      "totalBytes": 34163865,
+      "totalBytes": 34166899,
       "allowedEmptyFileCount": 12,
       "allowedInvalidSignatureFiles": [
         "docs/test-cases/ui/web-invalid-backup.zip"
@@ -39943,7 +40127,7 @@
         "candidateSkeleton": "d9a7bd7dea73b53039ce4e5e6875679fa8a64486f3ae29871060aa7d77eefbb0",
         "draftReport": "f07704ae843cd5335a3f9c750870b64eb2a0f165778af4f032c369e9149d46c2",
         "evidenceGapsReport": "1bcc9d8301631132d30fcae4f19cbc0b74dace1af2bd3ad0e25947aa830fd3af",
-        "handoffReport": "6029d1d4f54f985297c1c187d315592121c27660a4a4e10555ae1e9cc2a25859"
+        "handoffReport": "8e84ec2fade1f3afd1c619acbf523d87bed8c1eb9102d98fd91cdbcaa5a604b2"
       }
     },
     "nativeManualExecutionQueueNegativeLimitation": "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence, incomplete capture manifests fail queue generation, duplicated upstream capture commands are rejected before result entry, and malformed upstream capture labels are rejected before result entry. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",

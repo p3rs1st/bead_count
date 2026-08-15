@@ -33709,6 +33709,59 @@ const finalDecisionBlockedExitCriteriaList = completionEvidenceBoundaryAudit.com
     evidence: criterion.evidence,
     detail: criterion.detail,
   }));
+const blockedExitCriteriaArtifactSummary = exitCriteriaUnblockPlans
+  .filter((plan) => plan.status === "blocked")
+  .map((plan) => ({
+    id: plan.id,
+    status: plan.status,
+    blockingSignal: plan.currentBlockingSignal,
+    unblockScope: plan.unblockScope,
+    nextGate: plan.nextGate,
+    command: plan.primaryCommand,
+    evidence: plan.evidenceArtifact,
+    prerequisiteCount: plan.prerequisiteCriteria.length,
+    prerequisiteCriteria: plan.prerequisiteCriteria,
+    dependsOnNativeManualEvidence: plan.dependsOnNativeManualEvidence,
+    relatedClosurePhase: plan.relatedClosurePhase,
+    relatedClosureSignal: plan.relatedClosureSignal,
+    relatedBlockerRequirementCount: plan.relatedBlockerRequirementCount,
+    requiredNativeCaseCount: plan.requiredNativeCaseCount,
+    missingCaptureArtifactCount: plan.missingCaptureArtifactCount,
+    invalidCaptureArtifactCount: plan.invalidCaptureArtifactCount,
+    captureArtifactBlockerCount: plan.captureArtifactBlockerCount,
+    completionEvidence: plan.id === "zero-blocker-completion-audit",
+    blockedUntilPrerequisitesSatisfied: true,
+    detail: plan.detail,
+  }));
+assert.equal(
+  blockedExitCriteriaArtifactSummary.length,
+  exitCriteriaUnblockPlanSummary.blockedCount,
+  "blocked exit criteria artifact summary must cover every blocked exit criterion",
+);
+assert.equal(
+  blockedExitCriteriaArtifactSummary.filter((row) => row.dependsOnNativeManualEvidence).length,
+  exitCriteriaUnblockPlanSummary.nativeManualDependentCount,
+  "blocked exit criteria artifact summary must account for native/manual-dependent criteria",
+);
+assert.equal(
+  blockedExitCriteriaArtifactSummary.filter((row) => row.completionEvidence).length,
+  exitCriteriaUnblockPlans.filter((plan) => plan.status === "blocked" && plan.id === "zero-blocker-completion-audit")
+    .length,
+  "blocked exit criteria artifact summary must reserve completion evidence semantics for the zero-blocker audit",
+);
+assert(
+  blockedExitCriteriaArtifactSummary.every(
+    (row) =>
+      row.status === "blocked" &&
+      row.blockingSignal.length > 0 &&
+      row.nextGate.length > 0 &&
+      row.command.length > 0 &&
+      row.evidence.length > 0 &&
+      row.prerequisiteCount === row.prerequisiteCriteria.length &&
+      row.blockedUntilPrerequisitesSatisfied === true,
+  ),
+  "blocked exit criteria artifact summary must expose concrete gate evidence and remain blocked until prerequisites are satisfied",
+);
 const finalDecisionBlockedDeliverableList = deliverableExitCriteriaCoverageRows
   .filter((row) => row.blockedExitCriteriaCount > 0)
   .map((row) => ({
@@ -34351,6 +34404,8 @@ const finalCompletionDecisionAudit = {
     blockedDeliverables: deliverableExitCriteriaCoverageSummary.blockedDeliverableCount,
     blockedExitCriteria: completionEvidenceBoundaryAudit.completionExitCriteriaSummary.blockedCount,
     blockedExitCriteriaList: finalDecisionBlockedExitCriteriaList,
+    blockedExitCriteriaArtifactSummary,
+    blockedExitCriteriaArtifactSummaryCount: blockedExitCriteriaArtifactSummary.length,
     blockedDeliverableList: finalDecisionBlockedDeliverableList,
     blockedDeliverableArtifactSummary,
     blockedDeliverableArtifactSummaryCount: blockedDeliverableArtifactSummary.length,
@@ -35118,6 +35173,53 @@ assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.blockedExitCriteriaList.length,
   finalCompletionDecisionAudit.inspectedEvidence.blockedExitCriteria,
   "final completion decision audit blocked exit criterion list must align with its count",
+);
+assert.deepEqual(
+  finalCompletionDecisionAudit.inspectedEvidence.blockedExitCriteriaArtifactSummary,
+  blockedExitCriteriaArtifactSummary,
+  "final completion decision audit must expose blocked exit criteria artifact summaries",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.blockedExitCriteriaArtifactSummary.length,
+  finalCompletionDecisionAudit.inspectedEvidence.blockedExitCriteriaArtifactSummaryCount,
+  "final completion decision audit blocked exit criteria artifact summary must align with its count",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.blockedExitCriteriaArtifactSummary.length,
+  finalCompletionDecisionAudit.inspectedEvidence.blockedExitCriteria,
+  "final completion decision audit blocked exit criteria artifact summary must cover every blocked criterion",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.blockedExitCriteriaArtifactSummary.filter(
+    (row: { dependsOnNativeManualEvidence: boolean }) => row.dependsOnNativeManualEvidence,
+  ).length,
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualDependentBlockedExitCriteria,
+  "final completion decision audit blocked exit criteria artifact summary must preserve native/manual dependency counts",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.blockedExitCriteriaArtifactSummary.filter(
+    (row: { completionEvidence: boolean }) => row.completionEvidence,
+  ).length,
+  1,
+  "final completion decision audit blocked exit criteria artifact summary must identify exactly one future completion-evidence gate",
+);
+assert(
+  finalCompletionDecisionAudit.inspectedEvidence.blockedExitCriteriaArtifactSummary.every(
+    (row: {
+      status: string;
+      command: string;
+      evidence: string;
+      prerequisiteCount: number;
+      prerequisiteCriteria: string[];
+      blockedUntilPrerequisitesSatisfied: boolean;
+    }) =>
+      row.status === "blocked" &&
+      row.command.length > 0 &&
+      row.evidence.length > 0 &&
+      row.prerequisiteCount === row.prerequisiteCriteria.length &&
+      row.blockedUntilPrerequisitesSatisfied === true,
+  ),
+  "final completion decision audit blocked exit criteria artifact summary must keep each blocked criterion concrete and gated",
 );
 assert.deepEqual(
   finalCompletionDecisionAudit.inspectedEvidence.blockedDeliverableList,
@@ -37711,6 +37813,31 @@ const completionAuditMarkdown = [
     (criterion: { id: string; blockingSignal: string; command: string; evidence: string; detail: string }) =>
       `    - ${criterion.id}: signal=${criterion.blockingSignal}; command=\`${criterion.command}\`; evidence=\`${criterion.evidence}\`; detail=${criterion.detail}`,
   ),
+  "  - Blocked exit criteria artifact summary:",
+  ...finalCompletionDecisionAudit.inspectedEvidence.blockedExitCriteriaArtifactSummary.map(
+    (row: {
+      id: string;
+      status: string;
+      blockingSignal: string;
+      unblockScope: string;
+      nextGate: string;
+      command: string;
+      evidence: string;
+      prerequisiteCount: number;
+      prerequisiteCriteria: string[];
+      dependsOnNativeManualEvidence: boolean;
+      relatedClosurePhase: string | null;
+      relatedClosureSignal: string | null;
+      relatedBlockerRequirementCount: number;
+      requiredNativeCaseCount: number;
+      missingCaptureArtifactCount: number;
+      invalidCaptureArtifactCount: number;
+      captureArtifactBlockerCount: number;
+      completionEvidence: boolean;
+      blockedUntilPrerequisitesSatisfied: boolean;
+    }) =>
+      `    - ${row.id}: status=${row.status}; signal=${row.blockingSignal}; scope=${row.unblockScope}; nextGate=${row.nextGate}; command=\`${row.command}\`; evidence=\`${row.evidence}\`; prerequisites=${row.prerequisiteCount} [${row.prerequisiteCriteria.join(", ") || "None"}]; nativeManual=${row.dependsOnNativeManualEvidence}; closure=${row.relatedClosurePhase ?? "None"}/${row.relatedClosureSignal ?? "None"}; blockerRefs=${row.relatedBlockerRequirementCount}; nativeCases=${row.requiredNativeCaseCount}; captureBlockers=${row.missingCaptureArtifactCount}/${row.invalidCaptureArtifactCount}/${row.captureArtifactBlockerCount}; completionEvidence=${row.completionEvidence}; blockedUntilPrerequisites=${row.blockedUntilPrerequisitesSatisfied}`,
+  ),
   "  - Blocked deliverables:",
   ...finalCompletionDecisionAudit.inspectedEvidence.blockedDeliverableList.map(
     (row: { deliverableId: string; status: string; blockedExitCriteriaCount: number; blockedExitCriteriaIds: string[] }) =>
@@ -39198,6 +39325,33 @@ assert(
       (criterion: { id: string; blockingSignal: string; command: string; evidence: string; detail: string }) =>
         completionAuditMarkdown.includes(
           `    - ${criterion.id}: signal=${criterion.blockingSignal}; command=\`${criterion.command}\`; evidence=\`${criterion.evidence}\`; detail=${criterion.detail}`,
+        ),
+    ) &&
+    completionAuditMarkdown.includes("  - Blocked exit criteria artifact summary:") &&
+    finalCompletionDecisionAudit.inspectedEvidence.blockedExitCriteriaArtifactSummary.every(
+      (row: {
+        id: string;
+        status: string;
+        blockingSignal: string;
+        unblockScope: string;
+        nextGate: string;
+        command: string;
+        evidence: string;
+        prerequisiteCount: number;
+        prerequisiteCriteria: string[];
+        dependsOnNativeManualEvidence: boolean;
+        relatedClosurePhase: string | null;
+        relatedClosureSignal: string | null;
+        relatedBlockerRequirementCount: number;
+        requiredNativeCaseCount: number;
+        missingCaptureArtifactCount: number;
+        invalidCaptureArtifactCount: number;
+        captureArtifactBlockerCount: number;
+        completionEvidence: boolean;
+        blockedUntilPrerequisitesSatisfied: boolean;
+      }) =>
+        completionAuditMarkdown.includes(
+          `    - ${row.id}: status=${row.status}; signal=${row.blockingSignal}; scope=${row.unblockScope}; nextGate=${row.nextGate}; command=\`${row.command}\`; evidence=\`${row.evidence}\`; prerequisites=${row.prerequisiteCount} [${row.prerequisiteCriteria.join(", ") || "None"}]; nativeManual=${row.dependsOnNativeManualEvidence}; closure=${row.relatedClosurePhase ?? "None"}/${row.relatedClosureSignal ?? "None"}; blockerRefs=${row.relatedBlockerRequirementCount}; nativeCases=${row.requiredNativeCaseCount}; captureBlockers=${row.missingCaptureArtifactCount}/${row.invalidCaptureArtifactCount}/${row.captureArtifactBlockerCount}; completionEvidence=${row.completionEvidence}; blockedUntilPrerequisites=${row.blockedUntilPrerequisitesSatisfied}`,
         ),
     ) &&
     finalCompletionDecisionAudit.inspectedEvidence.blockedDeliverableList.every(
