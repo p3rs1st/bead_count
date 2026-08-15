@@ -33704,6 +33704,11 @@ const finalCompletionDecisionAudit = {
     nativeManualRequiredCases: nativeManualExecutionQueueReport.plan.requiredCaseCount,
     nativeManualReadyCases: nativeManualNextActionReadinessAudit.readyCaseCount,
     nativeManualBlockedCases: nativeManualNextActionReadinessAudit.blockedCaseCount,
+    deferredUntilTargetSignalCommands: closedNativeTargetGateBoundaryAudit.deferredUntilTargetSignalCommands.length,
+    prohibitedPreSignalActions: closedNativeTargetGateBoundaryAudit.prohibitedPreSignalActions.length,
+    requiredSignalSources: closedNativeTargetGateBoundaryAudit.requiredSignalSources.length,
+    completionBoundaryRequirements: Object.values(closedNativeTargetGateBoundaryAudit.completionBoundary).filter(Boolean)
+      .length,
   },
   proxySignalsRejected: [
     {
@@ -35773,6 +35778,7 @@ const completionAuditMarkdown = [
   `  - Local audit steps/artifacts/missing: ${finalCompletionDecisionAudit.inspectedEvidence.localAuditSteps}/${finalCompletionDecisionAudit.inspectedEvidence.localRequiredArtifacts}/${finalCompletionDecisionAudit.inspectedEvidence.localMissingArtifacts}`,
   `  - Source snapshot sets/mismatches: ${finalCompletionDecisionAudit.inspectedEvidence.sourceSnapshotSets}/${finalCompletionDecisionAudit.inspectedEvidence.sourceSnapshotMismatches}`,
   `  - Native/manual required/ready/blocked cases: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualRequiredCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualReadyCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualBlockedCases}`,
+  `  - Closed-gate deferred/prohibited/signal/boundary counts: ${finalCompletionDecisionAudit.inspectedEvidence.deferredUntilTargetSignalCommands}/${finalCompletionDecisionAudit.inspectedEvidence.prohibitedPreSignalActions}/${finalCompletionDecisionAudit.inspectedEvidence.requiredSignalSources}/${finalCompletionDecisionAudit.inspectedEvidence.completionBoundaryRequirements}`,
   "- Proxy signals rejected as completion evidence:",
   ...finalCompletionDecisionAudit.proxySignalsRejected.flatMap((signal) => [
     `  - ${signal.signal}: value=${signal.value}; completionEvidence=${signal.completionEvidence}`,
@@ -36821,6 +36827,9 @@ assert(
     ) &&
     completionAuditMarkdown.includes(
       `  - Native/manual required/ready/blocked cases: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualRequiredCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualReadyCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualBlockedCases}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Closed-gate deferred/prohibited/signal/boundary counts: ${finalCompletionDecisionAudit.inspectedEvidence.deferredUntilTargetSignalCommands}/${finalCompletionDecisionAudit.inspectedEvidence.prohibitedPreSignalActions}/${finalCompletionDecisionAudit.inspectedEvidence.requiredSignalSources}/${finalCompletionDecisionAudit.inspectedEvidence.completionBoundaryRequirements}`,
     ) &&
     finalCompletionDecisionAudit.objectiveRestatement.successCriteria.every((criterion) =>
       completionAuditMarkdown.includes(`  - ${criterion}`),
