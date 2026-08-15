@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { nativeManualResultEntryCompletionBoundary, type NativeManualCompletionBoundary } from "./nativeManualCompletionBoundary";
+import { nativeManualResultArtifactCommands } from "./nativeManualResultArtifacts";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type ManualCase = {
@@ -73,6 +74,7 @@ const sourceSnapshotPaths = [
   "scripts/verify-native-manual-evidence-gaps.ts",
   "scripts/stableGeneratedReport.ts",
   "scripts/nativeManualCompletionBoundary.ts",
+  "scripts/nativeManualResultArtifacts.ts",
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
   "docs/test-cases/manual-native-plan.json",
@@ -450,7 +452,7 @@ let report = {
     "npm run test:native-app-launch-prep",
     ...executableCaptureCommands,
     "npm run test:native-manual-evidence-gaps",
-    "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply",
+    nativeManualResultArtifactCommands.placeholderApply,
   ],
   manualCasesStillRequired: true,
   limitation:

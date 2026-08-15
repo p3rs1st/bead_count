@@ -7,7 +7,7 @@ import path from "node:path";
 import { nativeManualResultCandidateGateBoundary, nativeManualResultEntryCompletionBoundary } from "./nativeManualCompletionBoundary";
 import { findPassedResultsWithInvalidCaptureProvenanceEvidence } from "./nativeManualCaptureProvenance";
 import { findPassedResultsWithInvalidMediaEvidenceContent } from "./nativeManualMediaEvidence";
-import { nativeManualResultArtifacts } from "./nativeManualResultArtifacts";
+import { nativeManualResultArtifactCommands, nativeManualResultArtifacts } from "./nativeManualResultArtifacts";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type ReadinessStatus =
@@ -1329,9 +1329,7 @@ const expectedCaptureCommandsByCase = new Map(
 );
 assert.equal(queueReport.passed, true, "native manual execution queue report must pass before readiness verification");
 assert(
-  queueReport.finalizationCommands.includes(
-    "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply",
-  ),
+  queueReport.finalizationCommands.includes(nativeManualResultArtifactCommands.placeholderApply),
   "native manual execution queue must document the safe result apply command",
 );
 const blockedQueueCases = queueReport.caseQueue
