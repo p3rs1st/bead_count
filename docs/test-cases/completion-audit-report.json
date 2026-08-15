@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-15T13:28:51.631Z",
+  "generatedAt": "2026-08-15T13:34:59.772Z",
   "sourceSnapshots": [
     {
       "file": "App.tsx",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "42072ef7db8981abc0d113115182c5365a41e366394eec2242191de1687e7908"
+      "sha256": "4440fedd0428dbb745bea3aa91b2aaa19de94937bc939c98f20e71f1e690e88e"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -315,7 +315,7 @@
     },
     {
       "file": "docs/test-cases/test-evidence-integrity-report.json",
-      "sha256": "47a90e85a058ce82b4f569d626cab6196d5cd080370bfb0d02dd178a5e68a930"
+      "sha256": "802fbba98b00e62577e2dc957f22860748ed1290c2a6cfe8557f831e2ee177da"
     },
     {
       "file": "docs/test-cases/disabled-state-consistency-report.json",
@@ -367,7 +367,7 @@
     },
     {
       "file": "docs/test-cases/native-target-handoff-consistency-report.json",
-      "sha256": "e7e0165f251dde7ce75271a037a01ce4bfb4cd5dd442f80f8657f639a3b2593a"
+      "sha256": "339dee01f1a0e4347a1a0e0ce0bba76040fbd9f27e724a701ec8cfaaf2bc52d4"
     },
     {
       "file": "docs/test-cases/native-target-signal-wait-report.json",
@@ -427,11 +427,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-handoff.md",
-      "sha256": "6ba93eaf5dd72c78077dfe26d3cb731f1365e2f000207a2d7a4a543d6b38cd55"
+      "sha256": "fb590f56562b48ee4f9419c1d81702188ec1b6535fe1a1ce41d433f910c799ae"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "2229104b876811a96e4fc4929f9b47e69e41dc933ee25446780fb292baf96e0b"
+      "sha256": "a8ab028af53d444839a9905329a706967b4841b7901b100c0c24097b9c201c79"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
@@ -451,7 +451,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-negative-report.json",
-      "sha256": "9af175a980e57dedfad1f52b831a230397dee09b245778d2ffbd2b290b9e10ca"
+      "sha256": "e47bef4cbc0c5940566a4646354ffd1afac7d1f80e652de14bed032cb8b5cc9f"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
@@ -5308,6 +5308,395 @@
     "blockedCaseCount": 8,
     "artifactMatrixComplete": true
   },
+  "nativeManualInvalidCaptureArtifactAudit": {
+    "status": "invalid_capture_artifacts_require_recapture",
+    "invalidArtifactCount": 31,
+    "invalidCaseCount": 8,
+    "invalidCommandCount": 31,
+    "reasonCount": 1,
+    "reasonCategoryCounts": {
+      "stale_app_source_fingerprint": 31
+    },
+    "currentAppSourceFingerprint": "1dbb845ccf71ce04506395dac23ad03cc46963d965ac680bf4a2346a89bcbb23",
+    "rows": [
+      {
+        "caseId": "native-pattern-generated-grid",
+        "label": "busy",
+        "command": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+        "artifact": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
+        "reason": "capture provenance must include current App source fingerprint 1dbb845ccf71ce04506395dac23ad03cc46963d965ac680bf4a2346a89bcbb23",
+        "reasonCategory": "stale_app_source_fingerprint",
+        "recaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence"
+      },
+      {
+        "caseId": "native-pattern-generated-grid",
+        "label": "detail",
+        "command": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
+        "artifact": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt",
+        "reason": "capture provenance must include current App source fingerprint 1dbb845ccf71ce04506395dac23ad03cc46963d965ac680bf4a2346a89bcbb23",
+        "reasonCategory": "stale_app_source_fingerprint",
+        "recaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence"
+      },
+      {
+        "caseId": "native-pattern-downloaded-webp",
+        "label": "picker",
+        "command": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
+        "artifact": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt",
+        "reason": "capture provenance must include current App source fingerprint 1dbb845ccf71ce04506395dac23ad03cc46963d965ac680bf4a2346a89bcbb23",
+        "reasonCategory": "stale_app_source_fingerprint",
+        "recaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence"
+      },
+      {
+        "caseId": "native-pattern-downloaded-webp",
+        "label": "result",
+        "command": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence",
+        "artifact": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt",
+        "reason": "capture provenance must include current App source fingerprint 1dbb845ccf71ce04506395dac23ad03cc46963d965ac680bf4a2346a89bcbb23",
+        "reasonCategory": "stale_app_source_fingerprint",
+        "recaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence"
+      },
+      {
+        "caseId": "native-excel-import",
+        "label": "before",
+        "command": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+        "artifact": "docs/test-cases/native-device-evidence/native-excel-import-before-capture-provenance.txt",
+        "reason": "capture provenance must include current App source fingerprint 1dbb845ccf71ce04506395dac23ad03cc46963d965ac680bf4a2346a89bcbb23",
+        "reasonCategory": "stale_app_source_fingerprint",
+        "recaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence"
+      },
+      {
+        "caseId": "native-excel-import",
+        "label": "after-main",
+        "command": "CASE_ID=native-excel-import CAPTURE_LABEL=after-main npm run test:native-case-evidence",
+        "artifact": "docs/test-cases/native-device-evidence/native-excel-import-after-main-capture-provenance.txt",
+        "reason": "capture provenance must include current App source fingerprint 1dbb845ccf71ce04506395dac23ad03cc46963d965ac680bf4a2346a89bcbb23",
+        "reasonCategory": "stale_app_source_fingerprint",
+        "recaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=after-main npm run test:native-case-evidence"
+      },
+      {
+        "caseId": "native-excel-import",
+        "label": "filtered-rows",
+        "command": "CASE_ID=native-excel-import CAPTURE_LABEL=filtered-rows npm run test:native-case-evidence",
+        "artifact": "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-capture-provenance.txt",
+        "reason": "capture provenance must include current App source fingerprint 1dbb845ccf71ce04506395dac23ad03cc46963d965ac680bf4a2346a89bcbb23",
+        "reasonCategory": "stale_app_source_fingerprint",
+        "recaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=filtered-rows npm run test:native-case-evidence"
+      },
+      {
+        "caseId": "native-excel-import",
+        "label": "empty-failure",
+        "command": "CASE_ID=native-excel-import CAPTURE_LABEL=empty-failure npm run test:native-case-evidence",
+        "artifact": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-capture-provenance.txt",
+        "reason": "capture provenance must include current App source fingerprint 1dbb845ccf71ce04506395dac23ad03cc46963d965ac680bf4a2346a89bcbb23",
+        "reasonCategory": "stale_app_source_fingerprint",
+        "recaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=empty-failure npm run test:native-case-evidence"
+      },
+      {
+        "caseId": "native-backup-import",
+        "label": "before",
+        "command": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+        "artifact": "docs/test-cases/native-device-evidence/native-backup-import-before-capture-provenance.txt",
+        "reason": "capture provenance must include current App source fingerprint 1dbb845ccf71ce04506395dac23ad03cc46963d965ac680bf4a2346a89bcbb23",
+        "reasonCategory": "stale_app_source_fingerprint",
+        "recaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence"
+      },
+      {
+        "caseId": "native-backup-import",
+        "label": "after",
+        "command": "CASE_ID=native-backup-import CAPTURE_LABEL=after npm run test:native-case-evidence",
+        "artifact": "docs/test-cases/native-device-evidence/native-backup-import-after-capture-provenance.txt",
+        "reason": "capture provenance must include current App source fingerprint 1dbb845ccf71ce04506395dac23ad03cc46963d965ac680bf4a2346a89bcbb23",
+        "reasonCategory": "stale_app_source_fingerprint",
+        "recaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=after npm run test:native-case-evidence"
+      },
+      {
+        "caseId": "native-backup-import",
+        "label": "missing-image-warning",
+        "command": "CASE_ID=native-backup-import CAPTURE_LABEL=missing-image-warning npm run test:native-case-evidence",
+        "artifact": "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-capture-provenance.txt",
+        "reason": "capture provenance must include current App source fingerprint 1dbb845ccf71ce04506395dac23ad03cc46963d965ac680bf4a2346a89bcbb23",
+        "reasonCategory": "stale_app_source_fingerprint",
+        "recaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=missing-image-warning npm run test:native-case-evidence"
+      },
+      {
+        "caseId": "native-backup-import",
+        "label": "dirty-sanitized",
+        "command": "CASE_ID=native-backup-import CAPTURE_LABEL=dirty-sanitized npm run test:native-case-evidence",
+        "artifact": "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-capture-provenance.txt",
+        "reason": "capture provenance must include current App source fingerprint 1dbb845ccf71ce04506395dac23ad03cc46963d965ac680bf4a2346a89bcbb23",
+        "reasonCategory": "stale_app_source_fingerprint",
+        "recaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=dirty-sanitized npm run test:native-case-evidence"
+      },
+      {
+        "caseId": "native-backup-import",
+        "label": "invalid-nonzip",
+        "command": "CASE_ID=native-backup-import CAPTURE_LABEL=invalid-nonzip npm run test:native-case-evidence",
+        "artifact": "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-capture-provenance.txt",
+        "reason": "capture provenance must include current App source fingerprint 1dbb845ccf71ce04506395dac23ad03cc46963d965ac680bf4a2346a89bcbb23",
+        "reasonCategory": "stale_app_source_fingerprint",
+        "recaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=invalid-nonzip npm run test:native-case-evidence"
+      },
+      {
+        "caseId": "native-backup-import",
+        "label": "corrupt-manifest",
+        "command": "CASE_ID=native-backup-import CAPTURE_LABEL=corrupt-manifest npm run test:native-case-evidence",
+        "artifact": "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-capture-provenance.txt",
+        "reason": "capture provenance must include current App source fingerprint 1dbb845ccf71ce04506395dac23ad03cc46963d965ac680bf4a2346a89bcbb23",
+        "reasonCategory": "stale_app_source_fingerprint",
+        "recaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=corrupt-manifest npm run test:native-case-evidence"
+      },
+      {
+        "caseId": "native-backup-import",
+        "label": "missing-manifest",
+        "command": "CASE_ID=native-backup-import CAPTURE_LABEL=missing-manifest npm run test:native-case-evidence",
+        "artifact": "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-capture-provenance.txt",
+        "reason": "capture provenance must include current App source fingerprint 1dbb845ccf71ce04506395dac23ad03cc46963d965ac680bf4a2346a89bcbb23",
+        "reasonCategory": "stale_app_source_fingerprint",
+        "recaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=missing-manifest npm run test:native-case-evidence"
+      },
+      {
+        "caseId": "native-backup-import",
+        "label": "incompatible-version",
+        "command": "CASE_ID=native-backup-import CAPTURE_LABEL=incompatible-version npm run test:native-case-evidence",
+        "artifact": "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-capture-provenance.txt",
+        "reason": "capture provenance must include current App source fingerprint 1dbb845ccf71ce04506395dac23ad03cc46963d965ac680bf4a2346a89bcbb23",
+        "reasonCategory": "stale_app_source_fingerprint",
+        "recaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=incompatible-version npm run test:native-case-evidence"
+      },
+      {
+        "caseId": "native-backup-import",
+        "label": "incomplete-failure",
+        "command": "CASE_ID=native-backup-import CAPTURE_LABEL=incomplete-failure npm run test:native-case-evidence",
+        "artifact": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-capture-provenance.txt",
+        "reason": "capture provenance must include current App source fingerprint 1dbb845ccf71ce04506395dac23ad03cc46963d965ac680bf4a2346a89bcbb23",
+        "reasonCategory": "stale_app_source_fingerprint",
+        "recaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=incomplete-failure npm run test:native-case-evidence"
+      },
+      {
+        "caseId": "native-export-share-sheets",
+        "label": "inventory-share-sheet",
+        "command": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
+        "artifact": "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-capture-provenance.txt",
+        "reason": "capture provenance must include current App source fingerprint 1dbb845ccf71ce04506395dac23ad03cc46963d965ac680bf4a2346a89bcbb23",
+        "reasonCategory": "stale_app_source_fingerprint",
+        "recaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence"
+      },
+      {
+        "caseId": "native-export-share-sheets",
+        "label": "backup-share-sheet",
+        "command": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=backup-share-sheet npm run test:native-case-evidence",
+        "artifact": "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-capture-provenance.txt",
+        "reason": "capture provenance must include current App source fingerprint 1dbb845ccf71ce04506395dac23ad03cc46963d965ac680bf4a2346a89bcbb23",
+        "reasonCategory": "stale_app_source_fingerprint",
+        "recaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=backup-share-sheet npm run test:native-case-evidence"
+      },
+      {
+        "caseId": "native-export-share-sheets",
+        "label": "pattern-share-sheet",
+        "command": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=pattern-share-sheet npm run test:native-case-evidence",
+        "artifact": "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-capture-provenance.txt",
+        "reason": "capture provenance must include current App source fingerprint 1dbb845ccf71ce04506395dac23ad03cc46963d965ac680bf4a2346a89bcbb23",
+        "reasonCategory": "stale_app_source_fingerprint",
+        "recaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=pattern-share-sheet npm run test:native-case-evidence"
+      },
+      {
+        "caseId": "native-export-share-sheets",
+        "label": "completion",
+        "command": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=completion npm run test:native-case-evidence",
+        "artifact": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-capture-provenance.txt",
+        "reason": "capture provenance must include current App source fingerprint 1dbb845ccf71ce04506395dac23ad03cc46963d965ac680bf4a2346a89bcbb23",
+        "reasonCategory": "stale_app_source_fingerprint",
+        "recaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=completion npm run test:native-case-evidence"
+      },
+      {
+        "caseId": "native-runtime-responsiveness",
+        "label": "recognition",
+        "command": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
+        "artifact": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-capture-provenance.txt",
+        "reason": "capture provenance must include current App source fingerprint 1dbb845ccf71ce04506395dac23ad03cc46963d965ac680bf4a2346a89bcbb23",
+        "reasonCategory": "stale_app_source_fingerprint",
+        "recaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence"
+      },
+      {
+        "caseId": "native-runtime-responsiveness",
+        "label": "backup-import",
+        "command": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-import npm run test:native-case-evidence",
+        "artifact": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-capture-provenance.txt",
+        "reason": "capture provenance must include current App source fingerprint 1dbb845ccf71ce04506395dac23ad03cc46963d965ac680bf4a2346a89bcbb23",
+        "reasonCategory": "stale_app_source_fingerprint",
+        "recaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-import npm run test:native-case-evidence"
+      },
+      {
+        "caseId": "native-runtime-responsiveness",
+        "label": "backup-export",
+        "command": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
+        "artifact": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-capture-provenance.txt",
+        "reason": "capture provenance must include current App source fingerprint 1dbb845ccf71ce04506395dac23ad03cc46963d965ac680bf4a2346a89bcbb23",
+        "reasonCategory": "stale_app_source_fingerprint",
+        "recaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence"
+      },
+      {
+        "caseId": "native-zoom-gesture",
+        "label": "viewer-open",
+        "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+        "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt",
+        "reason": "capture provenance must include current App source fingerprint 1dbb845ccf71ce04506395dac23ad03cc46963d965ac680bf4a2346a89bcbb23",
+        "reasonCategory": "stale_app_source_fingerprint",
+        "recaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence"
+      },
+      {
+        "caseId": "native-zoom-gesture",
+        "label": "pinch-zoomed",
+        "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=pinch-zoomed npm run test:native-case-evidence",
+        "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt",
+        "reason": "capture provenance must include current App source fingerprint 1dbb845ccf71ce04506395dac23ad03cc46963d965ac680bf4a2346a89bcbb23",
+        "reasonCategory": "stale_app_source_fingerprint",
+        "recaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=pinch-zoomed npm run test:native-case-evidence"
+      },
+      {
+        "caseId": "native-zoom-gesture",
+        "label": "dragged-zoomed",
+        "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=dragged-zoomed npm run test:native-case-evidence",
+        "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt",
+        "reason": "capture provenance must include current App source fingerprint 1dbb845ccf71ce04506395dac23ad03cc46963d965ac680bf4a2346a89bcbb23",
+        "reasonCategory": "stale_app_source_fingerprint",
+        "recaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=dragged-zoomed npm run test:native-case-evidence"
+      },
+      {
+        "caseId": "native-zoom-gesture",
+        "label": "viewer-closed",
+        "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-closed npm run test:native-case-evidence",
+        "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt",
+        "reason": "capture provenance must include current App source fingerprint 1dbb845ccf71ce04506395dac23ad03cc46963d965ac680bf4a2346a89bcbb23",
+        "reasonCategory": "stale_app_source_fingerprint",
+        "recaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-closed npm run test:native-case-evidence"
+      },
+      {
+        "caseId": "human-visual-review",
+        "label": "native-visual-review-inventory",
+        "command": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
+        "artifact": "docs/test-cases/native-device-evidence/native-visual-review-inventory-capture-provenance.txt",
+        "reason": "capture provenance must include current App source fingerprint 1dbb845ccf71ce04506395dac23ad03cc46963d965ac680bf4a2346a89bcbb23",
+        "reasonCategory": "stale_app_source_fingerprint",
+        "recaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence"
+      },
+      {
+        "caseId": "human-visual-review",
+        "label": "native-visual-review-pattern-detail",
+        "command": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence",
+        "artifact": "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-capture-provenance.txt",
+        "reason": "capture provenance must include current App source fingerprint 1dbb845ccf71ce04506395dac23ad03cc46963d965ac680bf4a2346a89bcbb23",
+        "reasonCategory": "stale_app_source_fingerprint",
+        "recaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence"
+      },
+      {
+        "caseId": "human-visual-review",
+        "label": "native-visual-review-account-export",
+        "command": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export npm run test:native-case-evidence",
+        "artifact": "docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt",
+        "reason": "capture provenance must include current App source fingerprint 1dbb845ccf71ce04506395dac23ad03cc46963d965ac680bf4a2346a89bcbb23",
+        "reasonCategory": "stale_app_source_fingerprint",
+        "recaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export npm run test:native-case-evidence"
+      }
+    ],
+    "caseRows": [
+      {
+        "caseId": "native-pattern-generated-grid",
+        "invalidArtifactCount": 2,
+        "labels": [
+          "busy",
+          "detail"
+        ],
+        "firstRecaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence"
+      },
+      {
+        "caseId": "native-pattern-downloaded-webp",
+        "invalidArtifactCount": 2,
+        "labels": [
+          "picker",
+          "result"
+        ],
+        "firstRecaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence"
+      },
+      {
+        "caseId": "native-excel-import",
+        "invalidArtifactCount": 4,
+        "labels": [
+          "before",
+          "after-main",
+          "filtered-rows",
+          "empty-failure"
+        ],
+        "firstRecaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence"
+      },
+      {
+        "caseId": "native-backup-import",
+        "invalidArtifactCount": 9,
+        "labels": [
+          "before",
+          "after",
+          "missing-image-warning",
+          "dirty-sanitized",
+          "invalid-nonzip",
+          "corrupt-manifest",
+          "missing-manifest",
+          "incompatible-version",
+          "incomplete-failure"
+        ],
+        "firstRecaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence"
+      },
+      {
+        "caseId": "native-export-share-sheets",
+        "invalidArtifactCount": 4,
+        "labels": [
+          "inventory-share-sheet",
+          "backup-share-sheet",
+          "pattern-share-sheet",
+          "completion"
+        ],
+        "firstRecaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence"
+      },
+      {
+        "caseId": "native-runtime-responsiveness",
+        "invalidArtifactCount": 3,
+        "labels": [
+          "recognition",
+          "backup-import",
+          "backup-export"
+        ],
+        "firstRecaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence"
+      },
+      {
+        "caseId": "native-zoom-gesture",
+        "invalidArtifactCount": 4,
+        "labels": [
+          "viewer-open",
+          "pinch-zoomed",
+          "dragged-zoomed",
+          "viewer-closed"
+        ],
+        "firstRecaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence"
+      },
+      {
+        "caseId": "human-visual-review",
+        "invalidArtifactCount": 3,
+        "labels": [
+          "native-visual-review-inventory",
+          "native-visual-review-pattern-detail",
+          "native-visual-review-account-export"
+        ],
+        "firstRecaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence"
+      }
+    ],
+    "completionBoundary": {
+      "completionEvidence": false,
+      "replacesNativeCapture": false,
+      "requiresRecapture": true,
+      "requiresReadiness": true,
+      "requiresApply": true,
+      "requiresZeroBlockerCompletionAudit": true
+    }
+  },
   "nativeManualCandidateGateAudit": {
     "status": "missing_native_manual_evidence",
     "defaultCandidate": {
@@ -9055,7 +9444,7 @@
     },
     "savedEvidenceIntegrity": {
       "fileCount": 732,
-      "totalBytes": 33898933,
+      "totalBytes": 33905495,
       "downloadedPatternFormat": "webp",
       "downloadedPatternTotalBeads": 680,
       "downloadedPatternColorCount": 15,
@@ -32930,11 +33319,11 @@
         },
         {
           "file": "docs/test-cases/native-manual-blocker-action-matrix.json",
-          "sha256": "4b17e800825fa5060d7edffc7581964ce47e95fd59452e1c9bd2b2b915cbd70a"
+          "sha256": "c7a90bb415434b91b76e746af09e739a01d8748043c10b5df7af79985f371544"
         },
         {
           "file": "docs/test-cases/native-manual-blocker-action-matrix.md",
-          "sha256": "b2c479da6f3c7ce5c9dad2fe45a1e98f0754806f6f982813449874791128ec2a"
+          "sha256": "b5a32b20aaaeebb34c4a117536a6ab01ce030fe15f678c5104ef0043879be887"
         },
         {
           "file": "docs/test-cases/patterns/pixelbeads-cute-cat.json",
@@ -33108,7 +33497,7 @@
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "42072ef7db8981abc0d113115182c5365a41e366394eec2242191de1687e7908"
+          "sha256": "4440fedd0428dbb745bea3aa91b2aaa19de94937bc939c98f20e71f1e690e88e"
         },
         {
           "file": "scripts/verify-native-target-handoff-consistency.ts",
@@ -33360,7 +33749,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "2229104b876811a96e4fc4929f9b47e69e41dc933ee25446780fb292baf96e0b"
+          "sha256": "a8ab028af53d444839a9905329a706967b4841b7901b100c0c24097b9c201c79"
         },
         {
           "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -34058,11 +34447,11 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "2229104b876811a96e4fc4929f9b47e69e41dc933ee25446780fb292baf96e0b"
+          "sha256": "a8ab028af53d444839a9905329a706967b4841b7901b100c0c24097b9c201c79"
         },
         {
           "file": "docs/test-cases/native-manual-handoff.md",
-          "sha256": "6ba93eaf5dd72c78077dfe26d3cb731f1365e2f000207a2d7a4a543d6b38cd55"
+          "sha256": "fb590f56562b48ee4f9419c1d81702188ec1b6535fe1a1ce41d433f910c799ae"
         },
         {
           "file": "docs/verification.md",
@@ -35555,7 +35944,7 @@
         ".jpg": 9,
         ".webp": 2
       },
-      "totalBytes": 33898933,
+      "totalBytes": 33905495,
       "allowedEmptyFileCount": 12,
       "allowedInvalidSignatureFiles": [
         "docs/test-cases/ui/web-invalid-backup.zip"
@@ -36676,7 +37065,7 @@
         "candidateSkeleton": "d9a7bd7dea73b53039ce4e5e6875679fa8a64486f3ae29871060aa7d77eefbb0",
         "draftReport": "f07704ae843cd5335a3f9c750870b64eb2a0f165778af4f032c369e9149d46c2",
         "evidenceGapsReport": "e1c463e2b8c23605235657bd7822d929ee309c8a5f866fcbb32f71d2968aefb7",
-        "handoffReport": "2229104b876811a96e4fc4929f9b47e69e41dc933ee25446780fb292baf96e0b"
+        "handoffReport": "a8ab028af53d444839a9905329a706967b4841b7901b100c0c24097b9c201c79"
       }
     },
     "nativeManualExecutionQueueNegativeLimitation": "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence, incomplete capture manifests fail queue generation, duplicated upstream capture commands are rejected before result entry, and malformed upstream capture labels are rejected before result entry. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",

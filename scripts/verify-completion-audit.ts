@@ -27441,6 +27441,41 @@ type NativeManualArtifactCoverageAuditCase = {
   mirrorsCandidateSkeleton: boolean;
 };
 
+type NativeManualInvalidCaptureArtifactAuditRow = {
+  caseId: string;
+  label: string;
+  command: string;
+  artifact: string;
+  reason: string;
+  reasonCategory: string;
+  recaptureCommand: string;
+};
+
+type NativeManualInvalidCaptureArtifactAudit = {
+  status: string;
+  invalidArtifactCount: number;
+  invalidCaseCount: number;
+  invalidCommandCount: number;
+  reasonCount: number;
+  reasonCategoryCounts: Record<string, number>;
+  currentAppSourceFingerprint: string;
+  rows: NativeManualInvalidCaptureArtifactAuditRow[];
+  caseRows: Array<{
+    caseId: string;
+    invalidArtifactCount: number;
+    labels: string[];
+    firstRecaptureCommand: string;
+  }>;
+  completionBoundary: {
+    completionEvidence: boolean;
+    replacesNativeCapture: boolean;
+    requiresRecapture: boolean;
+    requiresReadiness: boolean;
+    requiresApply: boolean;
+    requiresZeroBlockerCompletionAudit: boolean;
+  };
+};
+
 type NativeManualCandidateGateAudit = {
   status: string;
   defaultCandidate: {
@@ -28580,6 +28615,127 @@ const nativeManualArtifactCoverageAudit = {
   captureEvidenceManifestSummary: nativeManualExecutionQueueReport.captureEvidenceManifestSummary,
   completionBoundary: nativeManualExecutionQueueReport.resultEntryCompletionBoundary,
 };
+const classifyInvalidCaptureArtifactReason = (reason: string) => {
+  if (/current App source fingerprint/.test(reason)) {
+    return "stale_app_source_fingerprint";
+  }
+  return "invalid_capture_artifact";
+};
+const nativeManualInvalidCaptureArtifactRows: NativeManualInvalidCaptureArtifactAuditRow[] =
+  nativeManualExecutionQueueReport.caseQueue.flatMap((queueCase) =>
+    queueCase.captureEvidenceManifest.flatMap((entry) =>
+      (entry.invalidArtifactDetails ?? []).map((detail) => ({
+        caseId: queueCase.id,
+        label: entry.label,
+        command: entry.command,
+        artifact: detail.artifact,
+        reason: detail.reason,
+        reasonCategory: classifyInvalidCaptureArtifactReason(detail.reason),
+        recaptureCommand: entry.command,
+      })),
+    ),
+  );
+const nativeManualInvalidCaptureArtifactAudit: NativeManualInvalidCaptureArtifactAudit = {
+  status:
+    nativeManualInvalidCaptureArtifactRows.length === 0
+      ? "no_invalid_capture_artifacts"
+      : "invalid_capture_artifacts_require_recapture",
+  invalidArtifactCount: nativeManualInvalidCaptureArtifactRows.length,
+  invalidCaseCount: uniqueStrings(nativeManualInvalidCaptureArtifactRows.map((row) => row.caseId)).length,
+  invalidCommandCount: uniqueStrings(nativeManualInvalidCaptureArtifactRows.map((row) => row.command)).length,
+  reasonCount: uniqueStrings(nativeManualInvalidCaptureArtifactRows.map((row) => row.reason)).length,
+  reasonCategoryCounts: nativeManualInvalidCaptureArtifactRows.reduce<Record<string, number>>((counts, row) => {
+    counts[row.reasonCategory] = (counts[row.reasonCategory] ?? 0) + 1;
+    return counts;
+  }, {}),
+  currentAppSourceFingerprint: manualPlanReport.appSourceFingerprint.value,
+  rows: nativeManualInvalidCaptureArtifactRows,
+  caseRows: nativeManualArtifactCoverageAuditCases
+    .filter((item) => item.invalidCaptureArtifactCount > 0)
+    .map((item) => {
+      const rows = nativeManualInvalidCaptureArtifactRows.filter((row) => row.caseId === item.caseId);
+      return {
+        caseId: item.caseId,
+        invalidArtifactCount: rows.length,
+        labels: uniqueStrings(rows.map((row) => row.label)),
+        firstRecaptureCommand: rows[0]?.recaptureCommand ?? "none",
+      };
+    }),
+  completionBoundary: {
+    completionEvidence: false,
+    replacesNativeCapture: false,
+    requiresRecapture: true,
+    requiresReadiness: true,
+    requiresApply: true,
+    requiresZeroBlockerCompletionAudit: true,
+  },
+};
+assert.equal(
+  nativeManualInvalidCaptureArtifactAudit.invalidArtifactCount,
+  nativeManualExecutionQueueReport.captureEvidenceManifestSummary.invalidArtifactCount ?? 0,
+  "native manual invalid capture artifact audit must mirror execution queue invalid artifact count",
+);
+assert.equal(
+  nativeManualInvalidCaptureArtifactAudit.invalidArtifactCount,
+  nativeManualArtifactCoverageSummary.invalidCaptureArtifactCount,
+  "native manual invalid capture artifact audit must mirror artifact coverage invalid count",
+);
+assert.equal(
+  nativeManualInvalidCaptureArtifactAudit.invalidCommandCount,
+  nativeManualExecutionQueueReport.captureEvidenceManifestSummary.notReadyCommandCount,
+  "native manual invalid capture artifact audit must cover every currently not-ready capture command",
+);
+assert.equal(
+  nativeManualInvalidCaptureArtifactAudit.currentAppSourceFingerprint,
+  manualPlanReport.appSourceFingerprint.value,
+  "native manual invalid capture artifact audit must use the current manual-plan app source fingerprint",
+);
+assert(
+  nativeManualInvalidCaptureArtifactAudit.rows.every(
+    (row) =>
+      row.reasonCategory === "stale_app_source_fingerprint" &&
+      row.reason.includes(nativeManualInvalidCaptureArtifactAudit.currentAppSourceFingerprint) &&
+      row.artifact.endsWith("-capture-provenance.txt") &&
+      row.command === row.recaptureCommand,
+  ),
+  "native manual invalid capture artifact audit must classify stale capture provenance with current fingerprint requirements",
+);
+assert.deepEqual(
+  nativeManualInvalidCaptureArtifactAudit.caseRows.map((row) => row.caseId),
+  nativeManualArtifactCoverageAuditCases.filter((item) => item.invalidCaptureArtifactCount > 0).map((item) => item.caseId),
+  "native manual invalid capture artifact audit case rows must preserve artifact coverage case order",
+);
+for (const caseRow of nativeManualInvalidCaptureArtifactAudit.caseRows) {
+  const artifactCoverage = nativeManualArtifactCoverageAuditCases.find((item) => item.caseId === caseRow.caseId);
+  const queueCase = nativeManualExecutionQueueReport.caseQueue.find((item) => item.id === caseRow.caseId);
+  assert(artifactCoverage, `${caseRow.caseId} invalid artifact case row must reference artifact coverage`);
+  assert(queueCase, `${caseRow.caseId} invalid artifact case row must reference execution queue`);
+  assert.equal(
+    caseRow.invalidArtifactCount,
+    artifactCoverage.invalidCaptureArtifactCount,
+    `${caseRow.caseId} invalid artifact case row count must mirror artifact coverage`,
+  );
+  assert(
+    caseRow.labels.every((label) => queueCase.captureEvidenceManifest.some((entry) => entry.label === label)),
+    `${caseRow.caseId} invalid artifact labels must come from the execution queue capture manifest`,
+  );
+  assert(
+    queueCase.allCaptureCommands.includes(caseRow.firstRecaptureCommand),
+    `${caseRow.caseId} invalid artifact first recapture command must be a queue capture command`,
+  );
+}
+assert.deepEqual(
+  nativeManualInvalidCaptureArtifactAudit.completionBoundary,
+  {
+    completionEvidence: false,
+    replacesNativeCapture: false,
+    requiresRecapture: true,
+    requiresReadiness: true,
+    requiresApply: true,
+    requiresZeroBlockerCompletionAudit: true,
+  },
+  "native manual invalid capture artifact audit must not claim completion evidence",
+);
 assert.deepEqual(
   nativeManualArtifactCoverageAudit.cases.map((item) => item.caseId),
   nativeManualExecutionQueueReport.plan.caseIds,
@@ -34318,6 +34474,7 @@ let report = {
   nativeManualResultEntryCoverageSummary,
   nativeManualArtifactCoverageAudit,
   nativeManualArtifactCoverageSummary,
+  nativeManualInvalidCaptureArtifactAudit,
   nativeManualCandidateGateAudit,
   nativeManualRerunTargetGateAudit,
   nativeManualTargetSignalIntakeAudit,
@@ -35625,6 +35782,36 @@ const completionAuditMarkdown = [
       `  - ${manualCase.caseId}: status=${manualCase.status}; captures=${manualCase.captureCommandCount}; expected=${manualCase.expectedCaptureArtifactCount}; present=${manualCase.presentCaptureArtifactCount}; missing=${manualCase.missingCaptureArtifactCount}; invalid=${manualCase.invalidCaptureArtifactCount}; candidateEvidence=${manualCase.candidateEvidenceCount}; notes=\`${manualCase.canonicalNotesFile}\`; ready=${manualCase.allCaptureArtifactsReady}`,
   ),
   "",
+  "## Invalid Capture Artifact Details",
+  "",
+  `- Status: ${nativeManualInvalidCaptureArtifactAudit.status}`,
+  `- Invalid artifacts: ${nativeManualInvalidCaptureArtifactAudit.invalidArtifactCount}`,
+  `- Cases affected: ${nativeManualInvalidCaptureArtifactAudit.invalidCaseCount}`,
+  `- Commands affected: ${nativeManualInvalidCaptureArtifactAudit.invalidCommandCount}`,
+  `- Distinct reasons: ${nativeManualInvalidCaptureArtifactAudit.reasonCount}`,
+  `- Current app source fingerprint: ${nativeManualInvalidCaptureArtifactAudit.currentAppSourceFingerprint}`,
+  "- Reason category counts:",
+  ...Object.entries(nativeManualInvalidCaptureArtifactAudit.reasonCategoryCounts).map(
+    ([category, count]) => `  - ${category}: ${count}`,
+  ),
+  "- Case rows:",
+  ...nativeManualInvalidCaptureArtifactAudit.caseRows.map(
+    (manualCase) =>
+      `  - ${manualCase.caseId}: invalid=${manualCase.invalidArtifactCount}; labels=${manualCase.labels.join(", ")}; firstRecapture=\`${manualCase.firstRecaptureCommand}\``,
+  ),
+  "- Invalid artifact rows:",
+  ...nativeManualInvalidCaptureArtifactAudit.rows.map(
+    (row) =>
+      `  - ${row.caseId}/${row.label}: ${row.reasonCategory}; artifact=\`${row.artifact}\`; recapture=\`${row.recaptureCommand}\`; reason=${row.reason}`,
+  ),
+  "- Completion boundary:",
+  `  - Completion evidence: ${nativeManualInvalidCaptureArtifactAudit.completionBoundary.completionEvidence}`,
+  `  - Replaces native capture: ${nativeManualInvalidCaptureArtifactAudit.completionBoundary.replacesNativeCapture}`,
+  `  - Requires recapture: ${nativeManualInvalidCaptureArtifactAudit.completionBoundary.requiresRecapture}`,
+  `  - Requires readiness: ${nativeManualInvalidCaptureArtifactAudit.completionBoundary.requiresReadiness}`,
+  `  - Requires apply: ${nativeManualInvalidCaptureArtifactAudit.completionBoundary.requiresApply}`,
+  `  - Requires zero-blocker completion audit: ${nativeManualInvalidCaptureArtifactAudit.completionBoundary.requiresZeroBlockerCompletionAudit}`,
+  "",
   "## Native Manual Coverage Matrices",
   "",
   "- Case coverage summary:",
@@ -35925,6 +36112,7 @@ assert(
     completionAuditMarkdown.includes("## Closed Native Target Gate Boundary") &&
     completionAuditMarkdown.includes("## Native Manual Completion Gate Matrix") &&
     completionAuditMarkdown.includes("## Native Artifact Freshness Matrix") &&
+    completionAuditMarkdown.includes("## Invalid Capture Artifact Details") &&
     completionAuditMarkdown.includes("## Native Manual Coverage Matrices") &&
     completionAuditMarkdown.includes("## Native Blocker Command Closure Summary") &&
     completionAuditMarkdown.includes("## Next Native Capture") &&
@@ -36922,6 +37110,50 @@ assert(
     ),
   ),
   "completion audit markdown summary must expose every native/manual artifact freshness row",
+);
+assert(
+  completionAuditMarkdown.includes(`- Status: ${nativeManualInvalidCaptureArtifactAudit.status}`) &&
+    completionAuditMarkdown.includes(
+      `- Invalid artifacts: ${nativeManualInvalidCaptureArtifactAudit.invalidArtifactCount}`,
+    ) &&
+    completionAuditMarkdown.includes(`- Cases affected: ${nativeManualInvalidCaptureArtifactAudit.invalidCaseCount}`) &&
+    completionAuditMarkdown.includes(
+      `- Commands affected: ${nativeManualInvalidCaptureArtifactAudit.invalidCommandCount}`,
+    ) &&
+    completionAuditMarkdown.includes(`- Distinct reasons: ${nativeManualInvalidCaptureArtifactAudit.reasonCount}`) &&
+    completionAuditMarkdown.includes(
+      `- Current app source fingerprint: ${nativeManualInvalidCaptureArtifactAudit.currentAppSourceFingerprint}`,
+    ) &&
+    Object.entries(nativeManualInvalidCaptureArtifactAudit.reasonCategoryCounts).every(([category, count]) =>
+      completionAuditMarkdown.includes(`  - ${category}: ${count}`),
+    ) &&
+    nativeManualInvalidCaptureArtifactAudit.caseRows.every((manualCase) =>
+      completionAuditMarkdown.includes(
+        `  - ${manualCase.caseId}: invalid=${manualCase.invalidArtifactCount}; labels=${manualCase.labels.join(", ")}; firstRecapture=\`${manualCase.firstRecaptureCommand}\``,
+      ),
+    ) &&
+    nativeManualInvalidCaptureArtifactAudit.rows.every((row) =>
+      completionAuditMarkdown.includes(
+        `  - ${row.caseId}/${row.label}: ${row.reasonCategory}; artifact=\`${row.artifact}\`; recapture=\`${row.recaptureCommand}\`; reason=${row.reason}`,
+      ),
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Completion evidence: ${nativeManualInvalidCaptureArtifactAudit.completionBoundary.completionEvidence}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Replaces native capture: ${nativeManualInvalidCaptureArtifactAudit.completionBoundary.replacesNativeCapture}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Requires recapture: ${nativeManualInvalidCaptureArtifactAudit.completionBoundary.requiresRecapture}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Requires readiness: ${nativeManualInvalidCaptureArtifactAudit.completionBoundary.requiresReadiness}`,
+    ) &&
+    completionAuditMarkdown.includes(`  - Requires apply: ${nativeManualInvalidCaptureArtifactAudit.completionBoundary.requiresApply}`) &&
+    completionAuditMarkdown.includes(
+      `  - Requires zero-blocker completion audit: ${nativeManualInvalidCaptureArtifactAudit.completionBoundary.requiresZeroBlockerCompletionAudit}`,
+    ),
+  "completion audit markdown summary must expose invalid capture artifact details and completion boundary",
 );
 assert(
   completionAuditMarkdown.includes(`  - Cases: ${nativeManualCaseCoverageSummary.caseCount}`) &&
