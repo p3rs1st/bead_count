@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, statSync, unlinkSync, writ
 import path from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";
 import { requiredOutcomeNotesByCase } from "./native-manual-prompts";
+import { nativeManualResultArtifactCommands, nativeManualResultArtifacts } from "./nativeManualResultArtifacts";
 
 type ManualCase = {
   id: string;
@@ -416,11 +417,11 @@ const canonicalNotesFileForCase = (caseId: string) =>
   path.posix.join("docs", "test-cases", "native-device-evidence", `${caseId}-notes.txt`);
 const notesTemplateFileForCase = (caseId: string) =>
   path.posix.join("docs", "test-cases", "native-device-evidence", `${caseId}-notes.template.txt`);
-const suggestedCandidateFile = "docs/test-cases/manual-native-results.completed-candidate.json";
-const liveManualResultFile = "docs/test-cases/manual-native-results.json";
-const candidateInitCommand = `MANUAL_NATIVE_RESULTS_PATH=${suggestedCandidateFile} npm run test:native-result-candidate-init`;
-const candidateReadinessCommand = `MANUAL_NATIVE_RESULTS_PATH=${suggestedCandidateFile} npm run test:native-result-readiness`;
-const candidateApplyCommand = `MANUAL_NATIVE_RESULTS_PATH=${suggestedCandidateFile} npm run test:native-result-apply`;
+const suggestedCandidateFile = nativeManualResultArtifacts.completedCandidate;
+const liveManualResultFile = nativeManualResultArtifacts.liveResults;
+const candidateInitCommand = nativeManualResultArtifactCommands.completedCandidateInit;
+const candidateReadinessCommand = nativeManualResultArtifactCommands.completedCandidateReadiness;
+const candidateApplyCommand = nativeManualResultArtifactCommands.completedCandidateApply;
 
 const artifactReadyInRepo = (relativePath: string) => {
   const absolutePath = path.join(process.cwd(), relativePath);
