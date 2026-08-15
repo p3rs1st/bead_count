@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-14T22:39:12.144Z",
+  "generatedAt": "2026-08-15T09:04:20.064Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-readme-entrypoint.ts",
-      "sha256": "fb33ee93526e36a760d621a2c67c1e2d76f576271281df889190c11499131847"
+      "sha256": "989c56059d56b4a7a1624e71eb04f81b5fe397b59328744fb5be68fc40201aa4"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -95,6 +95,17 @@
   },
   "completionBoundary": {
     "isCompletionEvidence": false,
-    "reason": "This verifier checks that the root README points to current gates and artifacts. It does not execute native/manual workflows or replace completion-audit evidence."
-  }
+    "documentationEntrypointOnly": true,
+    "verifiesCurrentGateReferences": true,
+    "executesWebWorkflows": false,
+    "executesNativeManualCases": false,
+    "collectsNativeEvidence": false,
+    "createsOrAppliesCompletedCandidate": false,
+    "editsLiveManualResults": false,
+    "replacesCompletionAudit": false,
+    "requiresRealNativeManualEvidence": true,
+    "requiresZeroBlockerCompletionAudit": true,
+    "blockedUntil": "The referenced gates run, real native/manual evidence is captured on a real device or stable simulator, completed candidate readiness/apply succeeds, and completion audit has zero blockers."
+  },
+  "limitation": "This verifier checks that the root README points to current gates and artifacts. It does not execute Web workflows, native/manual workflows, collect evidence, edit live manual results, create or apply candidates, or replace completion-audit evidence."
 }

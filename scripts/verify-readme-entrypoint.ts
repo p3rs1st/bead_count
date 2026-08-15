@@ -27,6 +27,21 @@ type PackageJson = {
   scripts: Record<string, string>;
 };
 
+type CompletionBoundary = {
+  isCompletionEvidence: boolean;
+  documentationEntrypointOnly: boolean;
+  verifiesCurrentGateReferences: boolean;
+  executesWebWorkflows: boolean;
+  executesNativeManualCases: boolean;
+  collectsNativeEvidence: boolean;
+  createsOrAppliesCompletedCandidate: boolean;
+  editsLiveManualResults: boolean;
+  replacesCompletionAudit: boolean;
+  requiresRealNativeManualEvidence: boolean;
+  requiresZeroBlockerCompletionAudit: boolean;
+  blockedUntil: string;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "readme-entrypoint-report.json");
 const README_PATH = "README.md";
@@ -51,6 +66,21 @@ const readme = readText(README_PATH);
 const completionAudit = readJson<CompletionAuditReport>(COMPLETION_AUDIT_PATH);
 const packageJson = readJson<PackageJson>("package.json");
 const postSignalVerificationCommands = completionAudit.verificationCommandsAfterNewSignal;
+const completionBoundary: CompletionBoundary = {
+  isCompletionEvidence: false,
+  documentationEntrypointOnly: true,
+  verifiesCurrentGateReferences: true,
+  executesWebWorkflows: false,
+  executesNativeManualCases: false,
+  collectsNativeEvidence: false,
+  createsOrAppliesCompletedCandidate: false,
+  editsLiveManualResults: false,
+  replacesCompletionAudit: false,
+  requiresRealNativeManualEvidence: true,
+  requiresZeroBlockerCompletionAudit: true,
+  blockedUntil:
+    "The referenced gates run, real native/manual evidence is captured on a real device or stable simulator, completed candidate readiness/apply succeeds, and completion audit has zero blockers.",
+};
 
 const nativeTargetWaitCommand =
   "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait";
@@ -210,6 +240,29 @@ assert.deepEqual(missingReferences, [], "README must only reference existing can
 for (const reference of requiredReferences) {
   assert(readme.includes(reference), `README is missing artifact reference: ${reference}`);
 }
+assert.equal(completionBoundary.isCompletionEvidence, false, "README entrypoint report must not be completion evidence");
+assert.equal(completionBoundary.documentationEntrypointOnly, true, "README entrypoint report must identify documentation-only scope");
+assert.equal(completionBoundary.verifiesCurrentGateReferences, true, "README entrypoint report must verify current gate references");
+assert.equal(completionBoundary.executesWebWorkflows, false, "README entrypoint report must not claim Web workflow execution");
+assert.equal(completionBoundary.executesNativeManualCases, false, "README entrypoint report must not claim native/manual execution");
+assert.equal(completionBoundary.collectsNativeEvidence, false, "README entrypoint report must not claim native evidence collection");
+assert.equal(
+  completionBoundary.createsOrAppliesCompletedCandidate,
+  false,
+  "README entrypoint report must not claim candidate creation or apply",
+);
+assert.equal(completionBoundary.editsLiveManualResults, false, "README entrypoint report must not edit live manual results");
+assert.equal(completionBoundary.replacesCompletionAudit, false, "README entrypoint report must not replace completion audit");
+assert.equal(
+  completionBoundary.requiresRealNativeManualEvidence,
+  true,
+  "README entrypoint report must require real native/manual evidence",
+);
+assert.equal(
+  completionBoundary.requiresZeroBlockerCompletionAudit,
+  true,
+  "README entrypoint report must require final zero-blocker completion audit",
+);
 
 let report = {
   generatedAt: new Date().toISOString(),
@@ -233,11 +286,9 @@ let report = {
     caseReferenceCount: completionAudit.nativeManualBlockerActionMatrix.caseReferenceCount,
     finalizationCommandCount: completionAudit.nativeManualBlockerActionMatrix.finalizationCommandCount,
   },
-  completionBoundary: {
-    isCompletionEvidence: false,
-    reason:
-      "This verifier checks that the root README points to current gates and artifacts. It does not execute native/manual workflows or replace completion-audit evidence.",
-  },
+  completionBoundary,
+  limitation:
+    "This verifier checks that the root README points to current gates and artifacts. It does not execute Web workflows, native/manual workflows, collect evidence, edit live manual results, create or apply candidates, or replace completion-audit evidence.",
 };
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });

@@ -560,6 +560,21 @@ type LocalAuditCompletionBoundary = {
   blockedUntil: string;
 };
 
+type ReadmeEntrypointCompletionBoundary = {
+  isCompletionEvidence: boolean;
+  documentationEntrypointOnly: boolean;
+  verifiesCurrentGateReferences: boolean;
+  executesWebWorkflows: boolean;
+  executesNativeManualCases: boolean;
+  collectsNativeEvidence: boolean;
+  createsOrAppliesCompletedCandidate: boolean;
+  editsLiveManualResults: boolean;
+  replacesCompletionAudit: boolean;
+  requiresRealNativeManualEvidence: boolean;
+  requiresZeroBlockerCompletionAudit: boolean;
+  blockedUntil: string;
+};
+
 type NativeManualAuditRefreshCompletionBoundary = {
   isCompletionEvidence: boolean;
   refreshOrchestrationOnly: boolean;
@@ -5522,10 +5537,8 @@ const readmeEntrypointReport = JSON.parse(readText("docs/test-cases/readme-entry
   postSignalVerificationCommands: string[];
   checkedReferences: string[];
   checkedBoundaryPhrases: string[];
-  completionBoundary: {
-    isCompletionEvidence: boolean;
-    reason: string;
-  };
+  completionBoundary: ReadmeEntrypointCompletionBoundary;
+  limitation: string;
 };
 const qaToolingReport = JSON.parse(readText("docs/test-cases/qa-tooling-report.json")) as QaToolingReport;
 const coreReport = JSON.parse(readText("docs/test-cases/core-report.json")) as {
@@ -9903,6 +9916,25 @@ assert.equal(
   readmeEntrypointReport.completionBoundary.isCompletionEvidence,
   false,
   "README entrypoint report must not be completion evidence",
+);
+assert.deepEqual(
+  readmeEntrypointReport.completionBoundary,
+  {
+    isCompletionEvidence: false,
+    documentationEntrypointOnly: true,
+    verifiesCurrentGateReferences: true,
+    executesWebWorkflows: false,
+    executesNativeManualCases: false,
+    collectsNativeEvidence: false,
+    createsOrAppliesCompletedCandidate: false,
+    editsLiveManualResults: false,
+    replacesCompletionAudit: false,
+    requiresRealNativeManualEvidence: true,
+    requiresZeroBlockerCompletionAudit: true,
+    blockedUntil:
+      "The referenced gates run, real native/manual evidence is captured on a real device or stable simulator, completed candidate readiness/apply succeeds, and completion audit has zero blockers.",
+  },
+  "README entrypoint report must expose a structured non-completion boundary",
 );
 assert(
   readText("scripts/verify-local-audit.ts").includes("[local-audit] start") &&
@@ -32209,7 +32241,7 @@ const finalCompletionDecisionAudit = {
     {
       signal: "readme-entrypoint-passed",
       value: readmeEntrypointReport.passed,
-      reason: readmeEntrypointReport.completionBoundary.reason,
+      reason: readmeEntrypointReport.limitation,
       completionEvidence: false,
     },
     {
