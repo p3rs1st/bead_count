@@ -33894,6 +33894,21 @@ const finalCompletionDecisionAudit = {
     finalizationCommandCount: nativeManualFinalizationSequenceAudit.commandSequenceSummary.commandCount,
     finalizationFirstCommand: nativeManualFinalizationSequenceAudit.commandSequenceSummary.firstCommand,
     finalizationLastCommand: nativeManualFinalizationSequenceAudit.commandSequenceSummary.lastCommand,
+    finalizationFirstBlockedStepId: nativeManualFinalizationSequenceAudit.firstBlockedStep.id,
+    finalizationFirstBlockedExitCriterion:
+      nativeManualFinalizationSequenceAudit.firstBlockedStep.exitCriterionId,
+    finalizationFirstBlockedSignal:
+      nativeManualFinalizationSequenceAudit.firstBlockedStep.currentBlockingSignal,
+    finalizationFirstBlockedEvidenceArtifacts:
+      nativeManualFinalizationSequenceAudit.firstBlockedStep.evidenceArtifacts.length,
+    finalizationFirstBlockedRequiresConnectedTarget:
+      nativeManualFinalizationSequenceAudit.firstBlockedStep.requiresConnectedNativeTarget,
+    finalizationFirstBlockedRequiresCandidate:
+      nativeManualFinalizationSequenceAudit.firstBlockedStep.requiresCompletedCandidate,
+    finalizationFirstBlockedRequiresAppliedResults:
+      nativeManualFinalizationSequenceAudit.firstBlockedStep.requiresAppliedResults,
+    finalizationFirstBlockedCompletionEvidence:
+      nativeManualFinalizationSequenceAudit.firstBlockedStep.completionEvidence,
     finalizationCandidateInitCompletionEvidence:
       !nativeManualFinalizationSequenceAudit.finalizationHandoff.guardrails.initializationDoesNotCreateCompletionEvidence,
     finalizationFinalizeSessionCommand:
@@ -34757,6 +34772,46 @@ assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.finalizationLastCommand,
   nativeManualFinalizationSequenceAudit.commandSequenceSummary.lastCommand,
   "final completion decision audit must inspect native/manual finalization last command",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedStepId,
+  nativeManualFinalizationSequenceAudit.firstBlockedStep.id,
+  "final completion decision audit must inspect the first blocked finalization step id",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedExitCriterion,
+  nativeManualFinalizationSequenceAudit.firstBlockedStep.exitCriterionId,
+  "final completion decision audit must inspect the first blocked finalization exit criterion",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedSignal,
+  nativeManualFinalizationSequenceAudit.firstBlockedStep.currentBlockingSignal,
+  "final completion decision audit must inspect the first blocked finalization signal",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedEvidenceArtifacts,
+  nativeManualFinalizationSequenceAudit.firstBlockedStep.evidenceArtifacts.length,
+  "final completion decision audit must inspect first blocked finalization evidence artifact count",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedRequiresConnectedTarget,
+  nativeManualFinalizationSequenceAudit.firstBlockedStep.requiresConnectedNativeTarget,
+  "final completion decision audit must inspect whether the first blocked finalization step requires a connected target",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedRequiresCandidate,
+  nativeManualFinalizationSequenceAudit.firstBlockedStep.requiresCompletedCandidate,
+  "final completion decision audit must inspect whether the first blocked finalization step requires a candidate",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedRequiresAppliedResults,
+  nativeManualFinalizationSequenceAudit.firstBlockedStep.requiresAppliedResults,
+  "final completion decision audit must inspect whether the first blocked finalization step requires applied results",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedCompletionEvidence,
+  false,
+  "final completion decision audit must prove the first blocked finalization step is not completion evidence",
 );
 assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.finalizationCandidateInitCompletionEvidence,
@@ -36461,6 +36516,8 @@ const completionAuditMarkdown = [
   `  - Native/manual blocker case/evidence refs: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseReferences}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredEvidenceReferences}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredStepReferences}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingExpectedResultReferences}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredOutcomeNoteReferences}`,
   `  - Native/manual blocker capture refs missing/invalid: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingCaptureArtifactReferences}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureArtifactReferences}`,
   `  - Finalization steps/blocked/satisfied/target/candidate/applied/completion-evidence: ${finalCompletionDecisionAudit.inspectedEvidence.finalizationSteps}/${finalCompletionDecisionAudit.inspectedEvidence.blockedFinalizationSteps}/${finalCompletionDecisionAudit.inspectedEvidence.satisfiedFinalizationSteps}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationStepsRequiringConnectedNativeTarget}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationStepsRequiringCandidate}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationStepsRequiringAppliedResults}/${finalCompletionDecisionAudit.inspectedEvidence.completionEvidenceFinalizationSteps}`,
+  `  - Finalization first blocked step/criterion/signal: ${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedStepId}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedExitCriterion}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedSignal}`,
+  `  - Finalization first blocked evidence/target/candidate/applied/completion-evidence: ${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedEvidenceArtifacts}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedRequiresConnectedTarget}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedRequiresCandidate}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedRequiresAppliedResults}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedCompletionEvidence}`,
   `  - Finalization commands/init-completion-evidence/zero-blocker-required: ${finalCompletionDecisionAudit.inspectedEvidence.finalizationCommandCount}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationCandidateInitCompletionEvidence}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationRequiresZeroBlockerAudit}`,
   `  - Finalization candidate guardrails exist/separate/not-placeholder: ${finalCompletionDecisionAudit.inspectedEvidence.finalizationCandidateMustExist}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationCandidateMustBeSeparateFromLiveResults}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationCandidateMustNotBePlaceholder}`,
   `  - Finalization ordering guardrails readiness-before-apply/apply-before-audit: ${finalCompletionDecisionAudit.inspectedEvidence.finalizationReadinessRequiredBeforeApply}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationApplyRequiredBeforeCompletionAudit}`,
@@ -37625,6 +37682,12 @@ assert(
     ) &&
     completionAuditMarkdown.includes(
       `  - Finalization steps/blocked/satisfied/target/candidate/applied/completion-evidence: ${finalCompletionDecisionAudit.inspectedEvidence.finalizationSteps}/${finalCompletionDecisionAudit.inspectedEvidence.blockedFinalizationSteps}/${finalCompletionDecisionAudit.inspectedEvidence.satisfiedFinalizationSteps}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationStepsRequiringConnectedNativeTarget}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationStepsRequiringCandidate}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationStepsRequiringAppliedResults}/${finalCompletionDecisionAudit.inspectedEvidence.completionEvidenceFinalizationSteps}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Finalization first blocked step/criterion/signal: ${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedStepId}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedExitCriterion}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedSignal}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Finalization first blocked evidence/target/candidate/applied/completion-evidence: ${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedEvidenceArtifacts}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedRequiresConnectedTarget}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedRequiresCandidate}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedRequiresAppliedResults}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstBlockedCompletionEvidence}`,
     ) &&
     completionAuditMarkdown.includes(
       `  - Finalization commands/init-completion-evidence/zero-blocker-required: ${finalCompletionDecisionAudit.inspectedEvidence.finalizationCommandCount}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationCandidateInitCompletionEvidence}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationRequiresZeroBlockerAudit}`,
