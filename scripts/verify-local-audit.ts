@@ -89,6 +89,7 @@ const sourceSnapshotPaths = [
   "scripts/verify-interactive-accessibility.ts",
   "scripts/verify-test-evidence-integrity.ts",
   "scripts/nativeManualProtectedArtifacts.ts",
+  "scripts/nativeManualResultArtifacts.ts",
   "scripts/verify-disabled-state-consistency.ts",
   "scripts/verify-text-input-disabled-consistency.ts",
   "scripts/verify-visual-review.ts",

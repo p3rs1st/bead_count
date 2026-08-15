@@ -5,6 +5,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSy
 import path from "node:path";
 import { nativeManualCleanStateBoundary } from "./nativeManualCompletionBoundary";
 import { forbiddenNativeManualEvidenceFiles } from "./nativeManualProtectedArtifacts";
+import { nativeManualResultArtifactCommands, nativeManualResultArtifacts } from "./nativeManualResultArtifacts";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type SourceSnapshot = {
@@ -61,14 +62,36 @@ type NegativeReport = {
   limitation: string;
 };
 
+type ExecutionQueueReport = {
+  finalizationCommands: string[];
+  candidateSkeleton: {
+    file: string;
+    suggestedCandidateFile: string;
+    liveResultFile: string;
+  };
+  caseQueue: Array<{
+    id: string;
+    resultEntry: {
+      liveResultFile: string;
+      draftSourceFile: string;
+      candidateSkeletonFile: string;
+      suggestedCandidateFile: string;
+      initializationCommand: string;
+      readinessCommand: string;
+      applyCommand: string;
+    };
+  }>;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-clean-state-report.json");
-const LIVE_RESULTS_RELATIVE_PATH = "docs/test-cases/manual-native-results.json";
+const LIVE_RESULTS_RELATIVE_PATH = nativeManualResultArtifacts.liveResults;
 const LIVE_RESULTS_PATH = path.join(process.cwd(), LIVE_RESULTS_RELATIVE_PATH);
-const DEFAULT_CANDIDATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.completed-candidate.json");
+const DEFAULT_CANDIDATE_PATH = path.join(process.cwd(), nativeManualResultArtifacts.completedCandidate);
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-clean-state.ts",
   "scripts/nativeManualProtectedArtifacts.ts",
+  "scripts/nativeManualResultArtifacts.ts",
   "scripts/stableGeneratedReport.ts",
   "scripts/verify-native-manual-result-candidate-init.ts",
   "scripts/verify-native-manual-result-readiness.ts",
@@ -77,6 +100,7 @@ const sourceSnapshotPaths = [
   "scripts/verify-native-manual-result-apply-negative.ts",
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
+  "docs/test-cases/native-manual-execution-queue-report.json",
   "docs/test-cases/native-manual-result-candidate-init-report.json",
   "docs/test-cases/native-manual-result-readiness-report.json",
   "docs/test-cases/native-manual-result-readiness-negative-report.json",
@@ -99,6 +123,7 @@ const assertions = [
   "readiness remains a no-op and not ready for apply without a tester candidate",
   "apply remains a no-op and does not update manual-native-results.json without a tester candidate",
   "candidate init, readiness negative, and apply negative guardrail reports passed before this clean-state report",
+  "execution queue, candidate-init, readiness, and apply reports agree on native/manual result artifact paths and finalization commands",
 ] as const;
 
 const sha256RepoFile = (relativePath: string) =>
@@ -138,10 +163,68 @@ const walkDirEntries = (directory: string): Array<{ absolutePath: string; name: 
   });
 
 const candidateInitReport = readJson<CandidateInitReport>("docs/test-cases/native-manual-result-candidate-init-report.json");
+const executionQueueReport = readJson<ExecutionQueueReport>("docs/test-cases/native-manual-execution-queue-report.json");
 const readinessReport = readJson<ReadinessReport>("docs/test-cases/native-manual-result-readiness-report.json");
 const readinessNegativeReport = readJson<NegativeReport>("docs/test-cases/native-manual-result-readiness-negative-report.json");
 const applyReport = readJson<ApplyReport>("docs/test-cases/native-manual-result-apply-report.json");
 const applyNegativeReport = readJson<NegativeReport>("docs/test-cases/native-manual-result-apply-negative-report.json");
+const expectedResultEntry = {
+  liveResultFile: nativeManualResultArtifacts.liveResults,
+  draftSourceFile: nativeManualResultArtifacts.deviceDraft,
+  candidateSkeletonFile: nativeManualResultArtifacts.completedCandidateSkeleton,
+  suggestedCandidateFile: nativeManualResultArtifacts.completedCandidate,
+  initializationCommand: nativeManualResultArtifactCommands.completedCandidateInit,
+  readinessCommand: nativeManualResultArtifactCommands.completedCandidateReadiness,
+  applyCommand: nativeManualResultArtifactCommands.completedCandidateApply,
+};
+const queuePathConsistencyRows = executionQueueReport.caseQueue.map((queueCase) => ({
+  id: queueCase.id,
+  pathsMatch: (
+    queueCase.resultEntry.liveResultFile === expectedResultEntry.liveResultFile &&
+    queueCase.resultEntry.draftSourceFile === expectedResultEntry.draftSourceFile &&
+    queueCase.resultEntry.candidateSkeletonFile === expectedResultEntry.candidateSkeletonFile &&
+    queueCase.resultEntry.suggestedCandidateFile === expectedResultEntry.suggestedCandidateFile
+  ),
+  commandsMatch: (
+    queueCase.resultEntry.initializationCommand === expectedResultEntry.initializationCommand &&
+    queueCase.resultEntry.readinessCommand === expectedResultEntry.readinessCommand &&
+    queueCase.resultEntry.applyCommand === expectedResultEntry.applyCommand
+  ),
+}));
+const resultPathConsistency = {
+  expectedArtifacts: nativeManualResultArtifacts,
+  expectedCommands: nativeManualResultArtifactCommands,
+  executionQueue: {
+    candidateSkeletonFile: executionQueueReport.candidateSkeleton.file,
+    suggestedCandidateFile: executionQueueReport.candidateSkeleton.suggestedCandidateFile,
+    liveResultFile: executionQueueReport.candidateSkeleton.liveResultFile,
+    finalizationCommands: executionQueueReport.finalizationCommands,
+    caseCount: executionQueueReport.caseQueue.length,
+    matchingCaseCount: queuePathConsistencyRows.filter((row) => row.pathsMatch && row.commandsMatch).length,
+    mismatches: queuePathConsistencyRows.filter((row) => !row.pathsMatch || !row.commandsMatch),
+  },
+  reports: {
+    candidateInitSuggestedCandidate: candidateInitReport.suggestedCandidate,
+    readinessTarget: readinessReport.target,
+    applyTarget: applyReport.target,
+  },
+  pathsMatch: true,
+  commandsMatch: true,
+};
+resultPathConsistency.pathsMatch = (
+  resultPathConsistency.executionQueue.candidateSkeletonFile === nativeManualResultArtifacts.completedCandidateSkeleton &&
+  resultPathConsistency.executionQueue.suggestedCandidateFile === nativeManualResultArtifacts.completedCandidate &&
+  resultPathConsistency.executionQueue.liveResultFile === nativeManualResultArtifacts.liveResults &&
+  resultPathConsistency.reports.candidateInitSuggestedCandidate === nativeManualResultArtifacts.completedCandidate &&
+  resultPathConsistency.reports.readinessTarget === nativeManualResultArtifacts.liveResults &&
+  resultPathConsistency.reports.applyTarget === nativeManualResultArtifacts.liveResults &&
+  resultPathConsistency.executionQueue.mismatches.length === 0
+);
+resultPathConsistency.commandsMatch = (
+  resultPathConsistency.executionQueue.finalizationCommands.includes(nativeManualResultArtifactCommands.placeholderReadiness) &&
+  resultPathConsistency.executionQueue.finalizationCommands.includes(nativeManualResultArtifactCommands.placeholderApply) &&
+  resultPathConsistency.executionQueue.mismatches.length === 0
+);
 
 const liveResultsBuffer = readFileSync(LIVE_RESULTS_PATH);
 const liveResultsGitHeadBuffer = readGitHeadFile(LIVE_RESULTS_RELATIVE_PATH);
@@ -191,9 +274,41 @@ assert.equal(candidateInitReport.passed, true, "candidate init report must pass 
 assert.equal(candidateInitReport.defaultCandidateExists, false, "candidate init report must record absent default candidate");
 assert.equal(
   candidateInitReport.suggestedCandidate,
-  "docs/test-cases/manual-native-results.completed-candidate.json",
+  nativeManualResultArtifacts.completedCandidate,
   "candidate init report suggested candidate changed unexpectedly",
 );
+assert.equal(
+  executionQueueReport.candidateSkeleton.file,
+  nativeManualResultArtifacts.completedCandidateSkeleton,
+  "execution queue candidate skeleton path must match the shared native/manual result artifact path",
+);
+assert.equal(
+  executionQueueReport.candidateSkeleton.suggestedCandidateFile,
+  nativeManualResultArtifacts.completedCandidate,
+  "execution queue suggested candidate path must match the shared native/manual result artifact path",
+);
+assert.equal(
+  executionQueueReport.candidateSkeleton.liveResultFile,
+  nativeManualResultArtifacts.liveResults,
+  "execution queue live result path must match the shared native/manual result artifact path",
+);
+assert.deepEqual(
+  resultPathConsistency.executionQueue.mismatches,
+  [],
+  "execution queue per-case result entries must use the shared native/manual result artifact paths and commands",
+);
+assert.equal(
+  readinessReport.target,
+  nativeManualResultArtifacts.liveResults,
+  "readiness report target must match the shared native/manual live result path",
+);
+assert.equal(
+  applyReport.target,
+  nativeManualResultArtifacts.liveResults,
+  "apply report target must match the shared native/manual live result path",
+);
+assert.equal(resultPathConsistency.pathsMatch, true, "native/manual result artifact paths must stay consistent across reports");
+assert.equal(resultPathConsistency.commandsMatch, true, "native/manual result finalization commands must stay consistent across reports");
 assert.equal(readinessNegativeReport.passed, true, "readiness negative guardrail report must pass before clean-state verification");
 assert.equal(applyNegativeReport.passed, true, "apply negative guardrail report must pass before clean-state verification");
 assert.equal(readinessReport.passed, true, "readiness report must pass in no-op mode");
@@ -235,6 +350,7 @@ let report = {
   knownTempEntries,
   forbiddenEvidenceEntries,
   residualTempEntries,
+  resultPathConsistency,
   guardrailReports: {
     candidateInit: {
       passed: candidateInitReport.passed,

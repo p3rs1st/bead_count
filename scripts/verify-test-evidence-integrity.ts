@@ -178,6 +178,7 @@ const NATIVE_TARGET_SIGNAL_MARKDOWN_PATH = "docs/test-cases/native-target-signal
 const sourceSnapshotPaths = [
   "scripts/verify-test-evidence-integrity.ts",
   "scripts/nativeManualProtectedArtifacts.ts",
+  "scripts/nativeManualResultArtifacts.ts",
   STABLE_GENERATED_REPORT_SOURCE_PATH,
   "scripts/verify-readme-entrypoint.ts",
   "scripts/verify-native-manual-blocker-action-matrix.ts",

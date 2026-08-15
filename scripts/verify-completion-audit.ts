@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { accessSync, constants, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { forbiddenNativeManualEvidenceFiles } from "./nativeManualProtectedArtifacts";
+import { nativeManualResultArtifactCommands, nativeManualResultArtifacts } from "./nativeManualResultArtifacts";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type ChecklistItem = {
@@ -2574,6 +2575,7 @@ const expectedLocalAuditSourceSnapshotFiles = [
   "scripts/verify-interactive-accessibility.ts",
   "scripts/verify-test-evidence-integrity.ts",
   "scripts/nativeManualProtectedArtifacts.ts",
+  "scripts/nativeManualResultArtifacts.ts",
   "scripts/verify-disabled-state-consistency.ts",
   "scripts/verify-text-input-disabled-consistency.ts",
   "scripts/verify-visual-review.ts",
@@ -2745,6 +2747,7 @@ const expectedInteractiveAccessibilitySourceSnapshotFiles = [
 const expectedTestEvidenceIntegritySourceSnapshotFiles = [
   "scripts/verify-test-evidence-integrity.ts",
   "scripts/nativeManualProtectedArtifacts.ts",
+  "scripts/nativeManualResultArtifacts.ts",
   "scripts/stableGeneratedReport.ts",
   "scripts/verify-readme-entrypoint.ts",
   "scripts/verify-native-manual-blocker-action-matrix.ts",
@@ -3151,6 +3154,7 @@ const expectedNativeManualApplyNegativeSourceSnapshotFiles = [
 const expectedNativeManualCleanStateSourceSnapshotFiles = [
   "scripts/verify-native-manual-clean-state.ts",
   "scripts/nativeManualProtectedArtifacts.ts",
+  "scripts/nativeManualResultArtifacts.ts",
   "scripts/stableGeneratedReport.ts",
   "scripts/verify-native-manual-result-candidate-init.ts",
   "scripts/verify-native-manual-result-readiness.ts",
@@ -3159,6 +3163,7 @@ const expectedNativeManualCleanStateSourceSnapshotFiles = [
   "scripts/verify-native-manual-result-apply-negative.ts",
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
+  "docs/test-cases/native-manual-execution-queue-report.json",
   "docs/test-cases/native-manual-result-candidate-init-report.json",
   "docs/test-cases/native-manual-result-readiness-report.json",
   "docs/test-cases/native-manual-result-readiness-negative-report.json",
@@ -3175,6 +3180,7 @@ const expectedNativeManualCleanStateAssertions = [
   "readiness remains a no-op and not ready for apply without a tester candidate",
   "apply remains a no-op and does not update manual-native-results.json without a tester candidate",
   "candidate init, readiness negative, and apply negative guardrail reports passed before this clean-state report",
+  "execution queue, candidate-init, readiness, and apply reports agree on native/manual result artifact paths and finalization commands",
 ] as const;
 const expectedNativeManualNextActionsSourceSnapshotFiles = [
   "scripts/verify-native-manual-next-actions.ts",
@@ -9101,6 +9107,26 @@ const nativeManualCleanStateReport = JSON.parse(readText("docs/test-cases/native
   knownTempEntries: Array<{ path: string; exists: boolean }>;
   forbiddenEvidenceEntries: Array<{ path: string; exists: boolean }>;
   residualTempEntries: Array<{ path: string; type: string; bytes: number | null }>;
+  resultPathConsistency: {
+    expectedArtifacts: typeof nativeManualResultArtifacts;
+    expectedCommands: typeof nativeManualResultArtifactCommands;
+    executionQueue: {
+      candidateSkeletonFile: string;
+      suggestedCandidateFile: string;
+      liveResultFile: string;
+      finalizationCommands: string[];
+      caseCount: number;
+      matchingCaseCount: number;
+      mismatches: Array<{ id: string; pathsMatch: boolean; commandsMatch: boolean }>;
+    };
+    reports: {
+      candidateInitSuggestedCandidate: string;
+      readinessTarget: string;
+      applyTarget: string;
+    };
+    pathsMatch: boolean;
+    commandsMatch: boolean;
+  };
   guardrailReports: {
     candidateInit: {
       passed: boolean;
@@ -22430,6 +22456,30 @@ assert.deepEqual(
   nativeManualCleanStateReport.residualTempEntries,
   [],
   "native manual clean-state report must reject residual temp entries under docs/test-cases",
+);
+assert.deepEqual(
+  nativeManualCleanStateReport.resultPathConsistency,
+  {
+    expectedArtifacts: nativeManualResultArtifacts,
+    expectedCommands: nativeManualResultArtifactCommands,
+    executionQueue: {
+      candidateSkeletonFile: nativeManualExecutionQueueReport.candidateSkeleton.file,
+      suggestedCandidateFile: nativeManualExecutionQueueReport.candidateSkeleton.suggestedCandidateFile,
+      liveResultFile: nativeManualExecutionQueueReport.candidateSkeleton.liveResultFile,
+      finalizationCommands: nativeManualExecutionQueueReport.finalizationCommands,
+      caseCount: nativeManualExecutionQueueReport.caseQueue.length,
+      matchingCaseCount: nativeManualExecutionQueueReport.caseQueue.length,
+      mismatches: [],
+    },
+    reports: {
+      candidateInitSuggestedCandidate: nativeManualResultCandidateInitReport.suggestedCandidate,
+      readinessTarget: nativeManualResultReadinessReport.target,
+      applyTarget: nativeManualResultApplyReport.target,
+    },
+    pathsMatch: true,
+    commandsMatch: true,
+  },
+  "native manual clean-state report must prove result artifact paths and finalization commands are consistent across queue, candidate-init, readiness, and apply reports",
 );
 assert.deepEqual(
   nativeManualCleanStateReport.guardrailReports.candidateInit,
