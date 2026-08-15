@@ -34575,6 +34575,30 @@ const currentActionBoundarySummary = {
     nativeManualTargetSignalIntakeAudit.currentDiagnosticActions.filter((action) => action.completionEvidence).length,
   deferredCommandCount: closedNativeTargetGateBoundaryAudit.deferredUntilTargetSignalCommands.length,
   deferredCommands: closedNativeTargetGateBoundaryAudit.deferredUntilTargetSignalCommands,
+  deferredActionEvidence: [
+    ...afterTargetSignalActions.map((action) => ({
+      id: action.id,
+      action: action.action,
+      command: action.command,
+      evidence: action.evidence,
+      executableNow: action.executableNow,
+      blockedUntil: "new_native_target_signal",
+      requiresTargetSignal: true,
+      completionEvidence: false,
+    })),
+    {
+      id: guardedNativeSessionCommand.id,
+      action: guardedNativeSessionCommand.action,
+      command: guardedNativeSessionCommand.command,
+      evidence: guardedNativeSessionCommand.evidence,
+      executableNow: guardedNativeSessionCommand.executableNow,
+      blockedUntil: "post_signal_refresh_and_completed_native_manual_capture",
+      requiresTargetSignal: true,
+      requiresConnectedNativeTarget: guardedNativeSessionCommand.requiresConnectedNativeTarget,
+      requiresCompletedCandidatePath: guardedNativeSessionCommand.requiresCompletedCandidatePath,
+      completionEvidence: guardedNativeSessionCommand.completionEvidence,
+    },
+  ],
   prohibitedActionCount: closedNativeTargetGateBoundaryAudit.prohibitedPreSignalActions.length,
   prohibitedActions: closedNativeTargetGateBoundaryAudit.prohibitedPreSignalActions,
   postSignalActionsExecutableNow: closedNativeTargetGateBoundaryAudit.postSignalActionsExecutableNow,
@@ -34657,6 +34681,28 @@ assert.equal(
   currentActionBoundarySummary.deferredCommands.length,
   "current action boundary summary deferred count must align with command list",
 );
+assert.equal(
+  currentActionBoundarySummary.deferredActionEvidence.length,
+  currentActionBoundarySummary.deferredCommandCount,
+  "current action boundary summary deferred evidence list must align with deferred command count",
+);
+assert.deepEqual(
+  currentActionBoundarySummary.deferredActionEvidence.map((action) => action.command),
+  currentActionBoundarySummary.deferredCommands,
+  "current action boundary summary deferred evidence must preserve command ordering",
+);
+assert(
+  currentActionBoundarySummary.deferredActionEvidence.every(
+    (action) => action.executableNow === false && action.requiresTargetSignal === true && action.completionEvidence === false,
+  ),
+  "current action boundary summary deferred evidence must stay target-signal-blocked and non-completion",
+);
+for (const action of currentActionBoundarySummary.deferredActionEvidence) {
+  assertKnownUnblockCommand(action.command, `${action.id} current action boundary deferred evidence command`);
+  for (const artifact of Array.isArray(action.evidence) ? action.evidence : [action.evidence]) {
+    assertArtifactReadyOrGeneratedByCompletionAudit(artifact, `${action.id} current action boundary deferred evidence artifact`);
+  }
+}
 assert.equal(
   currentActionBoundarySummary.prohibitedActionCount,
   currentActionBoundarySummary.prohibitedActions.length,
@@ -35859,6 +35905,23 @@ assert(
       action.executableNow === true && action.requiresPostSignalRefresh === true && action.completionEvidence === false,
   ),
   "final completion decision audit current action boundary allowed-now evidence must stay non-completion and refresh-bound",
+);
+assert.deepEqual(
+  finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.deferredActionEvidence,
+  currentActionBoundarySummary.deferredActionEvidence,
+  "final completion decision audit current action boundary must expose deferred action evidence",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.deferredActionEvidence.length,
+  finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.deferredCommandCount,
+  "final completion decision audit current action boundary deferred evidence count must align with deferred commands",
+);
+assert(
+  finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.deferredActionEvidence.every(
+    (action: { executableNow: boolean; requiresTargetSignal: boolean; completionEvidence: boolean }) =>
+      action.executableNow === false && action.requiresTargetSignal === true && action.completionEvidence === false,
+  ),
+  "final completion decision audit current action boundary deferred evidence must stay target-signal-blocked and non-completion",
 );
 assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.gateClosed,
@@ -38523,6 +38586,19 @@ const completionAuditMarkdown = [
   ),
   "    - Deferred until target signal:",
   formatMarkdownCommandSequence(finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.deferredCommands),
+  "    - Deferred action evidence:",
+  ...finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.deferredActionEvidence.map(
+    (action: {
+      id: string;
+      command: string;
+      evidence: string | string[];
+      executableNow: boolean;
+      blockedUntil: string;
+      requiresTargetSignal: boolean;
+      completionEvidence: boolean;
+    }) =>
+      `      - ${action.id}: command=\`${action.command}\`; evidence=${(Array.isArray(action.evidence) ? action.evidence : [action.evidence]).map((artifact) => `\`${artifact}\``).join(", ")}; executable=${action.executableNow}; blockedUntil=${action.blockedUntil}; requiresTarget=${action.requiresTargetSignal}; completionEvidence=${action.completionEvidence}`,
+  ),
   `  - Current wait/diagnostic/guarded-session executable now: ${finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionExecutableNow}/${finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionsAllowedNow}/${finalCompletionDecisionAudit.inspectedEvidence.guardedNativeSessionExecutableNow}`,
   "  - Current wait action:",
   `    - ${finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionDetail.id}: executableNow=${finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionDetail.executableNow}`,
@@ -40143,6 +40219,21 @@ assert(
     ) &&
     finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.deferredCommands.every((command: string) =>
       completionAuditMarkdown.includes(`  - \`${command}\``),
+    ) &&
+    completionAuditMarkdown.includes("    - Deferred action evidence:") &&
+    finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.deferredActionEvidence.every(
+      (action: {
+        id: string;
+        command: string;
+        evidence: string | string[];
+        executableNow: boolean;
+        blockedUntil: string;
+        requiresTargetSignal: boolean;
+        completionEvidence: boolean;
+      }) =>
+        completionAuditMarkdown.includes(
+          `      - ${action.id}: command=\`${action.command}\`; evidence=${(Array.isArray(action.evidence) ? action.evidence : [action.evidence]).map((artifact) => `\`${artifact}\``).join(", ")}; executable=${action.executableNow}; blockedUntil=${action.blockedUntil}; requiresTarget=${action.requiresTargetSignal}; completionEvidence=${action.completionEvidence}`,
+        ),
     ) &&
     completionAuditMarkdown.includes(
       `  - Current wait/diagnostic/guarded-session executable now: ${finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionExecutableNow}/${finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionsAllowedNow}/${finalCompletionDecisionAudit.inspectedEvidence.guardedNativeSessionExecutableNow}`,
