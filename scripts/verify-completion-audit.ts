@@ -33316,6 +33316,26 @@ const finalDecisionBlockedPromptItemList = promptExitCriteriaCoverageRows
     captureArtifactBlockerCount: row.captureArtifactBlockerCount,
     blockedExitCriteriaIds: row.blockedExitCriteriaIds,
   }));
+const finalDecisionNativeManualCaseList = nativeManualNextActionReadinessAudit.cases.map((manualCase) => ({
+  id: manualCase.id,
+  category: manualCase.category,
+  blockedUntil: manualCase.blockedUntil,
+  readyForResultEntry: manualCase.readyForResultEntry,
+  candidateCheckStatus: manualCase.candidateCheckStatus,
+  firstBlockedCaptureCommand: manualCase.firstBlockedCaptureCommand,
+  captureCommandCount: manualCase.captureCommandCount,
+  readyCaptureCommandCount: manualCase.readyCaptureCommandCount,
+  missingCaptureArtifactCount: manualCase.missingCaptureArtifactCount,
+  invalidCaptureArtifactCount: manualCase.invalidCaptureArtifactCount,
+  missingRequiredEvidenceCount: manualCase.missingRequiredEvidenceCount,
+  missingRequiredStepCount: manualCase.missingRequiredStepCount,
+  missingExpectedResultCount: manualCase.missingExpectedResultCount,
+  missingRequiredOutcomeNoteCount: manualCase.missingRequiredOutcomeNoteCount,
+  canonicalNotesFile: manualCase.canonicalNotesFile,
+}));
+const finalDecisionBlockedNativeManualCaseList = finalDecisionNativeManualCaseList.filter(
+  (manualCase) => manualCase.readyForResultEntry !== "ready",
+);
 const currentWaitAction = nativeManualTargetSignalIntakeAudit.unblockSequence[0];
 const afterTargetSignalActions: NativeTargetUnblockStep[] = [
   {
@@ -33843,6 +33863,8 @@ const finalCompletionDecisionAudit = {
     nativeManualRequiredCases: nativeManualExecutionQueueReport.plan.requiredCaseCount,
     nativeManualReadyCases: nativeManualNextActionReadinessAudit.readyCaseCount,
     nativeManualBlockedCases: nativeManualNextActionReadinessAudit.blockedCaseCount,
+    nativeManualCaseList: finalDecisionNativeManualCaseList,
+    nativeManualBlockedCaseList: finalDecisionBlockedNativeManualCaseList,
     nativeManualNextActionStatus: nativeManualNextActionReadinessAudit.status,
     nativeManualNextActionGateClosed: nativeManualNextActionReadinessAudit.gateClosed,
     nativeManualNextActionFirstExecutablePhase: nativeManualNextActionReadinessAudit.firstExecutablePhase,
@@ -34757,6 +34779,26 @@ assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.nativeManualResultEntryBlockedCases,
   nativeManualResultEntryCoverageSummary.blockedResultEntryCaseCount,
   "final completion decision audit must inspect blocked result-entry case count",
+);
+assert.deepEqual(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseList,
+  finalDecisionNativeManualCaseList,
+  "final completion decision audit must expose compact native/manual case details",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseList.length,
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualRequiredCases,
+  "final completion decision audit native/manual case list must align with required case count",
+);
+assert.deepEqual(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualBlockedCaseList,
+  finalDecisionBlockedNativeManualCaseList,
+  "final completion decision audit must expose compact blocked native/manual case details",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualBlockedCaseList.length,
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualBlockedCases,
+  "final completion decision audit blocked native/manual case list must align with blocked case count",
 );
 assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.nativeManualNextActionStatus,
@@ -36731,6 +36773,26 @@ const completionAuditMarkdown = [
   `  - Completion claim mismatches: ${finalCompletionDecisionAudit.inspectedEvidence.completionClaimMismatches}`,
   `  - Proxy artifact groups/mapped/rejected/missing: ${finalCompletionDecisionAudit.inspectedEvidence.proxyArtifactGroups}/${finalCompletionDecisionAudit.inspectedEvidence.proxyMappedArtifactGroups}/${finalCompletionDecisionAudit.inspectedEvidence.rejectedProxySignals}/${finalCompletionDecisionAudit.inspectedEvidence.missingProxyArtifactGroups + finalCompletionDecisionAudit.inspectedEvidence.missingRejectedProxySignals}`,
   `  - Native/manual required/ready/blocked cases: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualRequiredCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualReadyCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualBlockedCases}`,
+  "  - Native/manual blocked case details:",
+  ...finalCompletionDecisionAudit.inspectedEvidence.nativeManualBlockedCaseList.map(
+    (manualCase: {
+      id: string;
+      readyForResultEntry: string;
+      candidateCheckStatus: string;
+      firstBlockedCaptureCommand: string;
+      readyCaptureCommandCount: number;
+      captureCommandCount: number;
+      missingCaptureArtifactCount: number;
+      invalidCaptureArtifactCount: number;
+      missingRequiredEvidenceCount: number;
+      missingRequiredStepCount: number;
+      missingExpectedResultCount: number;
+      missingRequiredOutcomeNoteCount: number;
+      canonicalNotesFile: string;
+      blockedUntil: string;
+    }) =>
+      `    - ${manualCase.id}: ready=${manualCase.readyForResultEntry}; candidate=${manualCase.candidateCheckStatus}; firstBlocked=\`${manualCase.firstBlockedCaptureCommand}\`; capturesReady=${manualCase.readyCaptureCommandCount}/${manualCase.captureCommandCount}; missingArtifacts=${manualCase.missingCaptureArtifactCount}; invalidArtifacts=${manualCase.invalidCaptureArtifactCount}; missingPrompts=${manualCase.missingRequiredEvidenceCount}/${manualCase.missingRequiredStepCount}/${manualCase.missingExpectedResultCount}/${manualCase.missingRequiredOutcomeNoteCount}; notes=\`${manualCase.canonicalNotesFile}\`; blockedUntil=${manualCase.blockedUntil}`,
+  ),
   `  - Native/manual next-action status/gate/phase: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualNextActionStatus}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualNextActionGateClosed}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualNextActionFirstExecutablePhase}`,
   `  - Native/manual next-action target/rerun: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualNextActionConnectTargetStatus}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualNextActionRerunGateStatus}`,
   `  - Native/manual next-action commands: \`${finalCompletionDecisionAudit.inspectedEvidence.nativeManualNextActionSessionPreflightCommand}\` / \`${finalCompletionDecisionAudit.inspectedEvidence.nativeManualNextActionResultEntryChecklistCommand}\``,
@@ -37816,6 +37878,27 @@ assert(
     ) &&
     completionAuditMarkdown.includes(
       `  - Native/manual required/ready/blocked cases: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualRequiredCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualReadyCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualBlockedCases}`,
+    ) &&
+    finalCompletionDecisionAudit.inspectedEvidence.nativeManualBlockedCaseList.every(
+      (manualCase: {
+        id: string;
+        readyForResultEntry: string;
+        candidateCheckStatus: string;
+        firstBlockedCaptureCommand: string;
+        readyCaptureCommandCount: number;
+        captureCommandCount: number;
+        missingCaptureArtifactCount: number;
+        invalidCaptureArtifactCount: number;
+        missingRequiredEvidenceCount: number;
+        missingRequiredStepCount: number;
+        missingExpectedResultCount: number;
+        missingRequiredOutcomeNoteCount: number;
+        canonicalNotesFile: string;
+        blockedUntil: string;
+      }) =>
+        completionAuditMarkdown.includes(
+          `    - ${manualCase.id}: ready=${manualCase.readyForResultEntry}; candidate=${manualCase.candidateCheckStatus}; firstBlocked=\`${manualCase.firstBlockedCaptureCommand}\`; capturesReady=${manualCase.readyCaptureCommandCount}/${manualCase.captureCommandCount}; missingArtifacts=${manualCase.missingCaptureArtifactCount}; invalidArtifacts=${manualCase.invalidCaptureArtifactCount}; missingPrompts=${manualCase.missingRequiredEvidenceCount}/${manualCase.missingRequiredStepCount}/${manualCase.missingExpectedResultCount}/${manualCase.missingRequiredOutcomeNoteCount}; notes=\`${manualCase.canonicalNotesFile}\`; blockedUntil=${manualCase.blockedUntil}`,
+        ),
     ) &&
     completionAuditMarkdown.includes(
       `  - Native/manual next-action status/gate/phase: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualNextActionStatus}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualNextActionGateClosed}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualNextActionFirstExecutablePhase}`,
