@@ -29855,6 +29855,16 @@ assert(
   requiredNativeManualBlockerClosureSignals.every((signal) => nativeManualBlockerClosureAudit.blockingSignals.includes(signal)),
   "native manual blocker closure audit must expose the closure gate blockers",
 );
+assert.equal(
+  nativeManualBlockerClosureAudit.blockingSignals.includes("capture_artifacts_missing"),
+  nativeManualNextActionReadinessAudit.missingCaptureArtifactCount > 0,
+  "native manual blocker closure audit must expose missing capture artifact blockers only when missing artifacts remain",
+);
+assert.equal(
+  nativeManualBlockerClosureAudit.blockingSignals.includes("capture_artifacts_invalid"),
+  nativeManualNextActionReadinessAudit.invalidCaptureArtifactCount > 0,
+  "native manual blocker closure audit must expose invalid capture artifact blockers only when invalid artifacts remain",
+);
 for (const closureItem of nativeManualBlockerClosureAudit.blockers) {
   const coverage = nativeManualBlockerCoverageAudit.find((item) => item.requirement === closureItem.requirement);
   assert(coverage, `${closureItem.requirement} closure audit must mirror blocker coverage`);
@@ -29889,6 +29899,16 @@ for (const closureItem of nativeManualBlockerClosureAudit.blockers) {
     closureItem.blockingSignals.filter((signal) => signal === "session_preflight_gate_closed"),
     nativeManualSessionPreflightGateAudit.gateClosed ? ["session_preflight_gate_closed"] : [],
     `${closureItem.requirement} closure session preflight blocker must mirror current preflight gate`,
+  );
+  assert.equal(
+    closureItem.blockingSignals.includes("capture_artifacts_missing"),
+    closureItem.missingCaptureArtifactCount > 0,
+    `${closureItem.requirement} closure missing artifact blocker must mirror missing artifact count`,
+  );
+  assert.equal(
+    closureItem.blockingSignals.includes("capture_artifacts_invalid"),
+    closureItem.invalidCaptureArtifactCount > 0,
+    `${closureItem.requirement} closure invalid artifact blocker must mirror invalid artifact count`,
   );
   assert.equal(closureItem.readyCaseCount, 0, `${closureItem.requirement} closure must not claim ready cases`);
   assert.equal(
