@@ -9,6 +9,26 @@ export type NativeManualCompletionBoundary = {
   blockedUntil: string;
 };
 
+export type NativeManualResultCandidateBoundary = {
+  isCompletionEvidence: boolean;
+  candidateGateOnly: boolean;
+  negativeGuardrailOnly: boolean;
+  cleanStateOnly: boolean;
+  noOpWithoutCandidate: boolean;
+  connectsToDevice: boolean;
+  executesNativeManualCases: boolean;
+  collectsNativeEvidence: boolean;
+  createsCompletedCandidate: boolean;
+  appliesCompletedCandidate: boolean;
+  editsLiveManualResults: boolean;
+  provesManualCompletion: boolean;
+  requiresRealNativeManualEvidence: boolean;
+  requiresReadinessAcceptedCandidate: boolean;
+  requiresAppliedLiveResults: boolean;
+  requiresZeroBlockerCompletionAudit: boolean;
+  blockedUntil: string;
+};
+
 export const nativeManualResultEntryCompletionBoundary: NativeManualCompletionBoundary = {
   isCompletionEvidence: false,
   resultEntryAidOnly: true,
@@ -19,4 +39,67 @@ export const nativeManualResultEntryCompletionBoundary: NativeManualCompletionBo
   requiresRealNativeManualEvidence: true,
   blockedUntil:
     "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit.",
+};
+
+export const nativeManualResultCandidateGateBoundary: NativeManualResultCandidateBoundary = {
+  isCompletionEvidence: false,
+  candidateGateOnly: true,
+  negativeGuardrailOnly: false,
+  cleanStateOnly: false,
+  noOpWithoutCandidate: true,
+  connectsToDevice: false,
+  executesNativeManualCases: false,
+  collectsNativeEvidence: false,
+  createsCompletedCandidate: false,
+  appliesCompletedCandidate: false,
+  editsLiveManualResults: false,
+  provesManualCompletion: false,
+  requiresRealNativeManualEvidence: true,
+  requiresReadinessAcceptedCandidate: true,
+  requiresAppliedLiveResults: true,
+  requiresZeroBlockerCompletionAudit: true,
+  blockedUntil:
+    "Every native/manual case has real native/manual evidence from device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit.",
+};
+
+export const nativeManualResultNegativeGuardrailBoundary: NativeManualResultCandidateBoundary = {
+  isCompletionEvidence: false,
+  candidateGateOnly: false,
+  negativeGuardrailOnly: true,
+  cleanStateOnly: false,
+  noOpWithoutCandidate: false,
+  connectsToDevice: false,
+  executesNativeManualCases: false,
+  collectsNativeEvidence: false,
+  createsCompletedCandidate: false,
+  appliesCompletedCandidate: false,
+  editsLiveManualResults: false,
+  provesManualCompletion: false,
+  requiresRealNativeManualEvidence: true,
+  requiresReadinessAcceptedCandidate: true,
+  requiresAppliedLiveResults: true,
+  requiresZeroBlockerCompletionAudit: true,
+  blockedUntil:
+    "Negative candidate rejection coverage is only a guardrail; completion still requires real native/manual evidence, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit.",
+};
+
+export const nativeManualCleanStateBoundary: NativeManualResultCandidateBoundary = {
+  isCompletionEvidence: false,
+  candidateGateOnly: false,
+  negativeGuardrailOnly: false,
+  cleanStateOnly: true,
+  noOpWithoutCandidate: true,
+  connectsToDevice: false,
+  executesNativeManualCases: false,
+  collectsNativeEvidence: false,
+  createsCompletedCandidate: false,
+  appliesCompletedCandidate: false,
+  editsLiveManualResults: false,
+  provesManualCompletion: false,
+  requiresRealNativeManualEvidence: true,
+  requiresReadinessAcceptedCandidate: true,
+  requiresAppliedLiveResults: true,
+  requiresZeroBlockerCompletionAudit: true,
+  blockedUntil:
+    "A clean local native/manual state is only a guardrail; completion still requires real native/manual evidence, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit.",
 };

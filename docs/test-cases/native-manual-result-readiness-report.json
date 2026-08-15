@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-15T05:31:15.700Z",
+  "generatedAt": "2026-08-15T06:09:14.510Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
-      "sha256": "c684812871963639656d5b307e3afd4891f821d44b353ef37834cc9f3ac9eeeb"
+      "sha256": "bb7f81aaf84f2d4c2cffa8bd91edb5714387f77b79bf38470a611748bfd69df8"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
-      "sha256": "17fd32a5e0cc592a52ea06ec6b53c9ead2581e8c69f6887d3df42cf485d60ba7"
+      "sha256": "5216c49a158e0f3148fda06b27342a4a2241d09e9f09e98c1e74f433e882fa47"
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "db1eb3bc37770106fd8f45b7aa1e3ff8d997d3a415e02b6b51ca171fb626589c"
+      "sha256": "a7cbaf1f3e8128d7ff51d8be0c4577f3939afc43fb30eb764a72c6ad2d818c2d"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -169,6 +169,25 @@
     "editsLiveManualResults": false,
     "requiresRealNativeManualEvidence": true,
     "blockedUntil": "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
+  },
+  "completionBoundary": {
+    "isCompletionEvidence": false,
+    "candidateGateOnly": true,
+    "negativeGuardrailOnly": false,
+    "cleanStateOnly": false,
+    "noOpWithoutCandidate": true,
+    "connectsToDevice": false,
+    "executesNativeManualCases": false,
+    "collectsNativeEvidence": false,
+    "createsCompletedCandidate": false,
+    "appliesCompletedCandidate": false,
+    "editsLiveManualResults": false,
+    "provesManualCompletion": false,
+    "requiresRealNativeManualEvidence": true,
+    "requiresReadinessAcceptedCandidate": true,
+    "requiresAppliedLiveResults": true,
+    "requiresZeroBlockerCompletionAudit": true,
+    "blockedUntil": "Every native/manual case has real native/manual evidence from device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
   },
   "commands": {
     "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-readiness",

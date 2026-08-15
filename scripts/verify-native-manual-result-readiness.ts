@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { existsSync, lstatSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import type { Stats } from "node:fs";
 import path from "node:path";
-import { nativeManualResultEntryCompletionBoundary } from "./nativeManualCompletionBoundary";
+import { nativeManualResultCandidateGateBoundary, nativeManualResultEntryCompletionBoundary } from "./nativeManualCompletionBoundary";
 import { findPassedResultsWithInvalidCaptureProvenanceEvidence } from "./nativeManualCaptureProvenance";
 import { findPassedResultsWithInvalidMediaEvidenceContent } from "./nativeManualMediaEvidence";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
@@ -1456,6 +1456,7 @@ const writeReport = (
       manualCompletionAchieved: null,
     },
     resultEntryCompletionBoundary: nativeManualResultEntryCompletionBoundary,
+    completionBoundary: nativeManualResultCandidateGateBoundary,
     commands: {
       readinessCommand,
       validationCommand,

@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { nativeManualCleanStateBoundary } from "./nativeManualCompletionBoundary";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type SourceSnapshot = {
@@ -273,6 +274,7 @@ let report = {
     },
   },
   assertions,
+  completionBoundary: nativeManualCleanStateBoundary,
   limitation:
     "This verifier checks that native/manual result guardrails leave a clean local state: no default completed candidate, no temporary native/manual result directories or apply files anywhere under docs/test-cases, no forbidden native/manual evidence note files, no readiness candidate, and no applied result. It does not execute native/manual workflows and must not be treated as native/manual completion evidence.",
 };

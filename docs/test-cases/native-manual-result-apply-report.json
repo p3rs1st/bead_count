@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-15T05:33:12.120Z",
+  "generatedAt": "2026-08-15T06:11:10.920Z",
   "sourceSnapshots": [
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "db1eb3bc37770106fd8f45b7aa1e3ff8d997d3a415e02b6b51ca171fb626589c"
+      "sha256": "a7cbaf1f3e8128d7ff51d8be0c4577f3939afc43fb30eb764a72c6ad2d818c2d"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
-      "sha256": "17fd32a5e0cc592a52ea06ec6b53c9ead2581e8c69f6887d3df42cf485d60ba7"
+      "sha256": "5216c49a158e0f3148fda06b27342a4a2241d09e9f09e98c1e74f433e882fa47"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -31,7 +31,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "e8ab9ceaee081b47a0e1f7851777a39148a6591af655ead54b70f221e62d8ab4"
+      "sha256": "47b3a795ef53cc72e935a3439d97437c930559850d08e347fe16b993fb63261e"
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
@@ -137,6 +137,25 @@
     "editsLiveManualResults": false,
     "requiresRealNativeManualEvidence": true,
     "blockedUntil": "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
+  },
+  "completionBoundary": {
+    "isCompletionEvidence": false,
+    "candidateGateOnly": true,
+    "negativeGuardrailOnly": false,
+    "cleanStateOnly": false,
+    "noOpWithoutCandidate": true,
+    "connectsToDevice": false,
+    "executesNativeManualCases": false,
+    "collectsNativeEvidence": false,
+    "createsCompletedCandidate": false,
+    "appliesCompletedCandidate": false,
+    "editsLiveManualResults": false,
+    "provesManualCompletion": false,
+    "requiresRealNativeManualEvidence": true,
+    "requiresReadinessAcceptedCandidate": true,
+    "requiresAppliedLiveResults": true,
+    "requiresZeroBlockerCompletionAudit": true,
+    "blockedUntil": "Every native/manual case has real native/manual evidence from device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
   },
   "validationCommand": "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:manual-plan",
   "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-apply",

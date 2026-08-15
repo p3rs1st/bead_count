@@ -615,6 +615,26 @@ type VisualProxyCompletionBoundary = {
   blockedUntil: string;
 };
 
+type NativeManualResultCandidateBoundary = {
+  isCompletionEvidence: boolean;
+  candidateGateOnly: boolean;
+  negativeGuardrailOnly: boolean;
+  cleanStateOnly: boolean;
+  noOpWithoutCandidate: boolean;
+  connectsToDevice: boolean;
+  executesNativeManualCases: boolean;
+  collectsNativeEvidence: boolean;
+  createsCompletedCandidate: boolean;
+  appliesCompletedCandidate: boolean;
+  editsLiveManualResults: boolean;
+  provesManualCompletion: boolean;
+  requiresRealNativeManualEvidence: boolean;
+  requiresReadinessAcceptedCandidate: boolean;
+  requiresAppliedLiveResults: boolean;
+  requiresZeroBlockerCompletionAudit: boolean;
+  blockedUntil: string;
+};
+
 const expectedUiInteractionProxyCompletionBoundary: UiInteractionProxyCompletionBoundary = {
   isCompletionEvidence: false,
   sourceOrSavedWebOnly: true,
@@ -671,6 +691,69 @@ const expectedWebVisualProxyCompletionBoundary: VisualProxyCompletionBoundary = 
   requiresRealNativeManualEvidence: true,
   requiresZeroBlockerCompletionAudit: true,
   blockedUntil: "real native/manual visual review evidence plus zero-blocker completion audit",
+};
+
+const expectedNativeManualResultCandidateGateBoundary: NativeManualResultCandidateBoundary = {
+  isCompletionEvidence: false,
+  candidateGateOnly: true,
+  negativeGuardrailOnly: false,
+  cleanStateOnly: false,
+  noOpWithoutCandidate: true,
+  connectsToDevice: false,
+  executesNativeManualCases: false,
+  collectsNativeEvidence: false,
+  createsCompletedCandidate: false,
+  appliesCompletedCandidate: false,
+  editsLiveManualResults: false,
+  provesManualCompletion: false,
+  requiresRealNativeManualEvidence: true,
+  requiresReadinessAcceptedCandidate: true,
+  requiresAppliedLiveResults: true,
+  requiresZeroBlockerCompletionAudit: true,
+  blockedUntil:
+    "Every native/manual case has real native/manual evidence from device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit.",
+};
+
+const expectedNativeManualResultNegativeGuardrailBoundary: NativeManualResultCandidateBoundary = {
+  isCompletionEvidence: false,
+  candidateGateOnly: false,
+  negativeGuardrailOnly: true,
+  cleanStateOnly: false,
+  noOpWithoutCandidate: false,
+  connectsToDevice: false,
+  executesNativeManualCases: false,
+  collectsNativeEvidence: false,
+  createsCompletedCandidate: false,
+  appliesCompletedCandidate: false,
+  editsLiveManualResults: false,
+  provesManualCompletion: false,
+  requiresRealNativeManualEvidence: true,
+  requiresReadinessAcceptedCandidate: true,
+  requiresAppliedLiveResults: true,
+  requiresZeroBlockerCompletionAudit: true,
+  blockedUntil:
+    "Negative candidate rejection coverage is only a guardrail; completion still requires real native/manual evidence, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit.",
+};
+
+const expectedNativeManualCleanStateBoundary: NativeManualResultCandidateBoundary = {
+  isCompletionEvidence: false,
+  candidateGateOnly: false,
+  negativeGuardrailOnly: false,
+  cleanStateOnly: true,
+  noOpWithoutCandidate: true,
+  connectsToDevice: false,
+  executesNativeManualCases: false,
+  collectsNativeEvidence: false,
+  createsCompletedCandidate: false,
+  appliesCompletedCandidate: false,
+  editsLiveManualResults: false,
+  provesManualCompletion: false,
+  requiresRealNativeManualEvidence: true,
+  requiresReadinessAcceptedCandidate: true,
+  requiresAppliedLiveResults: true,
+  requiresZeroBlockerCompletionAudit: true,
+  blockedUntil:
+    "A clean local native/manual state is only a guardrail; completion still requires real native/manual evidence, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit.",
 };
 
 function assertUiInteractionProxyCompletionBoundary(reportName: string, boundary: UiInteractionProxyCompletionBoundary) {
@@ -742,6 +825,37 @@ function assertVisualProxyCompletionBoundary(
     boundary.blockedUntil.includes("real native/manual visual review evidence") &&
       boundary.blockedUntil.includes("zero-blocker completion audit"),
     `${reportName} completion boundary must name real visual review evidence and final audit gates`,
+  );
+}
+
+function assertNativeManualResultCandidateBoundary(
+  reportName: string,
+  boundary: NativeManualResultCandidateBoundary,
+  expectedBoundary: NativeManualResultCandidateBoundary,
+) {
+  assert.deepEqual(
+    boundary,
+    expectedBoundary,
+    `${reportName} completion boundary must keep native/manual result helper output separate from final completion evidence`,
+  );
+  assert.equal(boundary.isCompletionEvidence, false, `${reportName} must not be completion evidence`);
+  assert.equal(boundary.connectsToDevice, false, `${reportName} must not connect to a native device`);
+  assert.equal(boundary.executesNativeManualCases, false, `${reportName} must not execute native/manual cases`);
+  assert.equal(boundary.collectsNativeEvidence, false, `${reportName} must not collect native evidence`);
+  assert.equal(boundary.createsCompletedCandidate, false, `${reportName} must not create a completed candidate`);
+  assert.equal(boundary.provesManualCompletion, false, `${reportName} must not prove manual completion`);
+  assert.equal(boundary.requiresRealNativeManualEvidence, true, `${reportName} must require real native/manual evidence`);
+  assert.equal(
+    boundary.requiresReadinessAcceptedCandidate,
+    true,
+    `${reportName} must require a readiness-accepted completed candidate`,
+  );
+  assert.equal(boundary.requiresAppliedLiveResults, true, `${reportName} must require applied live results`);
+  assert.equal(boundary.requiresZeroBlockerCompletionAudit, true, `${reportName} must require zero-blocker completion audit`);
+  assert(
+    boundary.blockedUntil.includes("real native/manual") &&
+      boundary.blockedUntil.includes("zero-blocker completion audit"),
+    `${reportName} completion boundary must name real native/manual evidence and final audit gates`,
   );
 }
 
@@ -8532,6 +8646,7 @@ const nativeManualResultApplyReport = JSON.parse(readText("docs/test-cases/nativ
     manualCasesStillRequired: boolean;
   };
   resultEntryCompletionBoundary: CompletionBoundary;
+  completionBoundary: NativeManualResultCandidateBoundary;
   validationCommand: string;
   applyCommand: string;
   limitation: string;
@@ -8589,6 +8704,7 @@ const nativeManualResultReadinessReport = JSON.parse(readText("docs/test-cases/n
   };
   candidateChecks: Record<string, boolean | null>;
   resultEntryCompletionBoundary: CompletionBoundary;
+  completionBoundary: NativeManualResultCandidateBoundary;
   commands: {
     readinessCommand: string;
     validationCommand: string;
@@ -8615,6 +8731,7 @@ const nativeManualResultReadinessNegativeReport = JSON.parse(readText("docs/test
     passed: boolean;
   }>;
   finalReadinessReport: string;
+  completionBoundary: NativeManualResultCandidateBoundary;
   limitation: string;
 };
 const nativeManualResultApplyNegativeReport = JSON.parse(readText("docs/test-cases/native-manual-result-apply-negative-report.json")) as {
@@ -8635,6 +8752,7 @@ const nativeManualResultApplyNegativeReport = JSON.parse(readText("docs/test-cas
     passed: boolean;
   }>;
   finalApplyReport: string;
+  completionBoundary: NativeManualResultCandidateBoundary;
   limitation: string;
 };
 const nativeManualCleanStateReport = JSON.parse(readText("docs/test-cases/native-manual-clean-state-report.json")) as {
@@ -8693,6 +8811,7 @@ const nativeManualCleanStateReport = JSON.parse(readText("docs/test-cases/native
     };
   };
   assertions: string[];
+  completionBoundary: NativeManualResultCandidateBoundary;
   limitation: string;
 };
 const nativeManualCleanStateLiveResults = {
@@ -18888,6 +19007,11 @@ assert(
     /must not be treated as completion evidence/.test(nativeManualResultReadinessReport.limitation),
   "native manual result readiness limitation must keep result-entry boundary explicit",
 );
+assertNativeManualResultCandidateBoundary(
+  "native manual result readiness report",
+  nativeManualResultReadinessReport.completionBoundary,
+  expectedNativeManualResultCandidateGateBoundary,
+);
 assertSourceSnapshotsCurrent(
   "native manual result readiness negative report",
   nativeManualResultReadinessNegativeReport.sourceSnapshots,
@@ -18932,6 +19056,11 @@ for (const caseResult of nativeManualResultReadinessNegativeReport.cases) {
     `${caseResult.id} readiness negative case must record the rejecting process stderr`,
   );
 }
+assertNativeManualResultCandidateBoundary(
+  "native manual result readiness negative report",
+  nativeManualResultReadinessNegativeReport.completionBoundary,
+  expectedNativeManualResultNegativeGuardrailBoundary,
+);
 const requiredReadinessNegativeCases = [
   "reject-live-result-target",
   "reject-generated-draft-path",
@@ -20358,6 +20487,11 @@ assert(
     ),
   "native manual result apply limitation must keep result writes and native execution boundaries explicit",
 );
+assertNativeManualResultCandidateBoundary(
+  "native manual result apply report",
+  nativeManualResultApplyReport.completionBoundary,
+  expectedNativeManualResultCandidateGateBoundary,
+);
 assertSourceSnapshotsCurrent(
   "native manual result apply negative report",
   nativeManualResultApplyNegativeReport.sourceSnapshots,
@@ -21312,6 +21446,11 @@ assert(
     /without modifying manual-native-results\.json/.test(nativeManualResultApplyNegativeReport.limitation),
   "native manual result apply negative limitation must keep invalid-candidate boundary explicit",
 );
+assertNativeManualResultCandidateBoundary(
+  "native manual result apply negative report",
+  nativeManualResultApplyNegativeReport.completionBoundary,
+  expectedNativeManualResultNegativeGuardrailBoundary,
+);
 assertSourceSnapshotsCurrent(
   "native manual clean-state report",
   nativeManualCleanStateReport.sourceSnapshots,
@@ -21425,6 +21564,11 @@ assert(
     /does not execute native\/manual workflows/.test(nativeManualCleanStateReport.limitation) &&
     /must not be treated as native\/manual completion evidence/.test(nativeManualCleanStateReport.limitation),
   "native manual clean-state limitation must keep cleanup and completion boundaries explicit",
+);
+assertNativeManualResultCandidateBoundary(
+  "native manual clean-state report",
+  nativeManualCleanStateReport.completionBoundary,
+  expectedNativeManualCleanStateBoundary,
 );
 assertSourceSnapshotsCurrent(
   "native manual next-actions report",
