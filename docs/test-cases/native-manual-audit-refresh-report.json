@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-14T00:18:07.491Z",
+  "generatedAt": "2026-08-15T08:52:52.103Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-audit-refresh.ts",
-      "sha256": "0695ffc6f117ae94fa5b878e51065803b2773d33801b96da8e9f4cd30863d729"
+      "sha256": "0ff176e6ca4cf1013a42b234f910f806ffbe98193387e5cf429f207d546b881c"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -51,6 +51,15 @@
   ],
   "completionBoundary": {
     "isCompletionEvidence": false,
-    "reason": "This verifier checks the refresh orchestration order only. It does not execute native/manual cases or replace real device or stable simulator evidence."
-  }
+    "refreshOrchestrationOnly": true,
+    "executesNativeManualCases": false,
+    "collectsNativeEvidence": false,
+    "createsOrAppliesCompletedCandidate": false,
+    "editsLiveManualResults": false,
+    "clearsCompletionAuditBlockers": false,
+    "requiresRealNativeManualEvidence": true,
+    "requiresZeroBlockerCompletionAudit": true,
+    "blockedUntil": "A real device or stable simulator target signal is available, native/manual picker, share-sheet, gesture, responsiveness, and visual-review cases run, results are applied from a readiness-accepted completed candidate, and completion audit has zero blockers."
+  },
+  "limitation": "This verifier checks the refresh orchestration order only. It does not execute native/manual cases, collect native evidence, create or apply completed candidates, edit live manual results, or replace real device or stable simulator evidence."
 }

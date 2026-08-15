@@ -14,6 +14,19 @@ type PackageJson = {
   scripts: Record<string, string>;
 };
 
+type CompletionBoundary = {
+  isCompletionEvidence: boolean;
+  refreshOrchestrationOnly: boolean;
+  executesNativeManualCases: boolean;
+  collectsNativeEvidence: boolean;
+  createsOrAppliesCompletedCandidate: boolean;
+  editsLiveManualResults: boolean;
+  clearsCompletionAuditBlockers: boolean;
+  requiresRealNativeManualEvidence: boolean;
+  requiresZeroBlockerCompletionAudit: boolean;
+  blockedUntil: string;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-audit-refresh-report.json");
 const REFRESH_SCRIPT = "scripts/refresh-native-manual-audit-evidence.ts";
@@ -92,6 +105,19 @@ const guardrailCommands = readStringArrayConst("guardrailCommands");
 const finalSnapshotCommands = readStringArrayConst("finalSnapshotCommands");
 const postLocalSnapshotCommands = readStringArrayConst("postLocalSnapshotCommands");
 const allCommands = [...guardrailCommands, ...finalSnapshotCommands, ...postLocalSnapshotCommands];
+const completionBoundary: CompletionBoundary = {
+  isCompletionEvidence: false,
+  refreshOrchestrationOnly: true,
+  executesNativeManualCases: false,
+  collectsNativeEvidence: false,
+  createsOrAppliesCompletedCandidate: false,
+  editsLiveManualResults: false,
+  clearsCompletionAuditBlockers: false,
+  requiresRealNativeManualEvidence: true,
+  requiresZeroBlockerCompletionAudit: true,
+  blockedUntil:
+    "A real device or stable simulator target signal is available, native/manual picker, share-sheet, gesture, responsiveness, and visual-review cases run, results are applied from a readiness-accepted completed candidate, and completion audit has zero blockers.",
+};
 const indexInFinal = (scriptName: string) => finalSnapshotCommands.indexOf(scriptName);
 const assertBeforeInFinal = (producer: string, consumer: string) => {
   assert(indexInFinal(producer) >= 0, `${producer} must be present in final snapshot commands`);
@@ -254,6 +280,31 @@ assert.equal(
   "tsx scripts/verify-native-manual-audit-refresh.ts",
   "package.json must keep the native/manual audit refresh verifier as a separate npm script",
 );
+assert.equal(completionBoundary.isCompletionEvidence, false, "native/manual audit refresh report must not be completion evidence");
+assert.equal(completionBoundary.refreshOrchestrationOnly, true, "native/manual audit refresh report must identify orchestration-only scope");
+assert.equal(completionBoundary.executesNativeManualCases, false, "native/manual audit refresh report must not claim native/manual execution");
+assert.equal(completionBoundary.collectsNativeEvidence, false, "native/manual audit refresh report must not claim evidence collection");
+assert.equal(
+  completionBoundary.createsOrAppliesCompletedCandidate,
+  false,
+  "native/manual audit refresh report must not claim candidate creation or apply",
+);
+assert.equal(completionBoundary.editsLiveManualResults, false, "native/manual audit refresh report must not edit live manual results");
+assert.equal(
+  completionBoundary.clearsCompletionAuditBlockers,
+  false,
+  "native/manual audit refresh report must not claim blocker clearance",
+);
+assert.equal(
+  completionBoundary.requiresRealNativeManualEvidence,
+  true,
+  "native/manual audit refresh report must require real native/manual evidence",
+);
+assert.equal(
+  completionBoundary.requiresZeroBlockerCompletionAudit,
+  true,
+  "native/manual audit refresh report must require final zero-blocker completion audit",
+);
 
 let report = {
   generatedAt: new Date().toISOString(),
@@ -293,11 +344,9 @@ let report = {
     "package.json exposes separate commands for running and verifying the native/manual audit refresh sequence",
     "native/manual refresh summary prints completion audit source snapshot and completion claim mismatch counts",
   ],
-  completionBoundary: {
-    isCompletionEvidence: false,
-    reason:
-      "This verifier checks the refresh orchestration order only. It does not execute native/manual cases or replace real device or stable simulator evidence.",
-  },
+  completionBoundary,
+  limitation:
+    "This verifier checks the refresh orchestration order only. It does not execute native/manual cases, collect native evidence, create or apply completed candidates, edit live manual results, or replace real device or stable simulator evidence.",
 };
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });

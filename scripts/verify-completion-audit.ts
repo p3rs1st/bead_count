@@ -560,6 +560,19 @@ type LocalAuditCompletionBoundary = {
   blockedUntil: string;
 };
 
+type NativeManualAuditRefreshCompletionBoundary = {
+  isCompletionEvidence: boolean;
+  refreshOrchestrationOnly: boolean;
+  executesNativeManualCases: boolean;
+  collectsNativeEvidence: boolean;
+  createsOrAppliesCompletedCandidate: boolean;
+  editsLiveManualResults: boolean;
+  clearsCompletionAuditBlockers: boolean;
+  requiresRealNativeManualEvidence: boolean;
+  requiresZeroBlockerCompletionAudit: boolean;
+  blockedUntil: string;
+};
+
 type TestEvidenceIntegrityCompletionBoundary = {
   isCompletionEvidence: boolean;
   savedEvidenceIntegrityOnly: boolean;
@@ -2428,6 +2441,11 @@ const expectedLocalAuditSourceSnapshotFiles = [
   "scripts/verify-native-manual-audit-refresh.ts",
   "scripts/verify-android-emulator-probe.ts",
   "scripts/verify-native-readiness.ts",
+] as const;
+const expectedNativeManualAuditRefreshSourceSnapshotFiles = [
+  "scripts/verify-native-manual-audit-refresh.ts",
+  "scripts/stableGeneratedReport.ts",
+  "scripts/refresh-native-manual-audit-evidence.ts",
 ] as const;
 const expectedLocalAuditSteps = [
   { id: "typecheck", command: "npm run typecheck" },
@@ -9626,6 +9644,20 @@ const manualPlanNegativeReport = JSON.parse(readText("docs/test-cases/manual-nat
   completionBoundary: ManualPlanNegativeCompletionBoundary;
   limitation: string;
 };
+const nativeManualAuditRefreshReport = JSON.parse(
+  readText("docs/test-cases/native-manual-audit-refresh-report.json"),
+) as {
+  sourceSnapshots: SourceSnapshot[];
+  passed: boolean;
+  refreshCommand: string;
+  verifierCommand: string;
+  guardrailCommandCount: number;
+  finalSnapshotCommandCount: number;
+  postLocalSnapshotCommandCount: number;
+  totalCommandCount: number;
+  completionBoundary: NativeManualAuditRefreshCompletionBoundary;
+  limitation: string;
+};
 const pixelbeadsPatternMetadata = JSON.parse(
   readText("docs/test-cases/patterns/pixelbeads-cute-cat.json"),
 ) as DownloadedPatternMetadata;
@@ -9757,6 +9789,46 @@ assert(
   localAuditReport.completionBoundary.blockedUntil.includes("real native/manual execution") &&
     localAuditReport.completionBoundary.blockedUntil.includes("zero-blocker completion audit"),
   "local audit completion boundary must name real execution and final audit gates",
+);
+assert.equal(nativeManualAuditRefreshReport.passed, true, "native/manual audit refresh verifier report must pass");
+assertSourceSnapshotsCurrent(
+  "native/manual audit refresh report",
+  nativeManualAuditRefreshReport.sourceSnapshots,
+  expectedNativeManualAuditRefreshSourceSnapshotFiles,
+);
+assert.equal(
+  nativeManualAuditRefreshReport.refreshCommand,
+  "npm run native-manual-audit-refresh",
+  "native/manual audit refresh report must expose the full refresh command",
+);
+assert.equal(
+  nativeManualAuditRefreshReport.verifierCommand,
+  "npm run test:native-manual-audit-refresh",
+  "native/manual audit refresh report must expose the verifier command",
+);
+assert.equal(
+  nativeManualAuditRefreshReport.totalCommandCount,
+  nativeManualAuditRefreshReport.guardrailCommandCount +
+    nativeManualAuditRefreshReport.finalSnapshotCommandCount +
+    nativeManualAuditRefreshReport.postLocalSnapshotCommandCount,
+  "native/manual audit refresh report command counts must add up",
+);
+assert.deepEqual(
+  nativeManualAuditRefreshReport.completionBoundary,
+  {
+    isCompletionEvidence: false,
+    refreshOrchestrationOnly: true,
+    executesNativeManualCases: false,
+    collectsNativeEvidence: false,
+    createsOrAppliesCompletedCandidate: false,
+    editsLiveManualResults: false,
+    clearsCompletionAuditBlockers: false,
+    requiresRealNativeManualEvidence: true,
+    requiresZeroBlockerCompletionAudit: true,
+    blockedUntil:
+      "A real device or stable simulator target signal is available, native/manual picker, share-sheet, gesture, responsiveness, and visual-review cases run, results are applied from a readiness-accepted completed candidate, and completion audit has zero blockers.",
+  },
+  "native/manual audit refresh report must expose a structured non-completion boundary",
 );
 assert.equal(readmeEntrypointReport.passed, true, "README entrypoint report must pass");
 assertSourceSnapshotsCurrent(
@@ -31630,6 +31702,7 @@ const requiredExportedSourceSnapshotKeys = [
   "nativeManualResultReadinessNegative",
   "nativeManualResultApplyNegative",
   "nativeManualCleanState",
+  "nativeManualAuditRefresh",
   "nativeContract",
   "nativeUnblocker",
   "nativeTargetSignal",
@@ -31691,6 +31764,7 @@ const verifiedArtifactReportPaths = {
   nativeManualResultReadinessNegative: "docs/test-cases/native-manual-result-readiness-negative-report.json",
   nativeManualResultApplyNegative: "docs/test-cases/native-manual-result-apply-negative-report.json",
   nativeManualCleanState: "docs/test-cases/native-manual-clean-state-report.json",
+  nativeManualAuditRefresh: "docs/test-cases/native-manual-audit-refresh-report.json",
   nativeContract: "docs/test-cases/native-contract-report.json",
   nativeUnblocker: "docs/test-cases/native-unblocker-report.json",
   nativeTargetSignal: "docs/test-cases/native-target-signal-report.json",
@@ -32552,6 +32626,12 @@ const finalCompletionDecisionAudit = {
       completionEvidence: false,
     },
     {
+      signal: "native-manual-audit-refresh-passed",
+      value: nativeManualAuditRefreshReport.passed,
+      reason: nativeManualAuditRefreshReport.limitation,
+      completionEvidence: false,
+    },
+    {
       signal: "result-entry-checklist-ready",
       value: nativeManualResultEntryChecklistReport.completionBoundary.isCompletionEvidence,
       reason: "The result-entry checklist is a handoff aid only; completion requires real capture artifacts, completed notes, readiness, apply, and zero blockers.",
@@ -32594,7 +32674,7 @@ assert.equal(finalCompletionDecisionAudit.objectiveRestatement.deliverableCount,
 assert.equal(finalCompletionDecisionAudit.objectiveRestatement.promptChecklistItems, 24, "final completion decision audit must cover every prompt checklist item");
 assert.equal(finalCompletionDecisionAudit.inspectedEvidence.localMissingArtifacts, 0, "final completion decision audit must inspect local missing artifacts");
 assert.equal(finalCompletionDecisionAudit.inspectedEvidence.sourceSnapshotMismatches, 0, "final completion decision audit must inspect source snapshot freshness");
-assert.equal(finalCompletionDecisionAudit.proxySignalsRejected.length, 71, "final completion decision audit must list rejected proxy signals");
+assert.equal(finalCompletionDecisionAudit.proxySignalsRejected.length, 72, "final completion decision audit must list rejected proxy signals");
 assert(
   finalCompletionDecisionAudit.proxySignalsRejected.every((signal) => signal.completionEvidence === false),
   "final completion decision audit must reject proxy signals as completion evidence",
@@ -33205,6 +33285,15 @@ assert(
   ),
   "final completion decision audit must report session preflight negative guardrails separately from completion evidence",
 );
+assert(
+  finalCompletionDecisionAudit.proxySignalsRejected.some(
+    (signal) =>
+      signal.signal === "native-manual-audit-refresh-passed" &&
+      signal.value === nativeManualAuditRefreshReport.passed &&
+      signal.completionEvidence === false,
+  ),
+  "final completion decision audit must report native/manual audit refresh orchestration separately from completion evidence",
+);
 if (blockerCount > 0) {
   assert.equal(finalCompletionDecisionAudit.status, "not_achieved", "final completion decision audit must remain not achieved while blockers exist");
   assert(finalCompletionDecisionAudit.blockers.blockerGroups > 0, "final completion decision audit must expose remaining blocker groups");
@@ -33250,6 +33339,7 @@ const proxySignalCoverageMatrix = {
   nativeManualResultReadinessNegative: ["native-result-readiness-negative-passed"],
   nativeManualResultApplyNegative: ["native-result-apply-negative-passed"],
   nativeManualCleanState: ["native-manual-clean-state-passed"],
+  nativeManualAuditRefresh: ["native-manual-audit-refresh-passed"],
   nativeContract: ["native-contract-static-passed"],
   nativeUnblocker: ["native-unblocker-generated"],
   nativeTargetSignal: ["native-target-signal-available"],
@@ -33436,12 +33526,13 @@ let report = {
       nativeManualResultReadinessNegative: nativeManualResultReadinessNegativeReport.sourceSnapshots,
       nativeManualResultApplyNegative: nativeManualResultApplyNegativeReport.sourceSnapshots,
       nativeManualCleanState: nativeManualCleanStateReport.sourceSnapshots,
+      nativeManualAuditRefresh: nativeManualAuditRefreshReport.sourceSnapshots,
       nativeContract: nativeContractReport.sourceSnapshots,
       nativeUnblocker: nativeUnblockerReport.sourceSnapshots,
       nativeTargetSignal: nativeTargetSignalReport.sourceSnapshots,
       nativeTargetHandoffConsistency: nativeTargetHandoffConsistencyReport.sourceSnapshots,
       nativeHostCapability: nativeHostCapabilityReport.sourceSnapshots,
-	      wirelessAdbTarget: wirelessAdbTargetReport.sourceSnapshots,
+      wirelessAdbTarget: wirelessAdbTargetReport.sourceSnapshots,
       nativeDeviceEvidence: nativeDeviceEvidenceReport.sourceSnapshots,
       nativeFixtureStaging: nativeFixtureStagingReport.sourceSnapshots,
       nativeAppLaunchPrep: nativeAppLaunchPrepReport.sourceSnapshots,
@@ -33903,6 +33994,14 @@ let report = {
       applied: nativeManualCleanStateReport.guardrailReports.apply.applied,
     },
     nativeManualCleanStateLimitation: nativeManualCleanStateReport.limitation,
+    nativeManualAuditRefreshStatus: {
+      passed: nativeManualAuditRefreshReport.passed,
+      refreshCommand: nativeManualAuditRefreshReport.refreshCommand,
+      verifierCommand: nativeManualAuditRefreshReport.verifierCommand,
+      totalCommandCount: nativeManualAuditRefreshReport.totalCommandCount,
+      completionBoundary: nativeManualAuditRefreshReport.completionBoundary,
+    },
+    nativeManualAuditRefreshLimitation: nativeManualAuditRefreshReport.limitation,
     nativeManualHandoffStatus: {
       passed: nativeManualHandoffReport.passed,
       caseCount: nativeManualHandoffReport.plan.caseCount,
