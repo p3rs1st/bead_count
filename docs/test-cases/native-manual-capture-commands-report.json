@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-15T14:40:37.719Z",
+  "generatedAt": "2026-08-15T14:51:16.761Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-capture-commands.ts",
-      "sha256": "aac4ea1b86efc3baf904e60d578e6c4e9a5978cb9e2c3db891c5abc0bec4ca48"
+      "sha256": "096cf5ead7ebc2317719ccd5313fa0fd4bf6845e324dd8630576b17b59b80f79"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -27,7 +27,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "ee9e7f37032cdf31fb0f75dead4eb27f996791d425861a8d7a21a3bd8b817ed5"
+      "sha256": "7c94c77ce1bd1aa5413ee73e03e6305b98fe093bdb042f70a2536dc04c305a8d"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
@@ -430,6 +430,85 @@
       "Refresh command: npm run test:native-target-signal"
     ]
   },
+  "rerunGateExecutionBlockChecks": [
+    {
+      "name": "direct-execution-rerun-gate-closed",
+      "env": {
+        "RUN_NATIVE_CAPTURE_COMMANDS": "1",
+        "CAPTURE_CASE_ID": "native-pattern-generated-grid",
+        "CAPTURE_LABEL_FILTER": "busy"
+      },
+      "exitCode": 1,
+      "signal": null,
+      "stderrIncludesClosedGateReason": true,
+      "stoppedBeforeDeviceEvidenceRefresh": true,
+      "stoppedBeforeInteractiveConfirmation": true,
+      "stoppedBeforeCompletionMessage": true,
+      "stdoutTail": [
+        "5. Canonical notes must include App source fingerprint, App source fingerprint files, Evidence reviewed, and Reviewed evidence files for the captured artifacts.",
+        "6. Run native result readiness before apply; capture output alone is not completion evidence.",
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts",
+        "Native rerun gate: blocked_until_new_native_target_signal",
+        "Repeat blocked native attempts: false",
+        "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+        "Acceptable new native target signals:",
+        "- An adb device reports state=device and can launch the app UI.",
+        "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
+        "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
+        "Native case evidence capture parameters valid: native-pattern-generated-grid/busy."
+      ],
+      "stderrTail": [
+        "Native rerun gate is closed; adb-backed native/manual capture is blocked until a new native target signal is available.",
+        "Native rerun gate: blocked_until_new_native_target_signal",
+        "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+        "Acceptable new native target signals:",
+        "- An adb device reports state=device and can launch the app UI.",
+        "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
+        "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
+        "Refresh command: npm run test:native-target-signal"
+      ]
+    },
+    {
+      "name": "confirm-each-rerun-gate-closed",
+      "env": {
+        "RUN_NATIVE_CAPTURE_COMMANDS": "1",
+        "CAPTURE_CASE_ID": "native-pattern-generated-grid",
+        "CAPTURE_LABEL_FILTER": "busy",
+        "RUN_NATIVE_CAPTURE_CONFIRM_EACH": "1"
+      },
+      "exitCode": 1,
+      "signal": null,
+      "stderrIncludesClosedGateReason": true,
+      "stoppedBeforeDeviceEvidenceRefresh": true,
+      "stoppedBeforeInteractiveConfirmation": true,
+      "stoppedBeforeCompletionMessage": true,
+      "stdoutTail": [
+        "5. Canonical notes must include App source fingerprint, App source fingerprint files, Evidence reviewed, and Reviewed evidence files for the captured artifacts.",
+        "6. Run native result readiness before apply; capture output alone is not completion evidence.",
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts",
+        "Native rerun gate: blocked_until_new_native_target_signal",
+        "Repeat blocked native attempts: false",
+        "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+        "Acceptable new native target signals:",
+        "- An adb device reports state=device and can launch the app UI.",
+        "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
+        "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
+        "Native case evidence capture parameters valid: native-pattern-generated-grid/busy."
+      ],
+      "stderrTail": [
+        "Native rerun gate is closed; adb-backed native/manual capture is blocked until a new native target signal is available.",
+        "Native rerun gate: blocked_until_new_native_target_signal",
+        "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+        "Acceptable new native target signals:",
+        "- An adb device reports state=device and can launch the app UI.",
+        "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
+        "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
+        "Refresh command: npm run test:native-target-signal"
+      ]
+    }
+  ],
   "dryRunChecks": [
     {
       "name": "all commands dry run",
@@ -814,6 +893,7 @@
     "generated shell script bootstraps Android SDK platform-tools onto PATH before adb-backed capture",
     "generated shell script refreshes native-device-evidence and requires assessment.deviceEvidenceReady before adb-backed capture",
     "generated shell script prints the native rerun gate before dry-run or adb-backed execution",
+    "generated shell script blocks direct and confirm-each adb-backed capture while the native rerun gate is closed",
     "generated shell script fails fast when filters match zero capture commands",
     "generated shell script rejects malformed CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values before command matching",
     "generated shell script rejects malformed RUN_NATIVE_CAPTURE_* gate values before command matching",
