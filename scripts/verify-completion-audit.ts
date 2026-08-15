@@ -33817,6 +33817,15 @@ const finalCompletionDecisionAudit = {
     nativeManualCaptureManifestReadyCommandCount: nativeManualBlockerSummary.captureManifestReadyCommandCount,
     nativeManualCaptureManifestMissingArtifactCount: nativeManualBlockerSummary.captureManifestMissingArtifactCount,
     nativeManualCaptureManifestInvalidArtifactCount: nativeManualBlockerSummary.captureManifestInvalidArtifactCount,
+    nativeManualArtifactMatrixComplete: nativeManualArtifactCoverageSummary.artifactMatrixComplete,
+    nativeManualExpectedCaptureArtifacts: nativeManualArtifactCoverageSummary.expectedCaptureArtifactCount,
+    nativeManualPresentCaptureArtifacts: nativeManualArtifactCoverageSummary.presentCaptureArtifactCount,
+    nativeManualMissingCaptureArtifacts: nativeManualArtifactCoverageSummary.missingCaptureArtifactCount,
+    nativeManualInvalidCaptureArtifacts: nativeManualArtifactCoverageSummary.invalidCaptureArtifactCount,
+    nativeManualCandidateEvidenceArtifacts: nativeManualArtifactCoverageSummary.candidateEvidenceCount,
+    nativeManualCanonicalNotesFiles: nativeManualArtifactCoverageSummary.canonicalNotesFileCount,
+    nativeManualArtifactReadyCases: nativeManualArtifactCoverageSummary.readyCaseCount,
+    nativeManualArtifactBlockedCases: nativeManualArtifactCoverageSummary.blockedCaseCount,
     nativeManualInvalidCaptureArtifactCount: nativeManualInvalidCaptureArtifactAudit.invalidArtifactCount,
     nativeManualInvalidCaptureArtifactCases: nativeManualInvalidCaptureArtifactAudit.invalidCaseCount,
     nativeManualInvalidCaptureArtifactCommands: nativeManualInvalidCaptureArtifactAudit.invalidCommandCount,
@@ -34503,6 +34512,51 @@ assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.nativeManualResultEntryBlockedCases,
   nativeManualResultEntryCoverageSummary.blockedResultEntryCaseCount,
   "final completion decision audit must inspect blocked result-entry case count",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualArtifactMatrixComplete,
+  true,
+  "final completion decision audit must inspect native/manual artifact matrix completeness",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualExpectedCaptureArtifacts,
+  nativeManualArtifactCoverageSummary.expectedCaptureArtifactCount,
+  "final completion decision audit must inspect expected native/manual capture artifact count",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualPresentCaptureArtifacts,
+  nativeManualArtifactCoverageSummary.presentCaptureArtifactCount,
+  "final completion decision audit must inspect present native/manual capture artifact count",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingCaptureArtifacts,
+  nativeManualArtifactCoverageSummary.missingCaptureArtifactCount,
+  "final completion decision audit must inspect missing native/manual capture artifact count",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureArtifacts,
+  nativeManualArtifactCoverageSummary.invalidCaptureArtifactCount,
+  "final completion decision audit must inspect invalid native/manual capture artifact count",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualCandidateEvidenceArtifacts,
+  nativeManualArtifactCoverageSummary.candidateEvidenceCount,
+  "final completion decision audit must inspect candidate evidence artifact count",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualCanonicalNotesFiles,
+  nativeManualArtifactCoverageSummary.canonicalNotesFileCount,
+  "final completion decision audit must inspect canonical notes file count",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualArtifactReadyCases,
+  0,
+  "final completion decision audit must prove no native/manual artifact cases are ready",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualArtifactBlockedCases,
+  nativeManualArtifactCoverageSummary.blockedCaseCount,
+  "final completion decision audit must inspect blocked native/manual artifact case count",
 );
 assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureArtifactCount,
@@ -36144,6 +36198,7 @@ const completionAuditMarkdown = [
   `  - Native/manual candidate gate/init-not-evidence/skeleton/negative-cases: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCandidateGateClosed}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCandidateInitDefaultBlocked}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCandidateInitNotCompletionEvidence}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCandidateSkeletonPendingCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCandidateSkeletonTodos}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualReadinessNegativeCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualApplyNegativeCases}`,
   `  - Native/manual missing evidence/steps/expected/outcome/files: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredEvidence}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredSteps}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingExpectedResults}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredOutcomeNotes}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingEvidenceFiles}`,
   `  - Native/manual capture commands ready/missing/invalid: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaptureManifestReadyCommandCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaptureManifestMissingArtifactCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaptureManifestInvalidArtifactCount}`,
+  `  - Native/manual artifact matrix expected/present/missing/invalid/candidate/notes/ready/blocked: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualArtifactMatrixComplete}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualExpectedCaptureArtifacts}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualPresentCaptureArtifacts}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingCaptureArtifacts}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureArtifacts}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCandidateEvidenceArtifacts}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCanonicalNotesFiles}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualArtifactReadyCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualArtifactBlockedCases}`,
   `  - Native/manual invalid capture artifacts/cases/commands/reasons/stale/completion-evidence: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureArtifactCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureArtifactCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureArtifactCommands}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureArtifactReasons}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureStaleSourceCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureCompletionEvidence}`,
   `  - Native/manual stale-source evidence/recapture/shortcut cases: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleAppSourceFingerprintEvidence}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleAppSourceRecaptureCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleSourceOnlyCaptureCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualShortcutExcludedCaptureCases}`,
   `  - Native/manual stale-source shortcut/excluded commands: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleSourceOnlyCaptureCommands}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualShortcutExcludedCaptureCommands}`,
@@ -37269,6 +37324,9 @@ assert(
     ) &&
     completionAuditMarkdown.includes(
       `  - Native/manual capture commands ready/missing/invalid: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaptureManifestReadyCommandCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaptureManifestMissingArtifactCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaptureManifestInvalidArtifactCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Native/manual artifact matrix expected/present/missing/invalid/candidate/notes/ready/blocked: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualArtifactMatrixComplete}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualExpectedCaptureArtifacts}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualPresentCaptureArtifacts}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingCaptureArtifacts}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureArtifacts}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCandidateEvidenceArtifacts}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCanonicalNotesFiles}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualArtifactReadyCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualArtifactBlockedCases}`,
     ) &&
     completionAuditMarkdown.includes(
       `  - Native/manual invalid capture artifacts/cases/commands/reasons/stale/completion-evidence: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureArtifactCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureArtifactCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureArtifactCommands}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureArtifactReasons}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureStaleSourceCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureCompletionEvidence}`,
