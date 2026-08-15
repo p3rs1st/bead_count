@@ -26,6 +26,24 @@ type NativeTargetUnblockStep = {
   executableNow: boolean;
 };
 
+type TargetHandoffCompletionBoundary = {
+  isCompletionEvidence: boolean;
+  consistencyVerifierOnly: boolean;
+  waitsForTarget: boolean;
+  connectsToDevice: boolean;
+  launchesApp: boolean;
+  executesNativeManualCases: boolean;
+  collectsNativeEvidence: boolean;
+  createsOrAppliesCompletedCandidate: boolean;
+  editsLiveManualResults: boolean;
+  substitutesForNativeTargetSignal: boolean;
+  clearsCompletionAuditBlockers: boolean;
+  requiresNativeTargetSignal: boolean;
+  requiresRealNativeManualEvidence: boolean;
+  requiresZeroBlockerCompletionAudit: boolean;
+  blockedUntil: string;
+};
+
 type NativeTargetSignalReport = {
   passed: boolean;
   status: NativeRerunGate["status"];
@@ -196,6 +214,24 @@ const assertIncludesAll = (label: string, text: string, snippets: readonly strin
 const assertSameRerunGate = (label: string, actual: NativeRerunGate, expected: NativeRerunGate) => {
   assert.deepEqual(actual, expected, `${label} must mirror the canonical native target rerun gate`);
 };
+const completionBoundary: TargetHandoffCompletionBoundary = {
+  isCompletionEvidence: false,
+  consistencyVerifierOnly: true,
+  waitsForTarget: false,
+  connectsToDevice: false,
+  launchesApp: false,
+  executesNativeManualCases: false,
+  collectsNativeEvidence: false,
+  createsOrAppliesCompletedCandidate: false,
+  editsLiveManualResults: false,
+  substitutesForNativeTargetSignal: false,
+  clearsCompletionAuditBlockers: false,
+  requiresNativeTargetSignal: true,
+  requiresRealNativeManualEvidence: true,
+  requiresZeroBlockerCompletionAudit: true,
+  blockedUntil:
+    "A native target signal is available, native/manual cases run on a real device or stable simulator with saved capture artifacts and completed notes, completed candidate readiness/apply succeeds, and completion audit has zero blockers.",
+};
 
 const targetSignalReport = readJson<NativeTargetSignalReport>(TARGET_SIGNAL_REPORT_PATH);
 const targetSignalMarkdown = readText(TARGET_SIGNAL_MARKDOWN_PATH);
@@ -307,6 +343,42 @@ assert(
   /not complete yet/.test(completionAuditReport.conclusion),
   "completion audit conclusion must keep the unfinished native/manual boundary explicit",
 );
+assert.equal(completionBoundary.isCompletionEvidence, false, "handoff consistency report must not be completion evidence");
+assert.equal(completionBoundary.consistencyVerifierOnly, true, "handoff consistency report must identify verifier-only scope");
+assert.equal(completionBoundary.waitsForTarget, false, "handoff consistency report must not wait for a native target");
+assert.equal(completionBoundary.connectsToDevice, false, "handoff consistency report must not connect to a device");
+assert.equal(completionBoundary.launchesApp, false, "handoff consistency report must not launch the app");
+assert.equal(completionBoundary.executesNativeManualCases, false, "handoff consistency report must not execute native/manual cases");
+assert.equal(completionBoundary.collectsNativeEvidence, false, "handoff consistency report must not collect native evidence");
+assert.equal(
+  completionBoundary.createsOrAppliesCompletedCandidate,
+  false,
+  "handoff consistency report must not create or apply completed candidates",
+);
+assert.equal(completionBoundary.editsLiveManualResults, false, "handoff consistency report must not edit live manual results");
+assert.equal(
+  completionBoundary.substitutesForNativeTargetSignal,
+  false,
+  "handoff consistency report must not substitute for a native target signal",
+);
+assert.equal(completionBoundary.clearsCompletionAuditBlockers, false, "handoff consistency report must not clear blockers");
+assert.equal(completionBoundary.requiresNativeTargetSignal, true, "handoff consistency report must require a native target signal");
+assert.equal(
+  completionBoundary.requiresRealNativeManualEvidence,
+  true,
+  "handoff consistency report must require real native/manual evidence",
+);
+assert.equal(
+  completionBoundary.requiresZeroBlockerCompletionAudit,
+  true,
+  "handoff consistency report must require a zero-blocker completion audit",
+);
+assert(
+  completionBoundary.blockedUntil.includes("native target signal") &&
+    completionBoundary.blockedUntil.includes("real device or stable simulator") &&
+    completionBoundary.blockedUntil.includes("zero blockers"),
+  "handoff consistency report boundary must name target, real evidence, and final audit gates",
+);
 assert.equal(
   handoffReport.recommendedSession.finalizationHandoff.guardrails.candidateMustBeSeparateFromLiveResults,
   true,
@@ -407,12 +479,13 @@ let report = {
   connectedDeviceSequence: handoffReport.recommendedSession.recommendedConnectedDeviceSequence,
   nextRequiredGate: completionAuditReport.nextRequiredGate,
   nextRecommendedCapture: handoffReport.recommendedSession.nextRecommendedCapture,
-  completionBoundary: {
+  completionStatus: {
     targetSignal: targetSignalReport.completionBoundary,
     completionAchieved: completionAuditReport.completionAchieved,
     blockerCount: completionAuditReport.blockerCount,
     conclusion: completionAuditReport.conclusion,
   },
+  completionBoundary,
   limitation:
     "This verifier checks native target, handoff, and completion-audit consistency only. It does not connect to a device, wait for a target, collect native/manual evidence, create result candidates, apply manual results, or prove completion.",
 };

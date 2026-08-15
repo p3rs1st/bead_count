@@ -7073,7 +7073,7 @@ const nativeTargetHandoffConsistencyReport = JSON.parse(
   postSignalFullCommands: string[];
   handoffPostSignalFullCommands: string[];
   connectedDeviceSequence: string[];
-  completionBoundary: {
+  completionStatus: {
     targetSignal: {
       isCompletionEvidence: boolean;
       recordsManualCaseEvidence: boolean;
@@ -7082,6 +7082,23 @@ const nativeTargetHandoffConsistencyReport = JSON.parse(
     completionAchieved: boolean;
     blockerCount: number;
     conclusion: string;
+  };
+  completionBoundary: {
+    isCompletionEvidence: boolean;
+    consistencyVerifierOnly: boolean;
+    waitsForTarget: boolean;
+    connectsToDevice: boolean;
+    launchesApp: boolean;
+    executesNativeManualCases: boolean;
+    collectsNativeEvidence: boolean;
+    createsOrAppliesCompletedCandidate: boolean;
+    editsLiveManualResults: boolean;
+    substitutesForNativeTargetSignal: boolean;
+    clearsCompletionAuditBlockers: boolean;
+    requiresNativeTargetSignal: boolean;
+    requiresRealNativeManualEvidence: boolean;
+    requiresZeroBlockerCompletionAudit: boolean;
+    blockedUntil: string;
   };
   limitation: string;
 };
@@ -13300,18 +13317,111 @@ assert(
   "native target handoff consistency report must include interactive native/manual capture in the connected-device sequence",
 );
 assert.equal(
-  nativeTargetHandoffConsistencyReport.completionBoundary.targetSignal.isCompletionEvidence,
+  nativeTargetHandoffConsistencyReport.completionStatus.targetSignal.isCompletionEvidence,
   false,
   "native target handoff consistency report must keep target signal separate from completion evidence",
 );
 assert.equal(
-  nativeTargetHandoffConsistencyReport.completionBoundary.completionAchieved,
+  nativeTargetHandoffConsistencyReport.completionStatus.completionAchieved,
   false,
   "native target handoff consistency report must mirror the incomplete completion audit status",
 );
 assert(
-  nativeTargetHandoffConsistencyReport.completionBoundary.blockerCount > 0,
+  nativeTargetHandoffConsistencyReport.completionStatus.blockerCount > 0,
   "native target handoff consistency report must expose current completion blockers",
+);
+assert.deepEqual(
+  nativeTargetHandoffConsistencyReport.completionBoundary,
+  {
+    isCompletionEvidence: false,
+    consistencyVerifierOnly: true,
+    waitsForTarget: false,
+    connectsToDevice: false,
+    launchesApp: false,
+    executesNativeManualCases: false,
+    collectsNativeEvidence: false,
+    createsOrAppliesCompletedCandidate: false,
+    editsLiveManualResults: false,
+    substitutesForNativeTargetSignal: false,
+    clearsCompletionAuditBlockers: false,
+    requiresNativeTargetSignal: true,
+    requiresRealNativeManualEvidence: true,
+    requiresZeroBlockerCompletionAudit: true,
+    blockedUntil:
+      "A native target signal is available, native/manual cases run on a real device or stable simulator with saved capture artifacts and completed notes, completed candidate readiness/apply succeeds, and completion audit has zero blockers.",
+  },
+  "native target handoff consistency report must expose a structured verifier-only completion boundary",
+);
+assert.equal(
+  nativeTargetHandoffConsistencyReport.completionBoundary.isCompletionEvidence,
+  false,
+  "native target handoff consistency report must not be completion evidence",
+);
+assert.equal(
+  nativeTargetHandoffConsistencyReport.completionBoundary.consistencyVerifierOnly,
+  true,
+  "native target handoff consistency report must identify consistency-verifier-only scope",
+);
+assert.equal(
+  nativeTargetHandoffConsistencyReport.completionBoundary.waitsForTarget,
+  false,
+  "native target handoff consistency report must not wait for native targets",
+);
+assert.equal(
+  nativeTargetHandoffConsistencyReport.completionBoundary.connectsToDevice,
+  false,
+  "native target handoff consistency report must not connect to a device",
+);
+assert.equal(
+  nativeTargetHandoffConsistencyReport.completionBoundary.executesNativeManualCases,
+  false,
+  "native target handoff consistency report must not execute native/manual cases",
+);
+assert.equal(
+  nativeTargetHandoffConsistencyReport.completionBoundary.collectsNativeEvidence,
+  false,
+  "native target handoff consistency report must not collect native evidence",
+);
+assert.equal(
+  nativeTargetHandoffConsistencyReport.completionBoundary.createsOrAppliesCompletedCandidate,
+  false,
+  "native target handoff consistency report must not create or apply completed candidates",
+);
+assert.equal(
+  nativeTargetHandoffConsistencyReport.completionBoundary.editsLiveManualResults,
+  false,
+  "native target handoff consistency report must not edit live manual results",
+);
+assert.equal(
+  nativeTargetHandoffConsistencyReport.completionBoundary.substitutesForNativeTargetSignal,
+  false,
+  "native target handoff consistency report must not substitute for the native target signal",
+);
+assert.equal(
+  nativeTargetHandoffConsistencyReport.completionBoundary.clearsCompletionAuditBlockers,
+  false,
+  "native target handoff consistency report must not clear completion audit blockers",
+);
+assert.equal(
+  nativeTargetHandoffConsistencyReport.completionBoundary.requiresNativeTargetSignal,
+  true,
+  "native target handoff consistency report must require a native target signal",
+);
+assert.equal(
+  nativeTargetHandoffConsistencyReport.completionBoundary.requiresRealNativeManualEvidence,
+  true,
+  "native target handoff consistency report must require real native/manual evidence",
+);
+assert.equal(
+  nativeTargetHandoffConsistencyReport.completionBoundary.requiresZeroBlockerCompletionAudit,
+  true,
+  "native target handoff consistency report must require a zero-blocker completion audit",
+);
+assert(
+  nativeTargetHandoffConsistencyReport.completionBoundary.blockedUntil.includes("native target signal") &&
+    nativeTargetHandoffConsistencyReport.completionBoundary.blockedUntil.includes("real device or stable simulator") &&
+    nativeTargetHandoffConsistencyReport.completionBoundary.blockedUntil.includes("zero blockers"),
+  "native target handoff consistency report boundary must name native target, real evidence, and final audit gates",
 );
 assert(
   /does not connect to a device/.test(nativeTargetHandoffConsistencyReport.limitation) &&
@@ -34275,8 +34385,8 @@ let report = {
       passed: nativeTargetHandoffConsistencyReport.passed,
       status: nativeTargetHandoffConsistencyReport.status,
       postSignalEntryCommands: nativeTargetHandoffConsistencyReport.postSignalEntryCommands,
-      completionAchieved: nativeTargetHandoffConsistencyReport.completionBoundary.completionAchieved,
-      blockerCount: nativeTargetHandoffConsistencyReport.completionBoundary.blockerCount,
+      completionAchieved: nativeTargetHandoffConsistencyReport.completionStatus.completionAchieved,
+      blockerCount: nativeTargetHandoffConsistencyReport.completionStatus.blockerCount,
     },
     nativeTargetHandoffConsistencyLimitation: nativeTargetHandoffConsistencyReport.limitation,
     nativeDirectBuildAttemptResult: nativeDirectBuildAttemptReport.observedAttempt.gradleBuild.result,

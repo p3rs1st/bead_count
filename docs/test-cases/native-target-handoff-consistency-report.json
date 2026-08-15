@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-15T09:36:22.047Z",
+  "generatedAt": "2026-08-15T09:45:43.415Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-target-handoff-consistency.ts",
-      "sha256": "0201296042ece30157d2a43be2bf527141de1bd1800f7b5c5cc55008b3450880"
+      "sha256": "04b4c8a07e448dbd4de2a00fcf9f18bf77d0767e78345d04e9c8cec5a91bdac4"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -19,11 +19,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "be31748d93380f9dfb02eb9fbfaea065ec8af6c74d6d108aae204f6c5b361161"
+      "sha256": "42edbde90b819c7b2482b1a3305fce0a871b5e7333ae6adf30db0dc10861b898"
     },
     {
       "file": "docs/test-cases/native-manual-handoff.md",
-      "sha256": "41be306e82cd105df02338ded99789dd64c19737ece7ad9f484a0c51355e92f2"
+      "sha256": "c391a3b7031f1b7e567b8d9a8a81cd23b05cbac7dba573dabdb22262ddddeb36"
     },
     {
       "file": "docs/verification.md",
@@ -249,7 +249,7 @@
       ]
     }
   },
-  "completionBoundary": {
+  "completionStatus": {
     "targetSignal": {
       "isCompletionEvidence": false,
       "launchesApp": false,
@@ -263,6 +263,23 @@
     "completionAchieved": false,
     "blockerCount": 9,
     "conclusion": "The goal is not complete yet. Automated Web/core/static coverage is strong, but native runtime and manual visual/gesture validation remain unfinished."
+  },
+  "completionBoundary": {
+    "isCompletionEvidence": false,
+    "consistencyVerifierOnly": true,
+    "waitsForTarget": false,
+    "connectsToDevice": false,
+    "launchesApp": false,
+    "executesNativeManualCases": false,
+    "collectsNativeEvidence": false,
+    "createsOrAppliesCompletedCandidate": false,
+    "editsLiveManualResults": false,
+    "substitutesForNativeTargetSignal": false,
+    "clearsCompletionAuditBlockers": false,
+    "requiresNativeTargetSignal": true,
+    "requiresRealNativeManualEvidence": true,
+    "requiresZeroBlockerCompletionAudit": true,
+    "blockedUntil": "A native target signal is available, native/manual cases run on a real device or stable simulator with saved capture artifacts and completed notes, completed candidate readiness/apply succeeds, and completion audit has zero blockers."
   },
   "limitation": "This verifier checks native target, handoff, and completion-audit consistency only. It does not connect to a device, wait for a target, collect native/manual evidence, create result candidates, apply manual results, or prove completion."
 }
