@@ -13596,6 +13596,11 @@ assert(
   Object.values(nativeTargetHandoffConsistencyReport.consistencyChecks).every(Boolean),
   "native target handoff consistency report must pass every consistency check",
 );
+assert.equal(
+  nativeTargetHandoffConsistencyReport.consistencyChecks.nextRequiredGateMirrorsTopLevel,
+  true,
+  "native target handoff consistency report must explicitly prove the next required gate mirrors completion-audit top-level gate fields",
+);
 assert.deepEqual(
   nativeTargetHandoffConsistencyReport.canonicalRerunGate,
   nativeTargetSignalReport.rerunGate,
@@ -35524,6 +35529,8 @@ let report = {
     nativeTargetHandoffConsistencyStatus: {
       passed: nativeTargetHandoffConsistencyReport.passed,
       status: nativeTargetHandoffConsistencyReport.status,
+      nextRequiredGateMirrorsTopLevel:
+        nativeTargetHandoffConsistencyReport.consistencyChecks.nextRequiredGateMirrorsTopLevel,
       postSignalEntryCommands: nativeTargetHandoffConsistencyReport.postSignalEntryCommands,
       completionAchieved: nativeTargetHandoffConsistencyReport.completionStatus.completionAchieved,
       blockerCount: nativeTargetHandoffConsistencyReport.completionStatus.blockerCount,
@@ -35704,6 +35711,7 @@ const completionAuditMarkdown = [
   `- Guarded native session command: \`${guardedNativeSessionCommand.command}\``,
   `- Guarded native session executable now: ${guardedNativeSessionCommand.executableNow}`,
   `- Closed native target gate boundary: ${closedNativeTargetGateBoundaryAudit.status}`,
+  `- Native target handoff next gate mirrors top level: ${nativeTargetHandoffConsistencyReport.consistencyChecks.nextRequiredGateMirrorsTopLevel}`,
   `- Diagnostic actions allowed now: ${closedNativeTargetGateBoundaryAudit.diagnosticActionsAllowedNow}`,
   `- Wait helper executable now: ${closedNativeTargetGateBoundaryAudit.waitHelper.executableNow}`,
   `- Post-signal actions executable now: ${closedNativeTargetGateBoundaryAudit.postSignalActionsExecutableNow}`,
@@ -36682,6 +36690,9 @@ assert(
     ) &&
     completionAuditMarkdown.includes(
       `- Closed native target gate boundary: ${closedNativeTargetGateBoundaryAudit.status}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Native target handoff next gate mirrors top level: ${nativeTargetHandoffConsistencyReport.consistencyChecks.nextRequiredGateMirrorsTopLevel}`,
     ) &&
     completionAuditMarkdown.includes(
       `- Diagnostic actions allowed now: ${closedNativeTargetGateBoundaryAudit.diagnosticActionsAllowedNow}`,
