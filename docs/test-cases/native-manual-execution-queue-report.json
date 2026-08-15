@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-15T00:01:01.451Z",
+  "generatedAt": "2026-08-15T00:14:47.401Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
-      "sha256": "41dca53fab408773125a2d541a08559ab85455f9b9e9c541803ef0f870b442f2"
+      "sha256": "a3034308c7d30fb841ea1822330526655c3a0e65b1616010b336a68022b05640"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -6882,5 +6882,15 @@
     "git diff --check"
   ],
   "manualCasesStillRequired": true,
+  "completionBoundary": {
+    "isCompletionEvidence": false,
+    "resultEntryAidOnly": false,
+    "connectsToDevice": false,
+    "collectsNativeEvidence": false,
+    "createsOrAppliesCompletedCandidate": false,
+    "editsLiveManualResults": false,
+    "requiresRealNativeManualEvidence": true,
+    "blockedUntil": "native-target-signal"
+  },
   "limitation": "This queue is derived from the manual/native plan, pending result draft, evidence gap report, and handoff report. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows; it does not edit manual-native-results.json; and it must not be treated as completion evidence."
 }

@@ -1305,6 +1305,16 @@ let report = {
   resultEntryCompletionBoundary: nativeManualResultEntryCompletionBoundary,
   finalizationCommands,
   manualCasesStillRequired: evidenceGapsReport.manualCasesStillRequired,
+  completionBoundary: {
+    isCompletionEvidence: false,
+    resultEntryAidOnly: false,
+    connectsToDevice: false,
+    collectsNativeEvidence: false,
+    createsOrAppliesCompletedCandidate: false,
+    editsLiveManualResults: false,
+    requiresRealNativeManualEvidence: true,
+    blockedUntil: "native-target-signal",
+  },
   limitation:
     "This queue is derived from the manual/native plan, pending result draft, evidence gap report, and handoff report. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows; it does not edit manual-native-results.json; and it must not be treated as completion evidence.",
 };

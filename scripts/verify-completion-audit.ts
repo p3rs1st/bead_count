@@ -7368,6 +7368,7 @@ const nativeManualExecutionQueueReport = JSON.parse(readText("docs/test-cases/na
   resultEntryCompletionBoundary: CompletionBoundary;
   finalizationCommands: string[];
   manualCasesStillRequired: boolean;
+  completionBoundary: CompletionBoundary;
   limitation: string;
 };
 const nativeManualExecutionQueueChecklist = readText("docs/test-cases/native-manual-execution-queue.md");
@@ -15610,6 +15611,20 @@ assert(
     /does not edit manual-native-results\.json/.test(nativeManualExecutionQueueReport.limitation) &&
     /must not be treated as completion evidence/.test(nativeManualExecutionQueueReport.limitation),
   "native manual execution queue limitation must keep completion boundary explicit",
+);
+assert.deepEqual(
+  nativeManualExecutionQueueReport.completionBoundary,
+  {
+    isCompletionEvidence: false,
+    resultEntryAidOnly: false,
+    connectsToDevice: false,
+    collectsNativeEvidence: false,
+    createsOrAppliesCompletedCandidate: false,
+    editsLiveManualResults: false,
+    requiresRealNativeManualEvidence: true,
+    blockedUntil: "native-target-signal",
+  },
+  "native manual execution queue report must expose a structured non-completion boundary",
 );
 assertSourceSnapshotsCurrent(
   "native manual capture commands report",
