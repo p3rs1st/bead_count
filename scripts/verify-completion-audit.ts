@@ -33879,6 +33879,13 @@ const finalCompletionDecisionAudit = {
     finalizationStepsRequiringCandidate: nativeManualFinalizationSequenceAudit.requiresCompletedCandidateCount,
     finalizationStepsRequiringAppliedResults: nativeManualFinalizationSequenceAudit.requiresAppliedResultsCount,
     completionEvidenceFinalizationSteps: nativeManualFinalizationSequenceAudit.completionEvidenceStepCount,
+    finalizationCommandCount: nativeManualFinalizationSequenceAudit.commandSequenceSummary.commandCount,
+    finalizationFirstCommand: nativeManualFinalizationSequenceAudit.commandSequenceSummary.firstCommand,
+    finalizationLastCommand: nativeManualFinalizationSequenceAudit.commandSequenceSummary.lastCommand,
+    finalizationCandidateInitCompletionEvidence:
+      !nativeManualFinalizationSequenceAudit.finalizationHandoff.guardrails.initializationDoesNotCreateCompletionEvidence,
+    finalizationRequiresZeroBlockerAudit:
+      nativeManualFinalizationSequenceAudit.finalizationHandoff.guardrails.completionEvidenceRequiresZeroBlockerAudit,
     deferredUntilTargetSignalCommands: closedNativeTargetGateBoundaryAudit.deferredUntilTargetSignalCommands.length,
     prohibitedPreSignalActions: closedNativeTargetGateBoundaryAudit.prohibitedPreSignalActions.length,
     requiredSignalSources: closedNativeTargetGateBoundaryAudit.requiredSignalSources.length,
@@ -34651,6 +34658,31 @@ assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureCompletionEvidence,
   false,
   "final completion decision audit must prove invalid capture artifact audit is not completion evidence",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.finalizationCommandCount,
+  nativeManualFinalizationSequenceAudit.commandSequenceSummary.commandCount,
+  "final completion decision audit must inspect native/manual finalization command count",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstCommand,
+  nativeManualFinalizationSequenceAudit.commandSequenceSummary.firstCommand,
+  "final completion decision audit must inspect native/manual finalization first command",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.finalizationLastCommand,
+  nativeManualFinalizationSequenceAudit.commandSequenceSummary.lastCommand,
+  "final completion decision audit must inspect native/manual finalization last command",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.finalizationCandidateInitCompletionEvidence,
+  false,
+  "final completion decision audit must prove completed-candidate initialization is not completion evidence",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.finalizationRequiresZeroBlockerAudit,
+  true,
+  "final completion decision audit must expose that finalization requires a zero-blocker audit",
 );
 assert.equal(finalCompletionDecisionAudit.proxySignalsRejected.length, 72, "final completion decision audit must list rejected proxy signals");
 assert(
@@ -36281,6 +36313,8 @@ const completionAuditMarkdown = [
   `  - Native/manual blocker case/evidence refs: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseReferences}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredEvidenceReferences}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredStepReferences}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingExpectedResultReferences}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredOutcomeNoteReferences}`,
   `  - Native/manual blocker capture refs missing/invalid: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingCaptureArtifactReferences}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureArtifactReferences}`,
   `  - Finalization steps/blocked/satisfied/target/candidate/applied/completion-evidence: ${finalCompletionDecisionAudit.inspectedEvidence.finalizationSteps}/${finalCompletionDecisionAudit.inspectedEvidence.blockedFinalizationSteps}/${finalCompletionDecisionAudit.inspectedEvidence.satisfiedFinalizationSteps}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationStepsRequiringConnectedNativeTarget}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationStepsRequiringCandidate}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationStepsRequiringAppliedResults}/${finalCompletionDecisionAudit.inspectedEvidence.completionEvidenceFinalizationSteps}`,
+  `  - Finalization commands/init-completion-evidence/zero-blocker-required: ${finalCompletionDecisionAudit.inspectedEvidence.finalizationCommandCount}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationCandidateInitCompletionEvidence}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationRequiresZeroBlockerAudit}`,
+  `  - Finalization first/last command: \`${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstCommand}\` / \`${finalCompletionDecisionAudit.inspectedEvidence.finalizationLastCommand}\``,
   `  - Closed-gate deferred/prohibited/signal/boundary counts: ${finalCompletionDecisionAudit.inspectedEvidence.deferredUntilTargetSignalCommands}/${finalCompletionDecisionAudit.inspectedEvidence.prohibitedPreSignalActions}/${finalCompletionDecisionAudit.inspectedEvidence.requiredSignalSources}/${finalCompletionDecisionAudit.inspectedEvidence.completionBoundaryRequirements}`,
   "- Proxy signals rejected as completion evidence:",
   ...finalCompletionDecisionAudit.proxySignalsRejected.flatMap((signal) => [
@@ -37426,6 +37460,12 @@ assert(
     ) &&
     completionAuditMarkdown.includes(
       `  - Finalization steps/blocked/satisfied/target/candidate/applied/completion-evidence: ${finalCompletionDecisionAudit.inspectedEvidence.finalizationSteps}/${finalCompletionDecisionAudit.inspectedEvidence.blockedFinalizationSteps}/${finalCompletionDecisionAudit.inspectedEvidence.satisfiedFinalizationSteps}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationStepsRequiringConnectedNativeTarget}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationStepsRequiringCandidate}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationStepsRequiringAppliedResults}/${finalCompletionDecisionAudit.inspectedEvidence.completionEvidenceFinalizationSteps}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Finalization commands/init-completion-evidence/zero-blocker-required: ${finalCompletionDecisionAudit.inspectedEvidence.finalizationCommandCount}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationCandidateInitCompletionEvidence}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationRequiresZeroBlockerAudit}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Finalization first/last command: \`${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstCommand}\` / \`${finalCompletionDecisionAudit.inspectedEvidence.finalizationLastCommand}\``,
     ) &&
     completionAuditMarkdown.includes(
       `  - Closed-gate deferred/prohibited/signal/boundary counts: ${finalCompletionDecisionAudit.inspectedEvidence.deferredUntilTargetSignalCommands}/${finalCompletionDecisionAudit.inspectedEvidence.prohibitedPreSignalActions}/${finalCompletionDecisionAudit.inspectedEvidence.requiredSignalSources}/${finalCompletionDecisionAudit.inspectedEvidence.completionBoundaryRequirements}`,
