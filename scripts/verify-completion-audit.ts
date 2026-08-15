@@ -8079,6 +8079,7 @@ const nativeManualExecutionQueueNegativeReport = JSON.parse(
   };
   preservedReports: Record<string, string>;
   assertions: string[];
+  completionBoundary: CompletionBoundary;
   limitation: string;
 };
 const nativeManualResultCandidateInitReport = JSON.parse(
@@ -17720,6 +17721,20 @@ assert(
     /malformed upstream capture labels are rejected/.test(nativeManualExecutionQueueNegativeReport.limitation) &&
     /does not execute native picker/.test(nativeManualExecutionQueueNegativeReport.limitation),
   "native manual execution queue negative limitation must keep artifact and native-execution boundaries explicit",
+);
+assert.deepEqual(
+  nativeManualExecutionQueueNegativeReport.completionBoundary,
+  {
+    isCompletionEvidence: false,
+    resultEntryAidOnly: false,
+    connectsToDevice: false,
+    collectsNativeEvidence: false,
+    createsOrAppliesCompletedCandidate: false,
+    editsLiveManualResults: false,
+    requiresRealNativeManualEvidence: true,
+    blockedUntil: "native-target-signal",
+  },
+  "native manual execution queue negative report must expose a structured non-completion boundary",
 );
 assertSourceSnapshotsCurrent(
   "native manual result candidate init report",

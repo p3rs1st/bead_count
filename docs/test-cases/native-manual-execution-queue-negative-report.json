@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-15T01:34:08.681Z",
+  "generatedAt": "2026-08-15T01:50:00.486Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue-negative.ts",
-      "sha256": "8bdba4307a6b38372624a9d8c2849de4decbac01bc1f93a4a9288c93df984447"
+      "sha256": "5a8e91159b3eb862cccdce613b6d03c13380198ec7dcc281705e8f37e1d4d9d1"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -27,11 +27,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-      "sha256": "122b75bc3f44d4e5c0120b7e6f8c7bcb442b0eb994806c191ac9064cef3d1af9"
+      "sha256": "d91a16bc4ae42c980f7892899a73adf78fd667a0b2e2e6171a6cf8fce5322b78"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "ede5175bf30f5be595b6aa87cb7fbb95ccbe770591e4f7ffa87571c23b972825"
+      "sha256": "fd531d4fd5b5c91031163a0f297311839c7034262b01cff7d652752ddab5e203"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -168,8 +168,8 @@
     "queueChecklist": "f9f3c4552abfa4a1c57f3f8fda0ad876f43b27f84129bd10ef1cb0844fe0bf41",
     "candidateSkeleton": "d9a7bd7dea73b53039ce4e5e6875679fa8a64486f3ae29871060aa7d77eefbb0",
     "draftReport": "a50b131c99f56069fe79923ffb7dd06d7158721838d7e83f3f27e88f2b2e6977",
-    "evidenceGapsReport": "122b75bc3f44d4e5c0120b7e6f8c7bcb442b0eb994806c191ac9064cef3d1af9",
-    "handoffReport": "ede5175bf30f5be595b6aa87cb7fbb95ccbe770591e4f7ffa87571c23b972825"
+    "evidenceGapsReport": "d91a16bc4ae42c980f7892899a73adf78fd667a0b2e2e6171a6cf8fce5322b78",
+    "handoffReport": "fd531d4fd5b5c91031163a0f297311839c7034262b01cff7d652752ddab5e203"
   },
   "assertions": [
     "a zero-byte expected capture artifact remains in missingArtifacts",
@@ -180,5 +180,15 @@
     "malformed upstream capture labels fail queue generation before result entry",
     "temporary queue inputs, queue outputs, and the zero-byte fixture are restored before this report is written"
   ],
+  "completionBoundary": {
+    "isCompletionEvidence": false,
+    "resultEntryAidOnly": false,
+    "connectsToDevice": false,
+    "collectsNativeEvidence": false,
+    "createsOrAppliesCompletedCandidate": false,
+    "editsLiveManualResults": false,
+    "requiresRealNativeManualEvidence": true,
+    "blockedUntil": "native-target-signal"
+  },
   "limitation": "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence, incomplete capture manifests fail queue generation, duplicated upstream capture commands are rejected before result entry, and malformed upstream capture labels are rejected before result entry. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows."
 }
