@@ -33720,6 +33720,7 @@ const finalCompletionDecisionAudit = {
     nativeTargetAcceptableNewSignals: nativeManualTargetSignalIntakeAudit.acceptableNewSignals,
     nativeTargetAcceptableNewSignalCount: nativeManualTargetSignalIntakeAudit.acceptableNewSignals.length,
     currentWaitActionExecutableNow: currentWaitAction.executableNow,
+    currentWaitActionDetail: currentWaitAction,
     diagnosticActionsAllowedNow: closedNativeTargetGateBoundaryAudit.diagnosticActionsAllowedNow,
     diagnosticActionCount: nativeManualTargetSignalIntakeAudit.currentDiagnosticActions.length,
     currentDiagnosticActionList: nativeManualTargetSignalIntakeAudit.currentDiagnosticActions,
@@ -33737,6 +33738,7 @@ const finalCompletionDecisionAudit = {
     postSignalActionsExecutableNow: afterTargetSignalActions.filter((action) => action.executableNow).length,
     postSignalActionsBlockedNow: afterTargetSignalActions.filter((action) => !action.executableNow).length,
     verificationCommandsAfterNewSignalCount: verificationCommandsAfterNewSignal.length,
+    verificationCommandsAfterNewSignalList: verificationCommandsAfterNewSignal,
     postSignalGuidanceSurfaceCount: postSignalGuidanceSurfaceAudit.surfaceCount,
     postSignalGuidanceCommandCount: postSignalGuidanceSurfaceAudit.commandCount,
     postSignalGuidanceIncompleteSurfaces: postSignalGuidanceSurfaceAudit.surfaces.filter(
@@ -34489,6 +34491,21 @@ assert.equal(
   currentWaitAction.executableNow,
   "final completion decision audit must inspect the current wait action executability",
 );
+assert.deepEqual(
+  finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionDetail,
+  currentWaitAction,
+  "final completion decision audit must expose current wait action details",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionDetail.command,
+  nativeTargetWaitCommand,
+  "final completion decision audit current wait action detail must expose the canonical wait command",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionDetail.evidence,
+  nativeTargetWaitEvidence,
+  "final completion decision audit current wait action detail must expose the canonical wait evidence",
+);
 assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionsAllowedNow,
   closedNativeTargetGateBoundaryAudit.diagnosticActionsAllowedNow,
@@ -34563,6 +34580,16 @@ assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.verificationCommandsAfterNewSignalCount,
   verificationCommandsAfterNewSignal.length,
   "final completion decision audit must inspect the post-signal verification command count",
+);
+assert.deepEqual(
+  finalCompletionDecisionAudit.inspectedEvidence.verificationCommandsAfterNewSignalList,
+  verificationCommandsAfterNewSignal,
+  "final completion decision audit must expose the full post-signal verification command sequence",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.verificationCommandsAfterNewSignalList.length,
+  finalCompletionDecisionAudit.inspectedEvidence.verificationCommandsAfterNewSignalCount,
+  "final completion decision audit post-signal verification command list must align with its count",
 );
 assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.postSignalGuidanceSurfaceCount,
@@ -36579,6 +36606,10 @@ const completionAuditMarkdown = [
   "  - Native target acceptable new signals:",
   formatMarkdownList(finalCompletionDecisionAudit.inspectedEvidence.nativeTargetAcceptableNewSignals),
   `  - Current wait/diagnostic/guarded-session executable now: ${finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionExecutableNow}/${finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionsAllowedNow}/${finalCompletionDecisionAudit.inspectedEvidence.guardedNativeSessionExecutableNow}`,
+  "  - Current wait action:",
+  `    - ${finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionDetail.id}: executableNow=${finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionDetail.executableNow}`,
+  `      - Command: \`${finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionDetail.command}\``,
+  `      - Evidence: \`${finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionDetail.evidence}\``,
   `  - Diagnostic actions count/executable/completion-evidence: ${finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionCount}/${finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionsExecutableNow}/${finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionsCompletionEvidence}`,
   "  - Current diagnostic actions:",
   ...finalCompletionDecisionAudit.inspectedEvidence.currentDiagnosticActionList.flatMap(
@@ -36599,6 +36630,8 @@ const completionAuditMarkdown = [
     ],
   ),
   `  - Verification commands after new signal: ${finalCompletionDecisionAudit.inspectedEvidence.verificationCommandsAfterNewSignalCount}`,
+  "  - Verification command sequence after new signal:",
+  formatMarkdownCommandSequence(finalCompletionDecisionAudit.inspectedEvidence.verificationCommandsAfterNewSignalList),
   `  - Post-signal guidance surfaces/commands/incomplete/unordered: ${finalCompletionDecisionAudit.inspectedEvidence.postSignalGuidanceSurfaceCount}/${finalCompletionDecisionAudit.inspectedEvidence.postSignalGuidanceCommandCount}/${finalCompletionDecisionAudit.inspectedEvidence.postSignalGuidanceIncompleteSurfaces}/${finalCompletionDecisionAudit.inspectedEvidence.postSignalGuidanceUnorderedSurfaces}`,
   `  - Native/manual clean state/candidate/live protected: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCleanStatePassed}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualDefaultCompletedCandidateExists}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualLiveResultsMatchesGitHead}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualLiveResultsProtectedUntilCandidateApply}`,
   `  - Native/manual temp/forbidden/readiness/apply: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualKnownTempEntriesPresent}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualResidualTempEntries}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualForbiddenEvidenceEntriesPresent}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualReadinessReadyForApply}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualApplyApplied}`,
@@ -37751,6 +37784,15 @@ assert(
       `  - Current wait/diagnostic/guarded-session executable now: ${finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionExecutableNow}/${finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionsAllowedNow}/${finalCompletionDecisionAudit.inspectedEvidence.guardedNativeSessionExecutableNow}`,
     ) &&
     completionAuditMarkdown.includes(
+      `    - ${finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionDetail.id}: executableNow=${finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionDetail.executableNow}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `      - Command: \`${finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionDetail.command}\``,
+    ) &&
+    completionAuditMarkdown.includes(
+      `      - Evidence: \`${finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionDetail.evidence}\``,
+    ) &&
+    completionAuditMarkdown.includes(
       `  - Diagnostic actions count/executable/completion-evidence: ${finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionCount}/${finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionsExecutableNow}/${finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionsCompletionEvidence}`,
     ) &&
     finalCompletionDecisionAudit.inspectedEvidence.currentDiagnosticActionList.every(
@@ -37775,6 +37817,9 @@ assert(
     ) &&
     completionAuditMarkdown.includes(
       `  - Verification commands after new signal: ${finalCompletionDecisionAudit.inspectedEvidence.verificationCommandsAfterNewSignalCount}`,
+    ) &&
+    finalCompletionDecisionAudit.inspectedEvidence.verificationCommandsAfterNewSignalList.every((command: string) =>
+      completionAuditMarkdown.includes(`  - \`${command}\``),
     ) &&
     completionAuditMarkdown.includes(
       `  - Post-signal guidance surfaces/commands/incomplete/unordered: ${finalCompletionDecisionAudit.inspectedEvidence.postSignalGuidanceSurfaceCount}/${finalCompletionDecisionAudit.inspectedEvidence.postSignalGuidanceCommandCount}/${finalCompletionDecisionAudit.inspectedEvidence.postSignalGuidanceIncompleteSurfaces}/${finalCompletionDecisionAudit.inspectedEvidence.postSignalGuidanceUnorderedSurfaces}`,
