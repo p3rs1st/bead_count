@@ -33706,6 +33706,11 @@ const finalCompletionDecisionAudit = {
     nativeManualRequiredCases: nativeManualExecutionQueueReport.plan.requiredCaseCount,
     nativeManualReadyCases: nativeManualNextActionReadinessAudit.readyCaseCount,
     nativeManualBlockedCases: nativeManualNextActionReadinessAudit.blockedCaseCount,
+    finalizationSteps: nativeManualFinalizationSequenceAudit.stepCount,
+    blockedFinalizationSteps: nativeManualFinalizationSequenceAudit.blockedStepCount,
+    finalizationStepsRequiringCandidate: nativeManualFinalizationSequenceAudit.requiresCompletedCandidateCount,
+    finalizationStepsRequiringAppliedResults: nativeManualFinalizationSequenceAudit.requiresAppliedResultsCount,
+    completionEvidenceFinalizationSteps: nativeManualFinalizationSequenceAudit.completionEvidenceStepCount,
     deferredUntilTargetSignalCommands: closedNativeTargetGateBoundaryAudit.deferredUntilTargetSignalCommands.length,
     prohibitedPreSignalActions: closedNativeTargetGateBoundaryAudit.prohibitedPreSignalActions.length,
     requiredSignalSources: closedNativeTargetGateBoundaryAudit.requiredSignalSources.length,
@@ -35794,6 +35799,7 @@ const completionAuditMarkdown = [
   `  - Completion claim mismatches: ${finalCompletionDecisionAudit.inspectedEvidence.completionClaimMismatches}`,
   `  - Proxy artifact groups/mapped/rejected/missing: ${finalCompletionDecisionAudit.inspectedEvidence.proxyArtifactGroups}/${finalCompletionDecisionAudit.inspectedEvidence.proxyMappedArtifactGroups}/${finalCompletionDecisionAudit.inspectedEvidence.rejectedProxySignals}/${finalCompletionDecisionAudit.inspectedEvidence.missingProxyArtifactGroups + finalCompletionDecisionAudit.inspectedEvidence.missingRejectedProxySignals}`,
   `  - Native/manual required/ready/blocked cases: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualRequiredCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualReadyCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualBlockedCases}`,
+  `  - Finalization steps/blocked/candidate/applied/completion-evidence: ${finalCompletionDecisionAudit.inspectedEvidence.finalizationSteps}/${finalCompletionDecisionAudit.inspectedEvidence.blockedFinalizationSteps}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationStepsRequiringCandidate}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationStepsRequiringAppliedResults}/${finalCompletionDecisionAudit.inspectedEvidence.completionEvidenceFinalizationSteps}`,
   `  - Closed-gate deferred/prohibited/signal/boundary counts: ${finalCompletionDecisionAudit.inspectedEvidence.deferredUntilTargetSignalCommands}/${finalCompletionDecisionAudit.inspectedEvidence.prohibitedPreSignalActions}/${finalCompletionDecisionAudit.inspectedEvidence.requiredSignalSources}/${finalCompletionDecisionAudit.inspectedEvidence.completionBoundaryRequirements}`,
   "- Proxy signals rejected as completion evidence:",
   ...finalCompletionDecisionAudit.proxySignalsRejected.flatMap((signal) => [
@@ -36852,6 +36858,9 @@ assert(
     ) &&
     completionAuditMarkdown.includes(
       `  - Native/manual required/ready/blocked cases: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualRequiredCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualReadyCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualBlockedCases}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Finalization steps/blocked/candidate/applied/completion-evidence: ${finalCompletionDecisionAudit.inspectedEvidence.finalizationSteps}/${finalCompletionDecisionAudit.inspectedEvidence.blockedFinalizationSteps}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationStepsRequiringCandidate}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationStepsRequiringAppliedResults}/${finalCompletionDecisionAudit.inspectedEvidence.completionEvidenceFinalizationSteps}`,
     ) &&
     completionAuditMarkdown.includes(
       `  - Closed-gate deferred/prohibited/signal/boundary counts: ${finalCompletionDecisionAudit.inspectedEvidence.deferredUntilTargetSignalCommands}/${finalCompletionDecisionAudit.inspectedEvidence.prohibitedPreSignalActions}/${finalCompletionDecisionAudit.inspectedEvidence.requiredSignalSources}/${finalCompletionDecisionAudit.inspectedEvidence.completionBoundaryRequirements}`,
