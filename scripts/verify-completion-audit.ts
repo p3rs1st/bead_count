@@ -34917,6 +34917,18 @@ assert.equal(
 assert.deepEqual(proxySignalCoverageAudit.missingArtifactGroups, [], "proxy signal coverage audit must not leave unmapped artifact groups");
 assert.deepEqual(proxySignalCoverageAudit.missingRejectedSignals, [], "proxy signal coverage audit must point only to rejected proxy signals");
 assert.equal(proxySignalCoverageAudit.status, "passed", "proxy signal coverage audit must pass");
+Object.assign(finalCompletionDecisionAudit.inspectedEvidence, {
+  proxyArtifactGroups: proxySignalCoverageAudit.artifactGroupCount,
+  proxyMappedArtifactGroups: proxySignalCoverageAudit.mappedArtifactGroupCount,
+  rejectedProxySignals: proxySignalCoverageAudit.rejectedProxySignalCount,
+  missingProxyArtifactGroups: proxySignalCoverageAudit.missingArtifactGroups.length,
+  missingRejectedProxySignals: proxySignalCoverageAudit.missingRejectedSignals.length,
+});
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.rejectedProxySignals,
+  finalCompletionDecisionAudit.proxySignalsRejected.length,
+  "final completion decision audit inspected evidence must mirror rejected proxy signal count",
+);
 
 let report = {
   generatedAt: new Date().toISOString(),
@@ -35780,6 +35792,7 @@ const completionAuditMarkdown = [
   `  - Local audit steps/artifacts/missing: ${finalCompletionDecisionAudit.inspectedEvidence.localAuditSteps}/${finalCompletionDecisionAudit.inspectedEvidence.localRequiredArtifacts}/${finalCompletionDecisionAudit.inspectedEvidence.localMissingArtifacts}`,
   `  - Source snapshot sets/snapshots/mismatches: ${finalCompletionDecisionAudit.inspectedEvidence.sourceSnapshotSets}/${finalCompletionDecisionAudit.inspectedEvidence.sourceSnapshotCount}/${finalCompletionDecisionAudit.inspectedEvidence.sourceSnapshotMismatches}`,
   `  - Completion claim mismatches: ${finalCompletionDecisionAudit.inspectedEvidence.completionClaimMismatches}`,
+  `  - Proxy artifact groups/mapped/rejected/missing: ${finalCompletionDecisionAudit.inspectedEvidence.proxyArtifactGroups}/${finalCompletionDecisionAudit.inspectedEvidence.proxyMappedArtifactGroups}/${finalCompletionDecisionAudit.inspectedEvidence.rejectedProxySignals}/${finalCompletionDecisionAudit.inspectedEvidence.missingProxyArtifactGroups + finalCompletionDecisionAudit.inspectedEvidence.missingRejectedProxySignals}`,
   `  - Native/manual required/ready/blocked cases: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualRequiredCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualReadyCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualBlockedCases}`,
   `  - Closed-gate deferred/prohibited/signal/boundary counts: ${finalCompletionDecisionAudit.inspectedEvidence.deferredUntilTargetSignalCommands}/${finalCompletionDecisionAudit.inspectedEvidence.prohibitedPreSignalActions}/${finalCompletionDecisionAudit.inspectedEvidence.requiredSignalSources}/${finalCompletionDecisionAudit.inspectedEvidence.completionBoundaryRequirements}`,
   "- Proxy signals rejected as completion evidence:",
@@ -36833,6 +36846,9 @@ assert(
     ) &&
     completionAuditMarkdown.includes(
       `  - Completion claim mismatches: ${finalCompletionDecisionAudit.inspectedEvidence.completionClaimMismatches}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Proxy artifact groups/mapped/rejected/missing: ${finalCompletionDecisionAudit.inspectedEvidence.proxyArtifactGroups}/${finalCompletionDecisionAudit.inspectedEvidence.proxyMappedArtifactGroups}/${finalCompletionDecisionAudit.inspectedEvidence.rejectedProxySignals}/${finalCompletionDecisionAudit.inspectedEvidence.missingProxyArtifactGroups + finalCompletionDecisionAudit.inspectedEvidence.missingRejectedProxySignals}`,
     ) &&
     completionAuditMarkdown.includes(
       `  - Native/manual required/ready/blocked cases: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualRequiredCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualReadyCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualBlockedCases}`,
