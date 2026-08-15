@@ -5880,6 +5880,18 @@ const nativeContractReport = JSON.parse(readText("docs/test-cases/native-contrac
   sourceSnapshots: SourceSnapshot[];
   checkedCount: number;
   checks: Array<{ name: string; file: string; assertion: string; pass: boolean }>;
+  completionBoundary: {
+    isCompletionEvidence: boolean;
+    staticContractOnly: boolean;
+    launchesApp: boolean;
+    runsPicker: boolean;
+    runsShareSheet: boolean;
+    testsGestures: boolean;
+    observesRuntimeResponsiveness: boolean;
+    recordsManualCaseEvidence: boolean;
+    requiresRealNativeManualEvidence: boolean;
+    blockedUntil: string;
+  };
   limitation: string;
 };
 const nativeReadinessReport = JSON.parse(readText("docs/test-cases/native-readiness-report.json")) as {
@@ -6074,6 +6086,18 @@ const nativeFileHelperReport = JSON.parse(readText("docs/test-cases/native-file-
     incompatibleBackupError: string;
     incompleteBackupError: string;
   };
+  completionBoundary: {
+    isCompletionEvidence: boolean;
+    helperValidationOnly: boolean;
+    launchesApp: boolean;
+    runsDocumentPicker: boolean;
+    runsFileSystemModule: boolean;
+    runsShareSheet: boolean;
+    recordsManualCaseEvidence: boolean;
+    writesManualResults: boolean;
+    requiresRealNativeManualEvidence: boolean;
+    blockedUntil: string;
+  };
   limitation: string;
 };
 const nativeBundleReport = JSON.parse(readText("docs/test-cases/native-bundle-report.json")) as {
@@ -6092,6 +6116,19 @@ const nativeBundleReport = JSON.parse(readText("docs/test-cases/native-bundle-re
     };
   }>;
   checks: string[];
+  completionBoundary: {
+    isCompletionEvidence: boolean;
+    bundleGenerationOnly: boolean;
+    installsApp: boolean;
+    launchesApp: boolean;
+    runsPicker: boolean;
+    runsShareSheet: boolean;
+    testsGestures: boolean;
+    observesRuntimeResponsiveness: boolean;
+    recordsManualCaseEvidence: boolean;
+    requiresRealNativeManualEvidence: boolean;
+    blockedUntil: string;
+  };
   limitation: string;
 };
 const nativeLaunchAttemptReport = JSON.parse(readText("docs/test-cases/native-launch-attempt-report.json")) as {
@@ -11177,6 +11214,23 @@ assert(
   /does not replace simulator or real-device/.test(nativeContractReport.limitation),
   "native contract limitation must stay explicit",
 );
+assert.deepEqual(
+  nativeContractReport.completionBoundary,
+  {
+    isCompletionEvidence: false,
+    staticContractOnly: true,
+    launchesApp: false,
+    runsPicker: false,
+    runsShareSheet: false,
+    testsGestures: false,
+    observesRuntimeResponsiveness: false,
+    recordsManualCaseEvidence: false,
+    requiresRealNativeManualEvidence: true,
+    blockedUntil:
+      "A real device or stable simulator executes native picker, share-sheet, gesture, responsiveness, and visual-review cases, result apply succeeds, and completion audit has zero blockers.",
+  },
+  "native contract report must expose a structured non-completion static-check boundary",
+);
 assert(
   /mirrors the current native\/manual execution queue/.test(nativeReadinessReport.limitation) &&
     /does not execute picker, share-sheet, gesture, responsiveness, or visual-review cases/.test(
@@ -11322,6 +11376,23 @@ assert(
   /does not execute the OS DocumentPicker, FileSystem module, or share sheet/.test(nativeFileHelperReport.limitation),
   "native file helper limitation must keep device gap explicit",
 );
+assert.deepEqual(
+  nativeFileHelperReport.completionBoundary,
+  {
+    isCompletionEvidence: false,
+    helperValidationOnly: true,
+    launchesApp: false,
+    runsDocumentPicker: false,
+    runsFileSystemModule: false,
+    runsShareSheet: false,
+    recordsManualCaseEvidence: false,
+    writesManualResults: false,
+    requiresRealNativeManualEvidence: true,
+    blockedUntil:
+      "A real device or stable simulator executes the native DocumentPicker, FileSystem, share-sheet, picker, gesture, responsiveness, and visual-review cases, result apply succeeds, and completion audit has zero blockers.",
+  },
+  "native file helper report must expose a structured non-completion helper boundary",
+);
 assertSourceSnapshotsCurrent(
   "native bundle report",
   nativeBundleReport.sourceSnapshots,
@@ -11350,6 +11421,24 @@ for (const exportedBundle of nativeBundleReport.exports) {
 assert(
   /does not install or launch the app/.test(nativeBundleReport.limitation),
   "native bundle limitation must keep runtime execution gap explicit",
+);
+assert.deepEqual(
+  nativeBundleReport.completionBoundary,
+  {
+    isCompletionEvidence: false,
+    bundleGenerationOnly: true,
+    installsApp: false,
+    launchesApp: false,
+    runsPicker: false,
+    runsShareSheet: false,
+    testsGestures: false,
+    observesRuntimeResponsiveness: false,
+    recordsManualCaseEvidence: false,
+    requiresRealNativeManualEvidence: true,
+    blockedUntil:
+      "A real device or stable simulator installs and launches the app, native/manual picker, share-sheet, gesture, responsiveness, and visual-review cases run, result apply succeeds, and completion audit has zero blockers.",
+  },
+  "native bundle report must expose a structured non-completion bundle-generation boundary",
 );
 assertSourceSnapshotsCurrent(
   "native launch attempt report",

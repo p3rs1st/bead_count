@@ -203,6 +203,19 @@ const main = async () => {
     incompleteBackupUri,
     "备份文件内容不完整，请重新导出完整备份后再导入。",
   );
+  const completionBoundary = {
+    isCompletionEvidence: false,
+    helperValidationOnly: true,
+    launchesApp: false,
+    runsDocumentPicker: false,
+    runsFileSystemModule: false,
+    runsShareSheet: false,
+    recordsManualCaseEvidence: false,
+    writesManualResults: false,
+    requiresRealNativeManualEvidence: true,
+    blockedUntil:
+      "A real device or stable simulator executes the native DocumentPicker, FileSystem, share-sheet, picker, gesture, responsiveness, and visual-review cases, result apply succeeds, and completion audit has zero blockers.",
+  };
 
   let report = {
     generatedAt: new Date().toISOString(),
@@ -326,12 +339,27 @@ const main = async () => {
       incompatibleBackupError,
       incompleteBackupError,
     },
+    completionBoundary,
     limitation:
       "This verifies native-style file URI parsing helpers with an injected base64 reader. It does not execute the OS DocumentPicker, FileSystem module, or share sheet on a simulator or real device.",
   };
 
   mkdirSync(ARTIFACT_DIR, { recursive: true });
   report = reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report);
+  assert.equal(report.completionBoundary.isCompletionEvidence, false, "native file helper report must not be completion evidence");
+  assert.equal(report.completionBoundary.helperValidationOnly, true, "native file helper report must identify helper-only coverage");
+  assert.equal(report.completionBoundary.runsDocumentPicker, false, "native file helper report must not claim OS picker execution");
+  assert.equal(report.completionBoundary.runsFileSystemModule, false, "native file helper report must not claim native FileSystem execution");
+  assert.equal(report.completionBoundary.runsShareSheet, false, "native file helper report must not claim share-sheet execution");
+  assert.equal(
+    report.completionBoundary.recordsManualCaseEvidence,
+    false,
+    "native file helper report must not record native/manual case evidence",
+  );
+  assert(
+    /completion audit has zero blockers/.test(report.completionBoundary.blockedUntil),
+    "native file helper completion boundary must point to the zero-blocker audit",
+  );
   writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
   console.log("Native file helper verification passed: Excel and backup file:// fixtures parsed.");
 };

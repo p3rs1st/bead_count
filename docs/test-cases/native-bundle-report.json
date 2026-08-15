@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-15T04:09:35.445Z",
+  "generatedAt": "2026-08-15T04:22:41.531Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-bundles.ts",
-      "sha256": "8525c5a72c6072ffff79323b48edf77fbeee0c3398d736feb8b63f49ccedb32b"
+      "sha256": "0960766a20a2343cd6f64d130921c046864246c4c3833fd5bcce7d4ae488808f"
     },
     {
       "file": "App.tsx",
@@ -58,12 +58,12 @@
   "exports": [
     {
       "platform": "android",
-      "command": "npx expo export --platform android --output-dir /tmp/bead-count-native-android-bundle-Flsyir",
-      "startedAt": "2026-08-15T04:09:20.123Z",
-      "finishedAt": "2026-08-15T04:09:27.849Z",
+      "command": "npx expo export --platform android --output-dir /tmp/bead-count-native-android-bundle-fR3ThI",
+      "startedAt": "2026-08-15T04:22:26.409Z",
+      "finishedAt": "2026-08-15T04:22:33.970Z",
       "exitCode": 0,
       "signal": null,
-      "outputDir": "/tmp/bead-count-native-android-bundle-Flsyir",
+      "outputDir": "/tmp/bead-count-native-android-bundle-fR3ThI",
       "outputDirRemovedAfterVerification": true,
       "metadata": {
         "version": 0,
@@ -77,23 +77,23 @@
       },
       "stdoutTail": [
         "Starting Metro Bundler",
-        "Android Bundled 6629ms index.ts (630 modules)",
+        "Android Bundled 6464ms index.ts (630 modules)",
         "› android bundles (1):",
         "_expo/static/js/android/index-0b32cfa961820cd4502ecf020029a77c.hbc (3.5MB)",
         "› Files (1):",
         "metadata.json (150B)",
-        "Exported: /tmp/bead-count-native-android-bundle-Flsyir"
+        "Exported: /tmp/bead-count-native-android-bundle-fR3ThI"
       ],
       "stderrTail": []
     },
     {
       "platform": "ios",
-      "command": "npx expo export --platform ios --output-dir /tmp/bead-count-native-ios-bundle-3RxnJ8",
-      "startedAt": "2026-08-15T04:09:27.851Z",
-      "finishedAt": "2026-08-15T04:09:35.444Z",
+      "command": "npx expo export --platform ios --output-dir /tmp/bead-count-native-ios-bundle-B6zQzE",
+      "startedAt": "2026-08-15T04:22:33.972Z",
+      "finishedAt": "2026-08-15T04:22:41.530Z",
       "exitCode": 0,
       "signal": null,
-      "outputDir": "/tmp/bead-count-native-ios-bundle-3RxnJ8",
+      "outputDir": "/tmp/bead-count-native-ios-bundle-B6zQzE",
       "outputDirRemovedAfterVerification": true,
       "metadata": {
         "version": 0,
@@ -103,16 +103,16 @@
       },
       "bundle": {
         "file": "_expo/static/js/ios/index-c7ef4ba3f3f8bfae352d01c2c58c145d.hbc",
-        "bytes": 3460414
+        "bytes": 3460413
       },
       "stdoutTail": [
         "Starting Metro Bundler",
-        "iOS Bundled 6479ms index.ts (632 modules)",
+        "iOS Bundled 6478ms index.ts (632 modules)",
         "› ios bundles (1):",
         "_expo/static/js/ios/index-c7ef4ba3f3f8bfae352d01c2c58c145d.hbc (3.5MB)",
         "› Files (1):",
         "metadata.json (142B)",
-        "Exported: /tmp/bead-count-native-ios-bundle-3RxnJ8"
+        "Exported: /tmp/bead-count-native-ios-bundle-B6zQzE"
       ],
       "stderrTail": []
     }
@@ -123,5 +123,18 @@
     "Android and iOS export metadata point to non-empty platform bundles",
     "Native-only Expo module imports resolve during platform bundle generation"
   ],
+  "completionBoundary": {
+    "isCompletionEvidence": false,
+    "bundleGenerationOnly": true,
+    "installsApp": false,
+    "launchesApp": false,
+    "runsPicker": false,
+    "runsShareSheet": false,
+    "testsGestures": false,
+    "observesRuntimeResponsiveness": false,
+    "recordsManualCaseEvidence": false,
+    "requiresRealNativeManualEvidence": true,
+    "blockedUntil": "A real device or stable simulator installs and launches the app, native/manual picker, share-sheet, gesture, responsiveness, and visual-review cases run, result apply succeeds, and completion audit has zero blockers."
+  },
   "limitation": "This verifies Android and iOS native-platform bundle generation only. It does not install or launch the app, execute OS pickers, execute share sheets, verify touch gestures, or observe runtime responsiveness on a simulator or real device."
 }

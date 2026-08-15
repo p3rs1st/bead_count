@@ -215,14 +215,37 @@ const failed = checks.filter((check) => !check.pass);
 assert.deepEqual(failed, [], `Native contract checks failed: ${failed.map((check) => check.name).join(", ")}`);
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
+const completionBoundary = {
+  isCompletionEvidence: false,
+  staticContractOnly: true,
+  launchesApp: false,
+  runsPicker: false,
+  runsShareSheet: false,
+  testsGestures: false,
+  observesRuntimeResponsiveness: false,
+  recordsManualCaseEvidence: false,
+  requiresRealNativeManualEvidence: true,
+  blockedUntil:
+    "A real device or stable simulator executes native picker, share-sheet, gesture, responsiveness, and visual-review cases, result apply succeeds, and completion audit has zero blockers.",
+};
 let report = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(),
   checkedCount: checks.length,
   checks,
+  completionBoundary,
   limitation: "This is a static contract check for native code paths. It does not replace simulator or real-device picker, share-sheet, or gesture validation.",
 };
 
 report = reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report);
+assert.equal(report.completionBoundary.isCompletionEvidence, false, "native contract report must not be completion evidence");
+assert.equal(report.completionBoundary.staticContractOnly, true, "native contract report must identify static-only coverage");
+assert.equal(report.completionBoundary.launchesApp, false, "native contract report must not claim app launch");
+assert.equal(report.completionBoundary.runsPicker, false, "native contract report must not claim picker execution");
+assert.equal(report.completionBoundary.recordsManualCaseEvidence, false, "native contract report must not record native/manual case evidence");
+assert(
+  /completion audit has zero blockers/.test(report.completionBoundary.blockedUntil),
+  "native contract completion boundary must point to the zero-blocker audit",
+);
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 console.log(`Native contract verification passed: ${checks.length} checks.`);

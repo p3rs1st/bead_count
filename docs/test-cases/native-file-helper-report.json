@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-14T21:57:12.124Z",
+  "generatedAt": "2026-08-15T04:21:30.188Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-file-helpers.ts",
-      "sha256": "e2f40c8ad5e98ca127da8c3e0cd4725354d10240e5a0c68c51250cac03f5b673"
+      "sha256": "36cd3d67eab0efca86a7ac271194b25721fefe599088d2313d6ea3138a5ab6b7"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -272,6 +272,18 @@
     "missingManifestBackupError": "备份文件缺少 bead-count-backup.json",
     "incompatibleBackupError": "备份文件格式不兼容",
     "incompleteBackupError": "备份文件内容不完整，请重新导出完整备份后再导入。"
+  },
+  "completionBoundary": {
+    "isCompletionEvidence": false,
+    "helperValidationOnly": true,
+    "launchesApp": false,
+    "runsDocumentPicker": false,
+    "runsFileSystemModule": false,
+    "runsShareSheet": false,
+    "recordsManualCaseEvidence": false,
+    "writesManualResults": false,
+    "requiresRealNativeManualEvidence": true,
+    "blockedUntil": "A real device or stable simulator executes the native DocumentPicker, FileSystem, share-sheet, picker, gesture, responsiveness, and visual-review cases, result apply succeeds, and completion audit has zero blockers."
   },
   "limitation": "This verifies native-style file URI parsing helpers with an injected base64 reader. It does not execute the OS DocumentPicker, FileSystem module, or share sheet on a simulator or real device."
 }

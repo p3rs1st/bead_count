@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-14T20:27:39.462Z",
+  "generatedAt": "2026-08-15T04:21:29.602Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-contracts.ts",
-      "sha256": "6cd0e7f8d4dc431dffb488ced7e8eff58e5274bc2e5c051dbfee3a9a1829b3e6"
+      "sha256": "8d2077664ecce9a3629c1e0e07b7ddc0031f327c41de8deb74b3b7539faaf195"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -123,5 +123,17 @@
       "pass": true
     }
   ],
+  "completionBoundary": {
+    "isCompletionEvidence": false,
+    "staticContractOnly": true,
+    "launchesApp": false,
+    "runsPicker": false,
+    "runsShareSheet": false,
+    "testsGestures": false,
+    "observesRuntimeResponsiveness": false,
+    "recordsManualCaseEvidence": false,
+    "requiresRealNativeManualEvidence": true,
+    "blockedUntil": "A real device or stable simulator executes native picker, share-sheet, gesture, responsiveness, and visual-review cases, result apply succeeds, and completion audit has zero blockers."
+  },
   "limitation": "This is a static contract check for native code paths. It does not replace simulator or real-device picker, share-sheet, or gesture validation."
 }

@@ -104,6 +104,20 @@ const runExport = (platform: Platform) => {
 mkdirSync(ARTIFACT_DIR, { recursive: true });
 
 const exports = platforms.map(runExport);
+const completionBoundary = {
+  isCompletionEvidence: false,
+  bundleGenerationOnly: true,
+  installsApp: false,
+  launchesApp: false,
+  runsPicker: false,
+  runsShareSheet: false,
+  testsGestures: false,
+  observesRuntimeResponsiveness: false,
+  recordsManualCaseEvidence: false,
+  requiresRealNativeManualEvidence: true,
+  blockedUntil:
+    "A real device or stable simulator installs and launches the app, native/manual picker, share-sheet, gesture, responsiveness, and visual-review cases run, result apply succeeds, and completion audit has zero blockers.",
+};
 const report = {
   generatedAt: new Date().toISOString(),
   passed: true,
@@ -115,9 +129,20 @@ const report = {
     "Android and iOS export metadata point to non-empty platform bundles",
     "Native-only Expo module imports resolve during platform bundle generation",
   ],
+  completionBoundary,
   limitation:
     "This verifies Android and iOS native-platform bundle generation only. It does not install or launch the app, execute OS pickers, execute share sheets, verify touch gestures, or observe runtime responsiveness on a simulator or real device.",
 };
+
+assert.equal(report.completionBoundary.isCompletionEvidence, false, "native bundle generation must not be completion evidence");
+assert.equal(report.completionBoundary.bundleGenerationOnly, true, "native bundle report must remain bundle-generation only");
+assert.equal(report.completionBoundary.installsApp, false, "native bundle generation must not claim app installation");
+assert.equal(report.completionBoundary.launchesApp, false, "native bundle generation must not claim app launch");
+assert.equal(report.completionBoundary.recordsManualCaseEvidence, false, "native bundle generation must not record native/manual case evidence");
+assert(
+  /completion audit has zero blockers/.test(report.completionBoundary.blockedUntil),
+  "native bundle completion boundary must point to the zero-blocker audit",
+);
 
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 console.log(`Native bundle verification passed: ${exports.length} platform bundles generated.`);
