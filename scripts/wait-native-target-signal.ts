@@ -44,6 +44,10 @@ type WaitReport = {
   completionBoundary?: {
     isCompletionEvidence: boolean;
     launchesApp: boolean;
+    executesNativeManualCases: boolean;
+    collectsNativeEvidence: boolean;
+    createsOrAppliesCompletedCandidate: boolean;
+    editsLiveManualResults: boolean;
     recordsManualCaseEvidence: boolean;
     requiresRealNativeManualEvidence: boolean;
     requiresZeroBlockerCompletionAudit: boolean;
@@ -238,6 +242,10 @@ const run = async () => {
     completionBoundary: {
       isCompletionEvidence: false,
       launchesApp: false,
+      executesNativeManualCases: false,
+      collectsNativeEvidence: false,
+      createsOrAppliesCompletedCandidate: false,
+      editsLiveManualResults: false,
       recordsManualCaseEvidence: false,
       requiresRealNativeManualEvidence: true,
       requiresZeroBlockerCompletionAudit: true,
@@ -254,6 +262,14 @@ const run = async () => {
   };
 
   assert.equal(report.completionBoundary.isCompletionEvidence, false, "wait helper must not be completion evidence");
+  assert.equal(report.completionBoundary.executesNativeManualCases, false, "wait helper must not execute native/manual cases");
+  assert.equal(report.completionBoundary.collectsNativeEvidence, false, "wait helper must not collect native evidence");
+  assert.equal(
+    report.completionBoundary.createsOrAppliesCompletedCandidate,
+    false,
+    "wait helper must not create or apply completed candidates",
+  );
+  assert.equal(report.completionBoundary.editsLiveManualResults, false, "wait helper must not edit live manual results");
   assert.equal(
     report.completionBoundary.requiresZeroBlockerCompletionAudit,
     true,

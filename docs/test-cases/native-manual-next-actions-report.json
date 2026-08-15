@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-15T10:29:49.552Z",
+  "generatedAt": "2026-08-15T10:52:28.373Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-next-actions.ts",
@@ -27,47 +27,47 @@
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-      "sha256": "18587cd3cbc483f39c7dbfe46e5e50b718304545e598f6fb02a5ced66f37d3ec"
+      "sha256": "39ddcd3dca11f814fb9c9f0b7bc5c332b8973092a9934edbef864cdd0576813a"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "ae74ff7f9c89a1fcd3d77972b00150918ae5a6a2459a8e486c3618e91605d211"
+      "sha256": "7e489cb19f9ecbb1649247710192aed0d1de7799cbaf7e999c2cd2f4ff441b78"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "fc3490bac30a8fa592d6739bfed3393a1b594f1b562fa24f2b9db7ebdd1a39ac"
+      "sha256": "89bfcc90cd320ab622ad4907d04dca2a2a5fa204a38dc56777b3b2352b4fbe62"
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "e203a1940c600096093f23f6af08001349a50f99c361fbc0add4ecbfaa1850dd"
+      "sha256": "0ff6b992a4761770323c46dbed1b00e6319ae991db1051c6c37cd635c4781409"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "ac674bc080d849e10b75f901c9a6d4441a328407a59862f3da5142be0e3a288c"
+      "sha256": "4eb92cf8fa7053f990fac97b4d62be76243fa1ece51a6e67a2c80c2a4e0153ff"
     },
     {
       "file": "docs/test-cases/native-target-signal-report.json",
-      "sha256": "bbfe3520dc689814fc9672ad0b3cd8722530d74ad48c5c7b8641a41e1ea69959"
+      "sha256": "684045c49e4628aec4af9c007559de2c02b5ba6f6af6bb4854770ff60884f528"
     },
     {
       "file": "docs/test-cases/wireless-adb-target-report.json",
-      "sha256": "07e66703f09c680d6caefa30aac21fb501f04f6bede838a7e6e20631c4c0a04b"
+      "sha256": "23f38af20b06c7c582aaf8cea23ff416f37be06b8bc59ac97f37ddb97be08f5c"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "364f1a7b8b951008299077bd861358c85633b3fdc69beaa6856b9e3f0f272a71"
+      "sha256": "dbdc6fa6e3a7bb77c69002083ec85b84143340cdfd1280191ead7d256c106bc9"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "193a1bd27e78b34b9b8105f7e8cc3be2b1889ed61120eb5753feb4b9437629ed"
+      "sha256": "d1527c7adaf603821aec5b2272deff9df7dc08dec04fc1da147b084e206d99c6"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "1b121261c5acc264567df2b8b9b5f9eee491a6013ebcb7c70befec4538f7ccdc"
+      "sha256": "b32ba519b1e2432612e9071a75c447afc7e0c50cc3466431d942980301716e07"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "14ede2e9acb6f3d49812405a09d4fee6a4c210cd87d25c06588dd0906ae5b881"
+      "sha256": "be180a145c10d1a650ec50c5a656dcc5dad3385a27d7a8ec65a60890d1d6c4fa"
     }
   ],
   "manualPlanReport": {
@@ -523,6 +523,10 @@
         "runsPicker": false,
         "runsShareSheet": false,
         "testsGestures": false,
+        "executesNativeManualCases": false,
+        "collectsNativeEvidence": false,
+        "createsOrAppliesCompletedCandidate": false,
+        "editsLiveManualResults": false,
         "recordsManualCaseEvidence": false,
         "appliesManualResults": false,
         "requiresRealNativeManualEvidence": true,

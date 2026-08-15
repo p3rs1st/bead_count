@@ -343,6 +343,10 @@ type NativeTargetWaitReport = {
   completionBoundary: {
     isCompletionEvidence: boolean;
     launchesApp: boolean;
+    executesNativeManualCases: boolean;
+    collectsNativeEvidence: boolean;
+    createsOrAppliesCompletedCandidate: boolean;
+    editsLiveManualResults: boolean;
     recordsManualCaseEvidence: boolean;
     requiresRealNativeManualEvidence: boolean;
     requiresZeroBlockerCompletionAudit: boolean;
@@ -395,6 +399,10 @@ type NativeTargetWaitVerifierReport = {
     verifierOnly: boolean;
     waitsForTarget: boolean;
     launchesApp: boolean;
+    executesNativeManualCases: boolean;
+    collectsNativeEvidence: boolean;
+    createsOrAppliesCompletedCandidate: boolean;
+    editsLiveManualResults: boolean;
     recordsManualCaseEvidence: boolean;
     writesManualResults: boolean;
     requiresRecommendedWaitRunOrTargetSignal: boolean;
@@ -7037,6 +7045,10 @@ const nativeUnblockerReport = JSON.parse(readText("docs/test-cases/native-unbloc
     runsPicker: boolean;
     runsShareSheet: boolean;
     testsGestures: boolean;
+    executesNativeManualCases: boolean;
+    collectsNativeEvidence: boolean;
+    createsOrAppliesCompletedCandidate: boolean;
+    editsLiveManualResults: boolean;
     recordsManualCaseEvidence: boolean;
     appliesManualResults: boolean;
     requiresRealNativeManualEvidence: boolean;
@@ -7118,6 +7130,10 @@ const nativeTargetSignalReport = JSON.parse(readText("docs/test-cases/native-tar
     launchesApp: boolean;
     runsPicker: boolean;
     runsShareSheet: boolean;
+    executesNativeManualCases: boolean;
+    collectsNativeEvidence: boolean;
+    createsOrAppliesCompletedCandidate: boolean;
+    editsLiveManualResults: boolean;
     recordsManualCaseEvidence: boolean;
     requiresRealNativeManualEvidence: boolean;
     requiresZeroBlockerCompletionAudit: boolean;
@@ -7213,6 +7229,10 @@ const nativeHostCapabilityReport = JSON.parse(readText("docs/test-cases/native-h
     runsPicker: boolean;
     runsShareSheet: boolean;
     testsGestures: boolean;
+    executesNativeManualCases: boolean;
+    collectsNativeEvidence: boolean;
+    createsOrAppliesCompletedCandidate: boolean;
+    editsLiveManualResults: boolean;
     measuresRuntimeResponsiveness: boolean;
     recordsManualCaseEvidence: boolean;
     appliesManualResults: boolean;
@@ -7266,6 +7286,10 @@ const wirelessAdbTargetReport = JSON.parse(readText("docs/test-cases/wireless-ad
     runsPicker: boolean;
     runsShareSheet: boolean;
     testsGestures: boolean;
+    executesNativeManualCases: boolean;
+    collectsNativeEvidence: boolean;
+    createsOrAppliesCompletedCandidate: boolean;
+    editsLiveManualResults: boolean;
     recordsManualCaseEvidence: boolean;
     appliesManualResults: boolean;
     requiresRealNativeManualEvidence: boolean;
@@ -13113,6 +13137,10 @@ assert.deepEqual(
     runsPicker: false,
     runsShareSheet: false,
     testsGestures: false,
+    executesNativeManualCases: false,
+    collectsNativeEvidence: false,
+    createsOrAppliesCompletedCandidate: false,
+    editsLiveManualResults: false,
     recordsManualCaseEvidence: false,
     appliesManualResults: false,
     requiresRealNativeManualEvidence: true,
@@ -13121,6 +13149,26 @@ assert.deepEqual(
       "A real device or stable simulator target signal is available, native/manual picker, share-sheet, gesture, responsiveness, and visual-review cases are executed, results are applied from a readiness-accepted completed candidate, and completion audit has zero blockers.",
   },
   "native unblocker report must expose a structured non-completion diagnostic boundary",
+);
+assert.equal(
+  nativeUnblockerReport.completionBoundary.executesNativeManualCases,
+  false,
+  "native unblocker report must not execute native/manual cases",
+);
+assert.equal(
+  nativeUnblockerReport.completionBoundary.collectsNativeEvidence,
+  false,
+  "native unblocker report must not collect native evidence",
+);
+assert.equal(
+  nativeUnblockerReport.completionBoundary.createsOrAppliesCompletedCandidate,
+  false,
+  "native unblocker report must not create or apply completed candidates",
+);
+assert.equal(
+  nativeUnblockerReport.completionBoundary.editsLiveManualResults,
+  false,
+  "native unblocker report must not edit live manual results",
 );
 assertSourceSnapshotsCurrent(
   "native target signal report",
@@ -13297,6 +13345,10 @@ assert.deepEqual(
     launchesApp: false,
     runsPicker: false,
     runsShareSheet: false,
+    executesNativeManualCases: false,
+    collectsNativeEvidence: false,
+    createsOrAppliesCompletedCandidate: false,
+    editsLiveManualResults: false,
     recordsManualCaseEvidence: false,
     requiresRealNativeManualEvidence: true,
     requiresZeroBlockerCompletionAudit: true,
@@ -13309,6 +13361,26 @@ assert(
   /real device or stable simulator/.test(nativeTargetSignalReport.completionBoundary.blockedUntil) &&
     /completion audit has zero blockers/.test(nativeTargetSignalReport.completionBoundary.blockedUntil),
   "native target signal blockedUntil must preserve real native/manual and final audit requirements",
+);
+assert.equal(
+  nativeTargetSignalReport.completionBoundary.executesNativeManualCases,
+  false,
+  "native target signal report must not execute native/manual cases",
+);
+assert.equal(
+  nativeTargetSignalReport.completionBoundary.collectsNativeEvidence,
+  false,
+  "native target signal report must not collect native evidence",
+);
+assert.equal(
+  nativeTargetSignalReport.completionBoundary.createsOrAppliesCompletedCandidate,
+  false,
+  "native target signal report must not create or apply completed candidates",
+);
+assert.equal(
+  nativeTargetSignalReport.completionBoundary.editsLiveManualResults,
+  false,
+  "native target signal report must not edit live manual results",
 );
 assert(
   /does not install or launch the app/.test(nativeTargetSignalReport.limitation),
@@ -13523,6 +13595,10 @@ assert.deepEqual(
     runsPicker: false,
     runsShareSheet: false,
     testsGestures: false,
+    executesNativeManualCases: false,
+    collectsNativeEvidence: false,
+    createsOrAppliesCompletedCandidate: false,
+    editsLiveManualResults: false,
     measuresRuntimeResponsiveness: false,
     recordsManualCaseEvidence: false,
     appliesManualResults: false,
@@ -13540,6 +13616,10 @@ assert(
     !nativeHostCapabilityReport.completionBoundary.runsPicker &&
     !nativeHostCapabilityReport.completionBoundary.runsShareSheet &&
     !nativeHostCapabilityReport.completionBoundary.testsGestures &&
+    !nativeHostCapabilityReport.completionBoundary.executesNativeManualCases &&
+    !nativeHostCapabilityReport.completionBoundary.collectsNativeEvidence &&
+    !nativeHostCapabilityReport.completionBoundary.createsOrAppliesCompletedCandidate &&
+    !nativeHostCapabilityReport.completionBoundary.editsLiveManualResults &&
     !nativeHostCapabilityReport.completionBoundary.measuresRuntimeResponsiveness &&
     !nativeHostCapabilityReport.completionBoundary.recordsManualCaseEvidence &&
     !nativeHostCapabilityReport.completionBoundary.appliesManualResults,
@@ -13596,6 +13676,10 @@ assert.deepEqual(
     runsPicker: false,
     runsShareSheet: false,
     testsGestures: false,
+    executesNativeManualCases: false,
+    collectsNativeEvidence: false,
+    createsOrAppliesCompletedCandidate: false,
+    editsLiveManualResults: false,
     recordsManualCaseEvidence: false,
     appliesManualResults: false,
     requiresRealNativeManualEvidence: true,
@@ -13613,6 +13697,10 @@ assert(
     !wirelessAdbTargetReport.completionBoundary.runsPicker &&
     !wirelessAdbTargetReport.completionBoundary.runsShareSheet &&
     !wirelessAdbTargetReport.completionBoundary.testsGestures &&
+    !wirelessAdbTargetReport.completionBoundary.executesNativeManualCases &&
+    !wirelessAdbTargetReport.completionBoundary.collectsNativeEvidence &&
+    !wirelessAdbTargetReport.completionBoundary.createsOrAppliesCompletedCandidate &&
+    !wirelessAdbTargetReport.completionBoundary.editsLiveManualResults &&
     !wirelessAdbTargetReport.completionBoundary.recordsManualCaseEvidence &&
     !wirelessAdbTargetReport.completionBoundary.appliesManualResults,
   "wireless adb helper boundary must stay limited to target discovery and guarded pair/connect",
@@ -13681,6 +13769,10 @@ assert.deepEqual(
   {
     isCompletionEvidence: false,
     launchesApp: false,
+    executesNativeManualCases: false,
+    collectsNativeEvidence: false,
+    createsOrAppliesCompletedCandidate: false,
+    editsLiveManualResults: false,
     recordsManualCaseEvidence: false,
     requiresRealNativeManualEvidence: true,
     requiresZeroBlockerCompletionAudit: true,
@@ -13693,6 +13785,26 @@ assert(
   /native target signal/.test(nativeTargetSignalWaitReport.completionBoundary.blockedUntil) &&
     /completion audit has zero blockers/.test(nativeTargetSignalWaitReport.completionBoundary.blockedUntil),
   "native target signal wait blockedUntil must preserve target signal and final audit requirements",
+);
+assert.equal(
+  nativeTargetSignalWaitReport.completionBoundary.executesNativeManualCases,
+  false,
+  "native target signal wait report must not execute native/manual cases",
+);
+assert.equal(
+  nativeTargetSignalWaitReport.completionBoundary.collectsNativeEvidence,
+  false,
+  "native target signal wait report must not collect native evidence",
+);
+assert.equal(
+  nativeTargetSignalWaitReport.completionBoundary.createsOrAppliesCompletedCandidate,
+  false,
+  "native target signal wait report must not create or apply completed candidates",
+);
+assert.equal(
+  nativeTargetSignalWaitReport.completionBoundary.editsLiveManualResults,
+  false,
+  "native target signal wait report must not edit live manual results",
 );
 assert.equal(
   nativeTargetSignalWaitReport.recommendedWaitCommand,
@@ -13801,6 +13913,10 @@ assert.deepEqual(
     verifierOnly: true,
     waitsForTarget: false,
     launchesApp: false,
+    executesNativeManualCases: false,
+    collectsNativeEvidence: false,
+    createsOrAppliesCompletedCandidate: false,
+    editsLiveManualResults: false,
     recordsManualCaseEvidence: false,
     writesManualResults: false,
     requiresRecommendedWaitRunOrTargetSignal: true,
@@ -13810,6 +13926,26 @@ assert.deepEqual(
       "The recommended bounded wait observes a native target signal, post-signal native target gates refresh, native/manual cases run on a real device or stable simulator, result apply succeeds, and completion audit has zero blockers.",
   },
   "native target wait verifier report must expose a structured non-completion verifier boundary",
+);
+assert.equal(
+  nativeTargetWaitVerifierReport.completionBoundary.executesNativeManualCases,
+  false,
+  "native target wait verifier report must not execute native/manual cases",
+);
+assert.equal(
+  nativeTargetWaitVerifierReport.completionBoundary.collectsNativeEvidence,
+  false,
+  "native target wait verifier report must not collect native evidence",
+);
+assert.equal(
+  nativeTargetWaitVerifierReport.completionBoundary.createsOrAppliesCompletedCandidate,
+  false,
+  "native target wait verifier report must not create or apply completed candidates",
+);
+assert.equal(
+  nativeTargetWaitVerifierReport.completionBoundary.editsLiveManualResults,
+  false,
+  "native target wait verifier report must not edit live manual results",
 );
 assert(
   /does not wait for or create a native target/.test(nativeTargetWaitVerifierReport.limitation) &&

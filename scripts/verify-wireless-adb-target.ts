@@ -285,6 +285,10 @@ let report = {
     runsPicker: false,
     runsShareSheet: false,
     testsGestures: false,
+    executesNativeManualCases: false,
+    collectsNativeEvidence: false,
+    createsOrAppliesCompletedCandidate: false,
+    editsLiveManualResults: false,
     recordsManualCaseEvidence: false,
     appliesManualResults: false,
     requiresRealNativeManualEvidence: true,
@@ -307,6 +311,14 @@ assert.equal(report.completionBoundary.installsApp, false, "wireless adb helper 
 assert.equal(report.completionBoundary.runsPicker, false, "wireless adb helper must not claim native picker execution");
 assert.equal(report.completionBoundary.runsShareSheet, false, "wireless adb helper must not claim native share-sheet execution");
 assert.equal(report.completionBoundary.testsGestures, false, "wireless adb helper must not claim native gesture testing");
+assert.equal(report.completionBoundary.executesNativeManualCases, false, "wireless adb helper must not execute native/manual cases");
+assert.equal(report.completionBoundary.collectsNativeEvidence, false, "wireless adb helper must not collect native evidence");
+assert.equal(
+  report.completionBoundary.createsOrAppliesCompletedCandidate,
+  false,
+  "wireless adb helper must not create or apply completed candidates",
+);
+assert.equal(report.completionBoundary.editsLiveManualResults, false, "wireless adb helper must not edit live manual results");
 assert.equal(
   report.completionBoundary.recordsManualCaseEvidence,
   false,

@@ -252,6 +252,10 @@ const completionBoundary = {
   runsPicker: false,
   runsShareSheet: false,
   testsGestures: false,
+  executesNativeManualCases: false,
+  collectsNativeEvidence: false,
+  createsOrAppliesCompletedCandidate: false,
+  editsLiveManualResults: false,
   recordsManualCaseEvidence: false,
   appliesManualResults: false,
   requiresRealNativeManualEvidence: true,
@@ -382,6 +386,14 @@ assert(
 assert.equal(report.completionBoundary.isCompletionEvidence, false, "native unblocker must not be completion evidence");
 assert.equal(report.completionBoundary.diagnosticOnly, true, "native unblocker must remain diagnostic only");
 assert.equal(report.completionBoundary.launchesApp, false, "native unblocker must not claim app launch");
+assert.equal(report.completionBoundary.executesNativeManualCases, false, "native unblocker must not execute native/manual cases");
+assert.equal(report.completionBoundary.collectsNativeEvidence, false, "native unblocker must not collect native evidence");
+assert.equal(
+  report.completionBoundary.createsOrAppliesCompletedCandidate,
+  false,
+  "native unblocker must not create or apply completed candidates",
+);
+assert.equal(report.completionBoundary.editsLiveManualResults, false, "native unblocker must not edit live manual results");
 assert.equal(report.completionBoundary.recordsManualCaseEvidence, false, "native unblocker must not record manual case evidence");
 assert.equal(
   report.completionBoundary.requiresRealNativeManualEvidence,

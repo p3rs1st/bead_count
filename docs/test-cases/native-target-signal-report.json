@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-15T07:06:09.742Z",
+  "generatedAt": "2026-08-15T10:42:49.266Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-target-signal.ts",
-      "sha256": "6c52088ab44439202f2a17a746bb81427a83dcaed13f87357ff693062c41a124"
+      "sha256": "c280268c9f62cb2568dc72de13a65ff8de27e00ec2b12cf894555bfd82dfdc36"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "ac674bc080d849e10b75f901c9a6d4441a328407a59862f3da5142be0e3a288c"
+      "sha256": "4eb92cf8fa7053f990fac97b4d62be76243fa1ece51a6e67a2c80c2a4e0153ff"
     }
   ],
   "passed": true,
@@ -188,6 +188,10 @@
     "launchesApp": false,
     "runsPicker": false,
     "runsShareSheet": false,
+    "executesNativeManualCases": false,
+    "collectsNativeEvidence": false,
+    "createsOrAppliesCompletedCandidate": false,
+    "editsLiveManualResults": false,
     "recordsManualCaseEvidence": false,
     "requiresRealNativeManualEvidence": true,
     "requiresZeroBlockerCompletionAudit": true,

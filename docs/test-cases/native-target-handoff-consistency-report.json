@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-15T10:34:06.706Z",
+  "generatedAt": "2026-08-15T10:58:06.798Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-target-handoff-consistency.ts",
@@ -11,19 +11,19 @@
     },
     {
       "file": "docs/test-cases/native-target-signal-report.json",
-      "sha256": "bbfe3520dc689814fc9672ad0b3cd8722530d74ad48c5c7b8641a41e1ea69959"
+      "sha256": "684045c49e4628aec4af9c007559de2c02b5ba6f6af6bb4854770ff60884f528"
     },
     {
       "file": "docs/test-cases/native-target-signal.md",
-      "sha256": "59cb44b863e8481931714ec4eaa70c0a5937287d0ff5b55ec3e690be6c45aef2"
+      "sha256": "c09d54dd06f3158368719c7773990bdc95dffbe89d199b6b8f0329151f8248c5"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "5744d091e2daf4faf7a801746ce01ac2fc5f2c13be26d054905e4d162b981a0c"
+      "sha256": "fa687877cd7342f488efc417a207821c8a1b5f4cb1fbdb5b07cb48081adc88ba"
     },
     {
       "file": "docs/test-cases/native-manual-handoff.md",
-      "sha256": "2afd96578d067fee91248ceec4516e4eaffde1aca499367f510b68decdc850fc"
+      "sha256": "e07fd52e9f661f36568e75fb2f8c916f29254fb9f1eebefeb033e664a5782781"
     },
     {
       "file": "docs/verification.md",
@@ -255,6 +255,10 @@
       "launchesApp": false,
       "runsPicker": false,
       "runsShareSheet": false,
+      "executesNativeManualCases": false,
+      "collectsNativeEvidence": false,
+      "createsOrAppliesCompletedCandidate": false,
+      "editsLiveManualResults": false,
       "recordsManualCaseEvidence": false,
       "requiresRealNativeManualEvidence": true,
       "requiresZeroBlockerCompletionAudit": true,

@@ -361,6 +361,10 @@ let report = {
     launchesApp: false,
     runsPicker: false,
     runsShareSheet: false,
+    executesNativeManualCases: false,
+    collectsNativeEvidence: false,
+    createsOrAppliesCompletedCandidate: false,
+    editsLiveManualResults: false,
     recordsManualCaseEvidence: false,
     requiresRealNativeManualEvidence: true,
     requiresZeroBlockerCompletionAudit: true,
@@ -459,6 +463,14 @@ assert(
   "target signal unblock sequence executable flags must follow target availability",
 );
 assert.equal(report.completionBoundary.isCompletionEvidence, false, "target signal check must not be completion evidence");
+assert.equal(report.completionBoundary.executesNativeManualCases, false, "target signal check must not execute native/manual cases");
+assert.equal(report.completionBoundary.collectsNativeEvidence, false, "target signal check must not collect native evidence");
+assert.equal(
+  report.completionBoundary.createsOrAppliesCompletedCandidate,
+  false,
+  "target signal check must not create or apply completed candidates",
+);
+assert.equal(report.completionBoundary.editsLiveManualResults, false, "target signal check must not edit live manual results");
 assert.equal(
   report.completionBoundary.requiresZeroBlockerCompletionAudit,
   true,

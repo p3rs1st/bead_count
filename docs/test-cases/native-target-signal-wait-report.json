@@ -3,7 +3,7 @@
   "sourceSnapshots": [
     {
       "file": "scripts/wait-native-target-signal.ts",
-      "sha256": "83654039b1d1b19cd0757b8275f8d748f9dcad4915bdef5b15efb04616d69496"
+      "sha256": "b916d0131c21992c0882c14172996b4118f93efbaa3d04c758786670057e7535"
     }
   ],
   "passed": true,
@@ -3531,6 +3531,10 @@
   "completionBoundary": {
     "isCompletionEvidence": false,
     "launchesApp": false,
+    "executesNativeManualCases": false,
+    "collectsNativeEvidence": false,
+    "createsOrAppliesCompletedCandidate": false,
+    "editsLiveManualResults": false,
     "recordsManualCaseEvidence": false,
     "requiresRealNativeManualEvidence": true,
     "requiresZeroBlockerCompletionAudit": true,

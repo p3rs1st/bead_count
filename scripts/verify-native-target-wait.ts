@@ -35,6 +35,10 @@ type WaitReport = {
   completionBoundary: {
     isCompletionEvidence: boolean;
     launchesApp: boolean;
+    executesNativeManualCases: boolean;
+    collectsNativeEvidence: boolean;
+    createsOrAppliesCompletedCandidate: boolean;
+    editsLiveManualResults: boolean;
     recordsManualCaseEvidence: boolean;
     requiresRealNativeManualEvidence: boolean;
     requiresZeroBlockerCompletionAudit: boolean;
@@ -65,6 +69,10 @@ const completionBoundary = {
   verifierOnly: true,
   waitsForTarget: false,
   launchesApp: false,
+  executesNativeManualCases: false,
+  collectsNativeEvidence: false,
+  createsOrAppliesCompletedCandidate: false,
+  editsLiveManualResults: false,
   recordsManualCaseEvidence: false,
   writesManualResults: false,
   requiresRecommendedWaitRunOrTargetSignal: true,
@@ -321,6 +329,14 @@ try {
   assert.equal(report.completionBoundary.verifierOnly, true, "native target wait verifier must identify verifier-only mode");
   assert.equal(report.completionBoundary.waitsForTarget, false, "single-probe verifier must not claim to run the recommended wait");
   assert.equal(report.completionBoundary.launchesApp, false, "native target wait verifier must not launch the app");
+  assert.equal(report.completionBoundary.executesNativeManualCases, false, "native target wait verifier must not execute native/manual cases");
+  assert.equal(report.completionBoundary.collectsNativeEvidence, false, "native target wait verifier must not collect native evidence");
+  assert.equal(
+    report.completionBoundary.createsOrAppliesCompletedCandidate,
+    false,
+    "native target wait verifier must not create or apply completed candidates",
+  );
+  assert.equal(report.completionBoundary.editsLiveManualResults, false, "native target wait verifier must not edit live manual results");
   assert.equal(
     report.completionBoundary.recordsManualCaseEvidence,
     false,
