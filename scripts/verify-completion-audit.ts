@@ -33731,6 +33731,14 @@ const finalCompletionDecisionAudit = {
     postSignalActionsExecutableNow: afterTargetSignalActions.filter((action) => action.executableNow).length,
     postSignalActionsBlockedNow: afterTargetSignalActions.filter((action) => !action.executableNow).length,
     verificationCommandsAfterNewSignalCount: verificationCommandsAfterNewSignal.length,
+    postSignalGuidanceSurfaceCount: postSignalGuidanceSurfaceAudit.surfaceCount,
+    postSignalGuidanceCommandCount: postSignalGuidanceSurfaceAudit.commandCount,
+    postSignalGuidanceIncompleteSurfaces: postSignalGuidanceSurfaceAudit.surfaces.filter(
+      (surface) => !surface.complete,
+    ).length,
+    postSignalGuidanceUnorderedSurfaces: postSignalGuidanceSurfaceAudit.surfaces.filter(
+      (surface) => !surface.sequenceOrdered,
+    ).length,
     guardedNativeSessionExecutableNow: guardedNativeSessionCommand.executableNow,
     nativeManualCleanStatePassed: nativeManualCleanStateReport.passed,
     nativeManualDefaultCompletedCandidateExists: nativeManualCleanStateReport.defaultCandidate.exists,
@@ -34367,6 +34375,26 @@ assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.verificationCommandsAfterNewSignalCount,
   verificationCommandsAfterNewSignal.length,
   "final completion decision audit must inspect the post-signal verification command count",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.postSignalGuidanceSurfaceCount,
+  postSignalGuidanceSurfaceAudit.surfaceCount,
+  "final completion decision audit must inspect post-signal guidance surface count",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.postSignalGuidanceCommandCount,
+  postSignalGuidanceSurfaceAudit.commandCount,
+  "final completion decision audit must inspect post-signal guidance command count",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.postSignalGuidanceIncompleteSurfaces,
+  0,
+  "final completion decision audit must prove post-signal guidance has no incomplete surfaces",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.postSignalGuidanceUnorderedSurfaces,
+  0,
+  "final completion decision audit must prove post-signal guidance command order is preserved",
 );
 assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.guardedNativeSessionExecutableNow,
@@ -35977,6 +36005,7 @@ const completionAuditMarkdown = [
   `  - Wait helper executable/completion-evidence/requires-refresh: ${finalCompletionDecisionAudit.inspectedEvidence.waitHelperExecutableNow}/${finalCompletionDecisionAudit.inspectedEvidence.waitHelperCompletionEvidence}/${finalCompletionDecisionAudit.inspectedEvidence.waitHelperRequiresPostSignalRefresh}`,
   `  - Post-signal actions count/executable/blocked: ${finalCompletionDecisionAudit.inspectedEvidence.postSignalActionCount}/${finalCompletionDecisionAudit.inspectedEvidence.postSignalActionsExecutableNow}/${finalCompletionDecisionAudit.inspectedEvidence.postSignalActionsBlockedNow}`,
   `  - Verification commands after new signal: ${finalCompletionDecisionAudit.inspectedEvidence.verificationCommandsAfterNewSignalCount}`,
+  `  - Post-signal guidance surfaces/commands/incomplete/unordered: ${finalCompletionDecisionAudit.inspectedEvidence.postSignalGuidanceSurfaceCount}/${finalCompletionDecisionAudit.inspectedEvidence.postSignalGuidanceCommandCount}/${finalCompletionDecisionAudit.inspectedEvidence.postSignalGuidanceIncompleteSurfaces}/${finalCompletionDecisionAudit.inspectedEvidence.postSignalGuidanceUnorderedSurfaces}`,
   `  - Native/manual clean state/candidate/live protected: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCleanStatePassed}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualDefaultCompletedCandidateExists}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualLiveResultsMatchesGitHead}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualLiveResultsProtectedUntilCandidateApply}`,
   `  - Native/manual temp/forbidden/readiness/apply: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualKnownTempEntriesPresent}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualResidualTempEntries}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualForbiddenEvidenceEntriesPresent}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualReadinessReadyForApply}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualApplyApplied}`,
   `  - Native/manual missing evidence/steps/expected/outcome/files: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredEvidence}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredSteps}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingExpectedResults}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredOutcomeNotes}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingEvidenceFiles}`,
@@ -37079,6 +37108,9 @@ assert(
     ) &&
     completionAuditMarkdown.includes(
       `  - Verification commands after new signal: ${finalCompletionDecisionAudit.inspectedEvidence.verificationCommandsAfterNewSignalCount}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Post-signal guidance surfaces/commands/incomplete/unordered: ${finalCompletionDecisionAudit.inspectedEvidence.postSignalGuidanceSurfaceCount}/${finalCompletionDecisionAudit.inspectedEvidence.postSignalGuidanceCommandCount}/${finalCompletionDecisionAudit.inspectedEvidence.postSignalGuidanceIncompleteSurfaces}/${finalCompletionDecisionAudit.inspectedEvidence.postSignalGuidanceUnorderedSurfaces}`,
     ) &&
     completionAuditMarkdown.includes(
       `  - Native/manual clean state/candidate/live protected: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCleanStatePassed}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualDefaultCompletedCandidateExists}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualLiveResultsMatchesGitHead}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualLiveResultsProtectedUntilCandidateApply}`,
