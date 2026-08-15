@@ -3,7 +3,7 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { chmodSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { nativeManualResultArtifacts } from "./nativeManualResultArtifacts";
+import { nativeManualResultArtifactCommands, nativeManualResultArtifacts } from "./nativeManualResultArtifacts";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type SourceSnapshot = {
@@ -652,7 +652,7 @@ assert.equal(
 );
 assert.equal(
   finalizationPhase.candidateInitialization.command,
-  "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+  nativeManualResultArtifactCommands.completedCandidateInit,
   "session script requires the completed-candidate initialization command in next-actions",
 );
 assert.equal(
@@ -1686,9 +1686,7 @@ assert(
     dryRun.stdout.includes("  Keep the same case and label across dry run, preflight, and interactive capture.") &&
     dryRun.stdout.includes("npm run test:native-manual-result-entry-checklist") &&
     dryRun.stdout.includes("docs/test-cases/native-manual-result-entry-checklist.md") &&
-    dryRun.stdout.includes(
-      "Completed-candidate initialization: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
-    ) &&
+    dryRun.stdout.includes(`Completed-candidate initialization: ${nativeManualResultArtifactCommands.completedCandidateInit}`) &&
     dryRun.stdout.includes("Completed-candidate initialization report: docs/test-cases/native-manual-result-candidate-init-report.json") &&
     dryRun.stdout.includes(`Result-entry required evidence prompts: ${resultEntrySummary.requiredEvidencePromptCount}`) &&
     dryRun.stdout.includes(`Result-entry required step prompts: ${resultEntrySummary.requiredStepPromptCount}`) &&

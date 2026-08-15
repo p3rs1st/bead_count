@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { nativeManualResultEntryCompletionBoundary } from "./nativeManualCompletionBoundary";
+import { nativeManualResultArtifactCommands } from "./nativeManualResultArtifacts";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type SourceSnapshot = {
@@ -96,6 +97,7 @@ const sourceSnapshotPaths = [
   "scripts/nativeManualCompletionBoundary.ts",
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
+  "scripts/nativeManualResultArtifacts.ts",
   "docs/test-cases/native-manual-execution-queue-report.json",
   "docs/test-cases/manual-native-plan-report.json",
   "docs/test-cases/native-unblocker-report.json",
@@ -765,9 +767,9 @@ const dryRunChecks = dryRunCheckInputs.map((check) => {
       result.stdout.includes("Candidate evidence uses notes template: no") &&
       result.stdout.includes("Candidate checks: blocked_missing_evidence_files") &&
       result.stdout.includes("Candidate checks blocked while case reports:") &&
-      result.stdout.includes("Candidate init: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init") &&
-      result.stdout.includes("Candidate readiness: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness") &&
-      result.stdout.includes("Candidate apply: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"),
+      result.stdout.includes(`Candidate init: ${nativeManualResultArtifactCommands.completedCandidateInit}`) &&
+      result.stdout.includes(`Candidate readiness: ${nativeManualResultArtifactCommands.completedCandidateReadiness}`) &&
+      result.stdout.includes(`Candidate apply: ${nativeManualResultArtifactCommands.completedCandidateApply}`),
     staleSourceFilterPrinted:
       result.stdout.includes(`Stale source recapture case count: ${staleSourceRecaptureCaseIds.length}`) &&
       result.stdout.includes(`Stale source recapture command count: ${countStaleSourceCommands()}`),
