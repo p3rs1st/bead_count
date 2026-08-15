@@ -67,6 +67,7 @@ type CandidateInitCompletionBoundary = {
   appliesCandidate: boolean;
   editsLiveManualResults: boolean;
   requiresRealNativeManualEvidence: boolean;
+  requiresZeroBlockerCompletionAudit: boolean;
   blockedUntil: string;
 };
 
@@ -2267,6 +2268,7 @@ assert.deepEqual(
     appliesCandidate: candidateInitReport.completionBoundary.appliesCandidate,
     editsLiveManualResults: candidateInitReport.completionBoundary.editsLiveManualResults,
     requiresRealNativeManualEvidence: candidateInitReport.completionBoundary.requiresRealNativeManualEvidence,
+    requiresZeroBlockerCompletionAudit: candidateInitReport.completionBoundary.requiresZeroBlockerCompletionAudit,
   },
   {
     isCompletionEvidence: false,
@@ -2279,6 +2281,7 @@ assert.deepEqual(
     appliesCandidate: false,
     editsLiveManualResults: false,
     requiresRealNativeManualEvidence: true,
+    requiresZeroBlockerCompletionAudit: true,
   },
   "candidate init verifier must expose a structured non-completion boundary",
 );

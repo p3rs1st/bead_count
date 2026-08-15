@@ -69,6 +69,7 @@ const completionBoundary = {
   writesManualResults: false,
   requiresRecommendedWaitRunOrTargetSignal: true,
   requiresRealNativeManualEvidence: true,
+  requiresZeroBlockerCompletionAudit: true,
   blockedUntil:
     "The recommended bounded wait observes a native target signal, post-signal native target gates refresh, native/manual cases run on a real device or stable simulator, result apply succeeds, and completion audit has zero blockers.",
 };
@@ -324,6 +325,11 @@ try {
     report.completionBoundary.recordsManualCaseEvidence,
     false,
     "native target wait verifier must not record native/manual case evidence",
+  );
+  assert.equal(
+    report.completionBoundary.requiresZeroBlockerCompletionAudit,
+    true,
+    "native target wait verifier must require final zero-blocker completion audit",
   );
   assert(
     /completion audit has zero blockers/.test(report.completionBoundary.blockedUntil),

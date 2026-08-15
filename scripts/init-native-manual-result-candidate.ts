@@ -48,6 +48,7 @@ type CandidateInitCompletionBoundary = {
   appliesCandidate: boolean;
   editsLiveManualResults: boolean;
   requiresRealNativeManualEvidence: boolean;
+  requiresZeroBlockerCompletionAudit: boolean;
   blockedUntil: string;
 };
 
@@ -94,6 +95,7 @@ const candidateInitCompletionBoundary: CandidateInitCompletionBoundary = {
   appliesCandidate: false,
   editsLiveManualResults: false,
   requiresRealNativeManualEvidence: true,
+  requiresZeroBlockerCompletionAudit: true,
   blockedUntil:
     "A real device or stable simulator has completed every native/manual case, all TODO placeholders are replaced with observed evidence, candidate readiness passes, result apply succeeds, and completion audit has zero blockers.",
 };

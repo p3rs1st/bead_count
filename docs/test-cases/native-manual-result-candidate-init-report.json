@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-15T08:32:50.623Z",
+  "generatedAt": "2026-08-15T08:40:34.032Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-candidate-init.ts",
-      "sha256": "2517b517e8a46148f4de9275b75e873da6447a77e9baedb6dc4013691c6db3e3"
+      "sha256": "7592e5a4a7ec6f146adfab156c0aa6f672bfa8d349c0afc2b7663eb89a9e4029"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/init-native-manual-result-candidate.ts",
-      "sha256": "3bbbbe10e8570922c73d2a333fde926a4c553dfd660678fd23d22a841bf4570c"
+      "sha256": "7a626539cfb379af2a5f2692d080edc0089d058ec1f168399e30bb7ac8f94df4"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -272,6 +272,7 @@
     "appliesCandidate": false,
     "editsLiveManualResults": false,
     "requiresRealNativeManualEvidence": true,
+    "requiresZeroBlockerCompletionAudit": true,
     "blockedUntil": "A real device or stable simulator has completed every native/manual case, all TODO placeholders are replaced with observed evidence, candidate readiness passes, result apply succeeds, and completion audit has zero blockers."
   },
   "commands": {

@@ -399,6 +399,7 @@ type NativeTargetWaitVerifierReport = {
     writesManualResults: boolean;
     requiresRecommendedWaitRunOrTargetSignal: boolean;
     requiresRealNativeManualEvidence: boolean;
+    requiresZeroBlockerCompletionAudit: boolean;
     blockedUntil: string;
   };
   invalidAttempts: {
@@ -889,6 +890,7 @@ type CandidateInitCompletionBoundary = {
   appliesCandidate: boolean;
   editsLiveManualResults: boolean;
   requiresRealNativeManualEvidence: boolean;
+  requiresZeroBlockerCompletionAudit: boolean;
   blockedUntil: string;
 };
 
@@ -13424,6 +13426,7 @@ assert.deepEqual(
     writesManualResults: false,
     requiresRecommendedWaitRunOrTargetSignal: true,
     requiresRealNativeManualEvidence: true,
+    requiresZeroBlockerCompletionAudit: true,
     blockedUntil:
       "The recommended bounded wait observes a native target signal, post-signal native target gates refresh, native/manual cases run on a real device or stable simulator, result apply succeeds, and completion audit has zero blockers.",
   },
@@ -18790,6 +18793,8 @@ assert.deepEqual(
     appliesCandidate: nativeManualResultCandidateInitReport.completionBoundary.appliesCandidate,
     editsLiveManualResults: nativeManualResultCandidateInitReport.completionBoundary.editsLiveManualResults,
     requiresRealNativeManualEvidence: nativeManualResultCandidateInitReport.completionBoundary.requiresRealNativeManualEvidence,
+    requiresZeroBlockerCompletionAudit:
+      nativeManualResultCandidateInitReport.completionBoundary.requiresZeroBlockerCompletionAudit,
   },
   {
     isCompletionEvidence: false,
@@ -18804,6 +18809,7 @@ assert.deepEqual(
     appliesCandidate: false,
     editsLiveManualResults: false,
     requiresRealNativeManualEvidence: true,
+    requiresZeroBlockerCompletionAudit: true,
   },
   "native manual result candidate init report must expose a structured non-completion boundary",
 );
