@@ -441,6 +441,16 @@ let report = {
     status: finalPreflight.status,
     manualCasesStillRequired: finalPreflight.manualCasesStillRequired,
   },
+  completionBoundary: {
+    isCompletionEvidence: false,
+    resultEntryAidOnly: false,
+    connectsToDevice: false,
+    collectsNativeEvidence: false,
+    createsOrAppliesCompletedCandidate: false,
+    editsLiveManualResults: false,
+    requiresRealNativeManualEvidence: true,
+    blockedUntil: "native-target-signal",
+  },
   assertions,
   limitation:
     "This negative verifier mutates only temporary in-place report contents, restores them, and confirms the native/manual session preflight rejects unsafe inputs. It does not execute preparation, adb capture, native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, result application, or native/manual completion workflows, and it must not be treated as completion evidence.",
@@ -479,6 +489,20 @@ assert(
     /does not execute.*result application/.test(report.limitation) &&
     /must not be treated as completion evidence/.test(report.limitation),
   "session preflight negative limitation must keep execution and completion boundaries explicit",
+);
+assert.deepEqual(
+  report.completionBoundary,
+  {
+    isCompletionEvidence: false,
+    resultEntryAidOnly: false,
+    connectsToDevice: false,
+    collectsNativeEvidence: false,
+    createsOrAppliesCompletedCandidate: false,
+    editsLiveManualResults: false,
+    requiresRealNativeManualEvidence: true,
+    blockedUntil: "native-target-signal",
+  },
+  "session preflight negative report must expose a structured non-completion boundary",
 );
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-15T01:15:18.649Z",
+  "generatedAt": "2026-08-15T01:32:17.511Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-preflight-negative.ts",
-      "sha256": "9a327a0dd10ab2a6cc4fa0fe78f11c9f9aea6a13a49835e6c25824e349474935"
+      "sha256": "6f9903a0d3154eeee7d09085c4e45c80655a3fbaecc8d16b35377f600239be95"
     },
     {
       "file": "scripts/verify-native-manual-session-preflight.ts",
@@ -27,7 +27,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "54fc4ce119ee64fe97e99fce84c7f163e71349518a3726df182c5f0860d492e8"
+      "sha256": "6f4c1400ab8450d0a9a9d5da9a9277a402bb0c50aa1b59867e02f504271b2d9e"
     },
     {
       "file": "docs/test-cases/native-manual-device-session.sh",
@@ -35,11 +35,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-session-script-report.json",
-      "sha256": "6eb0385bfce1dc00bbbfbfbde0a28c52bdba96b4605dc5921040dd073a21d124"
+      "sha256": "742b72b8ffc717aed248b3b5246f936dd87a70ded9c99a42794c51420a27afef"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "1cbee293e6248b07e5d462ffe2eb702abd32c31932a9f742a32445fa796de04e"
+      "sha256": "0e9df9e59ebf3d498ba777ea4ce8459466b197c207247bcbe42fb6b7195b9582"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
@@ -51,7 +51,7 @@
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "3caf25ff4ce6231d70ba90eabe1264c846313603991c12d54e5c6e2587cdafbd"
+      "sha256": "918104997aa543174aaa962f8c849334bd3634a3e24102bad35bbd63c6f20620"
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
@@ -59,11 +59,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "a137e325025a5986ab4dece1ecd2cbfa52f4779c48ed4d8c83d0ab655fa2a33c"
+      "sha256": "414722b76b8758ee3fcc0759b7b10b27996c3c9ba5d9e0f2488772b70840f1e4"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "dad0f7d973fd9862ddde4897f450a12c4056116dadcbd168cb8bbf1257beefaa"
+      "sha256": "aa97e5811863c324ec3841c8c04e7a49bf2dbbbe2dce65b6c7171404cac37c1a"
     }
   ],
   "passed": true,
@@ -521,6 +521,16 @@
     "exitCode": 0,
     "status": "blocked_no_adb_device",
     "manualCasesStillRequired": true
+  },
+  "completionBoundary": {
+    "isCompletionEvidence": false,
+    "resultEntryAidOnly": false,
+    "connectsToDevice": false,
+    "collectsNativeEvidence": false,
+    "createsOrAppliesCompletedCandidate": false,
+    "editsLiveManualResults": false,
+    "requiresRealNativeManualEvidence": true,
+    "blockedUntil": "native-target-signal"
   },
   "assertions": [
     "session preflight negative verifier rejects a mutated RUN_NATIVE_SESSION gate",

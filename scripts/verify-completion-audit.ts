@@ -8010,6 +8010,7 @@ const nativeManualSessionPreflightNegativeReport = JSON.parse(
     status: string;
     manualCasesStillRequired: boolean;
   };
+  completionBoundary: CompletionBoundary;
   assertions: string[];
   limitation: string;
 };
@@ -17540,6 +17541,20 @@ assert(
     /does not execute.*result application/.test(nativeManualSessionPreflightNegativeReport.limitation) &&
     /must not be treated as completion evidence/.test(nativeManualSessionPreflightNegativeReport.limitation),
   "native manual session preflight negative limitation must keep execution and completion boundaries explicit",
+);
+assert.deepEqual(
+  nativeManualSessionPreflightNegativeReport.completionBoundary,
+  {
+    isCompletionEvidence: false,
+    resultEntryAidOnly: false,
+    connectsToDevice: false,
+    collectsNativeEvidence: false,
+    createsOrAppliesCompletedCandidate: false,
+    editsLiveManualResults: false,
+    requiresRealNativeManualEvidence: true,
+    blockedUntil: "native-target-signal",
+  },
+  "native manual session preflight negative report must expose a structured non-completion boundary",
 );
 assertSourceSnapshotsCurrent(
   "native manual execution queue negative report",
