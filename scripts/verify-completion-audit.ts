@@ -33715,6 +33715,21 @@ const finalCompletionDecisionAudit = {
     nativeTargetHardwareAccelerationAvailable: currentNativeTargetSignalStatus.hardwareAcceleratedEmulatorAvailable,
     nativeTargetLocalUnblockerAvailable: currentNativeTargetSignalStatus.localUnblockerAvailable,
     nativeTargetBlockingSignals: currentNativeTargetSignalStatus.blockingSignals.length,
+    nativeManualCleanStatePassed: nativeManualCleanStateReport.passed,
+    nativeManualDefaultCompletedCandidateExists: nativeManualCleanStateReport.defaultCandidate.exists,
+    nativeManualKnownTempEntries: nativeManualCleanStateReport.knownTempEntries.length,
+    nativeManualKnownTempEntriesPresent: nativeManualCleanStateReport.knownTempEntries.filter((entry) => entry.exists)
+      .length,
+    nativeManualResidualTempEntries: nativeManualCleanStateReport.residualTempEntries.length,
+    nativeManualForbiddenEvidenceEntries: nativeManualCleanStateReport.forbiddenEvidenceEntries.length,
+    nativeManualForbiddenEvidenceEntriesPresent: nativeManualCleanStateReport.forbiddenEvidenceEntries.filter(
+      (entry) => entry.exists,
+    ).length,
+    nativeManualLiveResultsMatchesGitHead: nativeManualCleanStateReport.liveResults.matchesGitHead,
+    nativeManualLiveResultsProtectedUntilCandidateApply:
+      nativeManualCleanStateReport.liveResults.protectedUntilCompletedCandidateApply,
+    nativeManualReadinessReadyForApply: nativeManualCleanStateReport.guardrailReports.readiness.readyForApply,
+    nativeManualApplyApplied: nativeManualCleanStateReport.guardrailReports.apply.applied,
     nativeTargetSignalBlockedExitCriteria: exitCriteriaUnblockPlans.filter(
       (plan) => plan.status === "blocked" && plan.unblockScope === "global-native-target",
     ).length,
@@ -35848,6 +35863,8 @@ const completionAuditMarkdown = [
   `  - Satisfied/local-actionable/native-manual exit criteria: ${finalCompletionDecisionAudit.inspectedEvidence.satisfiedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.localActionableBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetOrManualBlockedExitCriteria}`,
   `  - Native target signal/repeat/wait attempts/blocking signals: ${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetSignalAvailable}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetRerunGateRepeatAllowed}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetWaitAttemptCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetBlockingSignals}`,
   `  - Native target adb/kvm/accel/unblocker: ${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetOnlineAdbDeviceCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetDevKvmExists}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetHardwareAccelerationAvailable}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetLocalUnblockerAvailable}`,
+  `  - Native/manual clean state/candidate/live protected: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCleanStatePassed}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualDefaultCompletedCandidateExists}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualLiveResultsMatchesGitHead}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualLiveResultsProtectedUntilCandidateApply}`,
+  `  - Native/manual temp/forbidden/readiness/apply: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualKnownTempEntriesPresent}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualResidualTempEntries}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualForbiddenEvidenceEntriesPresent}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualReadinessReadyForApply}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualApplyApplied}`,
   `  - Blocked exit scopes target/preflight/capture/candidate/readiness/apply/audit: ${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetSignalBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.sessionPreflightBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.captureEvidenceBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.completedCandidateBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.candidateReadinessBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.candidateApplyBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.zeroBlockerCompletionAuditBlockedExitCriteria}`,
   `  - App feature/UX/runtime vs testing blocker groups: ${finalCompletionDecisionAudit.inspectedEvidence.appFeatureUxRuntimeBlockerGroups}/${finalCompletionDecisionAudit.inspectedEvidence.testingCoverageBlockerGroups}`,
   `  - Local audit steps/artifacts/missing: ${finalCompletionDecisionAudit.inspectedEvidence.localAuditSteps}/${finalCompletionDecisionAudit.inspectedEvidence.localRequiredArtifacts}/${finalCompletionDecisionAudit.inspectedEvidence.localMissingArtifacts}`,
@@ -36927,6 +36944,12 @@ assert(
     ) &&
     completionAuditMarkdown.includes(
       `  - Native target adb/kvm/accel/unblocker: ${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetOnlineAdbDeviceCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetDevKvmExists}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetHardwareAccelerationAvailable}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetLocalUnblockerAvailable}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Native/manual clean state/candidate/live protected: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCleanStatePassed}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualDefaultCompletedCandidateExists}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualLiveResultsMatchesGitHead}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualLiveResultsProtectedUntilCandidateApply}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Native/manual temp/forbidden/readiness/apply: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualKnownTempEntriesPresent}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualResidualTempEntries}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualForbiddenEvidenceEntriesPresent}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualReadinessReadyForApply}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualApplyApplied}`,
     ) &&
     completionAuditMarkdown.includes(
       `  - Blocked exit scopes target/preflight/capture/candidate/readiness/apply/audit: ${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetSignalBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.sessionPreflightBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.captureEvidenceBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.completedCandidateBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.candidateReadinessBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.candidateApplyBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.zeroBlockerCompletionAuditBlockedExitCriteria}`,
