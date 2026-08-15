@@ -34517,6 +34517,70 @@ assert.deepEqual(
   },
   "closed native target gate boundary audit must not claim completion while native/manual gates remain closed",
 );
+const protectedNativeManualArtifactSummary = {
+  defaultCompletedCandidate: {
+    path: nativeManualCleanStateReport.defaultCandidate.path,
+    exists: nativeManualCleanStateReport.defaultCandidate.exists,
+    protectedUntil: "real native/manual capture artifacts and canonical notes exist",
+    prohibitedAction: "Do not create or initialize the completed-candidate file before the native/manual capture queue is unblocked.",
+  },
+  liveManualResults: {
+    path: nativeManualCleanStateReport.liveResults.path,
+    matchesGitHead: nativeManualCleanStateReport.liveResults.matchesGitHead,
+    protectedUntilCompletedCandidateApply:
+      nativeManualCleanStateReport.liveResults.protectedUntilCompletedCandidateApply,
+    prohibitedAction: "Do not edit or apply docs/test-cases/manual-native-results.json while the candidate/apply gate is blocked.",
+  },
+  knownTempEntries: nativeManualCleanStateReport.knownTempEntries.map((entry) => ({
+    path: entry.path,
+    exists: entry.exists,
+    protectedUntil: "negative guardrail cleanup remains complete",
+  })),
+  forbiddenEvidenceEntries: nativeManualCleanStateReport.forbiddenEvidenceEntries.map((entry) => ({
+    path: entry.path,
+    exists: entry.exists,
+    protectedUntil: "real native execution creates reviewed evidence",
+  })),
+  residualTempEntries: nativeManualCleanStateReport.residualTempEntries,
+  protectedArtifactCount:
+    2 + nativeManualCleanStateReport.knownTempEntries.length + nativeManualCleanStateReport.forbiddenEvidenceEntries.length,
+  absentProtectedArtifactCount:
+    (nativeManualCleanStateReport.defaultCandidate.exists ? 0 : 1) +
+    nativeManualCleanStateReport.knownTempEntries.filter((entry) => !entry.exists).length +
+    nativeManualCleanStateReport.forbiddenEvidenceEntries.filter((entry) => !entry.exists).length,
+  residualTempEntryCount: nativeManualCleanStateReport.residualTempEntries.length,
+  completionEvidence: false,
+};
+assert.equal(
+  protectedNativeManualArtifactSummary.defaultCompletedCandidate.exists,
+  false,
+  "protected native/manual artifact summary must keep the default completed candidate absent",
+);
+assert.equal(
+  protectedNativeManualArtifactSummary.liveManualResults.matchesGitHead,
+  true,
+  "protected native/manual artifact summary must keep live manual results matched to HEAD",
+);
+assert.equal(
+  protectedNativeManualArtifactSummary.liveManualResults.protectedUntilCompletedCandidateApply,
+  true,
+  "protected native/manual artifact summary must keep live manual results protected until candidate apply",
+);
+assert(
+  protectedNativeManualArtifactSummary.knownTempEntries.every((entry) => entry.exists === false) &&
+    protectedNativeManualArtifactSummary.forbiddenEvidenceEntries.every((entry) => entry.exists === false),
+  "protected native/manual artifact summary must keep temp and forbidden evidence entries absent",
+);
+assert.equal(
+  protectedNativeManualArtifactSummary.residualTempEntryCount,
+  0,
+  "protected native/manual artifact summary must keep residual temp entries absent",
+);
+assert.equal(
+  protectedNativeManualArtifactSummary.completionEvidence,
+  false,
+  "protected native/manual artifact summary must not claim completion evidence",
+);
 const finalCompletionDecisionAudit = {
   status: blockerCount === 0 ? "achieved" : "not_achieved",
   objectiveRestatement: {
@@ -34619,6 +34683,8 @@ const finalCompletionDecisionAudit = {
     nativeManualCandidateSkeletonTodos: nativeManualCandidateGateAudit.candidateInit.skeletonTodoCount,
     nativeManualReadinessNegativeCases: nativeManualCandidateGateAudit.negativeGuardrails.readinessCaseCount,
     nativeManualApplyNegativeCases: nativeManualCandidateGateAudit.negativeGuardrails.applyCaseCount,
+    protectedNativeManualArtifactSummary,
+    protectedNativeManualArtifactSummaryCount: protectedNativeManualArtifactSummary.protectedArtifactCount,
     nativeTargetSignalBlockedExitCriteria: exitCriteriaUnblockPlans.filter(
       (plan) => plan.status === "blocked" && plan.unblockScope === "global-native-target",
     ).length,
@@ -35806,6 +35872,42 @@ assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.nativeManualApplyNegativeCases,
   nativeManualCandidateGateAudit.negativeGuardrails.applyCaseCount,
   "final completion decision audit must inspect apply negative guardrail count",
+);
+assert.deepEqual(
+  finalCompletionDecisionAudit.inspectedEvidence.protectedNativeManualArtifactSummary,
+  protectedNativeManualArtifactSummary,
+  "final completion decision audit must expose protected native/manual artifact summary",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.protectedNativeManualArtifactSummaryCount,
+  protectedNativeManualArtifactSummary.protectedArtifactCount,
+  "final completion decision audit protected native/manual artifact summary count must match protected artifact count",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.protectedNativeManualArtifactSummary.defaultCompletedCandidate.exists,
+  false,
+  "final completion decision audit must keep the completed-candidate artifact absent",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.protectedNativeManualArtifactSummary.liveManualResults.matchesGitHead,
+  true,
+  "final completion decision audit must keep live manual results matched to HEAD",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.protectedNativeManualArtifactSummary.liveManualResults
+    .protectedUntilCompletedCandidateApply,
+  true,
+  "final completion decision audit must keep live manual results protected until candidate apply",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.protectedNativeManualArtifactSummary.residualTempEntryCount,
+  0,
+  "final completion decision audit must expose zero residual protected temp entries",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.protectedNativeManualArtifactSummary.completionEvidence,
+  false,
+  "final completion decision audit protected native/manual artifact summary must not claim completion evidence",
 );
 assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketCount,
@@ -38188,6 +38290,18 @@ const completionAuditMarkdown = [
   `  - Native/manual clean state/candidate/live protected: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCleanStatePassed}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualDefaultCompletedCandidateExists}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualLiveResultsMatchesGitHead}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualLiveResultsProtectedUntilCandidateApply}`,
   `  - Native/manual temp/forbidden/readiness/apply: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualKnownTempEntriesPresent}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualResidualTempEntries}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualForbiddenEvidenceEntriesPresent}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualReadinessReadyForApply}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualApplyApplied}`,
   `  - Native/manual candidate gate/init-not-evidence/skeleton/negative-cases: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCandidateGateClosed}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCandidateInitDefaultBlocked}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCandidateInitNotCompletionEvidence}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCandidateSkeletonPendingCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCandidateSkeletonTodos}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualReadinessNegativeCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualApplyNegativeCases}`,
+  "  - Protected native/manual artifacts:",
+  `    - completedCandidate=\`${finalCompletionDecisionAudit.inspectedEvidence.protectedNativeManualArtifactSummary.defaultCompletedCandidate.path}\`; exists=${finalCompletionDecisionAudit.inspectedEvidence.protectedNativeManualArtifactSummary.defaultCompletedCandidate.exists}; until=${finalCompletionDecisionAudit.inspectedEvidence.protectedNativeManualArtifactSummary.defaultCompletedCandidate.protectedUntil}`,
+  `    - liveResults=\`${finalCompletionDecisionAudit.inspectedEvidence.protectedNativeManualArtifactSummary.liveManualResults.path}\`; matchesGitHead=${finalCompletionDecisionAudit.inspectedEvidence.protectedNativeManualArtifactSummary.liveManualResults.matchesGitHead}; protectedUntilApply=${finalCompletionDecisionAudit.inspectedEvidence.protectedNativeManualArtifactSummary.liveManualResults.protectedUntilCompletedCandidateApply}`,
+  `    - counts protected=${finalCompletionDecisionAudit.inspectedEvidence.protectedNativeManualArtifactSummary.protectedArtifactCount}; absent=${finalCompletionDecisionAudit.inspectedEvidence.protectedNativeManualArtifactSummary.absentProtectedArtifactCount}; residualTemp=${finalCompletionDecisionAudit.inspectedEvidence.protectedNativeManualArtifactSummary.residualTempEntryCount}; completionEvidence=${finalCompletionDecisionAudit.inspectedEvidence.protectedNativeManualArtifactSummary.completionEvidence}`,
+  ...finalCompletionDecisionAudit.inspectedEvidence.protectedNativeManualArtifactSummary.knownTempEntries.map(
+    (entry: { path: string; exists: boolean; protectedUntil: string }) =>
+      `    - temp \`${entry.path}\`; exists=${entry.exists}; until=${entry.protectedUntil}`,
+  ),
+  ...finalCompletionDecisionAudit.inspectedEvidence.protectedNativeManualArtifactSummary.forbiddenEvidenceEntries.map(
+    (entry: { path: string; exists: boolean; protectedUntil: string }) =>
+      `    - forbidden \`${entry.path}\`; exists=${entry.exists}; until=${entry.protectedUntil}`,
+  ),
   `  - Native/manual missing evidence/steps/expected/outcome/files: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredEvidence}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredSteps}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingExpectedResults}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredOutcomeNotes}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingEvidenceFiles}`,
   "  - Native/manual missing evidence files:",
   ...finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingEvidenceFileSummary.map(
@@ -39791,6 +39905,24 @@ assert(
     ) &&
     completionAuditMarkdown.includes(
       `  - Native/manual candidate gate/init-not-evidence/skeleton/negative-cases: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCandidateGateClosed}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCandidateInitDefaultBlocked}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCandidateInitNotCompletionEvidence}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCandidateSkeletonPendingCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCandidateSkeletonTodos}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualReadinessNegativeCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualApplyNegativeCases}`,
+    ) &&
+    completionAuditMarkdown.includes("  - Protected native/manual artifacts:") &&
+    completionAuditMarkdown.includes(
+      `    - completedCandidate=\`${finalCompletionDecisionAudit.inspectedEvidence.protectedNativeManualArtifactSummary.defaultCompletedCandidate.path}\`; exists=${finalCompletionDecisionAudit.inspectedEvidence.protectedNativeManualArtifactSummary.defaultCompletedCandidate.exists}; until=${finalCompletionDecisionAudit.inspectedEvidence.protectedNativeManualArtifactSummary.defaultCompletedCandidate.protectedUntil}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `    - liveResults=\`${finalCompletionDecisionAudit.inspectedEvidence.protectedNativeManualArtifactSummary.liveManualResults.path}\`; matchesGitHead=${finalCompletionDecisionAudit.inspectedEvidence.protectedNativeManualArtifactSummary.liveManualResults.matchesGitHead}; protectedUntilApply=${finalCompletionDecisionAudit.inspectedEvidence.protectedNativeManualArtifactSummary.liveManualResults.protectedUntilCompletedCandidateApply}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `    - counts protected=${finalCompletionDecisionAudit.inspectedEvidence.protectedNativeManualArtifactSummary.protectedArtifactCount}; absent=${finalCompletionDecisionAudit.inspectedEvidence.protectedNativeManualArtifactSummary.absentProtectedArtifactCount}; residualTemp=${finalCompletionDecisionAudit.inspectedEvidence.protectedNativeManualArtifactSummary.residualTempEntryCount}; completionEvidence=${finalCompletionDecisionAudit.inspectedEvidence.protectedNativeManualArtifactSummary.completionEvidence}`,
+    ) &&
+    finalCompletionDecisionAudit.inspectedEvidence.protectedNativeManualArtifactSummary.knownTempEntries.every(
+      (entry: { path: string; exists: boolean; protectedUntil: string }) =>
+        completionAuditMarkdown.includes(`    - temp \`${entry.path}\`; exists=${entry.exists}; until=${entry.protectedUntil}`),
+    ) &&
+    finalCompletionDecisionAudit.inspectedEvidence.protectedNativeManualArtifactSummary.forbiddenEvidenceEntries.every(
+      (entry: { path: string; exists: boolean; protectedUntil: string }) =>
+        completionAuditMarkdown.includes(`    - forbidden \`${entry.path}\`; exists=${entry.exists}; until=${entry.protectedUntil}`),
     ) &&
     completionAuditMarkdown.includes(
       `  - Native/manual missing evidence/steps/expected/outcome/files: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredEvidence}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredSteps}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingExpectedResults}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredOutcomeNotes}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingEvidenceFiles}`,
