@@ -26631,6 +26631,96 @@ assert(
   ),
   "native manual missing evidence recovery summary must expose concrete recovery actions without claiming completion evidence",
 );
+const nativeManualStaleAppSourceRecaptureSummary = {
+  sourceReport: nativeManualBlockerSummary.staleAppSourceRecapture.sourceReport,
+  currentFingerprint: nativeManualBlockerSummary.staleAppSourceRecapture.currentFingerprint,
+  caseCount: nativeManualBlockerSummary.staleAppSourceRecapture.caseCount,
+  staleSourceOnlyCaseCount: nativeManualBlockerSummary.staleAppSourceRecapture.staleSourceOnlyCaseCount,
+  nonShortcutCaseCount: nativeManualBlockerSummary.staleAppSourceRecapture.nonShortcutCaseCount,
+  staleEvidenceCount: nativeManualBlockerSummary.staleAppSourceRecapture.staleEvidenceCount,
+  completionEvidence: false,
+  instruction: nativeManualBlockerSummary.staleAppSourceRecapture.instruction,
+};
+const nativeManualStaleSourceOnlyCaptureSummary = {
+  gate: nativeManualBlockerSummary.staleSourceOnlyCapture.gate,
+  source: nativeManualBlockerSummary.staleSourceOnlyCapture.source,
+  caseIds: nativeManualBlockerSummary.staleSourceOnlyCapture.caseIds,
+  caseCount: nativeManualBlockerSummary.staleSourceOnlyCapture.caseCount,
+  commandCount: nativeManualBlockerSummary.staleSourceOnlyCapture.commandCount,
+  dryRunCommand: nativeManualBlockerSummary.staleSourceOnlyCapture.dryRunCommand,
+  preflightCommand: nativeManualBlockerSummary.staleSourceOnlyCapture.executionPreflightCommand,
+  interactiveCommand: nativeManualBlockerSummary.staleSourceOnlyCapture.interactiveExecutionCommand,
+  continuousCommand: nativeManualBlockerSummary.staleSourceOnlyCapture.continuousExecutionCommand,
+  completionEvidence: false,
+  rule: nativeManualBlockerSummary.staleSourceOnlyCapture.rule,
+};
+const nativeManualShortcutExcludedCaptureSummary = nativeManualBlockerSummary.shortcutExcludedCapture.cases.map(
+  (manualCase) => ({
+    caseId: manualCase.caseId,
+    readyForResultEntry: manualCase.readyForResultEntry,
+    commandCount: manualCase.commandCount,
+    invalidArtifactCount: manualCase.invalidArtifactCount,
+    nextCaptureCommand: manualCase.nextCaptureCommand,
+    filteredDryRunCommand: manualCase.filteredDryRunCommand,
+    filteredPreflightCommand: manualCase.filteredPreflightCommand,
+    filteredInteractiveCommand: manualCase.filteredInteractiveCommand,
+    canonicalNotesFile: manualCase.canonicalNotesFile,
+    notesTemplate: manualCase.notesTemplate,
+    completionEvidence: false,
+    reason: manualCase.reason,
+  }),
+);
+assert.equal(
+  nativeManualStaleAppSourceRecaptureSummary.caseCount,
+  nativeManualStaleSourceOnlyCaptureSummary.caseCount + nativeManualShortcutExcludedCaptureSummary.length,
+  "native manual stale app-source recapture summary must partition shortcut and excluded cases",
+);
+assert.equal(
+  nativeManualStaleAppSourceRecaptureSummary.staleSourceOnlyCaseCount,
+  nativeManualStaleSourceOnlyCaptureSummary.caseCount,
+  "native manual stale app-source recapture summary must expose stale-source-only case count",
+);
+assert.equal(
+  nativeManualStaleAppSourceRecaptureSummary.nonShortcutCaseCount,
+  nativeManualShortcutExcludedCaptureSummary.length,
+  "native manual stale app-source recapture summary must expose non-shortcut case count",
+);
+assert.equal(
+  nativeManualStaleSourceOnlyCaptureSummary.commandCount,
+  nativeManualBlockerSummary.staleSourceOnlyCapture.commandCount,
+  "native manual stale-source-only capture summary must mirror shortcut command count",
+);
+assert(
+  nativeManualStaleSourceOnlyCaptureSummary.caseIds.length === nativeManualStaleSourceOnlyCaptureSummary.caseCount &&
+    nativeManualStaleSourceOnlyCaptureSummary.completionEvidence === false &&
+    nativeManualStaleSourceOnlyCaptureSummary.dryRunCommand.length > 0 &&
+    nativeManualStaleSourceOnlyCaptureSummary.preflightCommand.length > 0 &&
+    nativeManualStaleSourceOnlyCaptureSummary.interactiveCommand.length > 0 &&
+    nativeManualStaleSourceOnlyCaptureSummary.rule.length > 0,
+  "native manual stale-source-only capture summary must expose concrete shortcut commands without claiming completion evidence",
+);
+assert.equal(
+  nativeManualShortcutExcludedCaptureSummary.length,
+  nativeManualBlockerSummary.shortcutExcludedCapture.caseCount,
+  "native manual shortcut-excluded capture summary must align with excluded case count",
+);
+assert.equal(
+  nativeManualShortcutExcludedCaptureSummary.reduce((total, manualCase) => total + manualCase.commandCount, 0),
+  nativeManualBlockerSummary.shortcutExcludedCapture.commandCount,
+  "native manual shortcut-excluded capture summary must account for excluded capture commands",
+);
+assert(
+  nativeManualShortcutExcludedCaptureSummary.every(
+    (manualCase) =>
+      manualCase.filteredDryRunCommand.length > 0 &&
+      manualCase.filteredPreflightCommand.length > 0 &&
+      manualCase.filteredInteractiveCommand.length > 0 &&
+      manualCase.canonicalNotesFile.length > 0 &&
+      manualCase.notesTemplate.length > 0 &&
+      manualCase.completionEvidence === false,
+  ),
+  "native manual shortcut-excluded capture summary must expose concrete filtered commands without claiming completion evidence",
+);
 const nativeManualNextActionReadinessAudit: NativeManualNextActionReadinessAudit = {
   status: nativeManualExecutionQueueReport.status,
   gateClosed: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.allCommandsReady === false,
@@ -34042,6 +34132,9 @@ const finalCompletionDecisionAudit = {
     nativeManualStaleSourceOnlyCaptureCommands: nativeManualBlockerSummary.staleSourceOnlyCapture.commandCount,
     nativeManualShortcutExcludedCaptureCases: nativeManualBlockerSummary.shortcutExcludedCapture.caseCount,
     nativeManualShortcutExcludedCaptureCommands: nativeManualBlockerSummary.shortcutExcludedCapture.commandCount,
+    nativeManualStaleAppSourceRecaptureSummary,
+    nativeManualStaleSourceOnlyCaptureSummary,
+    nativeManualShortcutExcludedCaptureSummary,
     nativeManualBlockerGroups: nativeManualBlockerClosureAudit.blockerCount,
     nativeManualClosedBlockerGroups: nativeManualBlockerClosureAudit.gateClosedCount,
     nativeManualReadyBlockerGroups: nativeManualBlockerClosureAudit.readyBlockerCount,
@@ -35160,6 +35253,71 @@ assert(
       row.completionEvidence === false && row.requiresRecapture,
   ),
   "final completion decision audit invalid capture case summary must preserve completion boundary",
+);
+assert.deepEqual(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleAppSourceRecaptureSummary,
+  nativeManualStaleAppSourceRecaptureSummary,
+  "final completion decision audit must expose compact stale app-source recapture summary",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleAppSourceRecaptureSummary.caseCount,
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleAppSourceRecaptureCases,
+  "final completion decision audit stale app-source recapture summary must align with case count",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleAppSourceRecaptureSummary.staleEvidenceCount,
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleAppSourceFingerprintEvidence,
+  "final completion decision audit stale app-source recapture summary must align with stale evidence count",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleAppSourceRecaptureSummary.completionEvidence,
+  false,
+  "final completion decision audit stale app-source recapture summary must not claim completion evidence",
+);
+assert.deepEqual(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleSourceOnlyCaptureSummary,
+  nativeManualStaleSourceOnlyCaptureSummary,
+  "final completion decision audit must expose compact stale-source-only capture summary",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleSourceOnlyCaptureSummary.caseCount,
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleSourceOnlyCaptureCases,
+  "final completion decision audit stale-source-only capture summary must align with case count",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleSourceOnlyCaptureSummary.commandCount,
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleSourceOnlyCaptureCommands,
+  "final completion decision audit stale-source-only capture summary must align with command count",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleSourceOnlyCaptureSummary.completionEvidence,
+  false,
+  "final completion decision audit stale-source-only capture summary must not claim completion evidence",
+);
+assert.deepEqual(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualShortcutExcludedCaptureSummary,
+  nativeManualShortcutExcludedCaptureSummary,
+  "final completion decision audit must expose compact shortcut-excluded capture summaries",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualShortcutExcludedCaptureSummary.length,
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualShortcutExcludedCaptureCases,
+  "final completion decision audit shortcut-excluded capture summary must align with excluded case count",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualShortcutExcludedCaptureSummary.reduce(
+    (total: number, manualCase: { commandCount: number }) => total + manualCase.commandCount,
+    0,
+  ),
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualShortcutExcludedCaptureCommands,
+  "final completion decision audit shortcut-excluded capture summary must align with excluded command count",
+);
+assert(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualShortcutExcludedCaptureSummary.every(
+    (manualCase: { completionEvidence: boolean; filteredInteractiveCommand: string }) =>
+      manualCase.completionEvidence === false && manualCase.filteredInteractiveCommand.length > 0,
+  ),
+  "final completion decision audit shortcut-excluded capture summary must preserve completion boundary",
 );
 assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.finalizationCommandCount,
@@ -36994,6 +37152,32 @@ const completionAuditMarkdown = [
   ),
   `  - Native/manual stale-source evidence/recapture/shortcut cases: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleAppSourceFingerprintEvidence}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleAppSourceRecaptureCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleSourceOnlyCaptureCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualShortcutExcludedCaptureCases}`,
   `  - Native/manual stale-source shortcut/excluded commands: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleSourceOnlyCaptureCommands}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualShortcutExcludedCaptureCommands}`,
+  "  - Native/manual stale app-source recapture summary:",
+  `    - sourceReport=\`${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleAppSourceRecaptureSummary.sourceReport}\`; fingerprint=${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleAppSourceRecaptureSummary.currentFingerprint}; cases=${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleAppSourceRecaptureSummary.caseCount}; shortcutCases=${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleAppSourceRecaptureSummary.staleSourceOnlyCaseCount}; excludedCases=${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleAppSourceRecaptureSummary.nonShortcutCaseCount}; staleEvidence=${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleAppSourceRecaptureSummary.staleEvidenceCount}; completionEvidence=${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleAppSourceRecaptureSummary.completionEvidence}`,
+  `    - instruction=${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleAppSourceRecaptureSummary.instruction}`,
+  "  - Native/manual stale-source-only capture shortcut:",
+  `    - gate=${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleSourceOnlyCaptureSummary.gate}; source=${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleSourceOnlyCaptureSummary.source}; cases=${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleSourceOnlyCaptureSummary.caseCount}; commands=${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleSourceOnlyCaptureSummary.commandCount}; completionEvidence=${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleSourceOnlyCaptureSummary.completionEvidence}`,
+  `    - dryRun=\`${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleSourceOnlyCaptureSummary.dryRunCommand}\``,
+  `    - preflight=\`${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleSourceOnlyCaptureSummary.preflightCommand}\``,
+  `    - interactive=\`${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleSourceOnlyCaptureSummary.interactiveCommand}\``,
+  `    - caseIds=${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleSourceOnlyCaptureSummary.caseIds.join(", ")}`,
+  `    - rule=${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleSourceOnlyCaptureSummary.rule}`,
+  "  - Native/manual stale-source shortcut-excluded captures:",
+  ...finalCompletionDecisionAudit.inspectedEvidence.nativeManualShortcutExcludedCaptureSummary.map(
+    (manualCase: {
+      caseId: string;
+      readyForResultEntry: string;
+      commandCount: number;
+      invalidArtifactCount: number;
+      filteredDryRunCommand: string;
+      filteredPreflightCommand: string;
+      filteredInteractiveCommand: string;
+      canonicalNotesFile: string;
+      completionEvidence: boolean;
+      reason: string;
+    }) =>
+      `    - ${manualCase.caseId}: ready=${manualCase.readyForResultEntry}; commands=${manualCase.commandCount}; invalid=${manualCase.invalidArtifactCount}; dryRun=\`${manualCase.filteredDryRunCommand}\`; preflight=\`${manualCase.filteredPreflightCommand}\`; interactive=\`${manualCase.filteredInteractiveCommand}\`; notes=\`${manualCase.canonicalNotesFile}\`; completionEvidence=${manualCase.completionEvidence}; reason=${manualCase.reason}`,
+  ),
   `  - Blocked exit scopes target/preflight/capture/candidate/readiness/apply/audit: ${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetSignalBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.sessionPreflightBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.captureEvidenceBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.completedCandidateBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.candidateReadinessBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.candidateApplyBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.zeroBlockerCompletionAuditBlockedExitCriteria}`,
   `  - App feature/UX/runtime vs testing blocker groups: ${finalCompletionDecisionAudit.inspectedEvidence.appFeatureUxRuntimeBlockerGroups}/${finalCompletionDecisionAudit.inspectedEvidence.testingCoverageBlockerGroups}`,
   `  - Local audit steps/artifacts/missing: ${finalCompletionDecisionAudit.inspectedEvidence.localAuditSteps}/${finalCompletionDecisionAudit.inspectedEvidence.localRequiredArtifacts}/${finalCompletionDecisionAudit.inspectedEvidence.localMissingArtifacts}`,
@@ -38307,6 +38491,44 @@ assert(
     ) &&
     completionAuditMarkdown.includes(
       `  - Native/manual stale-source shortcut/excluded commands: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleSourceOnlyCaptureCommands}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualShortcutExcludedCaptureCommands}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `    - sourceReport=\`${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleAppSourceRecaptureSummary.sourceReport}\`; fingerprint=${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleAppSourceRecaptureSummary.currentFingerprint}; cases=${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleAppSourceRecaptureSummary.caseCount}; shortcutCases=${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleAppSourceRecaptureSummary.staleSourceOnlyCaseCount}; excludedCases=${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleAppSourceRecaptureSummary.nonShortcutCaseCount}; staleEvidence=${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleAppSourceRecaptureSummary.staleEvidenceCount}; completionEvidence=${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleAppSourceRecaptureSummary.completionEvidence}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `    - instruction=${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleAppSourceRecaptureSummary.instruction}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `    - gate=${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleSourceOnlyCaptureSummary.gate}; source=${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleSourceOnlyCaptureSummary.source}; cases=${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleSourceOnlyCaptureSummary.caseCount}; commands=${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleSourceOnlyCaptureSummary.commandCount}; completionEvidence=${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleSourceOnlyCaptureSummary.completionEvidence}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `    - dryRun=\`${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleSourceOnlyCaptureSummary.dryRunCommand}\``,
+    ) &&
+    completionAuditMarkdown.includes(
+      `    - preflight=\`${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleSourceOnlyCaptureSummary.preflightCommand}\``,
+    ) &&
+    completionAuditMarkdown.includes(
+      `    - interactive=\`${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleSourceOnlyCaptureSummary.interactiveCommand}\``,
+    ) &&
+    completionAuditMarkdown.includes(
+      `    - caseIds=${finalCompletionDecisionAudit.inspectedEvidence.nativeManualStaleSourceOnlyCaptureSummary.caseIds.join(", ")}`,
+    ) &&
+    finalCompletionDecisionAudit.inspectedEvidence.nativeManualShortcutExcludedCaptureSummary.every(
+      (manualCase: {
+        caseId: string;
+        readyForResultEntry: string;
+        commandCount: number;
+        invalidArtifactCount: number;
+        filteredDryRunCommand: string;
+        filteredPreflightCommand: string;
+        filteredInteractiveCommand: string;
+        canonicalNotesFile: string;
+        completionEvidence: boolean;
+        reason: string;
+      }) =>
+        completionAuditMarkdown.includes(
+          `    - ${manualCase.caseId}: ready=${manualCase.readyForResultEntry}; commands=${manualCase.commandCount}; invalid=${manualCase.invalidArtifactCount}; dryRun=\`${manualCase.filteredDryRunCommand}\`; preflight=\`${manualCase.filteredPreflightCommand}\`; interactive=\`${manualCase.filteredInteractiveCommand}\`; notes=\`${manualCase.canonicalNotesFile}\`; completionEvidence=${manualCase.completionEvidence}; reason=${manualCase.reason}`,
+        ),
     ) &&
     completionAuditMarkdown.includes(
       `  - Blocked exit scopes target/preflight/capture/candidate/readiness/apply/audit: ${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetSignalBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.sessionPreflightBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.captureEvidenceBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.completedCandidateBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.candidateReadinessBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.candidateApplyBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.zeroBlockerCompletionAuditBlockedExitCriteria}`,

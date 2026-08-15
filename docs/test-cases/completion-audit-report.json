@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-15T17:04:08.386Z",
+  "generatedAt": "2026-08-15T17:07:21.286Z",
   "sourceSnapshots": [
     {
       "file": "App.tsx",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "73e43a3d3da33f6644d5959d7af8d27921bae09d53fba150c0eb316014954ab7"
+      "sha256": "85d0019a6f97d650750f926fd94371c5e5819417227ddd22d256da0dda99150a"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -315,7 +315,7 @@
     },
     {
       "file": "docs/test-cases/test-evidence-integrity-report.json",
-      "sha256": "6e35b8f729d375074a277a50fd63bbd257ca566afdc91f968fb9cf9ffbb31e46"
+      "sha256": "70a2c5f81c62e85aef9584ac1911f7ed4aa1bc8e3181282d03fea961443cff53"
     },
     {
       "file": "docs/test-cases/disabled-state-consistency-report.json",
@@ -367,7 +367,7 @@
     },
     {
       "file": "docs/test-cases/native-target-handoff-consistency-report.json",
-      "sha256": "0731f768e73e411241aef3f1bac8a4abe02be39fa435a128b6d46014a8fbbc1d"
+      "sha256": "f24cc290eb2cd994f34262dd1284fa43689b4296e986c9b62e8909cd5b4a0efd"
     },
     {
       "file": "docs/test-cases/native-target-signal-wait-report.json",
@@ -427,11 +427,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-handoff.md",
-      "sha256": "3c26246f2110c19516fa0d40ae97d19d7af359143846ffa3ca9537a4c71d2e12"
+      "sha256": "0f63d3a2e00630e60e28733a48cffe1619d87a638e9fd4c09cfee65887398e7d"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "edcaacab263b73affc503fbe4b84bd6d7ff28da61cfd9a428715b5a4e47022b0"
+      "sha256": "69ac3e6f5da5900bf94627f581d5b99f75673a84b10fa4d8377b5060cf70994b"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
@@ -451,7 +451,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-negative-report.json",
-      "sha256": "24c55fb60b0790634e1b63760a57cef223becaeb7cc4439429115d3cbfb5f778"
+      "sha256": "f8d872c605e8c8c7d0dfc4c1eb1d0568d2b83c5c7c1e6e962baae7a95fcb7524"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
@@ -9547,7 +9547,7 @@
     },
     "savedEvidenceIntegrity": {
       "fileCount": 732,
-      "totalBytes": 34112985,
+      "totalBytes": 34114893,
       "downloadedPatternFormat": "webp",
       "downloadedPatternTotalBeads": 680,
       "downloadedPatternColorCount": 15,
@@ -10631,6 +10631,53 @@
       "nativeManualStaleSourceOnlyCaptureCommands": 27,
       "nativeManualShortcutExcludedCaptureCases": 1,
       "nativeManualShortcutExcludedCaptureCommands": 4,
+      "nativeManualStaleAppSourceRecaptureSummary": {
+        "sourceReport": "docs/test-cases/native-manual-evidence-gaps-report.json",
+        "currentFingerprint": "1dbb845ccf71ce04506395dac23ad03cc46963d965ac680bf4a2346a89bcbb23",
+        "caseCount": 8,
+        "staleSourceOnlyCaseCount": 7,
+        "nonShortcutCaseCount": 1,
+        "staleEvidenceCount": 38,
+        "completionEvidence": false,
+        "instruction": "Present native/manual files with stale App source fingerprints cannot be used as completion evidence. Recapture these cases on a connected target and keep the generated provenance plus canonical notes on the current fingerprint."
+      },
+      "nativeManualStaleSourceOnlyCaptureSummary": {
+        "gate": "STALE_SOURCE_ONLY=1",
+        "source": "native-manual-execution-queue case readyForResultEntry",
+        "caseIds": [
+          "native-pattern-generated-grid",
+          "native-pattern-downloaded-webp",
+          "native-excel-import",
+          "native-backup-import",
+          "native-export-share-sheets",
+          "native-runtime-responsiveness",
+          "human-visual-review"
+        ],
+        "caseCount": 7,
+        "commandCount": 27,
+        "dryRunCommand": "STALE_SOURCE_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
+        "preflightCommand": "STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
+        "interactiveCommand": "STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
+        "continuousCommand": "STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh",
+        "completionEvidence": false,
+        "rule": "Use STALE_SOURCE_ONLY=1 to limit the capture helper to queue cases whose readyForResultEntry is stale_app_source_evidence_needs_recapture; rerun dry run and preflight before adb-backed capture."
+      },
+      "nativeManualShortcutExcludedCaptureSummary": [
+        {
+          "caseId": "native-zoom-gesture",
+          "readyForResultEntry": "missing_evidence_files",
+          "commandCount": 4,
+          "invalidArtifactCount": 4,
+          "nextCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+          "filteredDryRunCommand": "CAPTURE_CASE_ID=native-zoom-gesture CAPTURE_LABEL_FILTER=viewer-open bash docs/test-cases/native-manual-capture-commands.sh",
+          "filteredPreflightCommand": "CAPTURE_CASE_ID=native-zoom-gesture CAPTURE_LABEL_FILTER=viewer-open RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
+          "filteredInteractiveCommand": "CAPTURE_CASE_ID=native-zoom-gesture CAPTURE_LABEL_FILTER=viewer-open RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
+          "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+          "notesTemplate": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt",
+          "completionEvidence": false,
+          "reason": "native-zoom-gesture is not covered by STALE_SOURCE_ONLY=1 because readyForResultEntry is missing_evidence_files; run the full capture helper or these filtered commands separately after the shortcut."
+        }
+      ],
       "nativeManualBlockerGroups": 9,
       "nativeManualClosedBlockerGroups": 9,
       "nativeManualReadyBlockerGroups": 0,
@@ -35388,11 +35435,11 @@
         },
         {
           "file": "docs/test-cases/native-manual-blocker-action-matrix.json",
-          "sha256": "45d1be373e87218d43fb7bb57e0abc90874cedf79b1e8f5a9e4ca8b5a3f00495"
+          "sha256": "91ec6824d9e83396d6cd18665820586c66540de1ab8f76336be4c2110ef3929a"
         },
         {
           "file": "docs/test-cases/native-manual-blocker-action-matrix.md",
-          "sha256": "eb9e2a7c3dfc6814fe182ff086548fe4e3a5b83567c98fc098fa6601f4f2c83c"
+          "sha256": "e47116cf317688eb9bfc5c700e2baace305911bd7c29a374c3d45be98fb5299d"
         },
         {
           "file": "docs/test-cases/patterns/pixelbeads-cute-cat.json",
@@ -35566,7 +35613,7 @@
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "73e43a3d3da33f6644d5959d7af8d27921bae09d53fba150c0eb316014954ab7"
+          "sha256": "85d0019a6f97d650750f926fd94371c5e5819417227ddd22d256da0dda99150a"
         },
         {
           "file": "scripts/verify-native-target-handoff-consistency.ts",
@@ -35818,7 +35865,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "edcaacab263b73affc503fbe4b84bd6d7ff28da61cfd9a428715b5a4e47022b0"
+          "sha256": "69ac3e6f5da5900bf94627f581d5b99f75673a84b10fa4d8377b5060cf70994b"
         },
         {
           "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -36516,11 +36563,11 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "edcaacab263b73affc503fbe4b84bd6d7ff28da61cfd9a428715b5a4e47022b0"
+          "sha256": "69ac3e6f5da5900bf94627f581d5b99f75673a84b10fa4d8377b5060cf70994b"
         },
         {
           "file": "docs/test-cases/native-manual-handoff.md",
-          "sha256": "3c26246f2110c19516fa0d40ae97d19d7af359143846ffa3ca9537a4c71d2e12"
+          "sha256": "0f63d3a2e00630e60e28733a48cffe1619d87a638e9fd4c09cfee65887398e7d"
         },
         {
           "file": "docs/verification.md",
@@ -38013,7 +38060,7 @@
         ".jpg": 9,
         ".webp": 2
       },
-      "totalBytes": 34112985,
+      "totalBytes": 34114893,
       "allowedEmptyFileCount": 12,
       "allowedInvalidSignatureFiles": [
         "docs/test-cases/ui/web-invalid-backup.zip"
@@ -39135,7 +39182,7 @@
         "candidateSkeleton": "d9a7bd7dea73b53039ce4e5e6875679fa8a64486f3ae29871060aa7d77eefbb0",
         "draftReport": "f07704ae843cd5335a3f9c750870b64eb2a0f165778af4f032c369e9149d46c2",
         "evidenceGapsReport": "1bcc9d8301631132d30fcae4f19cbc0b74dace1af2bd3ad0e25947aa830fd3af",
-        "handoffReport": "edcaacab263b73affc503fbe4b84bd6d7ff28da61cfd9a428715b5a4e47022b0"
+        "handoffReport": "69ac3e6f5da5900bf94627f581d5b99f75673a84b10fa4d8377b5060cf70994b"
       }
     },
     "nativeManualExecutionQueueNegativeLimitation": "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence, incomplete capture manifests fail queue generation, duplicated upstream capture commands are rejected before result entry, and malformed upstream capture labels are rejected before result entry. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",
