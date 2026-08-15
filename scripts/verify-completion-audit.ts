@@ -26580,6 +26580,57 @@ assert.equal(
   nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts,
   "native manual blocker summary must mirror the current native rerun gate",
 );
+const nativeManualMissingEvidenceFileSummary = nativeManualBlockerSummary.missingEvidenceFiles.map((evidence) => ({
+  caseId: evidence.caseId,
+  path: evidence.path,
+  kind: evidence.kind,
+  completionEvidence: false,
+}));
+const nativeManualMissingEvidenceRecoverySummary = nativeManualBlockerSummary.missingEvidenceRecoveryInstructions.map(
+  (instruction) => ({
+    caseId: instruction.caseId,
+    action: instruction.action,
+    nextCaptureCommand: instruction.nextCaptureCommand,
+    rule: instruction.rule,
+    completionEvidence: false,
+  }),
+);
+assert.equal(
+  nativeManualMissingEvidenceFileSummary.length,
+  nativeManualBlockerSummary.missingEvidence,
+  "native manual missing evidence file summary must align with missing evidence count",
+);
+assert.deepEqual(
+  nativeManualMissingEvidenceFileSummary.map((evidence) => evidence.caseId),
+  nativeManualBlockerSummary.missingEvidenceFiles.map((evidence) => evidence.caseId),
+  "native manual missing evidence file summary must preserve blocker evidence order",
+);
+assert(
+  nativeManualMissingEvidenceFileSummary.every(
+    (evidence) => evidence.path.length > 0 && evidence.kind.length > 0 && evidence.completionEvidence === false,
+  ),
+  "native manual missing evidence file summary must expose concrete paths without claiming completion evidence",
+);
+assert.equal(
+  nativeManualMissingEvidenceRecoverySummary.length,
+  nativeManualMissingEvidenceFileSummary.length,
+  "native manual missing evidence recovery summary must cover every missing evidence file",
+);
+assert.deepEqual(
+  nativeManualMissingEvidenceRecoverySummary.map((instruction) => instruction.caseId),
+  nativeManualMissingEvidenceFileSummary.map((evidence) => evidence.caseId),
+  "native manual missing evidence recovery summary must align with missing evidence file cases",
+);
+assert(
+  nativeManualMissingEvidenceRecoverySummary.every(
+    (instruction) =>
+      instruction.action.length > 0 &&
+      instruction.nextCaptureCommand.length > 0 &&
+      instruction.rule.length > 0 &&
+      instruction.completionEvidence === false,
+  ),
+  "native manual missing evidence recovery summary must expose concrete recovery actions without claiming completion evidence",
+);
 const nativeManualNextActionReadinessAudit: NativeManualNextActionReadinessAudit = {
   status: nativeManualExecutionQueueReport.status,
   gateClosed: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.allCommandsReady === false,
@@ -33960,6 +34011,8 @@ const finalCompletionDecisionAudit = {
     nativeManualMissingExpectedResults: nativeManualBlockerSummary.missingExpectedResults,
     nativeManualMissingRequiredOutcomeNotes: nativeManualBlockerSummary.missingRequiredOutcomeNotes,
     nativeManualMissingEvidenceFiles: nativeManualBlockerSummary.missingEvidence,
+    nativeManualMissingEvidenceFileSummary,
+    nativeManualMissingEvidenceRecoverySummary,
     nativeManualCaptureCommandCount: nativeManualBlockerSummary.captureCommandCount,
     nativeManualCaptureManifestReadyCommandCount: nativeManualBlockerSummary.captureManifestReadyCommandCount,
     nativeManualCaptureManifestMissingArtifactCount: nativeManualBlockerSummary.captureManifestMissingArtifactCount,
@@ -34935,6 +34988,40 @@ assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseCoverageMissingRequiredOutcomeNotes,
   nativeManualCaseCoverageSummary.missingRequiredOutcomeNotes,
   "final completion decision audit must inspect native/manual case coverage missing required outcome notes",
+);
+assert.deepEqual(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingEvidenceFileSummary,
+  nativeManualMissingEvidenceFileSummary,
+  "final completion decision audit must expose compact missing native/manual evidence file summaries",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingEvidenceFileSummary.length,
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingEvidenceFiles,
+  "final completion decision audit missing evidence file summary must align with missing evidence count",
+);
+assert(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingEvidenceFileSummary.every(
+    (evidence: { path: string; kind: string; completionEvidence: boolean }) =>
+      evidence.path.length > 0 && evidence.kind.length > 0 && evidence.completionEvidence === false,
+  ),
+  "final completion decision audit missing evidence file summary must preserve non-completion boundary",
+);
+assert.deepEqual(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingEvidenceRecoverySummary,
+  nativeManualMissingEvidenceRecoverySummary,
+  "final completion decision audit must expose compact missing native/manual evidence recovery summaries",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingEvidenceRecoverySummary.length,
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingEvidenceFiles,
+  "final completion decision audit missing evidence recovery summary must cover every missing evidence file",
+);
+assert(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingEvidenceRecoverySummary.every(
+    (instruction: { nextCaptureCommand: string; rule: string; completionEvidence: boolean }) =>
+      instruction.nextCaptureCommand.length > 0 && instruction.rule.length > 0 && instruction.completionEvidence === false,
+  ),
+  "final completion decision audit missing evidence recovery summary must preserve non-completion boundary",
 );
 assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseCoverageCaptureCommands,
@@ -36860,6 +36947,22 @@ const completionAuditMarkdown = [
   `  - Native/manual temp/forbidden/readiness/apply: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualKnownTempEntriesPresent}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualResidualTempEntries}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualForbiddenEvidenceEntriesPresent}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualReadinessReadyForApply}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualApplyApplied}`,
   `  - Native/manual candidate gate/init-not-evidence/skeleton/negative-cases: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCandidateGateClosed}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCandidateInitDefaultBlocked}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCandidateInitNotCompletionEvidence}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCandidateSkeletonPendingCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCandidateSkeletonTodos}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualReadinessNegativeCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualApplyNegativeCases}`,
   `  - Native/manual missing evidence/steps/expected/outcome/files: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredEvidence}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredSteps}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingExpectedResults}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredOutcomeNotes}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingEvidenceFiles}`,
+  "  - Native/manual missing evidence files:",
+  ...finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingEvidenceFileSummary.map(
+    (evidence: { caseId: string; path: string; kind: string; completionEvidence: boolean }) =>
+      `    - ${evidence.caseId}: \`${evidence.path}\`; kind=${evidence.kind}; completionEvidence=${evidence.completionEvidence}`,
+  ),
+  "  - Native/manual missing evidence recovery:",
+  ...finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingEvidenceRecoverySummary.map(
+    (instruction: {
+      caseId: string;
+      action: string;
+      nextCaptureCommand: string;
+      rule: string;
+      completionEvidence: boolean;
+    }) =>
+      `    - ${instruction.caseId}: action=${instruction.action}; nextCapture=\`${instruction.nextCaptureCommand}\`; rule=${instruction.rule}; completionEvidence=${instruction.completionEvidence}`,
+  ),
   `  - Native/manual capture commands ready/missing/invalid: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaptureManifestReadyCommandCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaptureManifestMissingArtifactCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaptureManifestInvalidArtifactCount}`,
   `  - Native/manual artifact matrix expected/present/missing/invalid/candidate/notes/ready/blocked: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualArtifactMatrixComplete}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualExpectedCaptureArtifacts}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualPresentCaptureArtifacts}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingCaptureArtifacts}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureArtifacts}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCandidateEvidenceArtifacts}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCanonicalNotesFiles}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualArtifactReadyCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualArtifactBlockedCases}`,
   `  - Native/manual invalid capture artifacts/cases/commands/reasons/stale/completion-evidence: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureArtifactCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureArtifactCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureArtifactCommands}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureArtifactReasons}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureStaleSourceCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureCompletionEvidence}`,
@@ -38143,6 +38246,24 @@ assert(
     ) &&
     completionAuditMarkdown.includes(
       `  - Native/manual missing evidence/steps/expected/outcome/files: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredEvidence}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredSteps}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingExpectedResults}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredOutcomeNotes}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingEvidenceFiles}`,
+    ) &&
+    finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingEvidenceFileSummary.every(
+      (evidence: { caseId: string; path: string; kind: string; completionEvidence: boolean }) =>
+        completionAuditMarkdown.includes(
+          `    - ${evidence.caseId}: \`${evidence.path}\`; kind=${evidence.kind}; completionEvidence=${evidence.completionEvidence}`,
+        ),
+    ) &&
+    finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingEvidenceRecoverySummary.every(
+      (instruction: {
+        caseId: string;
+        action: string;
+        nextCaptureCommand: string;
+        rule: string;
+        completionEvidence: boolean;
+      }) =>
+        completionAuditMarkdown.includes(
+          `    - ${instruction.caseId}: action=${instruction.action}; nextCapture=\`${instruction.nextCaptureCommand}\`; rule=${instruction.rule}; completionEvidence=${instruction.completionEvidence}`,
+        ),
     ) &&
     completionAuditMarkdown.includes(
       `  - Native/manual capture commands ready/missing/invalid: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaptureManifestReadyCommandCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaptureManifestMissingArtifactCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaptureManifestInvalidArtifactCount}`,
