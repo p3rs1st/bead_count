@@ -345,6 +345,8 @@ type NativeTargetWaitReport = {
     launchesApp: boolean;
     recordsManualCaseEvidence: boolean;
     requiresRealNativeManualEvidence: boolean;
+    requiresZeroBlockerCompletionAudit: boolean;
+    blockedUntil: string;
   };
   waitEvidenceBoundary: {
     completionEvidence: boolean;
@@ -13291,8 +13293,16 @@ assert.deepEqual(
     launchesApp: false,
     recordsManualCaseEvidence: false,
     requiresRealNativeManualEvidence: true,
+    requiresZeroBlockerCompletionAudit: true,
+    blockedUntil:
+      "The recommended bounded wait observes a native target signal, post-signal native target gates refresh, native/manual cases run on a real device or stable simulator, result apply succeeds, and completion audit has zero blockers.",
   },
   "native target signal wait report must keep the completion boundary explicit",
+);
+assert(
+  /native target signal/.test(nativeTargetSignalWaitReport.completionBoundary.blockedUntil) &&
+    /completion audit has zero blockers/.test(nativeTargetSignalWaitReport.completionBoundary.blockedUntil),
+  "native target signal wait blockedUntil must preserve target signal and final audit requirements",
 );
 assert.equal(
   nativeTargetSignalWaitReport.recommendedWaitCommand,

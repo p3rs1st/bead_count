@@ -46,6 +46,8 @@ type WaitReport = {
     launchesApp: boolean;
     recordsManualCaseEvidence: boolean;
     requiresRealNativeManualEvidence: boolean;
+    requiresZeroBlockerCompletionAudit: boolean;
+    blockedUntil: string;
   };
   limitation?: string;
 };
@@ -54,6 +56,8 @@ const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const DEFAULT_OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-target-signal-wait-report.json");
 const RECOMMENDED_WAIT_COMMAND =
   "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait";
+const COMPLETION_BLOCKED_UNTIL =
+  "The recommended bounded wait observes a native target signal, post-signal native target gates refresh, native/manual cases run on a real device or stable simulator, result apply succeeds, and completion audit has zero blockers.";
 const OUTPUT_PATH = process.env.NATIVE_TARGET_WAIT_REPORT_PATH
   ? path.resolve(process.env.NATIVE_TARGET_WAIT_REPORT_PATH)
   : DEFAULT_OUTPUT_PATH;
@@ -236,6 +240,8 @@ const run = async () => {
       launchesApp: false,
       recordsManualCaseEvidence: false,
       requiresRealNativeManualEvidence: true,
+      requiresZeroBlockerCompletionAudit: true,
+      blockedUntil: COMPLETION_BLOCKED_UNTIL,
     },
     waitEvidenceBoundary: {
       completionEvidence: false,
@@ -248,6 +254,16 @@ const run = async () => {
   };
 
   assert.equal(report.completionBoundary.isCompletionEvidence, false, "wait helper must not be completion evidence");
+  assert.equal(
+    report.completionBoundary.requiresZeroBlockerCompletionAudit,
+    true,
+    "wait helper must require final zero-blocker completion audit",
+  );
+  assert(
+    /native target signal/.test(report.completionBoundary.blockedUntil) &&
+      /completion audit has zero blockers/.test(report.completionBoundary.blockedUntil),
+    "wait helper completion boundary must preserve target signal and final audit requirements",
+  );
   assert.equal(report.waitEvidenceBoundary.completionEvidence, false, "wait helper wait evidence must not be completion evidence");
   assert.equal(report.waitEvidenceBoundary.requiresPostSignalRefresh, true, "wait helper must require post-signal refresh");
   assert.equal(

@@ -37,6 +37,8 @@ type WaitReport = {
     launchesApp: boolean;
     recordsManualCaseEvidence: boolean;
     requiresRealNativeManualEvidence: boolean;
+    requiresZeroBlockerCompletionAudit: boolean;
+    blockedUntil: string;
   };
   waitEvidenceBoundary: {
     completionEvidence: boolean;
@@ -143,6 +145,16 @@ try {
     false,
     "single-probe verifier temp report must not be treated as the recommended wait run",
   );
+  assert.equal(
+    verifierWaitReport.completionBoundary.requiresZeroBlockerCompletionAudit,
+    true,
+    "single-probe verifier temp report must require final zero-blocker completion audit",
+  );
+  assert(
+    /native target signal/.test(verifierWaitReport.completionBoundary.blockedUntil) &&
+      /completion audit has zero blockers/.test(verifierWaitReport.completionBoundary.blockedUntil),
+    "single-probe verifier temp report boundary must preserve target signal and final audit requirements",
+  );
 
   const waitReportBeforeDefaultSingleProbe = readJson<WaitReport>(WAIT_REPORT_PATH);
   const defaultSingleProbe = runWait({
@@ -162,6 +174,16 @@ try {
     "default single-probe run must report preserved evidence unless it found a target signal",
   );
   const waitReportAfterDefaultSingleProbe = readJson<WaitReport>(WAIT_REPORT_PATH);
+  assert.equal(
+    waitReportAfterDefaultSingleProbe.completionBoundary.requiresZeroBlockerCompletionAudit,
+    true,
+    "native target wait must require final zero-blocker completion audit after metadata refresh",
+  );
+  assert(
+    /native target signal/.test(waitReportAfterDefaultSingleProbe.completionBoundary.blockedUntil) &&
+      /completion audit has zero blockers/.test(waitReportAfterDefaultSingleProbe.completionBoundary.blockedUntil),
+    "native target wait completion boundary must preserve target signal and final audit requirements after metadata refresh",
+  );
   assert.equal(
     waitReportAfterDefaultSingleProbe.status,
     waitReportBeforeDefaultSingleProbe.status,

@@ -3,7 +3,7 @@
   "sourceSnapshots": [
     {
       "file": "scripts/wait-native-target-signal.ts",
-      "sha256": "366f0ecc8c5fbc2cf800e8ac8f8cbcde5568c290252bac722512579ab12a9dff"
+      "sha256": "83654039b1d1b19cd0757b8275f8d748f9dcad4915bdef5b15efb04616d69496"
     }
   ],
   "passed": true,
@@ -3532,7 +3532,9 @@
     "isCompletionEvidence": false,
     "launchesApp": false,
     "recordsManualCaseEvidence": false,
-    "requiresRealNativeManualEvidence": true
+    "requiresRealNativeManualEvidence": true,
+    "requiresZeroBlockerCompletionAudit": true,
+    "blockedUntil": "The recommended bounded wait observes a native target signal, post-signal native target gates refresh, native/manual cases run on a real device or stable simulator, result apply succeeds, and completion audit has zero blockers."
   },
   "waitEvidenceBoundary": {
     "completionEvidence": false,
