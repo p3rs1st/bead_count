@@ -255,6 +255,7 @@ const completionBoundary = {
   recordsManualCaseEvidence: false,
   appliesManualResults: false,
   requiresRealNativeManualEvidence: true,
+  requiresZeroBlockerCompletionAudit: true,
   blockedUntil:
     "A real device or stable simulator target signal is available, native/manual picker, share-sheet, gesture, responsiveness, and visual-review cases are executed, results are applied from a readiness-accepted completed candidate, and completion audit has zero blockers.",
 };
@@ -387,6 +388,11 @@ assert.equal(
   true,
   "native unblocker must require real native/manual evidence before completion",
 );
+assert.equal(
+  report.completionBoundary.requiresZeroBlockerCompletionAudit,
+  true,
+  "native unblocker must require final zero-blocker completion audit",
+);
 assert(
   /completion audit has zero blockers/.test(report.completionBoundary.blockedUntil),
   "native unblocker completion boundary must point to the zero-blocker audit",
@@ -516,6 +522,7 @@ const nativeTargetGateMarkdown = [
   "",
   "- This gate summary, the JSON report, and any blocked adb/emulator diagnostics are not native/manual completion evidence.",
   "- Completion still requires real device or stable simulator capture artifacts for every required native/manual case, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit.",
+  `- Blocked until: ${report.completionBoundary.blockedUntil}`,
   `- Canonical JSON report: \`${NATIVE_UNBLOCKER_REPORT_ARTIFACT}\``,
   `- Generated Markdown gate: \`${NATIVE_TARGET_GATE_ARTIFACT}\``,
   `- Limitation: ${report.limitation}`,

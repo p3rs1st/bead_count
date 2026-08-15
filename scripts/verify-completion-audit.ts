@@ -6903,6 +6903,7 @@ const nativeUnblockerReport = JSON.parse(readText("docs/test-cases/native-unbloc
     recordsManualCaseEvidence: boolean;
     appliesManualResults: boolean;
     requiresRealNativeManualEvidence: boolean;
+    requiresZeroBlockerCompletionAudit: boolean;
     blockedUntil: string;
   };
   nextActions: string[];
@@ -12820,6 +12821,7 @@ assert.deepEqual(
     recordsManualCaseEvidence: false,
     appliesManualResults: false,
     requiresRealNativeManualEvidence: true,
+    requiresZeroBlockerCompletionAudit: true,
     blockedUntil:
       "A real device or stable simulator target signal is available, native/manual picker, share-sheet, gesture, responsiveness, and visual-review cases are executed, results are applied from a readiness-accepted completed candidate, and completion audit has zero blockers.",
   },

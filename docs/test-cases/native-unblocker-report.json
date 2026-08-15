@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-15T05:59:52.546Z",
+  "generatedAt": "2026-08-15T07:06:09.418Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-unblocker.ts",
-      "sha256": "9488e479bdabe1d9fdd2743165d7b46b5f09cb3c6b0cf7e3e5cc49ab82e9beb3"
+      "sha256": "a81f8465a83e37b3b65ef21f45b2daa023d4698f3272f95e31f99ea3ce5da7e8"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -174,6 +174,7 @@
     "recordsManualCaseEvidence": false,
     "appliesManualResults": false,
     "requiresRealNativeManualEvidence": true,
+    "requiresZeroBlockerCompletionAudit": true,
     "blockedUntil": "A real device or stable simulator target signal is available, native/manual picker, share-sheet, gesture, responsiveness, and visual-review cases are executed, results are applied from a readiness-accepted completed candidate, and completion audit has zero blockers."
   },
   "nextActions": [
