@@ -280,10 +280,45 @@ assert.equal(targetSignalReport.waitEvidenceBoundary.evidence, NATIVE_TARGET_WAI
 assert.equal(targetSignalReport.waitEvidenceBoundary.completionEvidence, false);
 assert.equal(targetSignalReport.waitEvidenceBoundary.requiresPostSignalRefresh, true);
 assert.deepEqual(completionAuditReport.currentWaitAction, targetSignalReport.unblockSequence[0]);
+assert.equal(
+  completionAuditReport.nextRequiredGate.id,
+  "native-target-signal",
+  "completion audit next required gate must remain the native target signal gate",
+);
+assert.equal(
+  completionAuditReport.nextRequiredGate.command,
+  "npm run test:native-target-signal",
+  "completion audit next required gate must refresh the target signal report first",
+);
+assert.equal(
+  completionAuditReport.nextRequiredGate.evidence,
+  TARGET_SIGNAL_REPORT_PATH,
+  "completion audit next required gate must point at the target signal report",
+);
+assert.deepEqual(
+  completionAuditReport.nextRequiredGate.currentWaitAction,
+  completionAuditReport.currentWaitAction,
+  "completion audit next required gate must mirror the top-level current wait action",
+);
+assert.deepEqual(
+  completionAuditReport.nextRequiredGate.afterTargetSignalActions,
+  completionAuditReport.afterTargetSignalActions,
+  "completion audit next required gate must mirror the top-level post-signal action list",
+);
+assert.deepEqual(
+  completionAuditReport.nextRequiredGate.verificationCommandsAfterNewSignal,
+  completionAuditReport.verificationCommandsAfterNewSignal,
+  "completion audit next required gate must mirror the top-level post-signal verification command list",
+);
 assert.equal(completionAuditReport.nextRequiredGate.currentWaitAction.command, NATIVE_TARGET_WAIT_COMMAND);
 assert.equal(completionAuditReport.currentNativeTargetSignalStatus.waitReportEvidence, NATIVE_TARGET_WAIT_EVIDENCE);
 assert.deepEqual(targetPostSignalCommands, commonPostSignalEntryCommands);
 assert.deepEqual(handoffUnblockCommands, targetUnblockCommands);
+assert.deepEqual(
+  completionAuditReport.afterTargetSignalActions.map((action) => action.command),
+  [...commonPostSignalEntryCommands],
+  "completion audit post-signal action list must preserve the canonical entry command order",
+);
 assert.deepEqual(
   targetSignalReport.postSignalVerificationCommands,
   completionAuditReport.verificationCommandsAfterNewSignal,
@@ -453,6 +488,7 @@ const consistencyChecks = {
   rerunGateMatches: true,
   acceptableSignalsMatch: true,
   waitBoundaryMatches: true,
+  nextRequiredGateMirrorsTopLevel: true,
   postSignalEntrySequenceMatches: true,
   postSignalFullSequenceMatches: true,
   handoffPostSignalFullSequenceMatches: true,

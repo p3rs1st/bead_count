@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-15T15:12:55.641Z",
+  "generatedAt": "2026-08-15T15:24:28.744Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-target-handoff-consistency.ts",
-      "sha256": "04b4c8a07e448dbd4de2a00fcf9f18bf77d0767e78345d04e9c8cec5a91bdac4"
+      "sha256": "34f705da636ebc697c2af7409c4d2b3a651135522fddb631506ea75147b555fd"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -19,11 +19,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "16202b8634c409c8710b5492718a39546587e0eb5b9f3e6ccb044fc6372d3db4"
+      "sha256": "a67170330e850e35795065cd33d89d7e2ea86e12f4bd711a76d864a25294c75d"
     },
     {
       "file": "docs/test-cases/native-manual-handoff.md",
-      "sha256": "bf75741c6350ce203cab279bd534b1de93efdef51aeac433afca688cd947946b"
+      "sha256": "9d57fd4f2e02f2bc668a8d5cfcc6505b68afb08b75beb0c33ca0e064f4140869"
     },
     {
       "file": "docs/verification.md",
@@ -36,6 +36,7 @@
     "rerunGateMatches": true,
     "acceptableSignalsMatch": true,
     "waitBoundaryMatches": true,
+    "nextRequiredGateMirrorsTopLevel": true,
     "postSignalEntrySequenceMatches": true,
     "postSignalFullSequenceMatches": true,
     "handoffPostSignalFullSequenceMatches": true,
