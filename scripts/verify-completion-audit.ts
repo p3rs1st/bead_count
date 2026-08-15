@@ -28596,6 +28596,34 @@ assert.equal(
   ],
   "native manual command coverage summary last connected-device command must mirror handoff",
 );
+const nativeManualConnectedDeviceSequenceSummary = nativeManualConnectedDeviceSequence.map((command, index) => ({
+  order: index + 1,
+  command,
+  isFirstCommand: index === 0,
+  isLastCommand: index === nativeManualConnectedDeviceSequence.length - 1,
+  completionEvidence: false,
+}));
+assert.equal(
+  nativeManualConnectedDeviceSequenceSummary.length,
+  nativeManualCommandCoverageSummary.connectedDeviceSequenceCommandCount,
+  "native manual connected-device sequence summary must align with command count",
+);
+assert.equal(
+  nativeManualConnectedDeviceSequenceSummary[0]?.command,
+  nativeManualCommandCoverageSummary.connectedDeviceSequenceFirstCommand,
+  "native manual connected-device sequence summary must preserve first command",
+);
+assert.equal(
+  nativeManualConnectedDeviceSequenceSummary[nativeManualConnectedDeviceSequenceSummary.length - 1]?.command,
+  nativeManualCommandCoverageSummary.connectedDeviceSequenceLastCommand,
+  "native manual connected-device sequence summary must preserve last command",
+);
+assert(
+  nativeManualConnectedDeviceSequenceSummary.every(
+    (entry, index) => entry.order === index + 1 && entry.command.length > 0 && entry.completionEvidence === false,
+  ),
+  "native manual connected-device sequence summary must expose ordered non-completion commands",
+);
 for (const command of [
   ...nativeManualCommandCoverageAudit.preparationCommands,
   ...nativeManualCommandCoverageAudit.captureCommands,
@@ -34152,6 +34180,7 @@ const finalCompletionDecisionAudit = {
     nativeManualCommandReferenceCount: nativeManualCommandCoverageSummary.totalCommandReferenceCount,
     nativeManualConnectedDeviceSequenceCommands:
       nativeManualCommandCoverageSummary.connectedDeviceSequenceCommandCount,
+    nativeManualConnectedDeviceSequenceSummary,
     nativeManualResultEntryMatrixComplete: nativeManualResultEntryCoverageSummary.resultEntryMatrixComplete,
     nativeManualResultEntryRequiredFieldReferences:
       nativeManualResultEntryCoverageSummary.totalRequiredFieldReferences,
@@ -35077,6 +35106,35 @@ assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.nativeManualConnectedDeviceSequenceCommands,
   nativeManualCommandCoverageSummary.connectedDeviceSequenceCommandCount,
   "final completion decision audit must inspect connected-device command sequence length",
+);
+assert.deepEqual(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualConnectedDeviceSequenceSummary,
+  nativeManualConnectedDeviceSequenceSummary,
+  "final completion decision audit must expose the connected-device command sequence",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualConnectedDeviceSequenceSummary.length,
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualConnectedDeviceSequenceCommands,
+  "final completion decision audit connected-device sequence summary must align with command count",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualConnectedDeviceSequenceSummary[0].command,
+  nativeManualCommandCoverageSummary.connectedDeviceSequenceFirstCommand,
+  "final completion decision audit connected-device sequence summary must preserve first command",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualConnectedDeviceSequenceSummary[
+    finalCompletionDecisionAudit.inspectedEvidence.nativeManualConnectedDeviceSequenceSummary.length - 1
+  ].command,
+  nativeManualCommandCoverageSummary.connectedDeviceSequenceLastCommand,
+  "final completion decision audit connected-device sequence summary must preserve last command",
+);
+assert(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualConnectedDeviceSequenceSummary.every(
+    (entry: { order: number; command: string; completionEvidence: boolean }, index: number) =>
+      entry.order === index + 1 && entry.command.length > 0 && entry.completionEvidence === false,
+  ),
+  "final completion decision audit connected-device sequence summary must preserve ordered non-completion commands",
 );
 assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.nativeManualResultEntryMatrixComplete,
@@ -37354,6 +37412,17 @@ const completionAuditMarkdown = [
   `    - candidateApply=\`${finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketSummary.finalization.candidateApplyCommand}\``,
   `    - completionEvidence=${finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketSummary.finalization.completionEvidence}; blockedUntil=${finalCompletionDecisionAudit.inspectedEvidence.nativeManualExecutionBucketSummary.finalization.blockedUntil}`,
   `  - Native/manual connected-device commands/result-entry matrix/fields/blocked: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualConnectedDeviceSequenceCommands}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualResultEntryMatrixComplete}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualResultEntryRequiredFieldReferences}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualResultEntryBlockedCases}`,
+  "  - Native/manual connected-device sequence:",
+  ...finalCompletionDecisionAudit.inspectedEvidence.nativeManualConnectedDeviceSequenceSummary.map(
+    (entry: {
+      order: number;
+      command: string;
+      isFirstCommand: boolean;
+      isLastCommand: boolean;
+      completionEvidence: boolean;
+    }) =>
+      `    - ${entry.order}. \`${entry.command}\`; first=${entry.isFirstCommand}; last=${entry.isLastCommand}; completionEvidence=${entry.completionEvidence}`,
+  ),
   `  - Native/manual blocker groups/closed/ready/gate refs: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualBlockerGroups}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualClosedBlockerGroups}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualReadyBlockerGroups}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualClosedGateReferences + finalCompletionDecisionAudit.inspectedEvidence.nativeManualOpenGateReferences}`,
   `  - Native/manual blocker case/evidence refs: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCaseReferences}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredEvidenceReferences}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredStepReferences}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingExpectedResultReferences}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredOutcomeNoteReferences}`,
   `  - Native/manual blocker capture refs missing/invalid: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingCaptureArtifactReferences}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureArtifactReferences}`,
@@ -38519,6 +38588,18 @@ assert(
     ) &&
     completionAuditMarkdown.includes(
       `  - Native/manual connected-device commands/result-entry matrix/fields/blocked: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualConnectedDeviceSequenceCommands}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualResultEntryMatrixComplete}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualResultEntryRequiredFieldReferences}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualResultEntryBlockedCases}`,
+    ) &&
+    finalCompletionDecisionAudit.inspectedEvidence.nativeManualConnectedDeviceSequenceSummary.every(
+      (entry: {
+        order: number;
+        command: string;
+        isFirstCommand: boolean;
+        isLastCommand: boolean;
+        completionEvidence: boolean;
+      }) =>
+        completionAuditMarkdown.includes(
+          `    - ${entry.order}. \`${entry.command}\`; first=${entry.isFirstCommand}; last=${entry.isLastCommand}; completionEvidence=${entry.completionEvidence}`,
+        ),
     ) &&
     completionAuditMarkdown.includes(
       `  - Blocked prompt items/deliverables/exit criteria: ${finalCompletionDecisionAudit.inspectedEvidence.blockedPromptItems}/${finalCompletionDecisionAudit.inspectedEvidence.blockedDeliverables}/${finalCompletionDecisionAudit.inspectedEvidence.blockedExitCriteria}`,
