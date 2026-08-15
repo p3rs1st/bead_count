@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-15T05:10:33.811Z",
+  "generatedAt": "2026-08-15T05:28:05.232Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-recognition-responsiveness.ts",
-      "sha256": "3c34c6993959b861bcecae13b9d818d7bd7137095d7f50f0fafff07602d19061"
+      "sha256": "0f7a436620ba5ecc23953129de245af724d410e8bae5b1b406666c5f4d05829c"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -20,7 +20,7 @@
     },
     {
       "file": "docs/test-cases/core-report.json",
-      "sha256": "e13b2ecf59ce1c66df19cb9abb7b89b02451e5f49044b3a5b37735389425292e"
+      "sha256": "6534619c7add59b8448e2127142b0f62bd601916d6ab21b6d7616b675d653088"
     }
   ],
   "checks": [
@@ -67,6 +67,18 @@
     "twoColorLegend": "legend-usage",
     "extendedPrefixLegend": "legend-usage",
     "legendPriority": "legend-usage"
+  },
+  "completionBoundary": {
+    "isCompletionEvidence": false,
+    "staticSourceContractOnly": true,
+    "executesNativeRuntime": false,
+    "executesNativeManualCases": false,
+    "measuresNativeFrameTiming": false,
+    "observesRealDeviceResponsiveness": false,
+    "replacesRealDeviceResponsiveness": false,
+    "requiresRealNativeManualEvidence": true,
+    "requiresZeroBlockerCompletionAudit": true,
+    "blockedUntil": "real native/manual responsiveness evidence plus zero-blocker completion audit"
   },
   "limitation": "This verifier pins cooperative-yield and visible-phase source contracts for local recognition work. It does not measure native frame timing or replace real-device responsiveness observation."
 }

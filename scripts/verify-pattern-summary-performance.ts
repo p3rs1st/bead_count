@@ -652,6 +652,34 @@ assertIncludes(webTestSource, 'await expect(page.getByRole("button", { name: "�
 assertIncludes(webTestSource, 'await expect(operationNotice(page)).toContainText("图纸列表已收起");', "web pattern windowing coverage");
 assertIncludes(webTestSource, 'await page.getByLabel("长明细图纸 扣减").dispatchEvent("click");', "web pattern detail busy accessibility coverage");
 
+const completionBoundary = {
+  isCompletionEvidence: false,
+  staticSourceContractOnly: true,
+  executesNativeRuntime: false,
+  executesNativeManualCases: false,
+  measuresNativeFrameTiming: false,
+  observesRealDeviceResponsiveness: false,
+  replacesRealDeviceResponsiveness: false,
+  requiresRealNativeManualEvidence: true,
+  requiresZeroBlockerCompletionAudit: true,
+  blockedUntil: "real native/manual responsiveness evidence plus zero-blocker completion audit",
+};
+assert.equal(completionBoundary.isCompletionEvidence, false, "pattern summary performance report must not be completion evidence");
+assert.equal(completionBoundary.staticSourceContractOnly, true, "pattern summary performance report must identify static source scope");
+assert.equal(completionBoundary.measuresNativeFrameTiming, false, "pattern summary performance report must not measure native frame timing");
+assert.equal(
+  completionBoundary.observesRealDeviceResponsiveness,
+  false,
+  "pattern summary performance report must not observe real-device responsiveness",
+);
+assert.equal(
+  completionBoundary.replacesRealDeviceResponsiveness,
+  false,
+  "pattern summary performance report must not replace real-device responsiveness evidence",
+);
+assert.equal(completionBoundary.requiresRealNativeManualEvidence, true, "pattern summary performance report must require native/manual evidence");
+assert.equal(completionBoundary.requiresZeroBlockerCompletionAudit, true, "pattern summary performance report must require final audit clearance");
+
 mkdirSync(ARTIFACT_DIR, { recursive: true });
 let report = {
   generatedAt: new Date().toISOString(),
@@ -659,6 +687,7 @@ let report = {
   passed: true,
   checks,
   checkedSnippetCount: 264,
+  completionBoundary,
   limitation:
     "This is a static source-contract verifier for always-visible pattern summary work. It does not measure native frame timing or replace real-device responsiveness observation.",
 };

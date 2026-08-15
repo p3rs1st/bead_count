@@ -482,6 +482,34 @@ assertIncludes(uiArtifactSource, "const isLowStockTargetResetDisabled = !hasCust
 assertIncludes(uiArtifactSource, "const isInventorySearchClearDisabled = !hasInventorySearch || isBusy;", "UI artifact verifier precomputed disabled state snippet");
 assertIncludes(interactionFeedbackSource, "getMappedInventoryCount(activeInventoryCountMap, { mard, coco })", "interaction feedback verifier optimized snippet");
 
+const completionBoundary = {
+  isCompletionEvidence: false,
+  staticSourceContractOnly: true,
+  executesNativeRuntime: false,
+  executesNativeManualCases: false,
+  measuresNativeFrameTiming: false,
+  observesRealDeviceResponsiveness: false,
+  replacesRealDeviceResponsiveness: false,
+  requiresRealNativeManualEvidence: true,
+  requiresZeroBlockerCompletionAudit: true,
+  blockedUntil: "real native/manual responsiveness evidence plus zero-blocker completion audit",
+};
+assert.equal(completionBoundary.isCompletionEvidence, false, "inventory summary performance report must not be completion evidence");
+assert.equal(completionBoundary.staticSourceContractOnly, true, "inventory summary performance report must identify static source scope");
+assert.equal(completionBoundary.measuresNativeFrameTiming, false, "inventory summary performance report must not measure native frame timing");
+assert.equal(
+  completionBoundary.observesRealDeviceResponsiveness,
+  false,
+  "inventory summary performance report must not observe real-device responsiveness",
+);
+assert.equal(
+  completionBoundary.replacesRealDeviceResponsiveness,
+  false,
+  "inventory summary performance report must not replace real-device responsiveness evidence",
+);
+assert.equal(completionBoundary.requiresRealNativeManualEvidence, true, "inventory summary performance report must require native/manual evidence");
+assert.equal(completionBoundary.requiresZeroBlockerCompletionAudit, true, "inventory summary performance report must require final audit clearance");
+
 mkdirSync(ARTIFACT_DIR, { recursive: true });
 let report = {
   generatedAt: new Date().toISOString(),
@@ -489,6 +517,7 @@ let report = {
   passed: true,
   checks,
   checkedSnippetCount: 211,
+  completionBoundary,
   limitation:
     "This is a static source-contract verifier for always-visible inventory summary work. It does not measure native frame timing or replace real-device responsiveness observation.",
 };

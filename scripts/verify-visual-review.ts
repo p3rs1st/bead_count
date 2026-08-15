@@ -240,12 +240,35 @@ const byProject = projects.map((project) => ({
   ).toFixed(2)),
 }));
 
+const completionBoundary = {
+  isCompletionEvidence: false,
+  savedScreenshotAnalysisOnly: true,
+  executesNativeRuntime: false,
+  executesNativeManualCases: false,
+  capturesNativeScreens: false,
+  reviewsNativeScreens: false,
+  replacesNativeVisualReview: false,
+  replacesHumanVisualJudgment: false,
+  requiresRealNativeManualEvidence: true,
+  requiresZeroBlockerCompletionAudit: true,
+  blockedUntil: "real native/manual visual review evidence plus zero-blocker completion audit",
+};
+assert.equal(completionBoundary.isCompletionEvidence, false, "visual review report must not be completion evidence");
+assert.equal(completionBoundary.savedScreenshotAnalysisOnly, true, "visual review report must identify saved screenshot scope");
+assert.equal(completionBoundary.capturesNativeScreens, false, "visual review report must not capture native screens");
+assert.equal(completionBoundary.reviewsNativeScreens, false, "visual review report must not review native screens");
+assert.equal(completionBoundary.replacesNativeVisualReview, false, "visual review report must not replace native visual review");
+assert.equal(completionBoundary.replacesHumanVisualJudgment, false, "visual review report must not replace human visual judgment");
+assert.equal(completionBoundary.requiresRealNativeManualEvidence, true, "visual review report must require native/manual evidence");
+assert.equal(completionBoundary.requiresZeroBlockerCompletionAudit, true, "visual review report must require final audit clearance");
+
 let report = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(),
   dimensionContracts,
   screenshots,
   byProject,
+  completionBoundary,
   assertions: [
     "all required desktop and mobile screenshots are decoded from PNG pixel data",
     "all screenshots match the expected saved viewport dimensions for their project",

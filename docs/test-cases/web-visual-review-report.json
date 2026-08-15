@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-14T21:57:09.239Z",
+  "generatedAt": "2026-08-15T05:27:32.931Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-web-visual-review.ts",
-      "sha256": "3eccb04ccf05c9cca9aa1e60852cbf6ab66d44ddc5c5e2d36eaa8957eb0b3a3a"
+      "sha256": "3605ed3e8fff280936bcd734c6ccf4542cf5a6826fbff6eb9169847ec8624ac2"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -20,7 +20,7 @@
     },
     {
       "file": "docs/test-cases/visual-review-report.json",
-      "sha256": "c244a6b700c22af3f495280d533dbf9f51ac6548284335c3aca731c252e59f0d"
+      "sha256": "539ba45f892d82a99cbf4ead617b04b94ed9d0ebd38d48d162b96ab5609868d0"
     },
     {
       "file": "docs/test-cases/ui/desktop-layout-audit-report.json",
@@ -54,6 +54,19 @@
     "automatedVisualScreenshots": 20,
     "desktopLayoutIssues": 0,
     "mobileLayoutIssues": 0
+  },
+  "completionBoundary": {
+    "isCompletionEvidence": false,
+    "savedWebReviewOnly": true,
+    "executesNativeRuntime": false,
+    "executesNativeManualCases": false,
+    "capturesNativeScreens": false,
+    "reviewsNativeScreens": false,
+    "replacesNativeVisualReview": false,
+    "replacesHumanVisualJudgment": false,
+    "requiresRealNativeManualEvidence": true,
+    "requiresZeroBlockerCompletionAudit": true,
+    "blockedUntil": "real native/manual visual review evidence plus zero-blocker completion audit"
   },
   "limitation": "This is a Web-only visual review based on saved screenshots and layout reports. It does not replace native screen review, touch gesture review, or real-device visual judgment."
 }

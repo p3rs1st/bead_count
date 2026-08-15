@@ -144,6 +144,34 @@ for (const [key, method] of Object.entries(expectedRecognitionMethods)) {
   );
 }
 
+const completionBoundary = {
+  isCompletionEvidence: false,
+  staticSourceContractOnly: true,
+  executesNativeRuntime: false,
+  executesNativeManualCases: false,
+  measuresNativeFrameTiming: false,
+  observesRealDeviceResponsiveness: false,
+  replacesRealDeviceResponsiveness: false,
+  requiresRealNativeManualEvidence: true,
+  requiresZeroBlockerCompletionAudit: true,
+  blockedUntil: "real native/manual responsiveness evidence plus zero-blocker completion audit",
+};
+assert.equal(completionBoundary.isCompletionEvidence, false, "recognition responsiveness report must not be completion evidence");
+assert.equal(completionBoundary.staticSourceContractOnly, true, "recognition responsiveness report must identify static source scope");
+assert.equal(completionBoundary.measuresNativeFrameTiming, false, "recognition responsiveness report must not measure native frame timing");
+assert.equal(
+  completionBoundary.observesRealDeviceResponsiveness,
+  false,
+  "recognition responsiveness report must not observe real-device responsiveness",
+);
+assert.equal(
+  completionBoundary.replacesRealDeviceResponsiveness,
+  false,
+  "recognition responsiveness report must not replace real-device responsiveness evidence",
+);
+assert.equal(completionBoundary.requiresRealNativeManualEvidence, true, "recognition responsiveness report must require native/manual evidence");
+assert.equal(completionBoundary.requiresZeroBlockerCompletionAudit, true, "recognition responsiveness report must require final audit clearance");
+
 mkdirSync(ARTIFACT_DIR, { recursive: true });
 let report = {
   generatedAt: new Date().toISOString(),
@@ -151,6 +179,7 @@ let report = {
   sourceSnapshots: buildSourceSnapshots(),
   checks: verifiedChecks,
   recognitionMethods: expectedRecognitionMethods,
+  completionBoundary,
   limitation:
     "This verifier pins cooperative-yield and visible-phase source contracts for local recognition work. It does not measure native frame timing or replace real-device responsiveness observation.",
 };

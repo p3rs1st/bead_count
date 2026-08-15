@@ -587,6 +587,34 @@ type UiInteractionProxyCompletionBoundary = {
   blockedUntil: string;
 };
 
+type ResponsivenessProxyCompletionBoundary = {
+  isCompletionEvidence: boolean;
+  staticSourceContractOnly: boolean;
+  executesNativeRuntime: boolean;
+  executesNativeManualCases: boolean;
+  measuresNativeFrameTiming: boolean;
+  observesRealDeviceResponsiveness: boolean;
+  replacesRealDeviceResponsiveness: boolean;
+  requiresRealNativeManualEvidence: boolean;
+  requiresZeroBlockerCompletionAudit: boolean;
+  blockedUntil: string;
+};
+
+type VisualProxyCompletionBoundary = {
+  isCompletionEvidence: boolean;
+  savedScreenshotAnalysisOnly?: boolean;
+  savedWebReviewOnly?: boolean;
+  executesNativeRuntime: boolean;
+  executesNativeManualCases: boolean;
+  capturesNativeScreens: boolean;
+  reviewsNativeScreens: boolean;
+  replacesNativeVisualReview: boolean;
+  replacesHumanVisualJudgment: boolean;
+  requiresRealNativeManualEvidence: boolean;
+  requiresZeroBlockerCompletionAudit: boolean;
+  blockedUntil: string;
+};
+
 const expectedUiInteractionProxyCompletionBoundary: UiInteractionProxyCompletionBoundary = {
   isCompletionEvidence: false,
   sourceOrSavedWebOnly: true,
@@ -602,6 +630,47 @@ const expectedUiInteractionProxyCompletionBoundary: UiInteractionProxyCompletion
   requiresZeroBlockerCompletionAudit: true,
   blockedUntil:
     "real native/manual UI, accessibility, responsiveness, and visual review evidence plus zero-blocker completion audit",
+};
+
+const expectedResponsivenessProxyCompletionBoundary: ResponsivenessProxyCompletionBoundary = {
+  isCompletionEvidence: false,
+  staticSourceContractOnly: true,
+  executesNativeRuntime: false,
+  executesNativeManualCases: false,
+  measuresNativeFrameTiming: false,
+  observesRealDeviceResponsiveness: false,
+  replacesRealDeviceResponsiveness: false,
+  requiresRealNativeManualEvidence: true,
+  requiresZeroBlockerCompletionAudit: true,
+  blockedUntil: "real native/manual responsiveness evidence plus zero-blocker completion audit",
+};
+
+const expectedVisualScreenshotProxyCompletionBoundary: VisualProxyCompletionBoundary = {
+  isCompletionEvidence: false,
+  savedScreenshotAnalysisOnly: true,
+  executesNativeRuntime: false,
+  executesNativeManualCases: false,
+  capturesNativeScreens: false,
+  reviewsNativeScreens: false,
+  replacesNativeVisualReview: false,
+  replacesHumanVisualJudgment: false,
+  requiresRealNativeManualEvidence: true,
+  requiresZeroBlockerCompletionAudit: true,
+  blockedUntil: "real native/manual visual review evidence plus zero-blocker completion audit",
+};
+
+const expectedWebVisualProxyCompletionBoundary: VisualProxyCompletionBoundary = {
+  isCompletionEvidence: false,
+  savedWebReviewOnly: true,
+  executesNativeRuntime: false,
+  executesNativeManualCases: false,
+  capturesNativeScreens: false,
+  reviewsNativeScreens: false,
+  replacesNativeVisualReview: false,
+  replacesHumanVisualJudgment: false,
+  requiresRealNativeManualEvidence: true,
+  requiresZeroBlockerCompletionAudit: true,
+  blockedUntil: "real native/manual visual review evidence plus zero-blocker completion audit",
 };
 
 function assertUiInteractionProxyCompletionBoundary(reportName: string, boundary: UiInteractionProxyCompletionBoundary) {
@@ -625,6 +694,54 @@ function assertUiInteractionProxyCompletionBoundary(reportName: string, boundary
   assert(
     boundary.blockedUntil.includes("real native/manual") && boundary.blockedUntil.includes("zero-blocker completion audit"),
     `${reportName} completion boundary must name real native/manual evidence and final audit gates`,
+  );
+}
+
+function assertResponsivenessProxyCompletionBoundary(reportName: string, boundary: ResponsivenessProxyCompletionBoundary) {
+  assert.deepEqual(
+    boundary,
+    expectedResponsivenessProxyCompletionBoundary,
+    `${reportName} completion boundary must keep static responsiveness contracts separate from final native/manual completion evidence`,
+  );
+  assert.equal(boundary.isCompletionEvidence, false, `${reportName} must not be completion evidence`);
+  assert.equal(boundary.staticSourceContractOnly, true, `${reportName} must identify static source-contract scope`);
+  assert.equal(boundary.executesNativeRuntime, false, `${reportName} must not execute native runtime flows`);
+  assert.equal(boundary.executesNativeManualCases, false, `${reportName} must not execute native/manual cases`);
+  assert.equal(boundary.measuresNativeFrameTiming, false, `${reportName} must not measure native frame timing`);
+  assert.equal(boundary.observesRealDeviceResponsiveness, false, `${reportName} must not observe real-device responsiveness`);
+  assert.equal(boundary.replacesRealDeviceResponsiveness, false, `${reportName} must not replace real-device responsiveness evidence`);
+  assert.equal(boundary.requiresRealNativeManualEvidence, true, `${reportName} must require real native/manual evidence`);
+  assert.equal(boundary.requiresZeroBlockerCompletionAudit, true, `${reportName} must require zero-blocker completion audit`);
+  assert(
+    boundary.blockedUntil.includes("real native/manual responsiveness evidence") &&
+      boundary.blockedUntil.includes("zero-blocker completion audit"),
+    `${reportName} completion boundary must name real responsiveness evidence and final audit gates`,
+  );
+}
+
+function assertVisualProxyCompletionBoundary(
+  reportName: string,
+  boundary: VisualProxyCompletionBoundary,
+  expectedBoundary: VisualProxyCompletionBoundary,
+) {
+  assert.deepEqual(
+    boundary,
+    expectedBoundary,
+    `${reportName} completion boundary must keep saved visual checks separate from final native/manual completion evidence`,
+  );
+  assert.equal(boundary.isCompletionEvidence, false, `${reportName} must not be completion evidence`);
+  assert.equal(boundary.executesNativeRuntime, false, `${reportName} must not execute native runtime flows`);
+  assert.equal(boundary.executesNativeManualCases, false, `${reportName} must not execute native/manual cases`);
+  assert.equal(boundary.capturesNativeScreens, false, `${reportName} must not capture native screens`);
+  assert.equal(boundary.reviewsNativeScreens, false, `${reportName} must not review native screens`);
+  assert.equal(boundary.replacesNativeVisualReview, false, `${reportName} must not replace native visual review`);
+  assert.equal(boundary.replacesHumanVisualJudgment, false, `${reportName} must not replace human visual judgment`);
+  assert.equal(boundary.requiresRealNativeManualEvidence, true, `${reportName} must require real native/manual evidence`);
+  assert.equal(boundary.requiresZeroBlockerCompletionAudit, true, `${reportName} must require zero-blocker completion audit`);
+  assert(
+    boundary.blockedUntil.includes("real native/manual visual review evidence") &&
+      boundary.blockedUntil.includes("zero-blocker completion audit"),
+    `${reportName} completion boundary must name real visual review evidence and final audit gates`,
   );
 }
 
@@ -5449,6 +5566,7 @@ const recognitionResponsivenessReport = JSON.parse(readText("docs/test-cases/rec
   }>;
   recognitionMethods: Record<string, string>;
   limitation: string;
+  completionBoundary: ResponsivenessProxyCompletionBoundary;
 };
 const patternSummaryPerformanceReport = JSON.parse(readText("docs/test-cases/pattern-summary-performance-report.json")) as {
   passed: boolean;
@@ -5460,6 +5578,7 @@ const patternSummaryPerformanceReport = JSON.parse(readText("docs/test-cases/pat
   }>;
   checkedSnippetCount: number;
   limitation: string;
+  completionBoundary: ResponsivenessProxyCompletionBoundary;
 };
 const inventorySummaryPerformanceReport = JSON.parse(readText("docs/test-cases/inventory-summary-performance-report.json")) as {
   passed: boolean;
@@ -5471,6 +5590,7 @@ const inventorySummaryPerformanceReport = JSON.parse(readText("docs/test-cases/i
   }>;
   checkedSnippetCount: number;
   limitation: string;
+  completionBoundary: ResponsivenessProxyCompletionBoundary;
 };
 const accountSummaryPerformanceReport = JSON.parse(readText("docs/test-cases/account-summary-performance-report.json")) as {
   passed: boolean;
@@ -5482,6 +5602,7 @@ const accountSummaryPerformanceReport = JSON.parse(readText("docs/test-cases/acc
   }>;
   checkedSnippetCount: number;
   limitation: string;
+  completionBoundary: ResponsivenessProxyCompletionBoundary;
 };
 const uiArtifactReport = JSON.parse(readText("docs/test-cases/ui-artifact-report.json")) as {
   sourceSnapshots: SourceSnapshot[];
@@ -5597,6 +5718,7 @@ const visualReviewReport = JSON.parse(readText("docs/test-cases/visual-review-re
   }>;
   assertions: string[];
   limitation: string;
+  completionBoundary: VisualProxyCompletionBoundary;
 };
 const webVisualReviewReport = JSON.parse(readText("docs/test-cases/web-visual-review-report.json")) as {
   passed: boolean;
@@ -5616,6 +5738,7 @@ const webVisualReviewReport = JSON.parse(readText("docs/test-cases/web-visual-re
     mobileLayoutIssues: number;
   };
   limitation: string;
+  completionBoundary: VisualProxyCompletionBoundary;
 };
 const expectedWebVisualReviewChecks = [
   "visual hierarchy",
@@ -10313,6 +10436,10 @@ assert(
   ),
   "recognition responsiveness limitation must keep native runtime gap explicit",
 );
+assertResponsivenessProxyCompletionBoundary(
+  "recognition responsiveness report",
+  recognitionResponsivenessReport.completionBoundary,
+);
 assert.equal(patternSummaryPerformanceReport.passed, true, "pattern summary performance report must pass");
 assertSourceSnapshotsCurrent(
   "pattern summary performance report",
@@ -10355,6 +10482,10 @@ assert(
   ),
   "pattern summary performance limitation must keep native runtime gap explicit",
 );
+assertResponsivenessProxyCompletionBoundary(
+  "pattern summary performance report",
+  patternSummaryPerformanceReport.completionBoundary,
+);
 assert.equal(inventorySummaryPerformanceReport.passed, true, "inventory summary performance report must pass");
 assertSourceSnapshotsCurrent(
   "inventory summary performance report",
@@ -10396,6 +10527,10 @@ assert(
   ),
   "inventory summary performance limitation must keep native runtime gap explicit",
 );
+assertResponsivenessProxyCompletionBoundary(
+  "inventory summary performance report",
+  inventorySummaryPerformanceReport.completionBoundary,
+);
 assert.equal(accountSummaryPerformanceReport.passed, true, "account summary performance report must pass");
 assertSourceSnapshotsCurrent(
   "account summary performance report",
@@ -10435,6 +10570,10 @@ assert(
     accountSummaryPerformanceReport.limitation,
   ),
   "account summary performance limitation must keep native runtime gap explicit",
+);
+assertResponsivenessProxyCompletionBoundary(
+  "account summary performance report",
+  accountSummaryPerformanceReport.completionBoundary,
 );
 assert.equal(
   uiArtifactReport.screenshots.length,
@@ -11378,6 +11517,11 @@ assert(
   /does not replace final human visual judgment/.test(visualReviewReport.limitation),
   "visual review limitation must stay explicit",
 );
+assertVisualProxyCompletionBoundary(
+  "visual review report",
+  visualReviewReport.completionBoundary,
+  expectedVisualScreenshotProxyCompletionBoundary,
+);
 assert.equal(webVisualReviewReport.passed, true, "web visual review report must pass");
 assertSourceSnapshotsCurrent(
   "web visual review report",
@@ -11407,6 +11551,11 @@ assert.equal(webVisualReviewReport.verifiedEvidence.mobileLayoutIssues, 0, "mobi
 assert(
   /does not replace native screen review/.test(webVisualReviewReport.limitation),
   "web visual review limitation must keep native review gap explicit",
+);
+assertVisualProxyCompletionBoundary(
+  "web visual review report",
+  webVisualReviewReport.completionBoundary,
+  expectedWebVisualProxyCompletionBoundary,
 );
 assert.equal(nativeContractReport.checkedCount, 15, "native contract check count changed unexpectedly");
 assertSourceSnapshotsCurrent(

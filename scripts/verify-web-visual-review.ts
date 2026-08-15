@@ -148,6 +148,28 @@ assert(
 assert.deepEqual(desktopLayoutReport.issues, [], "desktop layout audit has issues");
 assert.deepEqual(mobileLayoutReport.issues, [], "mobile layout audit has issues");
 
+const completionBoundary = {
+  isCompletionEvidence: false,
+  savedWebReviewOnly: true,
+  executesNativeRuntime: false,
+  executesNativeManualCases: false,
+  capturesNativeScreens: false,
+  reviewsNativeScreens: false,
+  replacesNativeVisualReview: false,
+  replacesHumanVisualJudgment: false,
+  requiresRealNativeManualEvidence: true,
+  requiresZeroBlockerCompletionAudit: true,
+  blockedUntil: "real native/manual visual review evidence plus zero-blocker completion audit",
+};
+assert.equal(completionBoundary.isCompletionEvidence, false, "web visual review report must not be completion evidence");
+assert.equal(completionBoundary.savedWebReviewOnly, true, "web visual review report must identify saved Web review scope");
+assert.equal(completionBoundary.capturesNativeScreens, false, "web visual review report must not capture native screens");
+assert.equal(completionBoundary.reviewsNativeScreens, false, "web visual review report must not review native screens");
+assert.equal(completionBoundary.replacesNativeVisualReview, false, "web visual review report must not replace native visual review");
+assert.equal(completionBoundary.replacesHumanVisualJudgment, false, "web visual review report must not replace human visual judgment");
+assert.equal(completionBoundary.requiresRealNativeManualEvidence, true, "web visual review report must require native/manual evidence");
+assert.equal(completionBoundary.requiresZeroBlockerCompletionAudit, true, "web visual review report must require final audit clearance");
+
 let report = {
   generatedAt: new Date().toISOString(),
   passed: true,
@@ -170,6 +192,7 @@ let report = {
     desktopLayoutIssues: desktopLayoutReport.issues.length,
     mobileLayoutIssues: mobileLayoutReport.issues.length,
   },
+  completionBoundary,
   limitation: review.limitation,
 };
 

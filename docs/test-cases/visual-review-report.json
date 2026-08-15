@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-14T21:57:08.950Z",
+  "generatedAt": "2026-08-15T05:27:32.599Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-visual-review.ts",
-      "sha256": "d506d557a32341ad5d470a29678efac5e470196a056e3e55d403ba9f5d2851fe"
+      "sha256": "3eed0451a9b605304ee30251b3d070a8db91049645137617053f0ed093e824f7"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -390,6 +390,19 @@
       "averageUniqueColorBuckets": 38.9
     }
   ],
+  "completionBoundary": {
+    "isCompletionEvidence": false,
+    "savedScreenshotAnalysisOnly": true,
+    "executesNativeRuntime": false,
+    "executesNativeManualCases": false,
+    "capturesNativeScreens": false,
+    "reviewsNativeScreens": false,
+    "replacesNativeVisualReview": false,
+    "replacesHumanVisualJudgment": false,
+    "requiresRealNativeManualEvidence": true,
+    "requiresZeroBlockerCompletionAudit": true,
+    "blockedUntil": "real native/manual visual review evidence plus zero-blocker completion audit"
+  },
   "assertions": [
     "all required desktop and mobile screenshots are decoded from PNG pixel data",
     "all screenshots match the expected saved viewport dimensions for their project",

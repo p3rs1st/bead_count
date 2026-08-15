@@ -344,6 +344,34 @@ assertIncludes(webTestSource, 'await expect(collapseAccountsButton).toContainTex
 assertIncludes(webTestSource, "await collapseAccountsButton.click();", "web account windowing coverage");
 assertIncludes(webTestSource, 'await expect(operationNotice(page)).toContainText("账号列表已收起");', "web account windowing coverage");
 
+const completionBoundary = {
+  isCompletionEvidence: false,
+  staticSourceContractOnly: true,
+  executesNativeRuntime: false,
+  executesNativeManualCases: false,
+  measuresNativeFrameTiming: false,
+  observesRealDeviceResponsiveness: false,
+  replacesRealDeviceResponsiveness: false,
+  requiresRealNativeManualEvidence: true,
+  requiresZeroBlockerCompletionAudit: true,
+  blockedUntil: "real native/manual responsiveness evidence plus zero-blocker completion audit",
+};
+assert.equal(completionBoundary.isCompletionEvidence, false, "account summary performance report must not be completion evidence");
+assert.equal(completionBoundary.staticSourceContractOnly, true, "account summary performance report must identify static source scope");
+assert.equal(completionBoundary.measuresNativeFrameTiming, false, "account summary performance report must not measure native frame timing");
+assert.equal(
+  completionBoundary.observesRealDeviceResponsiveness,
+  false,
+  "account summary performance report must not observe real-device responsiveness",
+);
+assert.equal(
+  completionBoundary.replacesRealDeviceResponsiveness,
+  false,
+  "account summary performance report must not replace real-device responsiveness evidence",
+);
+assert.equal(completionBoundary.requiresRealNativeManualEvidence, true, "account summary performance report must require native/manual evidence");
+assert.equal(completionBoundary.requiresZeroBlockerCompletionAudit, true, "account summary performance report must require final audit clearance");
+
 mkdirSync(ARTIFACT_DIR, { recursive: true });
 let report = {
   generatedAt: new Date().toISOString(),
@@ -351,6 +379,7 @@ let report = {
   passed: true,
   checks,
   checkedSnippetCount: 135,
+  completionBoundary,
   limitation:
     "This is a static source-contract verifier for account card summary reuse. It does not measure native frame timing or replace real-device responsiveness observation.",
 };
