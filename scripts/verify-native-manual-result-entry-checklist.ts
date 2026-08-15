@@ -860,6 +860,11 @@ assert.equal(
   true,
   "result entry checklist must require real native/manual evidence before completion",
 );
+assert.equal(
+  completionBoundary.requiresZeroBlockerCompletionAudit,
+  true,
+  "result entry checklist must require the final zero-blocker completion audit",
+);
 
 const candidateFlow = {
   liveResultFile: cases[0]?.evidenceToList.length ? queueReport.caseQueue[0].resultEntry.liveResultFile : EXPECTED_LIVE_RESULT_FILE,

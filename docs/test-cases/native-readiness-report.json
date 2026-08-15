@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-15T07:12:44.749Z",
+  "generatedAt": "2026-08-15T07:30:46.075Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-readiness.ts",
@@ -19,27 +19,27 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "4550dbcf1dd67cb887a611eb371b36caa9be66dfea462802b0a13defa28a2883"
+      "sha256": "28579eee0e4ea2069ac890228608010acf590d0079770b45dca5f5ccc9229929"
     },
     {
       "file": "docs/test-cases/android-emulator-probe-report.json",
-      "sha256": "cbc90a4ece3ffccfb0193595a77bbe4173492c6b7decf981fe922456d1645956"
+      "sha256": "c93bf0c5232e52c343454e5bf0026c52258cb2aa478c419bf38a98bdf5b879df"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "7a40cafc32e9d4138eb1605b18a8d1eef53952a6aa968fbda9478e088a32104c"
+      "sha256": "0f1181c8123a6845e156d57849e415b031f7c6b6f1f364e1b00d24854c9ce880"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "9bb6e79980d4ac45ffd34019e68a70ea699380b9342ddd1bc93698804fd602aa"
+      "sha256": "6842337655b4c3ffc3792d929353c79000f593bbbf1df18ffbf4273700b6a411"
     },
     {
       "file": "docs/test-cases/native-manual-result-candidate-init-report.json",
-      "sha256": "5d3d815ff005bc70dba9e31ab95f578996a1289f8f726fdd5f6f248d67c68ee5"
+      "sha256": "501416e6748084fdf51e768b6b540b1498f0bf43964243708d1958f639043a52"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "f55a1a135b4a94c1e19c95b9268c338e4f0eee066e438ac49a485b14a548ad95"
+      "sha256": "0f5677d442d4b5a8eda674c83084af6886cc8266b9419ffb9052d62ead872f08"
     }
   ],
   "automatedNativeReady": false,
@@ -978,6 +978,7 @@
       "createsOrAppliesCompletedCandidate": false,
       "editsLiveManualResults": false,
       "requiresRealNativeManualEvidence": true,
+      "requiresZeroBlockerCompletionAudit": true,
       "blockedUntil": "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
     },
     "candidateCommands": {

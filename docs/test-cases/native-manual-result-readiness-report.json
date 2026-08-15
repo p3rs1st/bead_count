@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-15T07:09:51.656Z",
+  "generatedAt": "2026-08-15T07:27:07.152Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
-      "sha256": "5216c49a158e0f3148fda06b27342a4a2241d09e9f09e98c1e74f433e882fa47"
+      "sha256": "bcac233a2e2f99b09acca666f1700958e3683d6593cb7c27372d99dee11340de"
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
@@ -168,6 +168,7 @@
     "createsOrAppliesCompletedCandidate": false,
     "editsLiveManualResults": false,
     "requiresRealNativeManualEvidence": true,
+    "requiresZeroBlockerCompletionAudit": true,
     "blockedUntil": "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
   },
   "completionBoundary": {

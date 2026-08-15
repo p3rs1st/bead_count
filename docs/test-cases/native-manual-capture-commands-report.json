@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-15T07:12:38.065Z",
+  "generatedAt": "2026-08-15T07:30:14.005Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-capture-commands.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
-      "sha256": "5216c49a158e0f3148fda06b27342a4a2241d09e9f09e98c1e74f433e882fa47"
+      "sha256": "bcac233a2e2f99b09acca666f1700958e3683d6593cb7c27372d99dee11340de"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -23,11 +23,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "7a40cafc32e9d4138eb1605b18a8d1eef53952a6aa968fbda9478e088a32104c"
+      "sha256": "0f1181c8123a6845e156d57849e415b031f7c6b6f1f364e1b00d24854c9ce880"
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "4550dbcf1dd67cb887a611eb371b36caa9be66dfea462802b0a13defa28a2883"
+      "sha256": "28579eee0e4ea2069ac890228608010acf590d0079770b45dca5f5ccc9229929"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
@@ -285,6 +285,7 @@
     "createsOrAppliesCompletedCandidate": false,
     "editsLiveManualResults": false,
     "requiresRealNativeManualEvidence": true,
+    "requiresZeroBlockerCompletionAudit": true,
     "blockedUntil": "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
   },
   "completionBoundary": {

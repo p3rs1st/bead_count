@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-15T06:07:22.396Z",
+  "generatedAt": "2026-08-15T07:23:29.423Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
@@ -776,6 +776,7 @@
       "createsOrAppliesCompletedCandidate": false,
       "editsLiveManualResults": false,
       "requiresRealNativeManualEvidence": true,
+      "requiresZeroBlockerCompletionAudit": true,
       "blockedUntil": "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
     }
   },
@@ -888,6 +889,7 @@
       "createsOrAppliesCompletedCandidate": false,
       "editsLiveManualResults": false,
       "requiresRealNativeManualEvidence": true,
+      "requiresZeroBlockerCompletionAudit": true,
       "blockedUntil": "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
     },
     "isCompletionEvidence": false,

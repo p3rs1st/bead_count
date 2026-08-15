@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-15T07:12:39.653Z",
+  "generatedAt": "2026-08-15T07:31:08.687Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
@@ -23,19 +23,19 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "4550dbcf1dd67cb887a611eb371b36caa9be66dfea462802b0a13defa28a2883"
+      "sha256": "28579eee0e4ea2069ac890228608010acf590d0079770b45dca5f5ccc9229929"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "9bb6e79980d4ac45ffd34019e68a70ea699380b9342ddd1bc93698804fd602aa"
+      "sha256": "6842337655b4c3ffc3792d929353c79000f593bbbf1df18ffbf4273700b6a411"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "97d4bd69c0ac99d1a0971120f5b77fe945316d1a7741acecae6387020c772fdb"
+      "sha256": "bd4b5911cd832a4383bcfe3d6339243a394ec7aa67bde5693fff92563e652cfb"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "f55a1a135b4a94c1e19c95b9268c338e4f0eee066e438ac49a485b14a548ad95"
+      "sha256": "0f5677d442d4b5a8eda674c83084af6886cc8266b9419ffb9052d62ead872f08"
     }
   ],
   "passed": true,
@@ -361,6 +361,7 @@
     "createsOrAppliesCompletedCandidate": false,
     "editsLiveManualResults": false,
     "requiresRealNativeManualEvidence": true,
+    "requiresZeroBlockerCompletionAudit": true,
     "blockedUntil": "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
   },
   "completionBoundary": {

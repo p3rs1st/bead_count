@@ -362,6 +362,7 @@ const nativeManualEvidenceGapCompletionBoundary: NativeManualCompletionBoundary 
   createsOrAppliesCompletedCandidate: false,
   editsLiveManualResults: false,
   requiresRealNativeManualEvidence: true,
+  requiresZeroBlockerCompletionAudit: true,
   blockedUntil: "real-native-manual-evidence-result-candidate-apply-and-zero-blocker-audit",
 };
 

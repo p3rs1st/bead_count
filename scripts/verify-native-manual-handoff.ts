@@ -36,6 +36,7 @@ type CompletionBoundary = {
   createsOrAppliesCompletedCandidate: boolean;
   editsLiveManualResults: boolean;
   requiresRealNativeManualEvidence: boolean;
+  requiresZeroBlockerCompletionAudit: boolean;
   blockedUntil: string;
 };
 
@@ -1740,6 +1741,7 @@ assert.deepEqual(
     createsOrAppliesCompletedCandidate: false,
     editsLiveManualResults: false,
     requiresRealNativeManualEvidence: true,
+    requiresZeroBlockerCompletionAudit: true,
     blockedUntil: "real-native-manual-evidence-result-candidate-apply-and-zero-blocker-audit",
   },
   "evidence gap report must expose its read-only non-completion boundary",

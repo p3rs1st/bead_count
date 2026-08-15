@@ -6,6 +6,7 @@ export type NativeManualCompletionBoundary = {
   createsOrAppliesCompletedCandidate: boolean;
   editsLiveManualResults: boolean;
   requiresRealNativeManualEvidence: boolean;
+  requiresZeroBlockerCompletionAudit: boolean;
   blockedUntil: string;
 };
 
@@ -37,6 +38,7 @@ export const nativeManualResultEntryCompletionBoundary: NativeManualCompletionBo
   createsOrAppliesCompletedCandidate: false,
   editsLiveManualResults: false,
   requiresRealNativeManualEvidence: true,
+  requiresZeroBlockerCompletionAudit: true,
   blockedUntil:
     "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit.",
 };
