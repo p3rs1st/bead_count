@@ -320,8 +320,8 @@ print_plan() {
   echo "  STALE_SOURCE_ONLY=1 NATIVE_SESSION_PHASE=capture-dry-run bash docs/test-cases/native-manual-device-session.sh"
   echo "  STALE_SOURCE_ONLY=1 NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh"
   echo "  STALE_SOURCE_ONLY=1 NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh"
-  echo "  NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh"
-  echo "  NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh"
+  echo '  NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh'
+  echo '  NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh'
   echo
   echo "Finalization handoff:"
   echo '  Completed candidate path: docs/test-cases/manual-native-results.completed-candidate.json'

@@ -2940,6 +2940,7 @@ const expectedNativeManualSessionScriptSourceSnapshotFiles = [
   "scripts/stableGeneratedReport.ts",
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
+  "scripts/nativeManualResultArtifacts.ts",
   "package.json",
   "docs/test-cases/manual-native-plan-report.json",
   "docs/test-cases/native-manual-next-actions-report.json",

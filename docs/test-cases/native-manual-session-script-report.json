@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-15T20:17:34.817Z",
+  "generatedAt": "2026-08-15T20:28:49.571Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "92216820d9b8c8d6319ef654db998c7116b95cead75a5ebf5b53c27975228f38"
+      "sha256": "71ef8268ba49de1b6b7db658a7f50aae074bc568de4625861ca6932c2fc19335"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -18,24 +18,28 @@
       "sha256": "8c2e094cf5c352755640d6915b40d9e83335c05e3e8a43f48c474d0e498ef6d6"
     },
     {
+      "file": "scripts/nativeManualResultArtifacts.ts",
+      "sha256": "b187bc779e3f5062ac4b0937605286dead50f442ec9f6811ccf6c21f3b312856"
+    },
+    {
       "file": "package.json",
       "sha256": "33b713f837805da1fed19952d43c8bfacbcca23ae28ed980d1e7ffd9ef029042"
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "762a7dd51b39ddd7518e0cda6903790991c756bef9195cbd17ac00d4e2d9910f"
+      "sha256": "6b3c18d6b25dd90e99f688e28deefea3343219c4331d61788f27e9e2ac3aca2d"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "2ec0dbf337c92429a0aafd31dfdbe107b96c0a92417c540c20d077a1b2d68d2e"
+      "sha256": "34273087948c2219845d61286ce8762cc8f07f151832a95581aaf7ab177e8717"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "6bfb332a0e7108353eb56282f5a934ea5d0f12342a2c5acafa2dd050d00893ff"
+      "sha256": "e4aeed0e0b31877f9e721f01fc92ebc70a836637513648990de8b87fdb685244"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "0469f17af3b406ddf4c0e19cbf50299b929589e1080aca0a74435521f4e056d6"
+      "sha256": "2fa33cb39e597c30b8525c8f1575ee035f278e868f3d9e7fc3149e8d46f69dbe"
     }
   ],
   "passed": true,
@@ -77,7 +81,7 @@
   },
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "1283ffb708945cd34405e8075e11b0c8a81aeb38c1c2dddd112fc90cfc3f2199",
+    "sha256": "54ce612325b88a9d267f5d6d042d3ee9b65cee80ebafc4cc3629fadf8cb84c58",
     "lineCount": 721,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",

@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { chmodSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { nativeManualResultArtifacts } from "./nativeManualResultArtifacts";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type SourceSnapshot = {
@@ -399,6 +400,7 @@ const sourceSnapshotPaths = [
   "scripts/stableGeneratedReport.ts",
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
+  "scripts/nativeManualResultArtifacts.ts",
   "package.json",
   "docs/test-cases/manual-native-plan-report.json",
   "docs/test-cases/native-manual-next-actions-report.json",
@@ -727,7 +729,7 @@ const connectedDeviceQuickStartLines = [
   `  16. Fill ${resultEntryChecklist.markdown}, then initialize ${candidateInitialization.candidate}.`,
   `  17. Run ${candidateReadiness.command}.`,
   `  18. Run ${candidateApply.command}.`,
-  "  19. Optionally run NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh as the session-wrapper finalization check.",
+  `  19. Optionally run ${nextActionsReport.recommendedSession.finalizationHandoff.finalizeSessionCommand} as the session-wrapper finalization check.`,
 ];
 const deviceReadinessSummary = {
   localUnblockerAvailable: nextActionsReport.currentBlockers.localUnblockerAvailable,
@@ -847,12 +849,11 @@ assert.deepEqual(
   finalizationHandoff,
   {
     candidatePath: candidateInitialization.candidate,
-    candidatePathPlaceholder: "/absolute/path/to/completed-manual-native-results.json",
+    candidatePathPlaceholder: nativeManualResultArtifacts.completedCandidatePlaceholder,
     candidateInitializationCommand: candidateInitialization.command,
     candidateReadinessCommand: candidateReadiness.command,
     candidateApplyCommand: candidateApply.command,
-    finalizeSessionCommand:
-      "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+    finalizeSessionCommand: nextActionsReport.recommendedSession.finalizationHandoff.finalizeSessionCommand,
     allInOneSessionCommand: nextActionsReport.recommendedSession.guardedAllInOneCommand,
     completionAuditCommand: "npm run test:completion-audit",
     preFinalizeChecklist: finalizationHandoff.preFinalizeChecklist,
@@ -998,7 +999,7 @@ assert(
   ),
   "session script shortcut-excluded capture guidance must only include invalid cases outside STALE_SOURCE_ONLY=1",
 );
-const candidateCommandPrefix = "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json ";
+const candidateCommandPrefix = `MANUAL_NATIVE_RESULTS_PATH=${nativeManualResultArtifacts.completedCandidatePlaceholder} `;
 const sessionLines = [
   "#!/usr/bin/env bash",
   "set -euo pipefail",
@@ -1145,7 +1146,7 @@ const sessionLines = [
   "reject_forbidden_finalization_candidate() {",
   "  local candidate=\"$1\"",
   "  case \"$candidate\" in",
-  "    /absolute/path/to/completed-manual-native-results.json)",
+  `    ${nativeManualResultArtifacts.completedCandidatePlaceholder})`,
   "      echo \"MANUAL_NATIVE_RESULTS_PATH must be replaced with a real completed candidate path, not the example placeholder.\" >&2",
   "      return 1",
   "      ;;",
@@ -1308,8 +1309,8 @@ const sessionLines = [
   "  echo \"  STALE_SOURCE_ONLY=1 NATIVE_SESSION_PHASE=capture-dry-run bash docs/test-cases/native-manual-device-session.sh\"",
   "  echo \"  STALE_SOURCE_ONLY=1 NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh\"",
   "  echo \"  STALE_SOURCE_ONLY=1 NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh\"",
-  "  echo \"  NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh\"",
-  "  echo \"  NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh\"",
+  `  echo ${shellQuote(`  ${finalizationHandoff.finalizeSessionCommand}`)}`,
+  `  echo ${shellQuote(`  ${finalizationHandoff.allInOneSessionCommand}`)}`,
   "  echo",
   "  echo \"Finalization handoff:\"",
   `  echo ${shellQuote(`  Completed candidate path: ${finalizationHandoff.candidatePath}`)}`,
@@ -1949,7 +1950,7 @@ const finalizeExamplePlaceholderCandidate = spawnSync(
       ...process.env,
       NATIVE_SESSION_PHASE: "finalize",
       RUN_NATIVE_SESSION: "1",
-      MANUAL_NATIVE_RESULTS_PATH: "/absolute/path/to/completed-manual-native-results.json",
+      MANUAL_NATIVE_RESULTS_PATH: nativeManualResultArtifacts.completedCandidatePlaceholder,
     },
   },
 );
