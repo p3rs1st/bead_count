@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-15T00:18:34.520Z",
+  "generatedAt": "2026-08-15T03:48:54.291Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-candidate-init.ts",
-      "sha256": "4375a172f0986f8895f250fdb5361484bb4e7b5926fa4879c26cc95638b5d672"
+      "sha256": "2517b517e8a46148f4de9275b75e873da6447a77e9baedb6dc4013691c6db3e3"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/init-native-manual-result-candidate.ts",
-      "sha256": "839bece2ffaad1fb3238479a7606aee529b53cc1418ee6a723a690e796768aff"
+      "sha256": "3bbbbe10e8570922c73d2a333fde926a4c553dfd660678fd23d22a841bf4570c"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -258,6 +258,21 @@
     "requiresTodoReplacement": true,
     "requiresReadinessBeforeApply": true,
     "notCompletionEvidence": true
+  },
+  "completionBoundary": {
+    "isCompletionEvidence": false,
+    "candidateInitOnly": true,
+    "createsCompletedCandidate": true,
+    "createdCandidateIsPendingSkeleton": true,
+    "connectsToDevice": false,
+    "executesNativeManualCases": false,
+    "collectsNativeEvidence": false,
+    "replacesTodoPlaceholders": false,
+    "validatesCandidateReadiness": false,
+    "appliesCandidate": false,
+    "editsLiveManualResults": false,
+    "requiresRealNativeManualEvidence": true,
+    "blockedUntil": "A real device or stable simulator has completed every native/manual case, all TODO placeholders are replaced with observed evidence, candidate readiness passes, result apply succeeds, and completion audit has zero blockers."
   },
   "commands": {
     "initCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",

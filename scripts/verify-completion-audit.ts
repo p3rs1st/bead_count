@@ -508,6 +508,22 @@ type NativeAppLaunchPrepCompletionBoundary = {
   blockedUntil: string;
 };
 
+type CandidateInitCompletionBoundary = {
+  isCompletionEvidence: boolean;
+  candidateInitOnly: boolean;
+  createsCompletedCandidate: boolean;
+  createdCandidateIsPendingSkeleton: boolean;
+  connectsToDevice: boolean;
+  executesNativeManualCases: boolean;
+  collectsNativeEvidence: boolean;
+  replacesTodoPlaceholders: boolean;
+  validatesCandidateReadiness: boolean;
+  appliesCandidate: boolean;
+  editsLiveManualResults: boolean;
+  requiresRealNativeManualEvidence: boolean;
+  blockedUntil: string;
+};
+
 type NativeRerunGate = {
   status: "native_target_signal_available" | "blocked_until_new_native_target_signal";
   shouldRepeatBlockedNativeAttempts: boolean;
@@ -8143,6 +8159,7 @@ const nativeManualResultCandidateInitReport = JSON.parse(
     requiresReadinessBeforeApply: boolean;
     notCompletionEvidence: boolean;
   };
+  completionBoundary: CandidateInitCompletionBoundary;
   commands: {
     initCommand: string;
     readinessCommand: string;
@@ -18020,6 +18037,41 @@ assert.deepEqual(
     notCompletionEvidence: true,
   },
   "native manual result candidate init safety flags must keep candidate initialization from becoming completion evidence",
+);
+assert.deepEqual(
+  {
+    isCompletionEvidence: nativeManualResultCandidateInitReport.completionBoundary.isCompletionEvidence,
+    candidateInitOnly: nativeManualResultCandidateInitReport.completionBoundary.candidateInitOnly,
+    createsCompletedCandidate: nativeManualResultCandidateInitReport.completionBoundary.createsCompletedCandidate,
+    createdCandidateIsPendingSkeleton: nativeManualResultCandidateInitReport.completionBoundary.createdCandidateIsPendingSkeleton,
+    connectsToDevice: nativeManualResultCandidateInitReport.completionBoundary.connectsToDevice,
+    executesNativeManualCases: nativeManualResultCandidateInitReport.completionBoundary.executesNativeManualCases,
+    collectsNativeEvidence: nativeManualResultCandidateInitReport.completionBoundary.collectsNativeEvidence,
+    replacesTodoPlaceholders: nativeManualResultCandidateInitReport.completionBoundary.replacesTodoPlaceholders,
+    validatesCandidateReadiness: nativeManualResultCandidateInitReport.completionBoundary.validatesCandidateReadiness,
+    appliesCandidate: nativeManualResultCandidateInitReport.completionBoundary.appliesCandidate,
+    editsLiveManualResults: nativeManualResultCandidateInitReport.completionBoundary.editsLiveManualResults,
+    requiresRealNativeManualEvidence: nativeManualResultCandidateInitReport.completionBoundary.requiresRealNativeManualEvidence,
+  },
+  {
+    isCompletionEvidence: false,
+    candidateInitOnly: true,
+    createsCompletedCandidate: true,
+    createdCandidateIsPendingSkeleton: true,
+    connectsToDevice: false,
+    executesNativeManualCases: false,
+    collectsNativeEvidence: false,
+    replacesTodoPlaceholders: false,
+    validatesCandidateReadiness: false,
+    appliesCandidate: false,
+    editsLiveManualResults: false,
+    requiresRealNativeManualEvidence: true,
+  },
+  "native manual result candidate init report must expose a structured non-completion boundary",
+);
+assert(
+  nativeManualResultCandidateInitReport.completionBoundary.blockedUntil.includes("completion audit has zero blockers"),
+  "native manual result candidate init boundary must identify the final completion gate",
 );
 assert(
   /Candidate skeleton only/.test(nativeManualResultCandidateInitReport.candidateSafety.skeletonCompletionClaim) &&

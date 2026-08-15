@@ -37,6 +37,22 @@ type NativeRerunGate = {
   reason: string;
 };
 
+type CandidateInitCompletionBoundary = {
+  isCompletionEvidence: boolean;
+  candidateInitOnly: boolean;
+  createsCompletedCandidate: boolean;
+  createdCandidateIsPendingSkeleton: boolean;
+  connectsToDevice: boolean;
+  executesNativeManualCases: boolean;
+  collectsNativeEvidence: boolean;
+  replacesTodoPlaceholders: boolean;
+  validatesCandidateReadiness: boolean;
+  appliesCandidate: boolean;
+  editsLiveManualResults: boolean;
+  requiresRealNativeManualEvidence: boolean;
+  blockedUntil: string;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-candidate-init-report.json");
 const PLAN_REPORT_PATH = path.join(ARTIFACT_DIR, "manual-native-plan-report.json");
@@ -102,6 +118,22 @@ const readNativeRerunGate = () =>
   (JSON.parse(readFileSync(EXECUTION_QUEUE_REPORT_PATH, "utf8")) as { rerunGate: NativeRerunGate }).rerunGate;
 const expectedManualPlanReportGate = readManualPlanReportGate();
 const nativeRerunGate = readNativeRerunGate();
+const candidateInitCompletionBoundary: CandidateInitCompletionBoundary = {
+  isCompletionEvidence: false,
+  candidateInitOnly: true,
+  createsCompletedCandidate: true,
+  createdCandidateIsPendingSkeleton: true,
+  connectsToDevice: false,
+  executesNativeManualCases: false,
+  collectsNativeEvidence: false,
+  replacesTodoPlaceholders: false,
+  validatesCandidateReadiness: false,
+  appliesCandidate: false,
+  editsLiveManualResults: false,
+  requiresRealNativeManualEvidence: true,
+  blockedUntil:
+    "A real device or stable simulator has completed every native/manual case, all TODO placeholders are replaced with observed evidence, candidate readiness passes, result apply succeeds, and completion audit has zero blockers.",
+};
 const assertManualPlanReportGate = (manualPlanReportGate: ManualPlanReportGate | undefined, context: string) => {
   assert(manualPlanReportGate, `${context} report must include manual-native-plan-report freshness gate`);
   assert.deepEqual(
@@ -250,6 +282,7 @@ try {
   const missingPathReport = JSON.parse(readFileSync(missingPathReportPath, "utf8")) as {
     sourceSnapshots?: SourceSnapshot[];
     manualPlanReport?: ManualPlanReportGate;
+    completionBoundary?: CandidateInitCompletionBoundary;
     passed: boolean;
     status: string;
     candidate: string;
@@ -257,6 +290,11 @@ try {
   };
   assertInitReportSourceSnapshots(missingPathReport.sourceSnapshots, "missing-path candidate init");
   assertManualPlanReportGate(missingPathReport.manualPlanReport, "missing-path candidate init");
+  assert.deepEqual(
+    missingPathReport.completionBoundary,
+    candidateInitCompletionBoundary,
+    "missing-path candidate init report must keep the candidate-init completion boundary explicit",
+  );
   assert.equal(missingPathReport.passed, false, "missing-path candidate init report must fail");
   assert.equal(missingPathReport.status, "rejected", "missing-path candidate init report must record rejection");
   assert.equal(
@@ -289,6 +327,7 @@ try {
     sourceSnapshots?: SourceSnapshot[];
     manualPlanReport?: ManualPlanReportGate;
     rerunGate?: NativeRerunGate | null;
+    completionBoundary?: CandidateInitCompletionBoundary;
     passed: boolean;
     status: string;
     candidate: string;
@@ -296,6 +335,11 @@ try {
   };
   assertInitReportSourceSnapshots(defaultTargetBlockedReport.sourceSnapshots, "default target blocked candidate init");
   assertManualPlanReportGate(defaultTargetBlockedReport.manualPlanReport, "default target blocked candidate init");
+  assert.deepEqual(
+    defaultTargetBlockedReport.completionBoundary,
+    candidateInitCompletionBoundary,
+    "default target blocked candidate init report must keep the candidate-init completion boundary explicit",
+  );
   assert.deepEqual(
     defaultTargetBlockedReport.rerunGate,
     nativeRerunGate,
@@ -325,6 +369,7 @@ try {
     sourceSnapshots?: SourceSnapshot[];
     manualPlanReport?: ManualPlanReportGate;
     rerunGate?: NativeRerunGate | null;
+    completionBoundary?: CandidateInitCompletionBoundary;
     passed: boolean;
     status: string;
     skeleton: string;
@@ -335,6 +380,11 @@ try {
   };
   assertInitReportSourceSnapshots(tempReport.sourceSnapshots, "temp candidate init");
   assertManualPlanReportGate(tempReport.manualPlanReport, "temp candidate init");
+  assert.deepEqual(
+    tempReport.completionBoundary,
+    candidateInitCompletionBoundary,
+    "temp candidate init report must keep the candidate-init completion boundary explicit",
+  );
   assert.deepEqual(tempReport.rerunGate, nativeRerunGate, "temp candidate init report must inherit the native rerun gate");
   assert.equal(tempReport.passed, true, "temp candidate init report must pass");
   assert.equal(tempReport.status, "created", "temp candidate init report must record creation");
@@ -493,6 +543,7 @@ try {
       requiresReadinessBeforeApply: true,
       notCompletionEvidence: true,
     },
+    completionBoundary: candidateInitCompletionBoundary,
     commands: {
       initCommand: "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
       readinessCommand: "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
@@ -501,6 +552,17 @@ try {
     limitation:
       "This verifier tests candidate initialization with temporary files only. It confirms the helper requires an explicit MANUAL_NATIVE_RESULTS_PATH, refuses the explicit default suggested candidate until current native/manual capture artifacts, canonical notes, and verified manual completion exist, copies the pending TODO skeleton only for an explicit temporary target, refuses to overwrite existing files, symlinks, hardlinks to protected sources, or directories, rejects live/template/draft/skeleton and native/manual report targets, and leaves the real suggested completed-candidate file absent until a tester intentionally initializes it after real native/manual capture artifacts and notes exist.",
   };
+
+  assert.equal(report.completionBoundary.isCompletionEvidence, false, "candidate init report must not be completion evidence");
+  assert.equal(report.completionBoundary.candidateInitOnly, true, "candidate init report must mark itself as candidate-init only");
+  assert.equal(report.completionBoundary.createdCandidateIsPendingSkeleton, true, "candidate init report must expose pending skeleton boundary");
+  assert.equal(report.completionBoundary.executesNativeManualCases, false, "candidate init report must not claim native/manual case execution");
+  assert.equal(report.completionBoundary.collectsNativeEvidence, false, "candidate init report must not claim native/manual evidence capture");
+  assert.equal(report.completionBoundary.replacesTodoPlaceholders, false, "candidate init report must not claim TODO replacement");
+  assert.equal(report.completionBoundary.validatesCandidateReadiness, false, "candidate init report must not claim readiness validation");
+  assert.equal(report.completionBoundary.appliesCandidate, false, "candidate init report must not claim result application");
+  assert.equal(report.completionBoundary.editsLiveManualResults, false, "candidate init report must not claim live result edits");
+  assert.equal(report.completionBoundary.requiresRealNativeManualEvidence, true, "candidate init report must still require real native/manual evidence");
 
   mkdirSync(ARTIFACT_DIR, { recursive: true });
   writeFileSync(OUTPUT_PATH, `${JSON.stringify(reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report), null, 2)}\n`);

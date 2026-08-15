@@ -35,6 +35,22 @@ type NativeRerunGate = {
   reason: string;
 };
 
+type CandidateInitCompletionBoundary = {
+  isCompletionEvidence: boolean;
+  candidateInitOnly: boolean;
+  createsCompletedCandidate: boolean;
+  createdCandidateIsPendingSkeleton: boolean;
+  connectsToDevice: boolean;
+  executesNativeManualCases: boolean;
+  collectsNativeEvidence: boolean;
+  replacesTodoPlaceholders: boolean;
+  validatesCandidateReadiness: boolean;
+  appliesCandidate: boolean;
+  editsLiveManualResults: boolean;
+  requiresRealNativeManualEvidence: boolean;
+  blockedUntil: string;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const PLAN_REPORT_PATH = path.join(ARTIFACT_DIR, "manual-native-plan-report.json");
 const SKELETON_PATH = path.join(ARTIFACT_DIR, "manual-native-results.completed-candidate.skeleton.json");
@@ -65,6 +81,22 @@ const APP_SOURCE_FINGERPRINT_FILES = [
   "src/lib/storage.ts",
   "src/lib/types.ts",
 ] as const;
+const candidateInitCompletionBoundary: CandidateInitCompletionBoundary = {
+  isCompletionEvidence: false,
+  candidateInitOnly: true,
+  createsCompletedCandidate: true,
+  createdCandidateIsPendingSkeleton: true,
+  connectsToDevice: false,
+  executesNativeManualCases: false,
+  collectsNativeEvidence: false,
+  replacesTodoPlaceholders: false,
+  validatesCandidateReadiness: false,
+  appliesCandidate: false,
+  editsLiveManualResults: false,
+  requiresRealNativeManualEvidence: true,
+  blockedUntil:
+    "A real device or stable simulator has completed every native/manual case, all TODO placeholders are replaced with observed evidence, candidate readiness passes, result apply succeeds, and completion audit has zero blockers.",
+};
 
 const sha256Path = (filePath: string) => createHash("sha256").update(readFileSync(filePath)).digest("hex");
 const repoRelative = (filePath: string) => path.relative(process.cwd(), filePath);
@@ -205,6 +237,7 @@ const writeReport = (
     candidate: fields.candidate,
     candidateSha256: fields.candidateSha256,
     rejectionReason: fields.rejectionReason,
+    completionBoundary: candidateInitCompletionBoundary,
     commands: {
       initCommand: "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-candidate-init",
       readinessCommand: "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-readiness",

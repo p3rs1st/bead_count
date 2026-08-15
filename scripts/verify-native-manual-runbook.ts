@@ -67,6 +67,22 @@ type NativeAppLaunchPrepCompletionBoundary = {
   blockedUntil: string;
 };
 
+type CandidateInitCompletionBoundary = {
+  isCompletionEvidence: boolean;
+  candidateInitOnly: boolean;
+  createsCompletedCandidate: boolean;
+  createdCandidateIsPendingSkeleton: boolean;
+  connectsToDevice: boolean;
+  executesNativeManualCases: boolean;
+  collectsNativeEvidence: boolean;
+  replacesTodoPlaceholders: boolean;
+  validatesCandidateReadiness: boolean;
+  appliesCandidate: boolean;
+  editsLiveManualResults: boolean;
+  requiresRealNativeManualEvidence: boolean;
+  blockedUntil: string;
+};
+
 type StaleSourceOnlyCapture = {
   gate: "STALE_SOURCE_ONLY=1";
   source: string;
@@ -531,6 +547,7 @@ const candidateInitReport = readJson<{
     requiresReadinessBeforeApply: boolean;
     notCompletionEvidence: boolean;
   };
+  completionBoundary: CandidateInitCompletionBoundary;
   commands: {
     initCommand: string;
     readinessCommand: string;
@@ -1813,6 +1830,33 @@ assert.deepEqual(
     notCompletionEvidence: true,
   },
   "candidate init verifier must expose safe candidate initialization flags",
+);
+assert.deepEqual(
+  {
+    isCompletionEvidence: candidateInitReport.completionBoundary.isCompletionEvidence,
+    candidateInitOnly: candidateInitReport.completionBoundary.candidateInitOnly,
+    createdCandidateIsPendingSkeleton: candidateInitReport.completionBoundary.createdCandidateIsPendingSkeleton,
+    executesNativeManualCases: candidateInitReport.completionBoundary.executesNativeManualCases,
+    collectsNativeEvidence: candidateInitReport.completionBoundary.collectsNativeEvidence,
+    replacesTodoPlaceholders: candidateInitReport.completionBoundary.replacesTodoPlaceholders,
+    validatesCandidateReadiness: candidateInitReport.completionBoundary.validatesCandidateReadiness,
+    appliesCandidate: candidateInitReport.completionBoundary.appliesCandidate,
+    editsLiveManualResults: candidateInitReport.completionBoundary.editsLiveManualResults,
+    requiresRealNativeManualEvidence: candidateInitReport.completionBoundary.requiresRealNativeManualEvidence,
+  },
+  {
+    isCompletionEvidence: false,
+    candidateInitOnly: true,
+    createdCandidateIsPendingSkeleton: true,
+    executesNativeManualCases: false,
+    collectsNativeEvidence: false,
+    replacesTodoPlaceholders: false,
+    validatesCandidateReadiness: false,
+    appliesCandidate: false,
+    editsLiveManualResults: false,
+    requiresRealNativeManualEvidence: true,
+  },
+  "candidate init verifier must expose a structured non-completion boundary",
 );
 assert(
   /Candidate skeleton only/.test(candidateInitReport.candidateSafety.skeletonCompletionClaim) &&
