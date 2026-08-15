@@ -33885,6 +33885,77 @@ assert(
   ),
   "blocked prompt artifact summary must expose concrete prompt-to-artifact coverage without claiming completion evidence",
 );
+const requirementArtifactSummary = checklist.map((checklistItem) => {
+  const relatedPromptItems = promptToArtifactChecklist.filter((promptItem) =>
+    promptItem.mappedRequirements.includes(checklistItem.requirement),
+  );
+  const relatedDeliverables = objectiveDeliverables.filter((deliverable) =>
+    deliverable.mappedRequirements.includes(checklistItem.requirement),
+  );
+  assert(relatedPromptItems.length > 0, `${checklistItem.requirement} requirement summary must map to prompt items`);
+  assert(relatedDeliverables.length > 0, `${checklistItem.requirement} requirement summary must map to deliverables`);
+  const nativeCaseIds = uniqueStrings(blockerNativeCaseIdsByRequirement[checklistItem.requirement] ?? []);
+  const gates = completionGatesFor(checklistItem.status, nativeCaseIds.length);
+  const blockedExitCriteriaIds =
+    checklistItem.status === "covered"
+      ? []
+      : exitCriteriaUnblockPlans.filter((plan) => plan.status === "blocked").map((plan) => plan.id);
+  return {
+    requirement: checklistItem.requirement,
+    status: checklistItem.status,
+    evidenceDescriptionCount: checklistItem.evidence.length,
+    artifactCount: checklistItem.artifacts.length,
+    commandCount: checklistItem.commands.length,
+    promptItemIds: relatedPromptItems.map((promptItem) => promptItem.id),
+    promptItemCount: relatedPromptItems.length,
+    deliverableIds: relatedDeliverables.map((deliverable) => deliverable.id),
+    deliverableCount: relatedDeliverables.length,
+    gateCount: gates.length,
+    blockedGateCount: gates.filter((gate) => gate.status === "blocked").length,
+    nativeManualCaseIds: nativeCaseIds,
+    nativeManualCaseCount: nativeCaseIds.length,
+    blockedExitCriteriaIds,
+    blockedExitCriteriaCount: blockedExitCriteriaIds.length,
+    completionEvidence: false,
+    gap: checklistItem.gap ?? null,
+  };
+});
+assert.equal(
+  requirementArtifactSummary.length,
+  requiredChecklistRequirements.length,
+  "requirement artifact summary must cover every explicit objective requirement",
+);
+assert.equal(
+  requirementArtifactSummary.filter((row) => row.status !== "covered").length,
+  checklistSummary.partial + checklistSummary.blocked,
+  "requirement artifact summary must preserve unfinished requirement counts",
+);
+assert(
+  requirementArtifactSummary.every(
+    (row) =>
+      row.evidenceDescriptionCount > 0 &&
+      row.artifactCount > 0 &&
+      row.commandCount > 0 &&
+      row.promptItemCount > 0 &&
+      row.deliverableCount > 0 &&
+      row.gateCount > 0 &&
+      row.completionEvidence === false,
+  ),
+  "requirement artifact summary must expose concrete traceability without claiming completion evidence",
+);
+assert(
+  requirementArtifactSummary
+    .filter((row) => row.status !== "covered")
+    .every(
+      (row) =>
+        row.blockedGateCount > 0 &&
+        row.nativeManualCaseCount > 0 &&
+        row.blockedExitCriteriaCount > 0 &&
+        row.gap &&
+        row.gap.length > 0,
+    ),
+  "requirement artifact summary must expose native/manual blockers for every unfinished requirement",
+);
 const finalDecisionNativeManualCaseList = nativeManualNextActionReadinessAudit.cases.map((manualCase) => ({
   id: manualCase.id,
   category: manualCase.category,
@@ -34412,6 +34483,8 @@ const finalCompletionDecisionAudit = {
     blockedPromptItemList: finalDecisionBlockedPromptItemList,
     blockedPromptArtifactSummary,
     blockedPromptArtifactSummaryCount: blockedPromptArtifactSummary.length,
+    requirementArtifactSummary,
+    requirementArtifactSummaryCount: requirementArtifactSummary.length,
     exitCriteria: completionEvidenceBoundaryAudit.completionExitCriteriaSummary.total,
     satisfiedExitCriteria: exitCriteriaUnblockPlanSummary.satisfiedCount,
     localActionableBlockedExitCriteria: localActionableGapSummary.localActionableBlockedExitCriteriaCount,
@@ -35304,6 +35377,60 @@ assert(
       row.completionEvidence === false,
   ),
   "final completion decision audit blocked prompt artifact summary must preserve prompt-to-artifact evidence without claiming completion",
+);
+assert.deepEqual(
+  finalCompletionDecisionAudit.inspectedEvidence.requirementArtifactSummary,
+  requirementArtifactSummary,
+  "final completion decision audit must expose requirement artifact summaries",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.requirementArtifactSummary.length,
+  finalCompletionDecisionAudit.inspectedEvidence.requirementArtifactSummaryCount,
+  "final completion decision audit requirement artifact summary must align with its count",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.requirementArtifactSummary.length,
+  finalCompletionDecisionAudit.objectiveRestatement.requiredChecklistRequirements,
+  "final completion decision audit requirement artifact summary must cover every required checklist requirement",
+);
+assert(
+  finalCompletionDecisionAudit.inspectedEvidence.requirementArtifactSummary.every(
+    (row: {
+      evidenceDescriptionCount: number;
+      artifactCount: number;
+      commandCount: number;
+      promptItemCount: number;
+      deliverableCount: number;
+      gateCount: number;
+      completionEvidence: boolean;
+    }) =>
+      row.evidenceDescriptionCount > 0 &&
+      row.artifactCount > 0 &&
+      row.commandCount > 0 &&
+      row.promptItemCount > 0 &&
+      row.deliverableCount > 0 &&
+      row.gateCount > 0 &&
+      row.completionEvidence === false,
+  ),
+  "final completion decision audit requirement artifact summary must expose traceability without claiming completion",
+);
+assert(
+  finalCompletionDecisionAudit.inspectedEvidence.requirementArtifactSummary
+    .filter((row: { status: string }) => row.status !== "covered")
+    .every(
+      (row: {
+        blockedGateCount: number;
+        nativeManualCaseCount: number;
+        blockedExitCriteriaCount: number;
+        gap: string | null;
+      }) =>
+        row.blockedGateCount > 0 &&
+        row.nativeManualCaseCount > 0 &&
+        row.blockedExitCriteriaCount > 0 &&
+        row.gap &&
+        row.gap.length > 0,
+    ),
+  "final completion decision audit requirement artifact summary must preserve blockers for unfinished requirements",
 );
 assert.deepEqual(
   finalCompletionDecisionAudit.inspectedEvidence.nativeTargetRequiredSignalSources,
@@ -37885,6 +38012,25 @@ const completionAuditMarkdown = [
     }) =>
       `    - ${row.promptId}: status=${row.status}; deliverables=${row.deliverableCount}; requirements=${row.requirementCount}; evidence=${row.evidenceArtifactCount}; commands=${row.verificationCommandCount}; gates=${row.gateCount}; blockedCriteria=${row.blockedExitCriteriaCount}; nativeManualBlocked=${row.nativeManualDependentBlockedCount}; nativeCases=${row.nativeCaseCount}; gaps=${row.gapCount}; completionEvidence=${row.completionEvidence}`,
   ),
+  "  - Requirement artifact summary:",
+  ...finalCompletionDecisionAudit.inspectedEvidence.requirementArtifactSummary.map(
+    (row: {
+      requirement: string;
+      status: string;
+      evidenceDescriptionCount: number;
+      artifactCount: number;
+      commandCount: number;
+      promptItemCount: number;
+      deliverableCount: number;
+      gateCount: number;
+      blockedGateCount: number;
+      nativeManualCaseCount: number;
+      blockedExitCriteriaCount: number;
+      completionEvidence: boolean;
+      gap: string | null;
+    }) =>
+      `    - ${row.requirement}: status=${row.status}; evidence=${row.evidenceDescriptionCount}; artifacts=${row.artifactCount}; commands=${row.commandCount}; prompts=${row.promptItemCount}; deliverables=${row.deliverableCount}; gates=${row.blockedGateCount}/${row.gateCount} blocked; nativeCases=${row.nativeManualCaseCount}; blockedCriteria=${row.blockedExitCriteriaCount}; completionEvidence=${row.completionEvidence}; gap=${row.gap ?? "None"}`,
+  ),
   `  - Satisfied/local-actionable/native-manual exit criteria: ${finalCompletionDecisionAudit.inspectedEvidence.satisfiedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.localActionableBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetOrManualBlockedExitCriteria}`,
   `  - Native target signal/repeat/wait attempts/blocking signals: ${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetSignalAvailable}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetRerunGateRepeatAllowed}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetWaitAttemptCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetBlockingSignals}`,
   `  - Native target adb/kvm/accel/unblocker: ${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetOnlineAdbDeviceCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetDevKvmExists}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetHardwareAccelerationAvailable}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetLocalUnblockerAvailable}`,
@@ -39405,6 +39551,27 @@ assert(
       }) =>
         completionAuditMarkdown.includes(
           `    - ${row.promptId}: status=${row.status}; deliverables=${row.deliverableCount}; requirements=${row.requirementCount}; evidence=${row.evidenceArtifactCount}; commands=${row.verificationCommandCount}; gates=${row.gateCount}; blockedCriteria=${row.blockedExitCriteriaCount}; nativeManualBlocked=${row.nativeManualDependentBlockedCount}; nativeCases=${row.nativeCaseCount}; gaps=${row.gapCount}; completionEvidence=${row.completionEvidence}`,
+        ),
+    ) &&
+    completionAuditMarkdown.includes("  - Requirement artifact summary:") &&
+    finalCompletionDecisionAudit.inspectedEvidence.requirementArtifactSummary.every(
+      (row: {
+        requirement: string;
+        status: string;
+        evidenceDescriptionCount: number;
+        artifactCount: number;
+        commandCount: number;
+        promptItemCount: number;
+        deliverableCount: number;
+        gateCount: number;
+        blockedGateCount: number;
+        nativeManualCaseCount: number;
+        blockedExitCriteriaCount: number;
+        completionEvidence: boolean;
+        gap: string | null;
+      }) =>
+        completionAuditMarkdown.includes(
+          `    - ${row.requirement}: status=${row.status}; evidence=${row.evidenceDescriptionCount}; artifacts=${row.artifactCount}; commands=${row.commandCount}; prompts=${row.promptItemCount}; deliverables=${row.deliverableCount}; gates=${row.blockedGateCount}/${row.gateCount} blocked; nativeCases=${row.nativeManualCaseCount}; blockedCriteria=${row.blockedExitCriteriaCount}; completionEvidence=${row.completionEvidence}; gap=${row.gap ?? "None"}`,
         ),
     ) &&
     completionAuditMarkdown.includes(
