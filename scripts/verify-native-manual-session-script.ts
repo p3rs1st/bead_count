@@ -2047,132 +2047,98 @@ assert(
   "session script all execution must fail with a finalization confirmation message",
 );
 
-const rerunGateExecutionBlockCheck = deviceReadinessSummary.rerunGate.shouldRepeatBlockedNativeAttempts
-  ? {
-      name: "prepare-rerun-gate-open",
+const buildRerunGateClosedPhaseCheck = (
+  phase: "prepare" | "capture-preflight" | "capture-interactive" | "capture-continuous",
+  blockedOutputNeedles: string[],
+) => {
+  if (deviceReadinessSummary.rerunGate.shouldRepeatBlockedNativeAttempts) {
+    return {
+      name: `${phase}-rerun-gate-open`,
+      phase,
       skipped: true,
       exitCode: null,
       signal: null,
       stdoutTail: [] as string[],
       stderrTail: [] as string[],
       stderrIncludesClosedGateReason: false,
-      stoppedBeforePrepareMessage: true,
+      stoppedBeforePhaseWork: true,
       acceptableNewSignalsPrinted: false,
-    }
-  : (() => {
-      const result = spawnSync("bash", [SESSION_SCRIPT_PATH], {
-        cwd: process.cwd(),
-        encoding: "utf8",
-        timeout: 30000,
-        env: {
-          ...process.env,
-          NATIVE_SESSION_PHASE: "prepare",
-          RUN_NATIVE_SESSION: "1",
-        },
-      });
-      return {
-        name: "prepare-rerun-gate-closed",
-        skipped: false,
-        exitCode: result.status,
-        signal: result.signal,
-        stdoutTail: outputTail(result.stdout),
-        stderrTail: outputTail(result.stderr),
-        stderrIncludesClosedGateReason:
-          result.stderr.includes("Native rerun gate is closed") &&
-          result.stderr.includes(`Native rerun gate reason: ${deviceReadinessSummary.rerunGate.reason}`),
-        stoppedBeforePrepareMessage: !result.stdout.includes("Preparing connected native target."),
-        acceptableNewSignalsPrinted:
-          deviceReadinessSummary.rerunGate.acceptableNewSignals.every((signal) =>
-            result.stderr.includes(`- ${signal}`),
-          ) && result.stderr.includes("Refresh command: npm run test:native-target-signal"),
-      };
-    })();
-if (!deviceReadinessSummary.rerunGate.shouldRepeatBlockedNativeAttempts) {
-  assert.equal(
-    rerunGateExecutionBlockCheck.exitCode,
-    1,
-    "session script prepare execution must fail fast while native rerun gate is closed",
-  );
-  assert.equal(
-    rerunGateExecutionBlockCheck.stderrIncludesClosedGateReason,
-    true,
-    "session script prepare execution must print the closed native rerun gate reason",
-  );
-  assert.equal(
-    rerunGateExecutionBlockCheck.stoppedBeforePrepareMessage,
-    true,
-    "session script prepare execution must stop before printing the adb-backed prepare message",
-  );
-  assert.equal(
-    rerunGateExecutionBlockCheck.acceptableNewSignalsPrinted,
-    true,
-    "session script prepare execution must print acceptable native target signals when blocked",
-  );
-}
-
-const capturePreflightRerunGateBlockCheck = deviceReadinessSummary.rerunGate.shouldRepeatBlockedNativeAttempts
-  ? {
-      name: "capture-preflight-rerun-gate-open",
-      skipped: true,
-      exitCode: null,
-      signal: null,
-      stdoutTail: [] as string[],
-      stderrTail: [] as string[],
-      stderrIncludesClosedGateReason: false,
-      stoppedBeforeCaptureHelper: true,
-      acceptableNewSignalsPrinted: false,
-    }
-  : (() => {
-      const result = spawnSync("bash", [SESSION_SCRIPT_PATH], {
-        cwd: process.cwd(),
-        encoding: "utf8",
-        timeout: 30000,
-        env: {
-          ...process.env,
-          NATIVE_SESSION_PHASE: "capture-preflight",
-          RUN_NATIVE_SESSION: "1",
-        },
-      });
-      return {
-        name: "capture-preflight-rerun-gate-closed",
-        skipped: false,
-        exitCode: result.status,
-        signal: result.signal,
-        stdoutTail: outputTail(result.stdout),
-        stderrTail: outputTail(result.stderr),
-        stderrIncludesClosedGateReason:
-          result.stderr.includes("Native rerun gate is closed") &&
-          result.stderr.includes(`Native rerun gate reason: ${deviceReadinessSummary.rerunGate.reason}`),
-        stoppedBeforeCaptureHelper:
-          !result.stdout.includes("Native/manual capture command list") &&
-          !result.stdout.includes("RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1"),
-        acceptableNewSignalsPrinted:
-          deviceReadinessSummary.rerunGate.acceptableNewSignals.every((signal) =>
-            result.stderr.includes(`- ${signal}`),
-          ) && result.stderr.includes("Refresh command: npm run test:native-target-signal"),
-      };
-    })();
-if (!deviceReadinessSummary.rerunGate.shouldRepeatBlockedNativeAttempts) {
-  assert.equal(
-    capturePreflightRerunGateBlockCheck.exitCode,
-    1,
-    "session script capture preflight execution must fail fast while native rerun gate is closed",
-  );
-  assert.equal(
-    capturePreflightRerunGateBlockCheck.stderrIncludesClosedGateReason,
-    true,
-    "session script capture preflight execution must print the closed native rerun gate reason",
-  );
-  assert.equal(
-    capturePreflightRerunGateBlockCheck.stoppedBeforeCaptureHelper,
-    true,
-    "session script capture preflight execution must stop before delegating to the capture helper",
-  );
-  assert.equal(
-    capturePreflightRerunGateBlockCheck.acceptableNewSignalsPrinted,
-    true,
-    "session script capture preflight execution must print acceptable native target signals when blocked",
-  );
+    };
+  }
+  const result = spawnSync("bash", [SESSION_SCRIPT_PATH], {
+    cwd: process.cwd(),
+    encoding: "utf8",
+    timeout: 30000,
+    env: {
+      ...process.env,
+      NATIVE_SESSION_PHASE: phase,
+      RUN_NATIVE_SESSION: "1",
+    },
+  });
+  return {
+    name: `${phase}-rerun-gate-closed`,
+    phase,
+    skipped: false,
+    exitCode: result.status,
+    signal: result.signal,
+    stdoutTail: outputTail(result.stdout),
+    stderrTail: outputTail(result.stderr),
+    stderrIncludesClosedGateReason:
+      result.stderr.includes("Native rerun gate is closed") &&
+      result.stderr.includes(`Native rerun gate reason: ${deviceReadinessSummary.rerunGate.reason}`),
+    stoppedBeforePhaseWork: blockedOutputNeedles.every((needle) => !result.stdout.includes(needle)),
+    acceptableNewSignalsPrinted:
+      deviceReadinessSummary.rerunGate.acceptableNewSignals.every((signal) =>
+        result.stderr.includes(`- ${signal}`),
+      ) && result.stderr.includes("Refresh command: npm run test:native-target-signal"),
+  };
+};
+const rerunGateExecutionBlockChecks = [
+  buildRerunGateClosedPhaseCheck("prepare", ["Preparing connected native target."]),
+  buildRerunGateClosedPhaseCheck("capture-preflight", [
+    "Native/manual capture command list",
+    "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1",
+  ]),
+  buildRerunGateClosedPhaseCheck("capture-interactive", [
+    "Native/manual capture command list",
+    "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1",
+  ]),
+  buildRerunGateClosedPhaseCheck("capture-continuous", [
+    "Native/manual capture command list",
+    "RUN_NATIVE_CAPTURE_COMMANDS=1 bash",
+  ]),
+];
+const rerunGateExecutionBlockCheck = {
+  ...rerunGateExecutionBlockChecks[0],
+  stoppedBeforePrepareMessage: rerunGateExecutionBlockChecks[0].stoppedBeforePhaseWork,
+};
+const capturePreflightRerunGateBlockCheck = {
+  ...rerunGateExecutionBlockChecks[1],
+  stoppedBeforeCaptureHelper: rerunGateExecutionBlockChecks[1].stoppedBeforePhaseWork,
+};
+for (const check of rerunGateExecutionBlockChecks) {
+  if (!deviceReadinessSummary.rerunGate.shouldRepeatBlockedNativeAttempts) {
+    assert.equal(
+      check.exitCode,
+      1,
+      `session script ${check.phase} execution must fail fast while native rerun gate is closed`,
+    );
+    assert.equal(
+      check.stderrIncludesClosedGateReason,
+      true,
+      `session script ${check.phase} execution must print the closed native rerun gate reason`,
+    );
+    assert.equal(
+      check.stoppedBeforePhaseWork,
+      true,
+      `session script ${check.phase} execution must stop before adb-backed phase work`,
+    );
+    assert.equal(
+      check.acceptableNewSignalsPrinted,
+      true,
+      `session script ${check.phase} execution must print acceptable native target signals when blocked`,
+    );
+  }
 }
 
 const unknownPhase = runSessionScript({ NATIVE_SESSION_PHASE: "unknown" });
@@ -2309,6 +2275,7 @@ let report = {
   },
   deviceReadinessSummary,
   rerunGateExecutionBlockCheck,
+  rerunGateExecutionBlockChecks,
   capturePreflightRerunGateBlockCheck,
   resultEntrySummary,
   resultEntryCompletionBoundary: resultEntryChecklistReport.completionBoundary,
