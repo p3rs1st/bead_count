@@ -2,7 +2,10 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { nativeManualResultEntryCompletionBoundary } from "./nativeManualCompletionBoundary";
+import {
+  nativeManualCandidateSkeletonCompletionBoundary,
+  nativeManualResultEntryCompletionBoundary,
+} from "./nativeManualCompletionBoundary";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type SourceSnapshot = {
@@ -1298,8 +1301,9 @@ let report = {
       candidateSkeleton.results.map((result) => [result.caseId, result.completionBlockersCoveredWhenPassed.length]),
     ),
     sha256: createHash("sha256").update(candidateSkeletonText).digest("hex"),
-    completionBoundary:
+    handoffInstruction:
       `This skeleton keeps every case pending with TODO placeholders. Initialize ${SUGGESTED_CANDIDATE_FILE} with ${CANDIDATE_INIT_COMMAND}, then complete that candidate with real native/manual evidence before readiness or apply can succeed.`,
+    completionBoundary: nativeManualCandidateSkeletonCompletionBoundary,
   },
   caseQueue,
   resultEntryCompletionBoundary: nativeManualResultEntryCompletionBoundary,
@@ -1344,10 +1348,40 @@ assert(
   "native/manual execution queue checklist must route result entry through the completed candidate and apply helper",
 );
 assert(
-  report.candidateSkeleton.completionBoundary.includes(CANDIDATE_INIT_COMMAND) &&
-    report.candidateSkeleton.completionBoundary.includes(SUGGESTED_CANDIDATE_FILE) &&
-    !report.candidateSkeleton.completionBoundary.includes("copied to the suggested candidate file"),
+  report.candidateSkeleton.handoffInstruction.includes(CANDIDATE_INIT_COMMAND) &&
+    report.candidateSkeleton.handoffInstruction.includes(SUGGESTED_CANDIDATE_FILE) &&
+    !report.candidateSkeleton.handoffInstruction.includes("copied to the suggested candidate file"),
   "native/manual execution queue report must route candidate skeleton handoff through candidate-init instead of manual copying",
+);
+assert.deepEqual(
+  report.candidateSkeleton.completionBoundary,
+  nativeManualCandidateSkeletonCompletionBoundary,
+  "native/manual execution queue candidate skeleton must expose a structured completion boundary",
+);
+assert.equal(
+  report.candidateSkeleton.completionBoundary.isCompletionEvidence,
+  false,
+  "native/manual execution queue candidate skeleton must not be completion evidence",
+);
+assert.equal(
+  report.candidateSkeleton.completionBoundary.candidateSkeletonOnly,
+  true,
+  "native/manual execution queue candidate skeleton must identify itself as skeleton-only",
+);
+assert.equal(
+  report.candidateSkeleton.completionBoundary.safeToApplyAsIs,
+  false,
+  "native/manual execution queue candidate skeleton must not be safe to apply as-is",
+);
+assert.equal(
+  report.candidateSkeleton.completionBoundary.requiresCandidateInitialization,
+  true,
+  "native/manual execution queue candidate skeleton must require candidate-init",
+);
+assert.equal(
+  report.candidateSkeleton.completionBoundary.requiresRealNativeManualEvidence,
+  true,
+  "native/manual execution queue candidate skeleton must require real native/manual evidence",
 );
 for (const signal of report.rerunGate.acceptableNewSignals) {
   assert(

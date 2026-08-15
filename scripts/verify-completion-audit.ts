@@ -685,6 +685,26 @@ type NativeManualResultCandidateBoundary = {
   blockedUntil: string;
 };
 
+type NativeManualCandidateSkeletonCompletionBoundary = {
+  isCompletionEvidence: boolean;
+  candidateSkeletonOnly: boolean;
+  pendingSkeletonOnly: boolean;
+  containsTodoPlaceholders: boolean;
+  connectsToDevice: boolean;
+  executesNativeManualCases: boolean;
+  collectsNativeEvidence: boolean;
+  createsCompletedCandidate: boolean;
+  appliesCompletedCandidate: boolean;
+  editsLiveManualResults: boolean;
+  safeToApplyAsIs: boolean;
+  requiresCandidateInitialization: boolean;
+  requiresRealNativeManualEvidence: boolean;
+  requiresReadinessAcceptedCandidate: boolean;
+  requiresAppliedLiveResults: boolean;
+  requiresZeroBlockerCompletionAudit: boolean;
+  blockedUntil: string;
+};
+
 const expectedUiInteractionProxyCompletionBoundary: UiInteractionProxyCompletionBoundary = {
   isCompletionEvidence: false,
   sourceOrSavedWebOnly: true,
@@ -823,6 +843,27 @@ const expectedNativeManualCleanStateBoundary: NativeManualResultCandidateBoundar
   requiresZeroBlockerCompletionAudit: true,
   blockedUntil:
     "A clean local native/manual state is only a guardrail; completion still requires real native/manual evidence, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit.",
+};
+
+const expectedNativeManualCandidateSkeletonCompletionBoundary: NativeManualCandidateSkeletonCompletionBoundary = {
+  isCompletionEvidence: false,
+  candidateSkeletonOnly: true,
+  pendingSkeletonOnly: true,
+  containsTodoPlaceholders: true,
+  connectsToDevice: false,
+  executesNativeManualCases: false,
+  collectsNativeEvidence: false,
+  createsCompletedCandidate: false,
+  appliesCompletedCandidate: false,
+  editsLiveManualResults: false,
+  safeToApplyAsIs: false,
+  requiresCandidateInitialization: true,
+  requiresRealNativeManualEvidence: true,
+  requiresReadinessAcceptedCandidate: true,
+  requiresAppliedLiveResults: true,
+  requiresZeroBlockerCompletionAudit: true,
+  blockedUntil:
+    "The suggested completed-candidate path is initialized through candidate-init, TODO placeholders are replaced with real native/manual evidence, candidate readiness passes, live results are applied, and completion audit has zero blockers.",
 };
 
 function assertUiInteractionProxyCompletionBoundary(reportName: string, boundary: UiInteractionProxyCompletionBoundary) {
@@ -7844,7 +7885,8 @@ const nativeManualExecutionQueueReport = JSON.parse(readText("docs/test-cases/na
     evidenceCounts: Record<string, number>;
     captureCommandCounts: Record<string, number>;
     sha256: string;
-    completionBoundary: string;
+    handoffInstruction: string;
+    completionBoundary: NativeManualCandidateSkeletonCompletionBoundary;
   };
   caseQueue: Array<{
     id: string;
@@ -16182,16 +16224,46 @@ assert.equal(
   "native manual execution queue candidate skeleton hash is stale",
 );
 assert(
-  nativeManualExecutionQueueReport.candidateSkeleton.completionBoundary.includes(
+  nativeManualExecutionQueueReport.candidateSkeleton.handoffInstruction.includes(
     "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
   ) &&
-    nativeManualExecutionQueueReport.candidateSkeleton.completionBoundary.includes(
+    nativeManualExecutionQueueReport.candidateSkeleton.handoffInstruction.includes(
       "docs/test-cases/manual-native-results.completed-candidate.json",
     ) &&
-    !nativeManualExecutionQueueReport.candidateSkeleton.completionBoundary.includes(
+    !nativeManualExecutionQueueReport.candidateSkeleton.handoffInstruction.includes(
       "copied to the suggested candidate file",
     ),
   "native manual execution queue candidate skeleton completion boundary must route through candidate-init instead of manual copying",
+);
+assert.deepEqual(
+  nativeManualExecutionQueueReport.candidateSkeleton.completionBoundary,
+  expectedNativeManualCandidateSkeletonCompletionBoundary,
+  "native manual execution queue candidate skeleton completion boundary must be structured",
+);
+assert.equal(
+  nativeManualExecutionQueueReport.candidateSkeleton.completionBoundary.isCompletionEvidence,
+  false,
+  "native manual execution queue candidate skeleton must not be completion evidence",
+);
+assert.equal(
+  nativeManualExecutionQueueReport.candidateSkeleton.completionBoundary.candidateSkeletonOnly,
+  true,
+  "native manual execution queue candidate skeleton must identify itself as skeleton-only",
+);
+assert.equal(
+  nativeManualExecutionQueueReport.candidateSkeleton.completionBoundary.safeToApplyAsIs,
+  false,
+  "native manual execution queue candidate skeleton must not be safe to apply as-is",
+);
+assert.equal(
+  nativeManualExecutionQueueReport.candidateSkeleton.completionBoundary.requiresCandidateInitialization,
+  true,
+  "native manual execution queue candidate skeleton must require candidate-init",
+);
+assert.equal(
+  nativeManualExecutionQueueReport.candidateSkeleton.completionBoundary.requiresRealNativeManualEvidence,
+  true,
+  "native manual execution queue candidate skeleton must require real native/manual evidence",
 );
 assert.equal(nativeManualCandidateSkeleton.schemaVersion, 1, "native manual candidate skeleton schema version mismatch");
 assert.equal(nativeManualCandidateSkeleton.summary.overallStatus, "pending", "native manual candidate skeleton summary must stay pending");

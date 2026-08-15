@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-15T08:29:10.440Z",
+  "generatedAt": "2026-08-15T09:49:54.071Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
-      "sha256": "dc5cba282fcd06c5c9026e3bb2c2a0cc5bb155106d8425efb90bdb1e2e270508"
+      "sha256": "6fdc52c4c96d2f678f242153a36f0ce57a752cea8eb8ceab7458021caceb757e"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
-      "sha256": "bcac233a2e2f99b09acca666f1700958e3683d6593cb7c27372d99dee11340de"
+      "sha256": "e9e1447c06fefd36455de08aa33bb1dc87ad00bd2b9d8540cc01c0a84f0f0f57"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -3933,7 +3933,26 @@
       "human-visual-review": 6
     },
     "sha256": "d9a7bd7dea73b53039ce4e5e6875679fa8a64486f3ae29871060aa7d77eefbb0",
-    "completionBoundary": "This skeleton keeps every case pending with TODO placeholders. Initialize docs/test-cases/manual-native-results.completed-candidate.json with MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init, then complete that candidate with real native/manual evidence before readiness or apply can succeed."
+    "handoffInstruction": "This skeleton keeps every case pending with TODO placeholders. Initialize docs/test-cases/manual-native-results.completed-candidate.json with MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init, then complete that candidate with real native/manual evidence before readiness or apply can succeed.",
+    "completionBoundary": {
+      "isCompletionEvidence": false,
+      "candidateSkeletonOnly": true,
+      "pendingSkeletonOnly": true,
+      "containsTodoPlaceholders": true,
+      "connectsToDevice": false,
+      "executesNativeManualCases": false,
+      "collectsNativeEvidence": false,
+      "createsCompletedCandidate": false,
+      "appliesCompletedCandidate": false,
+      "editsLiveManualResults": false,
+      "safeToApplyAsIs": false,
+      "requiresCandidateInitialization": true,
+      "requiresRealNativeManualEvidence": true,
+      "requiresReadinessAcceptedCandidate": true,
+      "requiresAppliedLiveResults": true,
+      "requiresZeroBlockerCompletionAudit": true,
+      "blockedUntil": "The suggested completed-candidate path is initialized through candidate-init, TODO placeholders are replaced with real native/manual evidence, candidate readiness passes, live results are applied, and completion audit has zero blockers."
+    }
   },
   "caseQueue": [
     {
