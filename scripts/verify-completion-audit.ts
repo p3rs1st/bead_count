@@ -33724,6 +33724,9 @@ const finalCompletionDecisionAudit = {
     diagnosticActionsCompletionEvidence: nativeManualTargetSignalIntakeAudit.currentDiagnosticActions.filter(
       (action) => action.completionEvidence,
     ).length,
+    waitHelperExecutableNow: closedNativeTargetGateBoundaryAudit.waitHelper.executableNow,
+    waitHelperCompletionEvidence: closedNativeTargetGateBoundaryAudit.waitHelper.completionEvidence,
+    waitHelperRequiresPostSignalRefresh: closedNativeTargetGateBoundaryAudit.waitHelper.requiresPostSignalRefresh,
     postSignalActionCount: afterTargetSignalActions.length,
     postSignalActionsExecutableNow: afterTargetSignalActions.filter((action) => action.executableNow).length,
     postSignalActionsBlockedNow: afterTargetSignalActions.filter((action) => !action.executableNow).length,
@@ -34329,6 +34332,21 @@ assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionsCompletionEvidence,
   0,
   "final completion decision audit must prove current diagnostic actions are not completion evidence",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.waitHelperExecutableNow,
+  closedNativeTargetGateBoundaryAudit.waitHelper.executableNow,
+  "final completion decision audit must inspect wait helper executability separately from the blocked current wait action",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.waitHelperCompletionEvidence,
+  false,
+  "final completion decision audit must prove the wait helper is not completion evidence",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.waitHelperRequiresPostSignalRefresh,
+  true,
+  "final completion decision audit must expose that wait helper success still requires post-signal refresh",
 );
 assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.postSignalActionCount,
@@ -35956,6 +35974,7 @@ const completionAuditMarkdown = [
   `  - Native target adb/kvm/accel/unblocker: ${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetOnlineAdbDeviceCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetDevKvmExists}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetHardwareAccelerationAvailable}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetLocalUnblockerAvailable}`,
   `  - Current wait/diagnostic/guarded-session executable now: ${finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionExecutableNow}/${finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionsAllowedNow}/${finalCompletionDecisionAudit.inspectedEvidence.guardedNativeSessionExecutableNow}`,
   `  - Diagnostic actions count/executable/completion-evidence: ${finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionCount}/${finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionsExecutableNow}/${finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionsCompletionEvidence}`,
+  `  - Wait helper executable/completion-evidence/requires-refresh: ${finalCompletionDecisionAudit.inspectedEvidence.waitHelperExecutableNow}/${finalCompletionDecisionAudit.inspectedEvidence.waitHelperCompletionEvidence}/${finalCompletionDecisionAudit.inspectedEvidence.waitHelperRequiresPostSignalRefresh}`,
   `  - Post-signal actions count/executable/blocked: ${finalCompletionDecisionAudit.inspectedEvidence.postSignalActionCount}/${finalCompletionDecisionAudit.inspectedEvidence.postSignalActionsExecutableNow}/${finalCompletionDecisionAudit.inspectedEvidence.postSignalActionsBlockedNow}`,
   `  - Verification commands after new signal: ${finalCompletionDecisionAudit.inspectedEvidence.verificationCommandsAfterNewSignalCount}`,
   `  - Native/manual clean state/candidate/live protected: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCleanStatePassed}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualDefaultCompletedCandidateExists}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualLiveResultsMatchesGitHead}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualLiveResultsProtectedUntilCandidateApply}`,
@@ -37051,6 +37070,9 @@ assert(
     ) &&
     completionAuditMarkdown.includes(
       `  - Diagnostic actions count/executable/completion-evidence: ${finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionCount}/${finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionsExecutableNow}/${finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionsCompletionEvidence}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Wait helper executable/completion-evidence/requires-refresh: ${finalCompletionDecisionAudit.inspectedEvidence.waitHelperExecutableNow}/${finalCompletionDecisionAudit.inspectedEvidence.waitHelperCompletionEvidence}/${finalCompletionDecisionAudit.inspectedEvidence.waitHelperRequiresPostSignalRefresh}`,
     ) &&
     completionAuditMarkdown.includes(
       `  - Post-signal actions count/executable/blocked: ${finalCompletionDecisionAudit.inspectedEvidence.postSignalActionCount}/${finalCompletionDecisionAudit.inspectedEvidence.postSignalActionsExecutableNow}/${finalCompletionDecisionAudit.inspectedEvidence.postSignalActionsBlockedNow}`,
