@@ -33700,7 +33700,9 @@ const finalCompletionDecisionAudit = {
     localRequiredArtifacts: localAuditRequiredArtifactCount,
     localMissingArtifacts: localAuditMissingArtifactCount,
     sourceSnapshotSets: sourceSnapshotAuditArrays.length,
+    sourceSnapshotCount: sourceSnapshotAuditArrays.reduce((total, item) => total + item.count, 0),
     sourceSnapshotMismatches: sourceSnapshotAuditMismatches.length,
+    completionClaimMismatches: nativeCompletionClaimMismatches.length,
     nativeManualRequiredCases: nativeManualExecutionQueueReport.plan.requiredCaseCount,
     nativeManualReadyCases: nativeManualNextActionReadinessAudit.readyCaseCount,
     nativeManualBlockedCases: nativeManualNextActionReadinessAudit.blockedCaseCount,
@@ -35776,7 +35778,8 @@ const completionAuditMarkdown = [
   "- Evidence inspected:",
   `  - Prompt items/deliverables: ${finalCompletionDecisionAudit.inspectedEvidence.promptItems}/${finalCompletionDecisionAudit.inspectedEvidence.deliverables}`,
   `  - Local audit steps/artifacts/missing: ${finalCompletionDecisionAudit.inspectedEvidence.localAuditSteps}/${finalCompletionDecisionAudit.inspectedEvidence.localRequiredArtifacts}/${finalCompletionDecisionAudit.inspectedEvidence.localMissingArtifacts}`,
-  `  - Source snapshot sets/mismatches: ${finalCompletionDecisionAudit.inspectedEvidence.sourceSnapshotSets}/${finalCompletionDecisionAudit.inspectedEvidence.sourceSnapshotMismatches}`,
+  `  - Source snapshot sets/snapshots/mismatches: ${finalCompletionDecisionAudit.inspectedEvidence.sourceSnapshotSets}/${finalCompletionDecisionAudit.inspectedEvidence.sourceSnapshotCount}/${finalCompletionDecisionAudit.inspectedEvidence.sourceSnapshotMismatches}`,
+  `  - Completion claim mismatches: ${finalCompletionDecisionAudit.inspectedEvidence.completionClaimMismatches}`,
   `  - Native/manual required/ready/blocked cases: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualRequiredCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualReadyCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualBlockedCases}`,
   `  - Closed-gate deferred/prohibited/signal/boundary counts: ${finalCompletionDecisionAudit.inspectedEvidence.deferredUntilTargetSignalCommands}/${finalCompletionDecisionAudit.inspectedEvidence.prohibitedPreSignalActions}/${finalCompletionDecisionAudit.inspectedEvidence.requiredSignalSources}/${finalCompletionDecisionAudit.inspectedEvidence.completionBoundaryRequirements}`,
   "- Proxy signals rejected as completion evidence:",
@@ -36824,6 +36827,12 @@ assert(
     ) &&
     completionAuditMarkdown.includes(
       `  - Local audit steps/artifacts/missing: ${finalCompletionDecisionAudit.inspectedEvidence.localAuditSteps}/${finalCompletionDecisionAudit.inspectedEvidence.localRequiredArtifacts}/${finalCompletionDecisionAudit.inspectedEvidence.localMissingArtifacts}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Source snapshot sets/snapshots/mismatches: ${finalCompletionDecisionAudit.inspectedEvidence.sourceSnapshotSets}/${finalCompletionDecisionAudit.inspectedEvidence.sourceSnapshotCount}/${finalCompletionDecisionAudit.inspectedEvidence.sourceSnapshotMismatches}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Completion claim mismatches: ${finalCompletionDecisionAudit.inspectedEvidence.completionClaimMismatches}`,
     ) &&
     completionAuditMarkdown.includes(
       `  - Native/manual required/ready/blocked cases: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualRequiredCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualReadyCases}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualBlockedCases}`,
