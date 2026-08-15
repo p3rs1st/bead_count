@@ -7429,6 +7429,7 @@ const nativeManualCaptureCommandsReport = JSON.parse(
     queueArtifactEvidenceCount: number;
   }>;
   resultEntryCompletionBoundary: CompletionBoundary;
+  completionBoundary: CompletionBoundary;
   filterExamples: Array<{ filter: string; expectedCommandCount: number }>;
   dryRunChecks: Array<{
     name: string;
@@ -15799,6 +15800,20 @@ assert.equal(
   nativeManualCaptureCommandsReport.resultEntryCompletionBoundary.isCompletionEvidence,
   false,
   "native manual capture command result-entry boundary must not claim completion evidence",
+);
+assert.deepEqual(
+  nativeManualCaptureCommandsReport.completionBoundary,
+  {
+    isCompletionEvidence: false,
+    resultEntryAidOnly: false,
+    connectsToDevice: false,
+    collectsNativeEvidence: false,
+    createsOrAppliesCompletedCandidate: false,
+    editsLiveManualResults: false,
+    requiresRealNativeManualEvidence: true,
+    blockedUntil: "native-target-signal",
+  },
+  "native manual capture commands report must expose a structured non-completion boundary",
 );
 assert.deepEqual(
   nativeManualCaptureCommandsReport.filterExamples,

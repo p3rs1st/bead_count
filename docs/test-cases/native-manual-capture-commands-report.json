@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-15T00:22:21.531Z",
+  "generatedAt": "2026-08-15T00:38:41.433Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-capture-commands.ts",
-      "sha256": "d907600047136eea2b8e87882e5e723815fb44d60950cb6aedd28c2e7dda9680"
+      "sha256": "bc05595a618e3e947b5f50086946b1d3a7f377f45cf549dab8f2099c36ddeda3"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -27,7 +27,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "87946a7853f853540a73481f3f482cac0b3f73ecb2bdf94e3981257c123c3ecd"
+      "sha256": "c083fe07b274ab9ef1d9cd680fa74419d2809109d556a70a5bd9fb568c15d436"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
@@ -286,6 +286,16 @@
     "editsLiveManualResults": false,
     "requiresRealNativeManualEvidence": true,
     "blockedUntil": "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
+  },
+  "completionBoundary": {
+    "isCompletionEvidence": false,
+    "resultEntryAidOnly": false,
+    "connectsToDevice": false,
+    "collectsNativeEvidence": false,
+    "createsOrAppliesCompletedCandidate": false,
+    "editsLiveManualResults": false,
+    "requiresRealNativeManualEvidence": true,
+    "blockedUntil": "native-target-signal"
   },
   "filterExamples": [
     {

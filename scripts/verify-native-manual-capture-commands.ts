@@ -1081,6 +1081,16 @@ let report = {
   caseCommandCounts,
   caseResultEntryGuidance,
   resultEntryCompletionBoundary: nativeManualResultEntryCompletionBoundary,
+  completionBoundary: {
+    isCompletionEvidence: false,
+    resultEntryAidOnly: false,
+    connectsToDevice: false,
+    collectsNativeEvidence: false,
+    createsOrAppliesCompletedCandidate: false,
+    editsLiveManualResults: false,
+    requiresRealNativeManualEvidence: true,
+    blockedUntil: "native-target-signal",
+  },
   filterExamples: [
     {
       filter: "CAPTURE_CASE_ID=native-backup-import",
