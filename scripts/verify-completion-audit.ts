@@ -33717,6 +33717,13 @@ const finalCompletionDecisionAudit = {
     nativeTargetBlockingSignals: currentNativeTargetSignalStatus.blockingSignals.length,
     currentWaitActionExecutableNow: currentWaitAction.executableNow,
     diagnosticActionsAllowedNow: closedNativeTargetGateBoundaryAudit.diagnosticActionsAllowedNow,
+    diagnosticActionCount: nativeManualTargetSignalIntakeAudit.currentDiagnosticActions.length,
+    diagnosticActionsExecutableNow: nativeManualTargetSignalIntakeAudit.currentDiagnosticActions.filter(
+      (action) => action.executableNow,
+    ).length,
+    diagnosticActionsCompletionEvidence: nativeManualTargetSignalIntakeAudit.currentDiagnosticActions.filter(
+      (action) => action.completionEvidence,
+    ).length,
     postSignalActionCount: afterTargetSignalActions.length,
     postSignalActionsExecutableNow: afterTargetSignalActions.filter((action) => action.executableNow).length,
     postSignalActionsBlockedNow: afterTargetSignalActions.filter((action) => !action.executableNow).length,
@@ -34307,6 +34314,21 @@ assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionsAllowedNow,
   closedNativeTargetGateBoundaryAudit.diagnosticActionsAllowedNow,
   "final completion decision audit must inspect current diagnostic action availability",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionCount,
+  nativeManualTargetSignalIntakeAudit.currentDiagnosticActions.length,
+  "final completion decision audit must inspect current diagnostic action count",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionsExecutableNow,
+  nativeManualTargetSignalIntakeAudit.currentDiagnosticActions.filter((action) => action.executableNow).length,
+  "final completion decision audit must inspect executable diagnostic action count",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionsCompletionEvidence,
+  0,
+  "final completion decision audit must prove current diagnostic actions are not completion evidence",
 );
 assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.postSignalActionCount,
@@ -35933,6 +35955,7 @@ const completionAuditMarkdown = [
   `  - Native target signal/repeat/wait attempts/blocking signals: ${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetSignalAvailable}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetRerunGateRepeatAllowed}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetWaitAttemptCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetBlockingSignals}`,
   `  - Native target adb/kvm/accel/unblocker: ${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetOnlineAdbDeviceCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetDevKvmExists}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetHardwareAccelerationAvailable}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetLocalUnblockerAvailable}`,
   `  - Current wait/diagnostic/guarded-session executable now: ${finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionExecutableNow}/${finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionsAllowedNow}/${finalCompletionDecisionAudit.inspectedEvidence.guardedNativeSessionExecutableNow}`,
+  `  - Diagnostic actions count/executable/completion-evidence: ${finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionCount}/${finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionsExecutableNow}/${finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionsCompletionEvidence}`,
   `  - Post-signal actions count/executable/blocked: ${finalCompletionDecisionAudit.inspectedEvidence.postSignalActionCount}/${finalCompletionDecisionAudit.inspectedEvidence.postSignalActionsExecutableNow}/${finalCompletionDecisionAudit.inspectedEvidence.postSignalActionsBlockedNow}`,
   `  - Verification commands after new signal: ${finalCompletionDecisionAudit.inspectedEvidence.verificationCommandsAfterNewSignalCount}`,
   `  - Native/manual clean state/candidate/live protected: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualCleanStatePassed}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualDefaultCompletedCandidateExists}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualLiveResultsMatchesGitHead}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualLiveResultsProtectedUntilCandidateApply}`,
@@ -37025,6 +37048,9 @@ assert(
     ) &&
     completionAuditMarkdown.includes(
       `  - Current wait/diagnostic/guarded-session executable now: ${finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionExecutableNow}/${finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionsAllowedNow}/${finalCompletionDecisionAudit.inspectedEvidence.guardedNativeSessionExecutableNow}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Diagnostic actions count/executable/completion-evidence: ${finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionCount}/${finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionsExecutableNow}/${finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionsCompletionEvidence}`,
     ) &&
     completionAuditMarkdown.includes(
       `  - Post-signal actions count/executable/blocked: ${finalCompletionDecisionAudit.inspectedEvidence.postSignalActionCount}/${finalCompletionDecisionAudit.inspectedEvidence.postSignalActionsExecutableNow}/${finalCompletionDecisionAudit.inspectedEvidence.postSignalActionsBlockedNow}`,
