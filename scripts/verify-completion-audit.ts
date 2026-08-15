@@ -506,6 +506,39 @@ type CompletionBoundary = {
   blockedUntil: string;
 };
 
+type ManualPlanCompletionBoundary = {
+  isCompletionEvidence: boolean;
+  planResultVerifierOnly: boolean;
+  executesNativeManualCases: boolean;
+  executesPickerWorkflow: boolean;
+  executesShareSheetWorkflow: boolean;
+  executesGestureWorkflow: boolean;
+  executesResponsivenessWorkflow: boolean;
+  executesHumanVisualReview: boolean;
+  collectsNativeEvidence: boolean;
+  createsOrAppliesCompletedCandidate: boolean;
+  editsLiveManualResults: boolean;
+  clearsCompletionAuditBlockers: boolean;
+  supportsCompletionOnlyWhenManualCompletionAchieved: boolean;
+  requiresRealNativeManualEvidence: boolean;
+  requiresZeroBlockerCompletionAudit: boolean;
+  blockedUntil: string;
+};
+
+type ManualPlanNegativeCompletionBoundary = {
+  isCompletionEvidence: boolean;
+  negativeVerifierOnly: boolean;
+  mutatesTemporaryCopiesOnly: boolean;
+  executesNativeManualCases: boolean;
+  collectsNativeEvidence: boolean;
+  editsLiveManualResults: boolean;
+  createsOrAppliesCompletedCandidate: boolean;
+  provesCompletion: boolean;
+  requiresRealNativeManualEvidence: boolean;
+  requiresZeroBlockerCompletionAudit: boolean;
+  blockedUntil: string;
+};
+
 type NativeAppLaunchPrepCompletionBoundary = {
   isCompletionEvidence: boolean;
   launchPrepOnly: boolean;
@@ -9209,6 +9242,7 @@ const manualPlanReport = JSON.parse(readText("docs/test-cases/manual-native-plan
     requiredOutcomeNoteIds: Record<string, string[]>;
   };
   blockers: Array<{ caseId: string; status: string; evidenceCount: number; evidence: string[]; observations: string }>;
+  completionBoundary: ManualPlanCompletionBoundary;
   limitation: string;
 };
 const manualPlanNegativeReport = JSON.parse(readText("docs/test-cases/manual-native-plan-negative-report.json")) as {
@@ -9227,6 +9261,7 @@ const manualPlanNegativeReport = JSON.parse(readText("docs/test-cases/manual-nat
     stderrTail: string[];
     passed: boolean;
   }>;
+  completionBoundary: ManualPlanNegativeCompletionBoundary;
   limitation: string;
 };
 const pixelbeadsPatternMetadata = JSON.parse(
@@ -23317,6 +23352,86 @@ assertSourceSnapshotsCurrent(
   "manual native negative report",
   manualPlanNegativeReport.sourceSnapshots,
   expectedManualPlanNegativeSourceSnapshotFiles,
+);
+assert.deepEqual(
+  manualPlanReport.completionBoundary,
+  {
+    isCompletionEvidence: false,
+    planResultVerifierOnly: true,
+    executesNativeManualCases: false,
+    executesPickerWorkflow: false,
+    executesShareSheetWorkflow: false,
+    executesGestureWorkflow: false,
+    executesResponsivenessWorkflow: false,
+    executesHumanVisualReview: false,
+    collectsNativeEvidence: false,
+    createsOrAppliesCompletedCandidate: false,
+    editsLiveManualResults: false,
+    clearsCompletionAuditBlockers: false,
+    supportsCompletionOnlyWhenManualCompletionAchieved: manualPlanReport.manualCompletionAchieved,
+    requiresRealNativeManualEvidence: true,
+    requiresZeroBlockerCompletionAudit: true,
+    blockedUntil: manualPlanReport.manualCompletionAchieved
+      ? "zero-blocker completion audit after real native/manual evidence and completed candidate apply"
+      : "real native/manual case execution, completed result candidate apply, and zero-blocker completion audit",
+  },
+  "manual/native plan report completion boundary must keep plan/result verification separate from final completion evidence",
+);
+assert.equal(
+  manualPlanReport.completionBoundary.isCompletionEvidence,
+  false,
+  "manual/native plan report must not be treated as final completion evidence",
+);
+assert.equal(
+  manualPlanReport.completionBoundary.collectsNativeEvidence,
+  false,
+  "manual/native plan report must not claim native evidence collection",
+);
+assert.equal(
+  manualPlanReport.completionBoundary.createsOrAppliesCompletedCandidate,
+  false,
+  "manual/native plan report must not create or apply completed result candidates",
+);
+assert(
+  manualPlanReport.completionBoundary.blockedUntil.includes("zero-blocker completion audit"),
+  "manual/native plan report boundary must name the final zero-blocker audit gate",
+);
+assert.deepEqual(
+  manualPlanNegativeReport.completionBoundary,
+  {
+    isCompletionEvidence: false,
+    negativeVerifierOnly: true,
+    mutatesTemporaryCopiesOnly: true,
+    executesNativeManualCases: false,
+    collectsNativeEvidence: false,
+    editsLiveManualResults: false,
+    createsOrAppliesCompletedCandidate: false,
+    provesCompletion: false,
+    requiresRealNativeManualEvidence: true,
+    requiresZeroBlockerCompletionAudit: true,
+    blockedUntil: "real native/manual case execution, completed result candidate apply, and zero-blocker completion audit",
+  },
+  "manual/native negative report completion boundary must keep rejection guardrails separate from completion evidence",
+);
+assert.equal(
+  manualPlanNegativeReport.completionBoundary.isCompletionEvidence,
+  false,
+  "manual/native negative report must not be treated as final completion evidence",
+);
+assert.equal(
+  manualPlanNegativeReport.completionBoundary.editsLiveManualResults,
+  false,
+  "manual/native negative report must not edit live manual results",
+);
+assert.equal(
+  manualPlanNegativeReport.completionBoundary.provesCompletion,
+  false,
+  "manual/native negative report must not prove completion",
+);
+assert(
+  manualPlanNegativeReport.completionBoundary.blockedUntil.includes("real native/manual case execution") &&
+    manualPlanNegativeReport.completionBoundary.blockedUntil.includes("zero-blocker completion audit"),
+  "manual/native negative report boundary must name real execution and final audit gates",
 );
 assert.equal(manualPlanReport.appSourceFingerprint.algorithm, "sha256", "manual/native plan report must use sha256 app source fingerprint");
 assert.equal(

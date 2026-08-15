@@ -60,6 +60,25 @@ type EnvironmentContext = {
   environment: string;
 };
 
+type ManualPlanCompletionBoundary = {
+  isCompletionEvidence: boolean;
+  planResultVerifierOnly: boolean;
+  executesNativeManualCases: boolean;
+  executesPickerWorkflow: boolean;
+  executesShareSheetWorkflow: boolean;
+  executesGestureWorkflow: boolean;
+  executesResponsivenessWorkflow: boolean;
+  executesHumanVisualReview: boolean;
+  collectsNativeEvidence: boolean;
+  createsOrAppliesCompletedCandidate: boolean;
+  editsLiveManualResults: boolean;
+  clearsCompletionAuditBlockers: boolean;
+  supportsCompletionOnlyWhenManualCompletionAchieved: boolean;
+  requiresRealNativeManualEvidence: boolean;
+  requiresZeroBlockerCompletionAudit: boolean;
+  blockedUntil: string;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const PLAN_PATH = path.join(ARTIFACT_DIR, "manual-native-plan.json");
 const RESULTS_PATH = path.join(ARTIFACT_DIR, "manual-native-results.json");
@@ -1824,6 +1843,73 @@ if (manualCompletionAchieved) {
   );
 }
 
+const completionBoundary: ManualPlanCompletionBoundary = {
+  isCompletionEvidence: false,
+  planResultVerifierOnly: true,
+  executesNativeManualCases: false,
+  executesPickerWorkflow: false,
+  executesShareSheetWorkflow: false,
+  executesGestureWorkflow: false,
+  executesResponsivenessWorkflow: false,
+  executesHumanVisualReview: false,
+  collectsNativeEvidence: false,
+  createsOrAppliesCompletedCandidate: false,
+  editsLiveManualResults: false,
+  clearsCompletionAuditBlockers: false,
+  supportsCompletionOnlyWhenManualCompletionAchieved: manualCompletionAchieved,
+  requiresRealNativeManualEvidence: true,
+  requiresZeroBlockerCompletionAudit: true,
+  blockedUntil: manualCompletionAchieved
+    ? "zero-blocker completion audit after real native/manual evidence and completed candidate apply"
+    : "real native/manual case execution, completed result candidate apply, and zero-blocker completion audit",
+};
+
+assert.equal(completionBoundary.isCompletionEvidence, false, "manual plan report must not be final completion evidence");
+assert.equal(completionBoundary.planResultVerifierOnly, true, "manual plan report must identify itself as a verifier only");
+assert.equal(completionBoundary.executesNativeManualCases, false, "manual plan report must not execute native/manual cases");
+assert.equal(completionBoundary.executesPickerWorkflow, false, "manual plan report must not execute picker workflows");
+assert.equal(completionBoundary.executesShareSheetWorkflow, false, "manual plan report must not execute share-sheet workflows");
+assert.equal(completionBoundary.executesGestureWorkflow, false, "manual plan report must not execute gesture workflows");
+assert.equal(completionBoundary.executesResponsivenessWorkflow, false, "manual plan report must not execute responsiveness workflows");
+assert.equal(completionBoundary.executesHumanVisualReview, false, "manual plan report must not execute human visual review");
+assert.equal(completionBoundary.collectsNativeEvidence, false, "manual plan report must not collect native evidence");
+assert.equal(
+  completionBoundary.createsOrAppliesCompletedCandidate,
+  false,
+  "manual plan report must not create or apply completed candidates",
+);
+assert.equal(completionBoundary.editsLiveManualResults, false, "manual plan report must not edit live manual results");
+assert.equal(
+  completionBoundary.clearsCompletionAuditBlockers,
+  false,
+  "manual plan report must not clear completion audit blockers by itself",
+);
+assert.equal(
+  completionBoundary.supportsCompletionOnlyWhenManualCompletionAchieved,
+  manualCompletionAchieved,
+  "manual plan report support boundary must mirror manual completion status",
+);
+assert.equal(
+  completionBoundary.requiresRealNativeManualEvidence,
+  true,
+  "manual plan report must require real native/manual evidence",
+);
+assert.equal(
+  completionBoundary.requiresZeroBlockerCompletionAudit,
+  true,
+  "manual plan report must require a zero-blocker completion audit",
+);
+assert(
+  /zero-blocker completion audit/.test(completionBoundary.blockedUntil),
+  "manual plan completion boundary must name the final audit gate",
+);
+if (!manualCompletionAchieved) {
+  assert(
+    /real native\/manual case execution/.test(completionBoundary.blockedUntil),
+    "unfinished manual plan completion boundary must name real native/manual execution",
+  );
+}
+
 let report = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(resultSource),
@@ -1885,6 +1971,7 @@ let report = {
     expectedCompletionBlockersCoveredWhenPassed: expectedCompletionBlockersCoveredWhenPassedByCase,
   },
   blockers,
+  completionBoundary,
   limitation: manualCompletionAchieved
     ? "This verifier validates that every required manual/native case has passed with result evidence."
     : "This verifier validates that the manual/native plan and result evidence are complete enough to trust. Pending or blocked results intentionally keep final completion blocked.",

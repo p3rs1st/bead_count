@@ -47,6 +47,20 @@ type NegativeCase = {
   mutate: (results: ManualResults) => void;
 };
 
+type ManualPlanNegativeCompletionBoundary = {
+  isCompletionEvidence: boolean;
+  negativeVerifierOnly: boolean;
+  mutatesTemporaryCopiesOnly: boolean;
+  executesNativeManualCases: boolean;
+  collectsNativeEvidence: boolean;
+  editsLiveManualResults: boolean;
+  createsOrAppliesCompletedCandidate: boolean;
+  provesCompletion: boolean;
+  requiresRealNativeManualEvidence: boolean;
+  requiresZeroBlockerCompletionAudit: boolean;
+  blockedUntil: string;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const PLAN_PATH = path.join(ARTIFACT_DIR, "manual-native-plan.json");
 const LIVE_RESULTS_PATH = path.join(ARTIFACT_DIR, "manual-native-results.json");
@@ -3011,6 +3025,56 @@ try {
   }
 }
 
+const completionBoundary: ManualPlanNegativeCompletionBoundary = {
+  isCompletionEvidence: false,
+  negativeVerifierOnly: true,
+  mutatesTemporaryCopiesOnly: true,
+  executesNativeManualCases: false,
+  collectsNativeEvidence: false,
+  editsLiveManualResults: false,
+  createsOrAppliesCompletedCandidate: false,
+  provesCompletion: false,
+  requiresRealNativeManualEvidence: true,
+  requiresZeroBlockerCompletionAudit: true,
+  blockedUntil: "real native/manual case execution, completed result candidate apply, and zero-blocker completion audit",
+};
+
+assert.equal(completionBoundary.isCompletionEvidence, false, "manual negative report must not be completion evidence");
+assert.equal(completionBoundary.negativeVerifierOnly, true, "manual negative report must identify itself as a negative verifier");
+assert.equal(
+  completionBoundary.mutatesTemporaryCopiesOnly,
+  true,
+  "manual negative report must only mutate temporary result copies",
+);
+assert.equal(
+  completionBoundary.executesNativeManualCases,
+  false,
+  "manual negative report must not execute native/manual cases",
+);
+assert.equal(completionBoundary.collectsNativeEvidence, false, "manual negative report must not collect native evidence");
+assert.equal(completionBoundary.editsLiveManualResults, false, "manual negative report must not edit live manual results");
+assert.equal(
+  completionBoundary.createsOrAppliesCompletedCandidate,
+  false,
+  "manual negative report must not create or apply completed candidates",
+);
+assert.equal(completionBoundary.provesCompletion, false, "manual negative report must not prove completion");
+assert.equal(
+  completionBoundary.requiresRealNativeManualEvidence,
+  true,
+  "manual negative report must require real native/manual evidence",
+);
+assert.equal(
+  completionBoundary.requiresZeroBlockerCompletionAudit,
+  true,
+  "manual negative report must require a zero-blocker completion audit",
+);
+assert(
+  /real native\/manual case execution/.test(completionBoundary.blockedUntil) &&
+    /zero-blocker completion audit/.test(completionBoundary.blockedUntil),
+  "manual negative completion boundary must name real execution and final audit gates",
+);
+
 const report = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(),
@@ -3021,6 +3085,7 @@ const report = {
     ...caseResult,
     fixture: "removed after verifier rejection",
   })),
+  completionBoundary,
   limitation:
     "This negative verifier mutates temporary copies of manual-native-results.json and confirms the manual plan verifier rejects inconsistent, placeholder, or semantically incomplete native/manual results.",
 };

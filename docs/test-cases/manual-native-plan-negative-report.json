@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-14T17:39:27.801Z",
+  "generatedAt": "2026-08-15T04:35:00.096Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-manual-plan-negative.ts",
-      "sha256": "8f63e74de03e54be59298275c163873640ec21fc6f9148e318e1a158d2771951"
+      "sha256": "4d4e801e64ce37a936ef223a2824f9c42da69d9315f42a2c497d87c2b0c484e3"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "9d7908ffdce57dbf23eb330235486c7e2b543266ffdeb27497e4fb2863e230ab"
+      "sha256": "1efa588c2b8125aca276836d67521a9ac23d2a7ddcf168f71a4dc14dbd677e3c"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -249,7 +249,7 @@
         "> tsx scripts/verify-manual-plan.ts"
       ],
       "stderrTail": [
-        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:1898:1)",
+        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:1985:1)",
         "      at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "      at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "      at Module.load (node:internal/modules/cjs/loader:1465:32),",
@@ -2078,5 +2078,18 @@
       "passed": true
     }
   ],
+  "completionBoundary": {
+    "isCompletionEvidence": false,
+    "negativeVerifierOnly": true,
+    "mutatesTemporaryCopiesOnly": true,
+    "executesNativeManualCases": false,
+    "collectsNativeEvidence": false,
+    "editsLiveManualResults": false,
+    "createsOrAppliesCompletedCandidate": false,
+    "provesCompletion": false,
+    "requiresRealNativeManualEvidence": true,
+    "requiresZeroBlockerCompletionAudit": true,
+    "blockedUntil": "real native/manual case execution, completed result candidate apply, and zero-blocker completion audit"
+  },
   "limitation": "This negative verifier mutates temporary copies of manual-native-results.json and confirms the manual plan verifier rejects inconsistent, placeholder, or semantically incomplete native/manual results."
 }

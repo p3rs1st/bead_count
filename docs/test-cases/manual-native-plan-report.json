@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-15T04:27:27.286Z",
+  "generatedAt": "2026-08-15T04:48:41.124Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "9d7908ffdce57dbf23eb330235486c7e2b543266ffdeb27497e4fb2863e230ab"
+      "sha256": "1efa588c2b8125aca276836d67521a9ac23d2a7ddcf168f71a4dc14dbd677e3c"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -896,5 +896,23 @@
       "observations": "Automated screenshot-substance and layout audits exist for Web. API 35 debug, release, x86_64-only release, and direct-start native launch screenshots were captured, but ANR dialogs and runtime-service timeouts blocked usable native interaction. The optimized current-source x86_64 retry later installed and foregrounded MainActivity headlessly, but 100% janky frames and the follow-up adb-shell UI smoke hang plus persisted-package FallbackHome screenshot still blocked usable native screens, so final human visual review cannot be completed until stable native execution is available. A recommended-port headless probe on emulator-5582 removed the outside-range port variable, but sys.boot_completed stayed empty and the run stopped before install, activity start, UIAutomator, screenshot, tap-flow, picker, share-sheet, gesture, responsiveness, or native visual review. A quick UI capture probe later reached boot completion, pushed the optimized APK before install timeout, returned Status: ok from direct am start, and captured a valid 720x1280 PNG, but pixel inspection showed a mostly dark transition/system screen rather than usable bead_count inventory UI; UIAutomator XML, tap-flow, picker, share-sheet, gesture, responsiveness, and native visual validation remain blocked."
     }
   ],
+  "completionBoundary": {
+    "isCompletionEvidence": false,
+    "planResultVerifierOnly": true,
+    "executesNativeManualCases": false,
+    "executesPickerWorkflow": false,
+    "executesShareSheetWorkflow": false,
+    "executesGestureWorkflow": false,
+    "executesResponsivenessWorkflow": false,
+    "executesHumanVisualReview": false,
+    "collectsNativeEvidence": false,
+    "createsOrAppliesCompletedCandidate": false,
+    "editsLiveManualResults": false,
+    "clearsCompletionAuditBlockers": false,
+    "supportsCompletionOnlyWhenManualCompletionAchieved": false,
+    "requiresRealNativeManualEvidence": true,
+    "requiresZeroBlockerCompletionAudit": true,
+    "blockedUntil": "real native/manual case execution, completed result candidate apply, and zero-blocker completion audit"
+  },
   "limitation": "This verifier validates that the manual/native plan and result evidence are complete enough to trust. Pending or blocked results intentionally keep final completion blocked."
 }
