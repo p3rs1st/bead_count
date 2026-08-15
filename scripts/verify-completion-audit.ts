@@ -34953,6 +34953,121 @@ for (const command of currentActionBoundarySummary.allowedNowCommands) {
 for (const command of currentActionBoundarySummary.deferredCommands) {
   assertKnownUnblockCommand(command, "current action boundary deferred command");
 }
+const classifyPreSignalDeferredCommand = (command: string) => {
+  if (command === guardedNativeSessionCommand.command) {
+    return "guarded-native-session";
+  }
+  if (command.includes("manual-native-results.completed-candidate") || command.includes("native-result-")) {
+    return "candidate-finalization";
+  }
+  if (command.includes("NATIVE_SESSION_PHASE=")) {
+    return "native-manual-session-phase";
+  }
+  if (afterTargetSignalActions.some((action) => action.command === command)) {
+    return "post-signal-refresh";
+  }
+  return "post-signal-verification";
+};
+const preSignalExecutableCommandAudit = {
+  status: "passed",
+  gateClosed: closedNativeTargetGateBoundaryAudit.gateClosed,
+  allowedScope: "bounded_wait_probe_and_diagnostics_only",
+  allowedCommandRows: currentActionBoundarySummary.allowedNowActionEvidence.map((action) => ({
+    id: action.id,
+    category: action.id === "wait-for-native-target" ? "bounded-wait-helper" : "diagnostic",
+    command: action.command,
+    evidence: action.evidence,
+    executableNow: action.executableNow,
+    requiresPostSignalRefresh: action.requiresPostSignalRefresh,
+    completionEvidence: action.completionEvidence,
+  })),
+  deferredCommandRows: uniqueStrings([
+    ...currentActionBoundarySummary.deferredCommands,
+    ...verificationCommandsAfterNewSignal,
+  ]).map((command) => ({
+    category: classifyPreSignalDeferredCommand(command),
+    command,
+    executableNow: false,
+    blockedUntil: "new_native_target_signal",
+    requiresTargetSignal: true,
+    completionEvidence: false,
+  })),
+  unexpectedExecutableDeferredCommands: [
+    ...afterTargetSignalActions.filter((action) => action.executableNow).map((action) => action.command),
+    ...(guardedNativeSessionCommand.executableNow ? [guardedNativeSessionCommand.command] : []),
+  ],
+  commandOverlap: currentActionBoundarySummary.allowedNowCommands.filter((command) =>
+    currentActionBoundarySummary.deferredCommands.includes(command),
+  ),
+  candidateOrApplyCommandRows: verificationCommandsAfterNewSignal
+    .filter((command) => command.includes("manual-native-results.completed-candidate") || command.includes("native-result-"))
+    .map((command) => ({
+      command,
+      executableNow: false,
+      blockedUntil: "real_native_manual_evidence_and_new_native_target_signal",
+      completionEvidence: false,
+    })),
+  completionEvidence: false,
+};
+assert.equal(
+  preSignalExecutableCommandAudit.gateClosed,
+  true,
+  "pre-signal executable command audit must run with the native target gate closed",
+);
+assert.deepEqual(
+  preSignalExecutableCommandAudit.allowedCommandRows.map((row) => row.command),
+  currentActionBoundarySummary.allowedNowCommands,
+  "pre-signal executable command audit must expose exactly the allowed-now wait and diagnostic commands",
+);
+assert(
+  preSignalExecutableCommandAudit.allowedCommandRows.every(
+    (row) =>
+      row.executableNow === true &&
+      row.requiresPostSignalRefresh === true &&
+      row.completionEvidence === false &&
+      ["bounded-wait-helper", "diagnostic"].includes(row.category),
+  ),
+  "pre-signal executable command audit must keep allowed commands limited to wait or diagnostics and out of completion evidence",
+);
+assert.deepEqual(
+  preSignalExecutableCommandAudit.commandOverlap,
+  [],
+  "pre-signal executable command audit must not overlap allowed-now commands with deferred commands",
+);
+assert.deepEqual(
+  preSignalExecutableCommandAudit.unexpectedExecutableDeferredCommands,
+  [],
+  "pre-signal executable command audit must not allow deferred post-signal or guarded-session commands before a target signal",
+);
+assert(
+  preSignalExecutableCommandAudit.deferredCommandRows.every(
+    (row) =>
+      row.executableNow === false &&
+      row.requiresTargetSignal === true &&
+      row.blockedUntil === "new_native_target_signal" &&
+      row.completionEvidence === false,
+  ),
+  "pre-signal executable command audit must keep every deferred command target-signal-blocked and non-completion",
+);
+assert(
+  preSignalExecutableCommandAudit.deferredCommandRows.some((row) => row.category === "post-signal-refresh") &&
+    preSignalExecutableCommandAudit.deferredCommandRows.some((row) => row.category === "native-manual-session-phase") &&
+    preSignalExecutableCommandAudit.deferredCommandRows.some((row) => row.category === "candidate-finalization") &&
+    preSignalExecutableCommandAudit.deferredCommandRows.some((row) => row.category === "guarded-native-session"),
+  "pre-signal executable command audit must classify post-signal, native session, candidate, and guarded-session commands",
+);
+assert(
+  preSignalExecutableCommandAudit.candidateOrApplyCommandRows.length >= 3 &&
+    preSignalExecutableCommandAudit.candidateOrApplyCommandRows.every(
+      (row) => row.executableNow === false && row.completionEvidence === false,
+    ),
+  "pre-signal executable command audit must keep candidate init/readiness/apply commands deferred and non-completion",
+);
+assert.equal(
+  preSignalExecutableCommandAudit.completionEvidence,
+  false,
+  "pre-signal executable command audit must not claim completion evidence",
+);
 const protectedNativeManualArtifactSummary = {
   defaultCompletedCandidate: {
     path: nativeManualCleanStateReport.defaultCandidate.path,
@@ -35126,6 +35241,12 @@ const finalCompletionDecisionAudit = {
     nativeTargetSignalSourceSummaryCount: nativeTargetSignalSourceSummary.length,
     currentActionBoundarySummary,
     currentActionBoundarySummaryCount: currentActionBoundarySummary.allowedNowActionCount,
+    preSignalExecutableCommandAudit,
+    preSignalAllowedCommandCount: preSignalExecutableCommandAudit.allowedCommandRows.length,
+    preSignalDeferredCommandCount: preSignalExecutableCommandAudit.deferredCommandRows.length,
+    preSignalUnexpectedExecutableDeferredCommands:
+      preSignalExecutableCommandAudit.unexpectedExecutableDeferredCommands.length,
+    preSignalCandidateOrApplyCommandCount: preSignalExecutableCommandAudit.candidateOrApplyCommandRows.length,
     currentWaitActionExecutableNow: currentWaitAction.executableNow,
     currentWaitActionDetail: currentWaitAction,
     currentWaitHelperActionExecutableNow: currentWaitHelperAction.executableNow,
@@ -36290,6 +36411,40 @@ assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.currentActionBoundarySummary.completionEvidence,
   false,
   "final completion decision audit current action boundary must not claim completion evidence",
+);
+assert.deepEqual(
+  finalCompletionDecisionAudit.inspectedEvidence.preSignalExecutableCommandAudit,
+  preSignalExecutableCommandAudit,
+  "final completion decision audit must expose the pre-signal executable command audit",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.preSignalAllowedCommandCount,
+  preSignalExecutableCommandAudit.allowedCommandRows.length,
+  "final completion decision audit pre-signal allowed command count must align with audit rows",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.preSignalDeferredCommandCount,
+  preSignalExecutableCommandAudit.deferredCommandRows.length,
+  "final completion decision audit pre-signal deferred command count must align with audit rows",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.preSignalUnexpectedExecutableDeferredCommands,
+  0,
+  "final completion decision audit must keep deferred pre-signal commands non-executable",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.preSignalCandidateOrApplyCommandCount,
+  preSignalExecutableCommandAudit.candidateOrApplyCommandRows.length,
+  "final completion decision audit pre-signal candidate/apply count must align with audit rows",
+);
+assert(
+  finalCompletionDecisionAudit.inspectedEvidence.preSignalExecutableCommandAudit.allowedCommandRows.every(
+    (row: { category: string; executableNow: boolean; completionEvidence: boolean }) =>
+      ["bounded-wait-helper", "diagnostic"].includes(row.category) &&
+      row.executableNow === true &&
+      row.completionEvidence === false,
+  ),
+  "final completion decision audit must keep pre-signal allowed commands limited to wait or diagnostics",
 );
 assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.nativeTargetRequiredSignalSourceCount,
@@ -38007,6 +38162,7 @@ let report = {
   localEvidenceCoverageAudit,
   localActionableGapSummary,
   finalCompletionDecisionAudit,
+  preSignalExecutableCommandAudit,
   proxySignalCoverageAudit,
   localAuditPassed: localAuditReport.passed,
   localAuditSteps: localAuditReport.steps.length,
@@ -38667,6 +38823,21 @@ assert.deepEqual(
   guardedNativeSessionCommand,
   "completion audit report top-level guarded native session command must mirror the audited command",
 );
+assert.deepEqual(
+  report.preSignalExecutableCommandAudit,
+  preSignalExecutableCommandAudit,
+  "completion audit report top-level pre-signal executable command audit must mirror the audited command boundary",
+);
+assert.equal(
+  report.preSignalExecutableCommandAudit.unexpectedExecutableDeferredCommands.length,
+  0,
+  "completion audit report pre-signal executable command audit must keep deferred commands non-executable",
+);
+assert.equal(
+  report.preSignalExecutableCommandAudit.completionEvidence,
+  false,
+  "completion audit report pre-signal executable command audit must not claim completion evidence",
+);
 assert.equal(
   report.guardedNativeSessionCommand.completionEvidence,
   false,
@@ -39069,6 +39240,33 @@ const completionAuditMarkdown = [
   ...finalCompletionDecisionAudit.inspectedEvidence.protectedNativeManualArtifactSummary.forbiddenEvidenceEntries.map(
     (entry: { path: string; exists: boolean; protectedUntil: string }) =>
       `    - forbidden \`${entry.path}\`; exists=${entry.exists}; until=${entry.protectedUntil}`,
+  ),
+  "  - Pre-signal executable command audit:",
+  `    - status=${finalCompletionDecisionAudit.inspectedEvidence.preSignalExecutableCommandAudit.status}; gateClosed=${finalCompletionDecisionAudit.inspectedEvidence.preSignalExecutableCommandAudit.gateClosed}; allowed=${finalCompletionDecisionAudit.inspectedEvidence.preSignalAllowedCommandCount}; deferred=${finalCompletionDecisionAudit.inspectedEvidence.preSignalDeferredCommandCount}; unexpectedDeferredExecutable=${finalCompletionDecisionAudit.inspectedEvidence.preSignalUnexpectedExecutableDeferredCommands}; candidateOrApply=${finalCompletionDecisionAudit.inspectedEvidence.preSignalCandidateOrApplyCommandCount}; completionEvidence=${finalCompletionDecisionAudit.inspectedEvidence.preSignalExecutableCommandAudit.completionEvidence}`,
+  "    - Allowed pre-signal commands:",
+  ...finalCompletionDecisionAudit.inspectedEvidence.preSignalExecutableCommandAudit.allowedCommandRows.map(
+    (row: {
+      id: string;
+      category: string;
+      command: string;
+      evidence: string;
+      executableNow: boolean;
+      requiresPostSignalRefresh: boolean;
+      completionEvidence: boolean;
+    }) =>
+      `      - ${row.id}: category=${row.category}; command=\`${row.command}\`; evidence=\`${row.evidence}\`; executable=${row.executableNow}; refresh=${row.requiresPostSignalRefresh}; completionEvidence=${row.completionEvidence}`,
+  ),
+  "    - Deferred pre-signal commands:",
+  ...finalCompletionDecisionAudit.inspectedEvidence.preSignalExecutableCommandAudit.deferredCommandRows.map(
+    (row: {
+      category: string;
+      command: string;
+      executableNow: boolean;
+      blockedUntil: string;
+      requiresTargetSignal: boolean;
+      completionEvidence: boolean;
+    }) =>
+      `      - ${row.category}: command=\`${row.command}\`; executable=${row.executableNow}; blockedUntil=${row.blockedUntil}; requiresTarget=${row.requiresTargetSignal}; completionEvidence=${row.completionEvidence}`,
   ),
   `  - Native/manual missing evidence/steps/expected/outcome/files: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredEvidence}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredSteps}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingExpectedResults}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredOutcomeNotes}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingEvidenceFiles}`,
   "  - Native/manual missing evidence files:",
@@ -40781,6 +40979,37 @@ assert(
     finalCompletionDecisionAudit.inspectedEvidence.protectedNativeManualArtifactSummary.forbiddenEvidenceEntries.every(
       (entry: { path: string; exists: boolean; protectedUntil: string }) =>
         completionAuditMarkdown.includes(`    - forbidden \`${entry.path}\`; exists=${entry.exists}; until=${entry.protectedUntil}`),
+    ) &&
+    completionAuditMarkdown.includes("  - Pre-signal executable command audit:") &&
+    completionAuditMarkdown.includes(
+      `    - status=${finalCompletionDecisionAudit.inspectedEvidence.preSignalExecutableCommandAudit.status}; gateClosed=${finalCompletionDecisionAudit.inspectedEvidence.preSignalExecutableCommandAudit.gateClosed}; allowed=${finalCompletionDecisionAudit.inspectedEvidence.preSignalAllowedCommandCount}; deferred=${finalCompletionDecisionAudit.inspectedEvidence.preSignalDeferredCommandCount}; unexpectedDeferredExecutable=${finalCompletionDecisionAudit.inspectedEvidence.preSignalUnexpectedExecutableDeferredCommands}; candidateOrApply=${finalCompletionDecisionAudit.inspectedEvidence.preSignalCandidateOrApplyCommandCount}; completionEvidence=${finalCompletionDecisionAudit.inspectedEvidence.preSignalExecutableCommandAudit.completionEvidence}`,
+    ) &&
+    finalCompletionDecisionAudit.inspectedEvidence.preSignalExecutableCommandAudit.allowedCommandRows.every(
+      (row: {
+        id: string;
+        category: string;
+        command: string;
+        evidence: string;
+        executableNow: boolean;
+        requiresPostSignalRefresh: boolean;
+        completionEvidence: boolean;
+      }) =>
+        completionAuditMarkdown.includes(
+          `      - ${row.id}: category=${row.category}; command=\`${row.command}\`; evidence=\`${row.evidence}\`; executable=${row.executableNow}; refresh=${row.requiresPostSignalRefresh}; completionEvidence=${row.completionEvidence}`,
+        ),
+    ) &&
+    finalCompletionDecisionAudit.inspectedEvidence.preSignalExecutableCommandAudit.deferredCommandRows.every(
+      (row: {
+        category: string;
+        command: string;
+        executableNow: boolean;
+        blockedUntil: string;
+        requiresTargetSignal: boolean;
+        completionEvidence: boolean;
+      }) =>
+        completionAuditMarkdown.includes(
+          `      - ${row.category}: command=\`${row.command}\`; executable=${row.executableNow}; blockedUntil=${row.blockedUntil}; requiresTarget=${row.requiresTargetSignal}; completionEvidence=${row.completionEvidence}`,
+        ),
     ) &&
     completionAuditMarkdown.includes(
       `  - Native/manual missing evidence/steps/expected/outcome/files: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredEvidence}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredSteps}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingExpectedResults}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingRequiredOutcomeNotes}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingEvidenceFiles}`,
