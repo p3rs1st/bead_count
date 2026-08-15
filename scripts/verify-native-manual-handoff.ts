@@ -868,6 +868,19 @@ const sessionPreflightReport = readJson<{
       canonicalNotesFile: string;
     }>;
   };
+  dependencyReports: {
+    sessionScript: {
+      rerunGateExecutionBlockChecks: Array<{
+        name: string;
+        phase: "prepare" | "capture-preflight" | "capture-interactive" | "capture-continuous";
+        skipped: boolean;
+        exitCode: number | null;
+        stderrIncludesClosedGateReason: boolean;
+        stoppedBeforePhaseWork: boolean;
+        acceptableNewSignalsPrinted: boolean;
+      }>;
+    };
+  };
 }>("docs/test-cases/native-manual-session-preflight-report.json");
 const draft = readJson<{
   schemaVersion: number;
@@ -3080,6 +3093,16 @@ let report = {
     sessionPreflightCandidateCheckStatus: sessionPreflightReport.resultCandidateSafety.candidateCheckStatus,
     sessionPreflightCaseReadinessBlockerCount: sessionPreflightReport.resultCandidateSafety.caseReadinessBlockerCount,
     sessionPreflightCaseReadinessBlockers: sessionPreflightReport.resultCandidateSafety.caseReadinessBlockers,
+    sessionPreflightClosedGateChecks:
+      sessionPreflightReport.dependencyReports.sessionScript.rerunGateExecutionBlockChecks.map((check) => ({
+        name: check.name,
+        phase: check.phase,
+        skipped: check.skipped,
+        exitCode: check.exitCode,
+        stderrIncludesClosedGateReason: check.stderrIncludesClosedGateReason,
+        stoppedBeforePhaseWork: check.stoppedBeforePhaseWork,
+        acceptableNewSignalsPrinted: check.acceptableNewSignalsPrinted,
+      })),
     caseNextStepSummary: resultEntryChecklistReport.caseNextStepSummary,
     requiredFieldsToUpdate: resultEntryChecklistReport.candidateFlow.requiredFieldsToUpdate,
     completionBlockerCoverage: resultEntryChecklistReport.completionBlockerCoverage,

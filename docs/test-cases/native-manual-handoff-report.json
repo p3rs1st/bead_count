@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-15T15:03:47.907Z",
+  "generatedAt": "2026-08-15T15:12:55.327Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "34bb20b09143103a8f6148849f995feed4004a5469edb534cf0ff8f3458cb09f"
+      "sha256": "ab5e3cf06e23358ddef4a2095141ba2476066b4dea5c5b1c09467959526ac08b"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -19,7 +19,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "d11087961313dbd10ce365b719a980f77deffe4cb03c11dcedc6e118cd1b31d8"
+      "sha256": "bcc04374b9e0c81ea5f0e26d74fadbb09f124f7513107d3e413b18cfc39faabb"
     },
     {
       "file": "scripts/verify-native-target-handoff-consistency.ts",
@@ -99,7 +99,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "7bdcd884511688aacdee8ed7ef0c192d66c1bdb18e4e76e1f8547fa88c78fa2e"
+      "sha256": "87f56807f85aa4a3863219b193b225ebe7c685f73539ecb432e6e9434d0d1d59"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -107,7 +107,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "1ac1f476fd302b78719cd610c039a5308645e37f945d4a58b66f2c1309b98b48"
+      "sha256": "7a449c652b1b3133203c280646334d24ddcff4f122e9a211a2aecae3cea09f19"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -115,7 +115,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "542755200999c44fad6c74dd6f5977c560ec637dece4455074b976cdad3942ab"
+      "sha256": "a7805a7ae5e8caf83306a0e16799a70feb98d17c681d228d26c023fc3eb2bd98"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -2985,6 +2985,44 @@
         "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
         "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for human-visual-review until every listed capture artifact exists and docs/test-cases/native-device-evidence/human-visual-review-notes.txt is completed.",
         "canonicalNotesFile": "docs/test-cases/native-device-evidence/human-visual-review-notes.txt"
+      }
+    ],
+    "sessionPreflightClosedGateChecks": [
+      {
+        "name": "prepare-rerun-gate-closed",
+        "phase": "prepare",
+        "skipped": false,
+        "exitCode": 1,
+        "stderrIncludesClosedGateReason": true,
+        "stoppedBeforePhaseWork": true,
+        "acceptableNewSignalsPrinted": true
+      },
+      {
+        "name": "capture-preflight-rerun-gate-closed",
+        "phase": "capture-preflight",
+        "skipped": false,
+        "exitCode": 1,
+        "stderrIncludesClosedGateReason": true,
+        "stoppedBeforePhaseWork": true,
+        "acceptableNewSignalsPrinted": true
+      },
+      {
+        "name": "capture-interactive-rerun-gate-closed",
+        "phase": "capture-interactive",
+        "skipped": false,
+        "exitCode": 1,
+        "stderrIncludesClosedGateReason": true,
+        "stoppedBeforePhaseWork": true,
+        "acceptableNewSignalsPrinted": true
+      },
+      {
+        "name": "capture-continuous-rerun-gate-closed",
+        "phase": "capture-continuous",
+        "skipped": false,
+        "exitCode": 1,
+        "stderrIncludesClosedGateReason": true,
+        "stoppedBeforePhaseWork": true,
+        "acceptableNewSignalsPrinted": true
       }
     ],
     "caseNextStepSummary": {

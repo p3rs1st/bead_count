@@ -7711,6 +7711,15 @@ const nativeManualHandoffReport = JSON.parse(readText("docs/test-cases/native-ma
       candidateCheckBlockedReason: string;
       canonicalNotesFile: string;
     }>;
+    sessionPreflightClosedGateChecks: Array<{
+      name: string;
+      phase: "prepare" | "capture-preflight" | "capture-interactive" | "capture-continuous";
+      skipped: boolean;
+      exitCode: number | null;
+      stderrIncludesClosedGateReason: boolean;
+      stoppedBeforePhaseWork: boolean;
+      acceptableNewSignalsPrinted: boolean;
+    }>;
     caseNextStepSummary: CaseNextStepSummary;
     requiredFieldsToUpdate: string[];
     completionBlockerCoverage: Array<{
@@ -24064,6 +24073,16 @@ assert.deepEqual(
     sessionPreflightCaseReadinessBlockerCount:
       nativeManualSessionPreflightReport.resultCandidateSafety.caseReadinessBlockerCount,
     sessionPreflightCaseReadinessBlockers: nativeManualSessionPreflightReport.resultCandidateSafety.caseReadinessBlockers,
+    sessionPreflightClosedGateChecks:
+      nativeManualSessionPreflightReport.dependencyReports.sessionScript.rerunGateExecutionBlockChecks.map((check) => ({
+        name: check.name,
+        phase: check.phase,
+        skipped: check.skipped,
+        exitCode: check.exitCode,
+        stderrIncludesClosedGateReason: check.stderrIncludesClosedGateReason,
+        stoppedBeforePhaseWork: check.stoppedBeforePhaseWork,
+        acceptableNewSignalsPrinted: check.acceptableNewSignalsPrinted,
+      })),
     caseNextStepSummary: nativeManualResultEntryChecklistReport.caseNextStepSummary,
     requiredFieldsToUpdate: nativeManualResultEntryChecklistReport.candidateFlow.requiredFieldsToUpdate,
     completionBlockerCoverage: nativeManualResultEntryChecklistReport.completionBlockerCoverage,
