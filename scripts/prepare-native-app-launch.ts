@@ -79,6 +79,19 @@ type NativeUnblockerReport = {
   rerunGate: NativeRerunGate;
 };
 
+type NativeAppLaunchPrepCompletionBoundary = {
+  isCompletionEvidence: boolean;
+  launchPrepOnly: boolean;
+  connectsToDevice: boolean;
+  installsOrLaunchesApp: boolean;
+  collectsNativeEvidence: boolean;
+  executesNativeManualCases: boolean;
+  createsOrAppliesCompletedCandidate: boolean;
+  editsLiveManualResults: boolean;
+  requiresRealNativeManualEvidence: boolean;
+  blockedUntil: string;
+};
+
 type NativeAppLaunchPrepReport = {
   generatedAt: string;
   sourceSnapshots: Array<{ file: string; sha256: string }>;
@@ -127,6 +140,7 @@ type NativeAppLaunchPrepReport = {
     reason: string;
   };
   manualCasesStillRequired: boolean;
+  completionBoundary: NativeAppLaunchPrepCompletionBoundary;
   limitation: string;
 };
 
@@ -146,6 +160,19 @@ const sourceSnapshotPaths = [
   "docs/test-cases/native-direct-build-attempt-report.json",
   "docs/test-cases/native-unblocker-report.json",
 ] as const;
+const nativeAppLaunchPrepCompletionBoundary: NativeAppLaunchPrepCompletionBoundary = {
+  isCompletionEvidence: false,
+  launchPrepOnly: true,
+  connectsToDevice: true,
+  installsOrLaunchesApp: true,
+  collectsNativeEvidence: false,
+  executesNativeManualCases: false,
+  createsOrAppliesCompletedCandidate: false,
+  editsLiveManualResults: false,
+  requiresRealNativeManualEvidence: true,
+  blockedUntil:
+    "A real device or stable simulator has completed every native/manual case capture, canonical notes, result candidate readiness, result apply, and a zero-blocker completion audit.",
+};
 
 const tail = (text: string, lines = 20) => text.trim().split(/\r?\n/).filter(Boolean).slice(-lines);
 const readJson = <T>(filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as T;
@@ -456,6 +483,7 @@ const baseReport = {
   },
   evidenceArtifacts: commandArtifacts,
   manualCasesStillRequired: true,
+  completionBoundary: nativeAppLaunchPrepCompletionBoundary,
   limitation:
     "This helper only installs and foregrounds the current Android APK on an already connected adb target. It does not execute native picker, document picker, share-sheet, gesture, responsiveness, or visual-review cases, and it must not be treated as completion evidence.",
 } satisfies Omit<NativeAppLaunchPrepReport, "status" | "assessment">;
@@ -604,6 +632,17 @@ assert.equal(
   "native app launch prep report rerun flag must follow current target availability",
 );
 assert.equal(report.manualCasesStillRequired, true, "native app launch prep must not replace manual native cases");
+assert.deepEqual(
+  report.completionBoundary,
+  nativeAppLaunchPrepCompletionBoundary,
+  "native app launch prep completion boundary must remain explicit",
+);
+assert.equal(report.completionBoundary.isCompletionEvidence, false, "native app launch prep must not be completion evidence");
+assert.equal(report.completionBoundary.launchPrepOnly, true, "native app launch prep must identify itself as launch prep only");
+assert.equal(report.completionBoundary.collectsNativeEvidence, false, "native app launch prep must not claim native/manual case evidence");
+assert.equal(report.completionBoundary.executesNativeManualCases, false, "native app launch prep must not claim native/manual case execution");
+assert.equal(report.completionBoundary.createsOrAppliesCompletedCandidate, false, "native app launch prep must not create or apply result candidates");
+assert.equal(report.completionBoundary.editsLiveManualResults, false, "native app launch prep must not edit live manual results");
 assert.equal(
   report.apk.source === "native-direct-build-attempt-report" && report.apk.rebuildRequired === true,
   report.assessment.result === "apk_stale_for_native_app_launch",

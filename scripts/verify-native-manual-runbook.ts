@@ -54,6 +54,19 @@ type CompletionBoundary = {
   blockedUntil: string;
 };
 
+type NativeAppLaunchPrepCompletionBoundary = {
+  isCompletionEvidence: boolean;
+  launchPrepOnly: boolean;
+  connectsToDevice: boolean;
+  installsOrLaunchesApp: boolean;
+  collectsNativeEvidence: boolean;
+  executesNativeManualCases: boolean;
+  createsOrAppliesCompletedCandidate: boolean;
+  editsLiveManualResults: boolean;
+  requiresRealNativeManualEvidence: boolean;
+  blockedUntil: string;
+};
+
 type StaleSourceOnlyCapture = {
   gate: "STALE_SOURCE_ONLY=1";
   source: string;
@@ -562,6 +575,7 @@ const appLaunchPrepReport = readJson<{
     result: string;
   };
   manualCasesStillRequired: boolean;
+  completionBoundary: NativeAppLaunchPrepCompletionBoundary;
   limitation: string;
 }>(APP_LAUNCH_PREP_REPORT_PATH);
 const caseEvidenceCaptureReport = readJson<{
@@ -2075,6 +2089,12 @@ assert.equal(
   true,
   "native app launch prep must not replace manual native cases",
 );
+assert.equal(appLaunchPrepReport.completionBoundary.isCompletionEvidence, false, "native app launch prep must not be completion evidence");
+assert.equal(appLaunchPrepReport.completionBoundary.launchPrepOnly, true, "native app launch prep must be marked as launch prep only");
+assert.equal(appLaunchPrepReport.completionBoundary.collectsNativeEvidence, false, "native app launch prep must not claim native/manual case evidence");
+assert.equal(appLaunchPrepReport.completionBoundary.executesNativeManualCases, false, "native app launch prep must not claim native/manual case execution");
+assert.equal(appLaunchPrepReport.completionBoundary.createsOrAppliesCompletedCandidate, false, "native app launch prep must not create or apply result candidates");
+assert.equal(appLaunchPrepReport.completionBoundary.editsLiveManualResults, false, "native app launch prep must not edit live manual results");
 assert(
   /does not execute native picker/.test(appLaunchPrepReport.limitation) &&
     /must not be treated as completion evidence/.test(appLaunchPrepReport.limitation),

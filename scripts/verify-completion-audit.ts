@@ -495,6 +495,19 @@ type CompletionBoundary = {
   blockedUntil: string;
 };
 
+type NativeAppLaunchPrepCompletionBoundary = {
+  isCompletionEvidence: boolean;
+  launchPrepOnly: boolean;
+  connectsToDevice: boolean;
+  installsOrLaunchesApp: boolean;
+  collectsNativeEvidence: boolean;
+  executesNativeManualCases: boolean;
+  createsOrAppliesCompletedCandidate: boolean;
+  editsLiveManualResults: boolean;
+  requiresRealNativeManualEvidence: boolean;
+  blockedUntil: string;
+};
+
 type NativeRerunGate = {
   status: "native_target_signal_available" | "blocked_until_new_native_target_signal";
   shouldRepeatBlockedNativeAttempts: boolean;
@@ -8734,6 +8747,7 @@ const nativeAppLaunchPrepReport = JSON.parse(readText("docs/test-cases/native-ap
     reason: string;
   };
   manualCasesStillRequired: boolean;
+  completionBoundary: NativeAppLaunchPrepCompletionBoundary;
   limitation: string;
 };
 const nativeCaseEvidenceCaptureReport = JSON.parse(readText("docs/test-cases/native-case-evidence-capture-report.json")) as {
@@ -13077,6 +13091,27 @@ assert.equal(
   nativeAppLaunchPrepReport.manualCasesStillRequired,
   true,
   "native app launch prep must not replace manual native cases",
+);
+assert.equal(nativeAppLaunchPrepReport.completionBoundary.isCompletionEvidence, false, "native app launch prep must not be completion evidence");
+assert.equal(nativeAppLaunchPrepReport.completionBoundary.launchPrepOnly, true, "native app launch prep must identify itself as launch prep only");
+assert.equal(nativeAppLaunchPrepReport.completionBoundary.connectsToDevice, true, "native app launch prep may connect to a device");
+assert.equal(nativeAppLaunchPrepReport.completionBoundary.installsOrLaunchesApp, true, "native app launch prep may install or launch the app");
+assert.equal(nativeAppLaunchPrepReport.completionBoundary.collectsNativeEvidence, false, "native app launch prep must not claim native/manual case evidence");
+assert.equal(nativeAppLaunchPrepReport.completionBoundary.executesNativeManualCases, false, "native app launch prep must not claim native/manual case execution");
+assert.equal(
+  nativeAppLaunchPrepReport.completionBoundary.createsOrAppliesCompletedCandidate,
+  false,
+  "native app launch prep must not create or apply result candidates",
+);
+assert.equal(nativeAppLaunchPrepReport.completionBoundary.editsLiveManualResults, false, "native app launch prep must not edit live manual results");
+assert.equal(
+  nativeAppLaunchPrepReport.completionBoundary.requiresRealNativeManualEvidence,
+  true,
+  "native app launch prep must still require real native/manual evidence",
+);
+assert(
+  nativeAppLaunchPrepReport.completionBoundary.blockedUntil.includes("zero-blocker completion audit"),
+  "native app launch prep boundary must identify the final completion gate",
 );
 assert(
   /does not execute native picker/.test(nativeAppLaunchPrepReport.limitation) &&

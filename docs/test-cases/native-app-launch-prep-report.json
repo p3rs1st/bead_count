@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-14T21:32:40.782Z",
+  "generatedAt": "2026-08-15T03:30:30.832Z",
   "sourceSnapshots": [
     {
       "file": "scripts/prepare-native-app-launch.ts",
-      "sha256": "9b6dccf51ef239adf277321c148af5dd5f99f8dd89a5b0a1e1cb19791fc2fe7c"
+      "sha256": "6778c55a1f52682e8ab41ef9942a970b94526ff0a2d3f1c604fb3392667f8b04"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -90,6 +90,18 @@
     "adbDevices": "docs/test-cases/native-device-evidence/adb-devices.txt"
   },
   "manualCasesStillRequired": true,
+  "completionBoundary": {
+    "isCompletionEvidence": false,
+    "launchPrepOnly": true,
+    "connectsToDevice": true,
+    "installsOrLaunchesApp": true,
+    "collectsNativeEvidence": false,
+    "executesNativeManualCases": false,
+    "createsOrAppliesCompletedCandidate": false,
+    "editsLiveManualResults": false,
+    "requiresRealNativeManualEvidence": true,
+    "blockedUntil": "A real device or stable simulator has completed every native/manual case capture, canonical notes, result candidate readiness, result apply, and a zero-blocker completion audit."
+  },
   "limitation": "This helper only installs and foregrounds the current Android APK on an already connected adb target. It does not execute native picker, document picker, share-sheet, gesture, responsiveness, or visual-review cases, and it must not be treated as completion evidence.",
   "status": "blocked",
   "assessment": {

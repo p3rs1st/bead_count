@@ -39,6 +39,19 @@ type CompletionBoundary = {
   blockedUntil: string;
 };
 
+type NativeAppLaunchPrepCompletionBoundary = {
+  isCompletionEvidence: boolean;
+  launchPrepOnly: boolean;
+  connectsToDevice: boolean;
+  installsOrLaunchesApp: boolean;
+  collectsNativeEvidence: boolean;
+  executesNativeManualCases: boolean;
+  createsOrAppliesCompletedCandidate: boolean;
+  editsLiveManualResults: boolean;
+  requiresRealNativeManualEvidence: boolean;
+  blockedUntil: string;
+};
+
 type NativeTargetUnblockStep = {
   id: string;
   action: string;
@@ -1059,6 +1072,7 @@ const appLaunchPrepReport = readJson<{
   app: { packageName: string; mainActivity: string };
   assessment: { launchReady: boolean; result: string };
   manualCasesStillRequired: boolean;
+  completionBoundary: NativeAppLaunchPrepCompletionBoundary;
   limitation: string;
 }>("docs/test-cases/native-app-launch-prep-report.json");
 const caseEvidenceCaptureReport = readJson<{
@@ -2112,6 +2126,12 @@ assert.equal(appLaunchPrepReport.passed, true, "native app launch prep report mu
 assert.equal(appLaunchPrepReport.app.packageName, "com.anonymous.bead_count", "native app package changed");
 assert.equal(appLaunchPrepReport.app.mainActivity, "com.anonymous.bead_count/.MainActivity", "native app main activity changed");
 assert.equal(appLaunchPrepReport.manualCasesStillRequired, true, "app launch prep must not replace manual/native execution");
+assert.equal(appLaunchPrepReport.completionBoundary.isCompletionEvidence, false, "app launch prep must not be completion evidence");
+assert.equal(appLaunchPrepReport.completionBoundary.launchPrepOnly, true, "app launch prep must be marked as launch prep only");
+assert.equal(appLaunchPrepReport.completionBoundary.collectsNativeEvidence, false, "app launch prep must not claim native/manual case evidence");
+assert.equal(appLaunchPrepReport.completionBoundary.executesNativeManualCases, false, "app launch prep must not claim native/manual case execution");
+assert.equal(appLaunchPrepReport.completionBoundary.createsOrAppliesCompletedCandidate, false, "app launch prep must not create or apply result candidates");
+assert.equal(appLaunchPrepReport.completionBoundary.editsLiveManualResults, false, "app launch prep must not edit live manual results");
 assert(/must not be treated as completion evidence/.test(appLaunchPrepReport.limitation), "app launch prep limitation must keep completion boundary explicit");
 assert.equal(runbookReport.appLaunchPrep.result, appLaunchPrepReport.assessment.result, "runbook report app launch prep result mismatch");
 assert.equal(runbookReport.caseEvidenceCapture.result, caseEvidenceCaptureReport.assessment.result, "runbook report case capture result mismatch");
