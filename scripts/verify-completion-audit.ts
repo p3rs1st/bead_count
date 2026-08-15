@@ -33715,6 +33715,10 @@ const finalCompletionDecisionAudit = {
     nativeTargetHardwareAccelerationAvailable: currentNativeTargetSignalStatus.hardwareAcceleratedEmulatorAvailable,
     nativeTargetLocalUnblockerAvailable: currentNativeTargetSignalStatus.localUnblockerAvailable,
     nativeTargetBlockingSignals: currentNativeTargetSignalStatus.blockingSignals.length,
+    nativeTargetRequiredSignalSources: closedNativeTargetGateBoundaryAudit.requiredSignalSources,
+    nativeTargetRequiredSignalSourceCount: closedNativeTargetGateBoundaryAudit.requiredSignalSources.length,
+    nativeTargetAcceptableNewSignals: nativeManualTargetSignalIntakeAudit.acceptableNewSignals,
+    nativeTargetAcceptableNewSignalCount: nativeManualTargetSignalIntakeAudit.acceptableNewSignals.length,
     currentWaitActionExecutableNow: currentWaitAction.executableNow,
     diagnosticActionsAllowedNow: closedNativeTargetGateBoundaryAudit.diagnosticActionsAllowedNow,
     diagnosticActionCount: nativeManualTargetSignalIntakeAudit.currentDiagnosticActions.length,
@@ -34426,6 +34430,36 @@ assert.equal(finalCompletionDecisionAudit.objectiveRestatement.deliverableCount,
 assert.equal(finalCompletionDecisionAudit.objectiveRestatement.promptChecklistItems, 24, "final completion decision audit must cover every prompt checklist item");
 assert.equal(finalCompletionDecisionAudit.inspectedEvidence.localMissingArtifacts, 0, "final completion decision audit must inspect local missing artifacts");
 assert.equal(finalCompletionDecisionAudit.inspectedEvidence.sourceSnapshotMismatches, 0, "final completion decision audit must inspect source snapshot freshness");
+assert.deepEqual(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeTargetRequiredSignalSources,
+  closedNativeTargetGateBoundaryAudit.requiredSignalSources,
+  "final completion decision audit must expose native target required signal source details",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeTargetRequiredSignalSourceCount,
+  closedNativeTargetGateBoundaryAudit.requiredSignalSources.length,
+  "final completion decision audit must expose native target required signal source count",
+);
+assert.deepEqual(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeTargetAcceptableNewSignals,
+  nativeManualTargetSignalIntakeAudit.acceptableNewSignals,
+  "final completion decision audit must expose acceptable new native target signal details",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeTargetAcceptableNewSignalCount,
+  nativeManualTargetSignalIntakeAudit.acceptableNewSignals.length,
+  "final completion decision audit must expose acceptable new native target signal count",
+);
+assert.deepEqual(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeTargetRequiredSignalSources,
+  finalCompletionDecisionAudit.inspectedEvidence.nativeTargetAcceptableNewSignals,
+  "final completion decision audit required and acceptable native target signals must stay aligned",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeTargetRequiredSignalSourceCount,
+  finalCompletionDecisionAudit.inspectedEvidence.requiredSignalSources,
+  "final completion decision audit native target signal source count must align with the closed-gate count",
+);
 assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionExecutableNow,
   currentWaitAction.executableNow,
@@ -36495,6 +36529,11 @@ const completionAuditMarkdown = [
   `  - Satisfied/local-actionable/native-manual exit criteria: ${finalCompletionDecisionAudit.inspectedEvidence.satisfiedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.localActionableBlockedExitCriteria}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetOrManualBlockedExitCriteria}`,
   `  - Native target signal/repeat/wait attempts/blocking signals: ${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetSignalAvailable}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetRerunGateRepeatAllowed}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetWaitAttemptCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetBlockingSignals}`,
   `  - Native target adb/kvm/accel/unblocker: ${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetOnlineAdbDeviceCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetDevKvmExists}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetHardwareAccelerationAvailable}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetLocalUnblockerAvailable}`,
+  `  - Native target required/acceptable signal counts: ${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetRequiredSignalSourceCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetAcceptableNewSignalCount}`,
+  "  - Native target required signal sources:",
+  formatMarkdownList(finalCompletionDecisionAudit.inspectedEvidence.nativeTargetRequiredSignalSources),
+  "  - Native target acceptable new signals:",
+  formatMarkdownList(finalCompletionDecisionAudit.inspectedEvidence.nativeTargetAcceptableNewSignals),
   `  - Current wait/diagnostic/guarded-session executable now: ${finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionExecutableNow}/${finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionsAllowedNow}/${finalCompletionDecisionAudit.inspectedEvidence.guardedNativeSessionExecutableNow}`,
   `  - Diagnostic actions count/executable/completion-evidence: ${finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionCount}/${finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionsExecutableNow}/${finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionsCompletionEvidence}`,
   `  - Wait helper executable/completion-evidence/requires-refresh: ${finalCompletionDecisionAudit.inspectedEvidence.waitHelperExecutableNow}/${finalCompletionDecisionAudit.inspectedEvidence.waitHelperCompletionEvidence}/${finalCompletionDecisionAudit.inspectedEvidence.waitHelperRequiresPostSignalRefresh}`,
@@ -37634,6 +37673,15 @@ assert(
     ) &&
     completionAuditMarkdown.includes(
       `  - Native target adb/kvm/accel/unblocker: ${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetOnlineAdbDeviceCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetDevKvmExists}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetHardwareAccelerationAvailable}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetLocalUnblockerAvailable}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Native target required/acceptable signal counts: ${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetRequiredSignalSourceCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetAcceptableNewSignalCount}`,
+    ) &&
+    finalCompletionDecisionAudit.inspectedEvidence.nativeTargetRequiredSignalSources.every((signal: string) =>
+      completionAuditMarkdown.includes(`  - ${signal}`),
+    ) &&
+    finalCompletionDecisionAudit.inspectedEvidence.nativeTargetAcceptableNewSignals.every((signal: string) =>
+      completionAuditMarkdown.includes(`  - ${signal}`),
     ) &&
     completionAuditMarkdown.includes(
       `  - Current wait/diagnostic/guarded-session executable now: ${finalCompletionDecisionAudit.inspectedEvidence.currentWaitActionExecutableNow}/${finalCompletionDecisionAudit.inspectedEvidence.diagnosticActionsAllowedNow}/${finalCompletionDecisionAudit.inspectedEvidence.guardedNativeSessionExecutableNow}`,
