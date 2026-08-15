@@ -33902,6 +33902,16 @@ const finalCompletionDecisionAudit = {
       nativeManualFinalizationSequenceAudit.finalizationHandoff.allInOneSessionCommand,
     finalizationCompletionAuditCommand:
       nativeManualFinalizationSequenceAudit.finalizationHandoff.completionAuditCommand,
+    finalizationCandidateMustExist:
+      nativeManualFinalizationSequenceAudit.finalizationHandoff.guardrails.candidateMustExist,
+    finalizationCandidateMustBeSeparateFromLiveResults:
+      nativeManualFinalizationSequenceAudit.finalizationHandoff.guardrails.candidateMustBeSeparateFromLiveResults,
+    finalizationCandidateMustNotBePlaceholder:
+      nativeManualFinalizationSequenceAudit.finalizationHandoff.guardrails.candidateMustNotBePlaceholder,
+    finalizationReadinessRequiredBeforeApply:
+      nativeManualFinalizationSequenceAudit.finalizationHandoff.guardrails.readinessRequiredBeforeApply,
+    finalizationApplyRequiredBeforeCompletionAudit:
+      nativeManualFinalizationSequenceAudit.finalizationHandoff.guardrails.applyRequiredBeforeCompletionAudit,
     finalizationRequiresZeroBlockerAudit:
       nativeManualFinalizationSequenceAudit.finalizationHandoff.guardrails.completionEvidenceRequiresZeroBlockerAudit,
     deferredUntilTargetSignalCommands: closedNativeTargetGateBoundaryAudit.deferredUntilTargetSignalCommands.length,
@@ -34761,6 +34771,31 @@ assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.finalizationCompletionAuditCommand,
   nativeManualFinalizationSequenceAudit.finalizationHandoff.completionAuditCommand,
   "final completion decision audit must inspect the final completion audit command",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.finalizationCandidateMustExist,
+  true,
+  "final completion decision audit must expose that the completed candidate must exist before finalization",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.finalizationCandidateMustBeSeparateFromLiveResults,
+  true,
+  "final completion decision audit must expose that the completed candidate stays separate from live results",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.finalizationCandidateMustNotBePlaceholder,
+  true,
+  "final completion decision audit must expose that the completed candidate cannot be a placeholder",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.finalizationReadinessRequiredBeforeApply,
+  true,
+  "final completion decision audit must expose that readiness is required before apply",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.finalizationApplyRequiredBeforeCompletionAudit,
+  true,
+  "final completion decision audit must expose that apply is required before completion audit",
 );
 assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.finalizationRequiresZeroBlockerAudit,
@@ -36401,6 +36436,8 @@ const completionAuditMarkdown = [
   `  - Native/manual blocker capture refs missing/invalid: ${finalCompletionDecisionAudit.inspectedEvidence.nativeManualMissingCaptureArtifactReferences}/${finalCompletionDecisionAudit.inspectedEvidence.nativeManualInvalidCaptureArtifactReferences}`,
   `  - Finalization steps/blocked/satisfied/target/candidate/applied/completion-evidence: ${finalCompletionDecisionAudit.inspectedEvidence.finalizationSteps}/${finalCompletionDecisionAudit.inspectedEvidence.blockedFinalizationSteps}/${finalCompletionDecisionAudit.inspectedEvidence.satisfiedFinalizationSteps}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationStepsRequiringConnectedNativeTarget}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationStepsRequiringCandidate}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationStepsRequiringAppliedResults}/${finalCompletionDecisionAudit.inspectedEvidence.completionEvidenceFinalizationSteps}`,
   `  - Finalization commands/init-completion-evidence/zero-blocker-required: ${finalCompletionDecisionAudit.inspectedEvidence.finalizationCommandCount}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationCandidateInitCompletionEvidence}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationRequiresZeroBlockerAudit}`,
+  `  - Finalization candidate guardrails exist/separate/not-placeholder: ${finalCompletionDecisionAudit.inspectedEvidence.finalizationCandidateMustExist}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationCandidateMustBeSeparateFromLiveResults}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationCandidateMustNotBePlaceholder}`,
+  `  - Finalization ordering guardrails readiness-before-apply/apply-before-audit: ${finalCompletionDecisionAudit.inspectedEvidence.finalizationReadinessRequiredBeforeApply}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationApplyRequiredBeforeCompletionAudit}`,
   `  - Finalization first/last command: \`${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstCommand}\` / \`${finalCompletionDecisionAudit.inspectedEvidence.finalizationLastCommand}\``,
   `  - Finalization session/all-in-one/audit commands: \`${finalCompletionDecisionAudit.inspectedEvidence.finalizationFinalizeSessionCommand}\` / \`${finalCompletionDecisionAudit.inspectedEvidence.finalizationAllInOneSessionCommand}\` / \`${finalCompletionDecisionAudit.inspectedEvidence.finalizationCompletionAuditCommand}\``,
   `  - Closed-gate deferred/prohibited/signal/boundary counts: ${finalCompletionDecisionAudit.inspectedEvidence.deferredUntilTargetSignalCommands}/${finalCompletionDecisionAudit.inspectedEvidence.prohibitedPreSignalActions}/${finalCompletionDecisionAudit.inspectedEvidence.requiredSignalSources}/${finalCompletionDecisionAudit.inspectedEvidence.completionBoundaryRequirements}`,
@@ -37563,6 +37600,12 @@ assert(
     ) &&
     completionAuditMarkdown.includes(
       `  - Finalization commands/init-completion-evidence/zero-blocker-required: ${finalCompletionDecisionAudit.inspectedEvidence.finalizationCommandCount}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationCandidateInitCompletionEvidence}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationRequiresZeroBlockerAudit}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Finalization candidate guardrails exist/separate/not-placeholder: ${finalCompletionDecisionAudit.inspectedEvidence.finalizationCandidateMustExist}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationCandidateMustBeSeparateFromLiveResults}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationCandidateMustNotBePlaceholder}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Finalization ordering guardrails readiness-before-apply/apply-before-audit: ${finalCompletionDecisionAudit.inspectedEvidence.finalizationReadinessRequiredBeforeApply}/${finalCompletionDecisionAudit.inspectedEvidence.finalizationApplyRequiredBeforeCompletionAudit}`,
     ) &&
     completionAuditMarkdown.includes(
       `  - Finalization first/last command: \`${finalCompletionDecisionAudit.inspectedEvidence.finalizationFirstCommand}\` / \`${finalCompletionDecisionAudit.inspectedEvidence.finalizationLastCommand}\``,
