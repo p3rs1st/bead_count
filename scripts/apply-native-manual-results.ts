@@ -7,6 +7,7 @@ import path from "node:path";
 import { nativeManualResultCandidateGateBoundary, nativeManualResultEntryCompletionBoundary } from "./nativeManualCompletionBoundary";
 import { findPassedResultsWithInvalidCaptureProvenanceEvidence } from "./nativeManualCaptureProvenance";
 import { findPassedResultsWithInvalidMediaEvidenceContent } from "./nativeManualMediaEvidence";
+import { nativeManualResultArtifacts } from "./nativeManualResultArtifacts";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type ApplyStatus = "not_requested" | "rejected" | "applied";
@@ -108,10 +109,10 @@ type ManualResultsTemplate = {
 };
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
-const RESULTS_PATH = path.join(ARTIFACT_DIR, "manual-native-results.json");
-const TEMPLATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.template.json");
-const DRAFT_PATH = path.join(ARTIFACT_DIR, "manual-native-results.device-draft.json");
-const CANDIDATE_SKELETON_PATH = path.join(ARTIFACT_DIR, "manual-native-results.completed-candidate.skeleton.json");
+const RESULTS_PATH = path.join(process.cwd(), nativeManualResultArtifacts.liveResults);
+const TEMPLATE_PATH = path.join(process.cwd(), nativeManualResultArtifacts.templateResults);
+const DRAFT_PATH = path.join(process.cwd(), nativeManualResultArtifacts.deviceDraft);
+const CANDIDATE_SKELETON_PATH = path.join(process.cwd(), nativeManualResultArtifacts.completedCandidateSkeleton);
 const QUEUE_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-execution-queue-report.json");
 const READINESS_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-readiness-report.json");
 const CANDIDATE_INIT_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-candidate-init-report.json");
@@ -181,6 +182,7 @@ const sourceSnapshotsCurrent = (snapshots: SourceSnapshot[]) =>
 const buildSourceSnapshots = () =>
   [
     "scripts/apply-native-manual-results.ts",
+    "scripts/nativeManualResultArtifacts.ts",
     "scripts/stableGeneratedReport.ts",
     "scripts/nativeManualCompletionBoundary.ts",
     "scripts/nativeManualCaptureProvenance.ts",

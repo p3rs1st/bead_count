@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, lstatSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import type { Stats } from "node:fs";
 import path from "node:path";
+import { nativeManualResultArtifacts } from "./nativeManualResultArtifacts";
 
 type SourceSnapshot = {
   file: string;
@@ -54,11 +55,11 @@ type CandidateInitCompletionBoundary = {
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const PLAN_REPORT_PATH = path.join(ARTIFACT_DIR, "manual-native-plan-report.json");
-const SKELETON_PATH = path.join(ARTIFACT_DIR, "manual-native-results.completed-candidate.skeleton.json");
-const DEFAULT_CANDIDATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.completed-candidate.json");
-const LIVE_RESULTS_PATH = path.join(ARTIFACT_DIR, "manual-native-results.json");
-const TEMPLATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.template.json");
-const DRAFT_PATH = path.join(ARTIFACT_DIR, "manual-native-results.device-draft.json");
+const SKELETON_PATH = path.join(process.cwd(), nativeManualResultArtifacts.completedCandidateSkeleton);
+const DEFAULT_CANDIDATE_PATH = path.join(process.cwd(), nativeManualResultArtifacts.completedCandidate);
+const LIVE_RESULTS_PATH = path.join(process.cwd(), nativeManualResultArtifacts.liveResults);
+const TEMPLATE_PATH = path.join(process.cwd(), nativeManualResultArtifacts.templateResults);
+const DRAFT_PATH = path.join(process.cwd(), nativeManualResultArtifacts.deviceDraft);
 const REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-candidate-init-report.json");
 const EXECUTION_QUEUE_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-execution-queue-report.json");
 const READINESS_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-readiness-report.json");
@@ -139,6 +140,7 @@ const buildAppSourceFingerprint = () => {
 const buildSourceSnapshots = () =>
   [
     "scripts/init-native-manual-result-candidate.ts",
+    "scripts/nativeManualResultArtifacts.ts",
     "docs/test-cases/native-manual-execution-queue-report.json",
     "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
   ].map((relativePath) => ({
