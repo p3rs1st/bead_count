@@ -6035,6 +6035,7 @@ const webUiRunReport = JSON.parse(readText("docs/test-cases/web-ui-run-report.js
   command: string;
   appUrl: string;
   passed: boolean;
+  durationMs: number;
   projectCount: number;
   titleCount: number;
   testCount: number;
@@ -11251,6 +11252,10 @@ assertSourceSnapshotsCurrent(
 assert.equal(webUiRunReport.passed, true, "Web UI run report must pass");
 assert.equal(webUiRunReport.command, "npx playwright test --reporter=json", "Web UI run command changed unexpectedly");
 assert.match(webUiRunReport.appUrl, /^https?:\/\//, "Web UI run report must record APP_URL");
+assert(
+  Number.isInteger(webUiRunReport.durationMs) && webUiRunReport.durationMs > 0,
+  "Web UI run report must record a positive total duration",
+);
 assert.deepEqual(webUiRunReport.expectedProjects.sort(), [...expectedUiProjects].sort(), "Web UI run project list changed unexpectedly");
 assert.deepEqual(
   webUiRunReport.expectedTitles.sort(),

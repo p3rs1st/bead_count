@@ -558,6 +558,7 @@ const main = async () => {
     timeoutMs: playwrightRunTimeoutMs,
     appUrl,
     passed: true,
+    durationMs: result.durationMs,
     projectCount: expectedProjects.length,
     titleCount: expectedTitles.length,
     testCount: tests.length,
