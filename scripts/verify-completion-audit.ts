@@ -2721,6 +2721,7 @@ const expectedLocalAuditSteps = [
 const localAuditStepEvidence = `docs/test-cases/local-audit-report.json records ${expectedLocalAuditSteps.length} prerequisite verification steps across typecheck, optional QA tooling, core logic, UI artifacts, native contracts, native readiness, manual plan, and negative result validation`;
 const expectedReadmeEntrypointSourceSnapshotFiles = [
   "scripts/verify-readme-entrypoint.ts",
+  "scripts/nativeManualResultArtifacts.ts",
   "scripts/stableGeneratedReport.ts",
   "README.md",
   "package.json",

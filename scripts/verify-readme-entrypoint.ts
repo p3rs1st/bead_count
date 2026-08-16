@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { nativeManualResultArtifacts } from "./nativeManualResultArtifacts";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type CompletionAuditReport = {
@@ -48,6 +49,7 @@ const README_PATH = "README.md";
 const COMPLETION_AUDIT_PATH = "docs/test-cases/completion-audit-report.json";
 const sourceSnapshotPaths = [
   "scripts/verify-readme-entrypoint.ts",
+  "scripts/nativeManualResultArtifacts.ts",
   "scripts/stableGeneratedReport.ts",
   README_PATH,
   "package.json",
@@ -126,7 +128,7 @@ const requiredReferences = [
   "docs/test-cases/native-manual-runbook.md",
   "docs/test-cases/native-manual-blocker-action-matrix.md",
   "docs/test-cases/native-manual-result-entry-checklist.md",
-  "docs/test-cases/manual-native-results.json",
+  nativeManualResultArtifacts.liveResults,
 ] as const;
 
 const requiredPhrases = [
