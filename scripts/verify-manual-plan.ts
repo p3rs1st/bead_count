@@ -1607,7 +1607,7 @@ const assertPassedEnvironmentCoverage = ({ caseId, environment }: EnvironmentCon
 };
 
 assert(existsSync(PLAN_PATH), "manual-native-plan.json is missing");
-assert(existsSync(TEMPLATE_PATH), "manual-native-results.template.json is missing");
+assert(existsSync(TEMPLATE_PATH), `${path.basename(nativeManualResultArtifacts.templateResults)} is missing`);
 
 const plan = readJson<ManualPlan>(PLAN_PATH);
 const templateResults = readJson<ManualResults>(TEMPLATE_PATH);
