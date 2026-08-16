@@ -104,6 +104,7 @@ const sourceSnapshotPaths = [
   "scripts/verify-native-target-handoff-consistency.ts",
   "scripts/verify-native-host-capability.ts",
   "scripts/verify-wireless-adb-target.ts",
+  "scripts/verify-wireless-adb-preservation.ts",
   "scripts/wait-native-target-signal.ts",
   "scripts/verify-native-target-wait.ts",
   "scripts/stableGeneratedReport.ts",
@@ -417,6 +418,13 @@ const steps: Step[] = [
       "docs/test-cases/wireless-adb-target-report.json",
       "docs/test-cases/wireless-adb-target.md",
     ],
+  },
+  {
+    id: "wireless-adb-preservation",
+    command: "npm run test:wireless-adb-preservation",
+    purpose:
+      "Verify ordinary wireless adb discovery preserves the saved historical retry sidecar instead of replacing attempted endpoints with not-requested placeholders.",
+    requiredArtifacts: ["docs/test-cases/wireless-adb-preservation-report.json"],
   },
   {
     id: "native-target-signal",

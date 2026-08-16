@@ -1,0 +1,54 @@
+{
+  "generatedAt": "2026-08-16T16:32:09.520Z",
+  "sourceSnapshots": [
+    {
+      "file": "scripts/verify-wireless-adb-preservation.ts",
+      "sha256": "b5c373f77126b535318140ebb0744bb3ff5ef4e863d00142d0b057d1ea633466"
+    },
+    {
+      "file": "scripts/verify-wireless-adb-target.ts",
+      "sha256": "aad87f72ef89e4cc66e019470f063b8acd0c66d5843a939b5777b0a084c50cb9"
+    },
+    {
+      "file": "scripts/stableGeneratedReport.ts",
+      "sha256": "b202cd62a1c44d638a264aa2b6f17f8d37f529a79fe6fa3db8655a5fd85471d3"
+    }
+  ],
+  "passed": true,
+  "ordinaryDiscoveryCommand": "npm run test:wireless-adb-target",
+  "historicalRetryReport": "docs/test-cases/wireless-adb-historical-retry-report.json",
+  "before": {
+    "sha256": "5ee07e49d4d71e8006d18726c261d8589f6127374a3cdde18f571427b35c7904",
+    "status": "historical_retry_did_not_create_target_signal",
+    "executionGateEnabled": true,
+    "attemptedEndpointCount": 4
+  },
+  "after": {
+    "sha256": "5ee07e49d4d71e8006d18726c261d8589f6127374a3cdde18f571427b35c7904",
+    "status": "historical_retry_did_not_create_target_signal",
+    "executionGateEnabled": true,
+    "attemptedEndpointCount": 4
+  },
+  "discoveryResult": {
+    "exitCode": 0,
+    "signal": null,
+    "stdoutTail": [
+      "> bead_count@1.0.0 test:wireless-adb-target",
+      "> tsx scripts/verify-wireless-adb-target.ts",
+      "Wireless adb target helper generated: status=wireless_adb_guidance_only, runGate=false, onlineAdb=0, mdns=0, historicalEndpoints=4, historicalRetry=false, preservedHistoricalRetry=true."
+    ],
+    "stderrTail": []
+  },
+  "completionBoundary": {
+    "isCompletionEvidence": false,
+    "targetDiscoveryRegressionOnly": true,
+    "launchesApp": false,
+    "executesNativeManualCases": false,
+    "collectsNativeEvidence": false,
+    "createsOrAppliesCompletedCandidate": false,
+    "clearsCompletionAuditBlockers": false,
+    "requiresRealNativeManualEvidence": true,
+    "requiresZeroBlockerCompletionAudit": true
+  },
+  "limitation": "This regression only proves ordinary wireless adb discovery preserves the historical retry sidecar. It does not install or launch the app, run native/manual workflows, collect native evidence, apply results, or replace the zero-blocker completion audit."
+}
