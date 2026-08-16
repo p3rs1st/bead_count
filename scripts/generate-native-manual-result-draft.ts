@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { requiredOutcomeNotesByCase } from "./native-manual-prompts";
 import { nativeManualResultEntryCompletionBoundary } from "./nativeManualCompletionBoundary";
+import { nativeZoomGestureNotesFile } from "./nativeManualProtectedArtifacts";
 import { nativeManualResultArtifacts } from "./nativeManualResultArtifacts";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
@@ -253,7 +254,7 @@ const suggestedEvidenceByCase: Record<string, string[]> = {
     `${DEVICE_EVIDENCE_DIR}/native-zoom-gesture-dragged-zoomed-ui.xml`,
     `${DEVICE_EVIDENCE_DIR}/native-zoom-gesture-viewer-closed.png`,
     `${DEVICE_EVIDENCE_DIR}/native-zoom-gesture-viewer-closed-ui.xml`,
-    `${DEVICE_EVIDENCE_DIR}/native-zoom-gesture-notes.txt`,
+    nativeZoomGestureNotesFile,
   ],
   "human-visual-review": [
     "docs/test-cases/visual-review-report.json",
