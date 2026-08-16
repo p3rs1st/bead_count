@@ -1000,6 +1000,22 @@ assert(
   "session script shortcut-excluded capture guidance must only include invalid cases outside STALE_SOURCE_ONLY=1",
 );
 const candidateCommandPrefix = `MANUAL_NATIVE_RESULTS_PATH=${nativeManualResultArtifacts.completedCandidatePlaceholder} `;
+const forbiddenFinalizationCandidatePatterns = [
+  nativeManualResultArtifacts.liveResults,
+  `"$REPO_ROOT"/${nativeManualResultArtifacts.liveResults}`,
+  nativeManualResultArtifacts.templateResults,
+  `"$REPO_ROOT"/${nativeManualResultArtifacts.templateResults}`,
+  nativeManualResultArtifacts.deviceDraft,
+  `"$REPO_ROOT"/${nativeManualResultArtifacts.deviceDraft}`,
+  nativeManualResultArtifacts.completedCandidateSkeleton,
+  `"$REPO_ROOT"/${nativeManualResultArtifacts.completedCandidateSkeleton}`,
+  "docs/test-cases/native-manual-result-readiness-report.json",
+  "\"$REPO_ROOT\"/docs/test-cases/native-manual-result-readiness-report.json",
+  "docs/test-cases/native-manual-result-apply-report.json",
+  "\"$REPO_ROOT\"/docs/test-cases/native-manual-result-apply-report.json",
+  "docs/test-cases/native-manual-execution-queue-report.json",
+  "\"$REPO_ROOT\"/docs/test-cases/native-manual-execution-queue-report.json",
+] as const;
 const sessionLines = [
   "#!/usr/bin/env bash",
   "set -euo pipefail",
@@ -1150,7 +1166,7 @@ const sessionLines = [
   "      echo \"MANUAL_NATIVE_RESULTS_PATH must be replaced with a real completed candidate path, not the example placeholder.\" >&2",
   "      return 1",
   "      ;;",
-  "    docs/test-cases/manual-native-results.json|\"$REPO_ROOT\"/docs/test-cases/manual-native-results.json|docs/test-cases/manual-native-results.template.json|\"$REPO_ROOT\"/docs/test-cases/manual-native-results.template.json|docs/test-cases/manual-native-results.device-draft.json|\"$REPO_ROOT\"/docs/test-cases/manual-native-results.device-draft.json|docs/test-cases/manual-native-results.completed-candidate.skeleton.json|\"$REPO_ROOT\"/docs/test-cases/manual-native-results.completed-candidate.skeleton.json|docs/test-cases/native-manual-result-readiness-report.json|\"$REPO_ROOT\"/docs/test-cases/native-manual-result-readiness-report.json|docs/test-cases/native-manual-result-apply-report.json|\"$REPO_ROOT\"/docs/test-cases/native-manual-result-apply-report.json|docs/test-cases/native-manual-execution-queue-report.json|\"$REPO_ROOT\"/docs/test-cases/native-manual-execution-queue-report.json)",
+  `    ${forbiddenFinalizationCandidatePatterns.join("|")})`,
   "      echo \"MANUAL_NATIVE_RESULTS_PATH must point to a separate completed candidate, not $candidate.\" >&2",
   "      return 1",
   "      ;;",
@@ -1926,14 +1942,14 @@ const finalizeForbiddenCandidate = spawnSync(
       ...process.env,
       NATIVE_SESSION_PHASE: "finalize",
       RUN_NATIVE_SESSION: "1",
-      MANUAL_NATIVE_RESULTS_PATH: "docs/test-cases/manual-native-results.json",
+      MANUAL_NATIVE_RESULTS_PATH: nativeManualResultArtifacts.liveResults,
     },
   },
 );
 assert.notEqual(finalizeForbiddenCandidate.status, 0, "session script finalize execution must reject the live result path");
 assert(
   finalizeForbiddenCandidate.stderr.includes("MANUAL_NATIVE_RESULTS_PATH must point to a separate completed candidate") &&
-    finalizeForbiddenCandidate.stderr.includes("docs/test-cases/manual-native-results.json"),
+    finalizeForbiddenCandidate.stderr.includes(nativeManualResultArtifacts.liveResults),
   "session script finalize execution must fail early with a forbidden-candidate-path message",
 );
 
@@ -1973,7 +1989,7 @@ const finalizeDefaultCandidateMissingFile = spawnSync(
       ...process.env,
       NATIVE_SESSION_PHASE: "finalize",
       RUN_NATIVE_SESSION: "1",
-      MANUAL_NATIVE_RESULTS_PATH: "docs/test-cases/manual-native-results.completed-candidate.json",
+      MANUAL_NATIVE_RESULTS_PATH: nativeManualResultArtifacts.completedCandidate,
     },
   },
 );
@@ -1984,7 +2000,7 @@ assert.notEqual(
 );
 assert(
   finalizeDefaultCandidateMissingFile.stderr.includes("must point to an existing completed candidate file") &&
-    finalizeDefaultCandidateMissingFile.stderr.includes("docs/test-cases/manual-native-results.completed-candidate.json"),
+    finalizeDefaultCandidateMissingFile.stderr.includes(nativeManualResultArtifacts.completedCandidate),
   "session script finalize execution must fail early with a missing-default-candidate-file message",
 );
 
