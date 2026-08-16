@@ -465,6 +465,7 @@ const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-session-preflight-report.json");
 const CANDIDATE_SKELETON_PATH = path.join(process.cwd(), nativeManualResultArtifacts.completedCandidateSkeleton);
 const DEFAULT_CANDIDATE_PATH = path.join(process.cwd(), nativeManualResultArtifacts.completedCandidate);
+const LIVE_RESULTS_BASENAME = path.basename(nativeManualResultArtifacts.liveResults);
 const NATIVE_TARGET_SIGNAL_REPORT_ARTIFACT = "docs/test-cases/native-target-signal-report.json";
 const FINALIZE_SESSION_COMMAND = `NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=${nativeManualResultArtifacts.completedCandidatePlaceholder} bash docs/test-cases/native-manual-device-session.sh`;
 const ALL_IN_ONE_SESSION_COMMAND = `NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=${nativeManualResultArtifacts.completedCandidatePlaceholder} bash docs/test-cases/native-manual-device-session.sh`;
@@ -961,7 +962,7 @@ assert(
     sessionShell.includes("gate.shouldRepeatBlockedNativeAttempts === true") &&
     sessionShell.includes("validate_optional_session_gate RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE") &&
     sessionShell.includes("Native/manual session gate must be unset, 0, or 1") &&
-    sessionShell.includes("manual-native-results.json") &&
+    sessionShell.includes(LIVE_RESULTS_BASENAME) &&
     sessionShell.includes("npm run test:native-manual-result-entry-checklist") &&
     sessionShell.includes("docs/test-cases/native-manual-result-entry-checklist.md") &&
     sessionShell.includes("run_candidate_command") &&
@@ -1279,7 +1280,7 @@ const status =
       : "device_connected_prepare_required";
 
 const topLevelTempEntries = readdirSync(ARTIFACT_DIR)
-  .filter((entry) => entry.startsWith(".tmp-") || entry.startsWith("manual-native-results.json.tmp-"))
+  .filter((entry) => entry.startsWith(".tmp-") || entry.startsWith(`${LIVE_RESULTS_BASENAME}.tmp-`))
   .sort();
 
 let report = {
