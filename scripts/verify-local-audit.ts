@@ -702,23 +702,6 @@ const steps: Step[] = [
     ],
   },
   {
-    id: "native-device-evidence-final",
-    command: "npm run test:native-device-evidence",
-    purpose:
-      "Refresh native device evidence after the final case-capture and execution-queue reports so its source snapshots stay current.",
-    requiredArtifacts: ["docs/test-cases/native-device-evidence-report.json"],
-  },
-  {
-    id: "native-manual-capture-commands-final",
-    command: "npm run test:native-manual-capture-commands",
-    purpose:
-      "Refresh the capture helper after the final execution queue so its source snapshot records the current queue hash.",
-    requiredArtifacts: [
-      "docs/test-cases/native-manual-capture-commands-report.json",
-      "docs/test-cases/native-manual-capture-commands.sh",
-    ],
-  },
-  {
     id: "native-manual-next-actions-final",
     command: "npm run test:native-manual-next-actions",
     purpose:
@@ -763,6 +746,23 @@ const steps: Step[] = [
       "Refresh evidence-gap source snapshots after final negative apply validation rewrites the manual/native plan report.",
     requiredArtifacts: ["docs/test-cases/native-manual-evidence-gaps-report.json"],
     restoreDeletedNativeEvidenceBeforeRun: true,
+  },
+  {
+    id: "native-device-evidence-final",
+    command: "npm run test:native-device-evidence",
+    purpose:
+      "Refresh native device evidence after final negative result validation settles the manual plan, case-capture, and execution-queue source snapshots.",
+    requiredArtifacts: ["docs/test-cases/native-device-evidence-report.json"],
+  },
+  {
+    id: "native-manual-capture-commands-final",
+    command: "npm run test:native-manual-capture-commands",
+    purpose:
+      "Refresh the capture helper after final negative result validation settles the manual plan and execution-queue source snapshots.",
+    requiredArtifacts: [
+      "docs/test-cases/native-manual-capture-commands-report.json",
+      "docs/test-cases/native-manual-capture-commands.sh",
+    ],
   },
   {
     id: "native-manual-clean-state-final",
@@ -885,6 +885,13 @@ const steps: Step[] = [
     purpose:
       "Record native launch readiness and mirror the native/manual queue, recommended device-session sequence, and completed-candidate gate.",
     requiredArtifacts: ["docs/test-cases/native-readiness-report.json"],
+  },
+  {
+    id: "test-evidence-integrity-final",
+    command: "npm run test:test-evidence-integrity",
+    purpose:
+      "Refresh saved-evidence integrity after all local-audit report producers have settled their final source snapshots.",
+    requiredArtifacts: ["docs/test-cases/test-evidence-integrity-report.json"],
   },
 ];
 

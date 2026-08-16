@@ -2694,14 +2694,14 @@ const expectedLocalAuditSteps = [
   { id: "native-manual-session-preflight-negative", command: "npm run test:native-manual-session-preflight-negative" },
   { id: "native-manual-handoff", command: "npm run test:native-manual-handoff" },
   { id: "native-manual-execution-queue-final", command: "npm run test:native-manual-execution-queue" },
-  { id: "native-device-evidence-final", command: "npm run test:native-device-evidence" },
-  { id: "native-manual-capture-commands-final", command: "npm run test:native-manual-capture-commands" },
   { id: "native-manual-next-actions-final", command: "npm run test:native-manual-next-actions" },
   { id: "native-result-candidate-init-final-verify", command: "npm run test:native-result-candidate-init-verify" },
   { id: "native-result-readiness-final-noop", command: "npm run test:native-result-readiness" },
   { id: "native-result-apply-post-queue-noop", command: "npm run test:native-result-apply" },
   { id: "native-result-apply-negative-post-queue", command: "npm run test:native-result-apply-negative" },
   { id: "native-manual-evidence-gaps-post-queue-negative", command: "npm run test:native-manual-evidence-gaps" },
+  { id: "native-device-evidence-final", command: "npm run test:native-device-evidence" },
+  { id: "native-manual-capture-commands-final", command: "npm run test:native-manual-capture-commands" },
   { id: "native-manual-clean-state-final", command: "npm run test:native-manual-clean-state" },
   { id: "native-manual-next-actions-clean-state-final", command: "npm run test:native-manual-next-actions" },
   { id: "native-manual-result-entry-checklist-final", command: "npm run test:native-manual-result-entry-checklist" },
@@ -2717,6 +2717,7 @@ const expectedLocalAuditSteps = [
   { id: "native-notes-templates", command: "npm run test:native-notes-templates" },
   { id: "android-emulator-probe", command: "npm run test:android-emulator-probe" },
   { id: "native-readiness", command: "npm run test:native-readiness" },
+  { id: "test-evidence-integrity-final", command: "npm run test:test-evidence-integrity" },
 ] as const;
 const localAuditStepEvidence = `docs/test-cases/local-audit-report.json records ${expectedLocalAuditSteps.length} prerequisite verification steps across typecheck, optional QA tooling, core logic, UI artifacts, native contracts, native readiness, manual plan, and negative result validation`;
 const expectedReadmeEntrypointSourceSnapshotFiles = [
@@ -10079,6 +10080,27 @@ assert(
     localAuditReport.steps.findIndex((step) => step.id === "native-manual-execution-queue-final") <
       localAuditReport.steps.findIndex((step) => step.id === "native-device-evidence-final"),
   "local audit must refresh final native device evidence after case-capture and execution-queue producers",
+);
+assert(
+  localAuditReport.steps.findIndex((step) => step.id === "native-result-apply-negative-post-queue") <
+    localAuditReport.steps.findIndex((step) => step.id === "native-device-evidence-final") &&
+    localAuditReport.steps.findIndex((step) => step.id === "native-result-apply-negative-post-queue") <
+      localAuditReport.steps.findIndex((step) => step.id === "native-manual-capture-commands-final") &&
+    localAuditReport.steps.findIndex((step) => step.id === "native-manual-evidence-gaps-post-queue-negative") <
+      localAuditReport.steps.findIndex((step) => step.id === "native-device-evidence-final") &&
+    localAuditReport.steps.findIndex((step) => step.id === "native-manual-evidence-gaps-post-queue-negative") <
+      localAuditReport.steps.findIndex((step) => step.id === "native-manual-capture-commands-final"),
+  "local audit must settle final manual-plan rewrites before rebuilding native device and capture command snapshots",
+);
+assert(
+  localAuditReport.steps.findIndex((step) => step.id === "native-manual-capture-commands-final") <
+    localAuditReport.steps.findIndex((step) => step.id === "native-case-evidence-queue-preflight"),
+  "local audit must validate queue preflight against the final capture helper",
+);
+assert.equal(
+  localAuditReport.steps[localAuditReport.steps.length - 1]?.id,
+  "test-evidence-integrity-final",
+  "local audit must finish by refreshing saved-evidence integrity after all local report producers",
 );
 assert.deepEqual(
   localAuditReport.steps.filter((step) => !step.passed),
