@@ -830,7 +830,7 @@ assert.equal(
 );
 assert.equal(
   packageJson.scripts["native-manual-post-signal-check"],
-  "NATIVE_SESSION_PHASE=post-signal-check RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+  nativeManualResultArtifactCommands.sessionPostSignalCheck,
   "next-action report requires a short npm entry for the post-signal native/manual gate refresh",
 );
 assert.equal(

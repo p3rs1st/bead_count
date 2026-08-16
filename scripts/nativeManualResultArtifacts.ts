@@ -18,6 +18,9 @@ export const nativeManualResultArtifactCommands = {
   completedCandidateApply: `MANUAL_NATIVE_RESULTS_PATH=${nativeManualResultArtifacts.completedCandidate} npm run test:native-result-apply`,
   placeholderReadiness: `MANUAL_NATIVE_RESULTS_PATH=${nativeManualResultArtifacts.completedCandidatePlaceholder} npm run test:native-result-readiness`,
   placeholderApply: `MANUAL_NATIVE_RESULTS_PATH=${nativeManualResultArtifacts.completedCandidatePlaceholder} npm run test:native-result-apply`,
+  sessionPlan: "bash docs/test-cases/native-manual-device-session.sh",
+  sessionPostSignalCheck:
+    "NATIVE_SESSION_PHASE=post-signal-check RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
   sessionPrepare: "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
   sessionCapturePreflight:
     "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",

@@ -708,7 +708,7 @@ const requiredCommands = [
   "npm run test:native-unblocker",
   "npm run test:native-manual-session-script",
   "npm run native-manual-post-signal-check",
-  "bash docs/test-cases/native-manual-device-session.sh",
+  nativeManualResultArtifactCommands.sessionPlan,
   nativeManualResultArtifactCommands.sessionPrepare,
   nativeManualResultArtifactCommands.sessionCapturePreflight,
   nativeManualResultArtifactCommands.sessionCaptureInteractive,

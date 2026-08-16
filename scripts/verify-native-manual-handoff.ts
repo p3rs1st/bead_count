@@ -2495,7 +2495,7 @@ const requiredRunbookCommands = [
   "RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh",
   "npm run test:native-manual-session-script",
   "npm run native-manual-post-signal-check",
-  "bash docs/test-cases/native-manual-device-session.sh",
+  nativeManualResultArtifactCommands.sessionPlan,
   nativeManualResultArtifactCommands.sessionPrepare,
   nativeManualResultArtifactCommands.sessionCapturePreflight,
   nativeManualResultArtifactCommands.sessionCaptureInteractive,

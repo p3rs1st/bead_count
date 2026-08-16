@@ -616,7 +616,7 @@ assert.equal(packageJson.scripts["test:native-manual-session-script"], "tsx scri
 assert.equal(packageJson.scripts["test:native-manual-session-preflight"], "tsx scripts/verify-native-manual-session-preflight.ts");
 assert.equal(
   packageJson.scripts["native-manual-post-signal-check"],
-  "NATIVE_SESSION_PHASE=post-signal-check RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+  nativeManualResultArtifactCommands.sessionPostSignalCheck,
   "session preflight requires a short npm entry for the post-signal native/manual gate refresh",
 );
 assert.equal(sessionScriptReport.passed, true, "session preflight requires a passing session script report");
@@ -776,7 +776,7 @@ assert.deepEqual(
   [
     {
       phase: "plan",
-      command: "bash docs/test-cases/native-manual-device-session.sh",
+      command: nativeManualResultArtifactCommands.sessionPlan,
       requiresConnectedDevice: false,
     },
     {
