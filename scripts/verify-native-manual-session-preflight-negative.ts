@@ -364,7 +364,7 @@ try {
   negativeCases.push(
     runNegativeCase(
       "reject-created-default-candidate-file",
-      "docs/test-cases/manual-native-results.completed-candidate.json",
+      nativeManualResultArtifacts.completedCandidate,
       "default completed candidate file must remain absent until real execution",
       () => {
         assert(!existsSync(DEFAULT_CANDIDATE), "default candidate must be absent before mutation");
