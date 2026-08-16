@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { deflateSync } from "node:zlib";
+import { nativeManualResultArtifacts } from "./nativeManualResultArtifacts";
 
 type ManualResult = {
   caseId: string;
@@ -36,8 +37,8 @@ type ManualResults = {
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const DEVICE_EVIDENCE_DIR = path.join(ARTIFACT_DIR, "native-device-evidence");
 const DEVICE_EVIDENCE_REPO_DIR = "docs/test-cases/native-device-evidence";
-const DRAFT_RESULTS_PATH = path.join(ARTIFACT_DIR, "manual-native-results.device-draft.json");
-const LIVE_RESULTS_PATH = path.join(ARTIFACT_DIR, "manual-native-results.json");
+const DRAFT_RESULTS_PATH = path.join(process.cwd(), nativeManualResultArtifacts.deviceDraft);
+const LIVE_RESULTS_PATH = path.join(process.cwd(), nativeManualResultArtifacts.liveResults);
 const CASE_ID = "native-pattern-generated-grid";
 const RUNTIME_CASE_ID = "native-runtime-responsiveness";
 const HUMAN_VISUAL_REVIEW_CASE_ID = "human-visual-review";
