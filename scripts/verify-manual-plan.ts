@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { existsSync, lstatSync, mkdirSync, readFileSync, realpathSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { inflateSync } from "node:zlib";
+import { nativeManualResultArtifacts } from "./nativeManualResultArtifacts";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type ManualCase = {
@@ -81,8 +82,8 @@ type ManualPlanCompletionBoundary = {
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const PLAN_PATH = path.join(ARTIFACT_DIR, "manual-native-plan.json");
-const RESULTS_PATH = path.join(ARTIFACT_DIR, "manual-native-results.json");
-const TEMPLATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.template.json");
+const RESULTS_PATH = path.join(process.cwd(), nativeManualResultArtifacts.liveResults);
+const TEMPLATE_PATH = path.join(process.cwd(), nativeManualResultArtifacts.templateResults);
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "manual-native-plan-report.json");
 const RESULTS_OVERRIDE_PATH = process.env.MANUAL_NATIVE_RESULTS_PATH;
 const ALLOW_OVERRIDE_COMPLETION = process.env.MANUAL_NATIVE_RESULTS_ALLOW_OVERRIDE_COMPLETION === "1";
@@ -187,10 +188,11 @@ const buildSourceSnapshots = (resultSourcePath: string) =>
   [
     "scripts/verify-manual-plan.ts",
     "scripts/stableGeneratedReport.ts",
+    "scripts/nativeManualResultArtifacts.ts",
     "scripts/nativeManualCaptureProvenance.ts",
     "scripts/nativeManualMediaEvidence.ts",
     "docs/test-cases/manual-native-plan.json",
-    "docs/test-cases/manual-native-results.template.json",
+    nativeManualResultArtifacts.templateResults,
     repoRelative(resultSourcePath),
   ].map((relativePath) => ({
     file: relativePath,

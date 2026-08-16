@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, statSync, symlinkSync, wri
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { deflateSync } from "node:zlib";
+import { nativeManualResultArtifacts } from "./nativeManualResultArtifacts";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type ManualResult = {
@@ -63,8 +64,8 @@ type ManualPlanNegativeCompletionBoundary = {
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const PLAN_PATH = path.join(ARTIFACT_DIR, "manual-native-plan.json");
-const LIVE_RESULTS_PATH = path.join(ARTIFACT_DIR, "manual-native-results.json");
-const TEMPLATE_RESULTS_PATH = path.join(ARTIFACT_DIR, "manual-native-results.template.json");
+const LIVE_RESULTS_PATH = path.join(process.cwd(), nativeManualResultArtifacts.liveResults);
+const TEMPLATE_RESULTS_PATH = path.join(process.cwd(), nativeManualResultArtifacts.templateResults);
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "manual-native-plan-negative-report.json");
 const TEMP_DIR = path.join(ARTIFACT_DIR, ".tmp-manual-negative");
 const DEVICE_EVIDENCE_DIR = path.join(ARTIFACT_DIR, "native-device-evidence");
@@ -152,9 +153,10 @@ const buildSourceSnapshots = () =>
     "scripts/verify-manual-plan-negative.ts",
     "scripts/stableGeneratedReport.ts",
     "scripts/verify-manual-plan.ts",
+    "scripts/nativeManualResultArtifacts.ts",
     "scripts/nativeManualCaptureProvenance.ts",
     "scripts/nativeManualMediaEvidence.ts",
-    "docs/test-cases/manual-native-results.json",
+    nativeManualResultArtifacts.liveResults,
   ].map((relativePath) => ({
     file: relativePath,
     sha256: sha256File(relativePath),

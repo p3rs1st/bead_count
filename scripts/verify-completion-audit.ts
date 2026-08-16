@@ -2822,11 +2822,12 @@ const expectedDesignSystemSourceSnapshotFiles = [
 const expectedManualPlanSourceSnapshotFiles = [
   "scripts/verify-manual-plan.ts",
   "scripts/stableGeneratedReport.ts",
+  "scripts/nativeManualResultArtifacts.ts",
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
   "docs/test-cases/manual-native-plan.json",
-  "docs/test-cases/manual-native-results.template.json",
-  "docs/test-cases/manual-native-results.json",
+  nativeManualResultArtifacts.templateResults,
+  nativeManualResultArtifacts.liveResults,
 ] as const;
 const expectedNativeManualRunbookSourceSnapshotFiles = [
   "scripts/verify-native-manual-runbook.ts",
@@ -3313,9 +3314,10 @@ const expectedManualPlanNegativeSourceSnapshotFiles = [
   "scripts/verify-manual-plan-negative.ts",
   "scripts/stableGeneratedReport.ts",
   "scripts/verify-manual-plan.ts",
+  "scripts/nativeManualResultArtifacts.ts",
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
-  "docs/test-cases/manual-native-results.json",
+  nativeManualResultArtifacts.liveResults,
 ] as const;
 const expectedNativeUnblockerSourceSnapshotFiles = [
   "scripts/verify-native-unblocker.ts",
