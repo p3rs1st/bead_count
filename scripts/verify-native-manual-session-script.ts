@@ -1619,7 +1619,7 @@ assert(
     ) &&
     dryRun.stdout.includes(`Fallback adb command: ${connectPhase.fallbackAdbCommand} (${connectPhase.fallbackAdbCommandSource})`) &&
     dryRun.stdout.includes("NATIVE_SESSION_PHASE=prepare") &&
-    dryRun.stdout.includes("MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json") &&
+    dryRun.stdout.includes(`MANUAL_NATIVE_RESULTS_PATH=${nativeManualResultArtifacts.completedCandidatePlaceholder}`) &&
     dryRun.stdout.includes("Finalization handoff:") &&
     dryRun.stdout.includes(`  Completed candidate path: ${finalizationHandoff.candidatePath}`) &&
     dryRun.stdout.includes(`  Candidate path placeholder: ${finalizationHandoff.candidatePathPlaceholder}`) &&
