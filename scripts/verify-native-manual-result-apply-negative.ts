@@ -46,6 +46,7 @@ import {
   writeNativeManualWrongOutputVideoStatusFixture,
 } from "./nativeManualSerialMismatchFixture";
 import { nativeManualResultNegativeGuardrailBoundary } from "./nativeManualCompletionBoundary";
+import { nativeManualResultArtifacts } from "./nativeManualResultArtifacts";
 
 type NegativeCase = {
   id: string;
@@ -58,10 +59,10 @@ type NegativeCase = {
 };
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
-const LIVE_RESULTS_PATH = path.join(ARTIFACT_DIR, "manual-native-results.json");
-const TEMPLATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.template.json");
-const DRAFT_PATH = path.join(ARTIFACT_DIR, "manual-native-results.device-draft.json");
-const CANDIDATE_SKELETON_PATH = path.join(ARTIFACT_DIR, "manual-native-results.completed-candidate.skeleton.json");
+const LIVE_RESULTS_PATH = path.join(process.cwd(), nativeManualResultArtifacts.liveResults);
+const TEMPLATE_PATH = path.join(process.cwd(), nativeManualResultArtifacts.templateResults);
+const DRAFT_PATH = path.join(process.cwd(), nativeManualResultArtifacts.deviceDraft);
+const CANDIDATE_SKELETON_PATH = path.join(process.cwd(), nativeManualResultArtifacts.completedCandidateSkeleton);
 const APPLY_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-apply-report.json");
 const QUEUE_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-execution-queue-report.json");
 const READINESS_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-readiness-report.json");
@@ -211,13 +212,14 @@ const buildSourceSnapshots = () =>
     "scripts/verify-native-manual-result-apply-negative.ts",
     "scripts/apply-native-manual-results.ts",
     "scripts/verify-manual-plan.ts",
+    "scripts/nativeManualResultArtifacts.ts",
     "scripts/nativeManualCaptureProvenance.ts",
     "scripts/nativeManualMediaEvidence.ts",
     "scripts/nativeManualSerialMismatchFixture.ts",
-    "docs/test-cases/manual-native-results.json",
-    "docs/test-cases/manual-native-results.template.json",
-    "docs/test-cases/manual-native-results.device-draft.json",
-    "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
+    nativeManualResultArtifacts.liveResults,
+    nativeManualResultArtifacts.templateResults,
+    nativeManualResultArtifacts.deviceDraft,
+    nativeManualResultArtifacts.completedCandidateSkeleton,
   ].map((relativePath) => ({
     file: relativePath,
     sha256: sha256File(relativePath),
