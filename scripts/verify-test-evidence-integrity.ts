@@ -178,6 +178,7 @@ const NATIVE_TARGET_SIGNAL_REPORT_PATH = "docs/test-cases/native-target-signal-r
 const NATIVE_TARGET_SIGNAL_MARKDOWN_PATH = "docs/test-cases/native-target-signal.md";
 const sourceSnapshotPaths = [
   "scripts/verify-test-evidence-integrity.ts",
+  "scripts/verify-process-cleanup.ts",
   "scripts/nativeManualProtectedArtifacts.ts",
   "scripts/nativeManualResultArtifacts.ts",
   STABLE_GENERATED_REPORT_SOURCE_PATH,
@@ -211,7 +212,7 @@ const allowedInvalidSignatureEvidenceFileSet = new Set<string>(allowedInvalidSig
 const expectedCountsByExtension = {
   ".err": 10,
   ".jpg": 9,
-  ".json": 102,
+  ".json": 103,
   ".log": 8,
   ".md": 11,
   ".pid": 8,

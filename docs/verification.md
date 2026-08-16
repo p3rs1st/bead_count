@@ -87,18 +87,20 @@ npm run test:native-manual-session-preflight
 npm run test:native-manual-session-preflight-negative
 npm run test:manual-plan
 npm run test:manual-plan-negative
+npm run test:process-cleanup
 npm run test:local-audit
 npm run test:completion-audit
 ```
 
 `npm run test:web` uses `APP_URL` when provided and otherwise targets `http://localhost:8082`, so keep the Expo Web server running before starting that direct UI test. `npm run test:web-run-report` now owns the default Expo Web server when `APP_URL` is not set: it first reuses `http://localhost:8082` if already reachable, otherwise starts a temporary Expo Web server, waits for it, runs Playwright, writes the report, and cleans the server up.
 
-`npm run test:local-audit` runs the prerequisite verification commands that can execute directly in this shell and writes a summary report. It verifies saved Web artifacts and reuses the existing Android emulator probe report instead of repeating the known no-KVM emulator launch, but it does not start the Expo Web server, replace a fresh `npm run test:web` run, or replace `npm run test:completion-audit`.
+`npm run test:local-audit` runs the prerequisite verification commands that can execute directly in this shell and writes a summary report. It verifies saved Web artifacts, runs the process cleanup guardrail, and reuses the existing Android emulator probe report instead of repeating the known no-KVM emulator launch, but it does not start the Expo Web server, replace a fresh `npm run test:web` run, or replace `npm run test:completion-audit`.
 
 Artifacts written by the verification commands:
 
 - `docs/test-cases/core-report.json`
 - `docs/test-cases/recognition-responsiveness-report.json`
+- `docs/test-cases/process-cleanup-report.json`
 - `docs/test-cases/local-audit-report.json`
 - `docs/test-cases/web-ui-run-report.json`
 - `docs/test-cases/patterns/generated-grid-pattern.jpg`
@@ -484,8 +486,9 @@ Generated cases in `scripts/verify-core.ts`:
    - Blocked or pending results intentionally keep final completion blocked until real device or simulator evidence is filled in.
 
 29. Local audit:
-   - Runs TypeScript checking plus optional QA tooling availability, core, UI artifact, visual review, interaction feedback, disabled-state consistency, design system, native contract, native file helper, native bundle, native launch attempt, native unblocker, native device evidence, native fixture staging, native app launch prep, native case evidence capture, native result draft generation, native result apply no-op verification, native result apply negative verification, native/manual result clean-state verification, native/manual next-action verification, native/manual session-script verification, native/manual session-preflight verification, native/manual session-preflight negative verification, native manual runbook, native manual handoff, native manual execution queue, native direct build attempt, native readiness, manual plan, and manual-plan-negative verifiers.
+   - Runs TypeScript checking plus optional QA tooling availability, process cleanup, core, UI artifact, visual review, interaction feedback, disabled-state consistency, design system, native contract, native file helper, native bundle, native launch attempt, native unblocker, native device evidence, native fixture staging, native app launch prep, native case evidence capture, native result draft generation, native result apply no-op verification, native result apply negative verification, native/manual result clean-state verification, native/manual next-action verification, native/manual session-script verification, native/manual session-preflight verification, native/manual session-preflight negative verification, native manual runbook, native manual handoff, native manual execution queue, native direct build attempt, native readiness, manual plan, and manual-plan-negative verifiers.
    - Records optional `bytedcli aitest` availability with `npm run test:qa-tooling`, which saves `docs/test-cases/qa-tooling-report.json`; on this workstation `bytedcli aitest --help` currently returns generic bytedcli help and `bytedcli aitest skill list` is rejected as an unknown command, so this does not replace repository tests or native/manual evidence.
+   - Verifies process cleanup with `npm run test:process-cleanup`, which saves `docs/test-cases/process-cleanup-report.json` and confirms no Expo, Metro, Playwright, native target wait, native case capture, or phase-gated native/manual session helper process is left running after verification.
    - Reuses the existing `docs/test-cases/android-emulator-probe-report.json` instead of repeating the known no-KVM headless emulator launch.
    - Verifies expected artifacts exist after each locally executable step.
    - Explicitly excludes fresh Playwright Web execution because it requires a running Expo Web server.
@@ -505,6 +508,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Maps every objective requirement to concrete code, test, report, screenshot, or fixture evidence.
    - Verifies the Web UI run report before relying on fresh Playwright Web UI execution.
    - Verifies the local audit report before relying on the locally executable verification sweep.
+   - Verifies the process cleanup report before relying on local verification process hygiene, while keeping it separate from app workflow and native/manual completion evidence.
    - Verifies the current UI artifact manifest and native contract report before relying on them.
    - Verifies the native readiness report before relying on environment capability, native/manual queue, recommended session, or completed-candidate gate claims.
    - Verifies the native unblocker report before relying on current local blocker claims.

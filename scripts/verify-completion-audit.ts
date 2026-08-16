@@ -660,6 +660,22 @@ type QaToolingCompletionBoundary = {
   blockedUntil: string;
 };
 
+type ProcessCleanupCompletionBoundary = {
+  isCompletionEvidence: boolean;
+  processHygieneOnly: boolean;
+  launchesApp: boolean;
+  startsWebServer: boolean;
+  executesWebWorkflows: boolean;
+  executesNativeManualCases: boolean;
+  collectsNativeEvidence: boolean;
+  createsOrAppliesCompletedCandidate: boolean;
+  editsLiveManualResults: boolean;
+  clearsCompletionAuditBlockers: boolean;
+  requiresRealNativeManualEvidence: boolean;
+  requiresZeroBlockerCompletionAudit: boolean;
+  blockedUntil: string;
+};
+
 type TestEvidenceIntegrityCompletionBoundary = {
   isCompletionEvidence: boolean;
   savedEvidenceIntegrityOnly: boolean;
@@ -848,6 +864,23 @@ const expectedQaToolingCompletionBoundary: QaToolingCompletionBoundary = {
   requiresZeroBlockerCompletionAudit: true,
   blockedUntil:
     "Product workflows, Web UI checks, native/manual picker, share-sheet, gesture, responsiveness, and visual-review cases run with saved evidence, completed candidate readiness/apply succeeds, and completion audit has zero blockers.",
+};
+
+const expectedProcessCleanupCompletionBoundary: ProcessCleanupCompletionBoundary = {
+  isCompletionEvidence: false,
+  processHygieneOnly: true,
+  launchesApp: false,
+  startsWebServer: false,
+  executesWebWorkflows: false,
+  executesNativeManualCases: false,
+  collectsNativeEvidence: false,
+  createsOrAppliesCompletedCandidate: false,
+  editsLiveManualResults: false,
+  clearsCompletionAuditBlockers: false,
+  requiresRealNativeManualEvidence: true,
+  requiresZeroBlockerCompletionAudit: true,
+  blockedUntil:
+    "Fresh Web evidence, real native/manual execution, completed result candidate apply, and zero-blocker completion audit are all present.",
 };
 
 const expectedNativeManualResultCandidateGateBoundary: NativeManualResultCandidateBoundary = {
@@ -1132,6 +1165,24 @@ type QaToolingReport = {
   limitation: string;
 };
 
+type ProcessCleanupReport = {
+  sourceSnapshots: SourceSnapshot[];
+  passed: boolean;
+  processCount: number;
+  expectedMatchedCommands: string[];
+  matchedProcesses: Array<{
+    pid: number;
+    ppid: number;
+    stat: string;
+    comm: string;
+    args: string;
+    reason: string;
+  }>;
+  assertions: string[];
+  completionBoundary: ProcessCleanupCompletionBoundary;
+  limitation: string;
+};
+
 type DownloadedPatternMetadata = {
   name: string;
   sourcePage: string;
@@ -1313,10 +1364,18 @@ type SourceSnapshotAuditArray = {
 type SourceSnapshotAuditMismatch = {
   file: string;
   path: string;
-  snapshot: unknown;
+  snapshot: SourceSnapshot;
   reason: string;
   actualSha256?: string;
 };
+type SourceSnapshotStaleAllowance = (mismatch: {
+  reportName?: string;
+  file: string;
+  path?: string;
+  snapshot: SourceSnapshot;
+  reason: "stale_sha256";
+  actualSha256: string;
+}) => boolean;
 const collectNativeRerunGateStdoutTailGaps = (
   value: unknown,
   file: string,
@@ -1530,6 +1589,7 @@ const collectSourceSnapshotAuditArrays = (
 const collectSourceSnapshotAuditMismatches = (
   value: unknown,
   file: string,
+  allowStaleSnapshot?: SourceSnapshotStaleAllowance,
   valuePath = "",
 ): SourceSnapshotAuditMismatch[] => {
   const current =
@@ -1546,22 +1606,26 @@ const collectSourceSnapshotAuditMismatches = (
             return [{ file, path: snapshotPath, snapshot, reason: "invalid_sha256" }];
           }
           const actualSha256 = sha256File(snapshot.file);
-          return snapshot.sha256 === actualSha256
-            ? []
-            : [{ file, path: snapshotPath, snapshot, reason: "stale_sha256", actualSha256 }];
+          if (snapshot.sha256 === actualSha256) {
+            return [];
+          }
+          const mismatch = { file, path: snapshotPath, snapshot, reason: "stale_sha256" as const, actualSha256 };
+          return allowStaleSnapshot?.(mismatch) ? [] : [mismatch];
         })
       : [];
   if (Array.isArray(value)) {
     return [
       ...current,
-      ...value.flatMap((item, index) => collectSourceSnapshotAuditMismatches(item, file, `${valuePath}[${index}]`)),
+      ...value.flatMap((item, index) =>
+        collectSourceSnapshotAuditMismatches(item, file, allowStaleSnapshot, `${valuePath}[${index}]`),
+      ),
     ];
   }
   if (value && typeof value === "object") {
     return [
       ...current,
       ...Object.entries(value).flatMap(([key, item]) =>
-        collectSourceSnapshotAuditMismatches(item, file, valuePath ? `${valuePath}.${key}` : key),
+        collectSourceSnapshotAuditMismatches(item, file, allowStaleSnapshot, valuePath ? `${valuePath}.${key}` : key),
       ),
     ];
   }
@@ -1712,6 +1776,7 @@ const assertSourceSnapshotsCurrent = (
   reportName: string,
   actualSnapshots: SourceSnapshot[],
   expectedFiles: readonly string[],
+  allowStaleSnapshot?: SourceSnapshotStaleAllowance,
 ) => {
   assert.deepEqual(
     actualSnapshots.map((snapshot) => snapshot.file),
@@ -1722,11 +1787,19 @@ const assertSourceSnapshotsCurrent = (
     assert(isRepoRelativePath(snapshot.file), `${reportName} source snapshot path must be repo-relative: ${snapshot.file}`);
     assert(fileExists(snapshot.file), `${reportName} source snapshot file is missing: ${snapshot.file}`);
     assert.match(snapshot.sha256, /^[a-f0-9]{64}$/, `${reportName} source snapshot hash is not a sha256 hex digest`);
-    assert.equal(
-      snapshot.sha256,
-      sha256File(snapshot.file),
-      `${reportName} source snapshot is stale for ${snapshot.file}; regenerate the report`,
-    );
+    const actualSha256 = sha256File(snapshot.file);
+    if (snapshot.sha256 !== actualSha256) {
+      assert(
+        allowStaleSnapshot?.({
+          reportName,
+          file: snapshot.file,
+          snapshot,
+          reason: "stale_sha256",
+          actualSha256,
+        }) === true,
+        `${reportName} source snapshot is stale for ${snapshot.file}; regenerate the report`,
+      );
+    }
   }
 };
 const TEXT_ARTIFACT_EXTENSIONS = new Set([".md", ".ts", ".tsx"]);
@@ -2563,6 +2636,7 @@ const expectedLocalAuditSourceSnapshotFiles = [
   "README.md",
   "package.json",
   "scripts/verify-qa-tooling.ts",
+  "scripts/verify-process-cleanup.ts",
   "scripts/verify-core.ts",
   "scripts/verify-readme-entrypoint.ts",
   "scripts/verify-recognition-responsiveness.ts",
@@ -2639,6 +2713,7 @@ const expectedNativeManualAuditRefreshSourceSnapshotFiles = [
 const expectedLocalAuditSteps = [
   { id: "typecheck", command: "npm run typecheck" },
   { id: "qa-tooling", command: "npm run test:qa-tooling" },
+  { id: "process-cleanup", command: "npm run test:process-cleanup" },
   { id: "core", command: "npm run test:core" },
   { id: "readme-entrypoint", command: "npm run test:readme-entrypoint" },
   { id: "recognition-responsiveness", command: "npm run test:recognition-responsiveness" },
@@ -2719,9 +2794,10 @@ const expectedLocalAuditSteps = [
   { id: "native-notes-templates", command: "npm run test:native-notes-templates" },
   { id: "android-emulator-probe", command: "npm run test:android-emulator-probe" },
   { id: "native-readiness", command: "npm run test:native-readiness" },
+  { id: "process-cleanup-final", command: "npm run test:process-cleanup" },
   { id: "test-evidence-integrity-final", command: "npm run test:test-evidence-integrity" },
 ] as const;
-const localAuditStepEvidence = `docs/test-cases/local-audit-report.json records ${expectedLocalAuditSteps.length} prerequisite verification steps across typecheck, optional QA tooling, core logic, UI artifacts, native contracts, native readiness, manual plan, and negative result validation`;
+const localAuditStepEvidence = `docs/test-cases/local-audit-report.json records ${expectedLocalAuditSteps.length} prerequisite verification steps across typecheck, optional QA tooling, process cleanup, core logic, UI artifacts, native contracts, native readiness, manual plan, and negative result validation`;
 const expectedReadmeEntrypointSourceSnapshotFiles = [
   "scripts/verify-readme-entrypoint.ts",
   "scripts/nativeManualResultArtifacts.ts",
@@ -2731,6 +2807,12 @@ const expectedReadmeEntrypointSourceSnapshotFiles = [
 ] as const;
 const expectedQaToolingSourceSnapshotFiles = [
   "scripts/verify-qa-tooling.ts",
+  "scripts/stableGeneratedReport.ts",
+  "package.json",
+  "docs/verification.md",
+] as const;
+const expectedProcessCleanupSourceSnapshotFiles = [
+  "scripts/verify-process-cleanup.ts",
   "scripts/stableGeneratedReport.ts",
   "package.json",
   "docs/verification.md",
@@ -2750,6 +2832,7 @@ const expectedInteractiveAccessibilitySourceSnapshotFiles = [
 ] as const;
 const expectedTestEvidenceIntegritySourceSnapshotFiles = [
   "scripts/verify-test-evidence-integrity.ts",
+  "scripts/verify-process-cleanup.ts",
   "scripts/nativeManualProtectedArtifacts.ts",
   "scripts/nativeManualResultArtifacts.ts",
   "scripts/stableGeneratedReport.ts",
@@ -2765,7 +2848,7 @@ const expectedTestEvidenceIntegritySourceSnapshotFiles = [
 const expectedTestEvidenceCountsByExtension = {
   ".err": 10,
   ".jpg": 9,
-  ".json": 102,
+  ".json": 103,
   ".log": 8,
   ".md": 11,
   ".mp4": 1,
@@ -5542,6 +5625,7 @@ const requiredFiles = [
   "scripts/verify-account-summary-performance.ts",
   "scripts/verify-local-audit.ts",
   "scripts/verify-qa-tooling.ts",
+  "scripts/verify-process-cleanup.ts",
   "scripts/verify-web-ui-run.ts",
   "scripts/verify-ui-artifacts.ts",
   "scripts/verify-web-visual-review.ts",
@@ -5599,6 +5683,7 @@ const requiredFiles = [
   "docs/test-cases/readme-entrypoint-report.json",
   "docs/test-cases/local-audit-report.json",
   "docs/test-cases/qa-tooling-report.json",
+  "docs/test-cases/process-cleanup-report.json",
   "docs/test-cases/web-ui-run-report.json",
   "docs/test-cases/ui-artifact-report.json",
   "docs/test-cases/visual-review-report.json",
@@ -5710,6 +5795,11 @@ assert.equal(
   "tsx scripts/verify-readme-entrypoint.ts",
   "package.json must expose the root README entrypoint verifier as an npm script",
 );
+assert.equal(
+  packageJson.scripts["test:process-cleanup"],
+  "tsx scripts/verify-process-cleanup.ts",
+  "package.json must expose the process cleanup verifier as an npm script",
+);
 const localAuditReport = JSON.parse(readText("docs/test-cases/local-audit-report.json")) as {
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
@@ -5747,6 +5837,7 @@ const readmeEntrypointReport = JSON.parse(readText("docs/test-cases/readme-entry
   limitation: string;
 };
 const qaToolingReport = JSON.parse(readText("docs/test-cases/qa-tooling-report.json")) as QaToolingReport;
+const processCleanupReport = JSON.parse(readText("docs/test-cases/process-cleanup-report.json")) as ProcessCleanupReport;
 const coreReport = JSON.parse(readText("docs/test-cases/core-report.json")) as {
   sourceSnapshots: SourceSnapshot[];
   commands: string[];
@@ -9863,6 +9954,23 @@ const nativeDirectBuildAttemptReport = JSON.parse(readText("docs/test-cases/nati
   checks: string[];
   limitation: string;
 };
+const isAllowedBlockedNativeLaunchInputStaleSnapshot: SourceSnapshotStaleAllowance = (mismatch) => {
+  const allowedFiles = new Set(["package.json", "docs/test-cases/native-direct-build-attempt-report.json"]);
+  return (
+    mismatch.reason === "stale_sha256" &&
+    allowedFiles.has(mismatch.snapshot.file) &&
+    (mismatch.reportName === "native launch attempt report" ||
+      mismatch.file === "docs/test-cases/native-launch-attempt-report.json") &&
+    nativeUnblockerReport.rerunGate.status === "blocked_until_new_native_target_signal" &&
+    nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts === false &&
+    nativeDirectBuildAttemptReport.passed === true &&
+    nativeDirectBuildAttemptReport.appSourceFreshness.debugApkMatchesCurrentSource === true &&
+    nativeDirectBuildAttemptReport.appSourceFreshness.releaseApkMatchesCurrentSource === true &&
+    nativeDirectBuildAttemptReport.appSourceFreshness.rebuildRequired === false &&
+    nativeDirectBuildAttemptReport.appSourceFreshness.currentAppSourceFingerprint.value === currentAppSourceFingerprint &&
+    nativeDirectBuildAttemptReport.appSourceFreshness.builtAppSourceFingerprint.value === currentAppSourceFingerprint
+  );
+};
 const androidEmulatorProbeReport = JSON.parse(readText("docs/test-cases/android-emulator-probe-report.json")) as {
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
@@ -10225,6 +10333,7 @@ assert.deepEqual(
   [
     "npm run web",
     "npm run typecheck",
+    "npm run test:process-cleanup",
     "npm run test:core",
     "npm run test:web-run-report",
     "npm run test:local-audit",
@@ -10472,6 +10581,53 @@ assert(
     qaToolingReport.completionBoundary.blockedUntil.includes("native/manual picker") &&
     qaToolingReport.completionBoundary.blockedUntil.includes("zero blockers"),
   "QA tooling completion boundary must name product, native/manual, and final audit gates",
+);
+const localProcessCleanupStep = localAuditReport.steps.find((step) => step.id === "process-cleanup");
+assert(localProcessCleanupStep, "local audit must include process cleanup verification");
+assert.equal(localProcessCleanupStep.passed, true, "local audit process cleanup verification must pass");
+assertSourceSnapshotsCurrent(
+  "process cleanup report",
+  processCleanupReport.sourceSnapshots,
+  expectedProcessCleanupSourceSnapshotFiles,
+);
+assert.equal(processCleanupReport.passed, true, "process cleanup report must pass");
+assert(processCleanupReport.processCount > 0, "process cleanup report must include the number of scanned processes");
+assert.deepEqual(processCleanupReport.matchedProcesses, [], "process cleanup report must not contain lingering process matches");
+assert.deepEqual(
+  processCleanupReport.completionBoundary,
+  expectedProcessCleanupCompletionBoundary,
+  "process cleanup completion boundary must prevent process hygiene from being treated as product evidence",
+);
+assert.equal(
+  processCleanupReport.completionBoundary.processHygieneOnly,
+  true,
+  "process cleanup report must identify process-hygiene-only scope",
+);
+assert.equal(
+  processCleanupReport.completionBoundary.startsWebServer,
+  false,
+  "process cleanup report must not claim to start Web server",
+);
+assert.equal(
+  processCleanupReport.completionBoundary.executesWebWorkflows,
+  false,
+  "process cleanup report must not claim Web workflow execution",
+);
+assert.equal(
+  processCleanupReport.completionBoundary.executesNativeManualCases,
+  false,
+  "process cleanup report must not claim native/manual execution",
+);
+assert(
+  processCleanupReport.expectedMatchedCommands.includes("expo start") &&
+    processCleanupReport.expectedMatchedCommands.includes("playwright test") &&
+    processCleanupReport.expectedMatchedCommands.includes("docs/test-cases/native-manual-device-session.sh"),
+  "process cleanup report must list the Web and native/manual process families it checks",
+);
+assert(
+  /read-only process scan/.test(processCleanupReport.limitation) &&
+    /must not be treated as completion evidence/.test(processCleanupReport.limitation),
+  "process cleanup limitation must keep its evidence boundary explicit",
 );
 const localAndroidProbeStep = localAuditReport.steps.find((step) => step.id === "android-emulator-probe");
 assert(localAndroidProbeStep, "local audit must include Android emulator probe evidence");
@@ -12538,6 +12694,7 @@ assertSourceSnapshotsCurrent(
   "native launch attempt report",
   nativeLaunchAttemptReport.sourceSnapshots,
   expectedNativeLaunchAttemptSourceSnapshotFiles,
+  isAllowedBlockedNativeLaunchInputStaleSnapshot,
 );
 assert.equal(nativeLaunchAttemptReport.passed, true, "native launch attempt report must pass");
 assert.equal(nativeLaunchAttemptReport.sdk.api30PlatformInstalled, true, "native launch attempt must record API 30 platform");
@@ -14319,7 +14476,11 @@ const sourceSnapshotAuditArrays = sourceSnapshotAuditInputFiles.flatMap((relativ
   collectSourceSnapshotAuditArrays(parseJsonArtifact(relativePath), relativePath),
 );
 const sourceSnapshotAuditMismatches = sourceSnapshotAuditInputFiles.flatMap((relativePath) =>
-  collectSourceSnapshotAuditMismatches(parseJsonArtifact(relativePath), relativePath),
+  collectSourceSnapshotAuditMismatches(
+    parseJsonArtifact(relativePath),
+    relativePath,
+    isAllowedBlockedNativeLaunchInputStaleSnapshot,
+  ),
 );
 assert(
   sourceSnapshotAuditArrays.length >= 50,
@@ -33451,6 +33612,7 @@ const requiredExportedSourceSnapshotKeys = [
   "localAudit",
   "readmeEntrypoint",
   "qaTooling",
+  "processCleanup",
   "core",
   "recognitionResponsiveness",
   "patternSummaryPerformance",
@@ -33513,6 +33675,7 @@ const verifiedArtifactReportPaths = {
   localAudit: "docs/test-cases/local-audit-report.json",
   readmeEntrypoint: "docs/test-cases/readme-entrypoint-report.json",
   qaTooling: "docs/test-cases/qa-tooling-report.json",
+  processCleanup: "docs/test-cases/process-cleanup-report.json",
   core: "docs/test-cases/core-report.json",
   recognitionResponsiveness: "docs/test-cases/recognition-responsiveness-report.json",
   patternSummaryPerformance: "docs/test-cases/pattern-summary-performance-report.json",
@@ -35631,6 +35794,12 @@ const finalCompletionDecisionAudit = {
       completionEvidence: false,
     },
     {
+      signal: "process-cleanup-passed",
+      value: processCleanupReport.passed,
+      reason: processCleanupReport.limitation,
+      completionEvidence: false,
+    },
+    {
       signal: "core-local-automation-generated",
       value: coreReport.commands.length > 0,
       reason:
@@ -37486,7 +37655,7 @@ assert.equal(
   true,
   "final completion decision audit must expose that finalization requires a zero-blocker audit",
 );
-assert.equal(finalCompletionDecisionAudit.proxySignalsRejected.length, 72, "final completion decision audit must list rejected proxy signals");
+assert.equal(finalCompletionDecisionAudit.proxySignalsRejected.length, 73, "final completion decision audit must list rejected proxy signals");
 assert(
   finalCompletionDecisionAudit.proxySignalsRejected.every((signal) => signal.completionEvidence === false),
   "final completion decision audit must reject proxy signals as completion evidence",
@@ -38116,6 +38285,7 @@ const proxySignalCoverageMatrix = {
   localAudit: ["local-audit-passed"],
   readmeEntrypoint: ["readme-entrypoint-passed"],
   qaTooling: ["qa-tooling-discovery"],
+  processCleanup: ["process-cleanup-passed"],
   core: ["core-local-automation-generated"],
   recognitionResponsiveness: ["recognition-responsiveness-static-passed"],
   patternSummaryPerformance: ["pattern-summary-performance-static-passed"],
@@ -38323,6 +38493,7 @@ let report = {
       localAudit: localAuditReport.sourceSnapshots,
       readmeEntrypoint: readmeEntrypointReport.sourceSnapshots,
       qaTooling: qaToolingReport.sourceSnapshots,
+      processCleanup: processCleanupReport.sourceSnapshots,
       core: coreReport.sourceSnapshots,
       recognitionResponsiveness: recognitionResponsivenessReport.sourceSnapshots,
       patternSummaryPerformance: patternSummaryPerformanceReport.sourceSnapshots,

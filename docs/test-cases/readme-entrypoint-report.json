@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-16T16:33:11.010Z",
+  "generatedAt": "2026-08-16T21:23:28.417Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-readme-entrypoint.ts",
-      "sha256": "da56e56446455294c94f719d7f2713bed7f8dedfb4182838e1948ec6325ab39a"
+      "sha256": "b3d1b956e4b58bb184c386b1c0619ac57874f49473820c429609006267ab8881"
     },
     {
       "file": "scripts/nativeManualResultArtifacts.ts",
@@ -15,11 +15,11 @@
     },
     {
       "file": "README.md",
-      "sha256": "01903688368c56a5cd5e97147cd36dee04fe8ab19d12fcc1d7aaf5dd42963fdf"
+      "sha256": "2b0027b114b1589414738884f460b2b0b9268abf8728fdef61a324d598e6663a"
     },
     {
       "file": "package.json",
-      "sha256": "6436d97b33472b5f8fcbad06f198d8f1d95131ef22e8562e3eef9121185029d8"
+      "sha256": "fa36f8c2537a4dccf44c5c751fcfc66490526ca862b6d415ce2e123b3349f826"
     }
   ],
   "passed": true,
@@ -33,6 +33,7 @@
   "checkedCommands": [
     "npm run web",
     "npm run typecheck",
+    "npm run test:process-cleanup",
     "npm run test:core",
     "npm run test:web-run-report",
     "npm run test:local-audit",
@@ -70,6 +71,7 @@
     "docs/test-cases/completion-audit-report.json",
     "docs/test-cases/completion-audit-summary.md",
     "docs/test-cases/local-audit-report.json",
+    "docs/test-cases/process-cleanup-report.json",
     "docs/test-cases/web-ui-run-report.json",
     "docs/test-cases/manual-native-plan.json",
     "docs/test-cases/native-target-signal.md",

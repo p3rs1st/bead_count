@@ -95,6 +95,7 @@ const wirelessAdbRetryHistoricalCommand =
 const requiredCommands = [
   "npm run web",
   "npm run typecheck",
+  "npm run test:process-cleanup",
   "npm run test:core",
   "npm run test:web-run-report",
   "npm run test:local-audit",
@@ -117,6 +118,7 @@ const requiredReferences = [
   COMPLETION_AUDIT_PATH,
   "docs/test-cases/completion-audit-summary.md",
   "docs/test-cases/local-audit-report.json",
+  "docs/test-cases/process-cleanup-report.json",
   "docs/test-cases/web-ui-run-report.json",
   "docs/test-cases/manual-native-plan.json",
   "docs/test-cases/native-target-signal.md",

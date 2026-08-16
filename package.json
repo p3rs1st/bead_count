@@ -35,6 +35,7 @@
     "typecheck": "tsc --noEmit",
     "test:local-audit": "tsx scripts/verify-local-audit.ts",
     "test:qa-tooling": "tsx scripts/verify-qa-tooling.ts",
+    "test:process-cleanup": "tsx scripts/verify-process-cleanup.ts",
     "test:core": "tsx scripts/verify-core.ts",
     "test:readme-entrypoint": "tsx scripts/verify-readme-entrypoint.ts",
     "test:web-run-report": "tsx scripts/verify-web-ui-run.ts",

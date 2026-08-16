@@ -35,6 +35,7 @@ Core and Web verification:
 
 ```bash
 npm run typecheck
+npm run test:process-cleanup
 npm run test:core
 npm run test:web-run-report
 npm run test:local-audit
@@ -86,6 +87,7 @@ After a real device, KVM-capable host, or stable simulator is available, follow:
 - Native/manual blocker action matrix: `nativeManualBlockerActionMatrix` inside `docs/test-cases/completion-audit-report.json`
 - Native/manual blocker action matrix guide with stale-source recapture plan and per-case execution index: `docs/test-cases/native-manual-blocker-action-matrix.md`
 - Broad local sweep: `docs/test-cases/local-audit-report.json`
+- Process cleanup guardrail: `docs/test-cases/process-cleanup-report.json`
 - Web UI run: `docs/test-cases/web-ui-run-report.json`
 - Native/manual plan: `docs/test-cases/manual-native-plan.json`
 - Native/manual handoff: `docs/test-cases/native-manual-handoff.md`

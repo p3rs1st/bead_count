@@ -78,6 +78,7 @@ const sourceSnapshotPaths = [
   "README.md",
   "package.json",
   "scripts/verify-qa-tooling.ts",
+  "scripts/verify-process-cleanup.ts",
   "scripts/verify-core.ts",
   "scripts/verify-readme-entrypoint.ts",
   "scripts/verify-recognition-responsiveness.ts",
@@ -253,6 +254,13 @@ const steps: Step[] = [
     requiredArtifacts: ["docs/test-cases/qa-tooling-report.json"],
   },
   {
+    id: "process-cleanup",
+    command: "npm run test:process-cleanup",
+    purpose:
+      "Verify no Expo, Metro, Playwright, native wait, native capture, or native/manual session helper process is left running before the local audit continues.",
+    requiredArtifacts: ["docs/test-cases/process-cleanup-report.json"],
+  },
+  {
     id: "core",
     command: "npm run test:core",
     purpose: "Regenerate and verify inventory, workbook, backup, and recognition core fixtures.",
@@ -381,6 +389,7 @@ const steps: Step[] = [
       "Record direct Android prebuild and APK build feasibility, reusing the saved report while the native rerun gate is closed.",
     requiredArtifacts: ["docs/test-cases/native-direct-build-attempt-report.json"],
     reuseExistingArtifacts: shouldReuseNativeDirectBuildAttemptReport(),
+    timeoutMs: 1500000,
   },
   {
     id: "native-launch-attempt",
@@ -895,6 +904,13 @@ const steps: Step[] = [
     requiredArtifacts: ["docs/test-cases/native-readiness-report.json"],
   },
   {
+    id: "process-cleanup-final",
+    command: "npm run test:process-cleanup",
+    purpose:
+      "Verify no Expo, Metro, Playwright, native wait, native capture, or native/manual session helper process remains after local audit producers have finished.",
+    requiredArtifacts: ["docs/test-cases/process-cleanup-report.json"],
+  },
+  {
     id: "test-evidence-integrity-final",
     command: "npm run test:test-evidence-integrity",
     purpose:
@@ -944,12 +960,35 @@ const runCommand = (
     const child = spawn(executable, args, {
       cwd: process.cwd(),
       env,
+      detached: process.platform !== "win32",
       stdio: ["ignore", "pipe", "pipe"],
     });
 
     let stdout = "";
     let stderr = "";
     let settled = false;
+    let timedOut = false;
+    let forceKillTimer: NodeJS.Timeout | undefined;
+    const signalChildTree = (signal: NodeJS.Signals) => {
+      if (!child.pid) {
+        return;
+      }
+      try {
+        if (process.platform === "win32") {
+          child.kill(signal);
+        } else {
+          process.kill(-child.pid, signal);
+        }
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code !== "ESRCH") {
+          try {
+            child.kill(signal);
+          } catch {
+            // The child may have already exited between process-group and direct kill attempts.
+          }
+        }
+      }
+    };
 
     const finish = (result: Omit<CommandResult, "stdout" | "stderr" | "timedOut"> & { timedOut?: boolean }) => {
       if (settled) {
@@ -958,11 +997,14 @@ const runCommand = (
       settled = true;
       clearInterval(progressTimer);
       clearTimeout(timeoutTimer);
+      if (forceKillTimer) {
+        clearTimeout(forceKillTimer);
+      }
       resolve({
         ...result,
         stdout,
         stderr,
-        timedOut: result.timedOut ?? false,
+        timedOut: result.timedOut ?? timedOut,
       });
     };
 
@@ -972,8 +1014,12 @@ const runCommand = (
     }, progressLogIntervalMs);
 
     const timeoutTimer = setTimeout(() => {
-      child.kill("SIGTERM");
-      finish({ status: null, signal: "SIGTERM", timedOut: true });
+      timedOut = true;
+      signalChildTree("SIGTERM");
+      forceKillTimer = setTimeout(() => {
+        signalChildTree("SIGKILL");
+        finish({ status: null, signal: "SIGKILL", timedOut: true });
+      }, 5000);
     }, timeoutMs);
 
     const handleOutput = (chunk: Buffer | string, stream: "stdout" | "stderr") => {

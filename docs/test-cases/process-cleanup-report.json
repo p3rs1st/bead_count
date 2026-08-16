@@ -1,0 +1,88 @@
+{
+  "generatedAt": "2026-08-16T22:58:22.868Z",
+  "sourceSnapshots": [
+    {
+      "file": "scripts/verify-process-cleanup.ts",
+      "sha256": "000a1740e1634e9a0375264cc2eddfabd220367293ed7a10b66aa9607db8f0c5"
+    },
+    {
+      "file": "scripts/stableGeneratedReport.ts",
+      "sha256": "b202cd62a1c44d638a264aa2b6f17f8d37f529a79fe6fa3db8655a5fd85471d3"
+    },
+    {
+      "file": "package.json",
+      "sha256": "fa36f8c2537a4dccf44c5c751fcfc66490526ca862b6d415ce2e123b3349f826"
+    },
+    {
+      "file": "docs/verification.md",
+      "sha256": "dce7342440b2cb153f80f535175e2b7bc2559a95c52da926b1350f69cd4d9619"
+    }
+  ],
+  "passed": true,
+  "processCount": 439,
+  "checkedCurrentPid": 1735483,
+  "checkedParentPid": 1735470,
+  "expectedMatchedCommands": [
+    "expo start",
+    "@expo/cli start",
+    "metro",
+    "playwright test",
+    "scripts/verify-web-ui-run.ts",
+    "scripts/wait-native-target-signal.ts",
+    "scripts/capture-native-case-evidence.ts",
+    "docs/test-cases/native-manual-device-session.sh"
+  ],
+  "matchedProcesses": [],
+  "ps": {
+    "command": "ps -eo pid,ppid,stat,comm,args",
+    "exitCode": 0,
+    "signal": null,
+    "stdoutTail": [
+      "2883287       2 S    elkeid - antiro [elkeid - antiro]",
+      "2883288       2 S    elkeid - dput   [elkeid - dput]",
+      "2883305 2882880 Sl   collector       /etc/sysop/mongoosev3-agent/plugin/collector/collector",
+      "3000852 1548836 Sl+  traex           traex",
+      "3007035   23451 Ss   fish            -fish",
+      "3103108   23451 Ss+  fish            /usr/bin/fish",
+      "3184318   23451 Ss   fish            /usr/bin/fish",
+      "3185989 3184318 Sl+  traex           traex",
+      "3361068   23451 Ss+  fish            /usr/bin/fish",
+      "3399578   23451 Ss+  fish            /usr/bin/fish",
+      "3421845   23451 Ss   fish            -fish",
+      "3546933   23451 Ss   fish            -fish",
+      "3566717   23451 Ss   fish            /usr/bin/fish",
+      "3710687    5390 S    sh              sh -c top -d 30 -c -w 512 -n 120 -b",
+      "3710688 3710687 S    top             top -d 30 -c -w 512 -n 120 -b",
+      "3734311    2512 Ss   real_run        /bin/bash /opt/tiger/consul_deploy/run/uni_client/real_run",
+      "3734314 3734311 Sl   consul          /opt/tiger/consul_deploy/sbin/consul agent -config-file /opt/tiger/consul_deploy/data/config.json",
+      "3845434       1 SLl  ckg_server      /data00/home/liucaiyu/.trae-cn-server/bin/stable-8a263afe89fedaf37754434bce2da8109fd94922-debian10/modules/ckg/binary/ckg_server --port=51000 --version_code=2 --storage_path=/home/liucaiyu/.trae-cn-server/ckg_server --local_embedding=true --embedding_storage_type=sqlite_vec --app_id=6eefa01c-1036-4c7e-9ca5-d891f63bfcd8 --limit_cpu=1 --source_product=native_ide",
+      "3923033 1195746 Sl+  traex           traex",
+      "3998235   23451 Ss+  fish            -fish"
+    ],
+    "stderrTail": []
+  },
+  "assertions": [
+    "no lingering Expo Web server process is visible",
+    "no lingering Metro bundler process is visible for this repo",
+    "no lingering Playwright runner process is visible for this repo",
+    "no lingering Web UI report runner process is visible",
+    "no lingering native target wait or native case capture helper process is visible",
+    "no phase-gated native/manual session shell is visible"
+  ],
+  "completionBoundary": {
+    "isCompletionEvidence": false,
+    "processHygieneOnly": true,
+    "launchesApp": false,
+    "startsWebServer": false,
+    "executesWebWorkflows": false,
+    "executesNativeManualCases": false,
+    "collectsNativeEvidence": false,
+    "createsOrAppliesCompletedCandidate": false,
+    "editsLiveManualResults": false,
+    "clearsCompletionAuditBlockers": false,
+    "requiresRealNativeManualEvidence": true,
+    "requiresZeroBlockerCompletionAudit": true,
+    "blockedUntil": "Fresh Web evidence, real native/manual execution, completed result candidate apply, and zero-blocker completion audit are all present."
+  },
+  "limitation": "This verifier performs a read-only process scan after local verification. It does not start or stop Expo, Metro, Playwright, adb, emulator, picker, share-sheet, gesture, responsiveness, or visual-review workflows; it does not edit manual-native-results.json; and it must not be treated as completion evidence."
+}
