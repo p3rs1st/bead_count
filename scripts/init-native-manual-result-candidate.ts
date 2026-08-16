@@ -60,6 +60,9 @@ const DEFAULT_CANDIDATE_PATH = path.join(process.cwd(), nativeManualResultArtifa
 const LIVE_RESULTS_PATH = path.join(process.cwd(), nativeManualResultArtifacts.liveResults);
 const TEMPLATE_PATH = path.join(process.cwd(), nativeManualResultArtifacts.templateResults);
 const DRAFT_PATH = path.join(process.cwd(), nativeManualResultArtifacts.deviceDraft);
+const TEMPLATE_BASENAME = path.basename(nativeManualResultArtifacts.templateResults);
+const DRAFT_BASENAME = path.basename(nativeManualResultArtifacts.deviceDraft);
+const SKELETON_BASENAME = path.basename(nativeManualResultArtifacts.completedCandidateSkeleton);
 const REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-candidate-init-report.json");
 const EXECUTION_QUEUE_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-execution-queue-report.json");
 const READINESS_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-readiness-report.json");
@@ -264,9 +267,9 @@ const reject = (reason: string): never => {
 };
 const disallowedTargets = [
   [LIVE_RESULTS_PATH, "candidate init target must not be the live manual-native-results.json file"],
-  [TEMPLATE_PATH, "candidate init target must not be the manual-native-results.template.json file"],
-  [DRAFT_PATH, "candidate init target must not be the generated manual-native-results.device-draft.json file"],
-  [SKELETON_PATH, "candidate init target must not be the generated manual-native-results.completed-candidate.skeleton.json file"],
+  [TEMPLATE_PATH, `candidate init target must not be the ${TEMPLATE_BASENAME} file`],
+  [DRAFT_PATH, `candidate init target must not be the generated ${DRAFT_BASENAME} file`],
+  [SKELETON_PATH, `candidate init target must not be the generated ${SKELETON_BASENAME} file`],
   [REPORT_PATH, "candidate init target must not be the native manual result candidate init report"],
   [EXECUTION_QUEUE_REPORT_PATH, "candidate init target must not be the native manual execution queue report"],
   [READINESS_REPORT_PATH, "candidate init target must not be the native manual result readiness report"],
