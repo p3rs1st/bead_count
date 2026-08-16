@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { requiredOutcomeNotesByCase } from "./native-manual-prompts";
 import { nativeManualResultEntryCompletionBoundary } from "./nativeManualCompletionBoundary";
+import { nativeManualResultArtifacts } from "./nativeManualResultArtifacts";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type ManualCase = {
@@ -66,8 +67,8 @@ type ManualPlanReportGate = {
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const PLAN_PATH = path.join(ARTIFACT_DIR, "manual-native-plan.json");
 const PLAN_REPORT_PATH = path.join(ARTIFACT_DIR, "manual-native-plan-report.json");
-const TEMPLATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.template.json");
-const DRAFT_PATH = path.join(ARTIFACT_DIR, "manual-native-results.device-draft.json");
+const TEMPLATE_PATH = path.join(process.cwd(), nativeManualResultArtifacts.templateResults);
+const DRAFT_PATH = path.join(process.cwd(), nativeManualResultArtifacts.deviceDraft);
 const REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-draft-report.json");
 const DEVICE_EVIDENCE_DIR = "docs/test-cases/native-device-evidence";
 const REQUIRED_CASE_IDS = [
@@ -119,6 +120,7 @@ const buildSourceSnapshots = () =>
     "scripts/generate-native-manual-result-draft.ts",
     "scripts/stableGeneratedReport.ts",
     "scripts/native-manual-prompts.ts",
+    "scripts/nativeManualResultArtifacts.ts",
     "scripts/nativeManualCaptureProvenance.ts",
     "scripts/nativeManualMediaEvidence.ts",
     "docs/test-cases/manual-native-plan.json",
@@ -483,7 +485,7 @@ assert(
   "template summary must not look like completed execution evidence",
 );
 assert(
-  !existsSync(path.join(process.cwd(), "docs/test-cases/manual-native-results.device-draft.json")) ||
+  !existsSync(path.join(process.cwd(), nativeManualResultArtifacts.deviceDraft)) ||
     DRAFT_PATH.endsWith("manual-native-results.device-draft.json"),
   "draft generator must not target the live manual-native-results.json file",
 );

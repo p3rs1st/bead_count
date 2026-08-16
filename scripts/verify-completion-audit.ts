@@ -2877,6 +2877,7 @@ const expectedNativeManualDraftSourceSnapshotFiles = [
   "scripts/generate-native-manual-result-draft.ts",
   "scripts/stableGeneratedReport.ts",
   "scripts/native-manual-prompts.ts",
+  "scripts/nativeManualResultArtifacts.ts",
   "scripts/nativeManualCaptureProvenance.ts",
   "scripts/nativeManualMediaEvidence.ts",
   "docs/test-cases/manual-native-plan.json",
