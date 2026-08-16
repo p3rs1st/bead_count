@@ -659,7 +659,7 @@ const sourceSnapshotPaths = [
   "docs/test-cases/native-manual-next-actions-report.json",
   "docs/test-cases/native-manual-execution-queue-report.json",
   "docs/test-cases/native-manual-session-preflight-report.json",
-  "docs/test-cases/manual-native-results.device-draft.json",
+  nativeManualResultArtifacts.deviceDraft,
 ] as const;
 
 const repoPath = (relativePath: string) => path.join(process.cwd(), relativePath);
@@ -900,7 +900,7 @@ const draft = readJson<{
     requiredOutcomeNotes: string[];
     observations: string;
   }>;
-}>("docs/test-cases/manual-native-results.device-draft.json");
+}>(nativeManualResultArtifacts.deviceDraft);
 const draftReport = readJson<{
   passed: boolean;
   draft: string;
@@ -1742,7 +1742,7 @@ assert.equal(evidenceGapsReport.passed, true, "native manual evidence gap report
 assert.equal(evidenceGapsReport.plan, "docs/test-cases/manual-native-plan.json", "evidence gap report must point at plan");
 assert.equal(
   evidenceGapsReport.draft,
-  "docs/test-cases/manual-native-results.device-draft.json",
+  nativeManualResultArtifacts.deviceDraft,
   "evidence gap report must point at generated draft",
 );
 assert.equal(evidenceGapsReport.caseCount, REQUIRED_CASE_IDS.length, "evidence gap report case count changed");
@@ -2189,7 +2189,7 @@ assert.equal(
 assert.equal(candidateInitReport.passed, true, "native manual result candidate init report must pass");
 assert.equal(
   candidateInitReport.skeleton,
-  "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
+  nativeManualResultArtifacts.completedCandidateSkeleton,
   "candidate init report skeleton path changed unexpectedly",
 );
 assert.equal(
@@ -2327,7 +2327,7 @@ assert.equal(applyReport.passed, true, "native manual result apply report must p
 assert.equal(applyReport.status, "not_requested", "apply report must stay no-op without a tester candidate");
 assert.equal(applyReport.applied, false, "apply report must not apply without a tester candidate");
 assert.equal(applyReport.candidate, null, "no-op apply report must not keep a candidate");
-assert.equal(applyReport.target, "docs/test-cases/manual-native-results.json", "apply target changed unexpectedly");
+assert.equal(applyReport.target, nativeManualResultArtifacts.liveResults, "apply target changed unexpectedly");
 assert(
   applyReport.validationCommand.includes("MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:manual-plan") &&
     applyReport.applyCommand.includes("MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-apply"),
@@ -3033,7 +3033,7 @@ let report = {
     capturedArtifacts: caseEvidenceCaptureReport.capturedArtifacts,
   },
   draft: {
-    file: "docs/test-cases/manual-native-results.device-draft.json",
+    file: nativeManualResultArtifacts.deviceDraft,
     report: "docs/test-cases/native-manual-result-draft-report.json",
     overallStatus: draftReport.resultStatus.overallStatus,
     pending: draftReport.resultStatus.pending,
