@@ -129,8 +129,8 @@ const MANUAL_PLAN_PATH = path.join(ARTIFACT_DIR, "manual-native-plan.json");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-readiness-report.json");
 const CANDIDATE_PATH = process.env.MANUAL_NATIVE_RESULTS_PATH;
 const validationCommand = "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:manual-plan";
-const readinessCommand = "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-readiness";
-const applyCommand = "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-apply";
+const readinessCommand = nativeManualResultArtifactCommands.candidatePlaceholderReadiness;
+const applyCommand = nativeManualResultArtifactCommands.candidatePlaceholderApply;
 const DEVICE_EVIDENCE_DIR = "docs/test-cases/native-device-evidence";
 const BASE_DEVICE_EVIDENCE = [
   `${DEVICE_EVIDENCE_DIR}/adb-devices.txt`,

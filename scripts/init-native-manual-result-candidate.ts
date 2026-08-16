@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, lstatSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import type { Stats } from "node:fs";
 import path from "node:path";
-import { nativeManualResultArtifacts } from "./nativeManualResultArtifacts";
+import { nativeManualResultArtifactCommands, nativeManualResultArtifacts } from "./nativeManualResultArtifacts";
 
 type SourceSnapshot = {
   file: string;
@@ -246,9 +246,9 @@ const writeReport = (
     rejectionReason: fields.rejectionReason,
     completionBoundary: candidateInitCompletionBoundary,
     commands: {
-      initCommand: "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-candidate-init",
-      readinessCommand: "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-readiness",
-      applyCommand: "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-apply",
+      initCommand: nativeManualResultArtifactCommands.candidatePlaceholderInit,
+      readinessCommand: nativeManualResultArtifactCommands.candidatePlaceholderReadiness,
+      applyCommand: nativeManualResultArtifactCommands.candidatePlaceholderApply,
     },
     limitation:
       "This helper only initializes a separate completed-candidate JSON from the generated skeleton when MANUAL_NATIVE_RESULTS_PATH explicitly names a target file that does not already exist. It refuses to create the default suggested candidate implicitly, requires all native/manual capture artifacts and canonical notes before creating the explicit default suggested candidate, refuses to overwrite files, symlinks, hardlinks to protected sources, or directories, and rejects the live result, template, draft, and skeleton paths. It does not execute native workflows, remove TODO placeholders, validate manual completion, or edit manual-native-results.json.",

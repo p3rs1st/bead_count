@@ -1372,8 +1372,8 @@ let report = {
     },
     commands: {
       initCommand: nativeManualResultArtifactCommands.completedCandidateInit,
-      readinessCommand: "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-readiness",
-      applyCommand: "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-apply",
+      readinessCommand: nativeManualResultArtifactCommands.candidatePlaceholderReadiness,
+      applyCommand: nativeManualResultArtifactCommands.candidatePlaceholderApply,
     },
     candidateCheckStatus: "blocked_missing_evidence_files",
     candidateCheckBlockedReason:
