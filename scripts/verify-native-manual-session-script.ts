@@ -2015,7 +2015,7 @@ const finalizeMissingFileCandidate = spawnSync(
       ...process.env,
       NATIVE_SESSION_PHASE: "finalize",
       RUN_NATIVE_SESSION: "1",
-      MANUAL_NATIVE_RESULTS_PATH: "docs/test-cases/manual-native-results.completed-candidate.missing.json",
+      MANUAL_NATIVE_RESULTS_PATH: nativeManualResultArtifacts.missingCompletedCandidate,
     },
   },
 );
@@ -2026,7 +2026,7 @@ assert.notEqual(
 );
 assert(
   finalizeMissingFileCandidate.stderr.includes("must point to an existing completed candidate file") &&
-    finalizeMissingFileCandidate.stderr.includes("docs/test-cases/manual-native-results.completed-candidate.missing.json"),
+    finalizeMissingFileCandidate.stderr.includes(nativeManualResultArtifacts.missingCompletedCandidate),
   "session script finalize execution must fail early with a missing-candidate-file message",
 );
 

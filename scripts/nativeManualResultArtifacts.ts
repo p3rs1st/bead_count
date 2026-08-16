@@ -3,6 +3,7 @@ export const nativeManualResultArtifacts = {
   templateResults: "docs/test-cases/manual-native-results.template.json",
   deviceDraft: "docs/test-cases/manual-native-results.device-draft.json",
   completedCandidate: "docs/test-cases/manual-native-results.completed-candidate.json",
+  missingCompletedCandidate: "docs/test-cases/manual-native-results.completed-candidate.missing.json",
   completedCandidateSkeleton: "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
   completedCandidatePlaceholder: "/absolute/path/to/completed-manual-native-results.json",
 } as const;
