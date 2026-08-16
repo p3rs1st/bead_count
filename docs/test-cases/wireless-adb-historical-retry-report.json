@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-16T07:38:15.942Z",
+  "generatedAt": "2026-08-16T15:46:02.480Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-wireless-adb-target.ts",
@@ -11,9 +11,9 @@
     }
   ],
   "passed": true,
-  "status": "historical_retry_not_requested",
+  "status": "historical_retry_did_not_create_target_signal",
   "executionGate": {
-    "enabled": false,
+    "enabled": true,
     "variables": [
       "RUN_WIRELESS_ADB=1",
       "WIRELESS_ADB_RETRY_HISTORICAL=1"
@@ -38,38 +38,46 @@
       {
         "endpoint": "10.90.213.85:34571",
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb connect 10.90.213.85:34571",
-        "exitCode": null,
+        "exitCode": 0,
         "signal": null,
-        "stdoutTail": [],
+        "stdoutTail": [
+          "failed to connect to '10.90.213.85:34571': Connection refused"
+        ],
         "stderrTail": [],
-        "attempted": false
+        "attempted": true
       },
       {
         "endpoint": "10.90.213.85:35317",
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb connect 10.90.213.85:35317",
-        "exitCode": null,
+        "exitCode": 0,
         "signal": null,
-        "stdoutTail": [],
+        "stdoutTail": [
+          "failed to connect to '10.90.213.85:35317': Connection refused"
+        ],
         "stderrTail": [],
-        "attempted": false
+        "attempted": true
       },
       {
         "endpoint": "10.90.213.85:35923",
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb connect 10.90.213.85:35923",
-        "exitCode": null,
+        "exitCode": 0,
         "signal": null,
-        "stdoutTail": [],
+        "stdoutTail": [
+          "failed to connect to '10.90.213.85:35923': Connection refused"
+        ],
         "stderrTail": [],
-        "attempted": false
+        "attempted": true
       },
       {
         "endpoint": "10.90.213.85:44357",
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb connect 10.90.213.85:44357",
-        "exitCode": null,
+        "exitCode": 0,
         "signal": null,
-        "stdoutTail": [],
+        "stdoutTail": [
+          "failed to connect to '10.90.213.85:44357': Connection refused"
+        ],
         "stderrTail": [],
-        "attempted": false
+        "attempted": true
       }
     ]
   },
