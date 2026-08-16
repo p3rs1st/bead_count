@@ -487,7 +487,7 @@ assert(
 );
 assert(
   !existsSync(path.join(process.cwd(), nativeManualResultArtifacts.deviceDraft)) ||
-    DRAFT_PATH.endsWith("manual-native-results.device-draft.json"),
+    DRAFT_PATH.endsWith(path.basename(nativeManualResultArtifacts.deviceDraft)),
   "draft generator must not target the live manual-native-results.json file",
 );
 
