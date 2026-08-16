@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { nativeManualResultEntryCompletionBoundary, type NativeManualCompletionBoundary } from "./nativeManualCompletionBoundary";
-import { nativeManualResultArtifactCommands } from "./nativeManualResultArtifacts";
+import { nativeManualResultArtifactCommands, nativeManualResultArtifacts } from "./nativeManualResultArtifacts";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type ManualCase = {
@@ -79,7 +79,7 @@ const sourceSnapshotPaths = [
   "scripts/nativeManualMediaEvidence.ts",
   "docs/test-cases/manual-native-plan.json",
   "docs/test-cases/manual-native-plan-report.json",
-  "docs/test-cases/manual-native-results.device-draft.json",
+  nativeManualResultArtifacts.deviceDraft,
   "docs/test-cases/native-case-evidence-capture-report.json",
   "docs/test-cases/native-fixture-staging-report.json",
   "docs/test-cases/native-app-launch-prep-report.json",
@@ -144,7 +144,7 @@ const draft = readJson<{
   schemaVersion: number;
   summary: { overallStatus: string; completionClaim: string };
   results: DraftResult[];
-}>("docs/test-cases/manual-native-results.device-draft.json");
+}>(nativeManualResultArtifacts.deviceDraft);
 const caseEvidenceCaptureReport = readJson<{
   passed: boolean;
   commandExamples: Record<string, string>;
@@ -408,7 +408,7 @@ let report = {
     staleEvidenceCount: totalStaleAppSourceFingerprintEvidence,
   },
   plan: "docs/test-cases/manual-native-plan.json",
-  draft: "docs/test-cases/manual-native-results.device-draft.json",
+  draft: nativeManualResultArtifacts.deviceDraft,
   caseCount: requiredCases.length,
   totals: {
     draftEvidence: totalDraftEvidence,
