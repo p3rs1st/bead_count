@@ -2529,7 +2529,7 @@ for (const command of runbookReport.verifiedReferences.commands) {
 }
 
 const boundaryLiterals = [
-  "manual-native-results.device-draft.json",
+  path.basename(nativeManualResultArtifacts.deviceDraft),
   "not execution evidence",
   "must not be treated as completion evidence",
   "Do not mark a case as `passed` from collector output alone",
