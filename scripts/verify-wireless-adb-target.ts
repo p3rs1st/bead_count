@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { nativeManualResultArtifacts } from "./nativeManualResultArtifacts";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type CommandResult = {
@@ -23,7 +24,7 @@ const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
 const ADB = path.join(SDK_ROOT, "platform-tools", "adb");
 const NATIVE_TARGET_SIGNAL_REPORT = "docs/test-cases/native-target-signal-report.json";
 const HISTORICAL_ENDPOINT_SOURCE_PATHS = [
-  "docs/test-cases/manual-native-results.json",
+  nativeManualResultArtifacts.liveResults,
   "docs/test-cases/native-manual-evidence-gaps-report.json",
   "docs/test-cases/native-manual-execution-queue-report.json",
 ] as const;
@@ -386,7 +387,7 @@ let historicalRetryReport = {
     variables: ["RUN_WIRELESS_ADB=1", "WIRELESS_ADB_RETRY_HISTORICAL=1"],
     missingInputs:
       runWirelessAdb && retryHistoricalEndpoints && historicalEndpoints.length === 0
-        ? ["historical adb endpoint evidence in docs/test-cases/manual-native-results.json or native/manual reports"]
+        ? [`historical adb endpoint evidence in ${nativeManualResultArtifacts.liveResults} or native/manual reports`]
         : [],
   },
   historicalEndpoints: {
