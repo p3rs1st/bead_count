@@ -91,7 +91,7 @@ npm run test:local-audit
 npm run test:completion-audit
 ```
 
-`npm run test:web` uses `APP_URL` when provided and otherwise targets `http://localhost:8082`, so keep the Expo Web server running before starting the UI test.
+`npm run test:web` uses `APP_URL` when provided and otherwise targets `http://localhost:8082`, so keep the Expo Web server running before starting that direct UI test. `npm run test:web-run-report` now owns the default Expo Web server when `APP_URL` is not set: it first reuses `http://localhost:8082` if already reachable, otherwise starts a temporary Expo Web server, waits for it, runs Playwright, writes the report, and cleans the server up.
 
 `npm run test:local-audit` runs the prerequisite verification commands that can execute directly in this shell and writes a summary report. It verifies saved Web artifacts and reuses the existing Android emulator probe report instead of repeating the known no-KVM emulator launch, but it does not start the Expo Web server, replace a fresh `npm run test:web` run, or replace `npm run test:completion-audit`.
 
@@ -495,7 +495,8 @@ Generated cases in `scripts/verify-core.ts`:
 
 30. Web UI run report:
    - Runs `npx playwright test --reporter=json` through `npm run test:web-run-report` against `APP_URL`, defaulting to `http://localhost:8082`.
-   - Requires an already running Expo Web server, matching `npm run test:web`.
+   - Reuses an existing default Expo Web server when reachable; otherwise starts and later cleans up a temporary Expo Web server when `APP_URL` is not set.
+   - When `APP_URL` is set, treats the URL as externally managed and does not start or stop that server.
    - Verifies the expected desktop/mobile project matrix and 15 Playwright UI test titles, for 30 total passed tests.
    - Saves `docs/test-cases/web-ui-run-report.json`.
    - This strengthens saved Web execution evidence but still does not execute native picker, share-sheet, gesture, or real-device visual review cases.
@@ -599,7 +600,7 @@ A quick UI capture retry then targeted the earlier successful direct-start shape
 ## Environment Notes
 
 - Playwright Chromium initially failed because `libgbm.so.1` was missing. Installed system package `libgbm1` on 2026-07-27, which also resolved the earlier React Native DevTools shared-library error path for browser startup.
-- Expo Web is currently started outside Playwright and reused by `npm run test:web`; Playwright `webServer` mode was avoided because Expo exited early in this shell mode.
+- Expo Web is still started outside Playwright `webServer` mode. `npm run test:web-run-report` manages a temporary default Expo Web server itself when `APP_URL` is unset, while direct `npm run test:web` still expects a reachable `APP_URL` or `http://localhost:8082`.
 - `test-results/` and `playwright-report/` are ignored; stable screenshots and JSON reports are saved under `docs/test-cases/ui/`.
 
 ## External Pattern Cases

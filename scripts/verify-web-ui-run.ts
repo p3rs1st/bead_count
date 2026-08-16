@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createWriteStream, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import http from "node:http";
+import https from "node:https";
 import path from "node:path";
 import { spawn } from "node:child_process";
 
@@ -58,6 +60,13 @@ type CommandResult = {
   stderr: string;
   error?: Error;
   durationMs: number;
+};
+
+type WebServerHandle = {
+  mode: "provided" | "existing-default" | "managed-default";
+  appUrl: string;
+  logPath?: string;
+  stop: () => Promise<void>;
 };
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
@@ -341,8 +350,133 @@ const readSavedUiReport = (project: string, reportKind: string) => {
   return JSON.parse(readFileSync(reportPath, "utf8")) as SavedUiReport;
 };
 
-const appUrl = process.env.APP_URL ?? "http://localhost:8082";
+const defaultAppUrl = "http://localhost:8082";
+const appUrl = process.env.APP_URL ?? defaultAppUrl;
 const command = "npx playwright test --reporter=json";
+
+const isUrlReachable = (url: string, timeoutMs = 1_000) =>
+  new Promise<boolean>((resolve) => {
+    const parsed = new URL(url);
+    const client = parsed.protocol === "https:" ? https : http;
+    const request = client.get(parsed, (response) => {
+      response.resume();
+      resolve(true);
+    });
+    request.on("error", () => resolve(false));
+    request.setTimeout(timeoutMs, () => {
+      request.destroy();
+      resolve(false);
+    });
+  });
+
+const waitForReachableUrl = async (url: string, timeoutMs: number) => {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    if (await isUrlReachable(url)) {
+      return;
+    }
+    await new Promise((resolve) => setTimeout(resolve, 1_000));
+  }
+  throw new Error(`Timed out waiting for Web app at ${url}`);
+};
+
+const stopChild = (child: ReturnType<typeof spawn>) =>
+  new Promise<void>((resolve) => {
+    if (child.exitCode !== null || child.signalCode !== null) {
+      resolve();
+      return;
+    }
+
+    const killTimer = setTimeout(() => {
+      try {
+        process.kill(-child.pid!, "SIGKILL");
+      } catch {
+        child.kill("SIGKILL");
+      }
+    }, 5_000);
+
+    child.once("close", () => {
+      clearTimeout(killTimer);
+      resolve();
+    });
+    try {
+      process.kill(-child.pid!, "SIGTERM");
+    } catch {
+      child.kill("SIGTERM");
+    }
+  });
+
+const ensureWebServer = async (): Promise<WebServerHandle> => {
+  if (process.env.APP_URL) {
+    return {
+      mode: "provided",
+      appUrl,
+      stop: async () => {},
+    };
+  }
+
+  if (await isUrlReachable(appUrl)) {
+    console.log(`Using existing Expo Web server at ${appUrl}.`);
+    return {
+      mode: "existing-default",
+      appUrl,
+      stop: async () => {},
+    };
+  }
+
+  const parsed = new URL(appUrl);
+  const port = parsed.port || "8082";
+  const logPath = path.join("/tmp", `bead_count_expo_web_${process.pid}.log`);
+  const logStream = createWriteStream(logPath, { flags: "w" });
+  console.log(`Starting temporary Expo Web server at ${appUrl}; log: ${logPath}`);
+  const child = spawn("npx", ["expo", "start", "--web", "--port", port], {
+    cwd: process.cwd(),
+    env: {
+      ...process.env,
+      CI: "1",
+      FORCE_COLOR: "0",
+      NO_COLOR: "1",
+    },
+    detached: true,
+    stdio: ["ignore", "pipe", "pipe"],
+  });
+  child.stdout.pipe(logStream);
+  child.stderr.pipe(logStream);
+  child.unref();
+
+  let serverReady = false;
+  const exitEarly = new Promise<never>((_, reject) => {
+    child.once("close", (status, signal) => {
+      if (!serverReady) {
+        reject(
+          new Error(
+            `Temporary Expo Web server exited before it was reachable: status=${status}, signal=${signal}, log=${logPath}`,
+          ),
+        );
+      }
+    });
+    child.once("error", reject);
+  });
+
+  try {
+    await Promise.race([waitForReachableUrl(appUrl, 120_000), exitEarly]);
+    serverReady = true;
+  } catch (error) {
+    await stopChild(child);
+    logStream.end();
+    throw error;
+  }
+
+  return {
+    mode: "managed-default",
+    appUrl,
+    logPath,
+    stop: async () => {
+      await stopChild(child);
+      await new Promise<void>((resolve) => logStream.end(resolve));
+    },
+  };
+};
 
 const runPlaywrightWithProgress = async (): Promise<CommandResult> => {
   const startedAt = Date.now();
@@ -412,7 +546,14 @@ const runPlaywrightWithProgress = async (): Promise<CommandResult> => {
 };
 
 const main = async () => {
-  const result = await runPlaywrightWithProgress();
+  const webServer = await ensureWebServer();
+  const result = await (async () => {
+    try {
+      return await runPlaywrightWithProgress();
+    } finally {
+      await webServer.stop();
+    }
+  })();
   console.log(`Playwright Web UI verification finished in ${Math.round(result.durationMs / 1000)}s.`);
 
   assert.equal(
@@ -559,6 +700,7 @@ const main = async () => {
     appUrl,
     passed: true,
     durationMs: result.durationMs,
+    webServer,
     projectCount: expectedProjects.length,
     titleCount: expectedTitles.length,
     testCount: tests.length,
