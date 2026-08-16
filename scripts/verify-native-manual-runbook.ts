@@ -326,7 +326,7 @@ const buildSourceSnapshots = () =>
     "scripts/nativeManualResultArtifacts.ts",
     "docs/test-cases/native-manual-runbook.md",
     "docs/test-cases/manual-native-plan.json",
-    "docs/test-cases/manual-native-results.device-draft.json",
+    nativeManualResultArtifacts.deviceDraft,
   ].map((relativePath) => ({
     file: relativePath,
     sha256: sha256File(relativePath),
@@ -925,10 +925,10 @@ const finalizationSequenceArtifacts = [
   "docs/test-cases/native-manual-execution-queue-report.json",
   "docs/test-cases/native-device-evidence/",
   "docs/test-cases/native-manual-result-entry-checklist.md",
-  "docs/test-cases/manual-native-results.completed-candidate.json",
+  nativeManualResultArtifacts.completedCandidate,
   "docs/test-cases/native-manual-result-candidate-init-report.json",
   "docs/test-cases/native-manual-result-readiness-report.json",
-  "docs/test-cases/manual-native-results.json",
+  nativeManualResultArtifacts.liveResults,
   "docs/test-cases/native-manual-result-apply-report.json",
   "docs/test-cases/completion-audit-report.json",
 ] as const;
@@ -1887,7 +1887,7 @@ assert.equal(applyReport.status, "not_requested", "native manual result apply re
 assert.equal(applyReport.applied, false, "native manual result apply report must not apply without a candidate");
 assert.equal(
   applyReport.target,
-  "docs/test-cases/manual-native-results.json",
+  nativeManualResultArtifacts.liveResults,
   "native manual result apply target changed unexpectedly",
 );
 assert(
