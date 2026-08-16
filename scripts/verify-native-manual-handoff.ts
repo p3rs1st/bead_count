@@ -2218,7 +2218,7 @@ assert.equal(candidateInitReport.overwriteRejected, true, "candidate init verifi
 assert.equal(candidateInitReport.symlinkRejected, true, "candidate init verifier must cover symlink target rejection");
 assert.equal(candidateInitReport.directoryRejected, true, "candidate init verifier must cover directory target rejection");
 assert(
-  candidateInitReport.createdTempCandidate.endsWith("manual-native-results.completed-candidate.json") &&
+  candidateInitReport.createdTempCandidate.endsWith(path.basename(nativeManualResultArtifacts.completedCandidate)) &&
     candidateInitReport.createdTempCandidateSha256 === sha256File(candidateInitReport.skeleton),
   "candidate init verifier must prove the temp candidate matches the skeleton",
 );
