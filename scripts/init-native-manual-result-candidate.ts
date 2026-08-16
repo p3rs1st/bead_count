@@ -142,7 +142,7 @@ const buildSourceSnapshots = () =>
     "scripts/init-native-manual-result-candidate.ts",
     "scripts/nativeManualResultArtifacts.ts",
     "docs/test-cases/native-manual-execution-queue-report.json",
-    "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
+    nativeManualResultArtifacts.completedCandidateSkeleton,
   ].map((relativePath) => ({
     file: relativePath,
     sha256: sha256Path(path.join(process.cwd(), relativePath)),
@@ -297,7 +297,7 @@ if (!manualPlanReportGate.sourceSnapshotsCurrent) {
 
 if (!explicitCandidatePath) {
   reject(
-    "MANUAL_NATIVE_RESULTS_PATH must be set to an explicit completed-candidate target; refusing to create docs/test-cases/manual-native-results.completed-candidate.json implicitly",
+    `MANUAL_NATIVE_RESULTS_PATH must be set to an explicit completed-candidate target; refusing to create ${nativeManualResultArtifacts.completedCandidate} implicitly`,
   );
 }
 if (!existsSync(SKELETON_PATH) || !statSync(SKELETON_PATH).isFile() || statSync(SKELETON_PATH).size === 0) {
