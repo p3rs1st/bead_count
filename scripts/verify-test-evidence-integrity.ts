@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSy
 import path from "node:path";
 import { TextDecoder } from "node:util";
 import { forbiddenNativeManualEvidenceFiles } from "./nativeManualProtectedArtifacts";
+import { nativeManualResultArtifacts } from "./nativeManualResultArtifacts";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type EvidenceFile = {
@@ -91,7 +92,7 @@ type TestEvidenceIntegrityCompletionBoundary = {
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "test-evidence-integrity-report.json");
-const DEFAULT_COMPLETED_CANDIDATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.completed-candidate.json");
+const DEFAULT_COMPLETED_CANDIDATE_PATH = path.join(process.cwd(), nativeManualResultArtifacts.completedCandidate);
 const SCRIPTS_DIR = path.join(process.cwd(), "scripts");
 const STABLE_GENERATED_REPORT_SOURCE_PATH = "scripts/stableGeneratedReport.ts";
 const VOLATILE_GENERATED_AT_REPORT_SCRIPTS = [
