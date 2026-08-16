@@ -1082,7 +1082,7 @@ const requiredLiterals = [
   "requiredEvidenceChecklist",
   "requiredStepChecklist",
   "expectedResultChecklist",
-  "manual-native-results.device-draft.json",
+  path.basename(nativeManualResultArtifacts.deviceDraft),
   "native-manual-evidence-gaps-report.json",
   "npm run test:native-manual-evidence-gaps",
   "native-manual-result-candidate-init-report.json",
