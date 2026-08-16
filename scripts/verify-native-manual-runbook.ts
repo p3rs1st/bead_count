@@ -1099,7 +1099,7 @@ const requiredLiterals = [
   "refuses to overwrite files",
   "refuses to overwrite files, symlinks, hardlinks to protected sources, or directories",
   "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:manual-plan",
-  "rejects symlink or directory candidates, `manual-native-results.template.json`, `manual-native-results.device-draft.json`, `manual-native-results.completed-candidate.skeleton.json`, the live `manual-native-results.json`, candidate-init/apply/queue/readiness report-shaped files, and malformed manual summaries or result objects as direct sources",
+  `rejects symlink or directory candidates, \`${path.basename(nativeManualResultArtifacts.templateResults)}\`, \`${path.basename(nativeManualResultArtifacts.deviceDraft)}\`, \`${path.basename(nativeManualResultArtifacts.completedCandidateSkeleton)}\`, the live \`${path.basename(nativeManualResultArtifacts.liveResults)}\`, candidate-init/apply/queue/readiness report-shaped files, and malformed manual summaries or result objects as direct sources`,
   "rejects live, template, generated-draft, candidate-skeleton, candidate-init/apply/queue/readiness report path",
   "invalid-JSON, symlink, hardlink-to-disallowed-source, directory, report-shaped",
   "missing or wrong schema version",
