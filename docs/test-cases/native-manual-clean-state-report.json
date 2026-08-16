@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-16T14:27:28.166Z",
+  "generatedAt": "2026-08-16T14:38:58.843Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-clean-state.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/nativeManualResultArtifacts.ts",
-      "sha256": "a0793b6389a57f49dbc235d2d78c59d689ce005ef0ac4334f03e4cb3a03f3d6c"
+      "sha256": "7e1ad71751dbcfba00cb0f7a8a1e6b2f4fe449719415ea68d2a9fcaaa1741d55"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -23,7 +23,7 @@
     },
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
-      "sha256": "4af90ed1b56ab02e47cf9fffbff121ccb7cbc5a8e9b6c63d2281985721783a2c"
+      "sha256": "8409235fb1b8229400f0a3ab7111e0b65335310aecdf098042fca0392792c379"
     },
     {
       "file": "scripts/verify-native-manual-result-readiness-negative.ts",
@@ -31,7 +31,7 @@
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "5090c3d0588600edfe9e3cf1e4587eff1328d3a3c46a18d0069ab499c8874557"
+      "sha256": "5a1b6088eba8cd6df6b0c29dd8118ec0b1243e1bf42a4cb01d7d0fbfca918fa0"
     },
     {
       "file": "scripts/verify-native-manual-result-apply-negative.ts",
@@ -47,27 +47,27 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "2bb88b827c7e6a750ac4441ef64a39a4942bea5e97ba387992107324872470ad"
+      "sha256": "9c19ce12e342bcd5670c63db9b0053830255a54d277d114b788684c8ca24be1e"
     },
     {
       "file": "docs/test-cases/native-manual-result-candidate-init-report.json",
-      "sha256": "573545916537b36836a10d8a06de4f2f62e8415abc4bef474907e49e1d6633a7"
+      "sha256": "f41dcd089f83c9f4ab3a6df5d587abd8103462d31a330540b401c661636bc78f"
     },
     {
       "file": "docs/test-cases/native-manual-result-readiness-report.json",
-      "sha256": "0f79fd464cf07b5120314cd567cb4848bdb231a06e16759164b21a31837c5762"
+      "sha256": "e31f05dedd11b6d2624681b58096ad3a355247f7d62408cfb0c2e0f13d1e4590"
     },
     {
       "file": "docs/test-cases/native-manual-result-readiness-negative-report.json",
-      "sha256": "cc8da2c072f51a13fee450cf5bc37896241c2f717c5111ca3d635ea415cf1357"
+      "sha256": "f1ebab61cc4ef9a79a6fdfca1f35e7a477c8d391c46f8bbef93e89e0ef13e05e"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "a3b043663bb7f2f8c31d8380442799eb3d5dcd1b2c643bc8b10125c2e594e4b2"
+      "sha256": "2d574f291cef37b288f5e126c8ef386550b3f49ab906ca9d64aa348eca929732"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
-      "sha256": "f42a5613f1f9a794e5063c289c5af7c776860cdc075c787817506915cbec35ce"
+      "sha256": "0e85bbea5d25bf01d721d33543f537065cb2124a4bf0265034ad4682dbdde8b3"
     }
   ],
   "passed": true,
@@ -123,6 +123,7 @@
       "completedCandidatePlaceholder": "/absolute/path/to/completed-manual-native-results.json"
     },
     "expectedCommands": {
+      "candidatePlaceholderManualPlan": "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:manual-plan",
       "candidatePlaceholderInit": "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-candidate-init",
       "candidatePlaceholderReadiness": "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-readiness",
       "candidatePlaceholderApply": "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-apply",

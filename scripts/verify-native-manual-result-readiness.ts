@@ -128,7 +128,7 @@ const MANUAL_PLAN_REPORT_PATH = path.join(ARTIFACT_DIR, "manual-native-plan-repo
 const MANUAL_PLAN_PATH = path.join(ARTIFACT_DIR, "manual-native-plan.json");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-readiness-report.json");
 const CANDIDATE_PATH = process.env.MANUAL_NATIVE_RESULTS_PATH;
-const validationCommand = "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:manual-plan";
+const validationCommand = nativeManualResultArtifactCommands.candidatePlaceholderManualPlan;
 const readinessCommand = nativeManualResultArtifactCommands.candidatePlaceholderReadiness;
 const applyCommand = nativeManualResultArtifactCommands.candidatePlaceholderApply;
 const DEVICE_EVIDENCE_DIR = "docs/test-cases/native-device-evidence";

@@ -124,7 +124,7 @@ const MANUAL_PLAN_PATH = path.join(ARTIFACT_DIR, "manual-native-plan.json");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-apply-report.json");
 const CANDIDATE_PATH = process.env.MANUAL_NATIVE_RESULTS_PATH;
 const FORCE_POSTCHECK_FAILURE = process.env.MANUAL_NATIVE_RESULT_APPLY_FORCE_POSTCHECK_FAILURE === "1";
-const validationCommand = "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:manual-plan";
+const validationCommand = nativeManualResultArtifactCommands.candidatePlaceholderManualPlan;
 const applyCommand = nativeManualResultArtifactCommands.candidatePlaceholderApply;
 const DEVICE_EVIDENCE_DIR = "docs/test-cases/native-device-evidence";
 const BASE_DEVICE_EVIDENCE = [

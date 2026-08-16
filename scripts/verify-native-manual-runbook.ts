@@ -1098,7 +1098,7 @@ const requiredLiterals = [
   "overallStatus: pending",
   "refuses to overwrite files",
   "refuses to overwrite files, symlinks, hardlinks to protected sources, or directories",
-  "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:manual-plan",
+  nativeManualResultArtifactCommands.candidatePlaceholderManualPlan,
   `rejects symlink or directory candidates, \`${path.basename(nativeManualResultArtifacts.templateResults)}\`, \`${path.basename(nativeManualResultArtifacts.deviceDraft)}\`, \`${path.basename(nativeManualResultArtifacts.completedCandidateSkeleton)}\`, the live \`${path.basename(nativeManualResultArtifacts.liveResults)}\`, candidate-init/apply/queue/readiness report-shaped files, and malformed manual summaries or result objects as direct sources`,
   "rejects live, template, generated-draft, candidate-skeleton, candidate-init/apply/queue/readiness report path",
   "invalid-JSON, symlink, hardlink-to-disallowed-source, directory, report-shaped",
@@ -1893,8 +1893,8 @@ assert.equal(
   "native manual result apply target changed unexpectedly",
 );
 assert(
-  applyReport.validationCommand.includes("MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:manual-plan") &&
-    applyReport.applyCommand.includes("MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-apply"),
+  applyReport.validationCommand.includes(nativeManualResultArtifactCommands.candidatePlaceholderManualPlan) &&
+    applyReport.applyCommand.includes(nativeManualResultArtifactCommands.candidatePlaceholderApply),
   "native manual result apply report must document the candidate validation commands",
 );
 assert(

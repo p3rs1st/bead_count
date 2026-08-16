@@ -2329,8 +2329,8 @@ assert.equal(applyReport.applied, false, "apply report must not apply without a 
 assert.equal(applyReport.candidate, null, "no-op apply report must not keep a candidate");
 assert.equal(applyReport.target, nativeManualResultArtifacts.liveResults, "apply target changed unexpectedly");
 assert(
-  applyReport.validationCommand.includes("MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:manual-plan") &&
-    applyReport.applyCommand.includes("MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-apply"),
+  applyReport.validationCommand.includes(nativeManualResultArtifactCommands.candidatePlaceholderManualPlan) &&
+    applyReport.applyCommand.includes(nativeManualResultArtifactCommands.candidatePlaceholderApply),
   "apply report must expose validation and apply commands",
 );
 assert(

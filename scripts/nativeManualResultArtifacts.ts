@@ -9,6 +9,7 @@ export const nativeManualResultArtifacts = {
 } as const;
 
 export const nativeManualResultArtifactCommands = {
+  candidatePlaceholderManualPlan: "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:manual-plan",
   candidatePlaceholderInit: "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-candidate-init",
   candidatePlaceholderReadiness: "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-readiness",
   candidatePlaceholderApply: "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-apply",
