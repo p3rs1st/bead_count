@@ -160,10 +160,10 @@ const sourceSnapshotPaths = [
   "scripts/nativeManualMediaEvidence.ts",
   "scripts/verify-manual-plan.ts",
   "docs/test-cases/manual-native-plan.json",
-  "docs/test-cases/manual-native-results.json",
-  "docs/test-cases/manual-native-results.template.json",
-  "docs/test-cases/manual-native-results.device-draft.json",
-  "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
+  nativeManualResultArtifacts.liveResults,
+  nativeManualResultArtifacts.templateResults,
+  nativeManualResultArtifacts.deviceDraft,
+  nativeManualResultArtifacts.completedCandidateSkeleton,
 ] as const;
 
 const sha256File = (filePath: string) => createHash("sha256").update(readFileSync(filePath)).digest("hex");
