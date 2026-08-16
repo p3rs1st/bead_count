@@ -2960,7 +2960,7 @@ const connectedDeviceQuickStart: ConnectedDeviceQuickStart = {
     `Rerun \`${preflightSessionCommand}\` after prepare.`,
     `Run \`${capturePreflightSessionCommand}\`.`,
     `Run \`${captureInteractiveSessionCommand}\`.`,
-    "Fill `docs/test-cases/native-manual-result-entry-checklist.md`, then initialize `docs/test-cases/manual-native-results.completed-candidate.json`.",
+    `Fill \`docs/test-cases/native-manual-result-entry-checklist.md\`, then initialize \`${nativeManualResultArtifacts.completedCandidate}\`.`,
     `Run \`${candidateReadinessCommand}\`.`,
     `Run \`${candidateApplyCommand}\`.`,
     `Optionally run \`${finalizeSessionCommand}\` as the session-wrapper finalization check.`,
