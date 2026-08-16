@@ -644,10 +644,10 @@ assert.equal(
 
 const requiredFiles = [
   "docs/test-cases/manual-native-plan.json",
-  "docs/test-cases/manual-native-results.completed-candidate.json",
-  "docs/test-cases/manual-native-results.json",
-  "docs/test-cases/manual-native-results.template.json",
-  "docs/test-cases/manual-native-results.device-draft.json",
+  nativeManualResultArtifacts.completedCandidate,
+  nativeManualResultArtifacts.liveResults,
+  nativeManualResultArtifacts.templateResults,
+  nativeManualResultArtifacts.deviceDraft,
   "docs/test-cases/native-manual-result-draft-report.json",
   "docs/test-cases/native-manual-result-entry-checklist.md",
   "docs/test-cases/native-manual-result-entry-checklist-report.json",
@@ -673,7 +673,7 @@ const requiredFiles = [
 ];
 for (const relativePath of requiredFiles) {
   assert(runbook.includes(relativePath), `runbook does not reference ${relativePath}`);
-  if (!relativePath.endsWith("/") && relativePath !== "docs/test-cases/manual-native-results.completed-candidate.json") {
+  if (!relativePath.endsWith("/") && relativePath !== nativeManualResultArtifacts.completedCandidate) {
     assert(existsInRepo(relativePath), `${relativePath} is missing`);
   }
 }
@@ -1594,12 +1594,12 @@ const draftEvidenceCoverage = plan.cases.map((manualCase) => {
 assert.equal(draftReport.passed, true, "native manual result draft report must pass");
 assert.equal(
   draftReport.draft,
-  "docs/test-cases/manual-native-results.device-draft.json",
+  nativeManualResultArtifacts.deviceDraft,
   "native manual result draft report path changed unexpectedly",
 );
 assert.equal(
   draftReport.template,
-  "docs/test-cases/manual-native-results.template.json",
+  nativeManualResultArtifacts.templateResults,
   "native manual result draft report template path changed unexpectedly",
 );
 assert.equal(
@@ -1674,7 +1674,7 @@ assert.equal(evidenceGapsReport.passed, true, "native manual evidence gap report
 assert.equal(evidenceGapsReport.plan, "docs/test-cases/manual-native-plan.json", "evidence gap report plan path changed");
 assert.equal(
   evidenceGapsReport.draft,
-  "docs/test-cases/manual-native-results.device-draft.json",
+  nativeManualResultArtifacts.deviceDraft,
   "evidence gap report draft path changed",
 );
 assert.equal(evidenceGapsReport.caseCount, plan.cases.length, "evidence gap report case count mismatch");
@@ -1776,12 +1776,12 @@ assert(
 assert.equal(candidateInitReport.passed, true, "native manual candidate init report must pass");
 assert.equal(
   candidateInitReport.skeleton,
-  "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
+  nativeManualResultArtifacts.completedCandidateSkeleton,
   "native manual candidate init skeleton path changed unexpectedly",
 );
 assert.equal(
   candidateInitReport.suggestedCandidate,
-  "docs/test-cases/manual-native-results.completed-candidate.json",
+  nativeManualResultArtifacts.completedCandidate,
   "native manual candidate init suggested candidate path changed unexpectedly",
 );
 assert.equal(candidateInitReport.defaultCandidateExists, false, "candidate init verifier must not leave the real suggested candidate behind");
@@ -1792,7 +1792,7 @@ assert.equal(
 );
 assert.equal(
   candidateInitReport.defaultSuggestedCandidateBlockedReport.candidate,
-  "docs/test-cases/manual-native-results.completed-candidate.json",
+  nativeManualResultArtifacts.completedCandidate,
   "candidate init verifier default-target rejection candidate mismatch",
 );
 assert(
