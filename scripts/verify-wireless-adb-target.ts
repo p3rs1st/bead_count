@@ -371,6 +371,7 @@ assert(
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+const preserveExistingHistoricalRetryResult = !retryHistoricalEndpoints && existsSync(HISTORICAL_RETRY_OUTPUT_PATH);
 let historicalRetryReport = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(),
@@ -407,13 +408,28 @@ let historicalRetryReport = {
   limitation:
     "This sidecar only retries adb connect against endpoints found in prior saved native/manual reports. It does not install or launch the app, run native/manual workflows, record case evidence, apply results, or replace the zero-blocker completion audit.",
 };
+if (preserveExistingHistoricalRetryResult) {
+  historicalRetryReport = {
+    ...JSON.parse(readFileSync(HISTORICAL_RETRY_OUTPUT_PATH, "utf8")),
+    generatedAt: new Date().toISOString(),
+    sourceSnapshots: buildSourceSnapshots(),
+  };
+}
 historicalRetryReport = reuseGeneratedAtWhenUnchanged(HISTORICAL_RETRY_OUTPUT_PATH, historicalRetryReport);
 assert.equal(historicalRetryReport.completionBoundary.isCompletionEvidence, false);
-assert.equal(
-  historicalRetryReport.actions.historicalConnects.every((result) => result.attempted === shouldAttemptHistoricalEndpoints),
-  true,
-  "historical retry sidecar must reflect the guarded retry execution state",
-);
+if (preserveExistingHistoricalRetryResult) {
+  assert.equal(
+    historicalRetryReport.actions.historicalConnects.some((result) => result.attempted),
+    true,
+    "ordinary wireless discovery must preserve existing historical retry attempts instead of replacing them with not-requested placeholders",
+  );
+} else {
+  assert.equal(
+    historicalRetryReport.actions.historicalConnects.every((result) => result.attempted === shouldAttemptHistoricalEndpoints),
+    true,
+    "historical retry sidecar must reflect the guarded retry execution state",
+  );
+}
 writeFileSync(HISTORICAL_RETRY_OUTPUT_PATH, `${JSON.stringify(historicalRetryReport, null, 2)}\n`);
 const markdown = [
   "# Wireless ADB Target",
@@ -525,5 +541,5 @@ if (retryHistoricalEndpoints || !existsSync(HISTORICAL_RETRY_MARKDOWN_OUTPUT_PAT
 }
 
 console.log(
-  `Wireless adb target helper generated: status=${report.status}, runGate=${report.executionGate.enabled}, onlineAdb=${report.after.adbDevices.onlineDeviceCount}, mdns=${report.after.adbMdns.discoveredServiceCount}, historicalEndpoints=${report.historicalEndpoints.endpoints.length}, historicalRetry=${historicalRetryReport.executionGate.enabled}.`,
+  `Wireless adb target helper generated: status=${report.status}, runGate=${report.executionGate.enabled}, onlineAdb=${report.after.adbDevices.onlineDeviceCount}, mdns=${report.after.adbMdns.discoveredServiceCount}, historicalEndpoints=${report.historicalEndpoints.endpoints.length}, historicalRetry=${shouldAttemptHistoricalEndpoints}, preservedHistoricalRetry=${preserveExistingHistoricalRetryResult}.`,
 );
