@@ -115,6 +115,8 @@ const PLAN_REPORT_PATH = path.join(ARTIFACT_DIR, "manual-native-plan-report.json
 const RUNBOOK_PATH = path.join(ARTIFACT_DIR, "native-manual-runbook.md");
 const TEMPLATE_PATH = path.join(process.cwd(), nativeManualResultArtifacts.templateResults);
 const DRAFT_PATH = path.join(process.cwd(), nativeManualResultArtifacts.deviceDraft);
+const TEMPLATE_BASENAME = path.basename(nativeManualResultArtifacts.templateResults);
+const DRAFT_BASENAME = path.basename(nativeManualResultArtifacts.deviceDraft);
 const DRAFT_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-draft-report.json");
 const EVIDENCE_GAPS_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-evidence-gaps-report.json");
 const NEXT_ACTIONS_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-next-actions-report.json");
@@ -334,8 +336,8 @@ const buildSourceSnapshots = () =>
 
 assert(existsSync(PLAN_PATH), "manual-native-plan.json is missing");
 assert(existsSync(RUNBOOK_PATH), "native-manual-runbook.md is missing");
-assert(existsSync(TEMPLATE_PATH), "manual-native-results.template.json is missing");
-assert(existsSync(DRAFT_PATH), "manual-native-results.device-draft.json is missing");
+assert(existsSync(TEMPLATE_PATH), `${TEMPLATE_BASENAME} is missing`);
+assert(existsSync(DRAFT_PATH), `${DRAFT_BASENAME} is missing`);
 assert(existsSync(DRAFT_REPORT_PATH), "native-manual-result-draft-report.json is missing");
 assert(existsSync(EVIDENCE_GAPS_REPORT_PATH), "native-manual-evidence-gaps-report.json is missing");
 assert(existsSync(NEXT_ACTIONS_REPORT_PATH), "native-manual-next-actions-report.json is missing");
