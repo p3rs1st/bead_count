@@ -38265,7 +38265,10 @@ let report = {
   nativeManualFinalizationSequenceAudit,
   evidenceIntegrityGuardrailAudit,
   localEvidenceCoverageAudit,
+  localActionableCompletionGaps: localActionableGapSummary.localActionableBlockedExitCriteriaCount,
+  nativeTargetManualBlockedExitCriteria: localActionableGapSummary.nativeTargetOrManualBlockedExitCriteriaCount,
   localActionableGapSummary,
+  currentActionBoundarySummary,
   finalCompletionDecisionAudit,
   preSignalExecutableCommandAudit,
   proxySignalCoverageAudit,
@@ -38932,6 +38935,26 @@ assert.deepEqual(
   report.preSignalExecutableCommandAudit,
   preSignalExecutableCommandAudit,
   "completion audit report top-level pre-signal executable command audit must mirror the audited command boundary",
+);
+assert.equal(
+  report.localActionableCompletionGaps,
+  localActionableGapSummary.localActionableBlockedExitCriteriaCount,
+  "completion audit report top-level local actionable gap count must mirror the local-actionable gap summary",
+);
+assert.equal(
+  report.nativeTargetManualBlockedExitCriteria,
+  localActionableGapSummary.nativeTargetOrManualBlockedExitCriteriaCount,
+  "completion audit report top-level native/manual blocked criterion count must mirror the local-actionable gap summary",
+);
+assert.deepEqual(
+  report.currentActionBoundarySummary,
+  currentActionBoundarySummary,
+  "completion audit report top-level current action boundary summary must mirror the audited safe-action boundary",
+);
+assert.equal(
+  report.currentActionBoundarySummary.allowedNowCompletionEvidenceCount,
+  0,
+  "completion audit report top-level current action boundary summary must prove allowed-now actions are not completion evidence",
 );
 assert.equal(
   report.preSignalExecutableCommandAudit.unexpectedExecutableDeferredCommands.length,
