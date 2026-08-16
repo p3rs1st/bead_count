@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import { nativeManualResultArtifactCommands } from "./nativeManualResultArtifacts";
+import { nativeManualResultArtifactCommands, nativeManualResultArtifacts } from "./nativeManualResultArtifacts";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type CommandResult = {
@@ -339,7 +339,7 @@ let report = {
         `Refresh npm run test:native-readiness and use ${NATIVE_READINESS_REPORT_ARTIFACT} nativeManualCaseNextSteps for the per-case CASE_ID/CAPTURE_LABEL commands.`,
         `Refresh npm run test:native-manual-handoff and use ${NATIVE_MANUAL_HANDOFF_ARTIFACT} Case Next Steps for the connected-device handoff table.`,
         "Execute docs/test-cases/manual-native-plan.json.",
-        "Record native picker, share-sheet, gesture, responsiveness, and visual evidence in docs/test-cases/manual-native-results.completed-candidate.json, then run readiness and apply so the helper writes docs/test-cases/manual-native-results.json.",
+        `Record native picker, share-sheet, gesture, responsiveness, and visual evidence in ${nativeManualResultArtifacts.completedCandidate}, then run readiness and apply so the helper writes ${nativeManualResultArtifacts.liveResults}.`,
       ]
     : [
         `Use ${ADB} directly if adb is not on PATH.`,
@@ -351,7 +351,7 @@ let report = {
         `Then refresh npm run test:native-readiness and use ${NATIVE_READINESS_REPORT_ARTIFACT} nativeManualCaseNextSteps for the per-case CASE_ID/CAPTURE_LABEL commands.`,
         `Then refresh npm run test:native-manual-handoff and use ${NATIVE_MANUAL_HANDOFF_ARTIFACT} Case Next Steps for the connected-device handoff table.`,
         "Then run the native/manual cases in docs/test-cases/manual-native-plan.json.",
-        "Then record native picker, share-sheet, gesture, responsiveness, and visual evidence in docs/test-cases/manual-native-results.completed-candidate.json, then run readiness and apply so the helper writes docs/test-cases/manual-native-results.json.",
+        `Then record native picker, share-sheet, gesture, responsiveness, and visual evidence in ${nativeManualResultArtifacts.completedCandidate}, then run readiness and apply so the helper writes ${nativeManualResultArtifacts.liveResults}.`,
         "Re-run npm run test:native-unblocker, npm run test:manual-plan, and npm run test:completion-audit after applying the completed candidate.",
       ],
   limitation:
@@ -437,12 +437,14 @@ assert(
   "native unblocker next actions must point to the per-case native/manual command sources",
 );
 assert(
-  report.nextActions.every((action) => action !== "Record native picker, share-sheet, gesture, responsiveness, and visual evidence in docs/test-cases/manual-native-results.json.") &&
+  report.nextActions.every(
+    (action) => action !== `Record native picker, share-sheet, gesture, responsiveness, and visual evidence in ${nativeManualResultArtifacts.liveResults}.`,
+  ) &&
     report.nextActions.some(
       (action) =>
-        action.includes("docs/test-cases/manual-native-results.completed-candidate.json") &&
+        action.includes(nativeManualResultArtifacts.completedCandidate) &&
         action.includes("readiness and apply") &&
-        action.includes("helper writes docs/test-cases/manual-native-results.json"),
+        action.includes(`helper writes ${nativeManualResultArtifacts.liveResults}`),
     ),
   "native unblocker next actions must route result entry through the completed candidate and apply helper",
 );
