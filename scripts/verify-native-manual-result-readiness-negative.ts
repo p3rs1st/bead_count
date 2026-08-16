@@ -65,6 +65,9 @@ const LIVE_RESULTS_PATH = path.join(process.cwd(), nativeManualResultArtifacts.l
 const TEMPLATE_PATH = path.join(process.cwd(), nativeManualResultArtifacts.templateResults);
 const DRAFT_PATH = path.join(process.cwd(), nativeManualResultArtifacts.deviceDraft);
 const CANDIDATE_SKELETON_PATH = path.join(process.cwd(), nativeManualResultArtifacts.completedCandidateSkeleton);
+const TEMPLATE_BASENAME = path.basename(nativeManualResultArtifacts.templateResults);
+const DRAFT_BASENAME = path.basename(nativeManualResultArtifacts.deviceDraft);
+const CANDIDATE_SKELETON_BASENAME = path.basename(nativeManualResultArtifacts.completedCandidateSkeleton);
 const APPLY_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-apply-report.json");
 const QUEUE_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-execution-queue-report.json");
 const READINESS_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-readiness-report.json");
@@ -241,9 +244,9 @@ const buildLiveQueueEnv = () => {
 };
 
 assert(existsSync(LIVE_RESULTS_PATH), "manual-native-results.json is missing");
-assert(existsSync(TEMPLATE_PATH), "manual-native-results.template.json is missing");
-assert(existsSync(DRAFT_PATH), "manual-native-results.device-draft.json is missing");
-assert(existsSync(CANDIDATE_SKELETON_PATH), "manual-native-results.completed-candidate.skeleton.json is missing");
+assert(existsSync(TEMPLATE_PATH), `${TEMPLATE_BASENAME} is missing`);
+assert(existsSync(DRAFT_PATH), `${DRAFT_BASENAME} is missing`);
+assert(existsSync(CANDIDATE_SKELETON_PATH), `${CANDIDATE_SKELETON_BASENAME} is missing`);
 assert(existsSync(APPLY_REPORT_PATH), "native-manual-result-apply-report.json is missing");
 assert(existsSync(QUEUE_REPORT_PATH), "native-manual-execution-queue-report.json is missing");
 assert(existsSync(READINESS_REPORT_PATH), "native-manual-result-readiness-report.json is missing");
