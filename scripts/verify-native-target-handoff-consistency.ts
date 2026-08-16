@@ -375,7 +375,7 @@ assert(
   "handoff connected-device sequence must include wireless adb discovery, pair, connect, and historical retry commands before post-signal refresh",
 );
 assert(
-  handoffPostSignalCommands.includes("NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh"),
+  handoffPostSignalCommands.includes(nativeManualResultArtifactCommands.sessionCaptureInteractive),
   "handoff sequence must include interactive native/manual capture after post-signal gates",
 );
 assert(

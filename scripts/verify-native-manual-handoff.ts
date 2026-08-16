@@ -1297,10 +1297,10 @@ assert.deepEqual(
     "npm run test:native-target-signal",
     "npm run test:native-manual-session-script",
     "npm run native-manual-post-signal-check",
-    "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    nativeManualResultArtifactCommands.sessionPrepare,
     "npm run test:native-manual-session-preflight",
-    "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
-    "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    nativeManualResultArtifactCommands.sessionCapturePreflight,
+    nativeManualResultArtifactCommands.sessionCaptureInteractive,
     "npm run test:native-manual-result-entry-checklist",
     nativeManualResultArtifactCommands.completedCandidateInit,
     nativeManualResultArtifactCommands.completedCandidateReadiness,
@@ -2496,9 +2496,9 @@ const requiredRunbookCommands = [
   "npm run test:native-manual-session-script",
   "npm run native-manual-post-signal-check",
   "bash docs/test-cases/native-manual-device-session.sh",
-  "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
-  "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
-  "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+  nativeManualResultArtifactCommands.sessionPrepare,
+  nativeManualResultArtifactCommands.sessionCapturePreflight,
+  nativeManualResultArtifactCommands.sessionCaptureInteractive,
   FINALIZE_SESSION_COMMAND,
   ALL_IN_ONE_SESSION_COMMAND,
   "npm run test:native-manual-session-preflight",
@@ -2923,15 +2923,13 @@ const refreshTargetSignalCommand = requireRecommendedSessionCommand("npm run tes
 const refreshUnblockerCommand = requireRecommendedSessionCommand("npm run test:native-unblocker");
 const generateSessionScriptCommand = requireRecommendedSessionCommand("npm run test:native-manual-session-script");
 const postSignalCheckCommand = requireRecommendedSessionCommand("npm run native-manual-post-signal-check");
-const prepareSessionCommand = requireRecommendedSessionCommand(
-  "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
-);
+const prepareSessionCommand = requireRecommendedSessionCommand(nativeManualResultArtifactCommands.sessionPrepare);
 const preflightSessionCommand = requireRecommendedSessionCommand("npm run test:native-manual-session-preflight");
 const capturePreflightSessionCommand = requireRecommendedSessionCommand(
-  "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+  nativeManualResultArtifactCommands.sessionCapturePreflight,
 );
 const captureInteractiveSessionCommand = requireRecommendedSessionCommand(
-  "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+  nativeManualResultArtifactCommands.sessionCaptureInteractive,
 );
 const candidateReadinessCommand = requireRecommendedSessionCommand(
   nativeManualResultArtifactCommands.completedCandidateReadiness,

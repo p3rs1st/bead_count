@@ -709,9 +709,9 @@ const requiredCommands = [
   "npm run test:native-manual-session-script",
   "npm run native-manual-post-signal-check",
   "bash docs/test-cases/native-manual-device-session.sh",
-  "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
-  "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
-  "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+  nativeManualResultArtifactCommands.sessionPrepare,
+  nativeManualResultArtifactCommands.sessionCapturePreflight,
+  nativeManualResultArtifactCommands.sessionCaptureInteractive,
   FINALIZE_SESSION_COMMAND,
   ALL_IN_ONE_SESSION_COMMAND,
   "STALE_SOURCE_ONLY=1 NATIVE_SESSION_PHASE=capture-dry-run bash docs/test-cases/native-manual-device-session.sh",
@@ -835,12 +835,8 @@ const sessionScriptIndex = runbook.indexOf("npm run test:native-manual-session-s
 assert(sessionScriptIndex > -1, "runbook must regenerate the session helper after confirming the target signal");
 const postSignalCheckIndex = runbook.indexOf("npm run native-manual-post-signal-check");
 assert(postSignalCheckIndex > -1, "runbook must reference the post-signal native/manual gate refresh command");
-const sessionPrepareIndex = runbook.indexOf(
-  "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
-);
-const sessionCapturePreflightIndex = runbook.indexOf(
-  "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
-);
+const sessionPrepareIndex = runbook.indexOf(nativeManualResultArtifactCommands.sessionPrepare);
+const sessionCapturePreflightIndex = runbook.indexOf(nativeManualResultArtifactCommands.sessionCapturePreflight);
 assert(
   nativeTargetWaitIndex < targetSignalRefreshIndex &&
     nativeTargetWaitIndex < wirelessAdbDiscoverIndex &&
@@ -869,10 +865,10 @@ const postSignalVerificationCommands = [
   "npm run test:native-target-signal",
   "npm run test:native-manual-session-script",
   "npm run native-manual-post-signal-check",
-  "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+  nativeManualResultArtifactCommands.sessionPrepare,
   "npm run test:native-manual-session-preflight",
-  "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
-  "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+  nativeManualResultArtifactCommands.sessionCapturePreflight,
+  nativeManualResultArtifactCommands.sessionCaptureInteractive,
   "npm run test:native-manual-result-entry-checklist",
   nativeManualResultArtifactCommands.completedCandidateInit,
   nativeManualResultArtifactCommands.completedCandidateReadiness,
@@ -911,7 +907,7 @@ const finalizationSequenceCommands = [
   "npm run test:native-target-signal",
   "npm run test:native-unblocker",
   "npm run test:native-manual-session-preflight",
-  "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+  nativeManualResultArtifactCommands.sessionCaptureInteractive,
   nativeManualResultArtifactCommands.completedCandidateInit,
   nativeManualResultArtifactCommands.completedCandidateReadiness,
   nativeManualResultArtifactCommands.completedCandidateApply,
