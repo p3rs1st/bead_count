@@ -113,6 +113,9 @@ const RESULTS_PATH = path.join(process.cwd(), nativeManualResultArtifacts.liveRe
 const TEMPLATE_PATH = path.join(process.cwd(), nativeManualResultArtifacts.templateResults);
 const DRAFT_PATH = path.join(process.cwd(), nativeManualResultArtifacts.deviceDraft);
 const CANDIDATE_SKELETON_PATH = path.join(process.cwd(), nativeManualResultArtifacts.completedCandidateSkeleton);
+const TEMPLATE_BASENAME = path.basename(nativeManualResultArtifacts.templateResults);
+const DRAFT_BASENAME = path.basename(nativeManualResultArtifacts.deviceDraft);
+const CANDIDATE_SKELETON_BASENAME = path.basename(nativeManualResultArtifacts.completedCandidateSkeleton);
 const QUEUE_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-execution-queue-report.json");
 const READINESS_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-readiness-report.json");
 const CANDIDATE_INIT_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-candidate-init-report.json");
@@ -348,9 +351,9 @@ const writeReport = (
 
 const disallowedSources = new Map([
   [path.resolve(RESULTS_PATH), "candidate must be separate from the live manual-native-results.json target"],
-  [path.resolve(TEMPLATE_PATH), "candidate must not be the manual-native-results.template.json placeholder"],
-  [path.resolve(DRAFT_PATH), "candidate must not be the generated manual-native-results.device-draft.json file"],
-  [path.resolve(CANDIDATE_SKELETON_PATH), "candidate must not be the generated manual-native-results.completed-candidate.skeleton.json file"],
+  [path.resolve(TEMPLATE_PATH), `candidate must not be the ${TEMPLATE_BASENAME} placeholder`],
+  [path.resolve(DRAFT_PATH), `candidate must not be the generated ${DRAFT_BASENAME} file`],
+  [path.resolve(CANDIDATE_SKELETON_PATH), `candidate must not be the generated ${CANDIDATE_SKELETON_BASENAME} file`],
   [path.resolve(OUTPUT_PATH), "candidate must not be a native manual result apply report"],
   [path.resolve(QUEUE_REPORT_PATH), "candidate must not be a native manual execution queue report"],
   [path.resolve(CANDIDATE_INIT_REPORT_PATH), "candidate must not be a native manual result candidate init report"],
