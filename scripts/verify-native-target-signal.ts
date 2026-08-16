@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import { nativeManualResultArtifactCommands } from "./nativeManualResultArtifacts";
+import { nativeManualResultArtifactCommands, nativeManualResultArtifacts } from "./nativeManualResultArtifacts";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type CommandResult = {
@@ -672,7 +672,7 @@ assert(
     ? report.nextCommands.includes(nativeManualResultArtifactCommands.completedCandidateInit) &&
         report.nextCommands.includes(nativeManualResultArtifactCommands.completedCandidateReadiness) &&
         report.nextCommands.includes(nativeManualResultArtifactCommands.completedCandidateApply)
-    : report.nextCommands.every((command) => !command.includes("manual-native-results.completed-candidate.json")),
+    : report.nextCommands.every((command) => !command.includes(nativeManualResultArtifacts.completedCandidate)),
   "native target signal next commands must include completed-candidate finalization only when a native target signal is available",
 );
 
