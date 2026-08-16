@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { spawn, spawnSync } from "node:child_process";
+import { nativeManualResultArtifacts } from "./nativeManualResultArtifacts";
 
 type Step = {
   id: string;
@@ -444,8 +445,8 @@ const steps: Step[] = [
     requiredArtifacts: [
       "docs/test-cases/manual-native-plan.json",
       "docs/test-cases/manual-native-plan-report.json",
-      "docs/test-cases/manual-native-results.template.json",
-      "docs/test-cases/manual-native-results.json",
+      nativeManualResultArtifacts.templateResults,
+      nativeManualResultArtifacts.liveResults,
     ],
   },
   {
@@ -478,7 +479,7 @@ const steps: Step[] = [
     command: "npm run test:native-result-draft",
     purpose: "Generate the pending real-device manual result draft from the manual/native plan.",
     requiredArtifacts: [
-      "docs/test-cases/manual-native-results.device-draft.json",
+      nativeManualResultArtifacts.deviceDraft,
       "docs/test-cases/native-manual-result-draft-report.json",
     ],
   },
@@ -490,8 +491,8 @@ const steps: Step[] = [
     requiredArtifacts: [
       "docs/test-cases/manual-native-plan.json",
       "docs/test-cases/manual-native-plan-report.json",
-      "docs/test-cases/manual-native-results.template.json",
-      "docs/test-cases/manual-native-results.json",
+      nativeManualResultArtifacts.templateResults,
+      nativeManualResultArtifacts.liveResults,
     ],
   },
   {
@@ -561,7 +562,7 @@ const steps: Step[] = [
     requiredArtifacts: [
       "docs/test-cases/native-manual-execution-queue-report.json",
       "docs/test-cases/native-manual-execution-queue.md",
-      "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
+      nativeManualResultArtifacts.completedCandidateSkeleton,
     ],
   },
   {
