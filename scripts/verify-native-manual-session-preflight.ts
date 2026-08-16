@@ -467,8 +467,8 @@ const CANDIDATE_SKELETON_PATH = path.join(process.cwd(), nativeManualResultArtif
 const DEFAULT_CANDIDATE_PATH = path.join(process.cwd(), nativeManualResultArtifacts.completedCandidate);
 const LIVE_RESULTS_BASENAME = path.basename(nativeManualResultArtifacts.liveResults);
 const NATIVE_TARGET_SIGNAL_REPORT_ARTIFACT = "docs/test-cases/native-target-signal-report.json";
-const FINALIZE_SESSION_COMMAND = `NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=${nativeManualResultArtifacts.completedCandidatePlaceholder} bash docs/test-cases/native-manual-device-session.sh`;
-const ALL_IN_ONE_SESSION_COMMAND = `NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=${nativeManualResultArtifacts.completedCandidatePlaceholder} bash docs/test-cases/native-manual-device-session.sh`;
+const FINALIZE_SESSION_COMMAND = nativeManualResultArtifactCommands.placeholderSessionFinalize;
+const ALL_IN_ONE_SESSION_COMMAND = nativeManualResultArtifactCommands.placeholderSessionAllInOne;
 const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
 const PLATFORM_TOOLS = path.join(SDK_ROOT, "platform-tools");
 const ADB = path.join(PLATFORM_TOOLS, "adb");

@@ -175,7 +175,7 @@ const WIRELESS_ADB_CONNECT_COMMAND =
   "WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target";
 const WIRELESS_ADB_RETRY_HISTORICAL_COMMAND =
   "WIRELESS_ADB_RETRY_HISTORICAL=1 RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target";
-const NATIVE_SESSION_FINALIZE_COMMAND = `NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=${nativeManualResultArtifacts.completedCandidatePlaceholder} bash docs/test-cases/native-manual-device-session.sh`;
+const NATIVE_SESSION_FINALIZE_COMMAND = nativeManualResultArtifactCommands.placeholderSessionFinalize;
 const sourceSnapshotPaths = [
   "scripts/verify-native-target-handoff-consistency.ts",
   "scripts/stableGeneratedReport.ts",

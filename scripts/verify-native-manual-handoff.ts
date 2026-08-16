@@ -7,8 +7,8 @@ import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 const NATIVE_HOST_CAPABILITY_COMMAND = "npm run test:native-host-capability";
 const NATIVE_HOST_CAPABILITY_REPORT = "docs/test-cases/native-host-capability-report.json";
-const FINALIZE_SESSION_COMMAND = `NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=${nativeManualResultArtifacts.completedCandidatePlaceholder} bash docs/test-cases/native-manual-device-session.sh`;
-const ALL_IN_ONE_SESSION_COMMAND = `NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=${nativeManualResultArtifacts.completedCandidatePlaceholder} bash docs/test-cases/native-manual-device-session.sh`;
+const FINALIZE_SESSION_COMMAND = nativeManualResultArtifactCommands.placeholderSessionFinalize;
+const ALL_IN_ONE_SESSION_COMMAND = nativeManualResultArtifactCommands.placeholderSessionAllInOne;
 
 type SourceSnapshot = {
   file: string;
