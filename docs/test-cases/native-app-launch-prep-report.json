@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-16T16:49:04.666Z",
+  "generatedAt": "2026-08-16T17:42:54.236Z",
   "sourceSnapshots": [
     {
       "file": "scripts/prepare-native-app-launch.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
-      "sha256": "36398ecb4519c8552a2efaeb3917f2d5d18bc240ff4bc5bb04030516b97290d7"
+      "sha256": "fb1319e4cb46c59aef46c54b2d300474af07dba987f170699f0bcae57f6e2cb7"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "53d35a8e3dfd3b1ba87c3892ee08ba400921fbf77304ac31926302c9936d7d58"
+      "sha256": "dce3cd1fa3beb1512ea05acaab23ffef94bf4f0defe00d49efa024ad358605c9"
     }
   ],
   "passed": true,
@@ -38,7 +38,7 @@
     "bytes": 71884679,
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "1dbb845ccf71ce04506395dac23ad03cc46963d965ac680bf4a2346a89bcbb23",
+      "value": "42dedb285ea4fb8644fe91c1cad2fe7308802bf89a2ebc86ae15582a03b76c35",
       "files": [
         "App.tsx",
         "app.json",
@@ -70,8 +70,8 @@
         "src/lib/types.ts"
       ]
     },
-    "matchesCurrentSource": false,
-    "rebuildRequired": true
+    "matchesCurrentSource": true,
+    "rebuildRequired": false
   },
   "adb": {
     "adbExists": true,
@@ -107,7 +107,7 @@
   "status": "blocked",
   "assessment": {
     "launchReady": false,
-    "result": "apk_stale_for_native_app_launch",
-    "reason": "APK at /tmp/bead_count_prebuild_1786338261/android/app/build/outputs/apk/release/app-release.apk was built from app source fingerprint 1dbb845ccf71ce04506395dac23ad03cc46963d965ac680bf4a2346a89bcbb23, but the current workspace fingerprint is 42dedb285ea4fb8644fe91c1cad2fe7308802bf89a2ebc86ae15582a03b76c35. Rebuild the native APK from current sources before adb install or provide a separately verified APK_PATH."
+    "result": "no_adb_device_online_for_native_app_launch",
+    "reason": "No adb device is currently online, so the APK cannot be installed or foregrounded from this workstation."
   }
 }

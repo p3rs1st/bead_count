@@ -1,6 +1,18 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import {
+  chmodSync,
+  closeSync,
+  cpSync,
+  existsSync,
+  mkdirSync,
+  openSync,
+  readFileSync,
+  rmSync,
+  statSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 
@@ -27,6 +39,7 @@ const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-direct-build-attempt-report.json");
 const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
 const DISPOSABLE_PREBUILD_DIR = "/tmp/bead_count_prebuild_1786338261";
+const DIRECT_BUILD_FRESHNESS_MARKER_PATH = path.join(DISPOSABLE_PREBUILD_DIR, ".bead-count-direct-build-fingerprint.json");
 const WRAPPER_PATH = path.join(DISPOSABLE_PREBUILD_DIR, "android", "gradle", "wrapper", "gradle-wrapper.properties");
 const ROOT_BUILD_PATH = path.join(DISPOSABLE_PREBUILD_DIR, "android", "build.gradle");
 const APP_BUILD_PATH = path.join(DISPOSABLE_PREBUILD_DIR, "android", "app", "build.gradle");
@@ -118,6 +131,25 @@ const APP_SOURCE_FINGERPRINT_FILES = [
   "src/lib/storage.ts",
   "src/lib/types.ts",
 ] as const;
+const DISPOSABLE_SOURCE_INPUTS = [
+  "App.tsx",
+  "app.json",
+  "assets",
+  "components",
+  "index.ts",
+  "package.json",
+  "package-lock.json",
+  "src",
+  "tsconfig.json",
+  "types",
+] as const;
+const emptyRunResult = (command: string, reason: string): RunResult => ({
+  command: `${command} # skipped: ${reason}`,
+  exitCode: 0,
+  signal: null,
+  stdoutTail: [],
+  stderrTail: [],
+});
 
 const tail = (text: string, lines = 20) => text.trim().split(/\r?\n/).filter(Boolean).slice(-lines);
 const sha256File = (relativePath: string) =>
@@ -143,16 +175,24 @@ const buildAppSourceFingerprint = (root = process.cwd()): AppSourceFingerprint =
 const shellQuote = (value: string) => `'${value.replace(/'/g, "'\\''")}'`;
 const commandString = (command: string, args: string[]) =>
   [command, ...args.map((arg) => (/\s|;|\||&|>|<|\(|\)|'|"/.test(arg) ? shellQuote(arg) : arg))].join(" ");
-const runCommand = (command: string, args: string[], timeout = 15000): RunResult => {
+const runCommand = (
+  command: string,
+  args: string[],
+  timeout = 15000,
+  cwd = process.cwd(),
+  extraEnv: Record<string, string | undefined> = {},
+): RunResult => {
   const result = spawnSync(command, args, {
-    cwd: process.cwd(),
+    cwd,
     encoding: "utf8",
     timeout,
+    maxBuffer: 64 * 1024 * 1024,
     env: {
       ...process.env,
       ANDROID_HOME: SDK_ROOT,
       ANDROID_SDK_ROOT: SDK_ROOT,
       EXPO_NO_TELEMETRY: "1",
+      ...extraEnv,
     },
   });
   return {
@@ -180,8 +220,160 @@ const parseHeaderLocation = (result: RunResult) =>
     ?.trim() ?? "unknown";
 const gradleTaskWasLogged = (log: string, task: string) =>
   new RegExp(`^> Task ${task.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:\\s|$)`, "m").test(log);
+const readJsonIfExists = <T>(filePath: string): T | undefined => {
+  if (!existsSync(filePath)) {
+    return undefined;
+  }
+  return JSON.parse(readFileSync(filePath, "utf8")) as T;
+};
+const gradleBuildEnv = (): NodeJS.ProcessEnv => ({
+  JAVA_HOME: JDK17_HOME,
+  PATH: `${path.join(JDK17_HOME, "bin")}:${process.env.PATH ?? ""}`,
+  NODE_ENV: "production",
+  GRADLE_OPTS: "-Xmx4096m -Dorg.gradle.jvmargs=-Xmx4096m",
+});
+const runGradleBuild = (task: ":app:assembleDebug" | ":app:assembleRelease", logPath: string): RunResult => {
+  const args = [task, "--no-daemon", "--stacktrace", "--console=plain", "--info", "--max-workers=4"];
+  const logFd = openSync(logPath, "w");
+  let result: ReturnType<typeof spawnSync>;
+  try {
+    result = spawnSync("./gradlew", args, {
+      cwd: path.join(DISPOSABLE_PREBUILD_DIR, "android"),
+      encoding: "utf8",
+      timeout: 1200_000,
+      stdio: ["ignore", logFd, logFd],
+      env: {
+        ...process.env,
+        ANDROID_HOME: SDK_ROOT,
+        ANDROID_SDK_ROOT: SDK_ROOT,
+        EXPO_NO_TELEMETRY: "1",
+        ...gradleBuildEnv(),
+      },
+    });
+  } finally {
+    closeSync(logFd);
+  }
+  const logText = readIfExists(logPath);
+  return {
+    command: commandString("./gradlew", args),
+    exitCode: result.status,
+    signal: result.signal,
+    stdoutTail: tail(logText),
+    stderrTail: [],
+  };
+};
+const copyWorkspaceInputsToDisposablePrebuildDir = () => {
+  rmSync(DISPOSABLE_PREBUILD_DIR, { recursive: true, force: true });
+  mkdirSync(DISPOSABLE_PREBUILD_DIR, { recursive: true });
+  for (const relativePath of DISPOSABLE_SOURCE_INPUTS) {
+    const sourcePath = path.join(process.cwd(), relativePath);
+    const targetPath = path.join(DISPOSABLE_PREBUILD_DIR, relativePath);
+    if (existsSync(sourcePath)) {
+      cpSync(sourcePath, targetPath, { recursive: true, dereference: false, force: true });
+    }
+  }
+
+  const nodeModulesPath = path.join(process.cwd(), "node_modules");
+  assert(existsSync(nodeModulesPath), "node_modules is required before refreshing the disposable native build");
+  symlinkSync(nodeModulesPath, path.join(DISPOSABLE_PREBUILD_DIR, "node_modules"), "dir");
+};
+const restoreWorkspaceAppSourceFingerprintInputs = () => {
+  for (const relativePath of APP_SOURCE_FINGERPRINT_FILES) {
+    cpSync(path.join(process.cwd(), relativePath), path.join(DISPOSABLE_PREBUILD_DIR, relativePath), {
+      force: true,
+    });
+  }
+};
+const patchDisposableGradleInputs = () => {
+  const wrapperProperties = readIfExists(WRAPPER_PATH);
+  assert(wrapperProperties, "Gradle wrapper properties are missing after Expo prebuild");
+  writeFileSync(
+    WRAPPER_PATH,
+    wrapperProperties.replace(
+      /^distributionUrl=.+$/m,
+      `distributionUrl=${GRADLE_MIRROR_DISTRIBUTION_URL.replace("https://", "https\\://")}`,
+    ),
+  );
+
+  const rootBuildGradle = readIfExists(ROOT_BUILD_PATH);
+  assert(rootBuildGradle, "root Android build.gradle is missing after Expo prebuild");
+  const mirrorBlock =
+    "    maven { url 'https://mirrors.cloud.tencent.com/nexus/repository/maven-public/' }\n" +
+    "    maven { url 'https://maven.aliyun.com/repository/public' }\n";
+  writeFileSync(ROOT_BUILD_PATH, rootBuildGradle.replace(/repositories\s*\{\n/g, (match) => `${match}${mirrorBlock}`));
+};
+type DirectBuildFreshnessMarker = {
+  sourceFingerprint: AppSourceFingerprint;
+  debugApkPath: string;
+  releaseApkPath: string;
+};
+const disposableBuildFreshness = (currentFingerprint: AppSourceFingerprint) => {
+  if (!existsSync(DISPOSABLE_PREBUILD_DIR)) {
+    return { fresh: false, reason: "disposable_prebuild_missing" };
+  }
+  if (!existsSync(DEBUG_APK_PATH) || !existsSync(RELEASE_APK_PATH)) {
+    return { fresh: false, reason: "apk_missing" };
+  }
+  if (!existsSync(DEBUG_BUILD_LOG_PATH) || !existsSync(RELEASE_BUILD_LOG_PATH)) {
+    return { fresh: false, reason: "build_log_missing" };
+  }
+  const marker = readJsonIfExists<DirectBuildFreshnessMarker>(DIRECT_BUILD_FRESHNESS_MARKER_PATH);
+  if (marker?.sourceFingerprint.value !== currentFingerprint.value) {
+    return { fresh: false, reason: "source_fingerprint_marker_missing_or_stale" };
+  }
+  if (buildAppSourceFingerprint(DISPOSABLE_PREBUILD_DIR).value !== currentFingerprint.value) {
+    return { fresh: false, reason: "disposable_source_stale" };
+  }
+  return { fresh: true, reason: "current_source_apks_already_present" };
+};
+const refreshDisposableNativeBuild = (currentFingerprint: AppSourceFingerprint) => {
+  const freshness = disposableBuildFreshness(currentFingerprint);
+  if (freshness.fresh) {
+    return {
+      performed: false,
+      reason: freshness.reason,
+      prebuild: emptyRunResult("npx expo prebuild --platform android --no-install", freshness.reason),
+      debugGradleBuild: emptyRunResult("./gradlew :app:assembleDebug", freshness.reason),
+      releaseGradleBuild: emptyRunResult("./gradlew :app:assembleRelease", freshness.reason),
+    };
+  }
+
+  copyWorkspaceInputsToDisposablePrebuildDir();
+  const prebuild = runCommand("npx", ["expo", "prebuild", "--platform", "android", "--no-install"], 600_000, DISPOSABLE_PREBUILD_DIR);
+  assert.equal(prebuild.exitCode, 0, "Expo prebuild failed while refreshing disposable native project");
+  restoreWorkspaceAppSourceFingerprintInputs();
+  patchDisposableGradleInputs();
+  chmodSync(path.join(DISPOSABLE_PREBUILD_DIR, "android", "gradlew"), 0o755);
+
+  const debugGradleBuild = runGradleBuild(":app:assembleDebug", DEBUG_BUILD_LOG_PATH);
+  assert.equal(debugGradleBuild.exitCode, 0, "assembleDebug failed while refreshing disposable native APK");
+  const releaseGradleBuild = runGradleBuild(":app:assembleRelease", RELEASE_BUILD_LOG_PATH);
+  assert.equal(releaseGradleBuild.exitCode, 0, "assembleRelease failed while refreshing disposable native APK");
+  writeFileSync(
+    DIRECT_BUILD_FRESHNESS_MARKER_PATH,
+    `${JSON.stringify(
+      {
+        sourceFingerprint: currentFingerprint,
+        debugApkPath: DEBUG_APK_PATH,
+        releaseApkPath: RELEASE_APK_PATH,
+      } satisfies DirectBuildFreshnessMarker,
+      null,
+      2,
+    )}\n`,
+  );
+
+  return {
+    performed: true,
+    reason: freshness.reason,
+    prebuild,
+    debugGradleBuild,
+    releaseGradleBuild,
+  };
+};
 
 const sdkmanagerPath = path.join(SDK_ROOT, "cmdline-tools", "latest", "bin", "sdkmanager");
+const currentAppSourceFingerprint = buildAppSourceFingerprint();
+const nativeBuildRefresh = refreshDisposableNativeBuild(currentAppSourceFingerprint);
 const javaVersion = runCommand("java", ["-version"]);
 const sdkPackages = runCommand(sdkmanagerPath, [`--sdk_root=${SDK_ROOT}`, "--list_installed"], 30000);
 const wrapperProperties = readIfExists(WRAPPER_PATH);
@@ -239,16 +431,24 @@ const githubReleaseHeaderProbe = runCommand(
   25000,
 );
 const partialGradleZipBytes = fileSizeIfExists(GRADLE_PARTIAL_ZIP_PATH);
-const currentAppSourceFingerprint = buildAppSourceFingerprint();
 const builtAppSourceFingerprint = buildAppSourceFingerprint(DISPOSABLE_PREBUILD_DIR);
 
 const observedAttempt = {
-  observedAt: "2026-07-27",
+  observedAt: new Date().toISOString().slice(0, 10),
   disposableDir: DISPOSABLE_PREBUILD_DIR,
+  refresh: {
+    performed: nativeBuildRefresh.performed,
+    reason: nativeBuildRefresh.reason,
+    freshnessMarkerPath: DIRECT_BUILD_FRESHNESS_MARKER_PATH,
+    copiedSourceInputs: [...DISPOSABLE_SOURCE_INPUTS],
+    prebuildRun: nativeBuildRefresh.prebuild,
+    debugGradleRun: nativeBuildRefresh.debugGradleBuild,
+    releaseGradleRun: nativeBuildRefresh.releaseGradleBuild,
+  },
   prebuild: {
     command:
-      "CI=1 EXPO_NO_TELEMETRY=1 npx expo prebuild --platform android --no-install /tmp/bead_count_prebuild_1786338261",
-    exitCode: 0,
+      "CI=1 EXPO_NO_TELEMETRY=1 npx expo prebuild --platform android --no-install # cwd=/tmp/bead_count_prebuild_1786338261",
+    exitCode: nativeBuildRefresh.prebuild.exitCode,
     createdAndroidProject: existsSync(path.join(DISPOSABLE_PREBUILD_DIR, "android")),
     generatedApplicationId: /applicationId 'com\.anonymous\.bead_count'/.test(appBuildGradle)
       ? "com.anonymous.bead_count"
@@ -381,6 +581,7 @@ const report = {
   appSourceFreshness,
   disposablePrebuild: {
     path: DISPOSABLE_PREBUILD_DIR,
+    freshnessMarkerPath: DIRECT_BUILD_FRESHNESS_MARKER_PATH,
     presentAtGeneration: existsSync(DISPOSABLE_PREBUILD_DIR),
     androidDirPresent: existsSync(path.join(DISPOSABLE_PREBUILD_DIR, "android")),
     wrapperPath: WRAPPER_PATH,
@@ -403,6 +604,7 @@ const report = {
     "The generated release APK exists at /tmp/bead_count_prebuild_1786338261/android/app/build/outputs/apk/release/app-release.apk",
     "The APK freshness fingerprint records the disposable app source inputs actually used for the direct build report",
     "The report compares the built APK fingerprint with the current workspace fingerprint and marks rebuildRequired when they differ",
+    "The verifier refreshes the disposable prebuild and APKs whenever the current app source fingerprint differs from the recorded build marker",
     "The APK metadata records applicationId com.anonymous.bead_count, versionCode 1, versionName 1.0.0, and outputFile app-debug.apk",
     "The release APK metadata records applicationId com.anonymous.bead_count, versionCode 1, versionName 1.0.0, and outputFile app-release.apk",
     "The earlier services.gradle.org to GitHub wrapper download blocker is retained as resolved network evidence",
