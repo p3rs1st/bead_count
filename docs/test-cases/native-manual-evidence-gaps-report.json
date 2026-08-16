@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-16T17:44:00.943Z",
+  "generatedAt": "2026-08-16T18:51:31.203Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-evidence-gaps.ts",
@@ -31,7 +31,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "019f33e63cdc4c7be74425d4a632989d0b268b5e4b058cd8d51876627bde14e6"
+      "sha256": "36ab524d1c571ff3656fd4b7ff19dd14ce965840f12077a34b68fc9ca98c53b9"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -39,7 +39,7 @@
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "8d867e988dbd980027af520b2a91ebc5e7daa770aa80872781dd3f80eaedcc08"
+      "sha256": "163f435f557d24522567ac241ea998cf59d19dd77ad4b688b0d10adb84365c49"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
@@ -118,7 +118,7 @@
   },
   "caseEvidenceCapture": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
-    "result": "no_case_selected_for_native_case_capture",
+    "result": "native_rerun_gate_closed_for_case_capture",
     "commandExamples": {
       "native-pattern-generated-grid": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
       "native-pattern-downloaded-webp": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence",
