@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-17T21:14:37.681Z",
+  "generatedAt": "2026-08-17T22:41:06.111Z",
   "passed": true,
   "sourceSnapshots": [
     {
@@ -123,8 +123,8 @@
     "observedAt": "2026-08-17",
     "disposableDir": "/tmp/bead_count_prebuild_1786338261",
     "refresh": {
-      "performed": true,
-      "reason": "source_fingerprint_marker_missing_or_stale",
+      "performed": false,
+      "reason": "current_source_apks_already_present",
       "freshnessMarkerPath": "/tmp/bead_count_prebuild_1786338261/.bead-count-direct-build-fingerprint.json",
       "copiedSourceInputs": [
         "App.tsx",
@@ -139,77 +139,24 @@
         "types"
       ],
       "prebuildRun": {
-        "command": "npx expo prebuild --platform android --no-install",
+        "command": "npx expo prebuild --platform android --no-install # skipped: current_source_apks_already_present",
         "exitCode": 0,
         "signal": null,
-        "stdoutTail": [
-          "› Android package name: com.anonymous.bead_count",
-          "- Creating native directory (./android)",
-          "✔ Created native directory",
-          "- Updating package.json",
-          "✔ Updated package.json",
-          "- Running prebuild",
-          "- Running prebuild",
-          "✔ Finished prebuild"
-        ],
-        "stderrTail": [
-          "» android: userInterfaceStyle: Install expo-system-ui in your project to enable this feature."
-        ]
+        "stdoutTail": [],
+        "stderrTail": []
       },
       "debugGradleRun": {
-        "command": "./gradlew :app:assembleDebug --no-daemon --stacktrace --console=plain --info --max-workers=4",
+        "command": "./gradlew :app:assembleDebug # skipped: current_source_apks_already_present",
         "exitCode": 0,
         "signal": null,
-        "stdoutTail": [
-          "Task ':app:createDebugApkListingFileRedirect' is not up-to-date because:",
-          "  No history is available.",
-          "Resolve mutations for :app:assembleDebug (Thread[Execution worker,5,main]) started.",
-          ":app:assembleDebug (Thread[Execution worker,5,main]) started.",
-          "> Task :app:assembleDebug",
-          "Skipping task ':app:assembleDebug' as it has no actions.",
-          "Build 6bd80e9a-8a7a-48a8-a842-a68037e70026 is closed",
-          "Build dcdf0900-e463-4220-a768-445bc7da130c is closed",
-          "Build 55b326f9-b170-4552-a5b9-a0e9dbd765b4 is closed",
-          "AAPT2 aapt2-8.12.0-13700139-linux Daemon #0: shutdown",
-          "Build fe451f33-8661-47e6-8f1e-c2a09615664b is closed",
-          "[Incubating] Problems report is available at: file:///tmp/bead_count_prebuild_1786338261/android/build/reports/problems/problems-report.html",
-          "Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.",
-          "You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.",
-          "For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.",
-          "BUILD SUCCESSFUL in 1m 23s",
-          "216 actionable tasks: 188 executed, 28 up-to-date",
-          "dependencies-accessors (/data00/home/liucaiyu/.gradle/caches/9.3.1/dependencies-accessors) removing files not accessed on or after Tue Aug 11 05:13:05 CST 2026.",
-          "dependencies-accessors (/data00/home/liucaiyu/.gradle/caches/9.3.1/dependencies-accessors) cleanup deleted 0 files/directories.",
-          "dependencies-accessors (/data00/home/liucaiyu/.gradle/caches/9.3.1/dependencies-accessors) cleaned up in 0.001 secs."
-        ],
+        "stdoutTail": [],
         "stderrTail": []
       },
       "releaseGradleRun": {
-        "command": "./gradlew :app:assembleRelease --no-daemon --stacktrace --console=plain --info --max-workers=4",
+        "command": "./gradlew :app:assembleRelease # skipped: current_source_apks_already_present",
         "exitCode": 0,
         "signal": null,
-        "stdoutTail": [
-          "Task ':app:createReleaseApkListingFileRedirect' is not up-to-date because:",
-          "  No history is available.",
-          "Resolve mutations for :app:assembleRelease (Thread[Execution worker Thread 2,5,main]) started.",
-          ":app:assembleRelease (Thread[Execution worker Thread 2,5,main]) started.",
-          "> Task :app:assembleRelease",
-          "Skipping task ':app:assembleRelease' as it has no actions.",
-          "Build b829a9eb-61c0-4ede-840b-327aa4fce03f is closed",
-          "Build 729eb64a-4c2f-4da0-bccd-9270949b13ac is closed",
-          "Build 3390ee45-8284-4ea5-bfff-7924540fd058 is closed",
-          "AAPT2 aapt2-8.12.0-13700139-linux Daemon #0: shutdown",
-          "AAPT2 aapt2-8.12.0-13700139-linux Daemon #1: shutdown",
-          "Android Lint: Disposing Uast application environment in lint classloaders [31.12.0_false, 31.12.0_true]",
-          "Build 76072a24-db99-46c2-86b0-04f32ca0ed15 is closed",
-          "[Incubating] Problems report is available at: file:///tmp/bead_count_prebuild_1786338261/android/build/reports/problems/problems-report.html",
-          "Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.",
-          "You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.",
-          "For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.",
-          "BUILD SUCCESSFUL in 1m 8s",
-          "328 actionable tasks: 292 executed, 36 up-to-date",
-          "Gradle was unable to watch the file system for changes. Unable to watch same file twice via different paths: Already watching path: /tmp/bead_count_prebuild_1786338261/android."
-        ],
+        "stdoutTail": [],
         "stderrTail": []
       }
     },
@@ -285,14 +232,14 @@
           "signal": null,
           "stdoutTail": [
             "HTTP/1.1 307 Temporary Redirect",
-            "Date: Mon, 17 Aug 2026 21:14:16 GMT",
+            "Date: Mon, 17 Aug 2026 22:40:45 GMT",
             "Content-Type: text/html; charset=UTF-8",
             "Content-Length: 169",
             "Connection: keep-alive",
             "Location: https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
             "Strict-Transport-Security: max-age=31536000; includeSubDomains; preload",
             "Server: cloudflare",
-            "CF-RAY: a2cbaffade6f2ef9-LAX"
+            "CF-RAY: a2cc2eaa4ae1cbaa-LAX"
           ],
           "stderrTail": []
         },
@@ -305,10 +252,10 @@
             "http_code=307",
             "url_effective=https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
             "remote_ip=104.16.72.101",
-            "time_total=10.736286"
+            "time_total=10.812624"
           ],
           "stderrTail": [
-            "curl: (28) Failed to connect to github.com port 443 after 10001 ms: Timeout was reached"
+            "curl: (28) Failed to connect to github.com port 443 after 10000 ms: Timeout was reached"
           ]
         },
         "githubReleaseProbe": {
