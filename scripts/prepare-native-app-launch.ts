@@ -99,6 +99,13 @@ type NativeAppLaunchPrepReport = {
   passed: boolean;
   status: "blocked" | "launched";
   rerunGate: NativeRerunGate;
+  androidSdk: {
+    root: string;
+    rootSource: "ANDROID_SDK_ROOT" | "ANDROID_HOME" | "default";
+    defaultRoot: string;
+    adbPath: string;
+    adbExists: boolean;
+  };
   apk: {
     path: string;
     source: "APK_PATH" | "native-direct-build-attempt-report";
@@ -150,7 +157,18 @@ const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-app-launch-prep-report.json"
 const DEVICE_EVIDENCE_DIR = path.join(ARTIFACT_DIR, "native-device-evidence");
 const DIRECT_BUILD_REPORT_PATH = path.join(ARTIFACT_DIR, "native-direct-build-attempt-report.json");
 const NATIVE_UNBLOCKER_REPORT_PATH = path.join(ARTIFACT_DIR, "native-unblocker-report.json");
-const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
+const DEFAULT_SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
+const resolveSdkRoot = () => {
+  if (process.env.ANDROID_SDK_ROOT) {
+    return { root: process.env.ANDROID_SDK_ROOT, source: "ANDROID_SDK_ROOT" as const };
+  }
+  if (process.env.ANDROID_HOME) {
+    return { root: process.env.ANDROID_HOME, source: "ANDROID_HOME" as const };
+  }
+  return { root: DEFAULT_SDK_ROOT, source: "default" as const };
+};
+const resolvedSdk = resolveSdkRoot();
+const SDK_ROOT = resolvedSdk.root;
 const ADB = path.join(SDK_ROOT, "platform-tools", "adb");
 const PACKAGE_NAME = "com.anonymous.bead_count";
 const MAIN_ACTIVITY = `${PACKAGE_NAME}/.MainActivity`;
@@ -460,6 +478,13 @@ const baseReport = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   rerunGate: nativeRerunGate,
+  androidSdk: {
+    root: SDK_ROOT,
+    rootSource: resolvedSdk.source,
+    defaultRoot: DEFAULT_SDK_ROOT,
+    adbPath: ADB,
+    adbExists,
+  },
   apk: {
     path: apkPath,
     source: apkSource,
@@ -623,6 +648,12 @@ if (!apkPresent) {
 }
 
 assert.equal(report.passed, true, "native app launch prep report must be generated");
+assert.equal(report.androidSdk.adbExists, true, "native app launch prep must find the configured adb binary");
+assert(
+  ["ANDROID_SDK_ROOT", "ANDROID_HOME", "default"].includes(report.androidSdk.rootSource),
+  "native app launch prep must record the Android SDK root source",
+);
+assert.equal(report.androidSdk.defaultRoot, DEFAULT_SDK_ROOT, "native app launch prep must record the default Android SDK root");
 assert.equal(report.adb.adbExists, true, "native app launch prep must find adb");
 assert.equal(report.app.packageName, PACKAGE_NAME, "native app launch prep package changed unexpectedly");
 assert.equal(report.app.mainActivity, MAIN_ACTIVITY, "native app launch prep activity changed unexpectedly");

@@ -151,6 +151,13 @@ type NativeCaseEvidenceCaptureReport = {
     mirrorsNativeUnblocker: boolean;
     behavior: string;
   };
+  androidSdk: {
+    root: string;
+    rootSource: "ANDROID_SDK_ROOT" | "ANDROID_HOME" | "default";
+    defaultRoot: string;
+    adbPath: string;
+    adbExists: boolean;
+  };
   adb: {
     adbExists: boolean;
     devices: AdbDevice[];
@@ -221,7 +228,18 @@ const EVIDENCE_GAPS_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-evidenc
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-case-evidence-capture-report.json");
 const NATIVE_UNBLOCKER_REPORT_PATH = path.join(ARTIFACT_DIR, "native-unblocker-report.json");
 const NATIVE_TARGET_SIGNAL_REPORT_PATH = path.join(ARTIFACT_DIR, "native-target-signal-report.json");
-const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
+const DEFAULT_SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
+const resolveSdkRoot = () => {
+  if (process.env.ANDROID_SDK_ROOT) {
+    return { root: process.env.ANDROID_SDK_ROOT, source: "ANDROID_SDK_ROOT" as const };
+  }
+  if (process.env.ANDROID_HOME) {
+    return { root: process.env.ANDROID_HOME, source: "ANDROID_HOME" as const };
+  }
+  return { root: DEFAULT_SDK_ROOT, source: "default" as const };
+};
+const resolvedSdk = resolveSdkRoot();
+const SDK_ROOT = resolvedSdk.root;
 const ADB = path.join(SDK_ROOT, "platform-tools", "adb");
 const FFMPEG = "/opt/tiger/ss_bin/ffmpeg";
 const PACKAGE_NAME = "com.anonymous.bead_count";
@@ -1091,6 +1109,13 @@ const baseReport = {
     behavior:
       "native case capture reads the current native target signal report at execution time instead of relying on a stale native-unblocker gate snapshot",
   },
+  androidSdk: {
+    root: SDK_ROOT,
+    rootSource: resolvedSdk.source,
+    defaultRoot: DEFAULT_SDK_ROOT,
+    adbPath: ADB,
+    adbExists,
+  },
   adb: {
     adbExists,
     devices: adbDevices,
@@ -1408,6 +1433,16 @@ assert.deepEqual(
     manualCompletionAchieved: manualPlanReport.manualCompletionAchieved,
   },
   "native case capture report must expose the current manual plan report gate",
+);
+assert.equal(report.androidSdk.adbExists, true, "native case evidence capture must find the configured adb binary");
+assert(
+  ["ANDROID_SDK_ROOT", "ANDROID_HOME", "default"].includes(report.androidSdk.rootSource),
+  "native case evidence capture must record the Android SDK root source",
+);
+assert.equal(
+  report.androidSdk.defaultRoot,
+  DEFAULT_SDK_ROOT,
+  "native case evidence capture must record the default Android SDK root",
 );
 assert.equal(report.adb.adbExists, true, "native case evidence capture must find adb");
 assert.equal(Object.keys(report.commandExamples).length, plan.cases.length, "native case capture must include every case command");

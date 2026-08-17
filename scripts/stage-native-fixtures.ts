@@ -46,7 +46,18 @@ const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-fixture-staging-report.json");
 const NATIVE_UNBLOCKER_REPORT_PATH = path.join(ARTIFACT_DIR, "native-unblocker-report.json");
 const MANUAL_NATIVE_PLAN_PATH = path.join(ARTIFACT_DIR, "manual-native-plan.json");
-const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
+const DEFAULT_SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
+const resolveSdkRoot = () => {
+  if (process.env.ANDROID_SDK_ROOT) {
+    return { root: process.env.ANDROID_SDK_ROOT, source: "ANDROID_SDK_ROOT" as const };
+  }
+  if (process.env.ANDROID_HOME) {
+    return { root: process.env.ANDROID_HOME, source: "ANDROID_HOME" as const };
+  }
+  return { root: DEFAULT_SDK_ROOT, source: "default" as const };
+};
+const resolvedSdk = resolveSdkRoot();
+const SDK_ROOT = resolvedSdk.root;
 const ADB = path.join(SDK_ROOT, "platform-tools", "adb");
 const DEVICE_DIR = "/sdcard/Download/bead-count-test-fixtures";
 const sourceSnapshotPaths = [
@@ -304,6 +315,13 @@ let report = {
   passed: true,
   status,
   rerunGate: nativeRerunGate,
+  androidSdk: {
+    root: SDK_ROOT,
+    rootSource: resolvedSdk.source,
+    defaultRoot: DEFAULT_SDK_ROOT,
+    adbPath: ADB,
+    adbExists,
+  },
   adb: {
     adbExists,
     onlineDeviceCount: onlineDevices.length,
@@ -331,6 +349,12 @@ let report = {
 };
 
 assert.equal(report.passed, true, "native fixture staging report must be generated");
+assert.equal(report.androidSdk.adbExists, true, "native fixture staging must find the configured adb binary");
+assert(
+  ["ANDROID_SDK_ROOT", "ANDROID_HOME", "default"].includes(report.androidSdk.rootSource),
+  "native fixture staging must record the Android SDK root source",
+);
+assert.equal(report.androidSdk.defaultRoot, DEFAULT_SDK_ROOT, "native fixture staging must record the default Android SDK root");
 assert.deepEqual(report.rerunGate, nativeUnblockerReport.rerunGate, "native fixture staging rerun gate must match native unblocker report");
 assert.equal(
   report.rerunGate.shouldRepeatBlockedNativeAttempts,
