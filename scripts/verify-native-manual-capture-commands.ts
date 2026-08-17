@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { nativeManualResultEntryCompletionBoundary } from "./nativeManualCompletionBoundary";
 import { nativeManualResultArtifactCommands } from "./nativeManualResultArtifacts";
@@ -540,6 +540,8 @@ const scriptLines = [
   "require_native_rerun_gate_open() {",
   `  node - ${shellSingleQuote(NATIVE_TARGET_SIGNAL_REPORT_ARTIFACT)} <<'NODE'`,
   "const fs = require('node:fs');",
+  "const path = require('node:path');",
+  "const { spawnSync } = require('node:child_process');",
   "const reportPath = process.argv[2];",
   "let report;",
   "try {",
@@ -551,7 +553,28 @@ const scriptLines = [
   "}",
   "const gate = report.rerunGate || {};",
   "if (gate.shouldRepeatBlockedNativeAttempts === true) {",
-  "  process.exit(0);",
+  `  const sdkRoot = process.env.ANDROID_SDK_ROOT || process.env.ANDROID_HOME || ${JSON.stringify(SDK_ROOT)};`,
+  "  const runProbe = (command, args) => spawnSync(command, args, { encoding: 'utf8', timeout: 15000 });",
+  "  const adbResult = runProbe(path.join(sdkRoot, 'platform-tools', 'adb'), ['devices', '-l']);",
+  "  const adbLines = String(adbResult.stdout || '').split(/\\r?\\n/).map((line) => line.trim()).filter(Boolean);",
+  "  const onlineAdbDevices = adbLines.filter((line) => !line.startsWith('List of devices') && /\\sdevice(?:\\s|$)/.test(line));",
+  "  const devKvmExists = fs.existsSync('/dev/kvm');",
+  "  const accelResult = runProbe(path.join(sdkRoot, 'emulator', 'emulator'), ['-accel-check']);",
+  "  const hardwareAcceleratedEmulatorAvailable = devKvmExists && accelResult.status === 0;",
+  "  if (onlineAdbDevices.length > 0 || hardwareAcceleratedEmulatorAvailable) {",
+  "    process.exit(0);",
+  "  }",
+  "  console.error('Native rerun gate report is open but no live native target signal is currently available.');",
+  "  console.error(`Live adb online devices: ${onlineAdbDevices.length}`);",
+  "  console.error(`Live /dev/kvm exists: ${devKvmExists}`);",
+  "  console.error(`Live emulator acceleration available: ${hardwareAcceleratedEmulatorAvailable}`);",
+  "  console.error('Acceptable new native target signals:');",
+  "  const openGateSignals = Array.isArray(gate.acceptableNewSignals) ? gate.acceptableNewSignals : [];",
+  "  for (const signal of openGateSignals) {",
+  "    console.error(`- ${signal}`);",
+  "  }",
+  "  console.error('Refresh command: npm run test:native-target-signal');",
+  "  process.exit(1);",
   "}",
   "console.error('Native rerun gate is closed; adb-backed native/manual capture is blocked until a new native target signal is available.');",
   "console.error(`Native rerun gate: ${gate.status || 'unknown'}`);",
@@ -649,6 +672,9 @@ assert(
     scriptText.includes("require_native_rerun_gate_open") &&
     scriptText.includes(NATIVE_TARGET_SIGNAL_REPORT_ARTIFACT) &&
     scriptText.includes("gate.shouldRepeatBlockedNativeAttempts === true") &&
+    scriptText.includes("Native rerun gate report is open but no live native target signal is currently available.") &&
+    scriptText.includes("onlineAdbDevices.length > 0 || hardwareAcceleratedEmulatorAvailable") &&
+    scriptText.includes("emulator', 'emulator'), ['-accel-check']") &&
     scriptText.includes("Refresh command: npm run test:native-target-signal") &&
     scriptText.includes("adb-backed native/manual capture is blocked until a new native target signal is available") &&
     scriptText.includes("npm run test:native-device-evidence") &&
@@ -1034,6 +1060,67 @@ if (confirmEachRerunGateExecutionBlockCheck) {
     "closed native rerun gate must stop confirm-each capture before the interactive prompt",
   );
 }
+const staleOpenRerunGateReportBlockCheck = (() => {
+  const tempReportPath = path.join(ARTIFACT_DIR, `.tmp-native-capture-target-signal-open-${process.pid}.json`);
+  const tempScriptPath = path.join(ARTIFACT_DIR, `.tmp-native-manual-capture-commands-open-gate-${process.pid}.sh`);
+  try {
+    const openReport = {
+      rerunGate: {
+        ...nativeRerunGate,
+        status: "native_target_signal_available",
+        shouldRepeatBlockedNativeAttempts: true,
+      },
+    };
+    writeFileSync(tempReportPath, `${JSON.stringify(openReport, null, 2)}\n`);
+    const mutatedScript = scriptText.replace(NATIVE_TARGET_SIGNAL_REPORT_ARTIFACT, path.relative(process.cwd(), tempReportPath));
+    writeFileSync(tempScriptPath, mutatedScript);
+    chmodSync(tempScriptPath, 0o755);
+    const result = spawnSync("bash", [tempScriptPath], {
+      cwd: process.cwd(),
+      encoding: "utf8",
+      timeout: 30000,
+      env: {
+        ...process.env,
+        RUN_NATIVE_CAPTURE_COMMANDS: "1",
+        CAPTURE_CASE_ID: "native-pattern-generated-grid",
+        CAPTURE_LABEL_FILTER: "busy",
+      },
+    });
+    const liveTargetCurrentlyUnavailable = !nativeRerunGate.hasOnlineAdbDevice && !nativeRerunGate.hasHardwareAcceleratedEmulator;
+    return {
+      name: "stale-open-rerun-gate-report",
+      skipped: !liveTargetCurrentlyUnavailable,
+      exitCode: result.status,
+      signal: result.signal,
+      stdoutTail: outputTail(result.stdout),
+      stderrTail: outputTail(result.stderr),
+      staleOpenReportRejected:
+        liveTargetCurrentlyUnavailable &&
+        result.status !== 0 &&
+        result.stderr.includes("Native rerun gate report is open but no live native target signal is currently available.") &&
+        result.stderr.includes("Refresh command: npm run test:native-target-signal"),
+      stoppedBeforeDeviceEvidenceRefresh:
+        !result.stdout.includes("Refreshing base native device evidence before capture.") &&
+        !result.stdout.includes("Native device evidence ready before capture"),
+      stoppedBeforeCompletionMessage: !result.stdout.includes("Native/manual capture command list finished"),
+    };
+  } finally {
+    rmSync(tempReportPath, { force: true });
+    rmSync(tempScriptPath, { force: true });
+  }
+})();
+if (!staleOpenRerunGateReportBlockCheck.skipped) {
+  assert.equal(
+    staleOpenRerunGateReportBlockCheck.staleOpenReportRejected,
+    true,
+    "capture command script must reject an open rerun gate report when live native target probes are unavailable",
+  );
+  assert.equal(
+    staleOpenRerunGateReportBlockCheck.stoppedBeforeDeviceEvidenceRefresh,
+    true,
+    "capture command script stale-open rerun gate check must stop before device evidence refresh",
+  );
+}
 const runMutatedScriptPreflight = (mutate: (value: string) => string) => {
   const originalScriptText = readFileSync(COMMAND_SCRIPT_PATH, "utf8");
   const mutatedScriptText = mutate(originalScriptText);
@@ -1100,8 +1187,9 @@ let report = {
       report: NATIVE_TARGET_SIGNAL_REPORT_ARTIFACT,
       commandBeforeExecution: "npm run test:native-target-signal",
       field: "rerunGate.shouldRepeatBlockedNativeAttempts",
+      liveSignalRecheck: "online adb device or hardware-accelerated emulator",
       behavior:
-        "adb-backed capture execution reads the current native target signal report at execution time instead of relying on the generation-time rerun gate snapshot",
+        "adb-backed capture execution reads the current native target signal report at execution time, then recheck live adb/KVM target availability before trusting an open rerun gate report",
     },
     androidSdkPathBootstrap: {
       defaultAndroidSdkRoot: SDK_ROOT,
@@ -1203,6 +1291,7 @@ let report = {
       }
     : null,
   rerunGateExecutionBlockChecks,
+  staleOpenRerunGateReportBlockCheck,
   dryRunChecks,
   executionPreflightOnlyChecks,
   zeroMatchDryRun: {

@@ -8299,6 +8299,13 @@ const nativeManualCaptureCommandsReport = JSON.parse(
     executionPreflightOnlyGate: string;
     perCaptureConfirmationGate: string;
     commandExecution: string;
+    runtimeRerunGate: {
+      report: string;
+      commandBeforeExecution: string;
+      field: string;
+      liveSignalRecheck: string;
+      behavior: string;
+    };
     androidSdkPathBootstrap: {
       defaultAndroidSdkRoot: string;
       defaultPlatformToolsPath: string;
@@ -8420,6 +8427,17 @@ const nativeManualCaptureCommandsReport = JSON.parse(
     stdoutTail: string[];
     stderrTail: string[];
   }>;
+  staleOpenRerunGateReportBlockCheck: {
+    name: string;
+    skipped: boolean;
+    exitCode: number | null;
+    signal: NodeJS.Signals | null;
+    stdoutTail: string[];
+    stderrTail: string[];
+    staleOpenReportRejected: boolean;
+    stoppedBeforeDeviceEvidenceRefresh: boolean;
+    stoppedBeforeCompletionMessage: boolean;
+  };
   invalidCommandChecks: Array<{
     name: string;
     expectedError: string;
@@ -17647,6 +17665,18 @@ assert.equal(
   "native manual capture script per-capture confirmation gate changed unexpectedly",
 );
 assert.deepEqual(
+  nativeManualCaptureCommandsReport.script.runtimeRerunGate,
+  {
+    report: "docs/test-cases/native-target-signal-report.json",
+    commandBeforeExecution: "npm run test:native-target-signal",
+    field: "rerunGate.shouldRepeatBlockedNativeAttempts",
+    liveSignalRecheck: "online adb device or hardware-accelerated emulator",
+    behavior:
+      "adb-backed capture execution reads the current native target signal report at execution time, then recheck live adb/KVM target availability before trusting an open rerun gate report",
+  },
+  "native manual capture script runtime rerun gate must recheck live target availability before trusting an open report",
+);
+assert.deepEqual(
   nativeManualCaptureCommandsReport.script.androidSdkPathBootstrap,
   {
     defaultAndroidSdkRoot: "/data00/home/liucaiyu/Android/Sdk",
@@ -18106,6 +18136,9 @@ assert(
     nativeManualCaptureCommandScript.includes("RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY") &&
     nativeManualCaptureCommandScript.includes("ensure_device_evidence_ready") &&
     nativeManualCaptureCommandScript.includes("require_native_rerun_gate_open") &&
+    nativeManualCaptureCommandScript.includes("Native rerun gate report is open but no live native target signal is currently available.") &&
+    nativeManualCaptureCommandScript.includes("onlineAdbDevices.length > 0 || hardwareAcceleratedEmulatorAvailable") &&
+    nativeManualCaptureCommandScript.includes("emulator', 'emulator'), ['-accel-check']") &&
     nativeManualCaptureCommandScript.includes("adb-backed native/manual capture is blocked until a new native target signal is available") &&
     nativeManualCaptureCommandScript.includes("npm run test:native-device-evidence") &&
     nativeManualCaptureCommandScript.includes("deviceEvidenceReady") &&
@@ -18159,6 +18192,37 @@ assert(
     nativeManualCaptureCommandScript.includes("must not be treated as completion evidence"),
   "native manual capture command script must be dry-run gated, filterable, preflighted, zero-match guarded, and keep completion boundary explicit",
 );
+if (
+  !nativeManualCaptureCommandsReport.rerunGate.hasOnlineAdbDevice &&
+  !nativeManualCaptureCommandsReport.rerunGate.hasHardwareAcceleratedEmulator
+) {
+  assert.equal(
+    nativeManualCaptureCommandsReport.staleOpenRerunGateReportBlockCheck.skipped,
+    false,
+    "native manual capture command stale-open rerun gate negative check must run when no live native target signal is available",
+  );
+  assert.equal(
+    nativeManualCaptureCommandsReport.staleOpenRerunGateReportBlockCheck.staleOpenReportRejected,
+    true,
+    "native manual capture command must reject an open rerun gate report when live target probes are unavailable",
+  );
+  assert.equal(
+    nativeManualCaptureCommandsReport.staleOpenRerunGateReportBlockCheck.stoppedBeforeDeviceEvidenceRefresh,
+    true,
+    "native manual capture command stale-open rerun gate check must stop before device evidence refresh",
+  );
+  assert.equal(
+    nativeManualCaptureCommandsReport.staleOpenRerunGateReportBlockCheck.stoppedBeforeCompletionMessage,
+    true,
+    "native manual capture command stale-open rerun gate check must stop before completion output",
+  );
+} else {
+  assert.equal(
+    nativeManualCaptureCommandsReport.staleOpenRerunGateReportBlockCheck.skipped,
+    true,
+    "native manual capture command stale-open rerun gate negative check must skip when a live native target signal is available",
+  );
+}
 if (!nativeManualNextActionsReport.recommendedSequence[0].rerunGate.shouldRepeatBlockedNativeAttempts) {
   assert(
     nativeManualCaptureCommandsReport.rerunGateExecutionBlockCheck &&

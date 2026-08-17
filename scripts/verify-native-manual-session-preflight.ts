@@ -311,6 +311,7 @@ type CaptureCommandsReport = {
       report: string;
       commandBeforeExecution: string;
       field: string;
+      liveSignalRecheck: string;
       behavior: string;
     };
     androidSdkPathBootstrap: {
@@ -1160,8 +1161,9 @@ assert.deepEqual(
     report: NATIVE_TARGET_SIGNAL_REPORT_ARTIFACT,
     commandBeforeExecution: "npm run test:native-target-signal",
     field: "rerunGate.shouldRepeatBlockedNativeAttempts",
+    liveSignalRecheck: "online adb device or hardware-accelerated emulator",
     behavior:
-      "adb-backed capture execution reads the current native target signal report at execution time instead of relying on the generation-time rerun gate snapshot",
+      "adb-backed capture execution reads the current native target signal report at execution time, then recheck live adb/KVM target availability before trusting an open rerun gate report",
   },
   "session preflight requires capture helper execution to read the current native target signal report",
 );

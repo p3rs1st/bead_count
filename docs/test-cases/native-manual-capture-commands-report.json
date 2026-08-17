@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-17T09:11:43.664Z",
+  "generatedAt": "2026-08-17T09:29:27.751Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-capture-commands.ts",
-      "sha256": "3ba33fe5a2613073bf981c82acddd3349acef2a53020a3b3cae5993fdaece726"
+      "sha256": "e4179eb500ecdaab1a624ee13d192ee3dfba8f665bf68b293bafa1efa5294203"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -31,7 +31,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "80a8ebd4bb9f17f51ac1324086fc2700bba9d2bbad090c9d876b07165c2a84d9"
+      "sha256": "1d03ed7ee99621d3298ca0fa6b16d31db6dbec17ff52b442a1370bec71848e9c"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
@@ -77,8 +77,8 @@
   },
   "script": {
     "file": "docs/test-cases/native-manual-capture-commands.sh",
-    "sha256": "e9a6558f1d25f98a411322fb0b1d534f57cd9ec8efd49267ee159ccf54d1ea62",
-    "lineCount": 644,
+    "sha256": "96853d82f4af45a6169ee360a6286ede60c4a32633d6d8528e0071936bad1415",
+    "lineCount": 667,
     "defaultMode": "dry-run",
     "executionGate": "RUN_NATIVE_CAPTURE_COMMANDS=1",
     "executionPreflightOnlyGate": "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1",
@@ -88,7 +88,8 @@
       "report": "docs/test-cases/native-target-signal-report.json",
       "commandBeforeExecution": "npm run test:native-target-signal",
       "field": "rerunGate.shouldRepeatBlockedNativeAttempts",
-      "behavior": "adb-backed capture execution reads the current native target signal report at execution time instead of relying on the generation-time rerun gate snapshot"
+      "liveSignalRecheck": "online adb device or hardware-accelerated emulator",
+      "behavior": "adb-backed capture execution reads the current native target signal report at execution time, then recheck live adb/KVM target availability before trusting an open rerun gate report"
     },
     "androidSdkPathBootstrap": {
       "defaultAndroidSdkRoot": "/data00/home/liucaiyu/Android/Sdk",
@@ -513,6 +514,40 @@
       ]
     }
   ],
+  "staleOpenRerunGateReportBlockCheck": {
+    "name": "stale-open-rerun-gate-report",
+    "skipped": false,
+    "exitCode": 1,
+    "signal": null,
+    "stdoutTail": [
+      "5. Canonical notes must include App source fingerprint, App source fingerprint files, Evidence reviewed, and Reviewed evidence files for the captured artifacts.",
+      "6. Run native result readiness before apply; capture output alone is not completion evidence.",
+      "> bead_count@1.0.0 test:native-case-evidence",
+      "> tsx scripts/capture-native-case-evidence.ts",
+      "Native rerun gate: blocked_until_new_native_target_signal",
+      "Repeat blocked native attempts: false",
+      "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+      "Acceptable new native target signals:",
+      "- An adb device reports state=device and can launch the app UI.",
+      "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
+      "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
+      "Native case evidence capture parameters valid: native-pattern-generated-grid/busy."
+    ],
+    "stderrTail": [
+      "Native rerun gate report is open but no live native target signal is currently available.",
+      "Live adb online devices: 0",
+      "Live /dev/kvm exists: false",
+      "Live emulator acceleration available: false",
+      "Acceptable new native target signals:",
+      "- An adb device reports state=device and can launch the app UI.",
+      "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
+      "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
+      "Refresh command: npm run test:native-target-signal"
+    ],
+    "staleOpenReportRejected": true,
+    "stoppedBeforeDeviceEvidenceRefresh": true,
+    "stoppedBeforeCompletionMessage": true
+  },
   "dryRunChecks": [
     {
       "name": "all commands dry run",
