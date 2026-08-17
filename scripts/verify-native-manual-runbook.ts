@@ -100,6 +100,19 @@ type StaleSourceOnlyCapture = {
   rule: string;
 };
 
+type StaleAppSourceFingerprintRecoveryInstruction = {
+  caseId: string;
+  path: string;
+  kind: string;
+  action: "recapture_on_current_app_source";
+  observedFingerprints: string[];
+  currentFingerprint: string;
+  notesTemplate: string;
+  canonicalNotesFile: string;
+  nextCaptureCommand: string;
+  rule: string;
+};
+
 type NativeRerunGate = {
   status: "native_target_signal_available" | "blocked_until_new_native_target_signal";
   shouldRepeatBlockedNativeAttempts: boolean;
@@ -479,6 +492,9 @@ const evidenceGapsReport = readJson<{
 }>(EVIDENCE_GAPS_REPORT_PATH);
 const nextActionsReport = readJson<{
   passed: boolean;
+  totals: {
+    staleAppSourceFingerprintRecoveryInstructions: StaleAppSourceFingerprintRecoveryInstruction[];
+  };
   recommendedSession: {
     commands: Array<{
       phase: string;
@@ -810,6 +826,30 @@ assert(
     nextActionsReport.recommendedSession.staleSourceOnlyCapture.commandCount > 0,
   "runbook stale-source-only guidance must mirror an active next-actions shortcut",
 );
+assert(
+  runbook.includes("Artifact-level stale App source recapture actions") &&
+    runbook.includes("Do not edit the fingerprint inside stale provenance or notes files by hand") &&
+    runbook.includes("rerun each listed command on a real device or stable simulator") &&
+    runbook.includes("replace canonical notes from observed results before using them in the completed candidate"),
+  "runbook must explain artifact-level stale app-source recapture guardrails",
+);
+assert.equal(
+  nextActionsReport.totals.staleAppSourceFingerprintRecoveryInstructions.length,
+  38,
+  "runbook verification expects the current artifact-level stale app-source recapture action count",
+);
+for (const instruction of nextActionsReport.totals.staleAppSourceFingerprintRecoveryInstructions) {
+  assert.equal(instruction.action, "recapture_on_current_app_source", `${instruction.path} recapture action changed unexpectedly`);
+  assert.equal(
+    instruction.currentFingerprint,
+    manualPlanReport.appSourceFingerprint.value,
+    `${instruction.path} recapture instruction must target the current app source fingerprint`,
+  );
+  assert(
+    runbook.includes(`- ${instruction.caseId}: \`${instruction.path}\` -> \`${instruction.nextCaptureCommand}\`; notes \`${instruction.canonicalNotesFile}\``),
+    `${instruction.path} artifact-level recapture instruction is missing from the runbook`,
+  );
+}
 const sessionPreflightIndex = runbook.indexOf("npm run test:native-manual-session-preflight");
 assert(sessionPreflightIndex > -1, "runbook must reference the native/manual session preflight command");
 const nativeTargetWaitIndex = runbook.indexOf(NATIVE_TARGET_WAIT_COMMAND);
@@ -2253,6 +2293,8 @@ const connectedDeviceRunbookSummary = {
   captureProvenanceChecklist: nextActionsReport.recommendedSession.captureProvenanceChecklist,
   resultEntryChecklist: nextActionsReport.recommendedSession.resultEntryChecklist,
   staleSourceOnlyCapture: nextActionsReport.recommendedSession.staleSourceOnlyCapture,
+  staleAppSourceRecoveryInstructionCount: nextActionsReport.totals.staleAppSourceFingerprintRecoveryInstructions.length,
+  staleAppSourceRecoveryInstructions: nextActionsReport.totals.staleAppSourceFingerprintRecoveryInstructions,
   candidateInitialization: nextActionsReport.recommendedSession.candidateInitialization,
   completionBoundary: nextActionsReport.recommendedSession.resultEntryCompletionBoundary,
   isCompletionEvidence: false,

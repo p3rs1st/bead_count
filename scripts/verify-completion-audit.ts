@@ -3590,7 +3590,7 @@ const expectedNativeManualRunbookCaseCoverage = {
     ],
     fixtureCount: 1,
     requiredEvidenceCount: 4,
-    runbookOccurrences: 20,
+    runbookOccurrences: 32,
   },
   "native-pattern-downloaded-webp": {
     category: "native-pattern-import",
@@ -3604,7 +3604,7 @@ const expectedNativeManualRunbookCaseCoverage = {
     ],
     fixtureCount: 2,
     requiredEvidenceCount: 5,
-    runbookOccurrences: 10,
+    runbookOccurrences: 22,
   },
   "native-excel-import": {
     category: "native-inventory-import",
@@ -3617,7 +3617,7 @@ const expectedNativeManualRunbookCaseCoverage = {
     ],
     fixtureCount: 3,
     requiredEvidenceCount: 6,
-    runbookOccurrences: 16,
+    runbookOccurrences: 36,
   },
   "native-backup-import": {
     category: "native-backup",
@@ -3631,7 +3631,7 @@ const expectedNativeManualRunbookCaseCoverage = {
     ],
     fixtureCount: 9,
     requiredEvidenceCount: 12,
-    runbookOccurrences: 31,
+    runbookOccurrences: 71,
   },
   "native-export-share-sheets": {
     category: "native-export",
@@ -3645,7 +3645,7 @@ const expectedNativeManualRunbookCaseCoverage = {
     ],
     fixtureCount: 0,
     requiredEvidenceCount: 6,
-    runbookOccurrences: 16,
+    runbookOccurrences: 36,
   },
   "native-runtime-responsiveness": {
     category: "native-responsiveness",
@@ -3659,7 +3659,7 @@ const expectedNativeManualRunbookCaseCoverage = {
     ],
     fixtureCount: 2,
     requiredEvidenceCount: 8,
-    runbookOccurrences: 18,
+    runbookOccurrences: 34,
   },
   "native-zoom-gesture": {
     category: "native-gesture",
@@ -3673,7 +3673,7 @@ const expectedNativeManualRunbookCaseCoverage = {
     ],
     fixtureCount: 1,
     requiredEvidenceCount: 6,
-    runbookOccurrences: 16,
+    runbookOccurrences: 32,
   },
   "human-visual-review": {
     category: "manual-visual-review",
@@ -3687,7 +3687,7 @@ const expectedNativeManualRunbookCaseCoverage = {
     ],
     fixtureCount: 1,
     requiredEvidenceCount: 8,
-    runbookOccurrences: 9,
+    runbookOccurrences: 22,
   },
 } as const;
 const expectedNativeManualRunbookDraftEvidenceCoverage = {
@@ -16228,6 +16228,16 @@ assert.deepEqual(
   ),
   expectedNativeManualRunbookCaseCoverage,
   "native manual runbook case coverage matrix changed unexpectedly",
+);
+assert.equal(
+  nativeManualRunbookReport.connectedDeviceRunbookSummary.staleAppSourceRecoveryInstructionCount,
+  nativeManualNextActionsReport.totals.staleAppSourceFingerprintRecoveryInstructions.length,
+  "native manual runbook must surface every artifact-level stale app-source recapture action",
+);
+assert.deepEqual(
+  nativeManualRunbookReport.connectedDeviceRunbookSummary.staleAppSourceRecoveryInstructions,
+  nativeManualNextActionsReport.totals.staleAppSourceFingerprintRecoveryInstructions,
+  "native manual runbook artifact-level stale app-source recapture actions must mirror next-actions",
 );
 assert.equal(
   nativeManualRunbookReport.draft.evidenceCoverage.length,
