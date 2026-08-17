@@ -27,6 +27,18 @@ type MissingEvidenceRecoveryInstruction = {
   rule: string;
 };
 
+type StaleAppSourceFingerprintRecoveryInstruction = {
+  path: string;
+  kind: string;
+  action: "recapture_on_current_app_source";
+  observedFingerprints: string[];
+  currentFingerprint: string;
+  notesTemplate: string;
+  canonicalNotesFile: string;
+  nextCaptureCommand: string;
+  rule: string;
+};
+
 type QueueReport = {
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
@@ -106,6 +118,8 @@ type EvidenceGapsReport = {
   status: string;
   totals: {
     missingEvidence: number;
+    staleAppSourceFingerprintEvidence: number;
+    staleAppSourceFingerprintRecoveryInstructions: number;
   };
   caseGaps: Array<{
     id: string;
@@ -115,6 +129,7 @@ type EvidenceGapsReport = {
       kind: string;
     }>;
     missingEvidenceRecoveryInstructions: MissingEvidenceRecoveryInstruction[];
+    staleAppSourceFingerprintRecoveryInstructions: StaleAppSourceFingerprintRecoveryInstruction[];
   }>;
 };
 
@@ -865,6 +880,23 @@ const cases = queueReport.nextActions.map((action) => {
     action.missingEvidenceCount,
     `${action.id} missing evidence recovery instruction count must match missing evidence count`,
   );
+  assert.equal(
+    evidenceGap.staleAppSourceFingerprintRecoveryInstructions.length,
+    evidenceGap.staleAppSourceFingerprintRecoveryInstructions.filter(
+      (instruction) => instruction.action === "recapture_on_current_app_source",
+    ).length,
+    `${action.id} stale app-source recovery instructions must all require recapture`,
+  );
+  assert(
+    evidenceGap.staleAppSourceFingerprintRecoveryInstructions.every(
+      (instruction) =>
+        instruction.nextCaptureCommand.includes(`CASE_ID=${action.id}`) &&
+        instruction.rule.includes("Do not edit the fingerprint") &&
+        instruction.rule.includes("real device or stable simulator") &&
+        instruction.rule.includes("completed-candidate evidence"),
+    ),
+    `${action.id} stale app-source recovery instructions must preserve recapture guardrails`,
+  );
   assert(action.allCaptureCommands.length > 0, `${action.id} must expose capture commands`);
   assert(captureCommandSet.has(action.nextCaptureCommand), `${action.id} next capture command must come from queue commands`);
   const candidateCheckStatus = "blocked_missing_evidence_files";
@@ -889,6 +921,8 @@ const cases = queueReport.nextActions.map((action) => {
     missingEvidenceCount: action.missingEvidenceCount,
     missingEvidence: evidenceGap.missingEvidence,
     missingEvidenceRecoveryInstructions: action.missingEvidenceRecoveryInstructions,
+    staleAppSourceFingerprintRecoveryInstructionCount: evidenceGap.staleAppSourceFingerprintRecoveryInstructions.length,
+    staleAppSourceFingerprintRecoveryInstructions: evidenceGap.staleAppSourceFingerprintRecoveryInstructions,
     missingRequiredEvidenceCount: action.missingRequiredEvidenceCount,
     missingRequiredStepCount: action.missingRequiredStepCount,
     missingExpectedResultCount: action.missingExpectedResultCount,
@@ -912,14 +946,40 @@ const missingEvidenceFiles = cases.flatMap((manualCase) =>
     ...evidence,
   })),
 );
+const staleAppSourceFingerprintRecoveryInstructions = cases.flatMap((manualCase) =>
+  manualCase.staleAppSourceFingerprintRecoveryInstructions.map((instruction) => ({
+    caseId: manualCase.id,
+    ...instruction,
+  })),
+);
 assert.equal(
   missingEvidenceFiles.length,
   queueReport.totals.missingEvidence,
   "next action report missing evidence file list must match queue total",
 );
+assert.equal(
+  staleAppSourceFingerprintRecoveryInstructions.length,
+  evidenceGapsReport.totals.staleAppSourceFingerprintRecoveryInstructions,
+  "next action report stale recovery instruction list must match evidence-gaps total",
+);
+assert.equal(
+  staleAppSourceFingerprintRecoveryInstructions.length,
+  evidenceGapsReport.totals.staleAppSourceFingerprintEvidence,
+  "next action report must expose one stale recovery instruction per stale app-source fingerprint evidence file",
+);
 assert(
   missingEvidenceFiles.every((evidence) => isRepoRelativePath(evidence.path) && evidence.kind.length > 0),
   "next action report missing evidence file entries must use repo-relative paths and non-empty kinds",
+);
+assert(
+  staleAppSourceFingerprintRecoveryInstructions.every(
+    (instruction) =>
+      isRepoRelativePath(instruction.path) &&
+      instruction.kind.length > 0 &&
+      instruction.currentFingerprint === manualPlanReport.appSourceFingerprint.value &&
+      instruction.observedFingerprints.length > 0,
+  ),
+  "next action report stale recovery entries must use repo-relative paths and preserve fingerprint evidence",
 );
 const firstCaptureCase = cases[0];
 const fillCaptureFilterCommand = (command: string, caseId: string, label: string) =>
@@ -1349,6 +1409,7 @@ let report = {
     caseCount: queueReport.totals.caseCount,
     missingEvidence: queueReport.totals.missingEvidence,
     missingEvidenceFiles,
+    staleAppSourceFingerprintRecoveryInstructions,
     missingRequiredEvidence: queueReport.totals.missingRequiredEvidence,
     missingRequiredSteps: queueReport.totals.missingRequiredSteps,
     missingExpectedResults: queueReport.totals.missingExpectedResults,

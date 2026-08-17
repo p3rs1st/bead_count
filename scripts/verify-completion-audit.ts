@@ -54,6 +54,18 @@ type MissingEvidenceRecoveryInstruction = {
   rule: string;
 };
 
+type StaleAppSourceFingerprintRecoveryInstruction = {
+  path: string;
+  kind: string;
+  action: "recapture_on_current_app_source";
+  observedFingerprints: string[];
+  currentFingerprint: string;
+  notesTemplate: string;
+  canonicalNotesFile: string;
+  nextCaptureCommand: string;
+  rule: string;
+};
+
 type NativeManualNextActionReadinessAuditCase = {
   id: string;
   category: string;
@@ -8059,6 +8071,7 @@ const nativeManualEvidenceGapsReport = JSON.parse(readText("docs/test-cases/nati
     missingExpectedResults: number;
     missingRequiredOutcomeNotes: number;
     staleAppSourceFingerprintEvidence: number;
+    staleAppSourceFingerprintRecoveryInstructions: number;
     localFixtureFilesReady: number;
   };
   fixtureStaging: {
@@ -8091,6 +8104,7 @@ const nativeManualEvidenceGapsReport = JSON.parse(readText("docs/test-cases/nati
     presentEvidenceCount: number;
     missingEvidenceCount: number;
     missingEvidenceRecoveryInstructions: MissingEvidenceRecoveryInstruction[];
+    staleAppSourceFingerprintRecoveryInstructions: StaleAppSourceFingerprintRecoveryInstruction[];
     appSourceFingerprintEvidence: {
       currentFingerprint: string;
       evidenceWithFingerprintCount: number;
@@ -9459,6 +9473,16 @@ const nativeManualNextActionsReport = JSON.parse(readText("docs/test-cases/nativ
   totals: {
     caseCount: number;
     missingEvidence: number;
+    missingEvidenceFiles: Array<{
+      caseId: string;
+      path: string;
+      kind: string;
+    }>;
+    staleAppSourceFingerprintRecoveryInstructions: Array<
+      StaleAppSourceFingerprintRecoveryInstruction & {
+        caseId: string;
+      }
+    >;
     missingRequiredEvidence: number;
     missingRequiredSteps: number;
     missingExpectedResults: number;
@@ -23231,6 +23255,12 @@ const expectedNativeManualMissingEvidenceRecoveryInstructions = nativeManualEvid
     ...instruction,
   })),
 );
+const expectedNativeManualStaleAppSourceFingerprintRecoveryInstructions = nativeManualEvidenceGapsReport.caseGaps.flatMap((caseGap) =>
+  caseGap.staleAppSourceFingerprintRecoveryInstructions.map((instruction) => ({
+    caseId: caseGap.id,
+    ...instruction,
+  })),
+);
 assert.equal(
   expectedNativeManualMissingEvidenceFiles.length,
   nativeManualEvidenceGapsReport.totals.missingEvidence,
@@ -23241,12 +23271,35 @@ assert.equal(
   expectedNativeManualMissingEvidenceFiles.length,
   "native manual evidence gap recovery instructions must cover every missing evidence file",
 );
+assert.equal(
+  expectedNativeManualStaleAppSourceFingerprintRecoveryInstructions.length,
+  nativeManualEvidenceGapsReport.totals.staleAppSourceFingerprintRecoveryInstructions,
+  "native manual evidence gap stale recovery instructions must match stale recovery total",
+);
+assert.equal(
+  expectedNativeManualStaleAppSourceFingerprintRecoveryInstructions.length,
+  nativeManualEvidenceGapsReport.totals.staleAppSourceFingerprintEvidence,
+  "native manual evidence gap stale recovery instructions must cover every stale app-source fingerprint evidence file",
+);
+assert(
+  expectedNativeManualStaleAppSourceFingerprintRecoveryInstructions.every(
+    (instruction) =>
+      instruction.action === "recapture_on_current_app_source" &&
+      instruction.currentFingerprint === nativeManualEvidenceGapsReport.appSourceFingerprint.value &&
+      instruction.observedFingerprints.length > 0 &&
+      instruction.rule.includes("Do not edit the fingerprint") &&
+      instruction.rule.includes("real device or stable simulator") &&
+      instruction.rule.includes("completed-candidate evidence"),
+  ),
+  "native manual evidence gap stale recovery instructions must preserve recapture guardrails",
+);
 assert.deepEqual(
   nativeManualNextActionsReport.totals,
   {
     caseCount: expectedNativeManualExecutionQueueTotals.caseCount,
     missingEvidence: expectedNativeManualExecutionQueueTotals.missingEvidence,
     missingEvidenceFiles: expectedNativeManualMissingEvidenceFiles,
+    staleAppSourceFingerprintRecoveryInstructions: expectedNativeManualStaleAppSourceFingerprintRecoveryInstructions,
     missingRequiredEvidence: expectedNativeManualExecutionQueueTotals.missingRequiredEvidence,
     missingRequiredSteps: expectedNativeManualExecutionQueueTotals.missingRequiredSteps,
     missingExpectedResults: expectedNativeManualExecutionQueueTotals.missingExpectedResults,
@@ -23585,6 +23638,8 @@ for (const manualCase of nextActionCapturePhase.cases) {
       missingEvidenceCount: queueAction.missingEvidenceCount,
       missingEvidence: evidenceGap.missingEvidence,
       missingEvidenceRecoveryInstructions: queueAction.missingEvidenceRecoveryInstructions,
+      staleAppSourceFingerprintRecoveryInstructionCount: evidenceGap.staleAppSourceFingerprintRecoveryInstructions.length,
+      staleAppSourceFingerprintRecoveryInstructions: evidenceGap.staleAppSourceFingerprintRecoveryInstructions,
       missingRequiredEvidenceCount: queueAction.missingRequiredEvidenceCount,
       missingRequiredStepCount: queueAction.missingRequiredStepCount,
       missingExpectedResultCount: queueAction.missingExpectedResultCount,
