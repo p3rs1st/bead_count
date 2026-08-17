@@ -37,7 +37,18 @@ type AppSourceFingerprint = {
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-direct-build-attempt-report.json");
-const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
+const DEFAULT_SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
+const resolveSdkRoot = () => {
+  if (process.env.ANDROID_SDK_ROOT) {
+    return { root: process.env.ANDROID_SDK_ROOT, source: "ANDROID_SDK_ROOT" as const };
+  }
+  if (process.env.ANDROID_HOME) {
+    return { root: process.env.ANDROID_HOME, source: "ANDROID_HOME" as const };
+  }
+  return { root: DEFAULT_SDK_ROOT, source: "default" as const };
+};
+const resolvedSdk = resolveSdkRoot();
+const SDK_ROOT = resolvedSdk.root;
 const DISPOSABLE_PREBUILD_DIR = "/tmp/bead_count_prebuild_1786338261";
 const DIRECT_BUILD_FRESHNESS_MARKER_PATH = path.join(DISPOSABLE_PREBUILD_DIR, ".bead-count-direct-build-fingerprint.json");
 const WRAPPER_PATH = path.join(DISPOSABLE_PREBUILD_DIR, "android", "gradle", "wrapper", "gradle-wrapper.properties");
@@ -575,6 +586,8 @@ const report = {
   environment: {
     javaVersion: javaVersion.stderrTail.length ? javaVersion.stderrTail : javaVersion.stdoutTail,
     androidSdkRoot: SDK_ROOT,
+    androidSdkRootSource: resolvedSdk.source,
+    defaultAndroidSdkRoot: DEFAULT_SDK_ROOT,
     api30PlatformInstalled: /platforms;android-30/.test(sdkPackages.stdoutTail.join("\n")),
     api35PlatformInstalled: /platforms;android-35/.test(sdkPackages.stdoutTail.join("\n")),
   },
@@ -613,6 +626,15 @@ const report = {
     "This records direct native debug and release APK build feasibility. Build success does not execute OS pickers, share sheets, pinch gestures, responsiveness cases, or native visual review; runtime evidence is recorded separately in native-launch-attempt-report.json.",
 };
 
+assert(
+  ["ANDROID_SDK_ROOT", "ANDROID_HOME", "default"].includes(report.environment.androidSdkRootSource),
+  "direct native build report must record the Android SDK root source",
+);
+assert.equal(
+  report.environment.defaultAndroidSdkRoot,
+  DEFAULT_SDK_ROOT,
+  "direct native build report must record the default Android SDK root",
+);
 assert.equal(report.disposablePrebuild.androidDirPresent, true, "disposable Expo prebuild did not create android/");
 assert.equal(report.disposablePrebuild.wrapperPresent, true, "Gradle wrapper properties are missing from disposable prebuild");
 assert(

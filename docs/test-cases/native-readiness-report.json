@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-17T11:36:50.138Z",
+  "generatedAt": "2026-08-17T11:46:55.139Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-readiness.ts",
@@ -19,11 +19,11 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "3d317b7d14c95a3a226be651d1c6bceb363da524d65f6f2f1c211240bd2e9a5d"
+      "sha256": "e678f0deeaa08ef404e54b8b2331d9b50832ff8f2c6ca4de55445a638443b80d"
     },
     {
       "file": "docs/test-cases/android-emulator-probe-report.json",
-      "sha256": "85654044ef3541581bba2bb0d2b03ffccc65180365d14f1e33fab44198428175"
+      "sha256": "5d7fa664a25eb026da9f8048bb523871c0da57f5a7e787e519c424251d3505f3"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -31,7 +31,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "f29a1f4bb94c2b476c99e3650719122aa8330312ebd0ff46a10c14e5c3d51be2"
+      "sha256": "bc1544b78add5743e43bec100f5344e091f59a0f27db6be927bd737ed396a39c"
     },
     {
       "file": "docs/test-cases/native-manual-result-candidate-init-report.json",
@@ -39,7 +39,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "1c74a746304a8d3c6c4d19e2fafb60acce038e3e6aa36a905b412bb8290c9094"
+      "sha256": "e2ae7ced80b9d2e9d278c7e8b2f6037e9ba31f816c56be7fa39c3105f15be225"
     }
   ],
   "automatedNativeReady": false,
@@ -165,7 +165,9 @@
       "emulatorPath": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator",
       "emulatorExists": true,
       "localLibsPath": "/data00/home/liucaiyu/Android/Sdk/local-libs",
-      "localLibsPresent": true
+      "localLibsPresent": true,
+      "rootSource": "default",
+      "defaultRoot": "/data00/home/liucaiyu/Android/Sdk"
     },
     "avd": {
       "name": "bead_count_api35_light",

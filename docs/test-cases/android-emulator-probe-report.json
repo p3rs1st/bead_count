@@ -9,7 +9,9 @@
     "emulatorPath": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator",
     "emulatorExists": true,
     "localLibsPath": "/data00/home/liucaiyu/Android/Sdk/local-libs",
-    "localLibsPresent": true
+    "localLibsPresent": true,
+    "rootSource": "default",
+    "defaultRoot": "/data00/home/liucaiyu/Android/Sdk"
   },
   "avd": {
     "name": "bead_count_api35_light",
@@ -328,11 +330,11 @@
   ],
   "limitation": "This records Android SDK and emulator boot readiness only. It does not install or launch the Expo app, and it does not execute OS pickers, share sheets, gestures, native screen review, or native responsiveness cases.",
   "reusedExistingBootProbe": true,
-  "refreshedAt": "2026-08-17T11:36:49.438Z",
+  "refreshedAt": "2026-08-17T11:46:54.442Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-android-emulator-probe.ts",
-      "sha256": "64a5e0752f2bfa57a5c2db12ffff8cec702b08d805626df82ab5c8c8afd51d1c"
+      "sha256": "7db8ebcce65c73dc1bd7115c2cb6d8fe53eccb63f9f74694ad3e1f3f27a594d6"
     },
     {
       "file": "package.json",

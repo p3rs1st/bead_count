@@ -19,7 +19,18 @@ type RunResult = {
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "android-emulator-probe-report.json");
-const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
+const DEFAULT_SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
+const resolveSdkRoot = () => {
+  if (process.env.ANDROID_SDK_ROOT) {
+    return { root: process.env.ANDROID_SDK_ROOT, source: "ANDROID_SDK_ROOT" as const };
+  }
+  if (process.env.ANDROID_HOME) {
+    return { root: process.env.ANDROID_HOME, source: "ANDROID_HOME" as const };
+  }
+  return { root: DEFAULT_SDK_ROOT, source: "default" as const };
+};
+const resolvedSdk = resolveSdkRoot();
+const SDK_ROOT = resolvedSdk.root;
 const AVD_NAME = "bead_count_api35_light";
 const BOOT_PROBE_TIMEOUT_SECONDS = 180;
 const BOOT_PROBE_POLL_SECONDS = 5;
@@ -251,12 +262,25 @@ const emulatorPath = path.join(SDK_ROOT, "emulator", "emulator");
 const avdConfigPath = path.join(process.env.HOME ?? "", ".android", "avd", `${AVD_NAME}.avd`, "config.ini");
 
 const writeReport = (report: Record<string, unknown>) => {
+  const existingSdk = (report.sdk ?? {}) as Record<string, unknown>;
   mkdirSync(ARTIFACT_DIR, { recursive: true });
   writeFileSync(
     OUTPUT_PATH,
     `${JSON.stringify(
       {
         ...report,
+        sdk: {
+          ...existingSdk,
+          root: SDK_ROOT,
+          rootSource: resolvedSdk.source,
+          defaultRoot: DEFAULT_SDK_ROOT,
+          adbPath,
+          adbExists: existsSync(adbPath),
+          emulatorPath,
+          emulatorExists: existsSync(emulatorPath),
+          localLibsPath: path.join(SDK_ROOT, "local-libs"),
+          localLibsPresent: existsSync(path.join(SDK_ROOT, "local-libs")),
+        },
         sourceSnapshots: buildSourceSnapshots(),
       },
       null,
@@ -302,6 +326,8 @@ const main = async () => {
     passed: true,
     sdk: {
       root: SDK_ROOT,
+      rootSource: resolvedSdk.source,
+      defaultRoot: DEFAULT_SDK_ROOT,
       exists: existsSync(SDK_ROOT),
       adbPath,
       adbExists: existsSync(adbPath),
@@ -354,6 +380,11 @@ const main = async () => {
       "This records Android SDK and emulator boot readiness only. It does not install or launch the Expo app, and it does not execute OS pickers, share sheets, gestures, native screen review, or native responsiveness cases.",
   };
 
+  assert(
+    ["ANDROID_SDK_ROOT", "ANDROID_HOME", "default"].includes(report.sdk.rootSource),
+    "Android emulator probe report must record the Android SDK root source",
+  );
+  assert.equal(report.sdk.defaultRoot, DEFAULT_SDK_ROOT, "Android emulator probe report must record the default Android SDK root");
   assert(report.sdk.adbExists, "Android SDK adb is missing");
   assert(report.sdk.emulatorExists, "Android SDK emulator is missing");
   assert(report.avd.configExists, "bead_count_api35_light AVD config is missing");
