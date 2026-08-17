@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-17T07:58:01.022Z",
+  "generatedAt": "2026-08-17T08:06:55.681Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-process-cleanup.ts",
@@ -38,9 +38,9 @@
     "exitCode": 0,
     "signal": null,
     "stdoutTail": [
-      "2961972 2961959 Rl   node            /usr/bin/node /data00/home/liucaiyu/.trae/plugins/cache/traex-bd-plugins/ai-contribution/0.2.1/ai_contribution_sdk_adapter.js",
-      "2961985 2060515 Sl   node            /usr/bin/node /home/liucaiyu/.flux/bin/flux-hooks --source traex",
-      "2961992 2961934 R    ps              ps -eo pid,ppid,stat,comm,args",
+      "2986233 2986232 Sl   node            node /data00/home/liucaiyu/bead_count/node_modules/.bin/tsx scripts/verify-process-cleanup.ts",
+      "2986244 2986233 Sl   node            /usr/bin/node --require /data00/home/liucaiyu/bead_count/node_modules/tsx/dist/preflight.cjs --import file:///data00/home/liucaiyu/bead_count/node_modules/tsx/dist/loader.mjs scripts/verify-process-cleanup.ts",
+      "2986260 2986244 R    ps              ps -eo pid,ppid,stat,comm,args",
       "3000852 1548836 Sl+  traex           traex",
       "3007035   23451 Ss   fish            -fish",
       "3103108   23451 Ss+  fish            /usr/bin/fish",
