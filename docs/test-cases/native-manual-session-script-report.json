@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-17T13:51:33.461Z",
+  "generatedAt": "2026-08-17T14:04:41.234Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "950d9f4d2944995c9d4eb31b9847a651e338d3dfdd7371a4b58a89cc992aeba8"
+      "sha256": "6347625d5b8e4f0740c47c009fa80542ca2e9f20d4660269782b32d059afd9e3"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -27,19 +27,19 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "2ef9c6c042647aad5750688c09933644d7eecf4a871393caf439d7b148d1561c"
+      "sha256": "6216599c76995b9a081c8735a59bac1577e10198ae5fada2f4658830a34425f5"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "7ded3c2aa3568daaa3b35686eabf861cf0b39b9ebd70521fc82381732e6ad642"
+      "sha256": "f473493b0d11d1dd513fe8f193f785b3ded8a7874479c12bda39ea261bd9cd14"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "bbec6020982cb25ec4c5ad8b7d10c20c4ef1eb91c4794d9d5b4f94e65b3fb39f"
+      "sha256": "853eab7974206bb9f068e9c60d2132483c8b08b18af066fa55f204d2076fafd6"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "773892620852ee9bd6dd2e314a68ccebe0b22ca04987c6e1e5025a077077dc04"
+      "sha256": "ade90d1ad826e15d38b0d0f7e79dabe84d64fddd9b20f7b768becb14bfb1b2c4"
     }
   ],
   "passed": true,
@@ -81,8 +81,8 @@
   },
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "f41667177a8038677dd6436cc5399cd4e46cc9ef709c621dd2862a39713804bc",
-    "lineCount": 744,
+    "sha256": "bc1000b4a27d7bfebc9bb772686c049c5207245b8b76fbb802842659785698c6",
+    "lineCount": 784,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
     "phaseVariable": "NATIVE_SESSION_PHASE",
@@ -222,6 +222,541 @@
       ],
       "rule": "Do not stop after STALE_SOURCE_ONLY=1 when this list is non-empty; these cases still have invalid capture artifacts but are excluded from the stale-source-only shortcut by a stronger result-entry blocker."
     },
+    "staleAppSourceRecoveryInstructionCount": 38,
+    "staleAppSourceRecoveryInstructions": [
+      {
+        "caseId": "native-pattern-generated-grid",
+        "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
+        "kind": "supporting",
+        "action": "recapture_on_current_app_source",
+        "observedFingerprints": [
+          "99a2817a1a644f631e21eee31e87d112846458cc2f97b22ddb2639e6d97fbf5e"
+        ],
+        "currentFingerprint": "3c7b9926756c37dcfa579215b8f74d58efe30ea06e40d93f1a6afc5b4c963cfe",
+        "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
+        "nextCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+        "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt from observed results, and only then use it in completed-candidate evidence."
+      },
+      {
+        "caseId": "native-pattern-generated-grid",
+        "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt",
+        "kind": "supporting",
+        "action": "recapture_on_current_app_source",
+        "observedFingerprints": [
+          "99a2817a1a644f631e21eee31e87d112846458cc2f97b22ddb2639e6d97fbf5e"
+        ],
+        "currentFingerprint": "3c7b9926756c37dcfa579215b8f74d58efe30ea06e40d93f1a6afc5b4c963cfe",
+        "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
+        "nextCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+        "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt from observed results, and only then use it in completed-candidate evidence."
+      },
+      {
+        "caseId": "native-pattern-generated-grid",
+        "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
+        "kind": "notes",
+        "action": "recapture_on_current_app_source",
+        "observedFingerprints": [
+          "29423940194842d9444658d8cfc6f061b9588e0ae0395ed1d509455e1bed2ad5"
+        ],
+        "currentFingerprint": "3c7b9926756c37dcfa579215b8f74d58efe30ea06e40d93f1a6afc5b4c963cfe",
+        "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
+        "nextCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+        "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt from observed results, and only then use it in completed-candidate evidence."
+      },
+      {
+        "caseId": "native-pattern-downloaded-webp",
+        "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt",
+        "kind": "supporting",
+        "action": "recapture_on_current_app_source",
+        "observedFingerprints": [
+          "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+        ],
+        "currentFingerprint": "3c7b9926756c37dcfa579215b8f74d58efe30ea06e40d93f1a6afc5b4c963cfe",
+        "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
+        "nextCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
+        "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt from observed results, and only then use it in completed-candidate evidence."
+      },
+      {
+        "caseId": "native-pattern-downloaded-webp",
+        "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt",
+        "kind": "supporting",
+        "action": "recapture_on_current_app_source",
+        "observedFingerprints": [
+          "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+        ],
+        "currentFingerprint": "3c7b9926756c37dcfa579215b8f74d58efe30ea06e40d93f1a6afc5b4c963cfe",
+        "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
+        "nextCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
+        "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt from observed results, and only then use it in completed-candidate evidence."
+      },
+      {
+        "caseId": "native-pattern-downloaded-webp",
+        "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
+        "kind": "notes",
+        "action": "recapture_on_current_app_source",
+        "observedFingerprints": [
+          "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+        ],
+        "currentFingerprint": "3c7b9926756c37dcfa579215b8f74d58efe30ea06e40d93f1a6afc5b4c963cfe",
+        "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
+        "nextCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
+        "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt from observed results, and only then use it in completed-candidate evidence."
+      },
+      {
+        "caseId": "native-excel-import",
+        "path": "docs/test-cases/native-device-evidence/native-excel-import-before-capture-provenance.txt",
+        "kind": "supporting",
+        "action": "recapture_on_current_app_source",
+        "observedFingerprints": [
+          "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+        ],
+        "currentFingerprint": "3c7b9926756c37dcfa579215b8f74d58efe30ea06e40d93f1a6afc5b4c963cfe",
+        "notesTemplate": "docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
+        "nextCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+        "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-excel-import-before-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-excel-import-notes.txt from observed results, and only then use it in completed-candidate evidence."
+      },
+      {
+        "caseId": "native-excel-import",
+        "path": "docs/test-cases/native-device-evidence/native-excel-import-after-main-capture-provenance.txt",
+        "kind": "supporting",
+        "action": "recapture_on_current_app_source",
+        "observedFingerprints": [
+          "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+        ],
+        "currentFingerprint": "3c7b9926756c37dcfa579215b8f74d58efe30ea06e40d93f1a6afc5b4c963cfe",
+        "notesTemplate": "docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
+        "nextCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+        "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-excel-import-after-main-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-excel-import-notes.txt from observed results, and only then use it in completed-candidate evidence."
+      },
+      {
+        "caseId": "native-excel-import",
+        "path": "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-capture-provenance.txt",
+        "kind": "supporting",
+        "action": "recapture_on_current_app_source",
+        "observedFingerprints": [
+          "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+        ],
+        "currentFingerprint": "3c7b9926756c37dcfa579215b8f74d58efe30ea06e40d93f1a6afc5b4c963cfe",
+        "notesTemplate": "docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
+        "nextCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+        "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-excel-import-notes.txt from observed results, and only then use it in completed-candidate evidence."
+      },
+      {
+        "caseId": "native-excel-import",
+        "path": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-capture-provenance.txt",
+        "kind": "supporting",
+        "action": "recapture_on_current_app_source",
+        "observedFingerprints": [
+          "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+        ],
+        "currentFingerprint": "3c7b9926756c37dcfa579215b8f74d58efe30ea06e40d93f1a6afc5b4c963cfe",
+        "notesTemplate": "docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
+        "nextCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+        "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-excel-import-empty-failure-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-excel-import-notes.txt from observed results, and only then use it in completed-candidate evidence."
+      },
+      {
+        "caseId": "native-excel-import",
+        "path": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
+        "kind": "notes",
+        "action": "recapture_on_current_app_source",
+        "observedFingerprints": [
+          "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+        ],
+        "currentFingerprint": "3c7b9926756c37dcfa579215b8f74d58efe30ea06e40d93f1a6afc5b4c963cfe",
+        "notesTemplate": "docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
+        "nextCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+        "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-excel-import-notes.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-excel-import-notes.txt from observed results, and only then use it in completed-candidate evidence."
+      },
+      {
+        "caseId": "native-backup-import",
+        "path": "docs/test-cases/native-device-evidence/native-backup-import-before-capture-provenance.txt",
+        "kind": "supporting",
+        "action": "recapture_on_current_app_source",
+        "observedFingerprints": [
+          "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+        ],
+        "currentFingerprint": "3c7b9926756c37dcfa579215b8f74d58efe30ea06e40d93f1a6afc5b4c963cfe",
+        "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+        "nextCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+        "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-backup-import-before-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-backup-import-notes.txt from observed results, and only then use it in completed-candidate evidence."
+      },
+      {
+        "caseId": "native-backup-import",
+        "path": "docs/test-cases/native-device-evidence/native-backup-import-after-capture-provenance.txt",
+        "kind": "supporting",
+        "action": "recapture_on_current_app_source",
+        "observedFingerprints": [
+          "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+        ],
+        "currentFingerprint": "3c7b9926756c37dcfa579215b8f74d58efe30ea06e40d93f1a6afc5b4c963cfe",
+        "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+        "nextCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+        "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-backup-import-after-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-backup-import-notes.txt from observed results, and only then use it in completed-candidate evidence."
+      },
+      {
+        "caseId": "native-backup-import",
+        "path": "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-capture-provenance.txt",
+        "kind": "supporting",
+        "action": "recapture_on_current_app_source",
+        "observedFingerprints": [
+          "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+        ],
+        "currentFingerprint": "3c7b9926756c37dcfa579215b8f74d58efe30ea06e40d93f1a6afc5b4c963cfe",
+        "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+        "nextCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+        "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-backup-import-notes.txt from observed results, and only then use it in completed-candidate evidence."
+      },
+      {
+        "caseId": "native-backup-import",
+        "path": "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-capture-provenance.txt",
+        "kind": "supporting",
+        "action": "recapture_on_current_app_source",
+        "observedFingerprints": [
+          "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+        ],
+        "currentFingerprint": "3c7b9926756c37dcfa579215b8f74d58efe30ea06e40d93f1a6afc5b4c963cfe",
+        "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+        "nextCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+        "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-backup-import-notes.txt from observed results, and only then use it in completed-candidate evidence."
+      },
+      {
+        "caseId": "native-backup-import",
+        "path": "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-capture-provenance.txt",
+        "kind": "supporting",
+        "action": "recapture_on_current_app_source",
+        "observedFingerprints": [
+          "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+        ],
+        "currentFingerprint": "3c7b9926756c37dcfa579215b8f74d58efe30ea06e40d93f1a6afc5b4c963cfe",
+        "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+        "nextCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+        "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-backup-import-notes.txt from observed results, and only then use it in completed-candidate evidence."
+      },
+      {
+        "caseId": "native-backup-import",
+        "path": "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-capture-provenance.txt",
+        "kind": "supporting",
+        "action": "recapture_on_current_app_source",
+        "observedFingerprints": [
+          "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+        ],
+        "currentFingerprint": "3c7b9926756c37dcfa579215b8f74d58efe30ea06e40d93f1a6afc5b4c963cfe",
+        "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+        "nextCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+        "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-backup-import-notes.txt from observed results, and only then use it in completed-candidate evidence."
+      },
+      {
+        "caseId": "native-backup-import",
+        "path": "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-capture-provenance.txt",
+        "kind": "supporting",
+        "action": "recapture_on_current_app_source",
+        "observedFingerprints": [
+          "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+        ],
+        "currentFingerprint": "3c7b9926756c37dcfa579215b8f74d58efe30ea06e40d93f1a6afc5b4c963cfe",
+        "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+        "nextCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+        "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-backup-import-notes.txt from observed results, and only then use it in completed-candidate evidence."
+      },
+      {
+        "caseId": "native-backup-import",
+        "path": "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-capture-provenance.txt",
+        "kind": "supporting",
+        "action": "recapture_on_current_app_source",
+        "observedFingerprints": [
+          "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+        ],
+        "currentFingerprint": "3c7b9926756c37dcfa579215b8f74d58efe30ea06e40d93f1a6afc5b4c963cfe",
+        "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+        "nextCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+        "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-backup-import-notes.txt from observed results, and only then use it in completed-candidate evidence."
+      },
+      {
+        "caseId": "native-backup-import",
+        "path": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-capture-provenance.txt",
+        "kind": "supporting",
+        "action": "recapture_on_current_app_source",
+        "observedFingerprints": [
+          "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+        ],
+        "currentFingerprint": "3c7b9926756c37dcfa579215b8f74d58efe30ea06e40d93f1a6afc5b4c963cfe",
+        "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+        "nextCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+        "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-backup-import-notes.txt from observed results, and only then use it in completed-candidate evidence."
+      },
+      {
+        "caseId": "native-backup-import",
+        "path": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+        "kind": "notes",
+        "action": "recapture_on_current_app_source",
+        "observedFingerprints": [
+          "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+        ],
+        "currentFingerprint": "3c7b9926756c37dcfa579215b8f74d58efe30ea06e40d93f1a6afc5b4c963cfe",
+        "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+        "nextCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+        "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-backup-import-notes.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-backup-import-notes.txt from observed results, and only then use it in completed-candidate evidence."
+      },
+      {
+        "caseId": "native-export-share-sheets",
+        "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-capture-provenance.txt",
+        "kind": "supporting",
+        "action": "recapture_on_current_app_source",
+        "observedFingerprints": [
+          "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+        ],
+        "currentFingerprint": "3c7b9926756c37dcfa579215b8f74d58efe30ea06e40d93f1a6afc5b4c963cfe",
+        "notesTemplate": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
+        "nextCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
+        "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt from observed results, and only then use it in completed-candidate evidence."
+      },
+      {
+        "caseId": "native-export-share-sheets",
+        "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-capture-provenance.txt",
+        "kind": "supporting",
+        "action": "recapture_on_current_app_source",
+        "observedFingerprints": [
+          "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+        ],
+        "currentFingerprint": "3c7b9926756c37dcfa579215b8f74d58efe30ea06e40d93f1a6afc5b4c963cfe",
+        "notesTemplate": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
+        "nextCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
+        "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt from observed results, and only then use it in completed-candidate evidence."
+      },
+      {
+        "caseId": "native-export-share-sheets",
+        "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-capture-provenance.txt",
+        "kind": "supporting",
+        "action": "recapture_on_current_app_source",
+        "observedFingerprints": [
+          "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+        ],
+        "currentFingerprint": "3c7b9926756c37dcfa579215b8f74d58efe30ea06e40d93f1a6afc5b4c963cfe",
+        "notesTemplate": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
+        "nextCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
+        "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt from observed results, and only then use it in completed-candidate evidence."
+      },
+      {
+        "caseId": "native-export-share-sheets",
+        "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-capture-provenance.txt",
+        "kind": "supporting",
+        "action": "recapture_on_current_app_source",
+        "observedFingerprints": [
+          "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+        ],
+        "currentFingerprint": "3c7b9926756c37dcfa579215b8f74d58efe30ea06e40d93f1a6afc5b4c963cfe",
+        "notesTemplate": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
+        "nextCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
+        "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-export-share-sheets-completion-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt from observed results, and only then use it in completed-candidate evidence."
+      },
+      {
+        "caseId": "native-export-share-sheets",
+        "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
+        "kind": "notes",
+        "action": "recapture_on_current_app_source",
+        "observedFingerprints": [
+          "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+        ],
+        "currentFingerprint": "3c7b9926756c37dcfa579215b8f74d58efe30ea06e40d93f1a6afc5b4c963cfe",
+        "notesTemplate": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
+        "nextCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
+        "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt from observed results, and only then use it in completed-candidate evidence."
+      },
+      {
+        "caseId": "native-runtime-responsiveness",
+        "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-capture-provenance.txt",
+        "kind": "supporting",
+        "action": "recapture_on_current_app_source",
+        "observedFingerprints": [
+          "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+        ],
+        "currentFingerprint": "3c7b9926756c37dcfa579215b8f74d58efe30ea06e40d93f1a6afc5b4c963cfe",
+        "notesTemplate": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
+        "nextCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
+        "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt from observed results, and only then use it in completed-candidate evidence."
+      },
+      {
+        "caseId": "native-runtime-responsiveness",
+        "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-capture-provenance.txt",
+        "kind": "supporting",
+        "action": "recapture_on_current_app_source",
+        "observedFingerprints": [
+          "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+        ],
+        "currentFingerprint": "3c7b9926756c37dcfa579215b8f74d58efe30ea06e40d93f1a6afc5b4c963cfe",
+        "notesTemplate": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
+        "nextCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
+        "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt from observed results, and only then use it in completed-candidate evidence."
+      },
+      {
+        "caseId": "native-runtime-responsiveness",
+        "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-capture-provenance.txt",
+        "kind": "supporting",
+        "action": "recapture_on_current_app_source",
+        "observedFingerprints": [
+          "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+        ],
+        "currentFingerprint": "3c7b9926756c37dcfa579215b8f74d58efe30ea06e40d93f1a6afc5b4c963cfe",
+        "notesTemplate": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
+        "nextCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
+        "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt from observed results, and only then use it in completed-candidate evidence."
+      },
+      {
+        "caseId": "native-runtime-responsiveness",
+        "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
+        "kind": "notes",
+        "action": "recapture_on_current_app_source",
+        "observedFingerprints": [
+          "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+        ],
+        "currentFingerprint": "3c7b9926756c37dcfa579215b8f74d58efe30ea06e40d93f1a6afc5b4c963cfe",
+        "notesTemplate": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
+        "nextCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
+        "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt from observed results, and only then use it in completed-candidate evidence."
+      },
+      {
+        "caseId": "native-zoom-gesture",
+        "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt",
+        "kind": "supporting",
+        "action": "recapture_on_current_app_source",
+        "observedFingerprints": [
+          "1b814bcbbfc8c64a411c84e4d35d3d5b2ae736bcaa800b1d0f93a24dd9861315"
+        ],
+        "currentFingerprint": "3c7b9926756c37dcfa579215b8f74d58efe30ea06e40d93f1a6afc5b4c963cfe",
+        "notesTemplate": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+        "nextCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+        "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt from observed results, and only then use it in completed-candidate evidence."
+      },
+      {
+        "caseId": "native-zoom-gesture",
+        "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt",
+        "kind": "supporting",
+        "action": "recapture_on_current_app_source",
+        "observedFingerprints": [
+          "1b814bcbbfc8c64a411c84e4d35d3d5b2ae736bcaa800b1d0f93a24dd9861315"
+        ],
+        "currentFingerprint": "3c7b9926756c37dcfa579215b8f74d58efe30ea06e40d93f1a6afc5b4c963cfe",
+        "notesTemplate": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+        "nextCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+        "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt from observed results, and only then use it in completed-candidate evidence."
+      },
+      {
+        "caseId": "native-zoom-gesture",
+        "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt",
+        "kind": "supporting",
+        "action": "recapture_on_current_app_source",
+        "observedFingerprints": [
+          "1b814bcbbfc8c64a411c84e4d35d3d5b2ae736bcaa800b1d0f93a24dd9861315"
+        ],
+        "currentFingerprint": "3c7b9926756c37dcfa579215b8f74d58efe30ea06e40d93f1a6afc5b4c963cfe",
+        "notesTemplate": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+        "nextCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+        "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt from observed results, and only then use it in completed-candidate evidence."
+      },
+      {
+        "caseId": "native-zoom-gesture",
+        "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt",
+        "kind": "supporting",
+        "action": "recapture_on_current_app_source",
+        "observedFingerprints": [
+          "1b814bcbbfc8c64a411c84e4d35d3d5b2ae736bcaa800b1d0f93a24dd9861315"
+        ],
+        "currentFingerprint": "3c7b9926756c37dcfa579215b8f74d58efe30ea06e40d93f1a6afc5b4c963cfe",
+        "notesTemplate": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+        "nextCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+        "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt from observed results, and only then use it in completed-candidate evidence."
+      },
+      {
+        "caseId": "human-visual-review",
+        "path": "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
+        "kind": "notes",
+        "action": "recapture_on_current_app_source",
+        "observedFingerprints": [
+          "f22f0e61fdc189dcd8fc80ddaa5958e87fe4a53cb4efd7f576376c68dfddade4"
+        ],
+        "currentFingerprint": "3c7b9926756c37dcfa579215b8f74d58efe30ea06e40d93f1a6afc5b4c963cfe",
+        "notesTemplate": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
+        "nextCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
+        "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/human-visual-review-notes.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/human-visual-review-notes.txt from observed results, and only then use it in completed-candidate evidence."
+      },
+      {
+        "caseId": "human-visual-review",
+        "path": "docs/test-cases/native-device-evidence/native-visual-review-inventory-capture-provenance.txt",
+        "kind": "supporting",
+        "action": "recapture_on_current_app_source",
+        "observedFingerprints": [
+          "7d264734a01225b450ddd18ab22c440364112b74a8d3e8e96b2386633dd99cf5"
+        ],
+        "currentFingerprint": "3c7b9926756c37dcfa579215b8f74d58efe30ea06e40d93f1a6afc5b4c963cfe",
+        "notesTemplate": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
+        "nextCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
+        "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-visual-review-inventory-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/human-visual-review-notes.txt from observed results, and only then use it in completed-candidate evidence."
+      },
+      {
+        "caseId": "human-visual-review",
+        "path": "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-capture-provenance.txt",
+        "kind": "supporting",
+        "action": "recapture_on_current_app_source",
+        "observedFingerprints": [
+          "7d264734a01225b450ddd18ab22c440364112b74a8d3e8e96b2386633dd99cf5"
+        ],
+        "currentFingerprint": "3c7b9926756c37dcfa579215b8f74d58efe30ea06e40d93f1a6afc5b4c963cfe",
+        "notesTemplate": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
+        "nextCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
+        "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/human-visual-review-notes.txt from observed results, and only then use it in completed-candidate evidence."
+      },
+      {
+        "caseId": "human-visual-review",
+        "path": "docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt",
+        "kind": "supporting",
+        "action": "recapture_on_current_app_source",
+        "observedFingerprints": [
+          "7d264734a01225b450ddd18ab22c440364112b74a8d3e8e96b2386633dd99cf5"
+        ],
+        "currentFingerprint": "3c7b9926756c37dcfa579215b8f74d58efe30ea06e40d93f1a6afc5b4c963cfe",
+        "notesTemplate": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt",
+        "canonicalNotesFile": "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
+        "nextCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
+        "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/human-visual-review-notes.txt from observed results, and only then use it in completed-candidate evidence."
+      }
+    ],
     "nextRecommendedCapture": {
       "caseId": "native-pattern-generated-grid",
       "captureLabel": "busy",
@@ -1053,6 +1588,46 @@
     "    Filtered interactive capture: CAPTURE_CASE_ID=native-zoom-gesture CAPTURE_LABEL_FILTER=viewer-open RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
     "    Canonical notes: docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
     "    Reason: native-zoom-gesture is not covered by STALE_SOURCE_ONLY=1 because readyForResultEntry is missing_evidence_files; run the full capture helper or these filtered commands separately after the shortcut.",
+    "Artifact-level stale app-source recapture actions: 38",
+    "Artifact-level recapture rule: Do not edit stale fingerprints by hand; rerun each listed command on a real device or stable simulator and refresh canonical notes from observed results before completed-candidate evidence.",
+    "  native-pattern-generated-grid: docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt -> CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
+    "  native-pattern-generated-grid: docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt -> CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
+    "  native-pattern-generated-grid: docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt -> CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
+    "  native-pattern-downloaded-webp: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt -> CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
+    "  native-pattern-downloaded-webp: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt -> CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
+    "  native-pattern-downloaded-webp: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt -> CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
+    "  native-excel-import: docs/test-cases/native-device-evidence/native-excel-import-before-capture-provenance.txt -> CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
+    "  native-excel-import: docs/test-cases/native-device-evidence/native-excel-import-after-main-capture-provenance.txt -> CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
+    "  native-excel-import: docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-capture-provenance.txt -> CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
+    "  native-excel-import: docs/test-cases/native-device-evidence/native-excel-import-empty-failure-capture-provenance.txt -> CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
+    "  native-excel-import: docs/test-cases/native-device-evidence/native-excel-import-notes.txt -> CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
+    "  native-backup-import: docs/test-cases/native-device-evidence/native-backup-import-before-capture-provenance.txt -> CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+    "  native-backup-import: docs/test-cases/native-device-evidence/native-backup-import-after-capture-provenance.txt -> CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+    "  native-backup-import: docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-capture-provenance.txt -> CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+    "  native-backup-import: docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-capture-provenance.txt -> CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+    "  native-backup-import: docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-capture-provenance.txt -> CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+    "  native-backup-import: docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-capture-provenance.txt -> CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+    "  native-backup-import: docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-capture-provenance.txt -> CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+    "  native-backup-import: docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-capture-provenance.txt -> CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+    "  native-backup-import: docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-capture-provenance.txt -> CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+    "  native-backup-import: docs/test-cases/native-device-evidence/native-backup-import-notes.txt -> CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+    "  native-export-share-sheets: docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-capture-provenance.txt -> CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
+    "  native-export-share-sheets: docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-capture-provenance.txt -> CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
+    "  native-export-share-sheets: docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-capture-provenance.txt -> CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
+    "  native-export-share-sheets: docs/test-cases/native-device-evidence/native-export-share-sheets-completion-capture-provenance.txt -> CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
+    "  native-export-share-sheets: docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt -> CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
+    "  native-runtime-responsiveness: docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-capture-provenance.txt -> CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
+    "  native-runtime-responsiveness: docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-capture-provenance.txt -> CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
+    "  native-runtime-responsiveness: docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-capture-provenance.txt -> CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
+    "  native-runtime-responsiveness: docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt -> CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
+    "  native-zoom-gesture: docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt -> CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+    "  native-zoom-gesture: docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt -> CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+    "  native-zoom-gesture: docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt -> CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+    "  native-zoom-gesture: docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt -> CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+    "  human-visual-review: docs/test-cases/native-device-evidence/human-visual-review-notes.txt -> CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
+    "  human-visual-review: docs/test-cases/native-device-evidence/native-visual-review-inventory-capture-provenance.txt -> CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
+    "  human-visual-review: docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-capture-provenance.txt -> CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
+    "  human-visual-review: docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt -> CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
     "Capture provenance checklist:",
     "1. Confirm ANDROID_SERIAL or the selected adb serial matches the device used for every artifact.",
     "2. Confirm com.anonymous.bead_count is installed and foregrounded on the exact screen/action state for this capture.",
@@ -1085,47 +1660,47 @@
       "name": "npm-native-manual-session",
       "exitCode": 0,
       "stdoutTail": [
-        "    Candidate checks blocked while case reports: stale_app_source_evidence_needs_recapture",
-        "    Candidate blocked reason: Candidate init, readiness, and apply are blocked for human-visual-review until every listed capture artifact exists and docs/test-cases/native-device-evidence/human-visual-review-notes.txt is completed.",
-        "    Missing evidence recovery: none",
-        "    Evidence paths to list: 30",
-        "    Queue artifact paths expected: 21",
-        "    Missing capture artifacts: 0",
-        "    Invalid capture artifacts: 3",
-        "    Candidate init: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
-        "    Candidate readiness: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
-        "    Candidate apply: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
-        "Capture filters are passed through to the capture helper: CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER.",
-        "Capture filter consistency rule: Use identical CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values for dry run, execution preflight, and adb-backed capture; rerun dry run and preflight whenever either filter changes.",
-        "Filtered dry run example: CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> bash docs/test-cases/native-manual-capture-commands.sh",
-        "Filtered preflight example: CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
-        "Filtered interactive capture example: CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
-        "Stale-source-only capture gate: STALE_SOURCE_ONLY=1",
-        "Stale-source-only cases: 7",
-        "Stale-source-only commands: 27",
-        "Stale-source-only rule: Use STALE_SOURCE_ONLY=1 to limit the capture helper to queue cases whose readyForResultEntry is stale_app_source_evidence_needs_recapture; rerun dry run and preflight before adb-backed capture.",
-        "Stale-source-only dry run example: STALE_SOURCE_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
-        "Stale-source-only preflight example: STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
-        "Stale-source-only interactive capture example: STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
-        "Shortcut-excluded stale/invalid cases: 1",
-        "Shortcut-excluded commands: 4",
-        "Shortcut-excluded rule: Do not stop after STALE_SOURCE_ONLY=1 when this list is non-empty; these cases still have invalid capture artifacts but are excluded from the stale-source-only shortcut by a stronger result-entry blocker.",
-        "  Case: native-zoom-gesture",
-        "    Not covered by STALE_SOURCE_ONLY=1: yes",
-        "    Result-entry status: missing_evidence_files",
-        "    Command count: 4",
-        "    Invalid capture artifacts: 4",
-        "    Invalid artifact reasons:",
-        "      - viewer-open: docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt: capture provenance must include current App source fingerprint 3c7b9926756c37dcfa579215b8f74d58efe30ea06e40d93f1a6afc5b4c963cfe",
-        "      - pinch-zoomed: docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt: capture provenance must include current App source fingerprint 3c7b9926756c37dcfa579215b8f74d58efe30ea06e40d93f1a6afc5b4c963cfe",
-        "      - dragged-zoomed: docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt: capture provenance must include current App source fingerprint 3c7b9926756c37dcfa579215b8f74d58efe30ea06e40d93f1a6afc5b4c963cfe",
-        "      - viewer-closed: docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt: capture provenance must include current App source fingerprint 3c7b9926756c37dcfa579215b8f74d58efe30ea06e40d93f1a6afc5b4c963cfe",
-        "    Next capture: CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
-        "    Filtered dry run: CAPTURE_CASE_ID=native-zoom-gesture CAPTURE_LABEL_FILTER=viewer-open bash docs/test-cases/native-manual-capture-commands.sh",
-        "    Filtered preflight: CAPTURE_CASE_ID=native-zoom-gesture CAPTURE_LABEL_FILTER=viewer-open RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
-        "    Filtered interactive capture: CAPTURE_CASE_ID=native-zoom-gesture CAPTURE_LABEL_FILTER=viewer-open RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
-        "    Canonical notes: docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
         "    Reason: native-zoom-gesture is not covered by STALE_SOURCE_ONLY=1 because readyForResultEntry is missing_evidence_files; run the full capture helper or these filtered commands separately after the shortcut.",
+        "Artifact-level stale app-source recapture actions: 38",
+        "Artifact-level recapture rule: Do not edit stale fingerprints by hand; rerun each listed command on a real device or stable simulator and refresh canonical notes from observed results before completed-candidate evidence.",
+        "  native-pattern-generated-grid: docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt -> CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
+        "  native-pattern-generated-grid: docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt -> CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
+        "  native-pattern-generated-grid: docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt -> CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
+        "  native-pattern-downloaded-webp: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt -> CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
+        "  native-pattern-downloaded-webp: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt -> CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
+        "  native-pattern-downloaded-webp: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt -> CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
+        "  native-excel-import: docs/test-cases/native-device-evidence/native-excel-import-before-capture-provenance.txt -> CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
+        "  native-excel-import: docs/test-cases/native-device-evidence/native-excel-import-after-main-capture-provenance.txt -> CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
+        "  native-excel-import: docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-capture-provenance.txt -> CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
+        "  native-excel-import: docs/test-cases/native-device-evidence/native-excel-import-empty-failure-capture-provenance.txt -> CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
+        "  native-excel-import: docs/test-cases/native-device-evidence/native-excel-import-notes.txt -> CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
+        "  native-backup-import: docs/test-cases/native-device-evidence/native-backup-import-before-capture-provenance.txt -> CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+        "  native-backup-import: docs/test-cases/native-device-evidence/native-backup-import-after-capture-provenance.txt -> CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+        "  native-backup-import: docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-capture-provenance.txt -> CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+        "  native-backup-import: docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-capture-provenance.txt -> CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+        "  native-backup-import: docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-capture-provenance.txt -> CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+        "  native-backup-import: docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-capture-provenance.txt -> CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+        "  native-backup-import: docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-capture-provenance.txt -> CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+        "  native-backup-import: docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-capture-provenance.txt -> CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+        "  native-backup-import: docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-capture-provenance.txt -> CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+        "  native-backup-import: docs/test-cases/native-device-evidence/native-backup-import-notes.txt -> CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+        "  native-export-share-sheets: docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-capture-provenance.txt -> CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
+        "  native-export-share-sheets: docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-capture-provenance.txt -> CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
+        "  native-export-share-sheets: docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-capture-provenance.txt -> CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
+        "  native-export-share-sheets: docs/test-cases/native-device-evidence/native-export-share-sheets-completion-capture-provenance.txt -> CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
+        "  native-export-share-sheets: docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt -> CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
+        "  native-runtime-responsiveness: docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-capture-provenance.txt -> CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
+        "  native-runtime-responsiveness: docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-capture-provenance.txt -> CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
+        "  native-runtime-responsiveness: docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-capture-provenance.txt -> CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
+        "  native-runtime-responsiveness: docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt -> CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
+        "  native-zoom-gesture: docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt -> CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+        "  native-zoom-gesture: docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt -> CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+        "  native-zoom-gesture: docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt -> CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+        "  native-zoom-gesture: docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt -> CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+        "  human-visual-review: docs/test-cases/native-device-evidence/human-visual-review-notes.txt -> CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
+        "  human-visual-review: docs/test-cases/native-device-evidence/native-visual-review-inventory-capture-provenance.txt -> CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
+        "  human-visual-review: docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-capture-provenance.txt -> CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
+        "  human-visual-review: docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt -> CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
         "Capture provenance checklist:",
         "1. Confirm ANDROID_SERIAL or the selected adb serial matches the device used for every artifact.",
         "2. Confirm com.anonymous.bead_count is installed and foregrounded on the exact screen/action state for this capture.",
@@ -1140,47 +1715,47 @@
       "name": "plan",
       "exitCode": 0,
       "stdoutTail": [
-        "    Candidate checks blocked while case reports: stale_app_source_evidence_needs_recapture",
-        "    Candidate blocked reason: Candidate init, readiness, and apply are blocked for human-visual-review until every listed capture artifact exists and docs/test-cases/native-device-evidence/human-visual-review-notes.txt is completed.",
-        "    Missing evidence recovery: none",
-        "    Evidence paths to list: 30",
-        "    Queue artifact paths expected: 21",
-        "    Missing capture artifacts: 0",
-        "    Invalid capture artifacts: 3",
-        "    Candidate init: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
-        "    Candidate readiness: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
-        "    Candidate apply: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
-        "Capture filters are passed through to the capture helper: CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER.",
-        "Capture filter consistency rule: Use identical CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER values for dry run, execution preflight, and adb-backed capture; rerun dry run and preflight whenever either filter changes.",
-        "Filtered dry run example: CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> bash docs/test-cases/native-manual-capture-commands.sh",
-        "Filtered preflight example: CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
-        "Filtered interactive capture example: CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
-        "Stale-source-only capture gate: STALE_SOURCE_ONLY=1",
-        "Stale-source-only cases: 7",
-        "Stale-source-only commands: 27",
-        "Stale-source-only rule: Use STALE_SOURCE_ONLY=1 to limit the capture helper to queue cases whose readyForResultEntry is stale_app_source_evidence_needs_recapture; rerun dry run and preflight before adb-backed capture.",
-        "Stale-source-only dry run example: STALE_SOURCE_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
-        "Stale-source-only preflight example: STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
-        "Stale-source-only interactive capture example: STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
-        "Shortcut-excluded stale/invalid cases: 1",
-        "Shortcut-excluded commands: 4",
-        "Shortcut-excluded rule: Do not stop after STALE_SOURCE_ONLY=1 when this list is non-empty; these cases still have invalid capture artifacts but are excluded from the stale-source-only shortcut by a stronger result-entry blocker.",
-        "  Case: native-zoom-gesture",
-        "    Not covered by STALE_SOURCE_ONLY=1: yes",
-        "    Result-entry status: missing_evidence_files",
-        "    Command count: 4",
-        "    Invalid capture artifacts: 4",
-        "    Invalid artifact reasons:",
-        "      - viewer-open: docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt: capture provenance must include current App source fingerprint 3c7b9926756c37dcfa579215b8f74d58efe30ea06e40d93f1a6afc5b4c963cfe",
-        "      - pinch-zoomed: docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt: capture provenance must include current App source fingerprint 3c7b9926756c37dcfa579215b8f74d58efe30ea06e40d93f1a6afc5b4c963cfe",
-        "      - dragged-zoomed: docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt: capture provenance must include current App source fingerprint 3c7b9926756c37dcfa579215b8f74d58efe30ea06e40d93f1a6afc5b4c963cfe",
-        "      - viewer-closed: docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt: capture provenance must include current App source fingerprint 3c7b9926756c37dcfa579215b8f74d58efe30ea06e40d93f1a6afc5b4c963cfe",
-        "    Next capture: CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
-        "    Filtered dry run: CAPTURE_CASE_ID=native-zoom-gesture CAPTURE_LABEL_FILTER=viewer-open bash docs/test-cases/native-manual-capture-commands.sh",
-        "    Filtered preflight: CAPTURE_CASE_ID=native-zoom-gesture CAPTURE_LABEL_FILTER=viewer-open RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
-        "    Filtered interactive capture: CAPTURE_CASE_ID=native-zoom-gesture CAPTURE_LABEL_FILTER=viewer-open RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
-        "    Canonical notes: docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
         "    Reason: native-zoom-gesture is not covered by STALE_SOURCE_ONLY=1 because readyForResultEntry is missing_evidence_files; run the full capture helper or these filtered commands separately after the shortcut.",
+        "Artifact-level stale app-source recapture actions: 38",
+        "Artifact-level recapture rule: Do not edit stale fingerprints by hand; rerun each listed command on a real device or stable simulator and refresh canonical notes from observed results before completed-candidate evidence.",
+        "  native-pattern-generated-grid: docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt -> CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
+        "  native-pattern-generated-grid: docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt -> CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
+        "  native-pattern-generated-grid: docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt -> CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
+        "  native-pattern-downloaded-webp: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt -> CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
+        "  native-pattern-downloaded-webp: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt -> CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
+        "  native-pattern-downloaded-webp: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt -> CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
+        "  native-excel-import: docs/test-cases/native-device-evidence/native-excel-import-before-capture-provenance.txt -> CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
+        "  native-excel-import: docs/test-cases/native-device-evidence/native-excel-import-after-main-capture-provenance.txt -> CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
+        "  native-excel-import: docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-capture-provenance.txt -> CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
+        "  native-excel-import: docs/test-cases/native-device-evidence/native-excel-import-empty-failure-capture-provenance.txt -> CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
+        "  native-excel-import: docs/test-cases/native-device-evidence/native-excel-import-notes.txt -> CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
+        "  native-backup-import: docs/test-cases/native-device-evidence/native-backup-import-before-capture-provenance.txt -> CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+        "  native-backup-import: docs/test-cases/native-device-evidence/native-backup-import-after-capture-provenance.txt -> CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+        "  native-backup-import: docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-capture-provenance.txt -> CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+        "  native-backup-import: docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-capture-provenance.txt -> CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+        "  native-backup-import: docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-capture-provenance.txt -> CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+        "  native-backup-import: docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-capture-provenance.txt -> CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+        "  native-backup-import: docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-capture-provenance.txt -> CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+        "  native-backup-import: docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-capture-provenance.txt -> CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+        "  native-backup-import: docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-capture-provenance.txt -> CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+        "  native-backup-import: docs/test-cases/native-device-evidence/native-backup-import-notes.txt -> CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+        "  native-export-share-sheets: docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-capture-provenance.txt -> CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
+        "  native-export-share-sheets: docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-capture-provenance.txt -> CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
+        "  native-export-share-sheets: docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-capture-provenance.txt -> CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
+        "  native-export-share-sheets: docs/test-cases/native-device-evidence/native-export-share-sheets-completion-capture-provenance.txt -> CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
+        "  native-export-share-sheets: docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt -> CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
+        "  native-runtime-responsiveness: docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-capture-provenance.txt -> CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
+        "  native-runtime-responsiveness: docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-capture-provenance.txt -> CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
+        "  native-runtime-responsiveness: docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-capture-provenance.txt -> CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
+        "  native-runtime-responsiveness: docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt -> CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
+        "  native-zoom-gesture: docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt -> CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+        "  native-zoom-gesture: docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt -> CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+        "  native-zoom-gesture: docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt -> CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+        "  native-zoom-gesture: docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt -> CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+        "  human-visual-review: docs/test-cases/native-device-evidence/human-visual-review-notes.txt -> CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
+        "  human-visual-review: docs/test-cases/native-device-evidence/native-visual-review-inventory-capture-provenance.txt -> CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
+        "  human-visual-review: docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-capture-provenance.txt -> CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
+        "  human-visual-review: docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt -> CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
         "Capture provenance checklist:",
         "1. Confirm ANDROID_SERIAL or the selected adb serial matches the device used for every artifact.",
         "2. Confirm com.anonymous.bead_count is installed and foregrounded on the exact screen/action state for this capture.",

@@ -37,6 +37,19 @@ type MissingEvidenceRecoveryInstruction = {
   rule: string;
 };
 
+type StaleAppSourceFingerprintRecoveryInstruction = {
+  caseId: string;
+  path: string;
+  kind: string;
+  action: "recapture_on_current_app_source";
+  observedFingerprints: string[];
+  currentFingerprint: string;
+  notesTemplate: string;
+  canonicalNotesFile: string;
+  nextCaptureCommand: string;
+  rule: string;
+};
+
 type ShortcutExcludedCapture = {
   gate: "STALE_SOURCE_ONLY=1";
   caseCount: number;
@@ -212,6 +225,7 @@ type NextActionsReport = {
       path: string;
       kind: string;
     }>;
+    staleAppSourceFingerprintRecoveryInstructions: StaleAppSourceFingerprintRecoveryInstruction[];
   };
   recommendedSession: {
     preflightCommand: string;
@@ -716,6 +730,7 @@ const candidateApply = finalizationPhase.candidateApply;
 const captureFilterConsistency = capturePhase.filterConsistency;
 const staleSourceOnlyCapture = capturePhase.staleSourceOnlyCapture;
 const shortcutExcludedCapture = capturePhase.shortcutExcludedCapture;
+const staleAppSourceRecoveryInstructions = nextActionsReport.totals.staleAppSourceFingerprintRecoveryInstructions;
 const recommendedConnectedDeviceSequence = nextActionsReport.recommendedSession.recommendedConnectedDeviceSequence;
 const connectedDeviceSequenceWithoutWirelessAdb = recommendedConnectedDeviceSequence.filter(
   (command) => !wirelessAdbCommands.includes(command),
@@ -999,6 +1014,25 @@ assert(
       manualCase.reason.includes(`not covered by ${staleSourceOnlyCapture.gate}`),
   ),
   "session script shortcut-excluded capture guidance must only include invalid cases outside STALE_SOURCE_ONLY=1",
+);
+assert.equal(
+  staleAppSourceRecoveryInstructions.length,
+  38,
+  "session script expects the current artifact-level stale app-source recovery instruction count",
+);
+assert(
+  staleAppSourceRecoveryInstructions.every(
+    (instruction) =>
+      instruction.action === "recapture_on_current_app_source" &&
+      instruction.currentFingerprint === manualPlanReport.appSourceFingerprint.value &&
+      instruction.observedFingerprints.length > 0 &&
+      instruction.nextCaptureCommand.length > 0 &&
+      instruction.canonicalNotesFile.endsWith(`${instruction.caseId}-notes.txt`) &&
+      instruction.rule.includes("Do not edit the fingerprint") &&
+      instruction.rule.includes("real device or stable simulator") &&
+      instruction.rule.includes("completed-candidate evidence"),
+  ),
+  "session script artifact-level stale app-source recovery instructions must preserve recapture guardrails",
 );
 const candidateCommandPrefix = `MANUAL_NATIVE_RESULTS_PATH=${nativeManualResultArtifacts.completedCandidatePlaceholder} `;
 const forbiddenFinalizationCandidatePatterns = [
@@ -1464,6 +1498,12 @@ const sessionLines = [
     `  echo ${shellQuote(`    Canonical notes: ${manualCase.canonicalNotesFile}`)}`,
     `  echo ${shellQuote(`    Reason: ${manualCase.reason}`)}`,
   ]),
+  `  echo ${shellQuote(`Artifact-level stale app-source recapture actions: ${staleAppSourceRecoveryInstructions.length}`)}`,
+  `  echo ${shellQuote("Artifact-level recapture rule: Do not edit stale fingerprints by hand; rerun each listed command on a real device or stable simulator and refresh canonical notes from observed results before completed-candidate evidence.")}`,
+  ...staleAppSourceRecoveryInstructions.map(
+    (instruction) =>
+      `  echo ${shellQuote(`  ${instruction.caseId}: ${instruction.path} -> ${instruction.nextCaptureCommand}; notes ${instruction.canonicalNotesFile}`)}`,
+  ),
   "  echo \"Capture provenance checklist:\"",
   ...capturePhase.captureProvenanceChecklist.map((item) => `  echo ${shellQuote(item)}`),
   "}",
@@ -1795,6 +1835,11 @@ assert(
         dryRun.stdout.includes(`    Filtered interactive capture: ${manualCase.filteredInteractiveCommand}`) &&
         dryRun.stdout.includes(`    Canonical notes: ${manualCase.canonicalNotesFile}`) &&
         dryRun.stdout.includes(`    Reason: ${manualCase.reason}`),
+    ) &&
+    dryRun.stdout.includes(`Artifact-level stale app-source recapture actions: ${staleAppSourceRecoveryInstructions.length}`) &&
+    dryRun.stdout.includes("Artifact-level recapture rule: Do not edit stale fingerprints by hand") &&
+    staleAppSourceRecoveryInstructions.every((instruction) =>
+      dryRun.stdout.includes(`  ${instruction.caseId}: ${instruction.path} -> ${instruction.nextCaptureCommand}; notes ${instruction.canonicalNotesFile}`),
     ) &&
     dryRun.stdout.includes("Capture provenance checklist:") &&
     dryRun.stdout.includes("Confirm ANDROID_SERIAL or the selected adb serial matches the device used for every artifact.") &&
@@ -2363,6 +2408,8 @@ let report = {
     captureFilterConsistency,
     staleSourceOnlyCapture,
     shortcutExcludedCapture,
+    staleAppSourceRecoveryInstructionCount: staleAppSourceRecoveryInstructions.length,
+    staleAppSourceRecoveryInstructions,
     nextRecommendedCapture,
   },
   deviceReadinessSummary,
