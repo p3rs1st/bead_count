@@ -20,7 +20,18 @@ type SourceSnapshot = {
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-launch-attempt-report.json");
-const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
+const DEFAULT_SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
+const resolveSdkRoot = () => {
+  if (process.env.ANDROID_SDK_ROOT) {
+    return { root: process.env.ANDROID_SDK_ROOT, source: "ANDROID_SDK_ROOT" as const };
+  }
+  if (process.env.ANDROID_HOME) {
+    return { root: process.env.ANDROID_HOME, source: "ANDROID_HOME" as const };
+  }
+  return { root: DEFAULT_SDK_ROOT, source: "default" as const };
+};
+const resolvedSdk = resolveSdkRoot();
+const SDK_ROOT = resolvedSdk.root;
 const AVD_NAME = "bead_count_api30_light";
 const AVD_CONFIG_PATH = path.join(process.env.HOME ?? "", ".android", "avd", `${AVD_NAME}.avd`, "config.ini");
 const OBSERVED_LOG_PATH = "/tmp/bead_count_api30_clean_launch.log";
@@ -1282,6 +1293,10 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   sdk: {
     root: SDK_ROOT,
+    rootSource: resolvedSdk.source,
+    defaultRoot: DEFAULT_SDK_ROOT,
+    adbPath,
+    emulatorPath: path.join(SDK_ROOT, "emulator", "emulator"),
     localLibsPresent: existsSync(path.join(SDK_ROOT, "local-libs")),
     api30PlatformInstalled: /platforms;android-30/.test(installedPackagesText),
     api30SystemImageInstalled: /system-images;android-30;google_apis;x86_64/.test(installedPackagesText),
@@ -1354,6 +1369,21 @@ const report = {
     "This records native launch attempts only. API 30 Expo Go launch crashed before app installation. API 30 direct release APK install pushed the APK but broke the package service with Broken pipe before launch. API 35 direct debug APK launch installed and displayed MainActivity, but the app/runtime became non-responsive with an ANR dialog and 100% janky recorded frames. API 35 direct universal release APK reached ReactNativeJS main and hasShownUi=true, but the software-emulated no-KVM environment focused a systemui ANR dialog and still recorded 100% janky frames. A follow-up x86_64-only release APK reduced package size and registered with package manager, but launcher/systemui ANRs prevented app foreground validation and no bead_count process frames were available. A direct am start probe bypassed monkey and reached MainActivity display plus ReactNativeJS main, but activity/gfxinfo services timed out and the app process was not alive at the final pidof probe. After startup lazy-loading, a fresh optimized x86_64 release APK built successfully. The first optimized local-libs retry still lost the emulator before install, but a later headless API 35 direct-start retry installed the optimized APK, returned Status: ok from am start, and recorded MainActivity resumed/current focus plus a live app pid. That is a real native launch breakthrough, but it is still not native UI validation because gfxinfo recorded 100% janky frames, system ANR pressure remained, and the follow-up UI smoke run hung in adb shell after APK push before UIAutomator, screenshot, picker, share-sheet, gesture, responsiveness, or native visual review could run. A later persisted-package probe found the APK still visible through pm path and captured a system screenshot, but direct am start then returned Error type 3 and the foreground stayed on Android FallbackHome, so package persistence also does not establish usable native app UI. A final recommended-port probe on emulator-5582 avoided the prior outside-range adb port warning, but boot did not complete and no install, am start, picker, share-sheet, gesture, screenshot, or native visual validation ran. A quick UI capture retry reached sys.boot_completed=1, got Status: ok from direct am start, and captured a valid PNG, but the screenshot is a mostly dark transition/system screen rather than usable bead_count inventory UI, and UIAutomator/tap-flow/native picker/share/gesture/manual visual validation still did not run.",
 };
 
+assert(
+  ["ANDROID_SDK_ROOT", "ANDROID_HOME", "default"].includes(report.sdk.rootSource),
+  "native launch attempt SDK source must use a supported source label",
+);
+assert.equal(report.sdk.defaultRoot, DEFAULT_SDK_ROOT, "native launch attempt must report the canonical default SDK root");
+assert.equal(
+  report.sdk.adbPath,
+  path.join(report.sdk.root, "platform-tools", "adb"),
+  "native launch attempt adb path must derive from the resolved SDK root",
+);
+assert.equal(
+  report.sdk.emulatorPath,
+  path.join(report.sdk.root, "emulator", "emulator"),
+  "native launch attempt emulator path must derive from the resolved SDK root",
+);
 assert.equal(report.sdk.localLibsPresent, true, "local Android emulator libraries are missing");
 assert.equal(report.sdk.api30PlatformInstalled, true, "Android API 30 platform is not installed");
 assert.equal(report.sdk.api30SystemImageInstalled, true, "Android API 30 x86_64 system image is not installed");

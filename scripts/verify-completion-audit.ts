@@ -6938,6 +6938,12 @@ const nativeLaunchAttemptReport = JSON.parse(readText("docs/test-cases/native-la
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
   sdk: {
+    root: string;
+    rootSource: "ANDROID_SDK_ROOT" | "ANDROID_HOME" | "default";
+    defaultRoot: string;
+    adbPath: string;
+    emulatorPath: string;
+    localLibsPresent: boolean;
     api30PlatformInstalled: boolean;
     api30SystemImageInstalled: boolean;
   };
@@ -12901,6 +12907,26 @@ assertSourceSnapshotsCurrent(
   isAllowedBlockedNativeLaunchInputStaleSnapshot,
 );
 assert.equal(nativeLaunchAttemptReport.passed, true, "native launch attempt report must pass");
+assert(
+  ["ANDROID_SDK_ROOT", "ANDROID_HOME", "default"].includes(nativeLaunchAttemptReport.sdk.rootSource),
+  "native launch attempt report must record a supported Android SDK root source",
+);
+assert.equal(
+  nativeLaunchAttemptReport.sdk.defaultRoot,
+  "/data00/home/liucaiyu/Android/Sdk",
+  "native launch attempt report must record the canonical default Android SDK root",
+);
+assert.equal(
+  nativeLaunchAttemptReport.sdk.adbPath,
+  path.join(nativeLaunchAttemptReport.sdk.root, "platform-tools", "adb"),
+  "native launch attempt report adb path must derive from the resolved SDK root",
+);
+assert.equal(
+  nativeLaunchAttemptReport.sdk.emulatorPath,
+  path.join(nativeLaunchAttemptReport.sdk.root, "emulator", "emulator"),
+  "native launch attempt report emulator path must derive from the resolved SDK root",
+);
+assert.equal(nativeLaunchAttemptReport.sdk.localLibsPresent, true, "native launch attempt must record SDK local-libs");
 assert.equal(nativeLaunchAttemptReport.sdk.api30PlatformInstalled, true, "native launch attempt must record API 30 platform");
 assert.equal(nativeLaunchAttemptReport.sdk.api30SystemImageInstalled, true, "native launch attempt must record API 30 system image");
 assert.equal(nativeLaunchAttemptReport.avd.name, "bead_count_api30_light", "native launch attempt AVD name changed unexpectedly");
