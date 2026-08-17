@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { acquireNativeManualMutationLock } from "./nativeManualMutationLock";
 import { nativeManualResultArtifacts } from "./nativeManualResultArtifacts";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
@@ -35,8 +36,10 @@ const CLEAN_STATE_REPORT = path.join(ARTIFACT_DIR, "native-manual-clean-state-re
 const PREFLIGHT_REPORT = path.join(ARTIFACT_DIR, "native-manual-session-preflight-report.json");
 const MANUAL_PLAN_REPORT = path.join(ARTIFACT_DIR, "manual-native-plan-report.json");
 const DEFAULT_CANDIDATE = path.join(process.cwd(), nativeManualResultArtifacts.completedCandidate);
+const releaseMutationLock = acquireNativeManualMutationLock("verify-native-manual-session-preflight-negative");
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-session-preflight-negative.ts",
+  "scripts/nativeManualMutationLock.ts",
   "scripts/verify-native-manual-session-preflight.ts",
   "scripts/nativeManualResultArtifacts.ts",
   "scripts/stableGeneratedReport.ts",

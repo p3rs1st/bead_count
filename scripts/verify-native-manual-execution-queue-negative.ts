@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { acquireNativeManualMutationLock } from "./nativeManualMutationLock";
 import { nativeManualResultArtifacts } from "./nativeManualResultArtifacts";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
@@ -122,8 +123,10 @@ const CANDIDATE_SKELETON_PATH = path.join(process.cwd(), nativeManualResultArtif
 const DRAFT_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-draft-report.json");
 const EVIDENCE_GAPS_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-evidence-gaps-report.json");
 const HANDOFF_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-handoff-report.json");
+const releaseMutationLock = acquireNativeManualMutationLock("verify-native-manual-execution-queue-negative");
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-execution-queue-negative.ts",
+  "scripts/nativeManualMutationLock.ts",
   "scripts/stableGeneratedReport.ts",
   "scripts/verify-native-manual-execution-queue.ts",
   "scripts/nativeManualResultArtifacts.ts",

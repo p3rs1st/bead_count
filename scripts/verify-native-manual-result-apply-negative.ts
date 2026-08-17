@@ -46,6 +46,7 @@ import {
   writeNativeManualWrongOutputVideoStatusFixture,
 } from "./nativeManualSerialMismatchFixture";
 import { nativeManualResultNegativeGuardrailBoundary } from "./nativeManualCompletionBoundary";
+import { acquireNativeManualMutationLock } from "./nativeManualMutationLock";
 import { nativeManualResultArtifacts } from "./nativeManualResultArtifacts";
 
 type NegativeCase = {
@@ -73,6 +74,7 @@ const CANDIDATE_INIT_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result
 const MANUAL_PLAN_REPORT_PATH = path.join(ARTIFACT_DIR, "manual-native-plan-report.json");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-apply-negative-report.json");
 const TEMP_DIR = path.join(ARTIFACT_DIR, ".tmp-native-result-apply-negative");
+const releaseMutationLock = acquireNativeManualMutationLock("verify-native-manual-result-apply-negative");
 
 const sha256Path = (filePath: string) => createHash("sha256").update(readFileSync(filePath)).digest("hex");
 const sha256File = (relativePath: string) => sha256Path(path.join(process.cwd(), relativePath));
@@ -213,6 +215,7 @@ const writeLooseCandidateFixture = (candidatePath: string, candidate: unknown) =
 const buildSourceSnapshots = () =>
   [
     "scripts/verify-native-manual-result-apply-negative.ts",
+    "scripts/nativeManualMutationLock.ts",
     "scripts/apply-native-manual-results.ts",
     "scripts/verify-manual-plan.ts",
     "scripts/nativeManualResultArtifacts.ts",

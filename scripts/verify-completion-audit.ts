@@ -2711,6 +2711,7 @@ const expectedLocalAuditSourceSnapshotFiles = [
   "scripts/capture-native-case-evidence.ts",
   "scripts/generate-native-manual-result-draft.ts",
   "scripts/native-manual-prompts.ts",
+  "scripts/nativeManualMutationLock.ts",
   "scripts/verify-native-notes-templates.ts",
   "scripts/verify-native-case-evidence-negative.ts",
   "scripts/verify-native-case-evidence-queue-preflight.ts",
@@ -3153,6 +3154,7 @@ const expectedNativeManualSessionPreflightAssertions = [
 ] as const;
 const expectedNativeManualSessionPreflightNegativeSourceSnapshotFiles = [
   "scripts/verify-native-manual-session-preflight-negative.ts",
+  "scripts/nativeManualMutationLock.ts",
   "scripts/verify-native-manual-session-preflight.ts",
   "scripts/nativeManualResultArtifacts.ts",
   "scripts/stableGeneratedReport.ts",
@@ -3209,6 +3211,7 @@ const expectedNativeManualSessionPreflightNegativeAssertions = [
 ] as const;
 const expectedNativeManualExecutionQueueNegativeSourceSnapshotFiles = [
   "scripts/verify-native-manual-execution-queue-negative.ts",
+  "scripts/nativeManualMutationLock.ts",
   "scripts/stableGeneratedReport.ts",
   "scripts/verify-native-manual-execution-queue.ts",
   "scripts/nativeManualResultArtifacts.ts",
@@ -3256,6 +3259,7 @@ const expectedNativeManualResultReadinessSourceSnapshotFiles = [
 ] as const;
 const expectedNativeManualResultReadinessNegativeSourceSnapshotFiles = [
   "scripts/verify-native-manual-result-readiness-negative.ts",
+  "scripts/nativeManualMutationLock.ts",
   "scripts/verify-native-manual-result-readiness.ts",
   "scripts/verify-manual-plan.ts",
   "scripts/nativeManualResultArtifacts.ts",
@@ -3284,6 +3288,7 @@ const expectedNativeManualApplySourceSnapshotFiles = [
 ] as const;
 const expectedNativeManualApplyNegativeSourceSnapshotFiles = [
   "scripts/verify-native-manual-result-apply-negative.ts",
+  "scripts/nativeManualMutationLock.ts",
   "scripts/apply-native-manual-results.ts",
   "scripts/verify-manual-plan.ts",
   "scripts/nativeManualResultArtifacts.ts",
@@ -3443,6 +3448,7 @@ const expectedNativeManualSessionCommandSummaries = [
 ] as const;
 const expectedManualPlanNegativeSourceSnapshotFiles = [
   "scripts/verify-manual-plan-negative.ts",
+  "scripts/nativeManualMutationLock.ts",
   "scripts/stableGeneratedReport.ts",
   "scripts/verify-manual-plan.ts",
   "scripts/nativeManualResultArtifacts.ts",
@@ -3509,6 +3515,7 @@ const expectedNativeCaseEvidenceCaptureSourceSnapshotFiles = [
 ] as const;
 const expectedNativeCaseEvidenceNegativeSourceSnapshotFiles = [
   "scripts/verify-native-case-evidence-negative.ts",
+  "scripts/nativeManualMutationLock.ts",
   "scripts/stableGeneratedReport.ts",
   "scripts/capture-native-case-evidence.ts",
   "scripts/native-manual-prompts.ts",
@@ -5718,6 +5725,7 @@ const requiredFiles = [
   "scripts/stableGeneratedReport.ts",
   "scripts/verify-native-device-evidence.ts",
   "scripts/native-manual-prompts.ts",
+  "scripts/nativeManualMutationLock.ts",
   "scripts/stage-native-fixtures.ts",
   "scripts/prepare-native-app-launch.ts",
   "scripts/capture-native-case-evidence.ts",

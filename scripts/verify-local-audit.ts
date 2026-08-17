@@ -117,6 +117,7 @@ const sourceSnapshotPaths = [
   "scripts/capture-native-case-evidence.ts",
   "scripts/generate-native-manual-result-draft.ts",
   "scripts/native-manual-prompts.ts",
+  "scripts/nativeManualMutationLock.ts",
   "scripts/verify-native-notes-templates.ts",
   "scripts/verify-native-case-evidence-negative.ts",
   "scripts/verify-native-case-evidence-queue-preflight.ts",

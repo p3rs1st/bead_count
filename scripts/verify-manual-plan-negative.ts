@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, statSync, symlinkSync, wri
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { deflateSync } from "node:zlib";
+import { acquireNativeManualMutationLock } from "./nativeManualMutationLock";
 import { nativeManualResultArtifacts } from "./nativeManualResultArtifacts";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
@@ -69,6 +70,7 @@ const TEMPLATE_RESULTS_PATH = path.join(process.cwd(), nativeManualResultArtifac
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "manual-native-plan-negative-report.json");
 const TEMP_DIR = path.join(ARTIFACT_DIR, ".tmp-manual-negative");
 const DEVICE_EVIDENCE_DIR = path.join(ARTIFACT_DIR, "native-device-evidence");
+const releaseMutationLock = acquireNativeManualMutationLock("verify-manual-plan-negative");
 const BASE_DEVICE_EVIDENCE = [
   "docs/test-cases/native-device-evidence/adb-devices.txt",
   "docs/test-cases/native-device-evidence/device-props.txt",
@@ -151,6 +153,7 @@ const sha256File = (relativePath: string) =>
 const buildSourceSnapshots = () =>
   [
     "scripts/verify-manual-plan-negative.ts",
+    "scripts/nativeManualMutationLock.ts",
     "scripts/stableGeneratedReport.ts",
     "scripts/verify-manual-plan.ts",
     "scripts/nativeManualResultArtifacts.ts",

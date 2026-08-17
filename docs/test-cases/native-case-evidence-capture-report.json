@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-17T22:51:38.200Z",
+  "generatedAt": "2026-08-17T23:16:10.791Z",
   "sourceSnapshots": [
     {
       "file": "scripts/capture-native-case-evidence.ts",
@@ -27,11 +27,11 @@
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "68390d5f390f9a179478c8197c789ee47c64c083eaad8b33c96af289f3b33763"
+      "sha256": "30e185d1bcd59e6d54d8871bc5bcf172a765b60cea6235ff1f5eff9c3dc87b3d"
     },
     {
       "file": "docs/test-cases/native-target-signal-report.json",
-      "sha256": "be3f10420adf0363abc98da3898842a22de03e3b49c177eb54c1550341568617"
+      "sha256": "6fbba150b90c780b524c52a8e4f3650586dacdacaa7212ff1eb545b2d1a9f25a"
     }
   ],
   "appSourceFingerprint": {
@@ -76,8 +76,8 @@
   "passed": true,
   "plan": "docs/test-cases/manual-native-plan.json",
   "caseCount": 8,
-  "selectedCaseId": "",
-  "captureLabel": "snapshot",
+  "selectedCaseId": "native-pattern-generated-grid",
+  "captureLabel": "busy",
   "rerunGate": {
     "status": "blocked_until_new_native_target_signal",
     "shouldRepeatBlockedNativeAttempts": false,
@@ -203,10 +203,10 @@
     "blockedUntil": "native-target-signal"
   },
   "limitation": "This helper captures current-device artifacts for a named manual case only. It does not execute native picker, document picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it never marks manual-native-results.json cases as passed.",
-  "status": "not_requested",
+  "status": "blocked",
   "assessment": {
     "captureReady": false,
-    "result": "no_case_selected_for_native_case_capture",
-    "reason": "No CASE_ID was provided. The helper validated manual case ids and command examples without collecting case-specific evidence."
+    "result": "native_rerun_gate_closed_for_case_capture",
+    "reason": "Native rerun gate is closed; adb-backed native case capture is blocked until a new native target signal is available. Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
   }
 }

@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { acquireNativeManualMutationLock } from "./nativeManualMutationLock";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type NegativeCase = {
@@ -29,6 +30,7 @@ const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-case-evidence-negative-report.json");
 const CAPTURE_REPORT_PATH = path.join(ARTIFACT_DIR, "native-case-evidence-capture-report.json");
 const MANUAL_PLAN_REPORT_PATH = path.join(ARTIFACT_DIR, "manual-native-plan-report.json");
+const releaseMutationLock = acquireNativeManualMutationLock("verify-native-case-evidence-negative");
 
 const sha256Path = (filePath: string) => createHash("sha256").update(readFileSync(filePath)).digest("hex");
 const sha256File = (relativePath: string) => sha256Path(path.join(process.cwd(), relativePath));
@@ -37,6 +39,7 @@ const readJson = <T>(filePath: string) => JSON.parse(readFileSync(filePath, "utf
 const buildSourceSnapshots = () =>
   [
     "scripts/verify-native-case-evidence-negative.ts",
+    "scripts/nativeManualMutationLock.ts",
     "scripts/stableGeneratedReport.ts",
     "scripts/capture-native-case-evidence.ts",
     "scripts/native-manual-prompts.ts",
