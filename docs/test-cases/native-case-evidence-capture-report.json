@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-17T15:42:44.603Z",
+  "generatedAt": "2026-08-17T16:15:12.677Z",
   "sourceSnapshots": [
     {
       "file": "scripts/capture-native-case-evidence.ts",
@@ -27,11 +27,11 @@
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "16291a351f376f6ccb4981e3fd37b094ef1fff25f47ee3beff0689ba4b77e176"
+      "sha256": "f0cd47509a4ebad3b68ed7ef891a41b85ea3ba2beab95281d326dd9e400fe465"
     },
     {
       "file": "docs/test-cases/native-target-signal-report.json",
-      "sha256": "8ebb9d9cfba18e6115f4d0cd70edd0d0ed9b0278e6823c400d81bdab143b0761"
+      "sha256": "a2bdead8c3eb02550a5cb647082b26f67e665b2a21f7b42cc0db925bde4e2f46"
     }
   ],
   "appSourceFingerprint": {
@@ -76,8 +76,8 @@
   "passed": true,
   "plan": "docs/test-cases/manual-native-plan.json",
   "caseCount": 8,
-  "selectedCaseId": "native-pattern-generated-grid",
-  "captureLabel": "busy",
+  "selectedCaseId": "",
+  "captureLabel": "snapshot",
   "rerunGate": {
     "status": "blocked_until_new_native_target_signal",
     "shouldRepeatBlockedNativeAttempts": false,
@@ -203,10 +203,10 @@
     "blockedUntil": "native-target-signal"
   },
   "limitation": "This helper captures current-device artifacts for a named manual case only. It does not execute native picker, document picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it never marks manual-native-results.json cases as passed.",
-  "status": "blocked",
+  "status": "not_requested",
   "assessment": {
     "captureReady": false,
-    "result": "native_rerun_gate_closed_for_case_capture",
-    "reason": "Native rerun gate is closed; adb-backed native case capture is blocked until a new native target signal is available. Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+    "result": "no_case_selected_for_native_case_capture",
+    "reason": "No CASE_ID was provided. The helper validated manual case ids and command examples without collecting case-specific evidence."
   }
 }
