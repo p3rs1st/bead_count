@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-15T10:42:58.899Z",
+  "generatedAt": "2026-08-17T10:55:36.042Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-host-capability.ts",
-      "sha256": "ef08c42f82f2a55f78c07b8c1b7f9d25480a1c91d43df84ef46aa4f4fac4c604"
+      "sha256": "838eab963a135157d05eb4fce806360618072ed6fcc107a82d70bdd8505eff71"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -39,6 +39,30 @@
     "onlineDeviceCount": 0,
     "stdoutTail": [
       "List of devices attached"
+    ],
+    "stderrTail": []
+  },
+  "androidSdk": {
+    "root": "/data00/home/liucaiyu/Android/Sdk",
+    "adbPath": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb",
+    "adbExists": true,
+    "emulatorPath": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator",
+    "emulatorExists": true
+  },
+  "avdList": {
+    "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -list-avds",
+    "exitCode": 0,
+    "signal": null,
+    "names": [
+      "bead_count_api30_light",
+      "bead_count_api35",
+      "bead_count_api35_light"
+    ],
+    "count": 3,
+    "stdoutTail": [
+      "bead_count_api30_light",
+      "bead_count_api35",
+      "bead_count_api35_light"
     ],
     "stderrTail": []
   },

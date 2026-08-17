@@ -84,12 +84,15 @@ const parseAdbDevices = (stdoutTail: string[]) =>
       const [serial = "unknown", state = "unknown"] = line.split(/\s+/);
       return { serial, state, raw: line };
     });
+const parseAvdNames = (stdoutTail: string[]) =>
+  stdoutTail.map((line) => line.trim()).filter((line) => line && !/^INFO\s+\|/.test(line));
 const formatList = (items: readonly string[], empty = "None") =>
   items.length ? items.map((item) => `- ${item}`).join("\n") : `- ${empty}`;
 
 const unameResult = runCommand("uname", ["-a"]);
 const lscpuText = runCommandStdout("lscpu", []);
 const adbDevicesResult = runCommand(ADB, ["devices", "-l"]);
+const avdListResult = runCommand(EMULATOR, ["-list-avds"]);
 const accelCheckResult = runCommand(EMULATOR, ["-accel-check"]);
 const cpuInfo = readIfExists("/proc/cpuinfo");
 const flags = parseFirstCpuFlags(cpuInfo);
@@ -102,6 +105,7 @@ const kvmIntelModuleExists = existsSync("/sys/module/kvm_intel");
 const kvmAmdModuleExists = existsSync("/sys/module/kvm_amd");
 const hardwareAcceleratedEmulatorAvailable = devKvmExists && accelCheckResult.exitCode === 0;
 const adbDevices = parseAdbDevices(adbDevicesResult.stdoutTail);
+const avdNames = parseAvdNames(avdListResult.stdoutTail);
 const onlineAdbDevices = adbDevices.filter((device) => device.state === "device");
 const hypervisorVendor = parseLscpuField(lscpuText, "Hypervisor vendor");
 const virtualizationType = parseLscpuField(lscpuText, "Virtualization type");
@@ -147,6 +151,22 @@ let report = {
     onlineDeviceCount: onlineAdbDevices.length,
     stdoutTail: adbDevicesResult.stdoutTail,
     stderrTail: adbDevicesResult.stderrTail,
+  },
+  androidSdk: {
+    root: SDK_ROOT,
+    adbPath: ADB,
+    adbExists: existsSync(ADB),
+    emulatorPath: EMULATOR,
+    emulatorExists: existsSync(EMULATOR),
+  },
+  avdList: {
+    command: avdListResult.command,
+    exitCode: avdListResult.exitCode,
+    signal: avdListResult.signal,
+    names: avdNames,
+    count: avdNames.length,
+    stdoutTail: avdListResult.stdoutTail,
+    stderrTail: avdListResult.stderrTail,
   },
   emulatorAcceleration: {
     command: accelCheckResult.command,
@@ -222,6 +242,13 @@ assert.equal(
   report.adb.onlineDeviceCount > 0 || report.kvm.hardwareAcceleratedEmulatorAvailable,
   "local native target availability must derive only from online adb devices or accelerated emulator capability",
 );
+assert.equal(report.androidSdk.adbExists, true, "host capability report must confirm the configured adb binary exists");
+assert.equal(report.androidSdk.emulatorExists, true, "host capability report must confirm the configured emulator binary exists");
+assert.equal(report.avdList.names.length, report.avdList.count, "host capability AVD count must match parsed names");
+assert(
+  report.avdList.count >= 0,
+  "host capability report must include an AVD inventory even when no AVD can be used without acceleration",
+);
 assert(
   report.recommendedRoute.includes("real Android device") ||
     report.recommendedRoute.includes("native target gate") ||
@@ -251,6 +278,10 @@ writeFileSync(
     `- CPU exposes svm: ${report.cpuVirtualization.hasSvm}`,
     `- /dev/kvm exists: ${report.kvm.devKvmExists}`,
     `- KVM module exists: ${report.kvm.kvmModuleExists}`,
+    `- Android SDK root: ${report.androidSdk.root}`,
+    `- ADB binary exists: ${report.androidSdk.adbExists}`,
+    `- Emulator binary exists: ${report.androidSdk.emulatorExists}`,
+    `- AVD count: ${report.avdList.count}`,
     `- Hardware-accelerated emulator available: ${report.kvm.hardwareAcceleratedEmulatorAvailable}`,
     `- Nested virtualization exposed to guest: ${report.kvm.nestedVirtualizationExposedToGuest}`,
     `- Hypervisor vendor: ${report.host.hypervisorVendor || "Unknown"}`,
@@ -262,6 +293,8 @@ writeFileSync(
     "",
     "## Emulator Acceleration",
     "",
+    `- AVD command: \`${report.avdList.command}\``,
+    `- AVD names: ${report.avdList.names.join(", ") || "None"}`,
     `- Command: \`${report.emulatorAcceleration.command}\``,
     `- Exit code: ${report.emulatorAcceleration.exitCode}`,
     `- Stdout tail: ${report.emulatorAcceleration.stdoutTail.join(" | ") || "None"}`,

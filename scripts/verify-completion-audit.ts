@@ -7506,6 +7506,18 @@ const nativeHostCapabilityReport = JSON.parse(readText("docs/test-cases/native-h
   adb: {
     onlineDeviceCount: number;
   };
+  androidSdk: {
+    root: string;
+    adbPath: string;
+    adbExists: boolean;
+    emulatorPath: string;
+    emulatorExists: boolean;
+  };
+  avdList: {
+    exitCode: number | null;
+    names: string[];
+    count: number;
+  };
   emulatorAcceleration: {
     exitCode: number | null;
   };
@@ -14214,6 +14226,36 @@ assert.equal(
       nativeHostCapabilityReport.kvm.hardwareAcceleratedEmulatorAvailable),
   "native host capability signal availability must require an online device or usable KVM acceleration",
 );
+assert.equal(
+  nativeHostCapabilityReport.androidSdk.root,
+  "/data00/home/liucaiyu/Android/Sdk",
+  "native host capability report must record the configured Android SDK root",
+);
+assert.equal(
+  nativeHostCapabilityReport.androidSdk.adbExists,
+  true,
+  "native host capability report must confirm the configured adb binary exists",
+);
+assert.equal(
+  nativeHostCapabilityReport.androidSdk.emulatorExists,
+  true,
+  "native host capability report must confirm the configured emulator binary exists",
+);
+assert.equal(
+  nativeHostCapabilityReport.avdList.names.length,
+  nativeHostCapabilityReport.avdList.count,
+  "native host capability AVD count must match parsed names",
+);
+assert(
+  nativeHostCapabilityReport.avdList.count >= 1,
+  "native host capability report must distinguish available AVD definitions from unavailable KVM acceleration",
+);
+assert(
+  nativeHostCapabilityReport.kvm.hardwareAcceleratedEmulatorAvailable ||
+    !nativeHostCapabilityReport.kvm.devKvmExists ||
+    nativeHostCapabilityReport.emulatorAcceleration.exitCode !== 0,
+  "native host capability report must not treat AVD presence alone as usable emulator acceleration",
+);
 assert.deepEqual(
   nativeHostCapabilityReport.completionBoundary,
   {
@@ -14265,7 +14307,8 @@ assert(
 );
 assert(
   nativeHostCapabilityMarkdown.includes("not completion evidence") &&
-    nativeHostCapabilityMarkdown.includes(nativeHostCapabilityReport.recommendedRoute),
+    nativeHostCapabilityMarkdown.includes(nativeHostCapabilityReport.recommendedRoute) &&
+    nativeHostCapabilityMarkdown.includes(`AVD count: ${nativeHostCapabilityReport.avdList.count}`),
   "native host capability markdown must expose the non-completion boundary and recommended route",
 );
 assertSourceSnapshotsCurrent(
