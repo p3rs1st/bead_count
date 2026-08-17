@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-17T08:32:03.167Z",
+  "generatedAt": "2026-08-17T08:42:25.194Z",
   "sourceSnapshots": [
     {
       "file": "App.tsx",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "f5ca6141ebac38b78db5d830a2fab3a162fe206d988d1742270d470d29fe3cfe"
+      "sha256": "b0123f35187fbe35a303397dc1eed7427e5c5c22cd1368ee5e80acd71c11e0d6"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -327,7 +327,7 @@
     },
     {
       "file": "docs/test-cases/test-evidence-integrity-report.json",
-      "sha256": "f669e30880cdb1be50f9ffe207e4140587c5f0a30bd3ba7b65e3944bc3233346"
+      "sha256": "2b89e304dee6a2159b7c2a7f4e73e96d91b50dc53f3e382111af8c29d1788322"
     },
     {
       "file": "docs/test-cases/disabled-state-consistency-report.json",
@@ -379,7 +379,7 @@
     },
     {
       "file": "docs/test-cases/native-target-handoff-consistency-report.json",
-      "sha256": "ea54adc2c0a61417a74691aa71691971e834207f874f6e606cfd4155ffc7b75a"
+      "sha256": "d7932d6d785361a07e4aa94c1478e7ac393ffb42dd79d8fce434f03bb35e74f2"
     },
     {
       "file": "docs/test-cases/native-target-signal-wait-report.json",
@@ -443,11 +443,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-handoff.md",
-      "sha256": "c531eba1ddeb58cc59f84798d5434a1ef19508bb52cf6c954ffc8efe2437e684"
+      "sha256": "e693d9952bd1395f1470582419a013866433ce63514f025ce2ee2a8ac8cc4cfa"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "176ae31c9ff04840d2b56e5f166508ea323c0cc644ef4d21110e352ea3d5a4f0"
+      "sha256": "6f3823e8e82a4290f8323bca85575c95c804ea4ea4f67797fff247eca4ae9009"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
@@ -467,7 +467,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-negative-report.json",
-      "sha256": "6d55a80f285847d3708231f2cb6c9196e01b0f8597287863ebd88537f625b238"
+      "sha256": "1f83add0e3828b0ddd20609d8ada0bf08bee4dd2bf75bff8f91dfe6c291de2e2"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
@@ -7341,11 +7341,15 @@
     "closedGateCount": 63,
     "openGateCount": 0,
     "allBlockersClosed": true,
+    "allBlockerGatesClosed": true,
+    "allBlockersResolved": false,
+    "semanticNote": "Closed gates are blocking gates that still prevent completion; a closed blocker gate is not a resolved blocker.",
     "rows": [
       {
         "requirement": "方便使用：常用流程可快捷完成且状态清晰",
         "status": "partial",
         "gateClosed": true,
+        "blockerResolved": false,
         "closedGates": [
           "resultEntryReady",
           "captureArtifactsReady",
@@ -7438,6 +7442,7 @@
         "requirement": "导入拼豆图纸并自动识别数量",
         "status": "partial",
         "gateClosed": true,
+        "blockerResolved": false,
         "closedGates": [
           "resultEntryReady",
           "captureArtifactsReady",
@@ -7482,6 +7487,7 @@
         "requirement": "支持导入导出账号内容",
         "status": "partial",
         "gateClosed": true,
+        "blockerResolved": false,
         "closedGates": [
           "resultEntryReady",
           "captureArtifactsReady",
@@ -7526,6 +7532,7 @@
         "requirement": "使用功能按钮时不能无提示卡住，长操作完成时提示",
         "status": "partial",
         "gateClosed": true,
+        "blockerResolved": false,
         "closedGates": [
           "resultEntryReady",
           "captureArtifactsReady",
@@ -7562,6 +7569,7 @@
         "requirement": "UI 符合现代审美且可读",
         "status": "partial",
         "gateClosed": true,
+        "blockerResolved": false,
         "closedGates": [
           "resultEntryReady",
           "captureArtifactsReady",
@@ -7606,6 +7614,7 @@
         "requirement": "多次测试并保证功能正确性",
         "status": "partial",
         "gateClosed": true,
+        "blockerResolved": false,
         "closedGates": [
           "resultEntryReady",
           "captureArtifactsReady",
@@ -7698,6 +7707,7 @@
         "requirement": "测试所有功能",
         "status": "partial",
         "gateClosed": true,
+        "blockerResolved": false,
         "closedGates": [
           "resultEntryReady",
           "captureArtifactsReady",
@@ -7790,6 +7800,7 @@
         "requirement": "测试所有 UI",
         "status": "partial",
         "gateClosed": true,
+        "blockerResolved": false,
         "closedGates": [
           "resultEntryReady",
           "captureArtifactsReady",
@@ -7882,6 +7893,7 @@
         "requirement": "测试用例尽可能覆盖",
         "status": "partial",
         "gateClosed": true,
+        "blockerResolved": false,
         "closedGates": [
           "resultEntryReady",
           "captureArtifactsReady",
@@ -16002,11 +16014,15 @@
         "closedGateCount": 63,
         "openGateCount": 0,
         "allBlockersClosed": true,
+        "allBlockerGatesClosed": true,
+        "allBlockersResolved": false,
+        "semanticNote": "Closed gates are blocking gates that still prevent completion; a closed blocker gate is not a resolved blocker.",
         "rows": [
           {
             "requirement": "方便使用：常用流程可快捷完成且状态清晰",
             "status": "partial",
             "gateClosed": true,
+            "blockerResolved": false,
             "closedGates": [
               "resultEntryReady",
               "captureArtifactsReady",
@@ -16099,6 +16115,7 @@
             "requirement": "导入拼豆图纸并自动识别数量",
             "status": "partial",
             "gateClosed": true,
+            "blockerResolved": false,
             "closedGates": [
               "resultEntryReady",
               "captureArtifactsReady",
@@ -16143,6 +16160,7 @@
             "requirement": "支持导入导出账号内容",
             "status": "partial",
             "gateClosed": true,
+            "blockerResolved": false,
             "closedGates": [
               "resultEntryReady",
               "captureArtifactsReady",
@@ -16187,6 +16205,7 @@
             "requirement": "使用功能按钮时不能无提示卡住，长操作完成时提示",
             "status": "partial",
             "gateClosed": true,
+            "blockerResolved": false,
             "closedGates": [
               "resultEntryReady",
               "captureArtifactsReady",
@@ -16223,6 +16242,7 @@
             "requirement": "UI 符合现代审美且可读",
             "status": "partial",
             "gateClosed": true,
+            "blockerResolved": false,
             "closedGates": [
               "resultEntryReady",
               "captureArtifactsReady",
@@ -16267,6 +16287,7 @@
             "requirement": "多次测试并保证功能正确性",
             "status": "partial",
             "gateClosed": true,
+            "blockerResolved": false,
             "closedGates": [
               "resultEntryReady",
               "captureArtifactsReady",
@@ -16359,6 +16380,7 @@
             "requirement": "测试所有功能",
             "status": "partial",
             "gateClosed": true,
+            "blockerResolved": false,
             "closedGates": [
               "resultEntryReady",
               "captureArtifactsReady",
@@ -16451,6 +16473,7 @@
             "requirement": "测试所有 UI",
             "status": "partial",
             "gateClosed": true,
+            "blockerResolved": false,
             "closedGates": [
               "resultEntryReady",
               "captureArtifactsReady",
@@ -16543,6 +16566,7 @@
             "requirement": "测试用例尽可能覆盖",
             "status": "partial",
             "gateClosed": true,
+            "blockerResolved": false,
             "closedGates": [
               "resultEntryReady",
               "captureArtifactsReady",
@@ -17935,6 +17959,9 @@
       "closedGateCount": 63,
       "openGateCount": 0,
       "allBlockersClosed": true,
+      "allBlockerGatesClosed": true,
+      "allBlockersResolved": false,
+      "semanticNote": "Closed gates are blocking gates that still prevent completion; a closed blocker gate is not a resolved blocker.",
       "closedBlockerRequirements": [
         "方便使用：常用流程可快捷完成且状态清晰",
         "导入拼豆图纸并自动识别数量",
@@ -38194,11 +38221,11 @@
         },
         {
           "file": "docs/test-cases/native-manual-blocker-action-matrix.json",
-          "sha256": "ca6913a0828c9246d26419ee75ff89051130ec4b26d8bfe9e26404dcc610f90d"
+          "sha256": "577a53f9f914ba2884020be98753ecf695b98d98c4a0cfb1969f48777b00ee6f"
         },
         {
           "file": "docs/test-cases/native-manual-blocker-action-matrix.md",
-          "sha256": "1d8f68528f5c6c0281f0216b5ac532a747bf2cd46336d05939255e4bc43d956f"
+          "sha256": "2e431e4aa02d31e8d4551f67f427ec6fda9bfab9f8d6ba54ee8a858bb6040d9c"
         },
         {
           "file": "docs/test-cases/patterns/pixelbeads-cute-cat.json",
@@ -38384,7 +38411,7 @@
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "f5ca6141ebac38b78db5d830a2fab3a162fe206d988d1742270d470d29fe3cfe"
+          "sha256": "b0123f35187fbe35a303397dc1eed7427e5c5c22cd1368ee5e80acd71c11e0d6"
         },
         {
           "file": "scripts/verify-native-target-handoff-consistency.ts",
@@ -38656,7 +38683,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "176ae31c9ff04840d2b56e5f166508ea323c0cc644ef4d21110e352ea3d5a4f0"
+          "sha256": "6f3823e8e82a4290f8323bca85575c95c804ea4ea4f67797fff247eca4ae9009"
         },
         {
           "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -39422,11 +39449,11 @@
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "176ae31c9ff04840d2b56e5f166508ea323c0cc644ef4d21110e352ea3d5a4f0"
+          "sha256": "6f3823e8e82a4290f8323bca85575c95c804ea4ea4f67797fff247eca4ae9009"
         },
         {
           "file": "docs/test-cases/native-manual-handoff.md",
-          "sha256": "c531eba1ddeb58cc59f84798d5434a1ef19508bb52cf6c954ffc8efe2437e684"
+          "sha256": "e693d9952bd1395f1470582419a013866433ce63514f025ce2ee2a8ac8cc4cfa"
         },
         {
           "file": "docs/verification.md",
@@ -42046,7 +42073,7 @@
         "candidateSkeleton": "0534e5e97f568d3e52c695c1475066dc55a1dbba47f854bda7d6e1621981108f",
         "draftReport": "4ecaea2ca1a8db5689a0136a1c3961ccae23e3fa622beb4a090024697a701994",
         "evidenceGapsReport": "5443079a228d0db0a12a55130ef2a6a63b53ae4caabf40885033c64c63c432da",
-        "handoffReport": "176ae31c9ff04840d2b56e5f166508ea323c0cc644ef4d21110e352ea3d5a4f0"
+        "handoffReport": "6f3823e8e82a4290f8323bca85575c95c804ea4ea4f67797fff247eca4ae9009"
       }
     },
     "nativeManualExecutionQueueNegativeLimitation": "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence, incomplete capture manifests fail queue generation, duplicated upstream capture commands are rejected before result entry, and malformed upstream capture labels are rejected before result entry. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",

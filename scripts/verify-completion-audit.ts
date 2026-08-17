@@ -27897,10 +27897,14 @@ type NativeManualCompletionBlockerGateMatrix = {
   closedGateCount: number;
   openGateCount: number;
   allBlockersClosed: boolean;
+  allBlockerGatesClosed: boolean;
+  allBlockersResolved: boolean;
+  semanticNote: string;
   rows: Array<{
     requirement: string;
     status: ChecklistItem["status"];
     gateClosed: boolean;
+    blockerResolved: boolean;
     closedGates: string[];
     openGates: string[];
     blockingSignals: string[];
@@ -30749,10 +30753,15 @@ const nativeManualCompletionBlockerGateMatrix: NativeManualCompletionBlockerGate
     0,
   ),
   allBlockersClosed: nativeManualBlockerClosureAudit.blockers.every((blocker) => blocker.gateClosed),
+  allBlockerGatesClosed: nativeManualBlockerClosureAudit.blockers.every((blocker) => blocker.gateClosed),
+  allBlockersResolved: nativeManualBlockerClosureAudit.blockers.every((blocker) => !blocker.gateClosed),
+  semanticNote:
+    "Closed gates are blocking gates that still prevent completion; a closed blocker gate is not a resolved blocker.",
   rows: nativeManualBlockerClosureAudit.blockers.map((blocker) => ({
     requirement: blocker.requirement,
     status: blocker.status,
     gateClosed: blocker.gateClosed,
+    blockerResolved: !blocker.gateClosed,
     closedGates: nativeManualClosureGateNames.filter((gateName) => blocker.closureGates[gateName] === false),
     openGates: nativeManualClosureGateNames.filter((gateName) => blocker.closureGates[gateName] === true),
     blockingSignals: blocker.blockingSignals,
@@ -30793,9 +30802,24 @@ assert.equal(
   true,
   "native manual completion blocker gate matrix must keep all blockers closed",
 );
+assert.equal(
+  nativeManualCompletionBlockerGateMatrix.allBlockerGatesClosed,
+  true,
+  "native manual completion blocker gate matrix must explicitly mark every blocker gate as still closed",
+);
+assert.equal(
+  nativeManualCompletionBlockerGateMatrix.allBlockersResolved,
+  false,
+  "native manual completion blocker gate matrix must not imply native/manual blockers are resolved",
+);
+assert(
+  nativeManualCompletionBlockerGateMatrix.semanticNote.includes("not a resolved blocker"),
+  "native manual completion blocker gate matrix semantic note must distinguish closed gates from resolved blockers",
+);
 for (const row of nativeManualCompletionBlockerGateMatrix.rows) {
   const closureItem = nativeManualBlockerClosureAudit.blockers.find((blocker) => blocker.requirement === row.requirement);
   assert(closureItem, `${row.requirement} gate matrix references unknown closure item`);
+  assert.equal(row.blockerResolved, false, `${row.requirement} gate matrix must not mark unresolved blocker resolved`);
   assert.deepEqual(row.blockingSignals, closureItem.blockingSignals, `${row.requirement} gate matrix signals mismatch`);
   assert.deepEqual(row.nativeCaseIds, closureItem.nativeCaseIds, `${row.requirement} gate matrix case ids mismatch`);
   assert.deepEqual(
@@ -31536,6 +31560,9 @@ const completionEvidenceBoundaryAuditBase = {
     closedGateCount: nativeManualCompletionBlockerGateMatrix.closedGateCount,
     openGateCount: nativeManualCompletionBlockerGateMatrix.openGateCount,
     allBlockersClosed: nativeManualCompletionBlockerGateMatrix.allBlockersClosed,
+    allBlockerGatesClosed: nativeManualCompletionBlockerGateMatrix.allBlockerGatesClosed,
+    allBlockersResolved: nativeManualCompletionBlockerGateMatrix.allBlockersResolved,
+    semanticNote: nativeManualCompletionBlockerGateMatrix.semanticNote,
     closedBlockerRequirements: nativeManualCompletionBlockerGateMatrix.rows
       .filter((row) => row.gateClosed)
       .map((row) => row.requirement),
@@ -33304,6 +33331,9 @@ assert.deepEqual(
     closedGateCount: nativeManualCompletionBlockerGateMatrix.closedGateCount,
     openGateCount: nativeManualCompletionBlockerGateMatrix.openGateCount,
     allBlockersClosed: nativeManualCompletionBlockerGateMatrix.allBlockersClosed,
+    allBlockerGatesClosed: nativeManualCompletionBlockerGateMatrix.allBlockerGatesClosed,
+    allBlockersResolved: nativeManualCompletionBlockerGateMatrix.allBlockersResolved,
+    semanticNote: nativeManualCompletionBlockerGateMatrix.semanticNote,
     closedBlockerRequirements: nativeManualCompletionBlockerGateMatrix.rows
       .filter((row) => row.gateClosed)
       .map((row) => row.requirement),
@@ -33315,6 +33345,20 @@ assert.equal(
   completionEvidenceBoundaryAudit.blockerGateMatrixSummary.openGateCount,
   nativeManualCompletionBlockerGateMatrix.openGateCount,
   "completion evidence boundary audit open gate count must mirror current native/manual blocker gates",
+);
+assert.equal(
+  completionEvidenceBoundaryAudit.blockerGateMatrixSummary.allBlockerGatesClosed,
+  true,
+  "completion evidence boundary audit must explicitly distinguish closed blocker gates from resolved blockers",
+);
+assert.equal(
+  completionEvidenceBoundaryAudit.blockerGateMatrixSummary.allBlockersResolved,
+  false,
+  "completion evidence boundary audit must not claim remaining native/manual blockers are resolved",
+);
+assert(
+  completionEvidenceBoundaryAudit.blockerGateMatrixSummary.semanticNote.includes("not a resolved blocker"),
+  "completion evidence boundary audit gate matrix summary must explain closed-gate semantics",
 );
 assert.deepEqual(
   completionEvidenceBoundaryAudit.blockerGateMatrixSummary.closedBlockerRequirements,
@@ -39954,6 +39998,8 @@ const completionAuditMarkdown = [
   `- Native/manual blocker groups gated closed: ${nativeManualBlockerClosureAudit.gateClosedCount}/${nativeManualBlockerClosureAudit.blockerCount}`,
   `- Native/manual blocker groups ready: ${nativeManualBlockerClosureAudit.readyBlockerCount}/${nativeManualBlockerClosureAudit.blockerCount}`,
   `- Completion gate matrix closed gates: ${nativeManualCompletionBlockerGateMatrix.closedGateCount}/${nativeManualCompletionBlockerGateMatrix.closedGateCount + nativeManualCompletionBlockerGateMatrix.openGateCount}`,
+  `- Completion gate matrix semantic note: ${nativeManualCompletionBlockerGateMatrix.semanticNote}`,
+  `- Native/manual blockers resolved: ${nativeManualCompletionBlockerGateMatrix.allBlockersResolved}`,
   `- Blocked exit criteria: ${completionEvidenceBoundaryAudit.completionExitCriteriaSummary.blockedCount}/${completionEvidenceBoundaryAudit.completionExitCriteriaSummary.total}`,
   `- Blocked deliverables: ${deliverableExitCriteriaCoverageSummary.blockedDeliverableCount}/${deliverableExitCriteriaCoverageSummary.deliverableCount}`,
   `- Blocked prompt checklist items: ${promptExitCriteriaCoverageSummary.blockedPromptCount}/${promptExitCriteriaCoverageSummary.promptCount}`,
@@ -40280,9 +40326,12 @@ const completionAuditMarkdown = [
   `- Closed gate references: ${nativeManualCompletionBlockerGateMatrix.closedGateCount}`,
   `- Open gate references: ${nativeManualCompletionBlockerGateMatrix.openGateCount}`,
   `- All blockers closed: ${nativeManualCompletionBlockerGateMatrix.allBlockersClosed}`,
+  `- All blocker gates closed: ${nativeManualCompletionBlockerGateMatrix.allBlockerGatesClosed}`,
+  `- All blockers resolved: ${nativeManualCompletionBlockerGateMatrix.allBlockersResolved}`,
+  `- Gate matrix semantic note: ${nativeManualCompletionBlockerGateMatrix.semanticNote}`,
   "- Gate matrix rows:",
   ...nativeManualCompletionBlockerGateMatrix.rows.flatMap((row) => [
-    `  - ${row.requirement}: status=${row.status}; gateClosed=${row.gateClosed}`,
+    `  - ${row.requirement}: status=${row.status}; gateClosed=${row.gateClosed}; blockerResolved=${row.blockerResolved}`,
     `    - Closed gates: ${row.closedGates.length ? row.closedGates.join(", ") : "None"}`,
     `    - Open gates: ${row.openGates.length ? row.openGates.join(", ") : "None"}`,
     `    - Blocking signals: ${row.blockingSignals.length ? row.blockingSignals.join(", ") : "None"}`,
@@ -41700,6 +41749,12 @@ assert(
       `- Completion gate matrix closed gates: ${nativeManualCompletionBlockerGateMatrix.closedGateCount}/${nativeManualCompletionBlockerGateMatrix.closedGateCount + nativeManualCompletionBlockerGateMatrix.openGateCount}`,
     ) &&
     completionAuditMarkdown.includes(
+      `- Completion gate matrix semantic note: ${nativeManualCompletionBlockerGateMatrix.semanticNote}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Native/manual blockers resolved: ${nativeManualCompletionBlockerGateMatrix.allBlockersResolved}`,
+    ) &&
+    completionAuditMarkdown.includes(
       `- Blocked exit criteria: ${completionEvidenceBoundaryAudit.completionExitCriteriaSummary.blockedCount}/${completionEvidenceBoundaryAudit.completionExitCriteriaSummary.total}`,
     ) &&
     completionAuditMarkdown.includes(
@@ -42169,6 +42224,15 @@ assert(
     ) &&
     completionAuditMarkdown.includes(
       `- All blockers closed: ${nativeManualCompletionBlockerGateMatrix.allBlockersClosed}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- All blocker gates closed: ${nativeManualCompletionBlockerGateMatrix.allBlockerGatesClosed}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- All blockers resolved: ${nativeManualCompletionBlockerGateMatrix.allBlockersResolved}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Gate matrix semantic note: ${nativeManualCompletionBlockerGateMatrix.semanticNote}`,
     ),
   "completion audit markdown summary must expose native/manual completion gate matrix totals",
 );
