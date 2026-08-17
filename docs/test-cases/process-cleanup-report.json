@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-17T08:06:55.681Z",
+  "generatedAt": "2026-08-17T08:18:44.378Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-process-cleanup.ts",
@@ -38,11 +38,11 @@
     "exitCode": 0,
     "signal": null,
     "stdoutTail": [
-      "2986233 2986232 Sl   node            node /data00/home/liucaiyu/bead_count/node_modules/.bin/tsx scripts/verify-process-cleanup.ts",
-      "2986244 2986233 Sl   node            /usr/bin/node --require /data00/home/liucaiyu/bead_count/node_modules/tsx/dist/preflight.cjs --import file:///data00/home/liucaiyu/bead_count/node_modules/tsx/dist/loader.mjs scripts/verify-process-cleanup.ts",
-      "2986260 2986244 R    ps              ps -eo pid,ppid,stat,comm,args",
-      "3000852 1548836 Sl+  traex           traex",
-      "3007035   23451 Ss   fish            -fish",
+      "3014546 3014531 Sl   node            /usr/bin/node --require /data00/home/liucaiyu/bead_count/node_modules/tsx/dist/preflight.cjs --import file:///data00/home/liucaiyu/bead_count/node_modules/tsx/dist/loader.mjs scripts/verify-process-cleanup.ts",
+      "3014552  377113 S    sh              /bin/sh -c \"/data00/home/liucaiyu/.trae-cn-server/bin/stable-29bc0ce6c7e26dfe0697d37500d71d22386dbea8-debian10/out/vs/base/node/cpuUsage.sh\" 2823221 2960416",
+      "3014553 3014552 S    cpuUsage.sh     /bin/bash /data00/home/liucaiyu/.trae-cn-server/bin/stable-29bc0ce6c7e26dfe0697d37500d71d22386dbea8-debian10/out/vs/base/node/cpuUsage.sh 2823221 2960416",
+      "3014558 3014553 S    sleep           sleep 1",
+      "3014564 3014546 R    ps              ps -eo pid,ppid,stat,comm,args",
       "3103108   23451 Ss+  fish            /usr/bin/fish",
       "3184318   23451 Ss   fish            /usr/bin/fish",
       "3185989 3184318 Sl+  traex           traex",
