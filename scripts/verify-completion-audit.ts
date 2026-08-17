@@ -5627,6 +5627,33 @@ const expectedLongActionEntryPointEvidence = [
   { id: "account-rename-save", label: "保存重命名账号", sourceCheckCount: 17, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 6 },
   { id: "account-delete-confirm", label: "确认删除账号", sourceCheckCount: 14, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 7 },
 ] as const;
+const expectedRunBusyCompletionFeedback = [
+  { id: "single-inventory-save-completion", label: "保存库存", sourceCheckCount: 2 },
+  { id: "batch-inventory-save-completion", label: "保存库存", sourceCheckCount: 2 },
+  { id: "collection-fill-completion", label: "生成色卡", sourceCheckCount: 2 },
+  { id: "query-replenish-completion", label: "生成查询补货", sourceCheckCount: 2 },
+  { id: "query-pattern-demand-completion", label: "生成查询缺口", sourceCheckCount: 2 },
+  { id: "low-stock-fill-completion", label: "生成补库存", sourceCheckCount: 2 },
+  { id: "excel-import-completion", label: "选择 Excel", sourceCheckCount: 2 },
+  { id: "pattern-import-completion", label: "选择图纸", sourceCheckCount: 2 },
+  { id: "pattern-deduct-completion", label: "保存图纸", sourceCheckCount: 2 },
+  { id: "pattern-deduct-preview-completion", label: "准备扣减", sourceCheckCount: 2 },
+  { id: "pattern-rollback-completion", label: "保存图纸", sourceCheckCount: 2 },
+  { id: "pattern-shortage-fill-completion", label: "生成缺口", sourceCheckCount: 2 },
+  { id: "filtered-pattern-shortage-fill-completion", label: "生成筛选缺口", sourceCheckCount: 2 },
+  { id: "pattern-recognition-rerun-completion", label: "识别图纸", sourceCheckCount: 2 },
+  { id: "pattern-detail-open-completion", label: "准备明细", sourceCheckCount: 2 },
+  { id: "pattern-delete-completion", label: "保存图纸", sourceCheckCount: 2 },
+  { id: "backup-export-completion", label: "导出数据", sourceCheckCount: 2 },
+  { id: "inventory-export-completion", label: "导出库存", sourceCheckCount: 2 },
+  { id: "pattern-export-completion", label: "导出图纸", sourceCheckCount: 2 },
+  { id: "backup-import-completion", label: "选择备份", sourceCheckCount: 2 },
+  { id: "account-create-completion", label: "保存账号", sourceCheckCount: 2 },
+  { id: "account-reselect-completion", label: "整理账号", sourceCheckCount: 2 },
+  { id: "account-switch-completion", label: "保存账号", sourceCheckCount: 2 },
+  { id: "account-rename-completion", label: "保存账号", sourceCheckCount: 2 },
+  { id: "account-delete-completion", label: "整理删除", sourceCheckCount: 2 },
+] as const;
 
 const requiredFiles = [
   "App.tsx",
@@ -6247,6 +6274,7 @@ const interactionFeedbackReport = JSON.parse(readText("docs/test-cases/interacti
   summary: {
     contractCount: number;
     longActionEntryPointCount: number;
+    runBusyCompletionFeedbackCount: number;
     paintBeforeWorkStepCount: number;
     paintBeforeWorkSnippetCount: number;
     sourceCheckCount: number;
@@ -6272,6 +6300,11 @@ const interactionFeedbackReport = JSON.parse(readText("docs/test-cases/interacti
       checkedItems: string[];
       reportCount: number;
     }>;
+  }>;
+  runBusyCompletionFeedback: Array<{
+    id: string;
+    label: string;
+    sourceCheckCount: number;
   }>;
   paintBeforeWork: Array<{
     id: string;
@@ -11658,6 +11691,7 @@ assertSourceSnapshotsCurrent(
 const interactionFeedbackComputedSummary = {
   contractCount: interactionFeedbackReport.contracts.length,
   longActionEntryPointCount: interactionFeedbackReport.longActionEntryPoints.length,
+  runBusyCompletionFeedbackCount: interactionFeedbackReport.runBusyCompletionFeedback.length,
   paintBeforeWorkStepCount: interactionFeedbackReport.paintBeforeWork.length,
   paintBeforeWorkSnippetCount: interactionFeedbackReport.paintBeforeWork.reduce(
     (total, step) => total + step.orderedSnippetCount,
@@ -11665,7 +11699,8 @@ const interactionFeedbackComputedSummary = {
   ),
   sourceCheckCount:
     interactionFeedbackReport.contracts.reduce((total, contract) => total + contract.sourceCheckCount, 0) +
-    interactionFeedbackReport.longActionEntryPoints.reduce((total, entryPoint) => total + entryPoint.sourceCheckCount, 0),
+    interactionFeedbackReport.longActionEntryPoints.reduce((total, entryPoint) => total + entryPoint.sourceCheckCount, 0) +
+    interactionFeedbackReport.runBusyCompletionFeedback.reduce((total, item) => total + item.sourceCheckCount, 0),
   reportReferenceCount:
     interactionFeedbackReport.contracts.reduce(
       (total, contract) => total + contract.reportEvidence.reduce((itemTotal, evidence) => itemTotal + evidence.reportCount, 0),
@@ -11753,6 +11788,11 @@ for (const entryPoint of interactionFeedbackReport.longActionEntryPoints) {
     }
   }
 }
+assert.deepEqual(
+  interactionFeedbackReport.runBusyCompletionFeedback,
+  [...expectedRunBusyCompletionFeedback],
+  "interaction feedback runBusy completion-feedback matrix changed unexpectedly",
+);
 assert.deepEqual(
   interactionFeedbackReport.paintBeforeWork.map((step) => ({
     id: step.id,
@@ -34117,6 +34157,7 @@ const localEvidenceCoverageAudit = {
     accountSummaryPerformanceChecks: accountSummaryPerformanceReport.checks.length,
     interactionFeedbackContracts: interactionFeedbackReport.contracts.length,
     longActionEntryPoints: interactionFeedbackReport.longActionEntryPoints.length,
+    runBusyCompletionFeedback: interactionFeedbackReport.summary.runBusyCompletionFeedbackCount,
     paintBeforeWorkSteps: interactionFeedbackReport.summary.paintBeforeWorkStepCount,
     paintBeforeWorkOrderedSnippets: interactionFeedbackReport.summary.paintBeforeWorkSnippetCount,
     interactionFeedbackCheckedItems: interactionFeedbackReport.summary.checkedItemCount,

@@ -42,6 +42,12 @@ type PaintBeforeWorkStep = {
   source: "runBusy" | "setBusyStage";
   orderedSnippets: string[];
 };
+type RunBusyCompletionFeedbackCheck = {
+  id: string;
+  label: string;
+  runBusySnippet: string;
+  completionFeedbackSnippet: string;
+};
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const UI_DIR = path.join(ARTIFACT_DIR, "ui");
@@ -105,6 +111,168 @@ const setBusyStageSource = sliceBetween(
   "const setBusyStage = async (",
   "  const applyInventoryDeltas = async",
 );
+const applyInventoryDeltasSource = sliceBetween(
+  appSource,
+  "  const applyInventoryDeltas = async",
+  "  const onSingleApply = async () =>",
+);
+assert(
+  applyInventoryDeltasSource.includes("notify(title, `已处理 ${recordCountText}，库存总数 ${previousTotal} → ${nextTotal}"),
+  "inventory delta helper must emit explicit completion feedback after successful saves",
+);
+
+const runBusyCompletionFeedbackChecks: RunBusyCompletionFeedbackCheck[] = [
+  {
+    id: "single-inventory-save-completion",
+    label: "保存库存",
+    runBusySnippet: "const saved = await runBusy('保存库存', async () => {",
+    completionFeedbackSnippet: "await applyInventoryDeltas([delta]);",
+  },
+  {
+    id: "batch-inventory-save-completion",
+    label: "保存库存",
+    runBusySnippet: "await runBusy(\n      '保存库存',",
+    completionFeedbackSnippet: "await applyInventoryDeltas(preview.deltas, '批量库存已更新'",
+  },
+  {
+    id: "collection-fill-completion",
+    label: "生成色卡",
+    runBusySnippet: "await runBusy('生成色卡', async () => {",
+    completionFeedbackSnippet: "notify('已填入色卡'",
+  },
+  {
+    id: "query-replenish-completion",
+    label: "生成查询补货",
+    runBusySnippet: "await runBusy('生成查询补货', async () => {",
+    completionFeedbackSnippet: "notify('已填入查询颜色'",
+  },
+  {
+    id: "query-pattern-demand-completion",
+    label: "生成查询缺口",
+    runBusySnippet: "await runBusy('生成查询缺口', async () => {",
+    completionFeedbackSnippet: "notify('已填入图纸缺口'",
+  },
+  {
+    id: "low-stock-fill-completion",
+    label: "生成补库存",
+    runBusySnippet: "await runBusy('生成补库存', async () => {",
+    completionFeedbackSnippet: "notify('已生成补库存记录'",
+  },
+  {
+    id: "excel-import-completion",
+    label: "选择 Excel",
+    runBusySnippet: "await runBusy('选择 Excel', async () => {",
+    completionFeedbackSnippet: "await applyInventoryDeltas(deltas, 'Excel 已导入');",
+  },
+  {
+    id: "pattern-import-completion",
+    label: "选择图纸",
+    runBusySnippet: "await runBusy('选择图纸', async () => {",
+    completionFeedbackSnippet: "notify(`${patternDisplayName} 识别成功`",
+  },
+  {
+    id: "pattern-deduct-completion",
+    label: "保存图纸",
+    runBusySnippet: "await runBusy('保存图纸', async () => {\n      await setBusyStage('计算扣减');",
+    completionFeedbackSnippet: "notify(force ? '已强制扣减' : '已扣减'",
+  },
+  {
+    id: "pattern-deduct-preview-completion",
+    label: "准备扣减",
+    runBusySnippet: "await runBusy('准备扣减', async () => {",
+    completionFeedbackSnippet: "notify('图纸扣减待确认'",
+  },
+  {
+    id: "pattern-rollback-completion",
+    label: "保存图纸",
+    runBusySnippet: "await runBusy('保存图纸', async () => {\n      await setBusyStage('计算回退');",
+    completionFeedbackSnippet: "notify('已回退图纸'",
+  },
+  {
+    id: "pattern-shortage-fill-completion",
+    label: "生成缺口",
+    runBusySnippet: "await runBusy('生成缺口', async () => {",
+    completionFeedbackSnippet: "notify('已填入缺口'",
+  },
+  {
+    id: "filtered-pattern-shortage-fill-completion",
+    label: "生成筛选缺口",
+    runBusySnippet: "await runBusy('生成筛选缺口', async () => {",
+    completionFeedbackSnippet: "notify(\n        '已填入筛选缺口'",
+  },
+  {
+    id: "pattern-recognition-rerun-completion",
+    label: "识别图纸",
+    runBusySnippet: "await runBusy('识别图纸', async () => {",
+    completionFeedbackSnippet: "notify(`${pattern.name} 重新识别成功`",
+  },
+  {
+    id: "pattern-detail-open-completion",
+    label: "准备明细",
+    runBusySnippet: "await runBusy('准备明细', async () => {",
+    completionFeedbackSnippet: "notify(\n        '图纸明细已打开'",
+  },
+  {
+    id: "pattern-delete-completion",
+    label: "保存图纸",
+    runBusySnippet: "await runBusy('保存图纸', async () => {\n      await setBusyStage('计算删除');",
+    completionFeedbackSnippet: "notify('图纸已删除'",
+  },
+  {
+    id: "backup-export-completion",
+    label: "导出数据",
+    runBusySnippet: "await runBusy(\n      '导出数据',",
+    completionFeedbackSnippet: "notify('导出完整数据备份完成'",
+  },
+  {
+    id: "inventory-export-completion",
+    label: "导出库存",
+    runBusySnippet: "await runBusy(\n      '导出库存',",
+    completionFeedbackSnippet: "title: '导出库存 Excel 完成'",
+  },
+  {
+    id: "pattern-export-completion",
+    label: "导出图纸",
+    runBusySnippet: "await runBusy(\n      '导出图纸',",
+    completionFeedbackSnippet: "notify('导出图纸 Excel 完成'",
+  },
+  {
+    id: "backup-import-completion",
+    label: "选择备份",
+    runBusySnippet: "await runBusy('选择备份', async () => {",
+    completionFeedbackSnippet: "notify('数据已导入'",
+  },
+  {
+    id: "account-create-completion",
+    label: "保存账号",
+    runBusySnippet: "await runBusy('保存账号', async () => {\n      await setBusyStage('检查账号');",
+    completionFeedbackSnippet: "notify('账号已创建'",
+  },
+  {
+    id: "account-reselect-completion",
+    label: "整理账号",
+    runBusySnippet: "await runBusy('整理账号', async () => {",
+    completionFeedbackSnippet: "notify('已在当前账号'",
+  },
+  {
+    id: "account-switch-completion",
+    label: "保存账号",
+    runBusySnippet: "await runBusy('保存账号', async () => {\n      notifyAccountSaveStarted('账号切换'",
+    completionFeedbackSnippet: "notify('账号已切换'",
+  },
+  {
+    id: "account-rename-completion",
+    label: "保存账号",
+    runBusySnippet: "await runBusy('保存账号', async () => {\n      await setBusyStage('检查账号');",
+    completionFeedbackSnippet: "notify('账号已重命名'",
+  },
+  {
+    id: "account-delete-completion",
+    label: "整理删除",
+    runBusySnippet: "await runBusy('整理删除', async () => {",
+    completionFeedbackSnippet: "notify('账号已删除'",
+  },
+];
 
 const findPressableBlock = (anchorSnippet: string) => {
   const anchorIndex = appSource.indexOf(anchorSnippet);
@@ -127,6 +295,41 @@ const verifyReportEvidence = (id: string, reportEvidence: ReportEvidence[]) =>
       reportCount: evidence.reports.length,
     };
   });
+const findAllIndexes = (source: string, snippet: string) => {
+  const indexes: number[] = [];
+  let cursor = 0;
+  while (cursor < source.length) {
+    const next = source.indexOf(snippet, cursor);
+    if (next === -1) {
+      break;
+    }
+    indexes.push(next);
+    cursor = next + snippet.length;
+  }
+  return indexes;
+};
+const runBusyCallCount = Array.from(appSource.matchAll(/\brunBusy\s*\(/g)).length;
+const verifiedRunBusyCompletionFeedback = runBusyCompletionFeedbackChecks.map((check) => {
+  const candidateBlocks = findAllIndexes(appSource, check.runBusySnippet).map((index) => {
+    const nextHandlerIndex = appSource.indexOf("\n  const ", index + check.runBusySnippet.length);
+    return appSource.slice(index, nextHandlerIndex === -1 ? appSource.length : nextHandlerIndex);
+  });
+  const matchedBlock = candidateBlocks.find((block) => block.includes(check.completionFeedbackSnippet));
+  assert(
+    matchedBlock,
+    `${check.id} must emit explicit completion feedback inside its runBusy handler`,
+  );
+  return {
+    id: check.id,
+    label: check.label,
+    sourceCheckCount: 2,
+  };
+});
+assert.equal(
+  verifiedRunBusyCompletionFeedback.length,
+  runBusyCallCount,
+  "runBusy completion-feedback coverage must match every runBusy call site",
+);
 
 const longActionEntryPoints: LongActionEntryPoint[] = [
   {
@@ -2835,6 +3038,7 @@ let report = {
   summary: {
     contractCount: verifiedContracts.length,
     longActionEntryPointCount: verifiedLongActionEntryPoints.length,
+    runBusyCompletionFeedbackCount: verifiedRunBusyCompletionFeedback.length,
     paintBeforeWorkStepCount: verifiedPaintBeforeWork.length,
     paintBeforeWorkSnippetCount: verifiedPaintBeforeWork.reduce(
       (total, step) => total + step.orderedSnippetCount,
@@ -2842,12 +3046,14 @@ let report = {
     ),
     sourceCheckCount:
       verifiedContracts.reduce((total, contract) => total + contract.sourceCheckCount, 0) +
-      verifiedLongActionEntryPoints.reduce((total, entryPoint) => total + entryPoint.sourceCheckCount, 0),
+      verifiedLongActionEntryPoints.reduce((total, entryPoint) => total + entryPoint.sourceCheckCount, 0) +
+      verifiedRunBusyCompletionFeedback.reduce((total, item) => total + item.sourceCheckCount, 0),
     reportReferenceCount: countReportReferences(verifiedContracts) + countReportReferences(verifiedLongActionEntryPoints),
     checkedItemCount: countCheckedItems(verifiedContracts) + countCheckedItems(verifiedLongActionEntryPoints),
   },
   contracts: verifiedContracts,
   longActionEntryPoints: verifiedLongActionEntryPoints,
+  runBusyCompletionFeedback: verifiedRunBusyCompletionFeedback,
   paintBeforeWork: verifiedPaintBeforeWork,
   completionBoundary,
   limitation:

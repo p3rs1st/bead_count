@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-17T09:40:37.859Z",
+  "generatedAt": "2026-08-17T10:08:59.201Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "3b9c2a382efa7cfc63284a03f28db6e473e3522108ad4edcef90aa86742c244c"
+      "sha256": "cddd448936c693f3e8421e3e842be9bed46308cedb1fa515832adc695c30bbf3"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -30,9 +30,10 @@
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
+    "runBusyCompletionFeedbackCount": 25,
     "paintBeforeWorkStepCount": 2,
     "paintBeforeWorkSnippetCount": 13,
-    "sourceCheckCount": 1798,
+    "sourceCheckCount": 1848,
     "reportReferenceCount": 104,
     "checkedItemCount": 535
   },
@@ -1286,6 +1287,133 @@
           "reportCount": 2
         }
       ]
+    }
+  ],
+  "runBusyCompletionFeedback": [
+    {
+      "id": "single-inventory-save-completion",
+      "label": "保存库存",
+      "sourceCheckCount": 2
+    },
+    {
+      "id": "batch-inventory-save-completion",
+      "label": "保存库存",
+      "sourceCheckCount": 2
+    },
+    {
+      "id": "collection-fill-completion",
+      "label": "生成色卡",
+      "sourceCheckCount": 2
+    },
+    {
+      "id": "query-replenish-completion",
+      "label": "生成查询补货",
+      "sourceCheckCount": 2
+    },
+    {
+      "id": "query-pattern-demand-completion",
+      "label": "生成查询缺口",
+      "sourceCheckCount": 2
+    },
+    {
+      "id": "low-stock-fill-completion",
+      "label": "生成补库存",
+      "sourceCheckCount": 2
+    },
+    {
+      "id": "excel-import-completion",
+      "label": "选择 Excel",
+      "sourceCheckCount": 2
+    },
+    {
+      "id": "pattern-import-completion",
+      "label": "选择图纸",
+      "sourceCheckCount": 2
+    },
+    {
+      "id": "pattern-deduct-completion",
+      "label": "保存图纸",
+      "sourceCheckCount": 2
+    },
+    {
+      "id": "pattern-deduct-preview-completion",
+      "label": "准备扣减",
+      "sourceCheckCount": 2
+    },
+    {
+      "id": "pattern-rollback-completion",
+      "label": "保存图纸",
+      "sourceCheckCount": 2
+    },
+    {
+      "id": "pattern-shortage-fill-completion",
+      "label": "生成缺口",
+      "sourceCheckCount": 2
+    },
+    {
+      "id": "filtered-pattern-shortage-fill-completion",
+      "label": "生成筛选缺口",
+      "sourceCheckCount": 2
+    },
+    {
+      "id": "pattern-recognition-rerun-completion",
+      "label": "识别图纸",
+      "sourceCheckCount": 2
+    },
+    {
+      "id": "pattern-detail-open-completion",
+      "label": "准备明细",
+      "sourceCheckCount": 2
+    },
+    {
+      "id": "pattern-delete-completion",
+      "label": "保存图纸",
+      "sourceCheckCount": 2
+    },
+    {
+      "id": "backup-export-completion",
+      "label": "导出数据",
+      "sourceCheckCount": 2
+    },
+    {
+      "id": "inventory-export-completion",
+      "label": "导出库存",
+      "sourceCheckCount": 2
+    },
+    {
+      "id": "pattern-export-completion",
+      "label": "导出图纸",
+      "sourceCheckCount": 2
+    },
+    {
+      "id": "backup-import-completion",
+      "label": "选择备份",
+      "sourceCheckCount": 2
+    },
+    {
+      "id": "account-create-completion",
+      "label": "保存账号",
+      "sourceCheckCount": 2
+    },
+    {
+      "id": "account-reselect-completion",
+      "label": "整理账号",
+      "sourceCheckCount": 2
+    },
+    {
+      "id": "account-switch-completion",
+      "label": "保存账号",
+      "sourceCheckCount": 2
+    },
+    {
+      "id": "account-rename-completion",
+      "label": "保存账号",
+      "sourceCheckCount": 2
+    },
+    {
+      "id": "account-delete-completion",
+      "label": "整理删除",
+      "sourceCheckCount": 2
     }
   ],
   "paintBeforeWork": [
