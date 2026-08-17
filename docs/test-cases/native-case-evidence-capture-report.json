@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-17T17:15:07.183Z",
+  "generatedAt": "2026-08-17T18:44:40.047Z",
   "sourceSnapshots": [
     {
       "file": "scripts/capture-native-case-evidence.ts",
@@ -76,8 +76,8 @@
   "passed": true,
   "plan": "docs/test-cases/manual-native-plan.json",
   "caseCount": 8,
-  "selectedCaseId": "",
-  "captureLabel": "snapshot",
+  "selectedCaseId": "native-pattern-generated-grid",
+  "captureLabel": "busy",
   "rerunGate": {
     "status": "blocked_until_new_native_target_signal",
     "shouldRepeatBlockedNativeAttempts": false,
@@ -203,10 +203,10 @@
     "blockedUntil": "native-target-signal"
   },
   "limitation": "This helper captures current-device artifacts for a named manual case only. It does not execute native picker, document picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it never marks manual-native-results.json cases as passed.",
-  "status": "not_requested",
+  "status": "blocked",
   "assessment": {
     "captureReady": false,
-    "result": "no_case_selected_for_native_case_capture",
-    "reason": "No CASE_ID was provided. The helper validated manual case ids and command examples without collecting case-specific evidence."
+    "result": "native_rerun_gate_closed_for_case_capture",
+    "reason": "Native rerun gate is closed; adb-backed native case capture is blocked until a new native target signal is available. Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
   }
 }
