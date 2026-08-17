@@ -40325,7 +40325,6 @@ const completionAuditMarkdown = [
   `- Gate names: ${nativeManualCompletionBlockerGateMatrix.gateNames.join(", ")}`,
   `- Closed gate references: ${nativeManualCompletionBlockerGateMatrix.closedGateCount}`,
   `- Open gate references: ${nativeManualCompletionBlockerGateMatrix.openGateCount}`,
-  `- All blockers closed: ${nativeManualCompletionBlockerGateMatrix.allBlockersClosed}`,
   `- All blocker gates closed: ${nativeManualCompletionBlockerGateMatrix.allBlockerGatesClosed}`,
   `- All blockers resolved: ${nativeManualCompletionBlockerGateMatrix.allBlockersResolved}`,
   `- Gate matrix semantic note: ${nativeManualCompletionBlockerGateMatrix.semanticNote}`,
@@ -42221,9 +42220,6 @@ assert(
     ) &&
     completionAuditMarkdown.includes(
       `- Open gate references: ${nativeManualCompletionBlockerGateMatrix.openGateCount}`,
-    ) &&
-    completionAuditMarkdown.includes(
-      `- All blockers closed: ${nativeManualCompletionBlockerGateMatrix.allBlockersClosed}`,
     ) &&
     completionAuditMarkdown.includes(
       `- All blocker gates closed: ${nativeManualCompletionBlockerGateMatrix.allBlockerGatesClosed}`,
