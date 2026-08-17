@@ -1,6 +1,6 @@
 # Native Manual Blocker Action Matrix
 
-Generated: 2026-08-17T18:14:43.707Z
+Generated: 2026-08-17T18:40:56.321Z
 
 This file is generated from `docs/test-cases/completion-audit-report.json` and is not completion evidence.
 
