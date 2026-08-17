@@ -97,8 +97,13 @@ const finalSnapshotCommands = [
 // local-audit intentionally regenerates several native/manual reports. Settle
 // the reports that snapshot those regenerated artifacts before the final audit.
 const postLocalSnapshotCommands = [
+  "test:native-case-evidence",
+  "test:native-case-evidence-negative",
   "test:native-device-evidence",
+  "test:native-manual-evidence-gaps",
   "test:native-manual-capture-commands",
+  "test:native-case-evidence-queue-preflight",
+  "test:native-notes-templates",
   "test:native-manual-next-actions",
   "test:native-manual-result-entry-checklist",
   "test:native-manual-session-script",

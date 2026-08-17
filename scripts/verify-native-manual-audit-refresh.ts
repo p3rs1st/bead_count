@@ -198,7 +198,17 @@ assertBeforeInFinal("test:native-manual-handoff", "test:native-manual-execution-
 assertBeforeInFinal("test:native-manual-execution-queue-negative", "test:web-run-report");
 assertBeforeInFinal("test:web-run-report", "test:local-audit");
 assertBeforeInPostLocal("test:native-device-evidence", "test:native-manual-next-actions");
+assertBeforeInPostLocal("test:native-case-evidence", "test:native-case-evidence-negative");
+assertBeforeInPostLocal("test:native-case-evidence", "test:native-device-evidence");
+assertBeforeInPostLocal("test:native-case-evidence", "test:native-manual-evidence-gaps");
+assertBeforeInPostLocal("test:native-case-evidence", "test:native-case-evidence-queue-preflight");
+assertBeforeInPostLocal("test:native-case-evidence", "test:native-notes-templates");
+assertBeforeInPostLocal("test:native-manual-evidence-gaps", "test:native-manual-next-actions");
+assertBeforeInPostLocal("test:native-manual-evidence-gaps", "test:native-readiness");
+assertBeforeInPostLocal("test:native-manual-execution-queue-negative", "test:completion-audit");
 assertBeforeInPostLocal("test:native-manual-capture-commands", "test:native-manual-next-actions");
+assertBeforeInPostLocal("test:native-case-evidence-queue-preflight", "test:completion-audit");
+assertBeforeInPostLocal("test:native-notes-templates", "test:completion-audit");
 assertBeforeInPostLocal("test:native-manual-next-actions", "test:native-manual-result-entry-checklist");
 assertBeforeInPostLocal("test:native-manual-next-actions", "test:native-manual-session-script");
 assertBeforeInPostLocal("test:native-manual-next-actions", "test:native-manual-session-preflight");
@@ -245,6 +255,11 @@ const allowedDuplicateCommands = new Set([
   "test:native-result-candidate-init-verify",
   "test:native-result-readiness",
   "test:native-result-apply",
+  "test:native-case-evidence",
+  "test:native-case-evidence-negative",
+  "test:native-manual-evidence-gaps",
+  "test:native-case-evidence-queue-preflight",
+  "test:native-notes-templates",
 ]);
 assert.deepEqual(
   unique(duplicateCommands).filter((command) => !allowedDuplicateCommands.has(command)),
@@ -336,6 +351,7 @@ let report = {
     "execution queue is rebuilt before capture-command, queue-preflight, notes-template, candidate-init, readiness, next-actions, result-entry, and handoff consumers",
     "clean-state, next-actions, result-entry, session-script, preflight, handoff, and queue-negative run in dependency order",
     "local audit is followed by a post-local sourceSnapshot settling chain before completion audit",
+    "post-local native case evidence and its direct consumers are rebuilt before next-actions, preflight, and completion-audit consumers",
     "post-local native device evidence and capture commands are rebuilt before next-actions and preflight consumers",
     "post-local next-actions, result-entry, session-script, preflight, handoff, handoff-consistency, and queue-negative reports are rebuilt in dependency order",
     "Web UI run report is refreshed after native/manual sourceSnapshot producers and before local audit",

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-17T12:04:20.540Z",
+  "generatedAt": "2026-08-17T12:38:57.252Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-target-signal.ts",
-      "sha256": "cb34ccc8a61b25c63d1bcd0b33c01b8078b825082b1a3fb0639ab9e8637bd22f"
+      "sha256": "64be3eaf9c1fb951233e89d554edf2a483ae987675d78104ea4c7ec723aed4ff"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -20,6 +20,13 @@
   ],
   "passed": true,
   "status": "blocked_until_new_native_target_signal",
+  "androidSdk": {
+    "root": "/data00/home/liucaiyu/Android/Sdk",
+    "rootSource": "default",
+    "defaultRoot": "/data00/home/liucaiyu/Android/Sdk",
+    "adbPath": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb",
+    "emulatorPath": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator"
+  },
   "mirrorsNativeUnblocker": true,
   "nativeUnblockerConsistency": {
     "statusMatches": true,

@@ -3,7 +3,7 @@
   "sourceSnapshots": [
     {
       "file": "scripts/wait-native-target-signal.ts",
-      "sha256": "d76920f0ac7220a3109ab0c70869e28b3df535afca970e0487e52bd76b416eb7"
+      "sha256": "d3c9477633eb078e0939abaf03840db8b207190dc9efd0c0656aed772deb0a40"
     }
   ],
   "passed": true,
@@ -3546,5 +3546,12 @@
     "doesNotRecordManualCaseEvidence": true,
     "requiresPostSignalRefresh": true
   },
-  "limitation": "This helper only waits for adb/KVM target availability. It does not install or launch the app, run OS pickers, capture screenshots, fill manual results, or replace native/manual evidence."
+  "limitation": "This helper only waits for adb/KVM target availability. It does not install or launch the app, run OS pickers, capture screenshots, fill manual results, or replace native/manual evidence.",
+  "androidSdk": {
+    "root": "/data00/home/liucaiyu/Android/Sdk",
+    "rootSource": "default",
+    "defaultRoot": "/data00/home/liucaiyu/Android/Sdk",
+    "adbPath": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb",
+    "emulatorPath": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator"
+  }
 }

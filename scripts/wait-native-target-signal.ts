@@ -66,7 +66,23 @@ const OUTPUT_PATH = process.env.NATIVE_TARGET_WAIT_REPORT_PATH
   ? path.resolve(process.env.NATIVE_TARGET_WAIT_REPORT_PATH)
   : DEFAULT_OUTPUT_PATH;
 const DEFAULT_SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
-const SDK_ROOT = process.env.ANDROID_SDK_ROOT || process.env.ANDROID_HOME || DEFAULT_SDK_ROOT;
+const resolveSdkRoot = () => {
+  if (process.env.ANDROID_SDK_ROOT) {
+    return {
+      root: process.env.ANDROID_SDK_ROOT,
+      source: process.env.ANDROID_SDK_ROOT === DEFAULT_SDK_ROOT ? ("default" as const) : ("ANDROID_SDK_ROOT" as const),
+    };
+  }
+  if (process.env.ANDROID_HOME) {
+    return {
+      root: process.env.ANDROID_HOME,
+      source: process.env.ANDROID_HOME === DEFAULT_SDK_ROOT ? ("default" as const) : ("ANDROID_HOME" as const),
+    };
+  }
+  return { root: DEFAULT_SDK_ROOT, source: "default" as const };
+};
+const resolvedSdk = resolveSdkRoot();
+const SDK_ROOT = resolvedSdk.root;
 const ADB = path.join(SDK_ROOT, "platform-tools", "adb");
 const EMULATOR = path.join(SDK_ROOT, "emulator", "emulator");
 const sourceSnapshotPaths = ["scripts/wait-native-target-signal.ts"] as const;
@@ -165,6 +181,7 @@ const refreshPreservedWaitReportMetadata = (existingReport: WaitReport, nextRepo
       ? false
       : existingReport.maxAttempts === 120 && existingReport.intervalSeconds === 5,
   sourceSnapshots: nextReport.sourceSnapshots,
+  androidSdk: nextReport.androidSdk,
   nextCommands: nextReport.nextCommands,
   completionBoundary: nextReport.completionBoundary,
   waitEvidenceBoundary: nextReport.waitEvidenceBoundary,
@@ -221,6 +238,13 @@ const run = async () => {
     sourceSnapshots: buildSourceSnapshots(),
     passed: true,
     status,
+    androidSdk: {
+      root: SDK_ROOT,
+      rootSource: resolvedSdk.source,
+      defaultRoot: DEFAULT_SDK_ROOT,
+      adbPath: ADB,
+      emulatorPath: EMULATOR,
+    },
     attemptCount: attempts.length,
     maxAttempts,
     intervalSeconds,
@@ -263,6 +287,21 @@ const run = async () => {
   };
 
   assert.equal(report.completionBoundary.isCompletionEvidence, false, "wait helper must not be completion evidence");
+  assert(
+    ["ANDROID_SDK_ROOT", "ANDROID_HOME", "default"].includes(report.androidSdk.rootSource),
+    "wait helper must record a supported Android SDK root source",
+  );
+  assert.equal(report.androidSdk.defaultRoot, DEFAULT_SDK_ROOT, "wait helper must record the default SDK root");
+  assert.equal(
+    report.androidSdk.adbPath,
+    path.join(report.androidSdk.root, "platform-tools", "adb"),
+    "wait helper adb path must derive from the resolved SDK root",
+  );
+  assert.equal(
+    report.androidSdk.emulatorPath,
+    path.join(report.androidSdk.root, "emulator", "emulator"),
+    "wait helper emulator path must derive from the resolved SDK root",
+  );
   assert.equal(report.completionBoundary.executesNativeManualCases, false, "wait helper must not execute native/manual cases");
   assert.equal(report.completionBoundary.collectsNativeEvidence, false, "wait helper must not collect native evidence");
   assert.equal(

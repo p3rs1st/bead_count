@@ -64,7 +64,23 @@ const WIRELESS_ADB_CONNECT_COMMAND =
 const WIRELESS_ADB_PAIR_COMMAND =
   "WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target";
 const DEFAULT_SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
-const SDK_ROOT = process.env.ANDROID_SDK_ROOT || process.env.ANDROID_HOME || DEFAULT_SDK_ROOT;
+const resolveSdkRoot = () => {
+  if (process.env.ANDROID_SDK_ROOT) {
+    return {
+      root: process.env.ANDROID_SDK_ROOT,
+      source: process.env.ANDROID_SDK_ROOT === DEFAULT_SDK_ROOT ? ("default" as const) : ("ANDROID_SDK_ROOT" as const),
+    };
+  }
+  if (process.env.ANDROID_HOME) {
+    return {
+      root: process.env.ANDROID_HOME,
+      source: process.env.ANDROID_HOME === DEFAULT_SDK_ROOT ? ("default" as const) : ("ANDROID_HOME" as const),
+    };
+  }
+  return { root: DEFAULT_SDK_ROOT, source: "default" as const };
+};
+const resolvedSdk = resolveSdkRoot();
+const SDK_ROOT = resolvedSdk.root;
 const ADB = path.join(SDK_ROOT, "platform-tools", "adb");
 const EMULATOR = path.join(SDK_ROOT, "emulator", "emulator");
 const sourceSnapshotPaths = [
@@ -307,6 +323,13 @@ let report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   status: localSignalStatus,
+  androidSdk: {
+    root: SDK_ROOT,
+    rootSource: resolvedSdk.source,
+    defaultRoot: DEFAULT_SDK_ROOT,
+    adbPath: ADB,
+    emulatorPath: EMULATOR,
+  },
   mirrorsNativeUnblocker,
   nativeUnblockerConsistency: {
     ...nativeUnblockerConsistency,
@@ -385,6 +408,21 @@ assert.equal(
     ? "native_target_signal_available"
     : "blocked_until_new_native_target_signal",
   "target signal status must follow the current lightweight adb/KVM probe",
+);
+assert(
+  ["ANDROID_SDK_ROOT", "ANDROID_HOME", "default"].includes(report.androidSdk.rootSource),
+  "target signal report must record a supported Android SDK root source",
+);
+assert.equal(report.androidSdk.defaultRoot, DEFAULT_SDK_ROOT, "target signal report must record the default SDK root");
+assert.equal(
+  report.androidSdk.adbPath,
+  path.join(report.androidSdk.root, "platform-tools", "adb"),
+  "target signal report adb path must derive from the resolved SDK root",
+);
+assert.equal(
+  report.androidSdk.emulatorPath,
+  path.join(report.androidSdk.root, "emulator", "emulator"),
+  "target signal report emulator path must derive from the resolved SDK root",
 );
 assert.equal(
   report.rerunGate.reason,

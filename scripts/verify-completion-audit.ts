@@ -358,6 +358,13 @@ type NativeTargetWaitReport = {
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
   status: "native_target_signal_available" | "still_blocked";
+  androidSdk: {
+    root: string;
+    rootSource: "ANDROID_SDK_ROOT" | "ANDROID_HOME" | "default";
+    defaultRoot: string;
+    adbPath: string;
+    emulatorPath: string;
+  };
   attemptCount: number;
   maxAttempts: number;
   intervalSeconds: number;
@@ -7360,6 +7367,13 @@ const nativeTargetSignalReport = JSON.parse(readText("docs/test-cases/native-tar
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
   status: "native_target_signal_available" | "blocked_until_new_native_target_signal";
+  androidSdk: {
+    root: string;
+    rootSource: "ANDROID_SDK_ROOT" | "ANDROID_HOME" | "default";
+    defaultRoot: string;
+    adbPath: string;
+    emulatorPath: string;
+  };
   mirrorsNativeUnblocker: boolean;
   rerunGate: NativeRerunGate;
   nativeUnblockerConsistency: {
@@ -13843,6 +13857,25 @@ assertSourceSnapshotsCurrent(
   ],
 );
 assert.equal(nativeTargetSignalReport.passed, true, "native target signal report must pass");
+assert(
+  ["ANDROID_SDK_ROOT", "ANDROID_HOME", "default"].includes(nativeTargetSignalReport.androidSdk.rootSource),
+  "native target signal report must record a supported Android SDK root source",
+);
+assert.equal(
+  nativeTargetSignalReport.androidSdk.defaultRoot,
+  "/data00/home/liucaiyu/Android/Sdk",
+  "native target signal report must record the default Android SDK root",
+);
+assert.equal(
+  nativeTargetSignalReport.androidSdk.adbPath,
+  path.join(nativeTargetSignalReport.androidSdk.root, "platform-tools", "adb"),
+  "native target signal report adb path must derive from the resolved SDK root",
+);
+assert.equal(
+  nativeTargetSignalReport.androidSdk.emulatorPath,
+  path.join(nativeTargetSignalReport.androidSdk.root, "emulator", "emulator"),
+  "native target signal report emulator path must derive from the resolved SDK root",
+);
 assert.equal(
   nativeTargetSignalReport.status,
   nativeUnblockerReport.rerunGate.status,
@@ -14442,6 +14475,25 @@ assertSourceSnapshotsCurrent(
   ["scripts/wait-native-target-signal.ts"],
 );
 assert.equal(nativeTargetSignalWaitReport.passed, true, "native target signal wait report must pass");
+assert(
+  ["ANDROID_SDK_ROOT", "ANDROID_HOME", "default"].includes(nativeTargetSignalWaitReport.androidSdk.rootSource),
+  "native target signal wait report must record a supported Android SDK root source",
+);
+assert.equal(
+  nativeTargetSignalWaitReport.androidSdk.defaultRoot,
+  "/data00/home/liucaiyu/Android/Sdk",
+  "native target signal wait report must record the default Android SDK root",
+);
+assert.equal(
+  nativeTargetSignalWaitReport.androidSdk.adbPath,
+  path.join(nativeTargetSignalWaitReport.androidSdk.root, "platform-tools", "adb"),
+  "native target signal wait report adb path must derive from the resolved SDK root",
+);
+assert.equal(
+  nativeTargetSignalWaitReport.androidSdk.emulatorPath,
+  path.join(nativeTargetSignalWaitReport.androidSdk.root, "emulator", "emulator"),
+  "native target signal wait report emulator path must derive from the resolved SDK root",
+);
 assert.equal(
   nativeTargetSignalWaitReport.attemptCount,
   nativeTargetSignalWaitReport.attempts.length,
