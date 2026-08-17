@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-17T19:33:18.707Z",
+  "generatedAt": "2026-08-17T20:07:59.370Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-evidence-gaps.ts",
@@ -31,7 +31,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "eb4c49780683ca657a12d6bc474a82a03563ce45378085acf1f79a5529bfb8a3"
+      "sha256": "ea830a31ad7f88df46b016261ad63632059c7bd8efeba223597b3fcd45b1611e"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -39,19 +39,19 @@
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "049414e6a9d967860a239e4229a136dc67085c4192319b1da8af85d54061c95a"
+      "sha256": "8aeaf428394d9ae6bca246e2274c9925de6e82c70330dd4b1ec0722da4790e43"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "91d5d15bcf650808750cbe328c19b2ccbeb77814ef7cad47ab4c37c1725c8fff"
+      "sha256": "4f91b474965e14d43f34c33a96bd573dcbf5420effee80763316316dad28f0bf"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "6fe0898891bd2a00248524e1ccc08fc4311c9b895e24e98bbe0fbab2ab171865"
+      "sha256": "ee6a7890c41daa1191a0e8dc59f9dcd4126274f69c6442068583d0f9e7868050"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "7182a9bd5699f88b43358ccb8c5d52c311bac867511c4a28fe7420c5c3694047"
+      "sha256": "a185debfabc4a45db79112fdc35b095d8c31f8dcd43b19f2ebe3ab53e09b327e"
     }
   ],
   "passed": true,
@@ -119,7 +119,7 @@
   },
   "caseEvidenceCapture": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
-    "result": "no_case_selected_for_native_case_capture",
+    "result": "native_rerun_gate_closed_for_case_capture",
     "commandExamples": {
       "native-pattern-generated-grid": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
       "native-pattern-downloaded-webp": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence",
