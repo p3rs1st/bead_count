@@ -152,6 +152,19 @@ type MissingEvidenceFile = {
   kind: string;
 };
 
+type StaleAppSourceFingerprintRecoveryInstruction = {
+  caseId: string;
+  path: string;
+  kind: string;
+  action: "recapture_on_current_app_source";
+  observedFingerprints: string[];
+  currentFingerprint: string;
+  notesTemplate: string;
+  canonicalNotesFile: string;
+  nextCaptureCommand: string;
+  rule: string;
+};
+
 type ShortcutExcludedCapture = {
   gate: "STALE_SOURCE_ONLY=1";
   caseCount: number;
@@ -781,6 +794,7 @@ const nextActionsReport = readJson<{
   totals: {
     missingEvidence: number;
     missingEvidenceFiles: MissingEvidenceFile[];
+    staleAppSourceFingerprintRecoveryInstructions: StaleAppSourceFingerprintRecoveryInstruction[];
   };
   recommendedSession: RecommendedSession;
   recommendedSequence: [
@@ -933,6 +947,7 @@ const evidenceGapsReport = readJson<{
     missingExpectedResults: number;
     missingRequiredOutcomeNotes: number;
     staleAppSourceFingerprintEvidence: number;
+    staleAppSourceFingerprintRecoveryInstructions: number;
     localFixtureFilesReady: number;
   };
   fixtureStaging: { result: string };
@@ -2760,6 +2775,28 @@ assert.equal(
   evidenceGapsReport.totals.staleAppSourceFingerprintEvidence,
   "native manual handoff stale app-source recapture total must match the evidence gap report",
 );
+assert.equal(
+  nextActionsReport.totals.staleAppSourceFingerprintRecoveryInstructions.length,
+  evidenceGapsReport.totals.staleAppSourceFingerprintRecoveryInstructions,
+  "native manual handoff stale app-source recovery instructions must match the evidence gap recovery total",
+);
+assert.equal(
+  nextActionsReport.totals.staleAppSourceFingerprintRecoveryInstructions.length,
+  evidenceGapsReport.totals.staleAppSourceFingerprintEvidence,
+  "native manual handoff stale app-source recovery instructions must cover every stale evidence file",
+);
+assert(
+  nextActionsReport.totals.staleAppSourceFingerprintRecoveryInstructions.every(
+    (instruction) =>
+      instruction.action === "recapture_on_current_app_source" &&
+      instruction.currentFingerprint === manualPlanReport.appSourceFingerprint.value &&
+      instruction.observedFingerprints.length > 0 &&
+      instruction.rule.includes("Do not edit the fingerprint") &&
+      instruction.rule.includes("real device or stable simulator") &&
+      instruction.rule.includes("completed-candidate evidence"),
+  ),
+  "native manual handoff stale app-source recovery instructions must preserve recapture guardrails",
+);
 assert(
   staleAppSourceRecaptureCases.every((item) =>
     item.staleEvidence.every(
@@ -3057,6 +3094,8 @@ let report = {
     nonShortcutCaseCount: nonShortcutStaleAppSourceRecaptureCases.length,
     staleEvidenceCount: evidenceGapsReport.totals.staleAppSourceFingerprintEvidence,
     staleSourceOnlyCaseIds: staleSourceOnlyRecaptureCases.map((item) => item.caseId),
+    recoveryInstructionCount: nextActionsReport.totals.staleAppSourceFingerprintRecoveryInstructions.length,
+    recoveryInstructions: nextActionsReport.totals.staleAppSourceFingerprintRecoveryInstructions,
     nonShortcutCases: nonShortcutStaleAppSourceRecaptureCases.map((item) => ({
       caseId: item.caseId,
       readyForResultEntry: item.readyForResultEntry,
@@ -3268,6 +3307,7 @@ const handoffMarkdown = [
   `- All stale-fingerprint cases: ${report.staleAppSourceRecapture.caseCount}`,
   `- Shortcut-eligible stale-source-only cases: ${report.staleAppSourceRecapture.staleSourceOnlyCaseCount}`,
   `- Non-shortcut stale cases: ${report.staleAppSourceRecapture.nonShortcutCaseCount}`,
+  `- Artifact-level recapture actions: ${report.staleAppSourceRecapture.recoveryInstructionCount}`,
   `- Instruction: ${report.staleAppSourceRecapture.instruction}`,
   `- Shortcut gate: \`${report.recommendedSession.staleSourceOnlyCapture.gate}\``,
   `- Shortcut cases: ${report.recommendedSession.staleSourceOnlyCapture.caseCount}`,
@@ -3296,6 +3336,14 @@ const handoffMarkdown = [
       ),
     ),
     "No shortcut-excluded invalid artifacts",
+  ),
+  "- Artifact-level recapture actions:",
+  formatMarkdownList(
+    report.staleAppSourceRecapture.recoveryInstructions.map(
+      (instruction) =>
+        `${instruction.caseId}: ${instruction.path} -> ${instruction.action}; ${instruction.rule}`,
+    ),
+    "No artifact-level recapture actions",
   ),
   "",
   ...report.staleAppSourceRecapture.cases.flatMap((item) => [

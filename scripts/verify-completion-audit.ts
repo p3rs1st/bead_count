@@ -7904,6 +7904,12 @@ const nativeManualHandoffReport = JSON.parse(readText("docs/test-cases/native-ma
     nonShortcutCaseCount: number;
     staleEvidenceCount: number;
     staleSourceOnlyCaseIds: string[];
+    recoveryInstructionCount: number;
+    recoveryInstructions: Array<
+      StaleAppSourceFingerprintRecoveryInstruction & {
+        caseId: string;
+      }
+    >;
     nonShortcutCases: Array<{
       caseId: string;
       readyForResultEntry: string;
@@ -24770,6 +24776,8 @@ assert.deepEqual(
       "native-runtime-responsiveness",
       "human-visual-review",
     ],
+    recoveryInstructionCount: expectedNativeManualStaleAppSourceFingerprintRecoveryInstructions.length,
+    recoveryInstructions: expectedNativeManualStaleAppSourceFingerprintRecoveryInstructions,
     nonShortcutCases: [{
       caseId: "native-zoom-gesture",
       readyForResultEntry: "missing_evidence_files",
@@ -24782,6 +24790,26 @@ assert.deepEqual(
       "Present native/manual files with stale App source fingerprints cannot be used as completion evidence. Recapture these cases on a connected target and keep the generated provenance plus canonical notes on the current fingerprint.",
   },
   "native manual handoff stale app-source recapture summary must derive from evidence gaps and execution queue",
+);
+assert.deepEqual(
+  nativeManualHandoffReport.staleAppSourceRecapture.recoveryInstructions,
+  nativeManualNextActionsReport.totals.staleAppSourceFingerprintRecoveryInstructions,
+  "native manual handoff stale app-source recapture instructions must mirror next-actions totals",
+);
+assert.equal(
+  nativeManualHandoffReport.staleAppSourceRecapture.recoveryInstructionCount,
+  nativeManualHandoffReport.staleAppSourceRecapture.recoveryInstructions.length,
+  "native manual handoff stale app-source recapture instruction count must match instruction list length",
+);
+assert(
+  nativeManualHandoffReport.staleAppSourceRecapture.recoveryInstructions.every(
+    (instruction) =>
+      instruction.action === "recapture_on_current_app_source" &&
+      instruction.currentFingerprint === nativeManualHandoffReport.staleAppSourceRecapture.currentFingerprint &&
+      instruction.rule.includes("real device or stable simulator") &&
+      instruction.rule.includes("completed-candidate evidence"),
+  ),
+  "native manual handoff stale app-source recapture instructions must remain guarded non-completion guidance",
 );
 assert(
   nativeManualHandoffReport.staleAppSourceRecapture.cases.every((manualCase) =>
@@ -27154,6 +27182,8 @@ const nativeManualBlockerSummary = {
     nonShortcutCaseCount: nativeManualHandoffReport.staleAppSourceRecapture.nonShortcutCaseCount,
     staleEvidenceCount: nativeManualHandoffReport.staleAppSourceRecapture.staleEvidenceCount,
     staleSourceOnlyCaseIds: nativeManualHandoffReport.staleAppSourceRecapture.staleSourceOnlyCaseIds,
+    recoveryInstructionCount: nativeManualHandoffReport.staleAppSourceRecapture.recoveryInstructionCount,
+    recoveryInstructions: nativeManualHandoffReport.staleAppSourceRecapture.recoveryInstructions,
     nonShortcutCases: nativeManualHandoffReport.staleAppSourceRecapture.nonShortcutCases,
     instruction: nativeManualHandoffReport.staleAppSourceRecapture.instruction,
   },
@@ -27247,6 +27277,8 @@ assert.deepEqual(
       nonShortcutCaseCount: nativeManualHandoffReport.staleAppSourceRecapture.nonShortcutCaseCount,
       staleEvidenceCount: nativeManualHandoffReport.staleAppSourceRecapture.staleEvidenceCount,
       staleSourceOnlyCaseIds: nativeManualHandoffReport.staleAppSourceRecapture.staleSourceOnlyCaseIds,
+      recoveryInstructionCount: nativeManualHandoffReport.staleAppSourceRecapture.recoveryInstructionCount,
+      recoveryInstructions: nativeManualHandoffReport.staleAppSourceRecapture.recoveryInstructions,
       nonShortcutCases: nativeManualHandoffReport.staleAppSourceRecapture.nonShortcutCases,
       instruction: nativeManualHandoffReport.staleAppSourceRecapture.instruction,
     },
@@ -27381,6 +27413,8 @@ const nativeManualStaleAppSourceRecaptureSummary = {
   staleSourceOnlyCaseCount: nativeManualBlockerSummary.staleAppSourceRecapture.staleSourceOnlyCaseCount,
   nonShortcutCaseCount: nativeManualBlockerSummary.staleAppSourceRecapture.nonShortcutCaseCount,
   staleEvidenceCount: nativeManualBlockerSummary.staleAppSourceRecapture.staleEvidenceCount,
+  recoveryInstructionCount: nativeManualBlockerSummary.staleAppSourceRecapture.recoveryInstructionCount,
+  recoveryInstructions: nativeManualBlockerSummary.staleAppSourceRecapture.recoveryInstructions,
   completionEvidence: false,
   instruction: nativeManualBlockerSummary.staleAppSourceRecapture.instruction,
 };
