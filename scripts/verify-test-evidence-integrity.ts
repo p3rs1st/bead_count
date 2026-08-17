@@ -95,6 +95,11 @@ const OUTPUT_PATH = path.join(ARTIFACT_DIR, "test-evidence-integrity-report.json
 const DEFAULT_COMPLETED_CANDIDATE_PATH = path.join(process.cwd(), nativeManualResultArtifacts.completedCandidate);
 const SCRIPTS_DIR = path.join(process.cwd(), "scripts");
 const STABLE_GENERATED_REPORT_SOURCE_PATH = "scripts/stableGeneratedReport.ts";
+const finalCompletionAuditArtifacts = [
+  "docs/test-cases/completion-audit-report.json",
+  "docs/test-cases/completion-audit-summary.md",
+] as const;
+const finalCompletionAuditArtifactSet = new Set<string>(finalCompletionAuditArtifacts);
 const VOLATILE_GENERATED_AT_REPORT_SCRIPTS = [
   {
     file: "scripts/capture-native-case-evidence.ts",
@@ -212,9 +217,9 @@ const allowedInvalidSignatureEvidenceFileSet = new Set<string>(allowedInvalidSig
 const expectedCountsByExtension = {
   ".err": 10,
   ".jpg": 9,
-  ".json": 103,
+  ".json": 102,
   ".log": 8,
-  ".md": 11,
+  ".md": 10,
   ".pid": 8,
   ".png": 72,
   ".sh": 2,
@@ -368,8 +373,16 @@ const assertSignature = (relativePath: string, buffer: Buffer) => {
 };
 
 const absoluteFiles = walkFiles(ARTIFACT_DIR).filter((filePath) => path.resolve(filePath) !== path.resolve(OUTPUT_PATH));
-const relativeFiles = absoluteFiles.map((filePath) => path.relative(process.cwd(), filePath)).sort();
+const relativeFiles = absoluteFiles
+  .map((filePath) => path.relative(process.cwd(), filePath))
+  .filter((relativePath) => !finalCompletionAuditArtifactSet.has(relativePath))
+  .sort();
 assert.equal(new Set(relativeFiles).size, relativeFiles.length, "test evidence file list must not contain duplicates");
+assert.deepEqual(
+  finalCompletionAuditArtifacts.filter((relativePath) => !existsSync(path.join(process.cwd(), relativePath))),
+  [],
+  "final completion audit artifacts must still exist even though they are excluded from the integrity hash manifest",
+);
 
 const defaultCompletedCandidateExists = existsSync(DEFAULT_COMPLETED_CANDIDATE_PATH);
 const forbiddenNativeManualEvidenceEntries = forbiddenNativeManualEvidenceFiles.map((relativePath) => ({
@@ -685,6 +698,7 @@ let report = {
     completionEvidence: nativeTargetSignalReport.completionBoundary.isCompletionEvidence,
     requiresRealNativeManualEvidence: nativeTargetSignalReport.completionBoundary.requiresRealNativeManualEvidence,
   },
+  excludedFinalCompletionAuditArtifacts: [...finalCompletionAuditArtifacts],
   stableGeneratedReportGuardrail: {
     helperFile: STABLE_GENERATED_REPORT_SOURCE_PATH,
     generatedAtReportScriptCount: generatedAtReportScripts.length,
@@ -710,6 +724,7 @@ let report = {
     "downloaded Pixelbeads WebP fixture metadata entries pin local image sha256 values and byte sizes",
     "every verifier using stable generatedAt reuse snapshots scripts/stableGeneratedReport.ts",
     "every generatedAt report script is either stable or explicitly classified as volatile runtime evidence with a reason",
+    "final completion audit artifacts are excluded from the evidence-integrity hash manifest to avoid a self-referential report hash cycle",
     "the root README entrypoint report is present, source-snapshotted, and tied to the current completion audit state",
     "saved evidence covers Web UI screenshots, generated pattern fixtures, backup ZIP fixtures, Excel fixtures, native attempt logs, native target-signal Markdown, and verifier reports",
   ],

@@ -2850,9 +2850,9 @@ const expectedTestEvidenceIntegritySourceSnapshotFiles = [
 const expectedTestEvidenceCountsByExtension = {
   ".err": 10,
   ".jpg": 9,
-  ".json": 103,
+  ".json": 102,
   ".log": 8,
-  ".md": 11,
+  ".md": 10,
   ".mp4": 1,
   ".pid": 8,
   ".png": 72,
@@ -2873,6 +2873,7 @@ const expectedTestEvidenceIntegrityAssertions = [
   "downloaded Pixelbeads WebP fixture metadata entries pin local image sha256 values and byte sizes",
   "every verifier using stable generatedAt reuse snapshots scripts/stableGeneratedReport.ts",
   "every generatedAt report script is either stable or explicitly classified as volatile runtime evidence with a reason",
+  "final completion audit artifacts are excluded from the evidence-integrity hash manifest to avoid a self-referential report hash cycle",
   "the root README entrypoint report is present, source-snapshotted, and tied to the current completion audit state",
   "saved evidence covers Web UI screenshots, generated pattern fixtures, backup ZIP fixtures, Excel fixtures, native attempt logs, native target-signal Markdown, and verifier reports",
 ] as const;
@@ -11775,6 +11776,21 @@ assert.deepEqual(
   testEvidenceIntegrityReport.countsByExtension,
   expectedTestEvidenceCountsByExtension,
   "test evidence integrity report extension matrix changed unexpectedly",
+);
+assert.deepEqual(
+  testEvidenceIntegrityReport.excludedFinalCompletionAuditArtifacts,
+  [COMPLETION_AUDIT_REPORT_ARTIFACT, COMPLETION_AUDIT_SUMMARY_ARTIFACT],
+  "test evidence integrity report must explicitly exclude final completion audit artifacts from its hash manifest",
+);
+assert(
+  testEvidenceIntegrityReport.excludedFinalCompletionAuditArtifacts.every((artifact) => artifactReadyInRepo(artifact)),
+  "excluded final completion audit artifacts must still exist and be non-empty",
+);
+assert(
+  testEvidenceIntegrityReport.excludedFinalCompletionAuditArtifacts.every(
+    (artifact) => !testEvidenceIntegrityReport.files.some((file) => file.file === artifact),
+  ),
+  "excluded final completion audit artifacts must not be listed in evidence integrity hashed files",
 );
 const actualAllowedEmptyEvidenceFiles = testEvidenceIntegrityReport.files
   .filter((file) => file.allowedEmpty)
