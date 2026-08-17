@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-17T18:56:26.857Z",
+  "generatedAt": "2026-08-17T19:33:54.253Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-readiness.ts",
@@ -19,27 +19,27 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "f0505d4138d12ec743deba2aa3c5780e0e18992d61f9ac448386dc0e593fbcb3"
+      "sha256": "eb4c49780683ca657a12d6bc474a82a03563ce45378085acf1f79a5529bfb8a3"
     },
     {
       "file": "docs/test-cases/android-emulator-probe-report.json",
-      "sha256": "be089e5c6e9bdf6c1df0f8495fc980e1e4e9e20dbb59107ecdb73b02aaba4543"
+      "sha256": "49f0ac4c1c55e023bd7ad04fe0208e6357903b6e591585ecaf6fc502a25d6323"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "40f6f4a160348ea954fdde3582f1ca054364dbdfead6a3b0c9d3277be74adbf3"
+      "sha256": "affc68d94495bbb828713f857ae96f39902042d96951698780f5378d00a5ffa1"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "6744d526844f8d91d47d5e0bfb19c6c7adc6e913a3f6549443ff355da108740b"
+      "sha256": "caaad5d24d21e90b79f03a28b3f849f58aeda3d1f08b32a7477f7f323ca2458e"
     },
     {
       "file": "docs/test-cases/native-manual-result-candidate-init-report.json",
-      "sha256": "21c9a3ffad1cda7facdaa8e8745ec646cd6a37f842437d105194fea45e933321"
+      "sha256": "9276585acb602d3387f4de2a40c5cc323d3b295a6ac16a3a8d832229504ea7e0"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "15985d1242d4abf105fc1be72a23c7dc57f52d3cf72046ff023dbe93a7fcafd1"
+      "sha256": "847c4303c0e663a7c810eb1bf49c901d0506e8b16994181767f576e8cfe866d7"
     }
   ],
   "automatedNativeReady": false,
@@ -79,7 +79,7 @@
     "adb": {
       "name": "adb",
       "available": true,
-      "path": "/home/liucaiyu/bin/adb",
+      "path": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb",
       "source": "PATH",
       "version": "Android Debug Bridge version 1.0.41"
     },
@@ -87,9 +87,8 @@
       "name": "emulator",
       "available": true,
       "path": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator",
-      "source": "candidate",
-      "version": "Android emulator version 36.6.11.0 (build_id 15507667) (CL:N/A)",
-      "note": "Command is not on PATH, but a candidate executable was found in an Android SDK directory."
+      "source": "PATH",
+      "version": "Android emulator version 36.6.11.0 (build_id 15507667) (CL:N/A)"
     },
     "xcrun": {
       "name": "xcrun",
@@ -104,13 +103,13 @@
     "note": "No adb-connected Android device is visible."
   },
   "environment": {
-    "ANDROID_HOME": "",
-    "ANDROID_SDK_ROOT": "",
+    "ANDROID_HOME": "/data00/home/liucaiyu/Android/Sdk",
+    "ANDROID_SDK_ROOT": "/data00/home/liucaiyu/Android/Sdk",
     "HOME": "/home/liucaiyu"
   },
   "preferredAndroidSdk": {
     "root": "/data00/home/liucaiyu/Android/Sdk",
-    "rootSource": "default",
+    "rootSource": "ANDROID_SDK_ROOT",
     "defaultRoot": "/data00/home/liucaiyu/Android/Sdk",
     "adbPath": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb",
     "adbExists": true,
@@ -122,7 +121,7 @@
   "androidSdkCandidates": [
     {
       "path": "/data00/home/liucaiyu/Android/Sdk",
-      "source": "default",
+      "source": "ANDROID_SDK_ROOT",
       "exists": true,
       "adbPath": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb",
       "adbExists": true,
@@ -177,7 +176,7 @@
       "emulatorExists": true,
       "localLibsPath": "/data00/home/liucaiyu/Android/Sdk/local-libs",
       "localLibsPresent": true,
-      "rootSource": "default",
+      "rootSource": "ANDROID_SDK_ROOT",
       "defaultRoot": "/data00/home/liucaiyu/Android/Sdk"
     },
     "avd": {
