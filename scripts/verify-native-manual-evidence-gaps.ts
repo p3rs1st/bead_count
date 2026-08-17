@@ -59,6 +59,18 @@ type MissingEvidenceRecoveryInstruction = {
   rule: string;
 };
 
+type StaleAppSourceFingerprintRecoveryInstruction = {
+  path: string;
+  kind: string;
+  action: "recapture_on_current_app_source";
+  observedFingerprints: string[];
+  currentFingerprint: string;
+  notesTemplate: string;
+  canonicalNotesFile: string;
+  nextCaptureCommand: string;
+  rule: string;
+};
+
 type ManualPlanReport = {
   appSourceFingerprint: {
     algorithm: "sha256";
@@ -310,6 +322,22 @@ const caseGaps = requiredCases.map((manualCase) => {
       `copy ${notesTemplate} to ${canonicalNotesFile}, replace every TODO with observed results, and list only ` +
       `the canonical notes file in completed-candidate evidence.`,
   }));
+  const staleAppSourceFingerprintRecoveryInstructions: StaleAppSourceFingerprintRecoveryInstruction[] = staleAppSourceFingerprints.map(
+    (evidence) => ({
+      path: evidence.path,
+      kind: evidence.kind,
+      action: "recapture_on_current_app_source",
+      observedFingerprints: evidence.fingerprints,
+      currentFingerprint: currentAppSourceFingerprint,
+      notesTemplate,
+      canonicalNotesFile,
+      nextCaptureCommand,
+      rule:
+        `Do not edit the fingerprint inside ${evidence.path} by hand. After the app source changes, rerun this case on a real ` +
+        `device or stable simulator with ${nextCaptureCommand}; regenerate capture provenance from the current app source, ` +
+        `refresh ${canonicalNotesFile} from observed results, and only then use it in completed-candidate evidence.`,
+    }),
+  );
 
   return {
     id: manualCase.id,
@@ -322,6 +350,7 @@ const caseGaps = requiredCases.map((manualCase) => {
     presentEvidence,
     missingEvidence,
     missingEvidenceRecoveryInstructions,
+    staleAppSourceFingerprintRecoveryInstructions,
     appSourceFingerprintEvidence: {
       currentFingerprint: currentAppSourceFingerprint,
       evidenceWithFingerprintCount: appSourceFingerprintEvidenceFiles.length,
@@ -355,6 +384,10 @@ const totalStaleAppSourceFingerprintEvidence = caseGaps.reduce(
   (sum, manualCase) => sum + manualCase.appSourceFingerprintEvidence.staleEvidenceCount,
   0,
 );
+const totalStaleAppSourceFingerprintRecoveryInstructions = caseGaps.reduce(
+  (sum, manualCase) => sum + manualCase.staleAppSourceFingerprintRecoveryInstructions.length,
+  0,
+);
 const executableCaptureCommands = caseGaps.map((manualCase) => manualCase.nextCaptureCommand);
 const nativeManualEvidenceGapCompletionBoundary: NativeManualCompletionBoundary = {
   isCompletionEvidence: false,
@@ -378,6 +411,11 @@ assert.equal(
   totalMissingEvidence,
   "native/manual gap report must include one recovery instruction per missing evidence file",
 );
+assert.equal(
+  totalStaleAppSourceFingerprintRecoveryInstructions,
+  totalStaleAppSourceFingerprintEvidence,
+  "native/manual gap report must include one recovery instruction per stale app-source fingerprint evidence file",
+);
 for (const manualCase of caseGaps) {
   for (const instruction of manualCase.missingEvidenceRecoveryInstructions) {
     assert.equal(instruction.action, "wait_for_real_native_execution", `${manualCase.id} missing evidence recovery must wait for real execution`);
@@ -393,6 +431,28 @@ for (const manualCase of caseGaps) {
         instruction.rule.includes("replace every TODO") &&
         instruction.rule.includes("canonical notes file"),
       `${manualCase.id} missing evidence recovery rule must prevent placeholder notes`,
+    );
+  }
+  for (const instruction of manualCase.staleAppSourceFingerprintRecoveryInstructions) {
+    assert.equal(
+      instruction.action,
+      "recapture_on_current_app_source",
+      `${manualCase.id} stale app-source recovery must require recapture`,
+    );
+    assert.equal(instruction.currentFingerprint, currentAppSourceFingerprint, `${manualCase.id} stale recovery current fingerprint mismatch`);
+    assert(instruction.observedFingerprints.length > 0, `${manualCase.id} stale recovery must preserve observed fingerprints`);
+    assert.equal(instruction.notesTemplate, manualCase.notesTemplate, `${manualCase.id} stale recovery template mismatch`);
+    assert.equal(
+      instruction.canonicalNotesFile,
+      manualCase.notesTemplate.replace("-notes.template.txt", "-notes.txt"),
+      `${manualCase.id} stale recovery canonical notes mismatch`,
+    );
+    assert(
+      instruction.rule.includes("Do not edit the fingerprint") &&
+        instruction.rule.includes("real device or stable simulator") &&
+        instruction.rule.includes("regenerate capture provenance") &&
+        instruction.rule.includes("completed-candidate evidence"),
+      `${manualCase.id} stale recovery rule must prevent hand-edited fingerprints`,
     );
   }
 }
@@ -419,6 +479,7 @@ let report = {
     missingExpectedResults: totalMissingExpectedResults,
     missingRequiredOutcomeNotes: totalMissingRequiredOutcomeNotes,
     staleAppSourceFingerprintEvidence: totalStaleAppSourceFingerprintEvidence,
+    staleAppSourceFingerprintRecoveryInstructions: totalStaleAppSourceFingerprintRecoveryInstructions,
     localFixtureFilesReady: localFixtures.length,
   },
   fixtureStaging: {
