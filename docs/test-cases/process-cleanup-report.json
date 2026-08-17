@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-16T23:58:25.119Z",
+  "generatedAt": "2026-08-17T07:38:25.698Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-process-cleanup.ts",
@@ -38,9 +38,9 @@
     "exitCode": 0,
     "signal": null,
     "stdoutTail": [
-      "2883287       2 S    elkeid - antiro [elkeid - antiro]",
-      "2883288       2 S    elkeid - dput   [elkeid - dput]",
-      "2883305 2882880 Sl   collector       /etc/sysop/mongoosev3-agent/plugin/collector/collector",
+      "2921271 2921270 Sl   node            node /data00/home/liucaiyu/bead_count/node_modules/.bin/tsx scripts/verify-process-cleanup.ts",
+      "2921282 2921271 Sl   node            /usr/bin/node --require /data00/home/liucaiyu/bead_count/node_modules/tsx/dist/preflight.cjs --import file:///data00/home/liucaiyu/bead_count/node_modules/tsx/dist/loader.mjs scripts/verify-process-cleanup.ts",
+      "2921294 2921282 R    ps              ps -eo pid,ppid,stat,comm,args",
       "3000852 1548836 Sl+  traex           traex",
       "3007035   23451 Ss   fish            -fish",
       "3103108   23451 Ss+  fish            /usr/bin/fish",
