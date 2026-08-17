@@ -6247,6 +6247,8 @@ const interactionFeedbackReport = JSON.parse(readText("docs/test-cases/interacti
   summary: {
     contractCount: number;
     longActionEntryPointCount: number;
+    paintBeforeWorkStepCount: number;
+    paintBeforeWorkSnippetCount: number;
     sourceCheckCount: number;
     reportReferenceCount: number;
     checkedItemCount: number;
@@ -6270,6 +6272,12 @@ const interactionFeedbackReport = JSON.parse(readText("docs/test-cases/interacti
       checkedItems: string[];
       reportCount: number;
     }>;
+  }>;
+  paintBeforeWork: Array<{
+    id: string;
+    requirement: string;
+    source: "runBusy" | "setBusyStage";
+    orderedSnippetCount: number;
   }>;
   limitation: string;
   completionBoundary: UiInteractionProxyCompletionBoundary;
@@ -11636,6 +11644,11 @@ assertSourceSnapshotsCurrent(
 const interactionFeedbackComputedSummary = {
   contractCount: interactionFeedbackReport.contracts.length,
   longActionEntryPointCount: interactionFeedbackReport.longActionEntryPoints.length,
+  paintBeforeWorkStepCount: interactionFeedbackReport.paintBeforeWork.length,
+  paintBeforeWorkSnippetCount: interactionFeedbackReport.paintBeforeWork.reduce(
+    (total, step) => total + step.orderedSnippetCount,
+    0,
+  ),
   sourceCheckCount:
     interactionFeedbackReport.contracts.reduce((total, contract) => total + contract.sourceCheckCount, 0) +
     interactionFeedbackReport.longActionEntryPoints.reduce((total, entryPoint) => total + entryPoint.sourceCheckCount, 0),
@@ -11726,6 +11739,30 @@ for (const entryPoint of interactionFeedbackReport.longActionEntryPoints) {
     }
   }
 }
+assert.deepEqual(
+  interactionFeedbackReport.paintBeforeWork.map((step) => ({
+    id: step.id,
+    source: step.source,
+    orderedSnippetCount: step.orderedSnippetCount,
+  })),
+  [
+    {
+      id: "run-busy-paints-before-action",
+      source: "runBusy",
+      orderedSnippetCount: 6,
+    },
+    {
+      id: "busy-stage-paints-before-stage-work",
+      source: "setBusyStage",
+      orderedSnippetCount: 7,
+    },
+  ],
+  "interaction feedback paint-before-work source-order matrix changed unexpectedly",
+);
+assert(
+  interactionFeedbackReport.paintBeforeWork.every((step) => step.requirement.length > 0),
+  "interaction feedback paint-before-work rows must describe the responsiveness requirement",
+);
 assert(
   /does not execute native picker, share-sheet, gesture, or real-device responsiveness cases/.test(
     interactionFeedbackReport.limitation,
@@ -34061,6 +34098,8 @@ const localEvidenceCoverageAudit = {
     accountSummaryPerformanceChecks: accountSummaryPerformanceReport.checks.length,
     interactionFeedbackContracts: interactionFeedbackReport.contracts.length,
     longActionEntryPoints: interactionFeedbackReport.longActionEntryPoints.length,
+    paintBeforeWorkSteps: interactionFeedbackReport.summary.paintBeforeWorkStepCount,
+    paintBeforeWorkOrderedSnippets: interactionFeedbackReport.summary.paintBeforeWorkSnippetCount,
     interactionFeedbackCheckedItems: interactionFeedbackReport.summary.checkedItemCount,
   },
   usabilityEvidence: {
@@ -34107,6 +34146,7 @@ assert.equal(localEvidenceCoverageAudit.coreFunctionEvidence.legendPriorityMetho
 assert(localEvidenceCoverageAudit.webUiEvidence.testCount > 0, "local evidence coverage audit must expose Web UI test coverage");
 assert(localEvidenceCoverageAudit.webUiEvidence.screenshotCount >= 20, "local evidence coverage audit must expose saved UI screenshot coverage");
 assert(localEvidenceCoverageAudit.responsivenessAndFeedbackEvidence.longActionEntryPoints > 0, "local evidence coverage audit must expose long-action feedback coverage");
+assert(localEvidenceCoverageAudit.responsivenessAndFeedbackEvidence.paintBeforeWorkSteps > 0, "local evidence coverage audit must expose paint-before-work feedback coverage");
 assert(localEvidenceCoverageAudit.usabilityEvidence.numericInputs > 0, "local evidence coverage audit must expose numeric input ergonomics coverage");
 assert(localEvidenceCoverageAudit.savedEvidenceIntegrity.fileCount > 0, "local evidence coverage audit must expose saved evidence integrity coverage");
 assert.equal(
@@ -40082,6 +40122,7 @@ const completionAuditMarkdown = [
   `  - Inventory/account performance checks: ${localEvidenceCoverageAudit.responsivenessAndFeedbackEvidence.inventorySummaryPerformanceChecks}/${localEvidenceCoverageAudit.responsivenessAndFeedbackEvidence.accountSummaryPerformanceChecks}`,
   `  - Feedback contracts: ${localEvidenceCoverageAudit.responsivenessAndFeedbackEvidence.interactionFeedbackContracts}`,
   `  - Long-action entry points: ${localEvidenceCoverageAudit.responsivenessAndFeedbackEvidence.longActionEntryPoints}`,
+  `  - Paint-before-work steps/snippets: ${localEvidenceCoverageAudit.responsivenessAndFeedbackEvidence.paintBeforeWorkSteps}/${localEvidenceCoverageAudit.responsivenessAndFeedbackEvidence.paintBeforeWorkOrderedSnippets}`,
   `  - Feedback checked items: ${localEvidenceCoverageAudit.responsivenessAndFeedbackEvidence.interactionFeedbackCheckedItems}`,
   "- Usability evidence:",
   `  - Accessibility checked elements: ${localEvidenceCoverageAudit.usabilityEvidence.accessibilityCheckedElements}`,
@@ -41814,6 +41855,9 @@ assert(
     ) &&
     completionAuditMarkdown.includes(
       `  - Long-action entry points: ${localEvidenceCoverageAudit.responsivenessAndFeedbackEvidence.longActionEntryPoints}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `  - Paint-before-work steps/snippets: ${localEvidenceCoverageAudit.responsivenessAndFeedbackEvidence.paintBeforeWorkSteps}/${localEvidenceCoverageAudit.responsivenessAndFeedbackEvidence.paintBeforeWorkOrderedSnippets}`,
     ) &&
     completionAuditMarkdown.includes(
       `  - Accessibility checked elements: ${localEvidenceCoverageAudit.usabilityEvidence.accessibilityCheckedElements}`,

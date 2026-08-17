@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-15T10:07:59.049Z",
+  "generatedAt": "2026-08-17T09:40:37.859Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "043cdf5ab3a4d14793c5fb478d5b0a5f27025e4ccf42af5aaf39f980fadb5959"
+      "sha256": "3b9c2a382efa7cfc63284a03f28db6e473e3522108ad4edcef90aa86742c244c"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -30,6 +30,8 @@
   "summary": {
     "contractCount": 11,
     "longActionEntryPointCount": 24,
+    "paintBeforeWorkStepCount": 2,
+    "paintBeforeWorkSnippetCount": 13,
     "sourceCheckCount": 1798,
     "reportReferenceCount": 104,
     "checkedItemCount": 535
@@ -1284,6 +1286,20 @@
           "reportCount": 2
         }
       ]
+    }
+  ],
+  "paintBeforeWork": [
+    {
+      "id": "run-busy-paints-before-action",
+      "requirement": "The shared busy runner must publish the visible busy label and yield for a paint before running the long action body.",
+      "source": "runBusy",
+      "orderedSnippetCount": 6
+    },
+    {
+      "id": "busy-stage-paints-before-stage-work",
+      "requirement": "Every busy stage transition must publish the next phase label and yield for a paint before stage-specific delays or subsequent work continue.",
+      "source": "setBusyStage",
+      "orderedSnippetCount": 7
     }
   ],
   "completionBoundary": {

@@ -36,6 +36,12 @@ type LongActionEntryPoint = {
   handlerSnippets: string[];
   reportEvidence: ReportEvidence[];
 };
+type PaintBeforeWorkStep = {
+  id: string;
+  requirement: string;
+  source: "runBusy" | "setBusyStage";
+  orderedSnippets: string[];
+};
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const UI_DIR = path.join(ARTIFACT_DIR, "ui");
@@ -72,6 +78,33 @@ const sourceByFile = {
 
 const readSavedUiReport = (reportFile: string) =>
   JSON.parse(readFileSync(path.join(UI_DIR, reportFile), "utf8")) as SavedUiReport;
+
+const sliceBetween = (source: string, startSnippet: string, endSnippet: string) => {
+  const start = source.indexOf(startSnippet);
+  assert(start >= 0, `missing source slice start: ${startSnippet}`);
+  const end = source.indexOf(endSnippet, start);
+  assert(end > start, `missing source slice end after ${startSnippet}: ${endSnippet}`);
+  return source.slice(start, end);
+};
+const assertOrderedSnippets = (source: string, snippets: string[], label: string) => {
+  let cursor = -1;
+  for (const snippet of snippets) {
+    const next = source.indexOf(snippet, cursor + 1);
+    assert(next > cursor, `${label} must include ordered snippet after cursor ${cursor}: ${snippet}`);
+    cursor = next;
+  }
+};
+
+const runBusySource = sliceBetween(
+  appSource,
+  "const runBusy = async (label: string, action: () => Promise<void>, success?: Notice) =>",
+  "  const setBusyStage = async (",
+);
+const setBusyStageSource = sliceBetween(
+  appSource,
+  "const setBusyStage = async (",
+  "  const applyInventoryDeltas = async",
+);
 
 const findPressableBlock = (anchorSnippet: string) => {
   const anchorIndex = appSource.indexOf(anchorSnippet);
@@ -927,6 +960,38 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
           "account delete completion summarizes removed account impact",
         ],
       },
+    ],
+  },
+];
+
+const paintBeforeWorkSteps: PaintBeforeWorkStep[] = [
+  {
+    id: "run-busy-paints-before-action",
+    requirement:
+      "The shared busy runner must publish the visible busy label and yield for a paint before running the long action body.",
+    source: "runBusy",
+    orderedSnippets: [
+      "setNotice(null);",
+      "busyRef.current = label;",
+      "setBusy(label);",
+      "await waitForUiPaint();",
+      "await waitForBusyStageDelayForTesting();",
+      "await action();",
+    ],
+  },
+  {
+    id: "busy-stage-paints-before-stage-work",
+    requirement:
+      "Every busy stage transition must publish the next phase label and yield for a paint before stage-specific delays or subsequent work continue.",
+    source: "setBusyStage",
+    orderedSnippets: [
+      "busyRef.current = label;",
+      "setBusy(label);",
+      "options.afterSet?.();",
+      "await waitForUiPaint();",
+      "if (options.delay === 'file')",
+      "await waitForFileStageDelayForTesting();",
+      "await waitForBusyStageDelayForTesting();",
     ],
   },
 ];
@@ -2649,6 +2714,20 @@ const verifiedContracts = contracts.map((contract) => {
   };
 });
 
+const sourceByPaintStep = {
+  runBusy: runBusySource,
+  setBusyStage: setBusyStageSource,
+};
+const verifiedPaintBeforeWork = paintBeforeWorkSteps.map((step) => {
+  assertOrderedSnippets(sourceByPaintStep[step.source], step.orderedSnippets, step.id);
+  return {
+    id: step.id,
+    requirement: step.requirement,
+    source: step.source,
+    orderedSnippetCount: step.orderedSnippets.length,
+  };
+});
+
 assert(
   !appSource.includes("setBatchCodes(collection.colors.map((item) => `${item.mard} ${item.coco}`).join('\\n'));"),
   "color collection fill must build batch input through the responsive helper",
@@ -2756,6 +2835,11 @@ let report = {
   summary: {
     contractCount: verifiedContracts.length,
     longActionEntryPointCount: verifiedLongActionEntryPoints.length,
+    paintBeforeWorkStepCount: verifiedPaintBeforeWork.length,
+    paintBeforeWorkSnippetCount: verifiedPaintBeforeWork.reduce(
+      (total, step) => total + step.orderedSnippetCount,
+      0,
+    ),
     sourceCheckCount:
       verifiedContracts.reduce((total, contract) => total + contract.sourceCheckCount, 0) +
       verifiedLongActionEntryPoints.reduce((total, entryPoint) => total + entryPoint.sourceCheckCount, 0),
@@ -2764,6 +2848,7 @@ let report = {
   },
   contracts: verifiedContracts,
   longActionEntryPoints: verifiedLongActionEntryPoints,
+  paintBeforeWork: verifiedPaintBeforeWork,
   completionBoundary,
   limitation:
     "This source and saved-Web-report verifier proves visible feedback contracts for locally executable flows. It does not execute native picker, share-sheet, gesture, or real-device responsiveness cases.",
