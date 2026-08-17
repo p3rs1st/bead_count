@@ -39995,7 +39995,7 @@ const completionAuditMarkdown = [
   "",
   `- App/feature/UX/runtime blocker groups: ${blockerCategorySummary.appFeatureUxRuntime}`,
   `- Testing/coverage blocker groups: ${blockerCategorySummary.testingCoverage}`,
-  `- Native/manual blocker groups gated closed: ${nativeManualBlockerClosureAudit.gateClosedCount}/${nativeManualBlockerClosureAudit.blockerCount}`,
+  `- Native/manual blocker gates still closed: ${nativeManualBlockerClosureAudit.gateClosedCount}/${nativeManualBlockerClosureAudit.blockerCount}`,
   `- Native/manual blocker groups ready: ${nativeManualBlockerClosureAudit.readyBlockerCount}/${nativeManualBlockerClosureAudit.blockerCount}`,
   `- Completion gate matrix closed gates: ${nativeManualCompletionBlockerGateMatrix.closedGateCount}/${nativeManualCompletionBlockerGateMatrix.closedGateCount + nativeManualCompletionBlockerGateMatrix.openGateCount}`,
   `- Completion gate matrix semantic note: ${nativeManualCompletionBlockerGateMatrix.semanticNote}`,
@@ -40017,9 +40017,9 @@ const completionAuditMarkdown = [
     `    - Label: ${category.label}`,
     `    - Requirements: ${category.requirements.join("; ")}`,
   ]),
-  "- Native/manual closed blocker category breakdown:",
+  "- Native/manual unresolved blocker category breakdown:",
   ...nativeManualClosedBlockerCategoryBreakdown.flatMap((category) => [
-    `  - ${category.id}: closed=${category.closedBlockerCount}/${category.blockerCount}; uniqueNativeCases=${category.uniqueNativeCaseCount}; caseReferences=${category.caseReferenceCount}`,
+    `  - ${category.id}: gatesStillClosed=${category.closedBlockerCount}/${category.blockerCount}; uniqueNativeCases=${category.uniqueNativeCaseCount}; caseReferences=${category.caseReferenceCount}`,
     `    - Requirements: ${category.closedBlockerRequirements.join("; ")}`,
     `    - Native cases: ${category.uniqueNativeCaseIds.join(", ")}`,
     `    - Missing refs: capture=${category.missingCaptureArtifactReferences}; invalid=${category.invalidCaptureArtifactReferences}; evidence=${category.missingRequiredEvidenceReferences}; steps=${category.missingRequiredStepReferences}; expected=${category.missingExpectedResultReferences}; outcome=${category.missingRequiredOutcomeNoteReferences}`,
@@ -41739,7 +41739,7 @@ assert(
   completionAuditMarkdown.includes(`- App/feature/UX/runtime blocker groups: ${blockerCategorySummary.appFeatureUxRuntime}`) &&
     completionAuditMarkdown.includes(`- Testing/coverage blocker groups: ${blockerCategorySummary.testingCoverage}`) &&
     completionAuditMarkdown.includes(
-      `- Native/manual blocker groups gated closed: ${nativeManualBlockerClosureAudit.gateClosedCount}/${nativeManualBlockerClosureAudit.blockerCount}`,
+      `- Native/manual blocker gates still closed: ${nativeManualBlockerClosureAudit.gateClosedCount}/${nativeManualBlockerClosureAudit.blockerCount}`,
     ) &&
     completionAuditMarkdown.includes(
       `- Native/manual blocker groups ready: ${nativeManualBlockerClosureAudit.readyBlockerCount}/${nativeManualBlockerClosureAudit.blockerCount}`,
@@ -41790,7 +41790,7 @@ assert(
   nativeManualClosedBlockerCategoryBreakdown.every(
     (category) =>
       completionAuditMarkdown.includes(
-        `  - ${category.id}: closed=${category.closedBlockerCount}/${category.blockerCount}; uniqueNativeCases=${category.uniqueNativeCaseCount}; caseReferences=${category.caseReferenceCount}`,
+        `  - ${category.id}: gatesStillClosed=${category.closedBlockerCount}/${category.blockerCount}; uniqueNativeCases=${category.uniqueNativeCaseCount}; caseReferences=${category.caseReferenceCount}`,
       ) &&
       completionAuditMarkdown.includes(`    - Requirements: ${category.closedBlockerRequirements.join("; ")}`) &&
       completionAuditMarkdown.includes(`    - Native cases: ${category.uniqueNativeCaseIds.join(", ")}`) &&
@@ -41799,7 +41799,7 @@ assert(
       ) &&
       completionAuditMarkdown.includes(`    - Blocking signals: ${category.blockingSignals.join(", ")}`),
   ),
-  "completion audit markdown summary must expose native/manual closed blocker category breakdown",
+  "completion audit markdown summary must expose native/manual unresolved blocker category breakdown",
 );
 assert(
   completionAuditMarkdown.includes(`- Total criteria: ${exitCriteriaUnblockPlanSummary.total}`) &&
