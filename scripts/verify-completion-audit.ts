@@ -28305,6 +28305,10 @@ type NativeManualBlockerActionMatrixCompletionBoundary = {
   blockedUntil: string;
 };
 
+type NativeManualBlockerActionMatrixRecoveryInstruction = StaleAppSourceFingerprintRecoveryInstruction & {
+  caseId: string;
+};
+
 type NativeManualBlockerActionMatrixReport = {
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
@@ -28319,6 +28323,7 @@ type NativeManualBlockerActionMatrixReport = {
     uniqueNativeCaseCount: number;
     uniqueCaptureCommandCount: number;
     fullCaptureCommandCount: number;
+    staleAppSourceRecoveryInstructionCount: number;
     finalizationCommandCount: number;
     nextRequiredGate: string;
     nextRequiredCommand: string;
@@ -28326,6 +28331,12 @@ type NativeManualBlockerActionMatrixReport = {
     finalizationLastCommand: string;
   };
   recapturePlan: {
+    currentFingerprint: string;
+    staleEvidenceCount: number;
+    totalCaseCount: number;
+    recoveryInstructionCount: number;
+    recoveryInstructions: NativeManualBlockerActionMatrixRecoveryInstruction[];
+    instruction: string;
     completionBoundary: NativeManualBlockerActionMatrixCompletionBoundary;
   };
   completionBoundary: NativeManualBlockerActionMatrixCompletionBoundary;
@@ -31846,6 +31857,7 @@ assert.deepEqual(
     uniqueNativeCaseCount: nativeManualBlockerActionMatrix.uniqueNativeCaseCount,
     uniqueCaptureCommandCount: nativeManualBlockerActionMatrix.uniqueCaptureCommandCount,
     fullCaptureCommandCount: nativeManualExecutionQueueReport.totals.captureCommandCount,
+    staleAppSourceRecoveryInstructionCount: nativeManualBlockerSummary.staleAppSourceRecapture.recoveryInstructionCount,
     finalizationCommandCount: nativeManualBlockerActionMatrix.finalizationCommandCount,
     nextRequiredGate: "native-target-signal",
     nextRequiredCommand: nativeManualBlockerActionMatrix.finalizationFirstCommand,
@@ -31863,6 +31875,41 @@ assertNativeManualBlockerActionMatrixCompletionBoundary(
   "standalone recapture plan",
   nativeManualBlockerActionMatrixReport.recapturePlan.completionBoundary,
   "recapture_plan",
+);
+assert.equal(
+  nativeManualBlockerActionMatrixReport.recapturePlan.currentFingerprint,
+  nativeManualBlockerSummary.staleAppSourceRecapture.currentFingerprint,
+  "standalone recapture plan current fingerprint must mirror native manual blocker summary",
+);
+assert.equal(
+  nativeManualBlockerActionMatrixReport.recapturePlan.staleEvidenceCount,
+  nativeManualBlockerSummary.staleAppSourceRecapture.staleEvidenceCount,
+  "standalone recapture plan stale evidence count must mirror native manual blocker summary",
+);
+assert.equal(
+  nativeManualBlockerActionMatrixReport.recapturePlan.totalCaseCount,
+  nativeManualBlockerSummary.staleAppSourceRecapture.caseCount,
+  "standalone recapture plan case count must mirror native manual blocker summary",
+);
+assert.equal(
+  nativeManualBlockerActionMatrixReport.recapturePlan.recoveryInstructionCount,
+  nativeManualBlockerSummary.staleAppSourceRecapture.recoveryInstructionCount,
+  "standalone recapture plan recovery instruction count must mirror native manual blocker summary",
+);
+assert.deepEqual(
+  nativeManualBlockerActionMatrixReport.recapturePlan.recoveryInstructions,
+  nativeManualBlockerSummary.staleAppSourceRecapture.recoveryInstructions,
+  "standalone recapture plan recovery instructions must mirror native manual blocker summary",
+);
+assert(
+  nativeManualBlockerActionMatrixReport.recapturePlan.recoveryInstructions.every(
+    (instruction) =>
+      instruction.action === "recapture_on_current_app_source" &&
+      instruction.currentFingerprint === nativeManualBlockerActionMatrixReport.recapturePlan.currentFingerprint &&
+      instruction.rule.includes("real device or stable simulator") &&
+      instruction.rule.includes("completed-candidate evidence"),
+  ),
+  "standalone recapture plan recovery instructions must remain guarded non-completion guidance",
 );
 for (const row of nativeManualBlockerActionMatrix.rows) {
   const closureItem = nativeManualBlockerClosureAudit.blockers.find((blocker) => blocker.requirement === row.requirement);

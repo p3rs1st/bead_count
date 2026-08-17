@@ -105,6 +105,19 @@ type ShortcutExcludedCapture = {
   rule: string;
 };
 
+type StaleAppSourceFingerprintRecoveryInstruction = {
+  caseId: string;
+  path: string;
+  kind: string;
+  action: "recapture_on_current_app_source";
+  observedFingerprints: string[];
+  currentFingerprint: string;
+  notesTemplate: string;
+  canonicalNotesFile: string;
+  nextCaptureCommand: string;
+  rule: string;
+};
+
 type CompletionBoundary = {
   isCompletionEvidence: boolean;
   actionMatrixOnly: boolean;
@@ -131,6 +144,8 @@ type StaleAppSourceRecapture = {
   nonShortcutCaseCount: number;
   staleEvidenceCount: number;
   staleSourceOnlyCaseIds: string[];
+  recoveryInstructionCount: number;
+  recoveryInstructions: StaleAppSourceFingerprintRecoveryInstruction[];
   nonShortcutCases: Array<{
     caseId: string;
     readyForResultEntry: string;
@@ -388,6 +403,8 @@ const recapturePlan = {
   totalCaseCount: blockerSummary.staleAppSourceRecapture.caseCount,
   staleSourceOnly: blockerSummary.staleSourceOnlyCapture,
   shortcutExcluded: blockerSummary.shortcutExcludedCapture,
+  recoveryInstructionCount: blockerSummary.staleAppSourceRecapture.recoveryInstructionCount,
+  recoveryInstructions: blockerSummary.staleAppSourceRecapture.recoveryInstructions,
   instruction: blockerSummary.staleAppSourceRecapture.instruction,
   completionBoundary: buildCompletionBoundary("recapture_plan"),
 };
@@ -416,6 +433,30 @@ assert.equal(
   recapturePlan.staleSourceOnly.caseCount + recapturePlan.shortcutExcluded.caseCount,
   recapturePlan.totalCaseCount,
   "recapture plan groups must cover every case needing current app-source evidence",
+);
+assert.equal(
+  recapturePlan.recoveryInstructionCount,
+  recapturePlan.recoveryInstructions.length,
+  "recapture plan recovery instruction count must match the artifact-level instruction list",
+);
+assert.equal(
+  recapturePlan.recoveryInstructionCount,
+  recapturePlan.staleEvidenceCount,
+  "recapture plan must expose one artifact-level recovery instruction for every stale evidence file",
+);
+assert(
+  recapturePlan.recoveryInstructions.every(
+    (instruction) =>
+      instruction.action === "recapture_on_current_app_source" &&
+      instruction.currentFingerprint === recapturePlan.currentFingerprint &&
+      instruction.observedFingerprints.length > 0 &&
+      instruction.nextCaptureCommand.length > 0 &&
+      instruction.canonicalNotesFile.endsWith(`${instruction.caseId}-notes.txt`) &&
+      instruction.rule.includes("Do not edit the fingerprint") &&
+      instruction.rule.includes("real device or stable simulator") &&
+      instruction.rule.includes("completed-candidate evidence"),
+  ),
+  "recapture plan artifact-level recovery instructions must stay guarded non-completion guidance",
 );
 assert(recapturePlan.staleSourceOnly.rule.includes("STALE_SOURCE_ONLY=1"), "recapture shortcut rule must name STALE_SOURCE_ONLY=1");
 assert(
@@ -512,6 +553,7 @@ const output = {
     uniqueNativeCaseCount: matrix.uniqueNativeCaseCount,
     uniqueCaptureCommandCount: matrix.uniqueCaptureCommandCount,
     fullCaptureCommandCount: executionQueueReport.totals.captureCommandCount,
+    staleAppSourceRecoveryInstructionCount: recapturePlan.recoveryInstructionCount,
     finalizationCommandCount: matrix.finalizationCommandCount,
     nextRequiredGate: completionAudit.nextRequiredGate.id,
     nextRequiredCommand: completionAudit.nextRequiredGate.command,
@@ -560,6 +602,7 @@ const markdown = [
   "",
   `- Current app source fingerprint: ${recapturePlan.currentFingerprint}`,
   `- Stale evidence files: ${recapturePlan.staleEvidenceCount}`,
+  `- Artifact-level recapture actions: ${recapturePlan.recoveryInstructionCount}`,
   `- Cases needing current app-source evidence: ${recapturePlan.totalCaseCount}`,
   `- Shortcut gate: \`${recapturePlan.staleSourceOnly.gate}\``,
   `- Shortcut covers ${recapturePlan.staleSourceOnly.caseCount} cases: ${recapturePlan.staleSourceOnly.caseIds.join(", ")}`,
@@ -578,6 +621,11 @@ const markdown = [
     `    - Canonical notes file: \`${manualCase.canonicalNotesFile}\``,
   ]),
   `- Shortcut-excluded rule: ${recapturePlan.shortcutExcluded.rule}`,
+  "- Artifact-level recapture actions:",
+  ...recapturePlan.recoveryInstructions.map(
+    (instruction) =>
+      `  - ${instruction.caseId}: \`${instruction.path}\` -> \`${instruction.nextCaptureCommand}\`; ${instruction.rule}`,
+  ),
   `- Instruction: ${recapturePlan.instruction}`,
   `- Completion evidence: ${recapturePlan.completionBoundary.isCompletionEvidence}`,
   `- Action matrix only: ${recapturePlan.completionBoundary.actionMatrixOnly}`,
