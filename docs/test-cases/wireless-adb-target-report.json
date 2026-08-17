@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-16T16:22:46.908Z",
+  "generatedAt": "2026-08-17T11:19:49.823Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-wireless-adb-target.ts",
-      "sha256": "aad87f72ef89e4cc66e019470f063b8acd0c66d5843a939b5777b0a084c50cb9"
+      "sha256": "d5f1665a61bb4924d07624248d7d45e8ecc4fa88d8b04443f7c63026d6f29128"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,6 +12,13 @@
   ],
   "passed": true,
   "status": "wireless_adb_guidance_only",
+  "androidSdk": {
+    "root": "/data00/home/liucaiyu/Android/Sdk",
+    "rootSource": "default",
+    "defaultRoot": "/data00/home/liucaiyu/Android/Sdk",
+    "adbPath": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb",
+    "adbExists": true
+  },
   "executionGate": {
     "enabled": false,
     "variable": "RUN_WIRELESS_ADB=1",

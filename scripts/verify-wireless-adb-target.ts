@@ -20,7 +20,18 @@ const OUTPUT_PATH = path.join(ARTIFACT_DIR, "wireless-adb-target-report.json");
 const MARKDOWN_OUTPUT_PATH = path.join(ARTIFACT_DIR, "wireless-adb-target.md");
 const HISTORICAL_RETRY_OUTPUT_PATH = path.join(ARTIFACT_DIR, "wireless-adb-historical-retry-report.json");
 const HISTORICAL_RETRY_MARKDOWN_OUTPUT_PATH = path.join(ARTIFACT_DIR, "wireless-adb-historical-retry.md");
-const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
+const DEFAULT_SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
+const resolveSdkRoot = () => {
+  if (process.env.ANDROID_SDK_ROOT) {
+    return { root: process.env.ANDROID_SDK_ROOT, source: "ANDROID_SDK_ROOT" as const };
+  }
+  if (process.env.ANDROID_HOME) {
+    return { root: process.env.ANDROID_HOME, source: "ANDROID_HOME" as const };
+  }
+  return { root: DEFAULT_SDK_ROOT, source: "default" as const };
+};
+const resolvedSdk = resolveSdkRoot();
+const SDK_ROOT = resolvedSdk.root;
 const ADB = path.join(SDK_ROOT, "platform-tools", "adb");
 const NATIVE_TARGET_SIGNAL_REPORT = "docs/test-cases/native-target-signal-report.json";
 const HISTORICAL_ENDPOINT_SOURCE_PATHS = [
@@ -188,6 +199,13 @@ let report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   status,
+  androidSdk: {
+    root: SDK_ROOT,
+    rootSource: resolvedSdk.source,
+    defaultRoot: DEFAULT_SDK_ROOT,
+    adbPath: ADB,
+    adbExists: existsSync(ADB),
+  },
   executionGate: {
     enabled: runPrimaryWirelessAdb,
     variable: "RUN_WIRELESS_ADB=1",
@@ -304,6 +322,12 @@ let report = {
 report = reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report);
 
 assert.equal(existsSync(ADB), true, "wireless adb helper requires the configured adb binary");
+assert.equal(report.androidSdk.adbExists, true, "wireless adb report must confirm the configured adb binary exists");
+assert(
+  ["ANDROID_SDK_ROOT", "ANDROID_HOME", "default"].includes(report.androidSdk.rootSource),
+  "wireless adb report must record the Android SDK root source",
+);
+assert.equal(report.androidSdk.defaultRoot, DEFAULT_SDK_ROOT, "wireless adb report must record the default Android SDK root");
 assert.equal(report.completionBoundary.isCompletionEvidence, false, "wireless adb helper must not be completion evidence");
 assert.equal(report.completionBoundary.targetDiscoveryOnly, true, "wireless adb helper must identify itself as target discovery only");
 assert.equal(report.completionBoundary.pairOrConnectOnly, true, "wireless adb helper must identify pair/connect scope only");
@@ -450,6 +474,9 @@ const markdown = [
   `- Historical endpoints discovered: ${report.historicalEndpoints.endpoints.length}`,
   `- Historical endpoint retry attempted: ${report.historicalEndpoints.retryGate.attempted}`,
   `- Local native target signal available: ${report.localNativeTargetSignalAvailable}`,
+  `- Android SDK root: ${report.androidSdk.root}`,
+  `- Android SDK root source: ${report.androidSdk.rootSource}`,
+  `- ADB path: ${report.androidSdk.adbPath}`,
   "",
   "## Discovered Services",
   "",

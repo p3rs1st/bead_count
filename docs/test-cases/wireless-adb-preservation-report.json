@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-16T16:32:09.520Z",
+  "generatedAt": "2026-08-17T11:21:10.646Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-wireless-adb-preservation.ts",
@@ -7,7 +7,7 @@
     },
     {
       "file": "scripts/verify-wireless-adb-target.ts",
-      "sha256": "aad87f72ef89e4cc66e019470f063b8acd0c66d5843a939b5777b0a084c50cb9"
+      "sha256": "d5f1665a61bb4924d07624248d7d45e8ecc4fa88d8b04443f7c63026d6f29128"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -18,13 +18,13 @@
   "ordinaryDiscoveryCommand": "npm run test:wireless-adb-target",
   "historicalRetryReport": "docs/test-cases/wireless-adb-historical-retry-report.json",
   "before": {
-    "sha256": "5ee07e49d4d71e8006d18726c261d8589f6127374a3cdde18f571427b35c7904",
+    "sha256": "67b10d7607bde2307d66589f2f8543511ae5cc0d46c5151e6a845f26a81afd71",
     "status": "historical_retry_did_not_create_target_signal",
     "executionGateEnabled": true,
     "attemptedEndpointCount": 4
   },
   "after": {
-    "sha256": "5ee07e49d4d71e8006d18726c261d8589f6127374a3cdde18f571427b35c7904",
+    "sha256": "67b10d7607bde2307d66589f2f8543511ae5cc0d46c5151e6a845f26a81afd71",
     "status": "historical_retry_did_not_create_target_signal",
     "executionGateEnabled": true,
     "attemptedEndpointCount": 4

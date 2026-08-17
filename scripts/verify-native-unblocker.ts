@@ -27,7 +27,18 @@ const WIRELESS_ADB_TARGET_ARTIFACT = "docs/test-cases/wireless-adb-target-report
 const WIRELESS_ADB_TARGET_COMMAND = "npm run test:wireless-adb-target";
 const NATIVE_TARGET_WAIT_COMMAND =
   "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait";
-const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
+const DEFAULT_SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
+const resolveSdkRoot = () => {
+  if (process.env.ANDROID_SDK_ROOT) {
+    return { root: process.env.ANDROID_SDK_ROOT, source: "ANDROID_SDK_ROOT" as const };
+  }
+  if (process.env.ANDROID_HOME) {
+    return { root: process.env.ANDROID_HOME, source: "ANDROID_HOME" as const };
+  }
+  return { root: DEFAULT_SDK_ROOT, source: "default" as const };
+};
+const resolvedSdk = resolveSdkRoot();
+const SDK_ROOT = resolvedSdk.root;
 const ADB = path.join(SDK_ROOT, "platform-tools", "adb");
 const EMULATOR = path.join(SDK_ROOT, "emulator", "emulator");
 const AVDMANAGER = path.join(SDK_ROOT, "cmdline-tools", "latest", "bin", "avdmanager");
@@ -272,6 +283,8 @@ let report = {
   passed: true,
   currentEnvironment: {
     androidSdkRoot: SDK_ROOT,
+    androidSdkRootSource: resolvedSdk.source,
+    defaultAndroidSdkRoot: DEFAULT_SDK_ROOT,
     adbExists: existsSync(ADB),
     adbOnPath,
     recommendedAdbCommand: ADB,
@@ -360,7 +373,19 @@ let report = {
 report = reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report);
 
 assert.equal(report.currentEnvironment.adbExists, true, "adb must exist for native unblocker assessment");
-assert(report.currentEnvironment.recommendedAdbCommand.endsWith("/platform-tools/adb"), "native unblocker assessment must expose the fixed adb command");
+assert(
+  ["ANDROID_SDK_ROOT", "ANDROID_HOME", "default"].includes(report.currentEnvironment.androidSdkRootSource),
+  "native unblocker assessment must record the Android SDK root source",
+);
+assert.equal(
+  report.currentEnvironment.defaultAndroidSdkRoot,
+  DEFAULT_SDK_ROOT,
+  "native unblocker assessment must record the default Android SDK root",
+);
+assert(
+  report.currentEnvironment.recommendedAdbCommand.endsWith("/platform-tools/adb"),
+  "native unblocker assessment must expose the configured adb command",
+);
 assert.equal(report.currentEnvironment.emulatorExists, true, "emulator must exist for native unblocker assessment");
 assert.equal(report.currentEnvironment.avdmanagerExists, true, "avdmanager must exist for native unblocker assessment");
 assert.equal(report.adbMdns.completionEvidence, false, "adb mDNS discovery must not be completion evidence");
