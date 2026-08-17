@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-17T11:46:55.139Z",
+  "generatedAt": "2026-08-17T11:58:33.012Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-readiness.ts",
-      "sha256": "28dac2f595a19542618e50a6059780b54be203d174bdc6637308e2bd20a326dd"
+      "sha256": "c3103fd4e8e34046b353c873844c32d30fef6ca14c50cf0c9d118ffabaeea4af"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -19,11 +19,11 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "e678f0deeaa08ef404e54b8b2331d9b50832ff8f2c6ca4de55445a638443b80d"
+      "sha256": "f4f7e65962b53ab87e21c173b5e5efe98005fcd6a8c5bfce2922df52bc3353a9"
     },
     {
       "file": "docs/test-cases/android-emulator-probe-report.json",
-      "sha256": "5d7fa664a25eb026da9f8048bb523871c0da57f5a7e787e519c424251d3505f3"
+      "sha256": "5be31d7740335254eb7f82606136b602f7253e0e768e2eb030e3347d42826291"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -31,7 +31,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "bc1544b78add5743e43bec100f5344e091f59a0f27db6be927bd737ed396a39c"
+      "sha256": "ad9b04076d2d2885a9a22a619190add111e1a12d2d3ae60bacf393ccb54f0ccc"
     },
     {
       "file": "docs/test-cases/native-manual-result-candidate-init-report.json",
@@ -39,7 +39,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "e2ae7ced80b9d2e9d278c7e8b2f6037e9ba31f816c56be7fa39c3105f15be225"
+      "sha256": "baf29332e85499887adaf53b07ce7246baf2f2e6b1ea7fac56127ac99498b5c2"
     }
   ],
   "automatedNativeReady": false,
@@ -86,7 +86,7 @@
     "emulator": {
       "name": "emulator",
       "available": true,
-      "path": "/home/liucaiyu/Android/Sdk/emulator/emulator",
+      "path": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator",
       "source": "candidate",
       "version": "Android emulator version 36.6.11.0 (build_id 15507667) (CL:N/A)",
       "note": "Command is not on PATH, but a candidate executable was found in an Android SDK directory."
@@ -108,7 +108,27 @@
     "ANDROID_SDK_ROOT": "",
     "HOME": "/home/liucaiyu"
   },
+  "preferredAndroidSdk": {
+    "root": "/data00/home/liucaiyu/Android/Sdk",
+    "rootSource": "default",
+    "defaultRoot": "/data00/home/liucaiyu/Android/Sdk",
+    "adbPath": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb",
+    "adbExists": true,
+    "emulatorPath": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator",
+    "emulatorExists": true,
+    "localLibsPath": "/data00/home/liucaiyu/Android/Sdk/local-libs",
+    "localLibsPresent": true
+  },
   "androidSdkCandidates": [
+    {
+      "path": "/data00/home/liucaiyu/Android/Sdk",
+      "source": "default",
+      "exists": true,
+      "adbPath": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb",
+      "adbExists": true,
+      "emulatorPath": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator",
+      "emulatorExists": true
+    },
     {
       "path": "/home/liucaiyu/Android/Sdk",
       "source": "$HOME/Android/Sdk",
@@ -144,15 +164,6 @@
       "adbExists": false,
       "emulatorPath": "/usr/lib/android-sdk/emulator/emulator",
       "emulatorExists": false
-    },
-    {
-      "path": "/data00/home/liucaiyu/Android/Sdk",
-      "source": "/data00/home/liucaiyu/Android/Sdk",
-      "exists": true,
-      "adbPath": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb",
-      "adbExists": true,
-      "emulatorPath": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator",
-      "emulatorExists": true
     }
   ],
   "androidEmulatorProbe": {

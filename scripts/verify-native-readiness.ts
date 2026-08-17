@@ -107,6 +107,17 @@ type NativeManualEvidenceGapsReport = {
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-readiness-report.json");
+const DEFAULT_SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
+const resolveSdkRoot = () => {
+  if (process.env.ANDROID_SDK_ROOT) {
+    return { root: process.env.ANDROID_SDK_ROOT, source: "ANDROID_SDK_ROOT" as const };
+  }
+  if (process.env.ANDROID_HOME) {
+    return { root: process.env.ANDROID_HOME, source: "ANDROID_HOME" as const };
+  }
+  return { root: DEFAULT_SDK_ROOT, source: "default" as const };
+};
+const resolvedSdk = resolveSdkRoot();
 const sourceSnapshotPaths = [
   "scripts/verify-native-readiness.ts",
   "scripts/stableGeneratedReport.ts",
@@ -164,8 +175,8 @@ const findLocalLibDirectories = (root: string): string[] => {
   visit(root);
   return matches;
 };
-const androidSdkLocalLibraryPath = () => {
-  return findLocalLibDirectories(path.join("/data00/home/liucaiyu/Android/Sdk", "local-libs")).join(":");
+const androidSdkLocalLibraryPath = (sdkRoot: string) => {
+  return findLocalLibDirectories(path.join(sdkRoot, "local-libs")).join(":");
 };
 
 const commandPath = (name: string) => {
@@ -223,7 +234,8 @@ const checkCommand = (name: string, versionArgs?: string[], candidatePath?: stri
   };
 
   if (versionArgs) {
-    const localLibs = name === "emulator" && candidatePath ? androidSdkLocalLibraryPath() : "";
+    const emulatorSdkRoot = name === "emulator" && candidatePath ? path.resolve(candidatePath, "..", "..") : "";
+    const localLibs = emulatorSdkRoot ? androidSdkLocalLibraryPath(emulatorSdkRoot) : "";
     const versionResult = runToolVersion(
       toolPath,
       versionArgs,
@@ -294,13 +306,14 @@ const checkAdbDevices = (adb: CommandCheck) => {
 
 const homeDir = process.env.HOME ?? "";
 const rawAndroidSdkCandidates = [
+  { path: resolvedSdk.root, source: resolvedSdk.source },
   { path: process.env.ANDROID_HOME, source: "ANDROID_HOME" },
   { path: process.env.ANDROID_SDK_ROOT, source: "ANDROID_SDK_ROOT" },
   { path: homeDir ? path.join(homeDir, "Android", "Sdk") : undefined, source: "$HOME/Android/Sdk" },
   { path: homeDir ? path.join(homeDir, "Library", "Android", "sdk") : undefined, source: "$HOME/Library/Android/sdk" },
   { path: "/opt/android-sdk", source: "/opt/android-sdk" },
   { path: "/usr/lib/android-sdk", source: "/usr/lib/android-sdk" },
-  { path: "/data00/home/liucaiyu/Android/Sdk", source: "/data00/home/liucaiyu/Android/Sdk" },
+  { path: DEFAULT_SDK_ROOT, source: "default" },
 ];
 const seenSdkPaths = new Set<string>();
 const androidSdkCandidates: AndroidSdkCandidate[] = rawAndroidSdkCandidates
@@ -327,6 +340,42 @@ const androidSdkCandidates: AndroidSdkCandidate[] = rawAndroidSdkCandidates
   });
 const firstAdbCandidate = androidSdkCandidates.find((candidate) => candidate.adbExists)?.adbPath;
 const firstEmulatorCandidate = androidSdkCandidates.find((candidate) => candidate.emulatorExists)?.emulatorPath;
+const preferredAndroidSdk = {
+  root: resolvedSdk.root,
+  rootSource: resolvedSdk.source,
+  defaultRoot: DEFAULT_SDK_ROOT,
+  adbPath: path.join(resolvedSdk.root, "platform-tools", "adb"),
+  adbExists: executableExists(path.join(resolvedSdk.root, "platform-tools", "adb")),
+  emulatorPath: path.join(resolvedSdk.root, "emulator", "emulator"),
+  emulatorExists: executableExists(path.join(resolvedSdk.root, "emulator", "emulator")),
+  localLibsPath: path.join(resolvedSdk.root, "local-libs"),
+  localLibsPresent: existsSync(path.join(resolvedSdk.root, "local-libs")),
+};
+assert(
+  ["ANDROID_SDK_ROOT", "ANDROID_HOME", "default"].includes(preferredAndroidSdk.rootSource),
+  "native readiness preferred Android SDK source must use a supported source label",
+);
+assert.equal(
+  preferredAndroidSdk.defaultRoot,
+  DEFAULT_SDK_ROOT,
+  "native readiness preferred Android SDK must report the canonical default root",
+);
+assert.equal(
+  androidSdkCandidates[0]?.path,
+  preferredAndroidSdk.root,
+  "native readiness Android SDK candidate list must start with the resolved preferred root",
+);
+assert.equal(
+  androidSdkCandidates[0]?.source,
+  preferredAndroidSdk.rootSource,
+  "native readiness Android SDK candidate list must preserve the preferred root source",
+);
+assert(
+  androidSdkCandidates.some(
+    (candidate) => candidate.path === preferredAndroidSdk.root && candidate.source === preferredAndroidSdk.rootSource,
+  ),
+  "native readiness Android SDK candidates must include the preferred SDK root",
+);
 
 const packageJson = readJson<{
   dependencies: Record<string, string>;
@@ -755,6 +804,7 @@ let report = {
     ANDROID_SDK_ROOT: process.env.ANDROID_SDK_ROOT || "",
     HOME: homeDir,
   },
+  preferredAndroidSdk,
   androidSdkCandidates,
   androidEmulatorProbe: androidEmulatorProbe
     ? {
