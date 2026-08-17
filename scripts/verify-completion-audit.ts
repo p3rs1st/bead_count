@@ -3064,6 +3064,7 @@ const expectedNativeManualSessionScriptAssertions = [
   "generated session shell executes parsed session commands directly without bash -lc",
   "generated session shell rejects unsupported or duplicated parsed commands before execution",
   "generated session shell blocks adb-backed preflight and execution while the native rerun gate is closed",
+  "generated session shell rechecks live native target availability before trusting an open rerun gate report",
   "generated session shell requires MANUAL_NATIVE_RESULTS_PATH before executing result readiness or apply finalization commands",
   "generated session shell rejects placeholder, missing, live, template, draft, skeleton, and report paths before finalization commands",
   "generated session shell requires RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 before all-phase finalization",
@@ -8463,6 +8464,13 @@ const nativeManualSessionScriptReport = JSON.parse(
     recommendedAdbCommandSource: string;
     fallbackAdbCommand: string;
     fallbackAdbCommandSource: string;
+    runtimeRerunGate: {
+      report: string;
+      commandBeforeExecution: string;
+      field: string;
+      liveSignalRecheck: string;
+      behavior: string;
+    };
     phases: string[];
     appSourceFingerprint: {
       algorithm: "sha256";
@@ -8539,6 +8547,16 @@ const nativeManualSessionScriptReport = JSON.parse(
     stoppedBeforePhaseWork?: boolean;
     stoppedBeforeCaptureHelper: boolean;
     acceptableNewSignalsPrinted: boolean;
+  };
+  staleOpenRerunGateReportBlockCheck: {
+    name: string;
+    skipped: boolean;
+    exitCode: number | null;
+    signal: NodeJS.Signals | null;
+    stdoutTail: string[];
+    stderrTail: string[];
+    staleOpenReportRejected: boolean;
+    stoppedBeforePrepareMessage: boolean;
   };
   resultEntrySummary: {
     status: string;
@@ -18877,6 +18895,9 @@ assert(
     nativeManualSessionScript.includes("Native/manual session gate must be unset, 0, or 1") &&
     nativeManualSessionScript.includes("require_native_rerun_gate_open") &&
     nativeManualSessionScript.includes("Native rerun gate is closed") &&
+    nativeManualSessionScript.includes("Native rerun gate report is open but no live native target signal is currently available.") &&
+    nativeManualSessionScript.includes("onlineAdbDevices.length > 0 || hardwareAcceleratedEmulatorAvailable") &&
+    nativeManualSessionScript.includes("emulator', 'emulator'), ['-accel-check']") &&
     nativeManualSessionScript.includes('ANDROID_SDK_ROOT="${ANDROID_SDK_ROOT:-/data00/home/liucaiyu/Android/Sdk}"') &&
     nativeManualSessionScript.includes('ANDROID_HOME="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"') &&
     nativeManualSessionScript.includes('export PATH="$ANDROID_SDK_ROOT/platform-tools:${PATH:-}"') &&
@@ -18973,6 +18994,44 @@ assert(
     /run_finalize/.test(nativeManualSessionAllPhase),
   "native manual session script must be phase-gated, delegate capture, and keep completion boundary explicit",
 );
+assert.deepEqual(
+  nativeManualSessionScriptReport.script.runtimeRerunGate,
+  {
+    report: "docs/test-cases/native-target-signal-report.json",
+    commandBeforeExecution: "npm run test:native-target-signal",
+    field: "rerunGate.shouldRepeatBlockedNativeAttempts",
+    liveSignalRecheck: "online adb device or hardware-accelerated emulator",
+    behavior:
+      "adb-backed session phases read the current native target signal report at execution time, then recheck live adb/KVM target availability before trusting an open rerun gate report",
+  },
+  "native manual session script report must record the live target-signal recheck before trusting an open rerun gate report",
+);
+if (
+  !nativeManualSessionScriptReport.deviceReadinessSummary.rerunGate.hasOnlineAdbDevice &&
+  !nativeManualSessionScriptReport.deviceReadinessSummary.rerunGate.hasHardwareAcceleratedEmulator
+) {
+  assert.equal(
+    nativeManualSessionScriptReport.staleOpenRerunGateReportBlockCheck.skipped,
+    false,
+    "native manual session script stale-open rerun gate negative check must run when no live native target signal is available",
+  );
+  assert.equal(
+    nativeManualSessionScriptReport.staleOpenRerunGateReportBlockCheck.staleOpenReportRejected,
+    true,
+    "native manual session script must reject an open rerun gate report when live target probes are unavailable",
+  );
+  assert.equal(
+    nativeManualSessionScriptReport.staleOpenRerunGateReportBlockCheck.stoppedBeforePrepareMessage,
+    true,
+    "native manual session script stale-open rerun gate check must stop before adb-backed prepare output",
+  );
+} else {
+  assert.equal(
+    nativeManualSessionScriptReport.staleOpenRerunGateReportBlockCheck.skipped,
+    true,
+    "native manual session script stale-open rerun gate negative check must skip when a live native target signal is available",
+  );
+}
 for (const command of nativeManualNextActionPreparePhase.commands) {
   assert(nativeManualSessionScript.includes(command), `native manual session script is missing prepare command: ${command}`);
 }

@@ -413,6 +413,7 @@ const assertions = [
   "generated session shell executes parsed session commands directly without bash -lc",
   "generated session shell rejects unsupported or duplicated parsed commands before execution",
   "generated session shell blocks adb-backed preflight and execution while the native rerun gate is closed",
+  "generated session shell rechecks live native target availability before trusting an open rerun gate report",
   "generated session shell requires MANUAL_NATIVE_RESULTS_PATH before executing result readiness or apply finalization commands",
   "generated session shell rejects placeholder, missing, live, template, draft, skeleton, and report paths before finalization commands",
   "generated session shell requires RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 before all-phase finalization",
@@ -1205,6 +1206,8 @@ const sessionLines = [
   "  fi",
   `  node - ${shellQuote(NATIVE_TARGET_SIGNAL_REPORT_ARTIFACT)} <<'NODE'`,
   "const fs = require('node:fs');",
+  "const path = require('node:path');",
+  "const { spawnSync } = require('node:child_process');",
   "const reportPath = process.argv[2];",
   "let report;",
   "try {",
@@ -1216,7 +1219,28 @@ const sessionLines = [
   "}",
   "const gate = report.rerunGate || {};",
   "if (gate.shouldRepeatBlockedNativeAttempts === true) {",
-  "  process.exit(0);",
+  `  const sdkRoot = process.env.ANDROID_SDK_ROOT || process.env.ANDROID_HOME || ${JSON.stringify(SDK_ROOT)};`,
+  "  const runProbe = (command, args) => spawnSync(command, args, { encoding: 'utf8', timeout: 15000 });",
+  "  const adbResult = runProbe(path.join(sdkRoot, 'platform-tools', 'adb'), ['devices', '-l']);",
+  "  const adbLines = String(adbResult.stdout || '').split(/\\r?\\n/).map((line) => line.trim()).filter(Boolean);",
+  "  const onlineAdbDevices = adbLines.filter((line) => !line.startsWith('List of devices') && /\\sdevice(?:\\s|$)/.test(line));",
+  "  const devKvmExists = fs.existsSync('/dev/kvm');",
+  "  const accelResult = runProbe(path.join(sdkRoot, 'emulator', 'emulator'), ['-accel-check']);",
+  "  const hardwareAcceleratedEmulatorAvailable = devKvmExists && accelResult.status === 0;",
+  "  if (onlineAdbDevices.length > 0 || hardwareAcceleratedEmulatorAvailable) {",
+  "    process.exit(0);",
+  "  }",
+  "  console.error('Native rerun gate report is open but no live native target signal is currently available.');",
+  "  console.error(`Live adb online devices: ${onlineAdbDevices.length}`);",
+  "  console.error(`Live /dev/kvm exists: ${devKvmExists}`);",
+  "  console.error(`Live emulator acceleration available: ${hardwareAcceleratedEmulatorAvailable}`);",
+  "  console.error('Acceptable new native target signals:');",
+  "  const openGateSignals = Array.isArray(gate.acceptableNewSignals) ? gate.acceptableNewSignals : [];",
+  "  for (const signal of openGateSignals) {",
+  "    console.error(`- ${signal}`);",
+  "  }",
+  "  console.error(`Refresh command: npm run test:native-target-signal`);",
+  "  process.exit(1);",
   "}",
   "console.error(`Native rerun gate is closed: ${gate.status || 'unknown'}`);",
   "console.error(`Native rerun gate reason: ${gate.reason || 'Refresh npm run test:native-target-signal before native/manual execution.'}`);",
@@ -2131,6 +2155,58 @@ const capturePreflightRerunGateBlockCheck = {
   ...rerunGateExecutionBlockChecks[1],
   stoppedBeforeCaptureHelper: rerunGateExecutionBlockChecks[1].stoppedBeforePhaseWork,
 };
+const staleOpenRerunGateReportBlockCheck = (() => {
+  const tempReportPath = path.join(ARTIFACT_DIR, `.tmp-native-target-signal-open-${process.pid}.json`);
+  const tempScriptPath = path.join(ARTIFACT_DIR, `.tmp-native-manual-device-session-open-gate-${process.pid}.sh`);
+  try {
+    const openReport = {
+      rerunGate: {
+        ...deviceReadinessSummary.rerunGate,
+        status: "native_target_signal_available",
+        shouldRepeatBlockedNativeAttempts: true,
+      },
+    };
+    writeFileSync(tempReportPath, `${JSON.stringify(openReport, null, 2)}\n`);
+    const mutatedScript = sessionScript.replace(NATIVE_TARGET_SIGNAL_REPORT_ARTIFACT, path.relative(process.cwd(), tempReportPath));
+    writeFileSync(tempScriptPath, mutatedScript);
+    chmodSync(tempScriptPath, 0o755);
+    const result = runSessionScriptPath(tempScriptPath, {
+      NATIVE_SESSION_PHASE: "prepare",
+      RUN_NATIVE_SESSION: "1",
+    });
+    const liveTargetCurrentlyUnavailable =
+      !deviceReadinessSummary.rerunGate.hasOnlineAdbDevice && !deviceReadinessSummary.rerunGate.hasHardwareAcceleratedEmulator;
+    return {
+      name: "stale-open-rerun-gate-report",
+      skipped: !liveTargetCurrentlyUnavailable,
+      exitCode: result.status,
+      signal: result.signal,
+      stdoutTail: outputTail(result.stdout),
+      stderrTail: outputTail(result.stderr),
+      staleOpenReportRejected:
+        liveTargetCurrentlyUnavailable &&
+        result.status !== 0 &&
+        result.stderr.includes("Native rerun gate report is open but no live native target signal is currently available.") &&
+        result.stderr.includes("Refresh command: npm run test:native-target-signal"),
+      stoppedBeforePrepareMessage: !result.stdout.includes("Preparing connected native target."),
+    };
+  } finally {
+    rmSync(tempReportPath, { force: true });
+    rmSync(tempScriptPath, { force: true });
+  }
+})();
+if (!staleOpenRerunGateReportBlockCheck.skipped) {
+  assert.equal(
+    staleOpenRerunGateReportBlockCheck.staleOpenReportRejected,
+    true,
+    "session script must reject an open rerun gate report when live native target probes are unavailable",
+  );
+  assert.equal(
+    staleOpenRerunGateReportBlockCheck.stoppedBeforePrepareMessage,
+    true,
+    "session script stale-open rerun gate check must stop before adb-backed prepare output",
+  );
+}
 for (const check of rerunGateExecutionBlockChecks) {
   if (!deviceReadinessSummary.rerunGate.shouldRepeatBlockedNativeAttempts) {
     assert.equal(
@@ -2255,8 +2331,9 @@ let report = {
       report: NATIVE_TARGET_SIGNAL_REPORT_ARTIFACT,
       commandBeforeExecution: "npm run test:native-target-signal",
       field: "rerunGate.shouldRepeatBlockedNativeAttempts",
+      liveSignalRecheck: "online adb device or hardware-accelerated emulator",
       behavior:
-        "adb-backed session phases read the current native target signal report at execution time instead of relying on the generation-time rerun gate snapshot",
+        "adb-backed session phases read the current native target signal report at execution time, then recheck live adb/KVM target availability before trusting an open rerun gate report",
     },
     androidSdkPathBootstrap: {
       defaultAndroidSdkRoot: SDK_ROOT,
@@ -2291,6 +2368,7 @@ let report = {
   deviceReadinessSummary,
   rerunGateExecutionBlockCheck,
   rerunGateExecutionBlockChecks,
+  staleOpenRerunGateReportBlockCheck,
   capturePreflightRerunGateBlockCheck,
   resultEntrySummary,
   resultEntryCompletionBoundary: resultEntryChecklistReport.completionBoundary,

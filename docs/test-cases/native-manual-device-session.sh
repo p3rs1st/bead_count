@@ -186,6 +186,8 @@ require_native_rerun_gate_open() {
   fi
   node - 'docs/test-cases/native-target-signal-report.json' <<'NODE'
 const fs = require('node:fs');
+const path = require('node:path');
+const { spawnSync } = require('node:child_process');
 const reportPath = process.argv[2];
 let report;
 try {
@@ -197,7 +199,28 @@ try {
 }
 const gate = report.rerunGate || {};
 if (gate.shouldRepeatBlockedNativeAttempts === true) {
-  process.exit(0);
+  const sdkRoot = process.env.ANDROID_SDK_ROOT || process.env.ANDROID_HOME || "/data00/home/liucaiyu/Android/Sdk";
+  const runProbe = (command, args) => spawnSync(command, args, { encoding: 'utf8', timeout: 15000 });
+  const adbResult = runProbe(path.join(sdkRoot, 'platform-tools', 'adb'), ['devices', '-l']);
+  const adbLines = String(adbResult.stdout || '').split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+  const onlineAdbDevices = adbLines.filter((line) => !line.startsWith('List of devices') && /\sdevice(?:\s|$)/.test(line));
+  const devKvmExists = fs.existsSync('/dev/kvm');
+  const accelResult = runProbe(path.join(sdkRoot, 'emulator', 'emulator'), ['-accel-check']);
+  const hardwareAcceleratedEmulatorAvailable = devKvmExists && accelResult.status === 0;
+  if (onlineAdbDevices.length > 0 || hardwareAcceleratedEmulatorAvailable) {
+    process.exit(0);
+  }
+  console.error('Native rerun gate report is open but no live native target signal is currently available.');
+  console.error(`Live adb online devices: ${onlineAdbDevices.length}`);
+  console.error(`Live /dev/kvm exists: ${devKvmExists}`);
+  console.error(`Live emulator acceleration available: ${hardwareAcceleratedEmulatorAvailable}`);
+  console.error('Acceptable new native target signals:');
+  const openGateSignals = Array.isArray(gate.acceptableNewSignals) ? gate.acceptableNewSignals : [];
+  for (const signal of openGateSignals) {
+    console.error(`- ${signal}`);
+  }
+  console.error(`Refresh command: npm run test:native-target-signal`);
+  process.exit(1);
 }
 console.error(`Native rerun gate is closed: ${gate.status || 'unknown'}`);
 console.error(`Native rerun gate reason: ${gate.reason || 'Refresh npm run test:native-target-signal before native/manual execution.'}`);
