@@ -16,7 +16,18 @@ type CommandResult = {
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-host-capability-report.json");
 const MARKDOWN_OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-host-capability.md");
-const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
+const DEFAULT_SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
+const resolveSdkRoot = () => {
+  if (process.env.ANDROID_SDK_ROOT) {
+    return { root: process.env.ANDROID_SDK_ROOT, source: "ANDROID_SDK_ROOT" as const };
+  }
+  if (process.env.ANDROID_HOME) {
+    return { root: process.env.ANDROID_HOME, source: "ANDROID_HOME" as const };
+  }
+  return { root: DEFAULT_SDK_ROOT, source: "default" as const };
+};
+const resolvedSdk = resolveSdkRoot();
+const SDK_ROOT = resolvedSdk.root;
 const ADB = path.join(SDK_ROOT, "platform-tools", "adb");
 const EMULATOR = path.join(SDK_ROOT, "emulator", "emulator");
 const sourceSnapshotPaths = ["scripts/verify-native-host-capability.ts", "scripts/stableGeneratedReport.ts"] as const;
@@ -154,6 +165,8 @@ let report = {
   },
   androidSdk: {
     root: SDK_ROOT,
+    rootSource: resolvedSdk.source,
+    defaultRoot: DEFAULT_SDK_ROOT,
     adbPath: ADB,
     adbExists: existsSync(ADB),
     emulatorPath: EMULATOR,
@@ -244,6 +257,10 @@ assert.equal(
 );
 assert.equal(report.androidSdk.adbExists, true, "host capability report must confirm the configured adb binary exists");
 assert.equal(report.androidSdk.emulatorExists, true, "host capability report must confirm the configured emulator binary exists");
+assert(
+  ["ANDROID_SDK_ROOT", "ANDROID_HOME", "default"].includes(report.androidSdk.rootSource),
+  "host capability report must record where the Android SDK root came from",
+);
 assert.equal(report.avdList.names.length, report.avdList.count, "host capability AVD count must match parsed names");
 assert(
   report.avdList.count >= 0,
@@ -279,6 +296,7 @@ writeFileSync(
     `- /dev/kvm exists: ${report.kvm.devKvmExists}`,
     `- KVM module exists: ${report.kvm.kvmModuleExists}`,
     `- Android SDK root: ${report.androidSdk.root}`,
+    `- Android SDK root source: ${report.androidSdk.rootSource}`,
     `- ADB binary exists: ${report.androidSdk.adbExists}`,
     `- Emulator binary exists: ${report.androidSdk.emulatorExists}`,
     `- AVD count: ${report.avdList.count}`,

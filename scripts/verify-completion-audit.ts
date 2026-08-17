@@ -7508,6 +7508,8 @@ const nativeHostCapabilityReport = JSON.parse(readText("docs/test-cases/native-h
   };
   androidSdk: {
     root: string;
+    rootSource: "ANDROID_SDK_ROOT" | "ANDROID_HOME" | "default";
+    defaultRoot: string;
     adbPath: string;
     adbExists: boolean;
     emulatorPath: string;
@@ -14232,6 +14234,15 @@ assert.equal(
   "native host capability report must record the configured Android SDK root",
 );
 assert.equal(
+  nativeHostCapabilityReport.androidSdk.defaultRoot,
+  "/data00/home/liucaiyu/Android/Sdk",
+  "native host capability report must record the default Android SDK root",
+);
+assert(
+  ["ANDROID_SDK_ROOT", "ANDROID_HOME", "default"].includes(nativeHostCapabilityReport.androidSdk.rootSource),
+  "native host capability report must record the Android SDK root source",
+);
+assert.equal(
   nativeHostCapabilityReport.androidSdk.adbExists,
   true,
   "native host capability report must confirm the configured adb binary exists",
@@ -14308,6 +14319,7 @@ assert(
 assert(
   nativeHostCapabilityMarkdown.includes("not completion evidence") &&
     nativeHostCapabilityMarkdown.includes(nativeHostCapabilityReport.recommendedRoute) &&
+    nativeHostCapabilityMarkdown.includes(`Android SDK root source: ${nativeHostCapabilityReport.androidSdk.rootSource}`) &&
     nativeHostCapabilityMarkdown.includes(`AVD count: ${nativeHostCapabilityReport.avdList.count}`),
   "native host capability markdown must expose the non-completion boundary and recommended route",
 );
