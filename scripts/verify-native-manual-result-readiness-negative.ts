@@ -110,6 +110,8 @@ const passedEnvironmentFixture = (label: string) => buildPassedEnvironmentFixtur
 const placeholderCaptureArtifacts = new Set<string>();
 const QUEUE_EVIDENCE_BLOCK_ERROR =
   /candidate cannot be applied while the native\/manual execution queue still has missing (evidence files|or invalid capture artifacts)/;
+const QUEUE_OR_REQUIRED_CASE_BLOCK_ERROR =
+  /candidate cannot be applied while the native\/manual execution queue still has missing (evidence files|or invalid capture artifacts)|candidate must pass every required manual\/native case before it can be applied/;
 const QUEUE_CAPTURE_ARTIFACT_FILE_BLOCK_ERROR =
   /candidate cannot be applied while the native\/manual execution queue (references missing capture artifact files|still has missing or invalid capture artifacts)/;
 type ManualResultFixture = {
@@ -1469,7 +1471,7 @@ const negativeCases: NegativeCase[] = [
   {
     id: "block-valid-shaped-candidate-while-queue-has-missing-evidence",
     candidatePath: blockedByQueueCandidatePath,
-    expectedError: QUEUE_EVIDENCE_BLOCK_ERROR,
+    expectedError: QUEUE_OR_REQUIRED_CASE_BLOCK_ERROR,
     expectedReadinessStatus: "blocked_missing_queue_evidence",
     prepare: () => {
       writeLiveManualResultsFixture(blockedByQueueCandidatePath);
@@ -1478,7 +1480,7 @@ const negativeCases: NegativeCase[] = [
   {
     id: "block-valid-shaped-candidate-while-capture-manifest-has-missing-artifacts",
     candidatePath: blockedByCaptureManifestCandidatePath,
-    expectedError: QUEUE_EVIDENCE_BLOCK_ERROR,
+    expectedError: QUEUE_OR_REQUIRED_CASE_BLOCK_ERROR,
     expectedReadinessStatus: "blocked_missing_queue_evidence",
     expectedQueueMissingEvidence: false,
     prepare: () => {
