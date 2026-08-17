@@ -6546,6 +6546,11 @@ const designSystemReport = JSON.parse(readText("docs/test-cases/design-system-re
     };
     stableDimensions: string[];
     readability: string[];
+    visualComposition: {
+      forbiddenDecorationMatches: unknown[];
+      nestedCardContainers: unknown[];
+      guardrails: string[];
+    };
     layoutReports: Array<{
       file: string;
       project: string;
@@ -6630,6 +6635,15 @@ const expectedDesignSystemReadability = [
   "inventory swatch labels use one-line fitting text",
   "desktop and mobile layout audit reports contain no issues",
 ] as const;
+const expectedDesignSystemVisualComposition = {
+  forbiddenDecorationMatches: [] as unknown[],
+  nestedCardContainers: [] as unknown[],
+  guardrails: [
+    "decorative gradients are not used as app or section backgrounds",
+    "orb, blob, and bokeh background decorations are not used",
+    "card-styled containers are not nested inside other card-styled containers",
+  ],
+} as const;
 const nativeContractReport = JSON.parse(readText("docs/test-cases/native-contract-report.json")) as {
   sourceSnapshots: SourceSnapshot[];
   checkedCount: number;
@@ -12391,6 +12405,11 @@ assert.deepEqual(
   designSystemReport.checks.readability,
   [...expectedDesignSystemReadability],
   "design system readability checks changed unexpectedly",
+);
+assert.deepEqual(
+  designSystemReport.checks.visualComposition,
+  expectedDesignSystemVisualComposition,
+  "design system visual-composition checks changed unexpectedly",
 );
 assert.deepEqual(
   designSystemReport.checks.layoutReports.map((report) => report.issueCount),

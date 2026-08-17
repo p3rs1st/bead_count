@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-15T10:08:34.252Z",
+  "generatedAt": "2026-08-17T09:53:41.072Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-design-system.ts",
-      "sha256": "3ffb73685b265c916a37854aa6eb3f1c73b2d757c150d514c1dcec97b758eb0c"
+      "sha256": "78378bb0f7c681dfa8913a0f435b99962ee876faa308cf5a70beb718d790075e"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -109,6 +109,15 @@
       "inventory swatch labels use one-line fitting text",
       "desktop and mobile layout audit reports contain no issues"
     ],
+    "visualComposition": {
+      "forbiddenDecorationMatches": [],
+      "nestedCardContainers": [],
+      "guardrails": [
+        "decorative gradients are not used as app or section backgrounds",
+        "orb, blob, and bokeh background decorations are not used",
+        "card-styled containers are not nested inside other card-styled containers"
+      ]
+    },
     "layoutReports": [
       {
         "file": "docs/test-cases/ui/desktop-layout-audit-report.json",

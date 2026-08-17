@@ -71,6 +71,69 @@ const familyCounts = hexColors.reduce<Record<string, number>>((counts, hex) => {
 const accentFamilyOrder = ["green", "blue", "red", "amber", "mixed", "teal"] as const;
 const accentFamilies = accentFamilyOrder.filter((family) => (familyCounts[family] ?? 0) > 0);
 
+const lineNumberAt = (source: string, index: number) => source.slice(0, index).split(/\r?\n/).length;
+const forbiddenVisualDecorations = [
+  {
+    id: "gradient",
+    pattern: /\b(?:LinearGradient|linearGradient|gradient)\b/g,
+  },
+  {
+    id: "orb-blob-bokeh",
+    pattern: /\b(?:orb|blob|bokeh)\b/gi,
+  },
+  {
+    id: "decorative-background-layer",
+    pattern: /\b(?:decorativeBackground|backgroundLayer|backgroundOrb|heroBackground)\b/g,
+  },
+] as const;
+const forbiddenVisualDecorationMatches = forbiddenVisualDecorations.flatMap(({ id, pattern }) =>
+  Array.from(appSource.matchAll(pattern)).map((match) => ({
+    id,
+    line: lineNumberAt(appSource, match.index ?? 0),
+    match: match[0],
+  })),
+);
+const findNestedCardContainers = (source: string) => {
+  const nested: Array<{
+    line: number;
+    parent: string[];
+    child: string[];
+  }> = [];
+  const viewStack: Array<{ cardStyles: string[] }> = [];
+  const tokenPattern = /<View\b[\s\S]*?\/?>|<\/View>/g;
+  for (const match of source.matchAll(tokenPattern)) {
+    const token = match[0];
+    if (token === "</View>") {
+      viewStack.pop();
+      continue;
+    }
+
+    const cardStyles = Array.from(token.matchAll(/\bstyles\.([A-Za-z0-9_]*Card)\b/g)).map((styleMatch) => styleMatch[1]);
+    const parentCard = [...viewStack].reverse().find((entry) => entry.cardStyles.length > 0);
+    if (cardStyles.length > 0 && parentCard) {
+      nested.push({
+        line: lineNumberAt(source, match.index ?? 0),
+        parent: parentCard.cardStyles,
+        child: cardStyles,
+      });
+    }
+    if (!/\/>$/.test(token)) {
+      viewStack.push({ cardStyles });
+    }
+  }
+  return nested;
+};
+const nestedCardContainers = findNestedCardContainers(appSource);
+const expectedVisualComposition = {
+  forbiddenDecorationMatches: [] as typeof forbiddenVisualDecorationMatches,
+  nestedCardContainers: [] as typeof nestedCardContainers,
+  guardrails: [
+    "decorative gradients are not used as app or section backgrounds",
+    "orb, blob, and bokeh background decorations are not used",
+    "card-styled containers are not nested inside other card-styled containers",
+  ],
+} as const;
+
 const numericValues = (property: string) =>
   Array.from(styleBlock.matchAll(new RegExp(`${property}:\\s*(-?\\d+(?:\\.\\d+)?)`, "g"))).map((match) => Number(match[1]));
 const borderRadii = numericValues("borderRadius");
@@ -428,6 +491,15 @@ assert.equal(appSource.includes("letterSpacing"), false, "UI must not use negati
 assert.equal(/fontSize:\s*windowSize|fontSize:\s*window\.innerWidth|fontSize:\s*Dimensions/.test(appSource), false, "font sizes must not scale with viewport width");
 assert.deepEqual(
   {
+    forbiddenDecorationMatches: forbiddenVisualDecorationMatches,
+    nestedCardContainers,
+    guardrails: expectedVisualComposition.guardrails,
+  },
+  expectedVisualComposition,
+  "visual composition guardrails changed unexpectedly",
+);
+assert.deepEqual(
+  {
     count: borderRadii.length,
     max: Math.max(...borderRadii),
   },
@@ -577,6 +649,11 @@ let report = {
       "inventory swatch labels use one-line fitting text",
       "desktop and mobile layout audit reports contain no issues",
     ],
+    visualComposition: {
+      forbiddenDecorationMatches: forbiddenVisualDecorationMatches,
+      nestedCardContainers,
+      guardrails: [...expectedVisualComposition.guardrails],
+    },
     layoutReports,
   },
   completionBoundary,
