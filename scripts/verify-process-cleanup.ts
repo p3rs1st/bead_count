@@ -33,6 +33,15 @@ type CompletionBoundary = {
   blockedUntil: string;
 };
 
+type ProcessScanSummary = {
+  command: string;
+  exitCode: number | null;
+  signal: NodeJS.Signals | null;
+  hadRows: boolean;
+  matchedProcessCount: number;
+  lingeringReasonCounts: Record<string, number>;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "process-cleanup-report.json");
 const sourceSnapshotPaths = [
@@ -146,6 +155,18 @@ const matchedProcesses: MatchedProcess[] = rows
   })
   .filter((row): row is MatchedProcess => Boolean(row))
   .sort((left, right) => left.pid - right.pid);
+const lingeringReasonCounts = matchedProcesses.reduce<Record<string, number>>((counts, row) => {
+  counts[row.reason] = (counts[row.reason] ?? 0) + 1;
+  return counts;
+}, {});
+const processScanSummary: ProcessScanSummary = {
+  command: "ps -eo pid,ppid,stat,comm,args",
+  exitCode: psResult.status,
+  signal: psResult.signal,
+  hadRows: rows.length >= minScannedProcessCount,
+  matchedProcessCount: matchedProcesses.length,
+  lingeringReasonCounts,
+};
 
 assert.equal(completionBoundary.isCompletionEvidence, false, "process cleanup report must not be completion evidence");
 assert.equal(completionBoundary.processHygieneOnly, true, "process cleanup report must identify process-hygiene-only scope");
@@ -190,12 +211,13 @@ let report = {
   processScanHadRows: rows.length >= minScannedProcessCount,
   excludedVerifierProcess: true,
   expectedMatchedCommands,
+  processScanSummary,
   matchedProcesses,
   ps: {
     command: "ps -eo pid,ppid,stat,comm,args",
     exitCode: psResult.status,
     signal: psResult.signal,
-    stdoutTail: outputTail(psResult.stdout),
+    stdoutTail: matchedProcesses.length > 0 ? outputTail(psResult.stdout) : [],
     stderrTail: outputTail(psResult.stderr),
   },
   assertions: [

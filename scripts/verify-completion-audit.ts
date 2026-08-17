@@ -1172,6 +1172,14 @@ type ProcessCleanupReport = {
   processScanHadRows: boolean;
   excludedVerifierProcess: boolean;
   expectedMatchedCommands: string[];
+  processScanSummary: {
+    command: string;
+    exitCode: number | null;
+    signal: string | null;
+    hadRows: boolean;
+    matchedProcessCount: number;
+    lingeringReasonCounts: Record<string, number>;
+  };
   matchedProcesses: Array<{
     pid: number;
     ppid: number;
@@ -1180,6 +1188,13 @@ type ProcessCleanupReport = {
     args: string;
     reason: string;
   }>;
+  ps: {
+    command: string;
+    exitCode: number | null;
+    signal: string | null;
+    stdoutTail: string[];
+    stderrTail: string[];
+  };
   assertions: string[];
   completionBoundary: ProcessCleanupCompletionBoundary;
   limitation: string;
@@ -10604,6 +10619,23 @@ assert.equal(
   "process cleanup report must document that it excludes its own verifier process",
 );
 assert.deepEqual(processCleanupReport.matchedProcesses, [], "process cleanup report must not contain lingering process matches");
+assert.deepEqual(
+  processCleanupReport.processScanSummary,
+  {
+    command: "ps -eo pid,ppid,stat,comm,args",
+    exitCode: 0,
+    signal: null,
+    hadRows: true,
+    matchedProcessCount: 0,
+    lingeringReasonCounts: {},
+  },
+  "successful process cleanup report must keep a stable scan summary",
+);
+assert.deepEqual(
+  processCleanupReport.ps.stdoutTail,
+  [],
+  "successful process cleanup report must not persist volatile ps stdout tails",
+);
 assert.deepEqual(
   processCleanupReport.completionBoundary,
   expectedProcessCleanupCompletionBoundary,
