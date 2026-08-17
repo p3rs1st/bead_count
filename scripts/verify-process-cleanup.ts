@@ -44,6 +44,7 @@ const sourceSnapshotPaths = [
 const repoRoot = process.cwd();
 const currentPid = process.pid;
 const parentPid = process.ppid;
+const minScannedProcessCount = 1;
 const expectedMatchedCommands = [
   "expo start",
   "@expo/cli start",
@@ -179,14 +180,15 @@ assert.deepEqual(
   [],
   "Expo, Metro, Playwright, and native/manual helper processes must not be left running after verification commands",
 );
+assert.equal(rows.length >= minScannedProcessCount, true, "process cleanup scan must inspect at least one process row");
 
 let report = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
-  processCount: rows.length,
-  checkedCurrentPid: currentPid,
-  checkedParentPid: parentPid,
+  scannedProcessesAtLeast: minScannedProcessCount,
+  processScanHadRows: rows.length >= minScannedProcessCount,
+  excludedVerifierProcess: true,
   expectedMatchedCommands,
   matchedProcesses,
   ps: {

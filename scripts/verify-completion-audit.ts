@@ -1168,7 +1168,9 @@ type QaToolingReport = {
 type ProcessCleanupReport = {
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
-  processCount: number;
+  scannedProcessesAtLeast: number;
+  processScanHadRows: boolean;
+  excludedVerifierProcess: boolean;
   expectedMatchedCommands: string[];
   matchedProcesses: Array<{
     pid: number;
@@ -10591,7 +10593,15 @@ assertSourceSnapshotsCurrent(
   expectedProcessCleanupSourceSnapshotFiles,
 );
 assert.equal(processCleanupReport.passed, true, "process cleanup report must pass");
-assert(processCleanupReport.processCount > 0, "process cleanup report must include the number of scanned processes");
+assert(
+  processCleanupReport.scannedProcessesAtLeast > 0 && processCleanupReport.processScanHadRows,
+  "process cleanup report must prove the process scan inspected process rows",
+);
+assert.equal(
+  processCleanupReport.excludedVerifierProcess,
+  true,
+  "process cleanup report must document that it excludes its own verifier process",
+);
 assert.deepEqual(processCleanupReport.matchedProcesses, [], "process cleanup report must not contain lingering process matches");
 assert.deepEqual(
   processCleanupReport.completionBoundary,
