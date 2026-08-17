@@ -2699,6 +2699,7 @@ const expectedLocalAuditSourceSnapshotFiles = [
   "scripts/verify-native-target-handoff-consistency.ts",
   "scripts/verify-native-host-capability.ts",
   "scripts/verify-wireless-adb-target.ts",
+  "scripts/verify-wireless-adb-endpoint-reachability.ts",
   "scripts/verify-wireless-adb-preservation.ts",
   "scripts/wait-native-target-signal.ts",
   "scripts/verify-native-target-wait.ts",
@@ -2773,6 +2774,7 @@ const expectedLocalAuditSteps = [
   { id: "native-unblocker", command: "npm run test:native-unblocker" },
   { id: "native-host-capability", command: "npm run test:native-host-capability" },
   { id: "wireless-adb-target", command: "npm run test:wireless-adb-target" },
+  { id: "wireless-adb-endpoint-reachability", command: "npm run test:wireless-adb-endpoint-reachability" },
   { id: "wireless-adb-preservation", command: "npm run test:wireless-adb-preservation" },
   { id: "native-target-signal", command: "npm run test:native-target-signal" },
   { id: "native-target-wait", command: "npm run test:native-target-wait" },
@@ -2871,6 +2873,7 @@ const expectedTestEvidenceIntegritySourceSnapshotFiles = [
   "scripts/verify-process-cleanup.ts",
   "scripts/nativeManualProtectedArtifacts.ts",
   "scripts/nativeManualResultArtifacts.ts",
+  "scripts/verify-wireless-adb-endpoint-reachability.ts",
   "scripts/stableGeneratedReport.ts",
   "scripts/verify-readme-entrypoint.ts",
   "scripts/verify-native-manual-blocker-action-matrix.ts",
@@ -2884,9 +2887,9 @@ const expectedTestEvidenceIntegritySourceSnapshotFiles = [
 const expectedTestEvidenceCountsByExtension = {
   ".err": 10,
   ".jpg": 9,
-  ".json": 102,
+  ".json": 103,
   ".log": 8,
-  ".md": 10,
+  ".md": 11,
   ".mp4": 1,
   ".pid": 8,
   ".png": 72,
@@ -5710,6 +5713,7 @@ const requiredFiles = [
   "scripts/verify-native-target-handoff-consistency.ts",
   "scripts/verify-native-host-capability.ts",
   "scripts/verify-wireless-adb-target.ts",
+  "scripts/verify-wireless-adb-endpoint-reachability.ts",
   "scripts/verify-wireless-adb-preservation.ts",
   "scripts/stableGeneratedReport.ts",
   "scripts/verify-native-device-evidence.ts",
@@ -5776,6 +5780,8 @@ const requiredFiles = [
   "docs/test-cases/native-host-capability.md",
   "docs/test-cases/wireless-adb-target-report.json",
   "docs/test-cases/wireless-adb-target.md",
+  "docs/test-cases/wireless-adb-endpoint-reachability-report.json",
+  "docs/test-cases/wireless-adb-endpoint-reachability.md",
   "docs/test-cases/wireless-adb-preservation-report.json",
   "docs/test-cases/native-device-evidence-report.json",
   "docs/test-cases/native-fixture-staging-report.json",
@@ -7635,6 +7641,73 @@ const wirelessAdbTargetReport = JSON.parse(readText("docs/test-cases/wireless-ad
   limitation: string;
 };
 const wirelessAdbTargetMarkdown = readText("docs/test-cases/wireless-adb-target.md");
+const wirelessAdbEndpointReachabilityReport = JSON.parse(
+  readText("docs/test-cases/wireless-adb-endpoint-reachability-report.json"),
+) as {
+  sourceSnapshots: SourceSnapshot[];
+  passed: boolean;
+  status: "adb_tcp_endpoint_reachable" | "no_reachable_adb_tcp_endpoint";
+  historicalEndpoints: {
+    sourcePaths: readonly string[];
+    endpoints: string[];
+    hostCount: number;
+    hosts: string[];
+  };
+  probes: {
+    tcpTimeoutMs: number;
+    pingResults: Array<{
+      host: string;
+      route: {
+        command: string;
+        exitCode: number | null;
+        signal: NodeJS.Signals | null;
+        stdoutTail: string[];
+        stderrTail: string[];
+      };
+      ping: {
+        command: string;
+        exitCode: number | null;
+        signal: NodeJS.Signals | null;
+        stdoutTail: string[];
+        stderrTail: string[];
+      };
+    }>;
+    tcpResults: Array<{
+      endpoint: string;
+      host: string;
+      port: number;
+      status: "tcp_connect_ok" | "tcp_timeout" | "tcp_error";
+      detail: string;
+      durationMs: number;
+    }>;
+  };
+  summary: {
+    reachableHosts: string[];
+    connectableEndpoints: string[];
+    historicalEndpointCount: number;
+    reachableHostCount: number;
+    connectableEndpointCount: number;
+    localNativeTargetSignalAvailable: boolean;
+  };
+  recommendedCommands: string[];
+  completionBoundary: {
+    isCompletionEvidence: boolean;
+    networkReachabilityOnly: boolean;
+    runsAdbConnect: boolean;
+    launchesApp: boolean;
+    installsApp: boolean;
+    executesNativeManualCases: boolean;
+    collectsNativeEvidence: boolean;
+    createsOrAppliesCompletedCandidate: boolean;
+    editsLiveManualResults: boolean;
+    recordsManualCaseEvidence: boolean;
+    requiresRealNativeManualEvidence: boolean;
+    requiresZeroBlockerCompletionAudit: boolean;
+    blockedUntil: string;
+  };
+  limitation: string;
+};
+const wirelessAdbEndpointReachabilityMarkdown = readText("docs/test-cases/wireless-adb-endpoint-reachability.md");
 const nativeDeviceEvidenceReport = JSON.parse(readText("docs/test-cases/native-device-evidence-report.json")) as {
   sourceSnapshots: SourceSnapshot[];
   appSourceFingerprint: AppSourceFingerprint;
@@ -14498,6 +14571,64 @@ assert(
     wirelessAdbTargetMarkdown.includes("Pair codes are not written") &&
     wirelessAdbTargetMarkdown.includes(wirelessAdbTargetReport.recommendedCommands.discover),
   "wireless adb markdown must expose the non-completion boundary, secret boundary, and discovery command",
+);
+assertSourceSnapshotsCurrent(
+  "wireless adb endpoint reachability report",
+  wirelessAdbEndpointReachabilityReport.sourceSnapshots,
+  [
+    "scripts/verify-wireless-adb-endpoint-reachability.ts",
+    "scripts/nativeManualResultArtifacts.ts",
+    "scripts/stableGeneratedReport.ts",
+  ],
+);
+assert.equal(wirelessAdbEndpointReachabilityReport.passed, true, "wireless adb endpoint reachability report must pass");
+assert.equal(
+  wirelessAdbEndpointReachabilityReport.summary.historicalEndpointCount,
+  wirelessAdbEndpointReachabilityReport.historicalEndpoints.endpoints.length,
+  "wireless adb endpoint reachability historical endpoint count must match extracted endpoints",
+);
+assert.equal(
+  wirelessAdbEndpointReachabilityReport.summary.reachableHostCount,
+  wirelessAdbEndpointReachabilityReport.summary.reachableHosts.length,
+  "wireless adb endpoint reachability reachable host count must match summary hosts",
+);
+assert.equal(
+  wirelessAdbEndpointReachabilityReport.summary.connectableEndpointCount,
+  wirelessAdbEndpointReachabilityReport.summary.connectableEndpoints.length,
+  "wireless adb endpoint reachability connectable endpoint count must match summary endpoints",
+);
+assert.equal(
+  wirelessAdbEndpointReachabilityReport.summary.localNativeTargetSignalAvailable,
+  false,
+  "wireless adb endpoint reachability must not create a local native target signal",
+);
+assert.equal(
+  wirelessAdbEndpointReachabilityReport.completionBoundary.isCompletionEvidence,
+  false,
+  "wireless adb endpoint reachability must not be completion evidence",
+);
+assert(
+  wirelessAdbEndpointReachabilityReport.completionBoundary.networkReachabilityOnly &&
+    !wirelessAdbEndpointReachabilityReport.completionBoundary.runsAdbConnect &&
+    !wirelessAdbEndpointReachabilityReport.completionBoundary.launchesApp &&
+    !wirelessAdbEndpointReachabilityReport.completionBoundary.installsApp &&
+    !wirelessAdbEndpointReachabilityReport.completionBoundary.executesNativeManualCases &&
+    !wirelessAdbEndpointReachabilityReport.completionBoundary.collectsNativeEvidence &&
+    !wirelessAdbEndpointReachabilityReport.completionBoundary.createsOrAppliesCompletedCandidate &&
+    !wirelessAdbEndpointReachabilityReport.completionBoundary.editsLiveManualResults &&
+    !wirelessAdbEndpointReachabilityReport.completionBoundary.recordsManualCaseEvidence,
+  "wireless adb endpoint reachability boundary must stay limited to network diagnostics",
+);
+assert(
+  /real device or stable simulator/.test(wirelessAdbEndpointReachabilityReport.completionBoundary.blockedUntil) &&
+    /completion audit has zero blockers/.test(wirelessAdbEndpointReachabilityReport.completionBoundary.blockedUntil),
+  "wireless adb endpoint reachability blockedUntil must preserve real native/manual and final audit requirements",
+);
+assert(
+  wirelessAdbEndpointReachabilityMarkdown.includes("diagnostic evidence only") &&
+    wirelessAdbEndpointReachabilityMarkdown.includes("does not run adb connect") &&
+    wirelessAdbEndpointReachabilityMarkdown.includes("Completion still requires real native/manual capture artifacts"),
+  "wireless adb endpoint reachability markdown must expose diagnostic-only and non-completion boundaries",
 );
 assertSourceSnapshotsCurrent(
   "native target signal wait report",
@@ -34255,6 +34386,7 @@ const requiredExportedSourceSnapshotKeys = [
   "nativeTargetHandoffConsistency",
   "nativeHostCapability",
   "wirelessAdbTarget",
+  "wirelessAdbEndpointReachability",
   "nativeDeviceEvidence",
   "nativeFixtureStaging",
   "nativeAppLaunchPrep",
@@ -34318,6 +34450,7 @@ const verifiedArtifactReportPaths = {
   nativeTargetHandoffConsistency: "docs/test-cases/native-target-handoff-consistency-report.json",
   nativeHostCapability: "docs/test-cases/native-host-capability-report.json",
   wirelessAdbTarget: "docs/test-cases/wireless-adb-target-report.json",
+  wirelessAdbEndpointReachability: "docs/test-cases/wireless-adb-endpoint-reachability-report.json",
   nativeDeviceEvidence: "docs/test-cases/native-device-evidence-report.json",
   nativeFixtureStaging: "docs/test-cases/native-fixture-staging-report.json",
   nativeAppLaunchPrep: "docs/test-cases/native-app-launch-prep-report.json",
@@ -34382,8 +34515,10 @@ const evidenceIntegrityGuardrailAudit = {
   },
   nativeEvidenceBoundary: {
     nativeUnblockerResult: nativeUnblockerReport.assessment.result,
-	    wirelessAdbTargetStatus: wirelessAdbTargetReport.status,
-	    wirelessAdbTargetSignalAvailable: wirelessAdbTargetReport.localNativeTargetSignalAvailable,
+    wirelessAdbTargetStatus: wirelessAdbTargetReport.status,
+    wirelessAdbTargetSignalAvailable: wirelessAdbTargetReport.localNativeTargetSignalAvailable,
+    wirelessAdbEndpointReachabilityStatus: wirelessAdbEndpointReachabilityReport.status,
+    wirelessAdbEndpointConnectableCount: wirelessAdbEndpointReachabilityReport.summary.connectableEndpointCount,
     nativeDeviceEvidenceResult: nativeDeviceEvidenceReport.assessment.result,
     nativeCaseEvidenceCaptureResult: nativeCaseEvidenceCaptureReport.assessment.result,
     rerunGateStatus: nativeUnblockerReport.rerunGate.status,
@@ -35105,6 +35240,15 @@ const currentNativeTargetSignalStatus = {
     pairingServiceCount: wirelessAdbTargetReport.after.adbMdns.pairingServiceCount,
     completionEvidence: wirelessAdbTargetReport.completionBoundary.isCompletionEvidence,
   },
+  wirelessAdbEndpointReachability: {
+    evidence: "docs/test-cases/wireless-adb-endpoint-reachability-report.json",
+    status: wirelessAdbEndpointReachabilityReport.status,
+    historicalEndpointCount: wirelessAdbEndpointReachabilityReport.summary.historicalEndpointCount,
+    reachableHostCount: wirelessAdbEndpointReachabilityReport.summary.reachableHostCount,
+    connectableEndpointCount: wirelessAdbEndpointReachabilityReport.summary.connectableEndpointCount,
+    localNativeTargetSignalAvailable: wirelessAdbEndpointReachabilityReport.summary.localNativeTargetSignalAvailable,
+    completionEvidence: wirelessAdbEndpointReachabilityReport.completionBoundary.isCompletionEvidence,
+  },
 };
 assert.equal(
   currentNativeTargetSignalStatus.hostCapability.completionEvidence,
@@ -35115,6 +35259,11 @@ assert.equal(
   currentNativeTargetSignalStatus.wirelessAdb.completionEvidence,
   false,
   "current native target signal status must keep wireless adb diagnostics out of completion evidence",
+);
+assert.equal(
+  currentNativeTargetSignalStatus.wirelessAdbEndpointReachability.completionEvidence,
+  false,
+  "current native target signal status must keep wireless adb endpoint reachability out of completion evidence",
 );
 assert.equal(
   currentNativeTargetSignalStatus.hostCapability.localNativeTargetSignalAvailable,
@@ -36549,6 +36698,12 @@ const finalCompletionDecisionAudit = {
       signal: "wireless-adb-target-generated",
       value: wirelessAdbTargetReport.passed,
       reason: wirelessAdbTargetReport.limitation,
+      completionEvidence: false,
+    },
+    {
+      signal: "wireless-adb-endpoint-reachability-generated",
+      value: wirelessAdbEndpointReachabilityReport.passed,
+      reason: wirelessAdbEndpointReachabilityReport.limitation,
       completionEvidence: false,
     },
     {
@@ -38259,7 +38414,7 @@ assert.equal(
   true,
   "final completion decision audit must expose that finalization requires a zero-blocker audit",
 );
-assert.equal(finalCompletionDecisionAudit.proxySignalsRejected.length, 73, "final completion decision audit must list rejected proxy signals");
+assert.equal(finalCompletionDecisionAudit.proxySignalsRejected.length, 74, "final completion decision audit must list rejected proxy signals");
 assert(
   finalCompletionDecisionAudit.proxySignalsRejected.every((signal) => signal.completionEvidence === false),
   "final completion decision audit must reject proxy signals as completion evidence",
@@ -38932,6 +39087,7 @@ const proxySignalCoverageMatrix = {
   nativeTargetHandoffConsistency: ["native-target-handoff-consistency-passed"],
   nativeHostCapability: ["native-host-capability-generated"],
   wirelessAdbTarget: ["wireless-adb-target-generated"],
+  wirelessAdbEndpointReachability: ["wireless-adb-endpoint-reachability-generated"],
   nativeDeviceEvidence: ["native-device-evidence-generated"],
   nativeFixtureStaging: ["native-fixture-staging-generated"],
   nativeAppLaunchPrep: ["native-app-launch-prep-generated"],
@@ -39140,6 +39296,7 @@ let report = {
       nativeTargetHandoffConsistency: nativeTargetHandoffConsistencyReport.sourceSnapshots,
       nativeHostCapability: nativeHostCapabilityReport.sourceSnapshots,
       wirelessAdbTarget: wirelessAdbTargetReport.sourceSnapshots,
+      wirelessAdbEndpointReachability: wirelessAdbEndpointReachabilityReport.sourceSnapshots,
       nativeDeviceEvidence: nativeDeviceEvidenceReport.sourceSnapshots,
       nativeFixtureStaging: nativeFixtureStagingReport.sourceSnapshots,
       nativeAppLaunchPrep: nativeAppLaunchPrepReport.sourceSnapshots,

@@ -181,6 +181,7 @@ type CompletionAuditReport = {
 };
 
 type RecaptureGuidanceReport = {
+  staleAppSourceRecapture?: StaleAppSourceRecapture;
   recommendedSession?: {
     staleSourceOnlyCapture?: StaleSourceOnlyCapture;
     shortcutExcludedCapture?: ShortcutExcludedCapture;
@@ -309,7 +310,40 @@ const handoffReport = readJson<RecaptureGuidanceReport>(HANDOFF_REPORT_PATH);
 const sessionScriptReport = readJson<RecaptureGuidanceReport>(SESSION_SCRIPT_REPORT_PATH);
 const matrix = completionAudit.nativeManualBlockerActionMatrix;
 const finalizationSummary = completionAudit.nativeManualFinalizationSequenceAudit.commandSequenceSummary;
-const blockerSummary = completionAudit.nativeManualBlockerSummary;
+const currentStaleAppSourceRecapture =
+  handoffReport.staleAppSourceRecapture ?? completionAudit.nativeManualBlockerSummary.staleAppSourceRecapture;
+const currentStaleSourceOnlyCapture =
+  nextActionsReport.recommendedSession?.staleSourceOnlyCapture ??
+  sessionScriptReport.script?.staleSourceOnlyCapture ??
+  handoffReport.recommendedSession?.staleSourceOnlyCapture ??
+  completionAudit.nativeManualBlockerSummary.staleSourceOnlyCapture;
+const currentShortcutExcludedCapture =
+  nextActionsReport.recommendedSession?.shortcutExcludedCapture ??
+  sessionScriptReport.script?.shortcutExcludedCapture ??
+  handoffReport.recommendedSession?.shortcutExcludedCapture ??
+  completionAudit.nativeManualBlockerSummary.shortcutExcludedCapture;
+const blockerSummary = {
+  ...completionAudit.nativeManualBlockerSummary,
+  staleAppSourceRecapture: currentStaleAppSourceRecapture,
+  staleSourceOnlyCapture: currentStaleSourceOnlyCapture,
+  shortcutExcludedCapture: currentShortcutExcludedCapture,
+};
+
+assert.equal(
+  currentStaleAppSourceRecapture.currentFingerprint,
+  handoffReport.staleAppSourceRecapture?.currentFingerprint,
+  "standalone blocker action matrix must use the current handoff stale app-source fingerprint",
+);
+assert.deepEqual(
+  normalizeCurrentFingerprintText(currentStaleSourceOnlyCapture),
+  normalizeCurrentFingerprintText(sessionScriptReport.script?.staleSourceOnlyCapture),
+  "standalone blocker action matrix stale-source shortcut must mirror the current session script",
+);
+assert.deepEqual(
+  normalizeCurrentFingerprintText(currentShortcutExcludedCapture),
+  normalizeCurrentFingerprintText(sessionScriptReport.script?.shortcutExcludedCapture),
+  "standalone blocker action matrix shortcut exclusions must mirror the current session script",
+);
 
 assert.equal(completionAudit.completionAchieved, false, "standalone blocker action matrix must not imply completion");
 assert.equal(matrix.blockerCount, completionAudit.blockerCount, "matrix blocker count must mirror completion audit");

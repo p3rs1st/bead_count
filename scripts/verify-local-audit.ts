@@ -105,6 +105,7 @@ const sourceSnapshotPaths = [
   "scripts/verify-native-target-handoff-consistency.ts",
   "scripts/verify-native-host-capability.ts",
   "scripts/verify-wireless-adb-target.ts",
+  "scripts/verify-wireless-adb-endpoint-reachability.ts",
   "scripts/verify-wireless-adb-preservation.ts",
   "scripts/wait-native-target-signal.ts",
   "scripts/verify-native-target-wait.ts",
@@ -426,6 +427,16 @@ const steps: Step[] = [
     requiredArtifacts: [
       "docs/test-cases/wireless-adb-target-report.json",
       "docs/test-cases/wireless-adb-target.md",
+    ],
+  },
+  {
+    id: "wireless-adb-endpoint-reachability",
+    command: "npm run test:wireless-adb-endpoint-reachability",
+    purpose:
+      "Check whether historical wireless adb hosts and ports are reachable before attempting guarded adb reconnects.",
+    requiredArtifacts: [
+      "docs/test-cases/wireless-adb-endpoint-reachability-report.json",
+      "docs/test-cases/wireless-adb-endpoint-reachability.md",
     ],
   },
   {
