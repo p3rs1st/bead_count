@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-18T22:25:00.230Z",
+  "generatedAt": "2026-08-18T22:56:46.568Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
-      "sha256": "2054669ffce5bf391624acefde38a0f5155c4ec9a363b6c926e6bcebf741f0d8"
+      "sha256": "2284d8640fd837c1944911e95c3ed48fda5a9510962b86cd0ecca058b22e1631"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -27,7 +27,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "ee0cfe3188569a0cb9094158c807268370cb82ccfb473fc20c95ab09382b1b06"
+      "sha256": "98340d9e46b0200d7722069008b0137f358c008e143149acc33cc0f9d6b3d08e"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -1453,11 +1453,11 @@
     "savedStatus": "native_target_signal_available",
     "currentRun": {
       "status": "still_blocked",
-      "attemptCount": 120,
-      "maxAttempts": 120,
-      "intervalSeconds": 5,
+      "attemptCount": 1,
+      "maxAttempts": 1,
+      "intervalSeconds": 1,
       "finalProbe": {
-        "checkedAt": "2026-08-18T21:59:24.254Z",
+        "checkedAt": "2026-08-18T22:51:00.061Z",
         "adb": {
           "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
           "exitCode": 0,
@@ -1486,6 +1486,47 @@
         "localTargetSignalAvailable": false
       },
       "isCompletionEvidence": false,
+      "requiresFreshTargetSignalReport": true
+    },
+    "preservedLatestRun": {
+      "reason": "existing_native_target_signal_available_report_preserved_to_avoid_downgrade",
+      "preservedAt": "2026-08-18T21:59:24.254Z",
+      "savedStatus": "native_target_signal_available",
+      "savedAttemptCount": 1,
+      "currentRunStatus": "still_blocked",
+      "currentRunAttemptCount": 120,
+      "currentRunMaxAttempts": 120,
+      "currentRunIntervalSeconds": 5,
+      "currentRunFinalProbe": {
+        "checkedAt": "2026-08-18T21:59:24.254Z",
+        "adb": {
+          "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+          "exitCode": 0,
+          "signal": null,
+          "stdoutTail": [
+            "List of devices attached"
+          ],
+          "stderrTail": [],
+          "onlineDeviceCount": 0,
+          "devices": []
+        },
+        "acceleration": {
+          "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+          "exitCode": 3,
+          "signal": null,
+          "stdoutTail": [
+            "accel:",
+            "3",
+            "KVM requires a CPU that supports vmx or svm",
+            "accel"
+          ],
+          "stderrTail": [],
+          "devKvmExists": false,
+          "hardwareAcceleratedEmulatorAvailable": false
+        },
+        "localTargetSignalAvailable": false
+      },
+      "currentRunIsCompletionEvidence": false,
       "requiresFreshTargetSignalReport": true
     },
     "isCompletionEvidence": false,

@@ -141,6 +141,23 @@ type NativeTargetSignalWaitReport = {
     isCompletionEvidence: boolean;
     requiresFreshTargetSignalReport: boolean;
   };
+  preservedLatestRun?: {
+    currentRunStatus: "native_target_signal_available" | "still_blocked";
+    currentRunAttemptCount: number;
+    currentRunMaxAttempts: number;
+    currentRunIntervalSeconds: number;
+    currentRunFinalProbe: {
+      adb: {
+        onlineDeviceCount: number;
+      };
+      acceleration: {
+        devKvmExists: boolean;
+        hardwareAcceleratedEmulatorAvailable: boolean;
+      };
+    };
+    currentRunIsCompletionEvidence: boolean;
+    requiresFreshTargetSignalReport: boolean;
+  };
 };
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
@@ -826,6 +843,25 @@ assert(
     runbook.includes("The current run above is still blocked, is not completion evidence"),
   "runbook must separate saved wait-report status from the current native target wait run",
 );
+if (nativeTargetSignalWaitReport.preservedLatestRun) {
+  assert(
+    runbook.includes("Preserved latest blocked wait-run context:") &&
+      runbook.includes(`- Preserved latest wait run: \`${nativeTargetSignalWaitReport.preservedLatestRun.currentRunStatus}\``) &&
+      runbook.includes(
+        `- Preserved latest wait attempts: \`${nativeTargetSignalWaitReport.preservedLatestRun.currentRunAttemptCount}/${nativeTargetSignalWaitReport.preservedLatestRun.currentRunMaxAttempts}\``,
+      ) &&
+      runbook.includes(`- Preserved latest wait interval: \`${nativeTargetSignalWaitReport.preservedLatestRun.currentRunIntervalSeconds}s\``) &&
+      runbook.includes(
+        `- Preserved latest wait signals: onlineAdb=\`${nativeTargetSignalWaitReport.preservedLatestRun.currentRunFinalProbe.adb.onlineDeviceCount}\`; devKvm=\`${nativeTargetSignalWaitReport.preservedLatestRun.currentRunFinalProbe.acceleration.devKvmExists}\`; accel=\`${nativeTargetSignalWaitReport.preservedLatestRun.currentRunFinalProbe.acceleration.hardwareAcceleratedEmulatorAvailable}\``,
+      ) &&
+      runbook.includes(`- Preserved latest wait completion evidence: \`${nativeTargetSignalWaitReport.preservedLatestRun.currentRunIsCompletionEvidence}\``) &&
+      runbook.includes(
+        `- Preserved latest wait requires fresh target signal report: \`${nativeTargetSignalWaitReport.preservedLatestRun.requiresFreshTargetSignalReport}\``,
+      ) &&
+      runbook.includes("The preserved latest blocked run is diagnostic context only."),
+    "runbook must expose preserved wait-run context separately from the current single-probe wait run",
+  );
+}
 assert(
   runbook.includes("- Acceptable new native target signals:") &&
     nextActionsReport.recommendedSequence[0].rerunGate.acceptableNewSignals.every((signal) =>
@@ -2438,6 +2474,7 @@ let report = {
     file: path.relative(process.cwd(), NATIVE_TARGET_SIGNAL_WAIT_REPORT_PATH),
     savedStatus: nativeTargetSignalWaitReport.status,
     currentRun: nativeTargetSignalWaitReport.currentRun,
+    preservedLatestRun: nativeTargetSignalWaitReport.preservedLatestRun ?? null,
     isCompletionEvidence: false,
     limitation:
       "Saved native-target wait status is historical gate context only. The current wait run controls whether native/manual execution may resume and is not completion evidence.",

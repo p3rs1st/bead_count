@@ -63,11 +63,22 @@ Saved wait-report context from `docs/test-cases/native-target-signal-wait-report
 
 - Saved wait report status: `native_target_signal_available`
 - Current wait run: `still_blocked`
-- Current wait attempts: `120/120`
-- Current wait interval: `5s`
+- Current wait attempts: `1/1`
+- Current wait interval: `1s`
 - Current wait signals: onlineAdb=`0`; devKvm=`false`; accel=`false`
 - Current wait completion evidence: `false`
 - Current wait requires fresh target signal report: `true`
+
+Preserved latest blocked wait-run context:
+
+- Preserved latest wait run: `still_blocked`
+- Preserved latest wait attempts: `120/120`
+- Preserved latest wait interval: `5s`
+- Preserved latest wait signals: onlineAdb=`0`; devKvm=`false`; accel=`false`
+- Preserved latest wait completion evidence: `false`
+- Preserved latest wait requires fresh target signal report: `true`
+
+The preserved latest blocked run is diagnostic context only.
 
 The saved wait report status is historical gate context only. The current run above is still blocked, is not completion evidence, and does not allow native/manual completion to be claimed.
 
