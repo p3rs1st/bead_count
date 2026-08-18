@@ -1,6 +1,6 @@
 # Native Manual Verification Runbook
 
-Updated: 2026-08-14
+Updated: 2026-08-19
 
 This runbook is the execution checklist for the native/manual gaps that cannot be proved by Web automation, static native-contract checks, APK build success, or the local no-KVM emulator probes. It is only complete when every required case in `manual-native-plan.json` is executed on a real device or stable simulator, recorded in `docs/test-cases/manual-native-results.completed-candidate.json`, accepted by readiness, written to `docs/test-cases/manual-native-results.json` by the apply helper, and confirmed by `npm run test:completion-audit`.
 
@@ -51,9 +51,6 @@ Current local blocker reports remain useful context, but they do not satisfy the
 
 Current native rerun gate from `docs/test-cases/native-manual-next-actions-report.json`:
 
-- Native rerun gate: `native_target_signal_available`
-- Repeat blocked native attempts: `true`
-- Rerun gate reason: A native target signal is currently available, so the native/manual capture sequence can be attempted.
 - Native rerun gate: `blocked_until_new_native_target_signal`
 - Repeat blocked native attempts: `false`
 - Rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.
@@ -61,6 +58,18 @@ Current native rerun gate from `docs/test-cases/native-manual-next-actions-repor
   - An adb device reports state=device and can launch the app UI.
   - The host exposes /dev/kvm and emulator -accel-check succeeds.
   - A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.
+
+Saved wait-report context from `docs/test-cases/native-target-signal-wait-report.json`:
+
+- Saved wait report status: `native_target_signal_available`
+- Current wait run: `still_blocked`
+- Current wait attempts: `1/1`
+- Current wait interval: `1s`
+- Current wait signals: onlineAdb=`0`; devKvm=`false`; accel=`false`
+- Current wait completion evidence: `false`
+- Current wait requires fresh target signal report: `true`
+
+The saved wait report status is historical gate context only. The current run above is still blocked, is not completion evidence, and does not allow native/manual completion to be claimed.
 
 Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until a new target signal is available. Future native attempts require one of these signals first: an adb device reports `state=device` and can launch the app UI, the host exposes `/dev/kvm` and emulator acceleration succeeds, or a stable simulator session can collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.
 

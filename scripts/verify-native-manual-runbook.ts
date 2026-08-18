@@ -122,6 +122,27 @@ type NativeRerunGate = {
   reason: string;
 };
 
+type NativeTargetSignalWaitReport = {
+  status: "native_target_signal_available" | "still_blocked";
+  currentRun: {
+    status: "native_target_signal_available" | "still_blocked";
+    attemptCount: number;
+    maxAttempts: number;
+    intervalSeconds: number;
+    finalProbe: {
+      adb: {
+        onlineDeviceCount: number;
+      };
+      acceleration: {
+        devKvmExists: boolean;
+        hardwareAcceleratedEmulatorAvailable: boolean;
+      };
+    };
+    isCompletionEvidence: boolean;
+    requiresFreshTargetSignalReport: boolean;
+  };
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const PLAN_PATH = path.join(ARTIFACT_DIR, "manual-native-plan.json");
 const PLAN_REPORT_PATH = path.join(ARTIFACT_DIR, "manual-native-plan-report.json");
@@ -133,6 +154,7 @@ const DRAFT_BASENAME = path.basename(nativeManualResultArtifacts.deviceDraft);
 const DRAFT_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-draft-report.json");
 const EVIDENCE_GAPS_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-evidence-gaps-report.json");
 const NEXT_ACTIONS_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-next-actions-report.json");
+const NATIVE_TARGET_SIGNAL_WAIT_REPORT_PATH = path.join(ARTIFACT_DIR, "native-target-signal-wait-report.json");
 const CANDIDATE_INIT_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-candidate-init-report.json");
 const APPLY_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-apply-report.json");
 const APPLY_NEGATIVE_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-apply-negative-report.json");
@@ -354,6 +376,7 @@ assert(existsSync(DRAFT_PATH), `${DRAFT_BASENAME} is missing`);
 assert(existsSync(DRAFT_REPORT_PATH), "native-manual-result-draft-report.json is missing");
 assert(existsSync(EVIDENCE_GAPS_REPORT_PATH), "native-manual-evidence-gaps-report.json is missing");
 assert(existsSync(NEXT_ACTIONS_REPORT_PATH), "native-manual-next-actions-report.json is missing");
+assert(existsSync(NATIVE_TARGET_SIGNAL_WAIT_REPORT_PATH), "native-target-signal-wait-report.json is missing");
 assert(existsSync(CANDIDATE_INIT_REPORT_PATH), "native-manual-result-candidate-init-report.json is missing");
 assert(existsSync(APPLY_REPORT_PATH), "native-manual-result-apply-report.json is missing");
 assert(existsSync(APPLY_NEGATIVE_REPORT_PATH), "native-manual-result-apply-negative-report.json is missing");
@@ -541,6 +564,7 @@ const nextActionsReport = readJson<{
     ...unknown[],
   ];
 }>(NEXT_ACTIONS_REPORT_PATH);
+const nativeTargetSignalWaitReport = readJson<NativeTargetSignalWaitReport>(NATIVE_TARGET_SIGNAL_WAIT_REPORT_PATH);
 const applyReport = readJson<{
   passed: boolean;
   status: "not_requested" | "rejected" | "applied";
@@ -777,6 +801,30 @@ assert(
 assert(
   runbook.includes(`Rerun gate reason: ${nextActionsReport.recommendedSequence[0].rerunGate.reason}`),
   "runbook must expose the current native rerun gate reason",
+);
+assert(
+  !runbook.includes("- Native rerun gate: `native_target_signal_available`\n- Repeat blocked native attempts: `true`") ||
+    nextActionsReport.recommendedSequence[0].rerunGate.status === "native_target_signal_available",
+  "runbook must not present historical available rerun gates as the current native rerun gate",
+);
+assert(
+  runbook.includes("Saved wait-report context from `docs/test-cases/native-target-signal-wait-report.json`:") &&
+    runbook.includes(`- Saved wait report status: \`${nativeTargetSignalWaitReport.status}\``) &&
+    runbook.includes(`- Current wait run: \`${nativeTargetSignalWaitReport.currentRun.status}\``) &&
+    runbook.includes(
+      `- Current wait attempts: \`${nativeTargetSignalWaitReport.currentRun.attemptCount}/${nativeTargetSignalWaitReport.currentRun.maxAttempts}\``,
+    ) &&
+    runbook.includes(`- Current wait interval: \`${nativeTargetSignalWaitReport.currentRun.intervalSeconds}s\``) &&
+    runbook.includes(
+      `- Current wait signals: onlineAdb=\`${nativeTargetSignalWaitReport.currentRun.finalProbe.adb.onlineDeviceCount}\`; devKvm=\`${nativeTargetSignalWaitReport.currentRun.finalProbe.acceleration.devKvmExists}\`; accel=\`${nativeTargetSignalWaitReport.currentRun.finalProbe.acceleration.hardwareAcceleratedEmulatorAvailable}\``,
+    ) &&
+    runbook.includes(`- Current wait completion evidence: \`${nativeTargetSignalWaitReport.currentRun.isCompletionEvidence}\``) &&
+    runbook.includes(
+      `- Current wait requires fresh target signal report: \`${nativeTargetSignalWaitReport.currentRun.requiresFreshTargetSignalReport}\``,
+    ) &&
+    runbook.includes("The saved wait report status is historical gate context only.") &&
+    runbook.includes("The current run above is still blocked, is not completion evidence"),
+  "runbook must separate saved wait-report status from the current native target wait run",
 );
 assert(
   runbook.includes("- Acceptable new native target signals:") &&
@@ -2386,6 +2434,14 @@ let report = {
   },
   connectedDeviceRunbookSummary,
   rerunGate: nextActionsReport.recommendedSequence[0].rerunGate,
+  nativeTargetSignalWaitReport: {
+    file: path.relative(process.cwd(), NATIVE_TARGET_SIGNAL_WAIT_REPORT_PATH),
+    savedStatus: nativeTargetSignalWaitReport.status,
+    currentRun: nativeTargetSignalWaitReport.currentRun,
+    isCompletionEvidence: false,
+    limitation:
+      "Saved native-target wait status is historical gate context only. The current wait run controls whether native/manual execution may resume and is not completion evidence.",
+  },
   apply: {
     candidateInitReport: path.relative(process.cwd(), CANDIDATE_INIT_REPORT_PATH),
     file: path.relative(process.cwd(), APPLY_REPORT_PATH),
