@@ -13,7 +13,6 @@ type TcpProbe = {
   port: number;
   status: "tcp_connect_ok" | "tcp_timeout" | "tcp_error";
   detail: string;
-  durationMs: number;
 };
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
@@ -74,10 +73,15 @@ const runCommand = (command: string, args: string[], timeout = 5000) => {
     stderrTail: commandTail(result.stderr),
   };
 };
+const stablePingResult = (result: ReturnType<typeof runCommand>) => ({
+  command: result.command,
+  exitCode: result.exitCode,
+  signal: result.signal,
+  reachable: result.exitCode === 0,
+});
 const tcpProbe = (endpoint: string): Promise<TcpProbe> => {
   const { host, port } = parseEndpoint(endpoint);
   return new Promise((resolve) => {
-    const startedAt = Date.now();
     const socket = new net.Socket();
     let settled = false;
     const done = (status: TcpProbe["status"], detail: string) => {
@@ -92,7 +96,6 @@ const tcpProbe = (endpoint: string): Promise<TcpProbe> => {
         port,
         status,
         detail,
-        durationMs: Date.now() - startedAt,
       });
     };
 
@@ -112,11 +115,11 @@ const run = async () => {
   const pingResults = hosts.map((host) => ({
     host,
     route: runCommand("ip", ["route", "get", host]),
-    ping: runCommand("ping", ["-c", "2", "-W", "1", host], 5000),
+    ping: stablePingResult(runCommand("ping", ["-c", "2", "-W", "1", host], 5000)),
   }));
-  const tcpResults = await Promise.all(
+  const tcpResults = (await Promise.all(
     unique([...historicalEndpoints, ...hosts.map((host) => `${host}:5555`)]).sort().map(tcpProbe),
-  );
+  )).sort((left, right) => left.endpoint.localeCompare(right.endpoint));
   const reachableHosts = pingResults.filter((result) => result.ping.exitCode === 0).map((result) => result.host);
   const connectableEndpoints = tcpResults.filter((result) => result.status === "tcp_connect_ok").map((result) => result.endpoint);
   const localNativeTargetSignalAvailable = false;
@@ -213,7 +216,7 @@ const run = async () => {
     "",
     formatMarkdownList(
       report.probes.tcpResults.map(
-        (result) => `${result.endpoint}: status=${result.status}; detail=${result.detail}; durationMs=${result.durationMs}`,
+        (result) => `${result.endpoint}: status=${result.status}; detail=${result.detail}`,
       ),
     ),
     "",

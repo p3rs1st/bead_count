@@ -7833,8 +7833,7 @@ const wirelessAdbEndpointReachabilityReport = JSON.parse(
         command: string;
         exitCode: number | null;
         signal: NodeJS.Signals | null;
-        stdoutTail: string[];
-        stderrTail: string[];
+        reachable: boolean;
       };
     }>;
     tcpResults: Array<{
@@ -7843,7 +7842,6 @@ const wirelessAdbEndpointReachabilityReport = JSON.parse(
       port: number;
       status: "tcp_connect_ok" | "tcp_timeout" | "tcp_error";
       detail: string;
-      durationMs: number;
     }>;
   };
   summary: {

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-18T17:52:51.494Z",
+  "generatedAt": "2026-08-18T18:16:54.022Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-wireless-adb-endpoint-reachability.ts",
-      "sha256": "7285894cf773f18bac87aac507bb3fffa6f4746acf2c7c9f6431f8ccc8770637"
+      "sha256": "5ba51c405f436aae22c04e3ee13f6ab179661b0e40e7ed4abfb8db01eb13197d"
     },
     {
       "file": "scripts/nativeManualResultArtifacts.ts",
@@ -54,15 +54,7 @@
           "command": "ping -c 2 -W 1 10.90.213.85",
           "exitCode": 0,
           "signal": null,
-          "stdoutTail": [
-            "PING 10.90.213.85 (10.90.213.85) 56(84) bytes of data.",
-            "64 bytes from 10.90.213.85: icmp_seq=1 ttl=48 time=41.8 ms",
-            "64 bytes from 10.90.213.85: icmp_seq=2 ttl=48 time=40.7 ms",
-            "--- 10.90.213.85 ping statistics ---",
-            "2 packets transmitted, 2 received, 0% packet loss, time 1001ms",
-            "rtt min/avg/max/mdev = 40.748/41.264/41.780/0.516 ms"
-          ],
-          "stderrTail": []
+          "reachable": true
         }
       }
     ],
@@ -72,40 +64,35 @@
         "host": "10.90.213.85",
         "port": 34571,
         "status": "tcp_error",
-        "detail": "ECONNREFUSED",
-        "durationMs": 43
+        "detail": "ECONNREFUSED"
       },
       {
         "endpoint": "10.90.213.85:35317",
         "host": "10.90.213.85",
         "port": 35317,
         "status": "tcp_error",
-        "detail": "ECONNREFUSED",
-        "durationMs": 42
+        "detail": "ECONNREFUSED"
       },
       {
         "endpoint": "10.90.213.85:35923",
         "host": "10.90.213.85",
         "port": 35923,
         "status": "tcp_error",
-        "detail": "ECONNREFUSED",
-        "durationMs": 42
+        "detail": "ECONNREFUSED"
       },
       {
         "endpoint": "10.90.213.85:44357",
         "host": "10.90.213.85",
         "port": 44357,
         "status": "tcp_error",
-        "detail": "ECONNREFUSED",
-        "durationMs": 42
+        "detail": "ECONNREFUSED"
       },
       {
         "endpoint": "10.90.213.85:5555",
         "host": "10.90.213.85",
         "port": 5555,
         "status": "tcp_error",
-        "detail": "ECONNREFUSED",
-        "durationMs": 42
+        "detail": "ECONNREFUSED"
       }
     ]
   },
