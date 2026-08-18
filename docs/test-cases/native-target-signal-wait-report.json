@@ -3,7 +3,7 @@
   "sourceSnapshots": [
     {
       "file": "scripts/wait-native-target-signal.ts",
-      "sha256": "d3c9477633eb078e0939abaf03840db8b207190dc9efd0c0656aed772deb0a40"
+      "sha256": "e06bc2dd219df7c003e859d8dec55ce225ebc6310ac030ad731ae131f89d33f8"
     }
   ],
   "passed": true,
@@ -116,5 +116,46 @@
     "doesNotRecordManualCaseEvidence": true,
     "requiresPostSignalRefresh": true
   },
-  "limitation": "This helper only waits for adb/KVM target availability. It does not install or launch the app, run OS pickers, capture screenshots, fill manual results, or replace native/manual evidence."
+  "limitation": "This helper only waits for adb/KVM target availability. It does not install or launch the app, run OS pickers, capture screenshots, fill manual results, or replace native/manual evidence.",
+  "preservedLatestRun": {
+    "reason": "existing_native_target_signal_available_report_preserved_to_avoid_downgrade",
+    "preservedAt": "2026-08-18T15:25:09.957Z",
+    "savedStatus": "native_target_signal_available",
+    "savedAttemptCount": 1,
+    "currentRunStatus": "still_blocked",
+    "currentRunAttemptCount": 1,
+    "currentRunMaxAttempts": 1,
+    "currentRunIntervalSeconds": 1,
+    "currentRunFinalProbe": {
+      "checkedAt": "2026-08-18T15:25:09.956Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    "currentRunIsCompletionEvidence": false,
+    "requiresFreshTargetSignalReport": true
+  }
 }

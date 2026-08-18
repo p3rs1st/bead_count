@@ -412,6 +412,28 @@ type NativeTargetWaitReport = {
     doesNotRecordManualCaseEvidence: boolean;
     requiresPostSignalRefresh: boolean;
   };
+  preservedLatestRun?: {
+    reason: string;
+    preservedAt: string;
+    savedStatus: "native_target_signal_available" | "still_blocked";
+    savedAttemptCount: number;
+    currentRunStatus: "native_target_signal_available" | "still_blocked";
+    currentRunAttemptCount: number;
+    currentRunMaxAttempts: number;
+    currentRunIntervalSeconds: number;
+    currentRunFinalProbe: {
+      adb: {
+        onlineDeviceCount: number;
+      };
+      acceleration: {
+        devKvmExists: boolean;
+        hardwareAcceleratedEmulatorAvailable: boolean;
+      };
+      localTargetSignalAvailable: boolean;
+    };
+    currentRunIsCompletionEvidence: boolean;
+    requiresFreshTargetSignalReport: boolean;
+  };
   limitation: string;
 };
 
@@ -447,6 +469,18 @@ type NativeTargetWaitVerifierReport = {
     onlineAdbDeviceCount: number;
     devKvmExists: boolean;
     hardwareAcceleratedEmulatorAvailable: boolean;
+    preservedLatestRun: {
+      reason: string;
+      savedStatus: "native_target_signal_available" | "still_blocked";
+      savedAttemptCount: number;
+      currentRunStatus: "native_target_signal_available" | "still_blocked";
+      currentRunAttemptCount: number;
+      currentRunOnlineAdbDeviceCount: number;
+      currentRunDevKvmExists: boolean;
+      currentRunHardwareAcceleratedEmulatorAvailable: boolean;
+      currentRunIsCompletionEvidence: boolean;
+      requiresFreshTargetSignalReport: boolean;
+    } | null;
   };
   completionBoundary: {
     isCompletionEvidence: boolean;
@@ -14783,6 +14817,47 @@ assert.equal(
 const waitReportPreservesPriorTargetSignal =
   nativeTargetSignalWaitReport.finalProbe.localTargetSignalAvailable &&
   !nativeTargetSignalReport.observedSignals.localTargetSignalAvailable;
+if (waitReportPreservesPriorTargetSignal) {
+  assert(
+    nativeTargetSignalWaitReport.preservedLatestRun,
+    "native target signal wait report must record latest-run metadata when it preserves a prior target signal",
+  );
+  assert.equal(
+    nativeTargetSignalWaitReport.preservedLatestRun.savedStatus,
+    "native_target_signal_available",
+    "preserved wait metadata must identify the saved target-signal report",
+  );
+  assert.equal(
+    nativeTargetSignalWaitReport.preservedLatestRun.currentRunStatus,
+    "still_blocked",
+    "preserved wait metadata must show the latest run was still blocked when the current target-signal report is blocked",
+  );
+  assert.equal(
+    nativeTargetSignalWaitReport.preservedLatestRun.currentRunFinalProbe.localTargetSignalAvailable,
+    false,
+    "preserved wait metadata latest probe must not claim a current target signal while the target-signal report is blocked",
+  );
+  assert.equal(
+    nativeTargetSignalWaitReport.preservedLatestRun.currentRunFinalProbe.adb.onlineDeviceCount,
+    nativeTargetSignalReport.observedSignals.onlineAdbDeviceCount,
+    "preserved wait metadata latest adb count must mirror the current target-signal report",
+  );
+  assert.equal(
+    nativeTargetSignalWaitReport.preservedLatestRun.currentRunFinalProbe.acceleration.devKvmExists,
+    nativeTargetSignalReport.observedSignals.devKvmExists,
+    "preserved wait metadata latest KVM state must mirror the current target-signal report",
+  );
+  assert.equal(
+    nativeTargetSignalWaitReport.preservedLatestRun.currentRunIsCompletionEvidence,
+    false,
+    "preserved latest wait run must not become completion evidence",
+  );
+  assert.equal(
+    nativeTargetSignalWaitReport.preservedLatestRun.requiresFreshTargetSignalReport,
+    true,
+    "preserved latest wait run must require a fresh target-signal report before native/manual work",
+  );
+}
 if (!waitReportPreservesPriorTargetSignal) {
   assert.equal(
     nativeTargetSignalWaitReport.finalProbe.localTargetSignalAvailable,
@@ -14931,6 +15006,32 @@ assert.equal(
   nativeTargetSignalWaitReport.singleProbeIsRecommendedWaitRun,
   "native target wait verifier must preserve whether the saved wait report was the recommended wait run",
 );
+if (waitReportPreservesPriorTargetSignal) {
+  assert(
+    nativeTargetWaitVerifierReport.currentWaitReport.preservedLatestRun,
+    "native target wait verifier must summarize latest-run metadata when the wait report preserves a prior target signal",
+  );
+  assert.equal(
+    nativeTargetWaitVerifierReport.currentWaitReport.preservedLatestRun.savedStatus,
+    nativeTargetSignalWaitReport.preservedLatestRun?.savedStatus,
+    "native target wait verifier preserved summary must mirror the saved status",
+  );
+  assert.equal(
+    nativeTargetWaitVerifierReport.currentWaitReport.preservedLatestRun.currentRunStatus,
+    nativeTargetSignalWaitReport.preservedLatestRun?.currentRunStatus,
+    "native target wait verifier preserved summary must mirror the current run status",
+  );
+  assert.equal(
+    nativeTargetWaitVerifierReport.currentWaitReport.preservedLatestRun.currentRunIsCompletionEvidence,
+    false,
+    "native target wait verifier preserved summary must keep latest run outside completion evidence",
+  );
+  assert.equal(
+    nativeTargetWaitVerifierReport.currentWaitReport.preservedLatestRun.requiresFreshTargetSignalReport,
+    true,
+    "native target wait verifier preserved summary must require a fresh target-signal report",
+  );
+}
 assert.notEqual(
   nativeTargetWaitVerifierReport.invalidAttempts.exitCode,
   0,

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T15:11:47.828Z",
+  "generatedAt": "2026-08-18T15:25:08.158Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-wireless-adb-endpoint-reachability.ts",
@@ -56,11 +56,11 @@
           "signal": null,
           "stdoutTail": [
             "PING 10.90.213.85 (10.90.213.85) 56(84) bytes of data.",
-            "64 bytes from 10.90.213.85: icmp_seq=1 ttl=48 time=43.2 ms",
-            "64 bytes from 10.90.213.85: icmp_seq=2 ttl=48 time=41.4 ms",
+            "64 bytes from 10.90.213.85: icmp_seq=1 ttl=48 time=41.5 ms",
+            "64 bytes from 10.90.213.85: icmp_seq=2 ttl=48 time=40.7 ms",
             "--- 10.90.213.85 ping statistics ---",
             "2 packets transmitted, 2 received, 0% packet loss, time 1001ms",
-            "rtt min/avg/max/mdev = 41.390/42.276/43.163/0.886 ms"
+            "rtt min/avg/max/mdev = 40.687/41.071/41.455/0.384 ms"
           ],
           "stderrTail": []
         }
@@ -73,7 +73,7 @@
         "port": 34571,
         "status": "tcp_error",
         "detail": "ECONNREFUSED",
-        "durationMs": 43
+        "durationMs": 42
       },
       {
         "endpoint": "10.90.213.85:35317",

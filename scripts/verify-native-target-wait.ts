@@ -50,6 +50,28 @@ type WaitReport = {
     doesNotRecordManualCaseEvidence: boolean;
     requiresPostSignalRefresh: boolean;
   };
+  preservedLatestRun?: {
+    reason: string;
+    preservedAt: string;
+    savedStatus: "native_target_signal_available" | "still_blocked";
+    savedAttemptCount: number;
+    currentRunStatus: "native_target_signal_available" | "still_blocked";
+    currentRunAttemptCount: number;
+    currentRunMaxAttempts: number;
+    currentRunIntervalSeconds: number;
+    currentRunFinalProbe: {
+      adb: {
+        onlineDeviceCount: number;
+      };
+      acceleration: {
+        devKvmExists: boolean;
+        hardwareAcceleratedEmulatorAvailable: boolean;
+      };
+      localTargetSignalAvailable: boolean;
+    };
+    currentRunIsCompletionEvidence: boolean;
+    requiresFreshTargetSignalReport: boolean;
+  };
   limitation: string;
 };
 
@@ -253,6 +275,35 @@ try {
     true,
     "native target wait evidence must require post-signal target/unblocker refresh",
   );
+  if (waitReportAfterDefaultSingleProbe.preservedLatestRun) {
+    assert.equal(
+      waitReportAfterDefaultSingleProbe.preservedLatestRun.savedStatus,
+      waitReportBeforeDefaultSingleProbe.status,
+      "preserved wait metadata must record the saved wait status",
+    );
+    assert.equal(
+      waitReportAfterDefaultSingleProbe.preservedLatestRun.currentRunAttemptCount,
+      1,
+      "default single-probe preserve metadata must record the latest one-attempt probe",
+    );
+    assert.equal(
+      waitReportAfterDefaultSingleProbe.preservedLatestRun.currentRunStatus,
+      waitReportAfterDefaultSingleProbe.preservedLatestRun.currentRunFinalProbe.localTargetSignalAvailable
+        ? "native_target_signal_available"
+        : "still_blocked",
+      "preserved wait metadata current status must follow its latest final probe",
+    );
+    assert.equal(
+      waitReportAfterDefaultSingleProbe.preservedLatestRun.currentRunIsCompletionEvidence,
+      false,
+      "preserved latest run must stay outside completion evidence",
+    );
+    assert.equal(
+      waitReportAfterDefaultSingleProbe.preservedLatestRun.requiresFreshTargetSignalReport,
+      true,
+      "preserved latest run must require a fresh target-signal report before native/manual work",
+    );
+  }
 
   const invalidAttempts = runWait({
     NATIVE_TARGET_WAIT_ATTEMPTS: "0",
@@ -314,6 +365,24 @@ try {
       devKvmExists: waitReportAfterDefaultSingleProbe.finalProbe.acceleration.devKvmExists,
       hardwareAcceleratedEmulatorAvailable:
         waitReportAfterDefaultSingleProbe.finalProbe.acceleration.hardwareAcceleratedEmulatorAvailable,
+      preservedLatestRun: waitReportAfterDefaultSingleProbe.preservedLatestRun
+        ? {
+            reason: waitReportAfterDefaultSingleProbe.preservedLatestRun.reason,
+            savedStatus: waitReportAfterDefaultSingleProbe.preservedLatestRun.savedStatus,
+            savedAttemptCount: waitReportAfterDefaultSingleProbe.preservedLatestRun.savedAttemptCount,
+            currentRunStatus: waitReportAfterDefaultSingleProbe.preservedLatestRun.currentRunStatus,
+            currentRunAttemptCount: waitReportAfterDefaultSingleProbe.preservedLatestRun.currentRunAttemptCount,
+            currentRunOnlineAdbDeviceCount:
+              waitReportAfterDefaultSingleProbe.preservedLatestRun.currentRunFinalProbe.adb.onlineDeviceCount,
+            currentRunDevKvmExists:
+              waitReportAfterDefaultSingleProbe.preservedLatestRun.currentRunFinalProbe.acceleration.devKvmExists,
+            currentRunHardwareAcceleratedEmulatorAvailable:
+              waitReportAfterDefaultSingleProbe.preservedLatestRun.currentRunFinalProbe.acceleration
+                .hardwareAcceleratedEmulatorAvailable,
+            currentRunIsCompletionEvidence: waitReportAfterDefaultSingleProbe.preservedLatestRun.currentRunIsCompletionEvidence,
+            requiresFreshTargetSignalReport: waitReportAfterDefaultSingleProbe.preservedLatestRun.requiresFreshTargetSignalReport,
+          }
+        : null,
     },
     completionBoundary,
     invalidAttempts: {
@@ -330,6 +399,7 @@ try {
       "native target wait helper can be exercised in bounded single-probe mode without overwriting the saved wait evidence",
       "native target wait helper prints visible progress for each probe",
       "default single-probe wait preserves stronger saved wait evidence while refreshing metadata snapshots",
+      "preserved saved wait evidence records the latest non-completion probe so stale target signals are not mistaken for current execution permission",
       "single-probe verifier output is explicitly separated from the recommended 120-attempt native target wait command",
       "wait report status follows adb or hardware-accelerated emulator availability",
       "wait helper rejects invalid polling attempt and interval values",
