@@ -35776,6 +35776,7 @@ const currentNativeTargetSignalStatus = {
   rerunGateStatus: nativeUnblockerReport.rerunGate.status,
   shouldRepeatBlockedNativeAttempts: nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts,
   localUnblockerAvailable: nativeUnblockerReport.assessment.localUnblockerAvailable,
+  savedWaitReportStatus: nativeTargetSignalWaitReport.status,
   waitReportStatus: nativeTargetSignalWaitReport.status,
   waitReportGeneratedAt: nativeTargetSignalWaitReport.generatedAt,
   waitReportAttemptCount: nativeTargetSignalWaitReport.attemptCount,
@@ -35982,6 +35983,7 @@ assert.equal(
 const nativeTargetCurrentSignalSummary = {
   targetSignal: {
     status: currentNativeTargetSignalStatus.status,
+    savedWaitStatus: currentNativeTargetSignalStatus.savedWaitReportStatus,
     waitStatus: currentNativeTargetSignalStatus.waitReportStatus,
     waitAttemptCount: currentNativeTargetSignalStatus.waitReportAttemptCount,
     waitEvidence: currentNativeTargetSignalStatus.waitReportEvidence,
@@ -36883,6 +36885,7 @@ const finalCompletionDecisionAudit = {
     nativeTargetSignalAvailable: currentNativeTargetSignalStatus.localTargetSignalAvailable,
     nativeTargetRerunGateStatus: currentNativeTargetSignalStatus.rerunGateStatus,
     nativeTargetRerunGateRepeatAllowed: currentNativeTargetSignalStatus.shouldRepeatBlockedNativeAttempts,
+    nativeTargetSavedWaitStatus: currentNativeTargetSignalStatus.savedWaitReportStatus,
     nativeTargetWaitStatus: currentNativeTargetSignalStatus.waitReportStatus,
     nativeTargetWaitAttemptCount: currentNativeTargetSignalStatus.waitReportAttemptCount,
     nativeTargetOnlineAdbDeviceCount: currentNativeTargetSignalStatus.onlineAdbDeviceCount,
@@ -37920,6 +37923,21 @@ assert.deepEqual(
   finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary,
   nativeTargetCurrentSignalSummary,
   "final completion decision audit must expose the compact current native target signal summary",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeTargetSavedWaitStatus,
+  finalCompletionDecisionAudit.inspectedEvidence.nativeTargetWaitStatus,
+  "final completion decision audit must expose an explicit saved native target wait status alias",
+);
+assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.savedWaitStatus,
+  finalCompletionDecisionAudit.inspectedEvidence.nativeTargetSavedWaitStatus,
+  "final completion decision audit native target signal summary must label saved wait status separately",
+);
+assert.notEqual(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.currentWaitRunStatus,
+  finalCompletionDecisionAudit.inspectedEvidence.nativeTargetSavedWaitStatus,
+  "final completion decision audit current wait run status must remain distinct from preserved saved wait status",
 );
 assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.localTargetSignalAvailable,
@@ -40508,6 +40526,21 @@ assert.deepEqual(
   "completion audit report top-level native target signal status must mirror the audited status",
 );
 assert.equal(
+  report.currentNativeTargetSignalStatus.savedWaitReportStatus,
+  report.currentNativeTargetSignalStatus.waitReportStatus,
+  "completion audit report must expose the saved wait report status as an explicit alias",
+);
+assert.equal(
+  report.currentNativeTargetSignalStatus.savedWaitReportStatus,
+  report.currentNativeTargetSignalStatus.waitReport.status,
+  "completion audit report saved wait status must mirror the nested wait report status",
+);
+assert.equal(
+  report.currentNativeTargetSignalStatus.waitReport.currentRun.status,
+  nativeTargetSignalWaitReport.currentRun.status,
+  "completion audit report must keep current wait run status separate from saved wait status",
+);
+assert.equal(
   report.currentNativeTargetSignalStatus.waitReportEvidence,
   report.currentWaitAction.evidence,
   "completion audit report native target signal status must point at the current wait evidence",
@@ -40850,7 +40883,7 @@ const completionAuditMarkdown = [
   "  - Native target acceptable new signals:",
   formatMarkdownList(finalCompletionDecisionAudit.inspectedEvidence.nativeTargetAcceptableNewSignals),
   "  - Current native target signal summary:",
-  `    - target status=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.status}; wait=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.waitStatus}; attempts=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.waitAttemptCount}; onlineAdb=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.onlineAdbDeviceCount}; devKvm=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.devKvmExists}; accel=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.hardwareAcceleratedEmulatorAvailable}; localSignal=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.localTargetSignalAvailable}; completionEvidence=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.completionEvidence}`,
+  `    - target status=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.status}; savedWait=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.savedWaitStatus}; attempts=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.waitAttemptCount}; onlineAdb=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.onlineAdbDeviceCount}; devKvm=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.devKvmExists}; accel=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.hardwareAcceleratedEmulatorAvailable}; localSignal=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.localTargetSignalAvailable}; completionEvidence=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.completionEvidence}`,
   `    - current wait run status=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.currentWaitRunStatus}; attempts=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.currentWaitRunAttemptCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.currentWaitRunMaxAttempts}; interval=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.currentWaitRunIntervalSeconds}s; onlineAdb=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.currentWaitRunOnlineAdbDeviceCount}; devKvm=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.currentWaitRunDevKvmExists}; accel=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.currentWaitRunHardwareAcceleratedEmulatorAvailable}; completionEvidence=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.currentWaitRunCompletionEvidence}; requiresFreshTargetSignalReport=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.currentWaitRunRequiresFreshTargetSignalReport}`,
   `    - host evidence=\`${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.hostCapability.evidence}\`; localSignal=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.hostCapability.localNativeTargetSignalAvailable}; onlineAdb=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.hostCapability.onlineAdbDeviceCount}; usb=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.hostCapability.usbDeviceCount}; androidUsb=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.hostCapability.androidLikeUsbDeviceCount}; devKvm=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.hostCapability.devKvmExists}; accel=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.hostCapability.hardwareAcceleratedEmulatorAvailable}; nestedVirt=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.hostCapability.nestedVirtualizationExposedToGuest}; completionEvidence=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.hostCapability.completionEvidence}`,
   `    - wireless evidence=\`${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.wirelessAdb.evidence}\`; status=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.wirelessAdb.status}; runGate=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.wirelessAdb.executionEnabled}; localSignal=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.wirelessAdb.localNativeTargetSignalAvailable}; onlineAdb=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.wirelessAdb.onlineAdbDeviceCount}; mdns=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.wirelessAdb.mdnsServiceCount}; connect=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.wirelessAdb.connectServiceCount}; pair=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.wirelessAdb.pairingServiceCount}; completionEvidence=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.wirelessAdb.completionEvidence}`,
@@ -42546,7 +42579,7 @@ assert(
     ) &&
     completionAuditMarkdown.includes("  - Current native target signal summary:") &&
     completionAuditMarkdown.includes(
-      `    - target status=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.status}; wait=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.waitStatus}; attempts=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.waitAttemptCount}; onlineAdb=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.onlineAdbDeviceCount}; devKvm=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.devKvmExists}; accel=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.hardwareAcceleratedEmulatorAvailable}; localSignal=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.localTargetSignalAvailable}; completionEvidence=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.completionEvidence}`,
+      `    - target status=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.status}; savedWait=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.savedWaitStatus}; attempts=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.waitAttemptCount}; onlineAdb=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.onlineAdbDeviceCount}; devKvm=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.devKvmExists}; accel=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.hardwareAcceleratedEmulatorAvailable}; localSignal=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.localTargetSignalAvailable}; completionEvidence=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.completionEvidence}`,
     ) &&
     completionAuditMarkdown.includes(
       `    - current wait run status=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.currentWaitRunStatus}; attempts=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.currentWaitRunAttemptCount}/${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.currentWaitRunMaxAttempts}; interval=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.currentWaitRunIntervalSeconds}s; onlineAdb=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.currentWaitRunOnlineAdbDeviceCount}; devKvm=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.currentWaitRunDevKvmExists}; accel=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.currentWaitRunHardwareAcceleratedEmulatorAvailable}; completionEvidence=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.currentWaitRunCompletionEvidence}; requiresFreshTargetSignalReport=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.currentWaitRunRequiresFreshTargetSignalReport}`,
