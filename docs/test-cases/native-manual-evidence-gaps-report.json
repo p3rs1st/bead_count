@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T11:56:02.979Z",
+  "generatedAt": "2026-08-18T12:25:09.143Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-evidence-gaps.ts",
@@ -43,15 +43,15 @@
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "b883d7d7ab5735d3f205217f8fec06f721692f76b2f75ad2429e228a076c9d1f"
+      "sha256": "a5c3c4b1938bf41adb9224998e217a47b929a5fdeb659ea889cfdee97c5ab1c5"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "880eb0704da3d5d11916ea46767cdffb81a67edf3e09226a29daceb4c6b1457b"
+      "sha256": "4944ee237019c0e2dd3848ba67c620a44d10be0c5d3b1e8d9f2cd2f4f13d435b"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "ee58cfee3480dcf6b20d0bd9d7bb1fe564d7ae1faf91bdd3b835b61430be4a9b"
+      "sha256": "d2574cf6031992a0b175508662bf3d2924c89e01d9614a56d9a7b4609c5338a9"
     }
   ],
   "passed": true,
@@ -103,19 +103,19 @@
   },
   "fixtureStaging": {
     "file": "docs/test-cases/native-fixture-staging-report.json",
-    "status": "blocked",
-    "result": "no_adb_device_online_for_native_fixture_staging",
+    "status": "staged",
+    "result": "native_fixtures_staged_to_device",
     "deviceDirectory": "/sdcard/Download/bead-count-test-fixtures",
-    "fixturesReadyOnDevice": false,
+    "fixturesReadyOnDevice": true,
     "localFixtureFilesReady": 15
   },
   "appLaunchPrep": {
     "file": "docs/test-cases/native-app-launch-prep-report.json",
-    "status": "blocked",
-    "result": "adb_device_online_but_install_failed",
+    "status": "launched",
+    "result": "native_app_installed_and_foregrounded_manual_cases_still_required",
     "packageName": "com.anonymous.bead_count",
     "mainActivity": "com.anonymous.bead_count/.MainActivity",
-    "launchReady": false
+    "launchReady": true
   },
   "caseEvidenceCapture": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
@@ -208,22 +208,22 @@
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
           "kind": "supporting",
-          "bytes": 626
+          "bytes": 636
         },
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
           "kind": "status",
-          "bytes": 715162
+          "bytes": 332
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
           "kind": "screenshot",
-          "bytes": 298259
+          "bytes": 207510
         },
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 546
+          "bytes": 548
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
@@ -454,22 +454,22 @@
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
           "kind": "supporting",
-          "bytes": 626
+          "bytes": 636
         },
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
           "kind": "status",
-          "bytes": 715162
+          "bytes": 332
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
           "kind": "screenshot",
-          "bytes": 298259
+          "bytes": 207510
         },
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 546
+          "bytes": 548
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
@@ -704,22 +704,22 @@
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
           "kind": "supporting",
-          "bytes": 626
+          "bytes": 636
         },
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
           "kind": "status",
-          "bytes": 715162
+          "bytes": 332
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
           "kind": "screenshot",
-          "bytes": 298259
+          "bytes": 207510
         },
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 546
+          "bytes": 548
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
@@ -1080,22 +1080,22 @@
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
           "kind": "supporting",
-          "bytes": 626
+          "bytes": 636
         },
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
           "kind": "status",
-          "bytes": 715162
+          "bytes": 332
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
           "kind": "screenshot",
-          "bytes": 298259
+          "bytes": 207510
         },
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 546
+          "bytes": 548
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
@@ -1779,22 +1779,22 @@
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
           "kind": "supporting",
-          "bytes": 626
+          "bytes": 636
         },
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
           "kind": "status",
-          "bytes": 715162
+          "bytes": 332
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
           "kind": "screenshot",
-          "bytes": 298259
+          "bytes": 207510
         },
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 546
+          "bytes": 548
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
@@ -2123,22 +2123,22 @@
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
           "kind": "supporting",
-          "bytes": 626
+          "bytes": 636
         },
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
           "kind": "status",
-          "bytes": 715162
+          "bytes": 332
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
           "kind": "screenshot",
-          "bytes": 298259
+          "bytes": 207510
         },
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 546
+          "bytes": 548
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
@@ -2439,22 +2439,22 @@
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
           "kind": "supporting",
-          "bytes": 626
+          "bytes": 636
         },
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
           "kind": "status",
-          "bytes": 715162
+          "bytes": 332
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
           "kind": "screenshot",
-          "bytes": 298259
+          "bytes": 207510
         },
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 546
+          "bytes": 548
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
@@ -2766,22 +2766,22 @@
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
           "kind": "supporting",
-          "bytes": 626
+          "bytes": 636
         },
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
           "kind": "status",
-          "bytes": 715162
+          "bytes": 332
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
           "kind": "screenshot",
-          "bytes": 298259
+          "bytes": 207510
         },
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 546
+          "bytes": 548
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",

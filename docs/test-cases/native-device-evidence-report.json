@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T12:02:54.440Z",
+  "generatedAt": "2026-08-18T12:24:07.521Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-device-evidence.ts",
@@ -23,7 +23,7 @@
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "ee58cfee3480dcf6b20d0bd9d7bb1fe564d7ae1faf91bdd3b835b61430be4a9b"
+      "sha256": "d2574cf6031992a0b175508662bf3d2924c89e01d9614a56d9a7b4609c5338a9"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
@@ -74,7 +74,7 @@
     "manualCompletionAchieved": false
   },
   "passed": true,
-  "status": "blocked",
+  "status": "evidence_collected",
   "rerunGate": {
     "status": "native_target_signal_available",
     "shouldRepeatBlockedNativeAttempts": true,
@@ -87,7 +87,7 @@
     ],
     "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
   },
-  "selectedSerial": "10.76.222.13:42401",
+  "selectedSerial": "10.76.222.199:33793",
   "androidSdk": {
     "root": "/data00/home/liucaiyu/Android/Sdk",
     "rootSource": "default",
@@ -99,9 +99,9 @@
     "adbExists": true,
     "devices": [
       {
-        "serial": "10.76.222.13:42401",
+        "serial": "10.76.222.199:33793",
         "state": "device",
-        "raw": "10.76.222.13:42401     device product:PD2415M model:V2458A device:PD2415 transport_id:2"
+        "raw": "10.76.222.199:33793    device product:pa2qzcx model:SM_S9360 device:pa2q transport_id:2"
       }
     ],
     "onlineDeviceCount": 1,
@@ -110,29 +110,29 @@
   "app": {
     "packageName": "com.anonymous.bead_count",
     "mainActivity": "com.anonymous.bead_count/.MainActivity",
-    "packageInstalled": false,
-    "mainActivityForeground": false,
+    "packageInstalled": true,
+    "mainActivityForeground": true,
     "currentFocus": [
-      "mCurrentFocus=null",
-      "  mFocusedApp=null",
-      "  mCurrentFocus=Window{9a4148e u0 com.bbk.launcher2/com.bbk.launcher2.Launcher }",
-      "  mFocusedApp=ActivityRecord{dd7c81a u0 com.bbk.launcher2/.Launcher t1664 d0}"
+      "mCurrentFocus=Window{a1919b8 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity}",
+      "  mFocusedApp=ActivityRecord{60587f6 u0 com.anonymous.bead_count/.MainActivity t19503}"
     ],
-    "pidof": ""
+    "pidof": "29182"
   },
   "device": {
     "props": [
-      "vivo",
-      "V2458A",
+      "samsung",
+      "SM-S9360",
       "15",
       "35",
       "arm64-v8a"
     ],
     "wmSize": [
-      "Physical size: 1260x2800"
+      "Physical size: 1440x3120",
+      "Override size: 1080x2340"
     ],
     "wmDensity": [
-      "Physical density: 560"
+      "Physical density: 450",
+      "Override density: 600"
     ]
   },
   "evidenceArtifacts": {
@@ -164,10 +164,10 @@
   "screenshot": {
     "path": "docs/test-cases/native-device-evidence/current-screen.png",
     "present": true,
-    "bytes": 298259,
+    "bytes": 207510,
     "validPng": true,
-    "width": 1264,
-    "height": 2800
+    "width": 1080,
+    "height": 2340
   },
   "uiHierarchy": {
     "path": "docs/test-cases/native-device-evidence/current-ui.xml",
@@ -178,21 +178,21 @@
     "textLikeAttributeCount": 56
   },
   "assessment": {
-    "deviceEvidenceReady": false,
-    "result": "adb_device_online_but_app_package_not_installed",
-    "reason": "A native target is online (10.76.222.13:42401), but com.anonymous.bead_count is not installed, so app-specific manual evidence cannot start yet."
+    "deviceEvidenceReady": true,
+    "result": "native_device_evidence_collected_manual_cases_still_required",
+    "reason": "A native target is online, the app package is installed, the app is foregrounded, and a valid screenshot was collected. Manual picker, share-sheet, gesture, responsiveness, and visual results still need to be executed and recorded."
   },
   "manualCasesStillRequired": true,
   "completionBoundary": {
     "isCompletionEvidence": false,
     "resultEntryAidOnly": false,
     "connectsToDevice": true,
-    "collectsNativeEvidence": false,
+    "collectsNativeEvidence": true,
     "createsOrAppliesCompletedCandidate": false,
     "editsLiveManualResults": false,
     "requiresRealNativeManualEvidence": true,
     "requiresZeroBlockerCompletionAudit": true,
-    "blockedUntil": "foregrounded-installed-app-and-substantive-device-artifacts"
+    "blockedUntil": "completed-native-manual-case-evidence-result-apply-and-zero-blocker-audit"
   },
   "limitation": "This collector captures environment, package, foreground, screenshot, and log artifacts only. It does not execute the manual native picker, share-sheet, gesture, responsiveness, or visual review cases by itself."
 }

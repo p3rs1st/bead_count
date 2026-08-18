@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T12:09:08.623Z",
+  "generatedAt": "2026-08-18T12:24:09.050Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-next-actions.ts",
@@ -47,11 +47,11 @@
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "ee58cfee3480dcf6b20d0bd9d7bb1fe564d7ae1faf91bdd3b835b61430be4a9b"
+      "sha256": "d2574cf6031992a0b175508662bf3d2924c89e01d9614a56d9a7b4609c5338a9"
     },
     {
       "file": "docs/test-cases/native-target-signal-report.json",
-      "sha256": "2f3f5eaa8eda110d55c5aea20ca1151118de895338e6a1c6d3581afb68709bbb"
+      "sha256": "a5a406094abae4001c9ce82e235739956a1604c8635a2e06aa40d164b60fe467"
     },
     {
       "file": "docs/test-cases/wireless-adb-target-report.json",
@@ -59,15 +59,15 @@
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "ba173d2e1a8759a85e9707af39f87d624730a4fa13b45a4771a6a27c9aaea3a7"
+      "sha256": "432f05ca0d5450d98dc13f7190cdba66e90facb303c9f26f308720f255539677"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "344b66e04dd5ed0fd796891d64d4770e7d30137792d236a65e03d9a0e5e75deb"
+      "sha256": "a5c3c4b1938bf41adb9224998e217a47b929a5fdeb659ea889cfdee97c5ab1c5"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "880eb0704da3d5d11916ea46767cdffb81a67edf3e09226a29daceb4c6b1457b"
+      "sha256": "4944ee237019c0e2dd3848ba67c620a44d10be0c5d3b1e8d9f2cd2f4f13d435b"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
@@ -114,9 +114,9 @@
   "currentBlockers": {
     "localUnblockerAvailable": true,
     "onlineDeviceCount": 1,
-    "deviceEvidenceStatus": "blocked",
+    "deviceEvidenceStatus": "evidence_collected",
     "fixtureStagingStatus": "staged",
-    "appLaunchPrepStatus": "blocked",
+    "appLaunchPrepStatus": "launched",
     "manualCasesStillRequired": true
   },
   "totals": {

@@ -1,11 +1,9 @@
-$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.76.222.13:42401 shell dumpsys window # filtered by verifier: /mCurrentFocus|mFocusedApp/
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.76.222.199:33793 shell dumpsys window # filtered by verifier: /mCurrentFocus|mFocusedApp/
 exitCode=null
 signal=SIGTERM
 
 stdout:
-mCurrentFocus=null
-  mFocusedApp=null
-  mCurrentFocus=Window{9a4148e u0 com.bbk.launcher2/com.bbk.launcher2.Launcher }
-  mFocusedApp=ActivityRecord{dd7c81a u0 com.bbk.launcher2/.Launcher t1664 d0}
+mCurrentFocus=Window{a1919b8 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity}
+  mFocusedApp=ActivityRecord{60587f6 u0 com.anonymous.bead_count/.MainActivity t19503}
 
 stderr:

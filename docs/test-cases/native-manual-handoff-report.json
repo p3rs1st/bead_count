@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T11:58:47.583Z",
+  "generatedAt": "2026-08-18T12:25:09.773Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
@@ -111,7 +111,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "cde76bae475f852f00dbc9fbac32d2dfd84230d979dff0099e1480f59bd28059"
+      "sha256": "34325b2061c2e3276a26fcec62c57206c5c9a182ff298be166b84d2658d4f3d1"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -119,7 +119,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "4c90848d632f657bf47a3e001d3d6868dce41fe4a0436d5fb00396edc6ad8bbc"
+      "sha256": "3331b311e0ad3ce9daf20280d02b203e21b9e2fb0a84b3e30c154cd50392ecad"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -2190,14 +2190,14 @@
     "file": "docs/test-cases/native-fixture-staging-report.json",
     "deviceDirectory": "/sdcard/Download/bead-count-test-fixtures",
     "fixtureCount": 15,
-    "result": "no_adb_device_online_for_native_fixture_staging",
+    "result": "native_fixtures_staged_to_device",
     "manualCasesStillRequired": true
   },
   "appLaunchPrep": {
     "file": "docs/test-cases/native-app-launch-prep-report.json",
     "packageName": "com.anonymous.bead_count",
     "mainActivity": "com.anonymous.bead_count/.MainActivity",
-    "result": "adb_device_online_but_install_failed",
+    "result": "native_app_installed_and_foregrounded_manual_cases_still_required",
     "manualCasesStillRequired": true
   },
   "caseEvidenceCapture": {
@@ -2987,40 +2987,40 @@
     ],
     "sessionPreflightClosedGateChecks": [
       {
-        "name": "prepare-rerun-gate-closed",
+        "name": "prepare-rerun-gate-open",
         "phase": "prepare",
-        "skipped": false,
-        "exitCode": 1,
-        "stderrIncludesClosedGateReason": true,
+        "skipped": true,
+        "exitCode": null,
+        "stderrIncludesClosedGateReason": false,
         "stoppedBeforePhaseWork": true,
-        "acceptableNewSignalsPrinted": true
+        "acceptableNewSignalsPrinted": false
       },
       {
-        "name": "capture-preflight-rerun-gate-closed",
+        "name": "capture-preflight-rerun-gate-open",
         "phase": "capture-preflight",
-        "skipped": false,
-        "exitCode": 1,
-        "stderrIncludesClosedGateReason": true,
+        "skipped": true,
+        "exitCode": null,
+        "stderrIncludesClosedGateReason": false,
         "stoppedBeforePhaseWork": true,
-        "acceptableNewSignalsPrinted": true
+        "acceptableNewSignalsPrinted": false
       },
       {
-        "name": "capture-interactive-rerun-gate-closed",
+        "name": "capture-interactive-rerun-gate-open",
         "phase": "capture-interactive",
-        "skipped": false,
-        "exitCode": 1,
-        "stderrIncludesClosedGateReason": true,
+        "skipped": true,
+        "exitCode": null,
+        "stderrIncludesClosedGateReason": false,
         "stoppedBeforePhaseWork": true,
-        "acceptableNewSignalsPrinted": true
+        "acceptableNewSignalsPrinted": false
       },
       {
-        "name": "capture-continuous-rerun-gate-closed",
+        "name": "capture-continuous-rerun-gate-open",
         "phase": "capture-continuous",
-        "skipped": false,
-        "exitCode": 1,
-        "stderrIncludesClosedGateReason": true,
+        "skipped": true,
+        "exitCode": null,
+        "stderrIncludesClosedGateReason": false,
         "stoppedBeforePhaseWork": true,
-        "acceptableNewSignalsPrinted": true
+        "acceptableNewSignalsPrinted": false
       }
     ],
     "caseNextStepSummary": {

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T11:51:34.485Z",
+  "generatedAt": "2026-08-18T12:25:09.448Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
@@ -297,15 +297,15 @@
   "fixtureStaging": {
     "file": "docs/test-cases/native-fixture-staging-report.json",
     "deviceDirectory": "/sdcard/Download/bead-count-test-fixtures",
-    "fixturesReadyOnDevice": false,
-    "result": "no_adb_device_online_for_native_fixture_staging"
+    "fixturesReadyOnDevice": true,
+    "result": "native_fixtures_staged_to_device"
   },
   "appLaunchPrep": {
     "file": "docs/test-cases/native-app-launch-prep-report.json",
     "apkPath": "/tmp/bead_count_prebuild_1786338261/android/app/build/outputs/apk/release/app-release.apk",
-    "status": "blocked",
-    "launchReady": false,
-    "result": "adb_device_online_but_install_failed"
+    "status": "launched",
+    "launchReady": true,
+    "result": "native_app_installed_and_foregrounded_manual_cases_still_required"
   },
   "caseEvidenceCapture": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
