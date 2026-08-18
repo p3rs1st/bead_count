@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { accessSync, constants, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { nativeManualCompletionBlockedUntil } from "./nativeManualCompletionBoundary";
 import { forbiddenNativeManualEvidenceFiles } from "./nativeManualProtectedArtifacts";
 import { nativeManualResultArtifactCommands, nativeManualResultArtifacts } from "./nativeManualResultArtifacts";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
@@ -15556,7 +15557,7 @@ assert.equal(
     ? "completed-native-manual-case-evidence-result-apply-and-zero-blocker-audit"
     : nativeDeviceEvidenceReport.rerunGate.status === "native_target_signal_available"
       ? "foregrounded-installed-app-and-substantive-device-artifacts"
-      : "native-target-signal",
+      : nativeManualCompletionBlockedUntil,
   "native device evidence boundary must expose the next non-completion blocker",
 );
 if (nativeDeviceEvidenceReport.status === "evidence_collected") {
@@ -15882,7 +15883,7 @@ assert.deepEqual(
     editsLiveManualResults: false,
     requiresRealNativeManualEvidence: true,
     requiresZeroBlockerCompletionAudit: true,
-    blockedUntil: "native-target-signal",
+    blockedUntil: nativeManualCompletionBlockedUntil,
   },
   "native case evidence capture report must expose a structured non-completion boundary",
 );
@@ -16488,7 +16489,7 @@ const assertNativeCaseEvidenceNegativeReport = () => {
       editsLiveManualResults: false,
       requiresRealNativeManualEvidence: true,
       requiresZeroBlockerCompletionAudit: true,
-      blockedUntil: "native-target-signal",
+      blockedUntil: nativeManualCompletionBlockedUntil,
     },
     "native case evidence negative report must expose a structured non-completion boundary",
   );
@@ -16736,7 +16737,7 @@ assert.deepEqual(
     editsLiveManualResults: false,
     requiresRealNativeManualEvidence: true,
     requiresZeroBlockerCompletionAudit: true,
-    blockedUntil: "native-target-signal",
+    blockedUntil: nativeManualCompletionBlockedUntil,
   },
   "native case evidence queue preflight report must expose a structured non-completion boundary",
 );
@@ -18482,7 +18483,7 @@ assert.deepEqual(
     editsLiveManualResults: false,
     requiresRealNativeManualEvidence: true,
     requiresZeroBlockerCompletionAudit: true,
-    blockedUntil: "native-target-signal",
+    blockedUntil: nativeManualCompletionBlockedUntil,
   },
   "native manual execution queue report must expose a structured non-completion boundary",
 );
@@ -18684,7 +18685,7 @@ assert.deepEqual(
     editsLiveManualResults: false,
     requiresRealNativeManualEvidence: true,
     requiresZeroBlockerCompletionAudit: true,
-    blockedUntil: "native-target-signal",
+    blockedUntil: nativeManualCompletionBlockedUntil,
   },
   "native manual capture commands report must expose a structured non-completion boundary",
 );
@@ -19341,7 +19342,7 @@ assert.deepEqual(
     editsLiveManualResults: false,
     requiresRealNativeManualEvidence: true,
     requiresZeroBlockerCompletionAudit: true,
-    blockedUntil: "native-target-signal",
+    blockedUntil: nativeManualCompletionBlockedUntil,
   },
   "native manual session script report must expose a structured non-completion boundary",
 );
@@ -20276,7 +20277,7 @@ assert.deepEqual(
     editsLiveManualResults: false,
     requiresRealNativeManualEvidence: true,
     requiresZeroBlockerCompletionAudit: true,
-    blockedUntil: "native-target-signal",
+    blockedUntil: nativeManualCompletionBlockedUntil,
   },
   "native manual session preflight report must expose a structured non-completion boundary",
 );
@@ -20565,7 +20566,7 @@ assert.deepEqual(
     editsLiveManualResults: false,
     requiresRealNativeManualEvidence: true,
     requiresZeroBlockerCompletionAudit: true,
-    blockedUntil: "native-target-signal",
+    blockedUntil: nativeManualCompletionBlockedUntil,
   },
   "native manual session preflight negative report must expose a structured non-completion boundary",
 );
@@ -20745,7 +20746,7 @@ assert.deepEqual(
     editsLiveManualResults: false,
     requiresRealNativeManualEvidence: true,
     requiresZeroBlockerCompletionAudit: true,
-    blockedUntil: "native-target-signal",
+    blockedUntil: nativeManualCompletionBlockedUntil,
   },
   "native manual execution queue negative report must expose a structured non-completion boundary",
 );
@@ -24414,7 +24415,7 @@ assert.deepEqual(
     editsLiveManualResults: false,
     requiresRealNativeManualEvidence: true,
     requiresZeroBlockerCompletionAudit: true,
-    blockedUntil: "native-target-signal",
+    blockedUntil: nativeManualCompletionBlockedUntil,
   },
   "native manual next-actions report must expose a structured non-completion boundary",
 );
@@ -24495,8 +24496,7 @@ assert.deepEqual(
     editsLiveManualResults: false,
     requiresRealNativeManualEvidence: true,
     requiresZeroBlockerCompletionAudit: true,
-    blockedUntil:
-      "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit.",
+    blockedUntil: nativeManualCompletionBlockedUntil,
   },
   "native manual result-entry checklist structured completion boundary must keep checklist out of completion evidence",
 );
@@ -25867,7 +25867,7 @@ assert.deepEqual(
     editsLiveManualResults: false,
     requiresRealNativeManualEvidence: true,
     requiresZeroBlockerCompletionAudit: true,
-    blockedUntil: "native-target-signal",
+    blockedUntil: nativeManualCompletionBlockedUntil,
   },
   "native manual handoff report must expose a structured non-completion boundary",
 );

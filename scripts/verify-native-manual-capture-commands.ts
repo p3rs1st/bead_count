@@ -3,7 +3,10 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { chmodSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { nativeManualResultEntryCompletionBoundary } from "./nativeManualCompletionBoundary";
+import {
+  nativeManualCompletionBlockedUntil,
+  nativeManualResultEntryCompletionBoundary,
+} from "./nativeManualCompletionBoundary";
 import { nativeManualResultArtifactCommands } from "./nativeManualResultArtifacts";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
@@ -1219,7 +1222,7 @@ let report = {
     editsLiveManualResults: false,
     requiresRealNativeManualEvidence: true,
     requiresZeroBlockerCompletionAudit: true,
-    blockedUntil: "native-target-signal",
+    blockedUntil: nativeManualCompletionBlockedUntil,
   },
   filterExamples: [
     {

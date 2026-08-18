@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { nativeManualCompletionBlockedUntil } from "./nativeManualCompletionBoundary";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type QueueReport = {
@@ -302,7 +303,7 @@ let report = {
     editsLiveManualResults: false,
     requiresRealNativeManualEvidence: true,
     requiresZeroBlockerCompletionAudit: true,
-    blockedUntil: "native-target-signal",
+    blockedUntil: nativeManualCompletionBlockedUntil,
   },
   limitation:
     "This preflight only validates native case capture command parameters with CAPTURE_VALIDATE_ONLY=1. It does not execute adb capture, native picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows.",

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-18T22:56:10.459Z",
+  "generatedAt": "2026-08-18T23:32:49.382Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-device-evidence.ts",
-      "sha256": "e34355f8bab4a20e80d7ea875c7a4e31dce1ee55dd2ff7ed3a93d5a4e5b40448"
+      "sha256": "db7464ca89fc5f50eeec80099e3bc07bac84ee6c10719bbb1454870fdd97da98"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -19,7 +19,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "5ac30ddf3e263e94b73f214dc96775a5d9ff61cf723fd9b034045ef926548a82"
+      "sha256": "44bc64a25fe85dbf713b52104d27dc950856e5d1331ce67a09bc177d05f5933f"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
@@ -27,11 +27,11 @@
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "2062a4d6dea20da28bc4734fec9a4c9f54612865a9511aa520af1a6bcd6c53c4"
+      "sha256": "ad905ec7b06394a8c43307f3ef5ea6fce6e7f2bce19bb56a55644571bf714942"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "990333e1a3913e9d1c8af6a2551d2f1047cfb7041697f1e1a7d63e0a6a7a66da"
+      "sha256": "0a91454ae9dfca56620314797f3a27c765652ade5038f376516fad62da6e0c62"
     }
   ],
   "appSourceFingerprint": {
@@ -135,7 +135,7 @@
     "editsLiveManualResults": false,
     "requiresRealNativeManualEvidence": true,
     "requiresZeroBlockerCompletionAudit": true,
-    "blockedUntil": "native-target-signal"
+    "blockedUntil": "A native target signal is available, every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
   },
   "limitation": "This collector only gathers device/runtime artifacts when a real device or stable emulator is already connected. It does not execute the manual native picker, share-sheet, gesture, responsiveness, or visual review cases by itself."
 }

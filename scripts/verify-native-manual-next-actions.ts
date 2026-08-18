@@ -2,7 +2,10 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { nativeManualResultEntryCompletionBoundary } from "./nativeManualCompletionBoundary";
+import {
+  nativeManualCompletionBlockedUntil,
+  nativeManualResultEntryCompletionBoundary,
+} from "./nativeManualCompletionBoundary";
 import {
   nativeManualResultArtifactCommands,
   nativeManualResultArtifacts,
@@ -1531,7 +1534,7 @@ let report = {
     editsLiveManualResults: false,
     requiresRealNativeManualEvidence: true,
     requiresZeroBlockerCompletionAudit: true,
-    blockedUntil: "native-target-signal",
+    blockedUntil: nativeManualCompletionBlockedUntil,
   },
   limitation:
     "This report summarizes the next native/manual device execution actions from existing queue and blocker reports. It does not connect to a device, execute native picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows, edit manual-native-results.json, create a completed result candidate, or provide native/manual completion evidence.",

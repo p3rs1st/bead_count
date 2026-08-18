@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T16:27:45.853Z",
+  "generatedAt": "2026-08-18T23:14:01.596Z",
   "sourceSnapshots": [
     {
       "file": "scripts/generate-native-manual-result-draft.ts",
@@ -782,7 +782,7 @@
     "editsLiveManualResults": false,
     "requiresRealNativeManualEvidence": true,
     "requiresZeroBlockerCompletionAudit": true,
-    "blockedUntil": "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
+    "blockedUntil": "A native target signal is available, every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
   },
   "limitation": "This generated draft is a result-entry aid only. Its requiredEvidenceChecklist, requiredStepChecklist, expectedResultChecklist, and requiredOutcomeNotes are prompts for the human tester, not execution evidence. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review cases, and it must not be treated as completion evidence."
 }

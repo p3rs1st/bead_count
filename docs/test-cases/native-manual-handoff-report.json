@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-18T23:01:04.752Z",
+  "generatedAt": "2026-08-18T23:34:50.426Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "c527d856794356b8da8986a2a58eaed312eebcea2e1863c705bdadc0870686b8"
+      "sha256": "546071fabfb36ba6aefa81846ccbdbc8f65fcd16db74f38cb13496aa109863ec"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -19,7 +19,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "1f49d86bbc88ff28683d02299a0661f267f5e2f5be356a2a48e4f9e53e6ed5c6"
+      "sha256": "0ccaaefd7539fc77106afc46dee285792692351c8a5cdc2b61bdb7f02c737f11"
     },
     {
       "file": "scripts/verify-native-target-handoff-consistency.ts",
@@ -59,7 +59,7 @@
     },
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
-      "sha256": "ad405a46d01c7c35eefb9737e63428fd99a85d23867e0edca7ba6ac0ac278d65"
+      "sha256": "8d907f5050f90096db5e9b2e849c445730686c03dada0c3849928e49f9566cbc"
     },
     {
       "file": "scripts/verify-native-manual-result-entry-checklist.ts",
@@ -103,7 +103,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "5ac30ddf3e263e94b73f214dc96775a5d9ff61cf723fd9b034045ef926548a82"
+      "sha256": "44bc64a25fe85dbf713b52104d27dc950856e5d1331ce67a09bc177d05f5933f"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -111,15 +111,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "7de6f7a1bdbc4ac7c668122eb523b240f8113c08c41a7944afa11d3e4979d6a7"
+      "sha256": "f1a2635b2c700433550069241cee02117a4469ccc1e40c67a024171d806dcc7b"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "990333e1a3913e9d1c8af6a2551d2f1047cfb7041697f1e1a7d63e0a6a7a66da"
+      "sha256": "0a91454ae9dfca56620314797f3a27c765652ade5038f376516fad62da6e0c62"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "57a13f756731900ae48545107024e33e7314deffdaa0d270d5f2e031f30a9401"
+      "sha256": "61bbdfbf6c4e0006991c68ebcbbcd0a19ced5f32eac0407a23767846a4e668bb"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -613,7 +613,7 @@
       "editsLiveManualResults": false,
       "requiresRealNativeManualEvidence": true,
       "requiresZeroBlockerCompletionAudit": true,
-      "blockedUntil": "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
+      "blockedUntil": "A native target signal is available, every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
     },
     "limitation": "These commands require a real connected native device or stable simulator for execution phases. Leave the native-target wait helper running while connecting a target, refresh the unblocker and target-signal reports after a signal appears, then run the session preflight before prepare as a local/session gate and rerun it after prepare as the device-readiness gate before capture. Keep CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER identical across dry run, execution preflight, and adb-backed capture when collecting a filtered subset. The result-entry checklist is a recording aid only; it does not replace the required native/manual evidence files or completed result candidate."
   },
@@ -2282,7 +2282,7 @@
   },
   "caseEvidenceCapture": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
-    "result": "no_case_selected_for_native_case_capture",
+    "result": "native_rerun_gate_closed_for_case_capture",
     "manualCasesStillRequired": true,
     "commandExamples": {
       "native-pattern-generated-grid": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
@@ -3967,7 +3967,7 @@
       "editsLiveManualResults": false,
       "requiresRealNativeManualEvidence": true,
       "requiresZeroBlockerCompletionAudit": true,
-      "blockedUntil": "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
+      "blockedUntil": "A native target signal is available, every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
     },
     "manualCasesStillRequired": true
   },
@@ -4408,7 +4408,7 @@
     "editsLiveManualResults": false,
     "requiresRealNativeManualEvidence": true,
     "requiresZeroBlockerCompletionAudit": true,
-    "blockedUntil": "native-target-signal"
+    "blockedUntil": "A native target signal is available, every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
   },
   "limitation": "This verifier checks that the native/manual execution handoff is synchronized across plan, runbook, draft, apply helpers, and audits. It does not execute native picker, document picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it must not be treated as completion evidence."
 }

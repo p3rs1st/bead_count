@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T22:56:46.568Z",
+  "generatedAt": "2026-08-18T23:29:17.883Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
@@ -309,8 +309,8 @@
   },
   "caseEvidenceCapture": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
-    "status": "not_requested",
-    "result": "no_case_selected_for_native_case_capture",
+    "status": "blocked",
+    "result": "native_rerun_gate_closed_for_case_capture",
     "commandExamples": {
       "native-pattern-generated-grid": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
       "native-pattern-downloaded-webp": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence",
@@ -782,7 +782,7 @@
       "editsLiveManualResults": false,
       "requiresRealNativeManualEvidence": true,
       "requiresZeroBlockerCompletionAudit": true,
-      "blockedUntil": "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
+      "blockedUntil": "A native target signal is available, every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
     }
   },
   "evidenceGaps": {
@@ -1431,7 +1431,7 @@
       "editsLiveManualResults": false,
       "requiresRealNativeManualEvidence": true,
       "requiresZeroBlockerCompletionAudit": true,
-      "blockedUntil": "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
+      "blockedUntil": "A native target signal is available, every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
     },
     "isCompletionEvidence": false,
     "limitation": "These commands require a real connected native device or stable simulator for execution phases. Leave the native-target wait helper running while connecting a target, refresh the unblocker and target-signal reports after a signal appears, then run the session preflight before prepare as a local/session gate and rerun it after prepare as the device-readiness gate before capture. Keep CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER identical across dry run, execution preflight, and adb-backed capture when collecting a filtered subset. The result-entry checklist is a recording aid only; it does not replace the required native/manual evidence files or completed result candidate."
@@ -1457,7 +1457,7 @@
       "maxAttempts": 1,
       "intervalSeconds": 1,
       "finalProbe": {
-        "checkedAt": "2026-08-18T22:51:00.061Z",
+        "checkedAt": "2026-08-18T23:28:22.971Z",
         "adb": {
           "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
           "exitCode": 0,

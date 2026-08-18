@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-18T22:51:55.664Z",
+  "generatedAt": "2026-08-18T23:10:14.052Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
-      "sha256": "ad405a46d01c7c35eefb9737e63428fd99a85d23867e0edca7ba6ac0ac278d65"
+      "sha256": "8d907f5050f90096db5e9b2e849c445730686c03dada0c3849928e49f9566cbc"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
-      "sha256": "e9fda36cab63843a245146cfdfec1eac4933cd33a859af5aeb8675a25f05ccb2"
+      "sha256": "6bec6229405f96d48f4f060a1665ad640684942ef33ba1ce574246abc7d1c030"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -6893,7 +6893,7 @@
     "editsLiveManualResults": false,
     "requiresRealNativeManualEvidence": true,
     "requiresZeroBlockerCompletionAudit": true,
-    "blockedUntil": "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
+    "blockedUntil": "A native target signal is available, every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
   },
   "finalizationCommands": [
     "npm run test:native-manual-evidence-gaps",
@@ -6917,7 +6917,7 @@
     "editsLiveManualResults": false,
     "requiresRealNativeManualEvidence": true,
     "requiresZeroBlockerCompletionAudit": true,
-    "blockedUntil": "native-target-signal"
+    "blockedUntil": "A native target signal is available, every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
   },
   "limitation": "This queue is derived from the manual/native plan, pending result draft, evidence gap report, and handoff report. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows; it does not edit manual-native-results.json; and it must not be treated as completion evidence."
 }

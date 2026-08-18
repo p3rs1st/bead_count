@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-18T22:56:41.112Z",
+  "generatedAt": "2026-08-18T23:33:10.674Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "02befd77a4f176048d6d79cd4e999ae3e02df73d061d1603f7bd55e6fe82de6b"
+      "sha256": "beb1a7e6b2847278c06ec4a1d07685f00d79d4aacd09638ef4d95f9fafce392b"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -27,19 +27,19 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "5ac30ddf3e263e94b73f214dc96775a5d9ff61cf723fd9b034045ef926548a82"
+      "sha256": "44bc64a25fe85dbf713b52104d27dc950856e5d1331ce67a09bc177d05f5933f"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "7de6f7a1bdbc4ac7c668122eb523b240f8113c08c41a7944afa11d3e4979d6a7"
+      "sha256": "f1a2635b2c700433550069241cee02117a4469ccc1e40c67a024171d806dcc7b"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "58e355f956d43ed2418bec678209c8cc187c2f068d275c8bfa9096f0f5abc3a5"
+      "sha256": "39d95c222c04d48034c2b370e9c45802262eeb55f827617e23c52430f0e555ef"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "2a3910dd8a534201507f5fd912cb923363f35e3dd248aae13667aee7b05b1220"
+      "sha256": "eb3d7bd50e151b72255a89c0b6ed69e5a7574c528226b0375bce9315cf657aa8"
     }
   ],
   "passed": true,
@@ -1009,7 +1009,7 @@
     "editsLiveManualResults": false,
     "requiresRealNativeManualEvidence": true,
     "requiresZeroBlockerCompletionAudit": true,
-    "blockedUntil": "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
+    "blockedUntil": "A native target signal is available, every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
   },
   "completionBoundary": {
     "isCompletionEvidence": false,
@@ -1020,7 +1020,7 @@
     "editsLiveManualResults": false,
     "requiresRealNativeManualEvidence": true,
     "requiresZeroBlockerCompletionAudit": true,
-    "blockedUntil": "native-target-signal"
+    "blockedUntil": "A native target signal is available, every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
   },
   "resultEntryCaseSummaries": [
     {

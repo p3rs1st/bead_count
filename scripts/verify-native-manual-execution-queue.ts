@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import {
+  nativeManualCompletionBlockedUntil,
   nativeManualCandidateSkeletonCompletionBoundary,
   nativeManualResultEntryCompletionBoundary,
 } from "./nativeManualCompletionBoundary";
@@ -1324,7 +1325,7 @@ let report = {
     editsLiveManualResults: false,
     requiresRealNativeManualEvidence: true,
     requiresZeroBlockerCompletionAudit: true,
-    blockedUntil: "native-target-signal",
+    blockedUntil: nativeManualCompletionBlockedUntil,
   },
   limitation:
     "This queue is derived from the manual/native plan, pending result draft, evidence gap report, and handoff report. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows; it does not edit manual-native-results.json; and it must not be treated as completion evidence.",

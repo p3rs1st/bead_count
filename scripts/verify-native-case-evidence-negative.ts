@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { acquireNativeManualMutationLock } from "./nativeManualMutationLock";
+import { nativeManualCompletionBlockedUntil } from "./nativeManualCompletionBoundary";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type NegativeCase = {
@@ -220,7 +221,7 @@ let report = {
     editsLiveManualResults: false,
     requiresRealNativeManualEvidence: true,
     requiresZeroBlockerCompletionAudit: true,
-    blockedUntil: "native-target-signal",
+    blockedUntil: nativeManualCompletionBlockedUntil,
   },
   limitation:
     "This negative verifier only checks native case evidence capture parameter validation. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",

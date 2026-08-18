@@ -51,6 +51,9 @@ export type NativeManualResultCandidateBoundary = {
   blockedUntil: string;
 };
 
+export const nativeManualCompletionBlockedUntil =
+  "A native target signal is available, every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit.";
+
 export const nativeManualResultEntryCompletionBoundary: NativeManualCompletionBoundary = {
   isCompletionEvidence: false,
   resultEntryAidOnly: true,
@@ -61,8 +64,7 @@ export const nativeManualResultEntryCompletionBoundary: NativeManualCompletionBo
   editsLiveManualResults: false,
   requiresRealNativeManualEvidence: true,
   requiresZeroBlockerCompletionAudit: true,
-  blockedUntil:
-    "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit.",
+  blockedUntil: nativeManualCompletionBlockedUntil,
 };
 
 export const nativeManualCandidateSkeletonCompletionBoundary: NativeManualCandidateSkeletonCompletionBoundary = {

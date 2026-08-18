@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-18T22:56:39.685Z",
+  "generatedAt": "2026-08-18T23:33:08.937Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-next-actions.ts",
-      "sha256": "01a1229f07ca678db30d81ee4ed6cb530c25d0710639d1ef43eb0310a7ccbbb7"
+      "sha256": "758b7e4c0d1d53c8299fd5a8a2b92e9d95395af8bfae3304f7d9821707d27a6d"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/nativeManualCompletionBoundary.ts",
-      "sha256": "e9fda36cab63843a245146cfdfec1eac4933cd33a859af5aeb8675a25f05ccb2"
+      "sha256": "6bec6229405f96d48f4f060a1665ad640684942ef33ba1ce574246abc7d1c030"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -31,19 +31,19 @@
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-      "sha256": "bbdcbb9b1555d4404de2a7af2fdb2e883bac03b0703d512d4c3cfe4210540574"
+      "sha256": "34648001c0d61fc9b251de90414a2f71e1710fc54243c6c45078a6fe2a0bd18d"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "990333e1a3913e9d1c8af6a2551d2f1047cfb7041697f1e1a7d63e0a6a7a66da"
+      "sha256": "0a91454ae9dfca56620314797f3a27c765652ade5038f376516fad62da6e0c62"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "58e355f956d43ed2418bec678209c8cc187c2f068d275c8bfa9096f0f5abc3a5"
+      "sha256": "39d95c222c04d48034c2b370e9c45802262eeb55f827617e23c52430f0e555ef"
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "5ac30ddf3e263e94b73f214dc96775a5d9ff61cf723fd9b034045ef926548a82"
+      "sha256": "44bc64a25fe85dbf713b52104d27dc950856e5d1331ce67a09bc177d05f5933f"
     },
     {
       "file": "docs/test-cases/native-host-capability-report.json",
@@ -63,7 +63,7 @@
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "cf1ec4cf5a7411ff6895f818b24759eb2af36bf39ab0be6379514610a21e88f3"
+      "sha256": "84e320a7ce7af2a76595683b976ab82d3b1dc5005e275875cdeb37a841bda164"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
@@ -75,7 +75,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "3d2d9674b4a96d87d7ed8532526c3a6d580d2f412e7ed21e962d9371282ae01b"
+      "sha256": "d8daf87dabd4895f9cd070e6d478668e25fcc0166aac7bfc5e7992f568c28a9b"
     }
   ],
   "manualPlanReport": {
@@ -954,7 +954,7 @@
       "editsLiveManualResults": false,
       "requiresRealNativeManualEvidence": true,
       "requiresZeroBlockerCompletionAudit": true,
-      "blockedUntil": "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
+      "blockedUntil": "A native target signal is available, every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
     },
     "limitation": "These commands require a real connected native device or stable simulator for execution phases. Leave the native-target wait helper running while connecting a target, refresh the unblocker and target-signal reports after a signal appears, then run the session preflight before prepare as a local/session gate and rerun it after prepare as the device-readiness gate before capture. Keep CAPTURE_CASE_ID and CAPTURE_LABEL_FILTER identical across dry run, execution preflight, and adb-backed capture when collecting a filtered subset. The result-entry checklist is a recording aid only; it does not replace the required native/manual evidence files or completed result candidate."
   },
@@ -2107,7 +2107,7 @@
         "editsLiveManualResults": false,
         "requiresRealNativeManualEvidence": true,
         "requiresZeroBlockerCompletionAudit": true,
-        "blockedUntil": "Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
+        "blockedUntil": "A native target signal is available, every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
       },
       "finalizationCommands": [
         "npm run test:native-manual-evidence-gaps",
@@ -2149,7 +2149,7 @@
     "editsLiveManualResults": false,
     "requiresRealNativeManualEvidence": true,
     "requiresZeroBlockerCompletionAudit": true,
-    "blockedUntil": "native-target-signal"
+    "blockedUntil": "A native target signal is available, every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
   },
   "limitation": "This report summarizes the next native/manual device execution actions from existing queue and blocker reports. It does not connect to a device, execute native picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows, edit manual-native-results.json, create a completed result candidate, or provide native/manual completion evidence."
 }

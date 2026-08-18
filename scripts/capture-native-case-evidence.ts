@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, statSync, unlinkSync, writ
 import path from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";
 import { requiredOutcomeNotesByCase } from "./native-manual-prompts";
+import { nativeManualCompletionBlockedUntil } from "./nativeManualCompletionBoundary";
 import { nativeManualResultArtifactCommands, nativeManualResultArtifacts } from "./nativeManualResultArtifacts";
 
 type ManualCase = {
@@ -1169,7 +1170,7 @@ const baseReport = {
     editsLiveManualResults: false,
     requiresRealNativeManualEvidence: true,
     requiresZeroBlockerCompletionAudit: true,
-    blockedUntil: "native-target-signal",
+    blockedUntil: nativeManualCompletionBlockedUntil,
   },
   limitation:
     "This helper captures current-device artifacts for a named manual case only. It does not execute native picker, document picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it never marks manual-native-results.json cases as passed.",

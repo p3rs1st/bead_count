@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "no
 import path from "node:path";
 import { spawnSync, execFileSync } from "node:child_process";
 import { requiredOutcomeNotesByCase } from "./native-manual-prompts";
+import { nativeManualCompletionBlockedUntil } from "./nativeManualCompletionBoundary";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type RunResult = {
@@ -721,7 +722,7 @@ const buildCompletionBoundary = (connectsToDevice: boolean, collectsNativeEviden
     ? "completed-native-manual-case-evidence-result-apply-and-zero-blocker-audit"
     : nativeRerunGate.status === "native_target_signal_available"
       ? "foregrounded-installed-app-and-substantive-device-artifacts"
-      : "native-target-signal",
+      : nativeManualCompletionBlockedUntil,
 });
 
 const blockedReport: NativeDeviceEvidenceReport = {

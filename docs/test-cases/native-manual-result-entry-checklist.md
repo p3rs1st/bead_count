@@ -27,7 +27,7 @@ Acceptable new native target signals:
 - The host exposes /dev/kvm and emulator -accel-check succeeds.
 - A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.
 Completion evidence: no
-Completion boundary: Every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit.
+Completion boundary: A native target signal is available, every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit.
 Current app source fingerprint: ecb3b848c169081308fb6e350721469c9becd24d00014dbb7e6c64fdc1ecf5e7
 Current app source fingerprint source: `docs/test-cases/manual-native-plan-report.json`
 
