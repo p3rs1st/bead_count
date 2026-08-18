@@ -28,6 +28,15 @@ type ProbeResult = {
 type WaitReport = {
   [key: string]: unknown;
   status?: "native_target_signal_available" | "still_blocked";
+  currentRun?: {
+    status: "native_target_signal_available" | "still_blocked";
+    attemptCount: number;
+    maxAttempts?: number;
+    intervalSeconds?: number;
+    finalProbe: ProbeResult;
+    isCompletionEvidence: boolean;
+    requiresFreshTargetSignalReport: boolean;
+  };
   attemptCount?: number;
   maxAttempts?: number;
   intervalSeconds?: number;
@@ -236,6 +245,7 @@ const refreshPreservedWaitReportMetadata = (existingReport: WaitReport, nextRepo
   nextCommands: nextReport.nextCommands,
   completionBoundary: nextReport.completionBoundary,
   waitEvidenceBoundary: nextReport.waitEvidenceBoundary,
+  currentRun: nextReport.currentRun,
   preservedLatestRun: choosePreservedLatestRun(existingReport, nextReport),
   limitation: nextReport.limitation,
 });
@@ -285,11 +295,21 @@ const run = async () => {
   const status: WaitReport["status"] = lastAttempt.localTargetSignalAvailable
     ? "native_target_signal_available"
     : "still_blocked";
+  const currentRun = {
+    status,
+    attemptCount: attempts.length,
+    maxAttempts,
+    intervalSeconds,
+    finalProbe: lastAttempt,
+    isCompletionEvidence: false,
+    requiresFreshTargetSignalReport: true,
+  };
   const report = {
     generatedAt: new Date().toISOString(),
     sourceSnapshots: buildSourceSnapshots(),
     passed: true,
     status,
+    currentRun,
     androidSdk: {
       root: SDK_ROOT,
       rootSource: resolvedSdk.source,
@@ -383,6 +403,18 @@ const run = async () => {
     report.status,
     report.finalProbe.localTargetSignalAvailable ? "native_target_signal_available" : "still_blocked",
     "wait helper status must follow the final probe",
+  );
+  assert.equal(report.currentRun.status, report.status, "wait helper current run status must follow the final probe");
+  assert.equal(
+    report.currentRun.finalProbe.localTargetSignalAvailable,
+    report.finalProbe.localTargetSignalAvailable,
+    "wait helper current run final probe must mirror the current execution probe",
+  );
+  assert.equal(report.currentRun.isCompletionEvidence, false, "wait helper current run must not be completion evidence");
+  assert.equal(
+    report.currentRun.requiresFreshTargetSignalReport,
+    true,
+    "wait helper current run must require a fresh target-signal report before native/manual work",
   );
 
   mkdirSync(ARTIFACT_DIR, { recursive: true });

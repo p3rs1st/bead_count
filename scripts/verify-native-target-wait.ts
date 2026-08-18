@@ -15,6 +15,24 @@ type WaitReport = {
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
   status: "native_target_signal_available" | "still_blocked";
+  currentRun: {
+    status: "native_target_signal_available" | "still_blocked";
+    attemptCount: number;
+    maxAttempts: number;
+    intervalSeconds: number;
+    finalProbe: {
+      adb: {
+        onlineDeviceCount: number;
+      };
+      acceleration: {
+        devKvmExists: boolean;
+        hardwareAcceleratedEmulatorAvailable: boolean;
+      };
+      localTargetSignalAvailable: boolean;
+    };
+    isCompletionEvidence: boolean;
+    requiresFreshTargetSignalReport: boolean;
+  };
   attemptCount: number;
   maxAttempts: number;
   intervalSeconds: number;
@@ -186,6 +204,12 @@ try {
   assert.equal(verifierWaitReport.attemptCount, 1, "single-probe verifier temp report must record one attempt");
   assert.equal(verifierWaitReport.maxAttempts, 1, "single-probe verifier temp report must record maxAttempts=1");
   assert.equal(verifierWaitReport.intervalSeconds, 1, "single-probe verifier temp report must record intervalSeconds=1");
+  assert.equal(verifierWaitReport.currentRun.status, verifierWaitReport.status, "single-probe current run status must mirror report status");
+  assert.equal(
+    verifierWaitReport.currentRun.isCompletionEvidence,
+    false,
+    "single-probe current run must not be completion evidence",
+  );
   assert.equal(
     verifierWaitReport.singleProbeIsRecommendedWaitRun,
     false,
@@ -234,6 +258,23 @@ try {
     waitReportAfterDefaultSingleProbe.status,
     waitReportBeforeDefaultSingleProbe.status,
     "default single-probe wait must preserve saved wait status",
+  );
+  assert.equal(
+    waitReportAfterDefaultSingleProbe.currentRun.status,
+    waitReportAfterDefaultSingleProbe.currentRun.finalProbe.localTargetSignalAvailable
+      ? "native_target_signal_available"
+      : "still_blocked",
+    "default single-probe wait must expose the latest current run status independently of preserved saved status",
+  );
+  assert.equal(
+    waitReportAfterDefaultSingleProbe.currentRun.isCompletionEvidence,
+    false,
+    "default single-probe current run must not be completion evidence",
+  );
+  assert.equal(
+    waitReportAfterDefaultSingleProbe.currentRun.requiresFreshTargetSignalReport,
+    true,
+    "default single-probe current run must require a fresh target-signal report before native/manual work",
   );
   assert.equal(
     waitReportAfterDefaultSingleProbe.attemptCount,
@@ -374,6 +415,18 @@ try {
       maxAttempts: waitReportAfterDefaultSingleProbe.maxAttempts,
       recommendedWaitCommand: waitReportAfterDefaultSingleProbe.recommendedWaitCommand,
       singleProbeIsRecommendedWaitRun: waitReportAfterDefaultSingleProbe.singleProbeIsRecommendedWaitRun,
+      currentRun: {
+        status: waitReportAfterDefaultSingleProbe.currentRun.status,
+        attemptCount: waitReportAfterDefaultSingleProbe.currentRun.attemptCount,
+        maxAttempts: waitReportAfterDefaultSingleProbe.currentRun.maxAttempts,
+        intervalSeconds: waitReportAfterDefaultSingleProbe.currentRun.intervalSeconds,
+        onlineAdbDeviceCount: waitReportAfterDefaultSingleProbe.currentRun.finalProbe.adb.onlineDeviceCount,
+        devKvmExists: waitReportAfterDefaultSingleProbe.currentRun.finalProbe.acceleration.devKvmExists,
+        hardwareAcceleratedEmulatorAvailable:
+          waitReportAfterDefaultSingleProbe.currentRun.finalProbe.acceleration.hardwareAcceleratedEmulatorAvailable,
+        isCompletionEvidence: waitReportAfterDefaultSingleProbe.currentRun.isCompletionEvidence,
+        requiresFreshTargetSignalReport: waitReportAfterDefaultSingleProbe.currentRun.requiresFreshTargetSignalReport,
+      },
       onlineAdbDeviceCount: waitReportAfterDefaultSingleProbe.finalProbe.adb.onlineDeviceCount,
       devKvmExists: waitReportAfterDefaultSingleProbe.finalProbe.acceleration.devKvmExists,
       hardwareAcceleratedEmulatorAvailable:

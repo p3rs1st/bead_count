@@ -370,6 +370,24 @@ type NativeTargetWaitReport = {
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
   status: "native_target_signal_available" | "still_blocked";
+  currentRun: {
+    status: "native_target_signal_available" | "still_blocked";
+    attemptCount: number;
+    maxAttempts: number;
+    intervalSeconds: number;
+    finalProbe: {
+      adb: {
+        onlineDeviceCount: number;
+      };
+      acceleration: {
+        devKvmExists: boolean;
+        hardwareAcceleratedEmulatorAvailable: boolean;
+      };
+      localTargetSignalAvailable: boolean;
+    };
+    isCompletionEvidence: boolean;
+    requiresFreshTargetSignalReport: boolean;
+  };
   androidSdk: {
     root: string;
     rootSource: "ANDROID_SDK_ROOT" | "ANDROID_HOME" | "default";
@@ -466,6 +484,17 @@ type NativeTargetWaitVerifierReport = {
     maxAttempts: number;
     recommendedWaitCommand: string;
     singleProbeIsRecommendedWaitRun: boolean;
+    currentRun: {
+      status: "native_target_signal_available" | "still_blocked";
+      attemptCount: number;
+      maxAttempts: number;
+      intervalSeconds: number;
+      onlineAdbDeviceCount: number;
+      devKvmExists: boolean;
+      hardwareAcceleratedEmulatorAvailable: boolean;
+      isCompletionEvidence: boolean;
+      requiresFreshTargetSignalReport: boolean;
+    };
     onlineAdbDeviceCount: number;
     devKvmExists: boolean;
     hardwareAcceleratedEmulatorAvailable: boolean;
@@ -14973,6 +15002,23 @@ assert.equal(
   "native target signal wait status must follow final probe availability",
 );
 assert.equal(
+  nativeTargetSignalWaitReport.currentRun.status,
+  nativeTargetSignalWaitReport.currentRun.finalProbe.localTargetSignalAvailable
+    ? "native_target_signal_available"
+    : "still_blocked",
+  "native target signal wait currentRun status must follow the latest execution probe",
+);
+assert.equal(
+  nativeTargetSignalWaitReport.currentRun.isCompletionEvidence,
+  false,
+  "native target signal wait currentRun must not be completion evidence",
+);
+assert.equal(
+  nativeTargetSignalWaitReport.currentRun.requiresFreshTargetSignalReport,
+  true,
+  "native target signal wait currentRun must require a fresh target-signal report before native/manual work",
+);
+assert.equal(
   nativeTargetSignalWaitReport.finalProbe.localTargetSignalAvailable,
   nativeTargetSignalWaitReport.finalProbe.adb.onlineDeviceCount > 0 ||
     nativeTargetSignalWaitReport.finalProbe.acceleration.hardwareAcceleratedEmulatorAvailable,
@@ -14995,6 +15041,11 @@ if (waitReportPreservesPriorTargetSignal) {
     nativeTargetSignalWaitReport.preservedLatestRun.currentRunStatus,
     "still_blocked",
     "preserved wait metadata must show the latest run was still blocked when the current target-signal report is blocked",
+  );
+  assert.equal(
+    nativeTargetSignalWaitReport.currentRun.status,
+    nativeTargetSignalWaitReport.preservedLatestRun.currentRunStatus,
+    "native target signal wait currentRun must expose the preserved latest run status at top level",
   );
   assert.equal(
     nativeTargetSignalWaitReport.preservedLatestRun.currentRunFinalProbe.localTargetSignalAvailable,
@@ -15169,6 +15220,21 @@ assert.equal(
   nativeTargetWaitVerifierReport.currentWaitReport.singleProbeIsRecommendedWaitRun,
   nativeTargetSignalWaitReport.singleProbeIsRecommendedWaitRun,
   "native target wait verifier must preserve whether the saved wait report was the recommended wait run",
+);
+assert.equal(
+  nativeTargetWaitVerifierReport.currentWaitReport.currentRun.status,
+  nativeTargetSignalWaitReport.currentRun.status,
+  "native target wait verifier must summarize the saved wait report currentRun status",
+);
+assert.equal(
+  nativeTargetWaitVerifierReport.currentWaitReport.currentRun.isCompletionEvidence,
+  false,
+  "native target wait verifier currentRun summary must not be completion evidence",
+);
+assert.equal(
+  nativeTargetWaitVerifierReport.currentWaitReport.currentRun.requiresFreshTargetSignalReport,
+  true,
+  "native target wait verifier currentRun summary must require a fresh target-signal report",
 );
 if (waitReportPreservesPriorTargetSignal) {
   assert(

@@ -3,7 +3,7 @@
   "sourceSnapshots": [
     {
       "file": "scripts/wait-native-target-signal.ts",
-      "sha256": "da84356d493320fbaed78cbacd7c5921e85af0d5cb2ac1ce18ef56d53ebca034"
+      "sha256": "09895d81c1906ab4cf8ecfa6fdb210a5d4fdce319a93d72cefaf1b5ba753f1b2"
     }
   ],
   "passed": true,
@@ -156,6 +156,43 @@
       "localTargetSignalAvailable": false
     },
     "currentRunIsCompletionEvidence": false,
+    "requiresFreshTargetSignalReport": true
+  },
+  "currentRun": {
+    "status": "still_blocked",
+    "attemptCount": 1,
+    "maxAttempts": 1,
+    "intervalSeconds": 1,
+    "finalProbe": {
+      "checkedAt": "2026-08-18T20:42:52.291Z",
+      "adb": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "List of devices attached"
+        ],
+        "stderrTail": [],
+        "onlineDeviceCount": 0,
+        "devices": []
+      },
+      "acceleration": {
+        "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+        "exitCode": 3,
+        "signal": null,
+        "stdoutTail": [
+          "accel:",
+          "3",
+          "KVM requires a CPU that supports vmx or svm",
+          "accel"
+        ],
+        "stderrTail": [],
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false
+      },
+      "localTargetSignalAvailable": false
+    },
+    "isCompletionEvidence": false,
     "requiresFreshTargetSignalReport": true
   }
 }
