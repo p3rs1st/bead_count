@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-17T12:39:21.375Z",
+  "generatedAt": "2026-08-18T11:59:46.872Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-target-wait.ts",
-      "sha256": "e8832df1777f6eae7b8c9ed41c865192fc449bcfc57beb5d82af05fc85f8bd83"
+      "sha256": "d8bc5693d57fc53f82b7ca28997fbc6fd2ab99412b8222136df52d0b85aed763"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -30,12 +30,12 @@
     "stdoutTail": [
       "> bead_count@1.0.0 native-target-wait",
       "> tsx scripts/wait-native-target-signal.ts",
-      "Native target wait progress: attempt=1/1, onlineAdb=0, devKvm=false, accel=false, signal=false",
-      "Native target wait still_blocked: attempts=1, onlineAdb=0, devKvm=false, accel=false."
+      "Native target wait progress: attempt=1/1, onlineAdb=1, devKvm=false, accel=false, signal=true",
+      "Native target wait native_target_signal_available: attempts=1, onlineAdb=1, devKvm=false, accel=false."
     ],
     "stderrTail": [],
     "tempReport": {
-      "status": "still_blocked",
+      "status": "native_target_signal_available",
       "attemptCount": 1,
       "maxAttempts": 1
     }
@@ -45,19 +45,19 @@
     "stdoutTail": [
       "> bead_count@1.0.0 native-target-wait",
       "> tsx scripts/wait-native-target-signal.ts",
-      "Native target wait progress: attempt=1/1, onlineAdb=0, devKvm=false, accel=false, signal=false",
-      "Native target wait still_blocked: attempts=1, onlineAdb=0, devKvm=false, accel=false; preserved existing still_blocked report with attempts=120."
+      "Native target wait progress: attempt=1/1, onlineAdb=1, devKvm=false, accel=false, signal=true",
+      "Native target wait native_target_signal_available: attempts=1, onlineAdb=1, devKvm=false, accel=false."
     ],
     "stderrTail": [],
     "preservedWaitReport": "docs/test-cases/native-target-signal-wait-report.json"
   },
   "currentWaitReport": {
-    "status": "still_blocked",
-    "attemptCount": 120,
-    "maxAttempts": 120,
+    "status": "native_target_signal_available",
+    "attemptCount": 1,
+    "maxAttempts": 1,
     "recommendedWaitCommand": "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
-    "singleProbeIsRecommendedWaitRun": true,
-    "onlineAdbDeviceCount": 0,
+    "singleProbeIsRecommendedWaitRun": false,
+    "onlineAdbDeviceCount": 1,
     "devKvmExists": false,
     "hardwareAcceleratedEmulatorAvailable": false
   },

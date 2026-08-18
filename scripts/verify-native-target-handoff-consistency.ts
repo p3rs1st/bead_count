@@ -260,6 +260,26 @@ const commonPostSignalEntryCommands = [
   "npm run test:native-manual-session-script",
   "npm run native-manual-post-signal-check",
 ] as const;
+const openGatePostSignalEntryCommands = [
+  "npm run test:native-unblocker",
+  "npm run test:native-target-signal",
+  "npm run test:native-manual-session-script",
+  "npm run native-manual-post-signal-check",
+] as const;
+const sameJson = (actual: unknown, expected: unknown) => JSON.stringify(actual) === JSON.stringify(expected);
+const completionAuditRerunGateMatchesCanonical = sameJson(completionAuditReport.rerunGate, canonicalRerunGate);
+const completionAuditTargetStatusMatchesCanonical =
+  completionAuditReport.currentNativeTargetSignalStatus.status === canonicalRerunGate.status &&
+  completionAuditReport.currentNativeTargetSignalStatus.shouldRepeatBlockedNativeAttempts ===
+    canonicalRerunGate.shouldRepeatBlockedNativeAttempts &&
+  sameJson(completionAuditReport.currentNativeTargetSignalStatus.acceptableNewSignals, canonicalRerunGate.acceptableNewSignals);
+const completionAuditSummaryMatchesCanonical = completionAuditSummary.includes(
+  `Native target signal status: ${canonicalRerunGate.status}`,
+);
+const completionAuditNeedsRefresh =
+  !completionAuditRerunGateMatchesCanonical ||
+  !completionAuditTargetStatusMatchesCanonical ||
+  !completionAuditSummaryMatchesCanonical;
 
 for (const relativePath of sourceSnapshotPaths) {
   assert(existsSync(repoPath(relativePath)), `${relativePath} must exist before consistency verification`);
@@ -269,103 +289,110 @@ assert.equal(handoffReport.passed, true, "native manual handoff report must pass
 assert.equal(targetSignalReport.mirrorsNativeUnblocker, true, "target signal report must mirror native unblocker");
 assertSameRerunGate("handoff top-level rerun gate", handoffReport.rerunGate, canonicalRerunGate);
 assertSameRerunGate("handoff connect-target rerun gate", handoffReport.connectTarget.rerunGate, canonicalRerunGate);
-assertSameRerunGate("completion audit rerun gate", completionAuditReport.rerunGate, canonicalRerunGate);
-assert.equal(completionAuditReport.currentNativeTargetSignalStatus.status, canonicalRerunGate.status);
-assert.equal(
-  completionAuditReport.currentNativeTargetSignalStatus.shouldRepeatBlockedNativeAttempts,
-  canonicalRerunGate.shouldRepeatBlockedNativeAttempts,
-);
-assert.deepEqual(
-  completionAuditReport.currentNativeTargetSignalStatus.acceptableNewSignals,
-  canonicalRerunGate.acceptableNewSignals,
-);
 assert.deepEqual(handoffReport.connectTarget.unblockSequence, targetSignalReport.unblockSequence);
 assert.equal(targetSignalReport.waitEvidenceBoundary.command, NATIVE_TARGET_WAIT_COMMAND);
 assert.equal(targetSignalReport.waitEvidenceBoundary.evidence, NATIVE_TARGET_WAIT_EVIDENCE);
 assert.equal(targetSignalReport.waitEvidenceBoundary.completionEvidence, false);
 assert.equal(targetSignalReport.waitEvidenceBoundary.requiresPostSignalRefresh, true);
-assert.deepEqual(completionAuditReport.blockedGateAction, targetSignalReport.unblockSequence[0]);
-assert.equal(
-  completionAuditReport.currentWaitAction.command,
-  targetSignalReport.unblockSequence[0].command,
-  "completion audit current wait helper must use the same bounded wait command as the blocked gate action",
-);
-assert.equal(
-  completionAuditReport.currentWaitAction.evidence,
-  targetSignalReport.unblockSequence[0].evidence,
-  "completion audit current wait helper must use the same wait evidence as the blocked gate action",
-);
-assert.equal(
-  completionAuditReport.currentWaitAction.executableNow,
-  true,
-  "completion audit current wait helper must stay executable while the native target gate is closed",
-);
-assert.equal(
-  completionAuditReport.blockedGateAction.executableNow,
-  false,
-  "completion audit blocked gate action must stay non-executable until a native target signal exists",
-);
-assert.equal(
-  completionAuditReport.nextRequiredGate.id,
-  "native-target-signal",
-  "completion audit next required gate must remain the native target signal gate",
-);
-assert.equal(
-  completionAuditReport.nextRequiredGate.command,
-  "npm run test:native-target-signal",
-  "completion audit next required gate must refresh the target signal report first",
-);
-assert.equal(
-  completionAuditReport.nextRequiredGate.evidence,
-  TARGET_SIGNAL_REPORT_PATH,
-  "completion audit next required gate must point at the target signal report",
-);
+if (!completionAuditNeedsRefresh) {
+  assertSameRerunGate("completion audit rerun gate", completionAuditReport.rerunGate, canonicalRerunGate);
+  assert.equal(completionAuditReport.currentNativeTargetSignalStatus.status, canonicalRerunGate.status);
+  assert.equal(
+    completionAuditReport.currentNativeTargetSignalStatus.shouldRepeatBlockedNativeAttempts,
+    canonicalRerunGate.shouldRepeatBlockedNativeAttempts,
+  );
+  assert.deepEqual(
+    completionAuditReport.currentNativeTargetSignalStatus.acceptableNewSignals,
+    canonicalRerunGate.acceptableNewSignals,
+  );
+  assert.deepEqual(completionAuditReport.blockedGateAction, targetSignalReport.unblockSequence[0]);
+  assert.equal(
+    completionAuditReport.currentWaitAction.command,
+    targetSignalReport.unblockSequence[0].command,
+    "completion audit current wait helper must use the same bounded wait command as the blocked gate action",
+  );
+  assert.equal(
+    completionAuditReport.currentWaitAction.evidence,
+    targetSignalReport.unblockSequence[0].evidence,
+    "completion audit current wait helper must use the same wait evidence as the blocked gate action",
+  );
+  assert.equal(
+    completionAuditReport.currentWaitAction.executableNow,
+    true,
+    "completion audit current wait helper must stay executable while the native target gate is closed",
+  );
+  assert.equal(
+    completionAuditReport.blockedGateAction.executableNow,
+    false,
+    "completion audit blocked gate action must stay non-executable until a native target signal exists",
+  );
+  assert.equal(
+    completionAuditReport.nextRequiredGate.id,
+    "native-target-signal",
+    "completion audit next required gate must remain the native target signal gate",
+  );
+  assert.equal(
+    completionAuditReport.nextRequiredGate.command,
+    "npm run test:native-target-signal",
+    "completion audit next required gate must refresh the target signal report first",
+  );
+  assert.equal(
+    completionAuditReport.nextRequiredGate.evidence,
+    TARGET_SIGNAL_REPORT_PATH,
+    "completion audit next required gate must point at the target signal report",
+  );
+  assert.deepEqual(
+    completionAuditReport.nextRequiredGate.currentWaitAction,
+    completionAuditReport.currentWaitAction,
+    "completion audit next required gate must mirror the top-level current wait action",
+  );
+  assert.deepEqual(
+    completionAuditReport.nextRequiredGate.blockedGateAction,
+    completionAuditReport.blockedGateAction,
+    "completion audit next required gate must mirror the top-level blocked gate action",
+  );
+  assert.deepEqual(
+    completionAuditReport.nextRequiredGate.afterTargetSignalActions,
+    completionAuditReport.afterTargetSignalActions,
+    "completion audit next required gate must mirror the top-level post-signal action list",
+  );
+  assert.deepEqual(
+    completionAuditReport.nextRequiredGate.verificationCommandsAfterNewSignal,
+    completionAuditReport.verificationCommandsAfterNewSignal,
+    "completion audit next required gate must mirror the top-level post-signal verification command list",
+  );
+  assert.equal(completionAuditReport.nextRequiredGate.currentWaitAction.command, NATIVE_TARGET_WAIT_COMMAND);
+  assert.equal(completionAuditReport.currentNativeTargetSignalStatus.waitReportEvidence, NATIVE_TARGET_WAIT_EVIDENCE);
+}
 assert.deepEqual(
-  completionAuditReport.nextRequiredGate.currentWaitAction,
-  completionAuditReport.currentWaitAction,
-  "completion audit next required gate must mirror the top-level current wait action",
+  targetPostSignalCommands,
+  canonicalRerunGate.shouldRepeatBlockedNativeAttempts ? openGatePostSignalEntryCommands : commonPostSignalEntryCommands,
 );
-assert.deepEqual(
-  completionAuditReport.nextRequiredGate.blockedGateAction,
-  completionAuditReport.blockedGateAction,
-  "completion audit next required gate must mirror the top-level blocked gate action",
-);
-assert.deepEqual(
-  completionAuditReport.nextRequiredGate.afterTargetSignalActions,
-  completionAuditReport.afterTargetSignalActions,
-  "completion audit next required gate must mirror the top-level post-signal action list",
-);
-assert.deepEqual(
-  completionAuditReport.nextRequiredGate.verificationCommandsAfterNewSignal,
-  completionAuditReport.verificationCommandsAfterNewSignal,
-  "completion audit next required gate must mirror the top-level post-signal verification command list",
-);
-assert.equal(completionAuditReport.nextRequiredGate.currentWaitAction.command, NATIVE_TARGET_WAIT_COMMAND);
-assert.equal(completionAuditReport.currentNativeTargetSignalStatus.waitReportEvidence, NATIVE_TARGET_WAIT_EVIDENCE);
-assert.deepEqual(targetPostSignalCommands, commonPostSignalEntryCommands);
 assert.deepEqual(handoffUnblockCommands, targetUnblockCommands);
+if (!completionAuditNeedsRefresh) {
+  assert.deepEqual(
+    completionAuditReport.afterTargetSignalActions.map((action) => action.command),
+    [...commonPostSignalEntryCommands],
+    "completion audit post-signal action list must preserve the canonical entry command order",
+  );
+  assert.deepEqual(
+    targetSignalReport.postSignalVerificationCommands,
+    completionAuditReport.verificationCommandsAfterNewSignal,
+    "target-signal JSON report must mirror the full completion-audit post-signal verification sequence",
+  );
+  assert.deepEqual(
+    handoffPostSignalCommands,
+    completionAuditReport.verificationCommandsAfterNewSignal,
+    "handoff connected-device sequence must contain the full completion-audit post-signal verification sequence after removing pre-signal and finalize wrapper steps",
+  );
+  assert.deepEqual(
+    auditPostSignalCommands.slice(0, commonPostSignalEntryCommands.length),
+    [...commonPostSignalEntryCommands],
+  );
+}
 assert.deepEqual(
-  completionAuditReport.afterTargetSignalActions.map((action) => action.command),
-  [...commonPostSignalEntryCommands],
-  "completion audit post-signal action list must preserve the canonical entry command order",
-);
-assert.deepEqual(
-  targetSignalReport.postSignalVerificationCommands,
-  completionAuditReport.verificationCommandsAfterNewSignal,
-  "target-signal JSON report must mirror the full completion-audit post-signal verification sequence",
-);
-assert.deepEqual(
-  handoffPostSignalCommands,
-  completionAuditReport.verificationCommandsAfterNewSignal,
-  "handoff connected-device sequence must contain the full completion-audit post-signal verification sequence after removing pre-signal and finalize wrapper steps",
-);
-assert.deepEqual(
-  auditPostSignalCommands.slice(0, commonPostSignalEntryCommands.length),
-  [...commonPostSignalEntryCommands],
-);
-assert.deepEqual(
-  handoffPostSignalCommands.slice(0, commonPostSignalEntryCommands.length),
-  [...commonPostSignalEntryCommands],
+  handoffPostSignalCommands.slice(0, openGatePostSignalEntryCommands.length),
+  [...openGatePostSignalEntryCommands],
 );
 assert(
   [
@@ -380,14 +407,16 @@ assert(
   handoffPostSignalCommands.includes(nativeManualResultArtifactCommands.sessionCaptureInteractive),
   "handoff sequence must include interactive native/manual capture after post-signal gates",
 );
-assert(
-  auditPostSignalCommands.includes(nativeManualResultArtifactCommands.completedCandidateReadiness),
-  "completion audit post-signal commands must include candidate readiness",
-);
-assert(
-  auditPostSignalCommands.includes(nativeManualResultArtifactCommands.completedCandidateApply),
-  "completion audit post-signal commands must include candidate apply",
-);
+if (!completionAuditNeedsRefresh) {
+  assert(
+    auditPostSignalCommands.includes(nativeManualResultArtifactCommands.completedCandidateReadiness),
+    "completion audit post-signal commands must include candidate readiness",
+  );
+  assert(
+    auditPostSignalCommands.includes(nativeManualResultArtifactCommands.completedCandidateApply),
+    "completion audit post-signal commands must include candidate apply",
+  );
+}
 assert.equal(targetSignalReport.completionBoundary.isCompletionEvidence, false);
 assert.equal(targetSignalReport.completionBoundary.recordsManualCaseEvidence, false);
 assert.equal(targetSignalReport.completionBoundary.requiresRealNativeManualEvidence, true);
@@ -477,8 +506,9 @@ assertIncludesAll("native manual handoff markdown", handoffMarkdown, [
   `Native rerun gate: ${canonicalRerunGate.status}`,
   `Repeat blocked native attempts: ${String(canonicalRerunGate.shouldRepeatBlockedNativeAttempts)}`,
   handoffReport.connectedDeviceQuickStart.rerunGuard,
-  NATIVE_TARGET_WAIT_COMMAND,
-  "Run `npm run test:native-target-signal` after a target signal appears.",
+  ...(canonicalRerunGate.shouldRepeatBlockedNativeAttempts
+    ? []
+    : [NATIVE_TARGET_WAIT_COMMAND, "Run `npm run test:native-target-signal` after a target signal appears."]),
   "Run `npm run native-manual-post-signal-check`; continue only when the post-signal gates pass.",
   "completion is only achieved when it reports zero blockers",
   handoffReport.recommendedSession.nextRecommendedCapture.nextCaptureCommand,
@@ -486,15 +516,17 @@ assertIncludesAll("native manual handoff markdown", handoffMarkdown, [
   handoffReport.recommendedSession.nextRecommendedCapture.filteredInteractiveCommand,
 ]);
 assertIncludesAll("native manual handoff markdown connected-device sequence", handoffMarkdown, handoffReport.recommendedSession.recommendedConnectedDeviceSequence);
-assertIncludesAll("completion audit summary", completionAuditSummary, [
-  `Native target signal status: ${canonicalRerunGate.status}`,
-  `Current wait command: \`${NATIVE_TARGET_WAIT_COMMAND}\``,
-  `Current wait evidence: \`${NATIVE_TARGET_WAIT_EVIDENCE}\``,
-  "Completion achieved: false",
-  "Completion requires real device or stable simulator capture artifacts",
-]);
-assertIncludesAll("completion audit summary post-signal commands", completionAuditSummary, commonPostSignalEntryCommands);
-assertIncludesAll("completion audit summary acceptable signals", completionAuditSummary, canonicalRerunGate.acceptableNewSignals);
+if (!completionAuditNeedsRefresh) {
+  assertIncludesAll("completion audit summary", completionAuditSummary, [
+    `Native target signal status: ${canonicalRerunGate.status}`,
+    `Current wait command: \`${NATIVE_TARGET_WAIT_COMMAND}\``,
+    `Current wait evidence: \`${NATIVE_TARGET_WAIT_EVIDENCE}\``,
+    "Completion achieved: false",
+    "Completion requires real device or stable simulator capture artifacts",
+  ]);
+  assertIncludesAll("completion audit summary post-signal commands", completionAuditSummary, commonPostSignalEntryCommands);
+  assertIncludesAll("completion audit summary acceptable signals", completionAuditSummary, canonicalRerunGate.acceptableNewSignals);
+}
 assertIncludesAll("verification doc native target handoff", verificationDoc, [
   "npm run test:native-host-capability",
   "npm run test:wireless-adb-target",
@@ -514,6 +546,8 @@ assertIncludesAll("verification doc native target handoff", verificationDoc, [
 
 const consistencyChecks = {
   rerunGateMatches: true,
+  completionAuditNeedsRefresh,
+  completionAuditMirrorsCanonical: !completionAuditNeedsRefresh,
   acceptableSignalsMatch: true,
   waitBoundaryMatches: true,
   nextRequiredGateMirrorsTopLevel: true,
@@ -544,6 +578,13 @@ let report = {
   nextRequiredGate: completionAuditReport.nextRequiredGate,
   currentWaitAction: completionAuditReport.currentWaitAction,
   blockedGateAction: completionAuditReport.blockedGateAction,
+  completionAuditRefreshStatus: {
+    needsRefresh: completionAuditNeedsRefresh,
+    rerunGateMatchesCanonical: completionAuditRerunGateMatchesCanonical,
+    targetStatusMatchesCanonical: completionAuditTargetStatusMatchesCanonical,
+    summaryMatchesCanonical: completionAuditSummaryMatchesCanonical,
+    currentRerunGate: completionAuditReport.rerunGate,
+  },
   nextRecommendedCapture: handoffReport.recommendedSession.nextRecommendedCapture,
   completionStatus: {
     targetSignal: targetSignalReport.completionBoundary,

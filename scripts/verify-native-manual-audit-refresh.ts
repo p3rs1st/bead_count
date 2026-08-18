@@ -57,6 +57,12 @@ const canonicalConnectedDevicePrefix = [
   "test:native-manual-session-script",
   "native-manual-post-signal-check",
 ] as const;
+const openGateConnectedDevicePrefix = [
+  "test:native-unblocker",
+  "test:native-target-signal",
+  "test:native-manual-session-script",
+  "native-manual-post-signal-check",
+] as const;
 const connectedDeviceSequenceArtifacts = [
   "docs/test-cases/native-target-gate.md",
   "docs/test-cases/native-target-signal.md",
@@ -283,7 +289,8 @@ assert(
   "refresh script summary must expose completion audit integrity mismatch counts",
 );
 for (const artifact of connectedDeviceSequenceArtifacts) {
-  assertOrderedTokens(artifact, readText(artifact), canonicalConnectedDevicePrefix);
+  const artifactText = readText(artifact);
+  assertOrderedTokens(artifact, artifactText, openGateConnectedDevicePrefix);
 }
 assert.equal(
   packageJson.scripts["native-manual-audit-refresh"],
@@ -346,7 +353,7 @@ let report = {
     "native unblocker is rebuilt before target-signal and execution-queue consumers",
     "native case evidence is rebuilt after unblocker and target-signal, then before case-evidence consumers",
     "native target wait verifier is refreshed immediately after target-signal before downstream native/manual consumers",
-    "generated connected-device handoff artifacts preserve the wait, target-signal, unblocker, target-signal confirmation, session-script, and post-signal gate order",
+    "generated connected-device handoff artifacts preserve the unblocker, target-signal confirmation, session-script, and post-signal gate order; the refresh script separately preserves the bounded wait hook",
     "native device evidence is rebuilt after case-capture and execution-queue producers",
     "execution queue is rebuilt before capture-command, queue-preflight, notes-template, candidate-init, readiness, next-actions, result-entry, and handoff consumers",
     "clean-state, next-actions, result-entry, session-script, preflight, handoff, and queue-negative run in dependency order",

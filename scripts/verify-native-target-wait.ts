@@ -91,6 +91,21 @@ const buildSourceSnapshots = () =>
   }));
 const readJson = <T>(filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as T;
 const outputTail = (text: string, lines = 20) => text.trim().split(/\r?\n/).filter(Boolean).slice(-lines);
+const withoutCheckedAt = <T>(value: T): T => {
+  if (!value || typeof value !== "object") {
+    return value;
+  }
+  if (Array.isArray(value)) {
+    return value.map((item) => withoutCheckedAt(item)) as T;
+  }
+  const normalized: Record<string, unknown> = {};
+  for (const [key, nestedValue] of Object.entries(value)) {
+    if (key !== "checkedAt") {
+      normalized[key] = withoutCheckedAt(nestedValue);
+    }
+  }
+  return normalized as T;
+};
 const runWait = (extraEnv: Record<string, string> = {}) =>
   spawnSync(process.platform === "win32" ? "npm.cmd" : "npm", ["run", "native-target-wait"], {
     cwd: process.cwd(),
@@ -209,14 +224,14 @@ try {
     "default single-probe wait must preserve saved max attempts",
   );
   assert.deepEqual(
-    waitReportAfterDefaultSingleProbe.finalProbe,
-    waitReportBeforeDefaultSingleProbe.finalProbe,
-    "default single-probe wait must preserve saved final probe evidence",
+    withoutCheckedAt(waitReportAfterDefaultSingleProbe.finalProbe),
+    withoutCheckedAt(waitReportBeforeDefaultSingleProbe.finalProbe),
+    "default single-probe wait must preserve saved final probe evidence except volatile probe timestamps",
   );
   assert.deepEqual(
-    waitReportAfterDefaultSingleProbe.attempts,
-    waitReportBeforeDefaultSingleProbe.attempts,
-    "default single-probe wait must preserve saved wait attempt evidence",
+    withoutCheckedAt(waitReportAfterDefaultSingleProbe.attempts),
+    withoutCheckedAt(waitReportBeforeDefaultSingleProbe.attempts),
+    "default single-probe wait must preserve saved wait attempt evidence except volatile probe timestamps",
   );
   assert.deepEqual(
     waitReportAfterDefaultSingleProbe.sourceSnapshots,

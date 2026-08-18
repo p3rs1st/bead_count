@@ -1,9 +1,8 @@
-$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:39409 shell cmd package resolve-activity --brief com.anonymous.bead_count
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.76.222.13:42401 shell cmd package resolve-activity --brief com.anonymous.bead_count
 exitCode=0
 signal=null
 
 stdout:
-priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
-com.anonymous.bead_count/.MainActivity
+No activity found
 
 stderr:

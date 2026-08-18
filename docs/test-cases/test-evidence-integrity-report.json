@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T10:56:51.111Z",
+  "generatedAt": "2026-08-18T11:59:01.878Z",
   "passed": true,
   "sourceSnapshots": [
     {
@@ -44,11 +44,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-blocker-action-matrix.json",
-      "sha256": "a98f48f61a661d38a6cf4d5991532808fafa99d0e05db045de86dff37d7de4cc"
+      "sha256": "8f5d34cb2e91a756ad7b8657f3e3247c93c0e2bbb326fe0d28c7b0662b0e10b6"
     },
     {
       "file": "docs/test-cases/native-manual-blocker-action-matrix.md",
-      "sha256": "09a6d3a1970cd3a8080b566ae47079fb3d0a0497b434639a39a517e90b884a27"
+      "sha256": "03b05c4bfe002f43384b8175abc313191bb825f7685e59142b5dbd05d52eb910"
     },
     {
       "file": "docs/test-cases/patterns/pixelbeads-cute-cat.json",
@@ -76,7 +76,7 @@
     ".jpg": 9,
     ".webp": 2
   },
-  "totalBytes": 27008265,
+  "totalBytes": 31045913,
   "allowedEmptyFiles": [
     "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-adb-start-server.txt",
     "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-adb-start-server.txt",
@@ -164,7 +164,7 @@
   "nativeTargetSignalIntegrity": {
     "reportFile": "docs/test-cases/native-target-signal-report.json",
     "markdownFile": "docs/test-cases/native-target-signal.md",
-    "status": "blocked_until_new_native_target_signal",
+    "status": "native_target_signal_available",
     "mirrorsNativeUnblocker": true,
     "refreshRequired": false,
     "currentDiagnosticActionCount": 2,
@@ -327,7 +327,7 @@
       "file": "docs/test-cases/android-emulator-probe-report.json",
       "extension": ".json",
       "bytes": 14782,
-      "sha256": "d85eed8df4f68672a5ccd124e4fbc18566132eadbacb226935b56ba09b81966f",
+      "sha256": "9f6578beb4aa8f496e983b9fe8ff8c1c4523286f2e89e6e838f1738d654b66c8",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
@@ -335,7 +335,7 @@
       "file": "docs/test-cases/core-report.json",
       "extension": ".json",
       "bytes": 19191,
-      "sha256": "04f1d0efc53808e11833b0818ecd4b47fd794f5a616e01bb45ce2b604ddd8702",
+      "sha256": "0f8831381cce0e5d14e49cd3111009478c2852f55c8c473f6962f23d50a3b6d0",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
@@ -382,8 +382,8 @@
     {
       "file": "docs/test-cases/local-audit-report.json",
       "extension": ".json",
-      "bytes": 102987,
-      "sha256": "98836d18b592b770210cbc36543cfae1b406887ebd05835af8b429dd069f6681",
+      "bytes": 104959,
+      "sha256": "c10a095542b70a6c13ea9894976cb34a25403f701147cf691b33c1559615b90d",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
@@ -399,7 +399,7 @@
       "file": "docs/test-cases/manual-native-plan-report.json",
       "extension": ".json",
       "bytes": 65248,
-      "sha256": "1bb74230e37aa08e4ae7a6717714080ce1d58431756237b9307050742cf5130f",
+      "sha256": "3ca6e1845a78375e6144e619f7e2799f2bf4df70c48f7790f25d0b14518a01ca",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
@@ -446,8 +446,8 @@
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
       "extension": ".json",
-      "bytes": 4600,
-      "sha256": "6375ecac6dae94d9d4b204dda282344537ef5090b14ccc35e48a2a8de02cce14",
+      "bytes": 6405,
+      "sha256": "880eb0704da3d5d11916ea46767cdffb81a67edf3e09226a29daceb4c6b1457b",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
@@ -455,15 +455,15 @@
       "file": "docs/test-cases/native-bundle-report.json",
       "extension": ".json",
       "bytes": 5223,
-      "sha256": "6e649283ddd99b74b107a6f7d1af237c8576eae39cbe67e8ab5d75e652ceb1dc",
+      "sha256": "506f0cb5ebf7ad18f5e24cd8be44760189f38a12d46dd0bb695216569fd3396d",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
       "extension": ".json",
-      "bytes": 11056,
-      "sha256": "79654fd1cda92d8b9b1c12a08ec5e3f99a1e926ce0e15e2ba0972526950f8fc1",
+      "bytes": 13270,
+      "sha256": "09a56446442d2f996c6bd31937d444ea9a849ccdd10b6016624675949772432a",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
@@ -471,15 +471,15 @@
       "file": "docs/test-cases/native-case-evidence-negative-report.json",
       "extension": ".json",
       "bytes": 23171,
-      "sha256": "dc790f74ca3ecbd2389dc01921ad6793a651beff60e7e82e42347a9154bd2510",
+      "sha256": "38f25881e9a584e5dee3f02e639e1f1769e151dc061bd045dec3d40ec1250a35",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-case-evidence-queue-preflight-report.json",
       "extension": ".json",
-      "bytes": 45776,
-      "sha256": "4fda0229c16cb7bfd4b9256648344f473987be3aa4ef7717f4c1a5c07ab83918",
+      "bytes": 43544,
+      "sha256": "73c2ff8a602d83d0ca6cf3bb764132f8385436b6b77ec8d989c522b5e07777d3",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
@@ -494,24 +494,24 @@
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
       "extension": ".json",
-      "bytes": 5819,
-      "sha256": "40ad73d885b3cacbf205f48ba8ec33355734ee969dd2e738c79342c8751d2f3b",
+      "bytes": 7934,
+      "sha256": "0e4510af76ae1389e30e23250929def2e3c1a629816192362494102994589487",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-device-evidence/activity-top.txt",
       "extension": ".txt",
-      "bytes": 10917,
-      "sha256": "382269b09f1d5190f0853b1d5655a0b26ee7323a528e0527c5f4556b6989d9ff",
+      "bytes": 9471,
+      "sha256": "315278f8847e685ba6bba953fbe86e623dc8f3594f430db00eac0895b925ab84",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-device-evidence/adb-devices.txt",
       "extension": ".txt",
-      "bytes": 132,
-      "sha256": "f6cfe0ae74b793c93a628ffeba6f70e9c7176f6a9a0f7f54013f0f9cb2fea527",
+      "bytes": 220,
+      "sha256": "62ca50a74b3b424f3e175e7bf7deb784f637fabbc85d02d3773fbb399ea0b425",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
@@ -550,8 +550,8 @@
     {
       "file": "docs/test-cases/native-device-evidence/current-focus.txt",
       "extension": ".txt",
-      "bytes": 375,
-      "sha256": "1baa5f9249e7bdf5f5fcf10c255da42a34e0a5dd83ce6ae3fcd8e46897728452",
+      "bytes": 388,
+      "sha256": "d80338020792a8b8384b53ae685c6ed498c419e68069891697488f3b5eac8a37",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
@@ -566,24 +566,24 @@
     {
       "file": "docs/test-cases/native-device-evidence/current-screen.png",
       "extension": ".png",
-      "bytes": 277636,
-      "sha256": "9b9a162c23953e452e377e73efdfad0ad85f3619b787db8e4cbe18b8d88f7f1a",
+      "bytes": 298259,
+      "sha256": "0339acf3ffde8954db1b82cb888fb349cc8d5e5009c70140c2b90f0666d684c7",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-device-evidence/current-ui.xml",
       "extension": ".xml",
-      "bytes": 21807,
-      "sha256": "1259d08e2a17c0c7e32a1316054865823e34b54cafbed3e4ca4e5475ec6e637b",
+      "bytes": 24394,
+      "sha256": "1de22e7d38aa014fdeb43381e1c8bfd63f0ba1b89cee3a13b9bc4835e512e57b",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-device-evidence/device-props.txt",
       "extension": ".txt",
-      "bytes": 629,
-      "sha256": "9703a6c15940c448f8c18578d5abfb97c5a35d5794f4b71d4881b72d15776991",
+      "bytes": 626,
+      "sha256": "77a25923cae3089a1d3bcd6b5968c1544ad275cf27d8053ec1840382165e22ab",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
@@ -607,7 +607,7 @@
       "file": "docs/test-cases/native-device-evidence/logcat-app-tail.txt",
       "extension": ".txt",
       "bytes": 213,
-      "sha256": "a87f2b95f81575472c93397c3c1783f31dd1ec846207b62da51b4eec366cae2a",
+      "sha256": "21f805718bab477bc54fb8e0a1065d78bf5da0559cbb402720da420118ee7f94",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
@@ -630,8 +630,8 @@
     {
       "file": "docs/test-cases/native-device-evidence/native-app-launch-prep-activity-top.txt",
       "extension": ".txt",
-      "bytes": 10917,
-      "sha256": "e0aa3e0a4645f319a0138db85c194158dea49f5a5a48a1dd068da9e09cc81e03",
+      "bytes": 9471,
+      "sha256": "6618a6a2f124d45308aa6cccecd65d5a37b35e9c13cd5ce30183c090bb824c47",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
@@ -639,15 +639,15 @@
       "file": "docs/test-cases/native-device-evidence/native-app-launch-prep-am-start.txt",
       "extension": ".txt",
       "bytes": 358,
-      "sha256": "9ca3cee4dc3c5b7df5962794d7d26ee113c745a194c0ab51aae3183f110c9bae",
+      "sha256": "cec1e835e6c10bf9f1210ee450e397012f78ad6ed01dd166d9a31745c401d707",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-device-evidence/native-app-launch-prep-focus.txt",
       "extension": ".txt",
-      "bytes": 375,
-      "sha256": "1baa5f9249e7bdf5f5fcf10c255da42a34e0a5dd83ce6ae3fcd8e46897728452",
+      "bytes": 388,
+      "sha256": "d80338020792a8b8384b53ae685c6ed498c419e68069891697488f3b5eac8a37",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
@@ -670,56 +670,56 @@
     {
       "file": "docs/test-cases/native-device-evidence/native-app-launch-prep-install-confirm-ui.txt",
       "extension": ".txt",
-      "bytes": 8899,
-      "sha256": "24ae3fb90d2d7d372dead4ad0c4a8ac33f82b09ebabb3ee874c8872c55ecc7cb",
+      "bytes": 472,
+      "sha256": "284f5bbd695f67fbcfdaaa0ee39fb742008cb7047844703165f93450b38829be",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-device-evidence/native-app-launch-prep-install.txt",
       "extension": ".txt",
-      "bytes": 398,
-      "sha256": "0fcc9163d5217651438ec5ebcd0a4f7223a0525012310bf705e00ca2d6a023e3",
+      "bytes": 244,
+      "sha256": "c2af6ec8f2b0dcfeb8bffc43565aa632c50ac5701afd14d52e5ff8099182d474",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-device-evidence/native-app-launch-prep-launch-ui.txt",
       "extension": ".txt",
-      "bytes": 22249,
-      "sha256": "3b2ed0c5fce00bf7e80381cbe55ed2158c871a35c6d7640c559edc0fe8424fab",
+      "bytes": 448,
+      "sha256": "2a199365fba5ce8b9dd848cbbed66d58b1f8a25969e9abe5b56913ad4c4a4b78",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-device-evidence/native-app-launch-prep-logcat.txt",
       "extension": ".txt",
-      "bytes": 4456,
-      "sha256": "52392b77fadfd8782e1c85be6aa8570118a4c76be834b9400ff2138a32c0c5c1",
+      "bytes": 213,
+      "sha256": "d9cfaf0b31c60041081dac2ba9841e18419c0b87bb3a361fccc7c68c08f90366",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-device-evidence/native-app-launch-prep-pidof.txt",
       "extension": ".txt",
-      "bytes": 251,
-      "sha256": "aec70459a69192f9d35af3d66bbfdcfbdff4c7747301d13e427b3048b31816d5",
+      "bytes": 246,
+      "sha256": "6a4c88803c61f5dd824f42b69756ea8f686734fe239762f027a69ef3072f0531",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-device-evidence/native-app-launch-prep-pm-path.txt",
       "extension": ".txt",
-      "bytes": 261,
-      "sha256": "68374cd218031e5adde129bc4b85629d73abc134ea157bc20c84f3dbb896b69e",
+      "bytes": 158,
+      "sha256": "823a3dd8dad7650a073a285856e7d21c32ec1a5e68a45ae318463dfcfd988aca",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-device-evidence/native-app-launch-prep-screenshot-status.txt",
       "extension": ".txt",
-      "bytes": 242,
-      "sha256": "e2598eba2c710a2ada116c3b18ab085034adf889b1b888ba216bf72b934d88a4",
+      "bytes": 1908784,
+      "sha256": "1b0019db15fd42ddc3102ad8c10f05b2b77600d9a4937b7f86566b27aaae9e43",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
@@ -727,15 +727,15 @@
       "file": "docs/test-cases/native-device-evidence/native-app-launch-prep-uninstall-existing.txt",
       "extension": ".txt",
       "bytes": 310,
-      "sha256": "16f8f5147305fcbe160579393c3b5832052ec6ad82e6bc4f7e1069c345adfbc9",
+      "sha256": "34df1c2390f298bdd0160919e1ea225ffc836c59443f17c33e5293d4072ab88d",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-device-evidence/native-app-launch-prep.png",
       "extension": ".png",
-      "bytes": 276978,
-      "sha256": "d1e142a3ed8aa352a977e41561ca2e4748a1609ea2a1ca753024e5fd03d25c8b",
+      "bytes": 298284,
+      "sha256": "6317e4a2f42a4cb58a38ff7627e1d5cc7dbdec94395e024d144a0d4af5abd605",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
@@ -2326,80 +2326,80 @@
     {
       "file": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-activity-top.txt",
       "extension": ".txt",
-      "bytes": 10917,
-      "sha256": "2df401b70fce464f33ae26c5e9f75818afefa47450a5d159b8ad6ed1c92353e2",
+      "bytes": 9471,
+      "sha256": "33543140a31c5520afbc7564c3a0ee95f34a9b306fc8dac97ed76419a355a4f2",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
       "extension": ".txt",
-      "bytes": 2823,
-      "sha256": "94a99361dbb82dd39d9bb15568b50e49980a2bbb814c10b20b6c0c20d7a014a7",
+      "bytes": 2819,
+      "sha256": "6ff5098aad9bd88f5bbda53820e9b3d0a6153bf6ea7595c19544502cb70f5f2b",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-focus.txt",
       "extension": ".txt",
-      "bytes": 375,
-      "sha256": "1baa5f9249e7bdf5f5fcf10c255da42a34e0a5dd83ce6ae3fcd8e46897728452",
+      "bytes": 388,
+      "sha256": "d80338020792a8b8384b53ae685c6ed498c419e68069891697488f3b5eac8a37",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-gfxinfo.txt",
       "extension": ".txt",
-      "bytes": 3107,
-      "sha256": "343c212ea1affa033c8e75a987cddeb2a7a3ed0680b853ef15c0b194c86d1aa2",
+      "bytes": 212,
+      "sha256": "861ad6822d1de6b247b7b5dad67f4b5ff08b199e4b044fc541e3e8f67873413a",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-logcat.txt",
       "extension": ".txt",
-      "bytes": 14218,
-      "sha256": "c70a1634000ebaf8f6a3e770a92f45da30ca02b894c7d92964633fb5c8b5e223",
+      "bytes": 213,
+      "sha256": "2f5ac6c674a9931d2a5eac0fa955c69a0fd53717a3307744cbfcb3fdbb73b76b",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-pm-path.txt",
       "extension": ".txt",
-      "bytes": 261,
-      "sha256": "68374cd218031e5adde129bc4b85629d73abc134ea157bc20c84f3dbb896b69e",
+      "bytes": 158,
+      "sha256": "823a3dd8dad7650a073a285856e7d21c32ec1a5e68a45ae318463dfcfd988aca",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt",
       "extension": ".txt",
-      "bytes": 351,
-      "sha256": "5cd1b8ea704243601c24fdd5f5294549355b082cab3f5f2e7892a0f99f5308b3",
+      "bytes": 352,
+      "sha256": "e4ed27bd9242f7275acbbeb5c5138c60c0227cd23827bda1c76513920ce7f129",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt",
       "extension": ".txt",
-      "bytes": 880,
-      "sha256": "a995723ba25a29d0f66fe6afed2b86b943ef1a053d56922c53b6cebcbc121f0d",
+      "bytes": 756,
+      "sha256": "eaddf508409db5bd73e69c67fab5266078940c2ac6944ea6a6c840c678957490",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml",
       "extension": ".xml",
-      "bytes": 21807,
-      "sha256": "1259d08e2a17c0c7e32a1316054865823e34b54cafbed3e4ca4e5475ec6e637b",
+      "bytes": 24394,
+      "sha256": "1de22e7d38aa014fdeb43381e1c8bfd63f0ba1b89cee3a13b9bc4835e512e57b",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
       "extension": ".png",
-      "bytes": 277556,
-      "sha256": "76b112bb88716f967a0dfbd54172e53ea940aa6f606c7db47709ca9bf93d8c90",
+      "bytes": 1447878,
+      "sha256": "423d7878ee8ec081e2d91c5ce8d73ffd635ed351abce2c1124dc9d33c084196f",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
@@ -3358,40 +3358,40 @@
     {
       "file": "docs/test-cases/native-device-evidence/pidof-app.txt",
       "extension": ".txt",
-      "bytes": 251,
-      "sha256": "aec70459a69192f9d35af3d66bbfdcfbdff4c7747301d13e427b3048b31816d5",
+      "bytes": 246,
+      "sha256": "6a4c88803c61f5dd824f42b69756ea8f686734fe239762f027a69ef3072f0531",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-device-evidence/pm-path.txt",
       "extension": ".txt",
-      "bytes": 261,
-      "sha256": "68374cd218031e5adde129bc4b85629d73abc134ea157bc20c84f3dbb896b69e",
+      "bytes": 158,
+      "sha256": "823a3dd8dad7650a073a285856e7d21c32ec1a5e68a45ae318463dfcfd988aca",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-device-evidence/resolve-activity.txt",
       "extension": ".txt",
-      "bytes": 301,
-      "sha256": "9e9d29b3670ae7013c4c5cde93118d98483a8c9473b91198f2fe79e137f73393",
+      "bytes": 204,
+      "sha256": "99e090ae1b469dd1caaa6a7bdf68de3f0ddc06e2c87625ee42c682a826e7cb98",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-device-evidence/screenshot-status.txt",
       "extension": ".txt",
-      "bytes": 331,
-      "sha256": "038485056eeaa012d95cb66a67c988577bd47bc809527ee9d992c909b3e0702c",
+      "bytes": 1074167,
+      "sha256": "1d132d9c4ef528c597bc1842ed702bff5b9ac73eab442a5f00ea7b90dc92b673",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
       "extension": ".txt",
-      "bytes": 609,
-      "sha256": "3a105844fa392570bc27c3668c2f7c6b4a28519fc9916654a13ce4a3c0d96509",
+      "bytes": 546,
+      "sha256": "fcdf0217e26bffa175d883dd822371cd1aeac60a961165479c36a9f605a4ccb2",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
@@ -3399,7 +3399,7 @@
       "file": "docs/test-cases/native-device-evidence/wm-density.txt",
       "extension": ".txt",
       "bytes": 157,
-      "sha256": "53ef20a580e14c9ce69e09431a644eb84a3c0708ae84a547c842a4b9588b672d",
+      "sha256": "a80c53ecd263dae7ed24c55f1a996b6ff28353d21d568bf99ffb0ed95c0a5bdd",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
@@ -3407,15 +3407,15 @@
       "file": "docs/test-cases/native-device-evidence/wm-size.txt",
       "extension": ".txt",
       "bytes": 157,
-      "sha256": "b3302f2eb8c7dd2b929ee9908ed39d8b1d04c283113c1a95a72a963d684b75fe",
+      "sha256": "098e8b027cc94fa175197bf2f0bc2d610f2f5b90bd9e61ae4d0b876feb9b935e",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
       "extension": ".json",
-      "bytes": 16105,
-      "sha256": "1745034045f07f822d9590defff12b74d20b5b113e6a6ed296b0cf15ca831e9a",
+      "bytes": 20527,
+      "sha256": "607d725f574fc97b97c8a6eb77618b883b4b20347d6aa5078bd4d213f2ea0b84",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
@@ -3447,39 +3447,39 @@
       "file": "docs/test-cases/native-fixture-staging-report.json",
       "extension": ".json",
       "bytes": 9518,
-      "sha256": "236db5a0ff8e4d664d8c76536c05b39c1ccdd1bd2143fdcb1c4e4c3ad56d26f6",
+      "sha256": "b883d7d7ab5735d3f205217f8fec06f721692f76b2f75ad2429e228a076c9d1f",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-host-capability-report.json",
       "extension": ".json",
-      "bytes": 3725,
-      "sha256": "e9d8f299fdaaacf0070dbea31d53d81d9259014d8608710f7363dd8e1fc7fe0a",
+      "bytes": 3984,
+      "sha256": "38d758a19f9a17493ceb99487af68b38ae2e27d09d2e2699c8bfcfc90130b199",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-host-capability.md",
       "extension": ".md",
-      "bytes": 1766,
-      "sha256": "16a484a415a35ee2329a50238efad3ca9bd574f537ea944b3333ca3673a5f67a",
+      "bytes": 1818,
+      "sha256": "7a637aa0bdd6deeee0a0b8429c99227fc72a355c1855e155fb62194ec280c199",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-launch-attempt-report.json",
       "extension": ".json",
-      "bytes": 80067,
-      "sha256": "ace6c0a9d605eae51080459a3e5d82881f9f86c4dff30166c936548f24fa5ac7",
+      "bytes": 80166,
+      "sha256": "0ba5cbd5dad1677ebf7ea7fac64dad89d0842d47fa08e80db8094e7ed021f471",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-manual-audit-refresh-report.json",
       "extension": ".json",
-      "bytes": 4309,
-      "sha256": "b06b44180ea6c3bbed715aadbf0f99fdfbbcea63530e6fbafcdf0bfafa470bf0",
+      "bytes": 4351,
+      "sha256": "c4d10484961d7d4f9b08b89a33c19c83b30f5afb3269fffc199c0abab81120e1",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
@@ -3487,7 +3487,7 @@
       "file": "docs/test-cases/native-manual-blocker-action-matrix.json",
       "extension": ".json",
       "bytes": 111516,
-      "sha256": "a98f48f61a661d38a6cf4d5991532808fafa99d0e05db045de86dff37d7de4cc",
+      "sha256": "8f5d34cb2e91a756ad7b8657f3e3247c93c0e2bbb326fe0d28c7b0662b0e10b6",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
@@ -3495,23 +3495,23 @@
       "file": "docs/test-cases/native-manual-blocker-action-matrix.md",
       "extension": ".md",
       "bytes": 30163,
-      "sha256": "09a6d3a1970cd3a8080b566ae47079fb3d0a0497b434639a39a517e90b884a27",
+      "sha256": "03b05c4bfe002f43384b8175abc313191bb825f7685e59142b5dbd05d52eb910",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
       "extension": ".json",
-      "bytes": 54191,
-      "sha256": "e2beedc8cafb49aeb7f6ef52cee650c7d143606a5da3d2f1ba10a5566965f3a6",
+      "bytes": 45570,
+      "sha256": "440c688091f3f3109bcee2a92f9302ad9a505f8d5ee61d6d97c5900cfb2b41f5",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands.sh",
       "extension": ".sh",
-      "bytes": 38774,
-      "sha256": "6d4188fb42a02c616b445df2f46ba7cce4bf5fa374ea46e8c57169e43a4a727e",
+      "bytes": 38702,
+      "sha256": "5e788efd04e55c9ed8343f6b531b311f88a480da1349f0a2735b3215d7b53fca",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
@@ -3519,71 +3519,71 @@
       "file": "docs/test-cases/native-manual-clean-state-report.json",
       "extension": ".json",
       "bytes": 11839,
-      "sha256": "4c1c171940de370a1f26bfbd2ab0ddc909ec7679d87580dfdb6cc40516a8a510",
+      "sha256": "9b7075563d34be74f9002c5ca6fe215e73bb7f9a8bcbb2d04c529e905dbeabff",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-manual-device-session.sh",
       "extension": ".sh",
-      "bytes": 55144,
-      "sha256": "fcb6809616ce0b28d8ce8f1ccb598b61e6991c2a1dd8d57e2d3a08c23de73bfc",
+      "bytes": 54877,
+      "sha256": "44709b36b1b89a73b56dc830448069a84837541e8c6515becd850af63571a078",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
       "extension": ".json",
-      "bytes": 132715,
-      "sha256": "b7b63a9e7c3e3ed85780708340033a7dcff57ba6e73f7baffdf055a679e8f28b",
+      "bytes": 132684,
+      "sha256": "bb135e6dfc9eacba80f570ae3da6e2f51998c8d104fffc1879f1622f2724c737",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-negative-report.json",
       "extension": ".json",
-      "bytes": 10588,
-      "sha256": "3600a81382ffa1eaac9f521173573d949229b8835d0d8e0cdf664e1a38441dca",
+      "bytes": 10516,
+      "sha256": "ad9057c674ef86ec26f8e1bb31597ec375dfad25d882149573e975cf19c5e1ae",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
       "extension": ".json",
-      "bytes": 429758,
-      "sha256": "6cad704e240ec034037b922543e1e1c36027582ae19fb9341693237c084ec8d0",
+      "bytes": 429685,
+      "sha256": "18124d68f83e701a6b1bc4d6a7616fea2f5d55295b12abf776360157aee85a0f",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue.md",
       "extension": ".md",
-      "bytes": 160258,
-      "sha256": "52da0a70c87f9712f3e13dbf91b77d079db77ab80b7a87fd4592b196dc3ec7ba",
+      "bytes": 160186,
+      "sha256": "c83d7a5ab0e0f7d76a7f2b8a80a29f7e7f58a2246f18cde735cb74f915b7770e",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
       "extension": ".json",
-      "bytes": 267692,
-      "sha256": "4fe1a90310b4835b1d6b7bf6037868cc561337c44fa54756965e70e8b2bbba93",
+      "bytes": 267773,
+      "sha256": "5f0ac2de0df8612d5f6cd50d2bf916a1105599e8d400e8a5c6028180ca134e93",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-manual-handoff.md",
       "extension": ".md",
-      "bytes": 87711,
-      "sha256": "c62b19742106dc92777da86b4356f95fa8c06f128d7e1f388a9b99157e39583d",
+      "bytes": 86803,
+      "sha256": "693125d7175b9007f91819935dfa4171cfe7e5251dc7cbb166857d82d3a3792c",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
       "extension": ".json",
-      "bytes": 85644,
-      "sha256": "5f60a66568721c0801da36b0c3cfb032e95064d316616449145ce9f3a722e26f",
+      "bytes": 84417,
+      "sha256": "cde76bae475f852f00dbc9fbac32d2dfd84230d979dff0099e1480f59bd28059",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
@@ -3591,23 +3591,23 @@
       "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
       "extension": ".json",
       "bytes": 161225,
-      "sha256": "7e90ce2e42abcbfae7b6903f0028f527f7c5643e2529192e8997c8dd78c34f7e",
+      "sha256": "69999e9a105a445684e7d57250c4c860486d4b03953ff8cfb271ac5d4250be15",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
       "extension": ".json",
-      "bytes": 7742,
-      "sha256": "55ba9da8461d421a8a824d19c87c2e41bd358a03c8f58eb3156efa9c21397170",
+      "bytes": 7669,
+      "sha256": "1db959478b335cbcb76e4ab13a7090ef9ea93b8725b789fd8e258645a2250b05",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-manual-result-candidate-init-report.json",
       "extension": ".json",
-      "bytes": 14461,
-      "sha256": "b0ee9a9a490443acb35130c333ee22895d74eb6fda703e1a7647e329c6faba62",
+      "bytes": 14388,
+      "sha256": "3fd5bde56ad8c730c908d7f3ac5f5bdb40a5d2287b8de90a9cf290f3d1d3140f",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
@@ -3622,16 +3622,16 @@
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
       "extension": ".json",
-      "bytes": 218261,
-      "sha256": "dc890f271895a2b0de7c587e28ddbe82d118efb482abb9e0aee84810dd7a6085",
+      "bytes": 218188,
+      "sha256": "b4b1655a6f21bc8142cc8c4eb2228de87c8d93d2542cc288d689ab6aa3cadf19",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist.md",
       "extension": ".md",
-      "bytes": 126539,
-      "sha256": "59697a63c4084cb6c1d6f52d9f2c353158d6fc6462a8203a9edce9becdcde1f6",
+      "bytes": 126467,
+      "sha256": "1dae377b80fa934ece6de2bbf8b4ebe4297771aea0741204e02ff2bc1ae68d43",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
@@ -3639,23 +3639,23 @@
       "file": "docs/test-cases/native-manual-result-readiness-negative-report.json",
       "extension": ".json",
       "bytes": 167789,
-      "sha256": "e740306e6a3a2194657f3237d23c5a7727d69009cb57791b4fccc8bc974adbab",
+      "sha256": "8a2ed7c6e99dd55d4d39d48c5a14e1c85c47d75a54a4888f4a455357a5d01374",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-manual-result-readiness-report.json",
       "extension": ".json",
-      "bytes": 9119,
-      "sha256": "33354b999dbe4b66ee4e38a07632c2716cdf49429a7495a596317443d8466f40",
+      "bytes": 9046,
+      "sha256": "709426709a40fa107cf324ec3ac9d14f5eb5cd9734657215f37a5fecaf428ab3",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-manual-runbook-report.json",
       "extension": ".json",
-      "bytes": 68549,
-      "sha256": "9153df8e682f2828dd8d48fbbd05fe0ad1a9a9a2d7a1a1cb793c765e90c376ef",
+      "bytes": 69585,
+      "sha256": "b66c67c020b9571d9eeff92de94578c3a6d9cda30e59f36ce9737b172eb868aa",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
@@ -3671,7 +3671,7 @@
       "file": "docs/test-cases/native-manual-session-preflight-negative-report.json",
       "extension": ".json",
       "bytes": 28252,
-      "sha256": "62fee23a892c3e4decb75aac8271c8a5cb8cb06cbf6f5ad253e40e01fd0318ac",
+      "sha256": "dd9ff3d30d616554aa93b6c95cbe7f5d73fa5749f3afa1e209f290a3adb850ec",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
@@ -3679,15 +3679,15 @@
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
       "extension": ".json",
       "bytes": 60429,
-      "sha256": "3150b1e8f20e2f47c2eadb49deac319182e014b27064ddeee10f4f9d48966270",
+      "sha256": "4c90848d632f657bf47a3e001d3d6868dce41fe4a0436d5fb00396edc6ad8bbc",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-manual-session-script-report.json",
       "extension": ".json",
-      "bytes": 123763,
-      "sha256": "dae0d6865fdc57d32e0d218f905dca9b77d63df5330de0b9eaf606dea176c879",
+      "bytes": 118123,
+      "sha256": "a14ba1126b158c7ba59f3f9ff1da0b848b9b547fa052516b8a5a9c607b6a6434",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
@@ -3695,15 +3695,15 @@
       "file": "docs/test-cases/native-notes-template-report.json",
       "extension": ".json",
       "bytes": 18300,
-      "sha256": "37f4850a30df81c937733cdf978e023c599e9e86506c27964cd34aff8f48dff7",
+      "sha256": "fd007ba057b1b706214ace2cfd468fc5661c2a6a9ce6e90ea78346b85cf4fa4c",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-readiness-report.json",
       "extension": ".json",
-      "bytes": 44092,
-      "sha256": "7e26419b40b6c9f72e45c55d7a126d9742064f9a734e945e542f1723408d7468",
+      "bytes": 43232,
+      "sha256": "10b5010ff191bc520d3e59528963d5f7195f5c7a6862d6463833d2c052cd4d49",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
@@ -5350,56 +5350,56 @@
     {
       "file": "docs/test-cases/native-target-gate.md",
       "extension": ".md",
-      "bytes": 7095,
-      "sha256": "7d49fe8adb0eb17accb4f58ad09e3d8f2c9f8d66007714b74051d849d0a552f8",
+      "bytes": 6051,
+      "sha256": "e651abe6a92a0f4950ed2625f8ab807b820265b7f4ee121b68e2c70e529bbc74",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-target-handoff-consistency-report.json",
       "extension": ".json",
-      "bytes": 18417,
-      "sha256": "d6929e830adf22eb41cd4281a9963ef7d77cfd174cf516d74564e3c4fd865df5",
+      "bytes": 19172,
+      "sha256": "57370b7a49fb9ff5eab1f37e18cce81284049b52885698356a5b165d58280616",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-target-signal-report.json",
       "extension": ".json",
-      "bytes": 10414,
-      "sha256": "4bfab3623dfd6851f08e7139c57f7ec8474655406d8b34b7797a46018a739ed4",
+      "bytes": 9656,
+      "sha256": "2f3f5eaa8eda110d55c5aea20ca1151118de895338e6a1c6d3581afb68709bbb",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-target-signal-wait-report.json",
       "extension": ".json",
-      "bytes": 103269,
-      "sha256": "b2fdc76502203e5e9f3403186c318f9b1dcf740d170e47643d11a182a8a034cd",
+      "bytes": 4356,
+      "sha256": "e39811968b99efcd2ac2973d5b4ff44ee47edf59a265706d6439806861295c43",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-target-signal.md",
       "extension": ".md",
-      "bytes": 8404,
-      "sha256": "f9fcf0cfb2c0bc203639b913b4f682cc180136f1039f497c0518e37d1de84ce1",
+      "bytes": 7441,
+      "sha256": "346ca3b211aaefb690434d73c6548b92f89cabca8ff7ff57c242973dcb40bc53",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-target-wait-report.json",
       "extension": ".json",
-      "bytes": 7089,
-      "sha256": "e0b861d940b6655c6a021e566db3b4efee46ccb14650249fae0f8aea9fd947fb",
+      "bytes": 7118,
+      "sha256": "2bb8ae07a43b3d31943725e6f79f549639829fb5d6da54077bb0bad33c0a91f0",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
       "extension": ".json",
-      "bytes": 9817,
-      "sha256": "e514497331495b7b1281a349fc6ced36ad622daf1f3f6eadbdc5558b0051ba7f",
+      "bytes": 8942,
+      "sha256": "ee58cfee3480dcf6b20d0bd9d7bb1fe564d7ae1faf91bdd3b835b61430be4a9b",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
@@ -5543,7 +5543,7 @@
       "file": "docs/test-cases/recognition-responsiveness-report.json",
       "extension": ".json",
       "bytes": 3512,
-      "sha256": "2aaad4a67ce88d3a48e069574d301d35fb9ec8326784122e5ab7772e903fb976",
+      "sha256": "f831b69b5d203b43dfd8c86ef61deb9b9b028b5cc0a9e87903113a2a4cb844bb",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
@@ -6134,16 +6134,16 @@
     {
       "file": "docs/test-cases/wireless-adb-endpoint-reachability-report.json",
       "extension": ".json",
-      "bytes": 4902,
-      "sha256": "0e7b6b1290eccaa34e0e61637a03a62a53de7bfd6a21f903da762e2e74f26b89",
+      "bytes": 6295,
+      "sha256": "c3b85ff30002f68b95962dfb462882a0e976819867728e8edfc73e3cf80ec3d1",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/wireless-adb-endpoint-reachability.md",
       "extension": ".md",
-      "bytes": 1599,
-      "sha256": "ad0f1f587d7cd3fc04778939ab96887f19486fa9c6606633218add9081239957",
+      "bytes": 1871,
+      "sha256": "bf0e4ae6df0a59137ad7302a7365636dfe07bc8010500ec2acce3bb5aff0fbd5",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
@@ -6166,24 +6166,24 @@
     {
       "file": "docs/test-cases/wireless-adb-preservation-report.json",
       "extension": ".json",
-      "bytes": 2246,
-      "sha256": "7ed524bb3ba480a75b205e3b50c0a9ac5693ca233b15aad3d00cc1e347a8d4ba",
+      "bytes": 2256,
+      "sha256": "1519d8bde22aae2fdf0b8a4f890aba3d2931ffabdf8c4bb780ade715f53feec6",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/wireless-adb-target-report.json",
       "extension": ".json",
-      "bytes": 6826,
-      "sha256": "f2483688b4ade4f26210762d9f6b1e20a07daf544878dc6ba68f7ead6a4a39f7",
+      "bytes": 7443,
+      "sha256": "4e20b03cc72ed2402436f6524e42164bce3a359eb3b53412de9e78a557ca7f75",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     },
     {
       "file": "docs/test-cases/wireless-adb-target.md",
       "extension": ".md",
-      "bytes": 2916,
-      "sha256": "491a44421a2474db85234de7c583ecde65daa9b67143851db85c820c32dded69",
+      "bytes": 2925,
+      "sha256": "16660af74b409157c3d03ae50798b903e3166f9142b1154f3d4bf35d1b8b3aad",
       "allowedEmpty": false,
       "allowedInvalidSignature": false
     }

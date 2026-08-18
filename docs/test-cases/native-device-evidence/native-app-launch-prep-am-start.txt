@@ -1,14 +1,10 @@
-$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:39409 shell am start -W -n com.anonymous.bead_count/.MainActivity
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.76.222.13:42401 shell am start -W -n com.anonymous.bead_count/.MainActivity
 exitCode=0
 signal=null
 
 stdout:
 Starting: Intent { cmp=com.anonymous.bead_count/.MainActivity }
-Status: ok
-LaunchState: COLD
-Activity: com.anonymous.bead_count/.MainActivity
-TotalTime: 193
-WaitTime: 196
-Complete
+Error type 3
+Error: Activity class {com.anonymous.bead_count/com.anonymous.bead_count.MainActivity} does not exist.
 
 stderr:

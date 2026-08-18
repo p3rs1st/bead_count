@@ -438,7 +438,7 @@ const assertions = [
   "generated session shell rejects placeholder, missing, live, template, draft, skeleton, and report paths before finalization commands",
   "generated session shell requires RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 before all-phase finalization",
   "generated session shell rejects malformed session gate values before phase execution",
-  "generated session shell refreshes post-signal target, unblocker, readiness, handoff, and preflight gates before all-phase execution",
+  "generated session shell refreshes post-signal target, unblocker, readiness, next-actions, runbook, preflight, and handoff gates before all-phase execution",
   "generated session shell delegates capture execution to the existing dry-run-gated capture helper",
   "generated session shell preserves prepare, capture, and finalization command order from the next-actions report",
   "generated session shell exposes per-phase execution through NATIVE_SESSION_PHASE",
@@ -1549,8 +1549,10 @@ const sessionLines = [
   "  run_command 'npm run test:native-target-signal'",
   "  require_native_rerun_gate_open",
   "  run_command 'npm run test:native-readiness'",
-  "  run_command 'npm run test:native-manual-handoff'",
+  "  run_command 'npm run test:native-manual-next-actions'",
+  "  run_command 'npm run test:native-manual-runbook'",
   "  run_command 'npm run test:native-manual-session-preflight'",
+  "  run_command 'npm run test:native-manual-handoff'",
   "}",
   "",
   "run_prepare() {",
@@ -1948,8 +1950,10 @@ assert(
     postSignalCheckDryRun.stdout.includes("[dry-run] npm run test:native-target-signal") &&
     postSignalCheckDryRun.stdout.includes("[dry-run] npm run test:native-unblocker") &&
     postSignalCheckDryRun.stdout.includes("[dry-run] npm run test:native-readiness") &&
-    postSignalCheckDryRun.stdout.includes("[dry-run] npm run test:native-manual-handoff") &&
-    postSignalCheckDryRun.stdout.includes("[dry-run] npm run test:native-manual-session-preflight"),
+    postSignalCheckDryRun.stdout.includes("[dry-run] npm run test:native-manual-next-actions") &&
+    postSignalCheckDryRun.stdout.includes("[dry-run] npm run test:native-manual-runbook") &&
+    postSignalCheckDryRun.stdout.includes("[dry-run] npm run test:native-manual-session-preflight") &&
+    postSignalCheckDryRun.stdout.includes("[dry-run] npm run test:native-manual-handoff"),
   "session script post-signal dry-run must show the ordered post-signal refresh gates",
 );
 

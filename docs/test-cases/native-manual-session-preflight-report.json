@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T10:56:11.035Z",
+  "generatedAt": "2026-08-18T12:09:19.052Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-preflight.ts",
@@ -27,58 +27,58 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "1bb74230e37aa08e4ae7a6717714080ce1d58431756237b9307050742cf5130f"
+      "sha256": "3ca6e1845a78375e6144e619f7e2799f2bf4df70c48f7790f25d0b14518a01ca"
     },
     {
       "file": "docs/test-cases/native-manual-device-session.sh",
-      "sha256": "fcb6809616ce0b28d8ce8f1ccb598b61e6991c2a1dd8d57e2d3a08c23de73bfc"
+      "sha256": "44709b36b1b89a73b56dc830448069a84837541e8c6515becd850af63571a078"
     },
     {
       "file": "docs/test-cases/native-manual-session-script-report.json",
-      "sha256": "dae0d6865fdc57d32e0d218f905dca9b77d63df5330de0b9eaf606dea176c879"
+      "sha256": "a14ba1126b158c7ba59f3f9ff1da0b848b9b547fa052516b8a5a9c607b6a6434"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "5f60a66568721c0801da36b0c3cfb032e95064d316616449145ce9f3a722e26f"
+      "sha256": "c35597effdb4c002b0411c669fcc80f9af08a9e5f7a61a61467cc67bf1ec6885"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "e2beedc8cafb49aeb7f6ef52cee650c7d143606a5da3d2f1ba10a5566965f3a6"
+      "sha256": "440c688091f3f3109bcee2a92f9302ad9a505f8d5ee61d6d97c5900cfb2b41f5"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "236db5a0ff8e4d664d8c76536c05b39c1ccdd1bd2143fdcb1c4e4c3ad56d26f6"
+      "sha256": "344b66e04dd5ed0fd796891d64d4770e7d30137792d236a65e03d9a0e5e75deb"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "6375ecac6dae94d9d4b204dda282344537ef5090b14ccc35e48a2a8de02cce14"
+      "sha256": "880eb0704da3d5d11916ea46767cdffb81a67edf3e09226a29daceb4c6b1457b"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "40ad73d885b3cacbf205f48ba8ec33355734ee969dd2e738c79342c8751d2f3b"
+      "sha256": "ba173d2e1a8759a85e9707af39f87d624730a4fa13b45a4771a6a27c9aaea3a7"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "4c1c171940de370a1f26bfbd2ab0ddc909ec7679d87580dfdb6cc40516a8a510"
+      "sha256": "9b7075563d34be74f9002c5ca6fe215e73bb7f9a8bcbb2d04c529e905dbeabff"
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
-      "sha256": "1745034045f07f822d9590defff12b74d20b5b113e6a6ed296b0cf15ca831e9a"
+      "sha256": "607d725f574fc97b97c8a6eb77618b883b4b20347d6aa5078bd4d213f2ea0b84"
     }
   ],
   "passed": true,
-  "status": "blocked_no_adb_device",
+  "status": "device_connected_prepare_required",
   "rerunGate": {
-    "status": "blocked_until_new_native_target_signal",
-    "shouldRepeatBlockedNativeAttempts": false,
-    "hasOnlineAdbDevice": false,
+    "status": "native_target_signal_available",
+    "shouldRepeatBlockedNativeAttempts": true,
+    "hasOnlineAdbDevice": true,
     "hasHardwareAcceleratedEmulator": false,
     "acceptableNewSignals": [
       "An adb device reports state=device and can launch the app UI.",
       "The host exposes /dev/kvm and emulator -accel-check succeeds.",
       "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
     ],
-    "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+    "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
   },
   "adb": {
     "command": "adb devices -l",
@@ -87,19 +87,26 @@
     "exitCode": 0,
     "signal": null,
     "stdoutTail": [
-      "List of devices attached"
+      "List of devices attached",
+      "10.76.222.13:42401     device product:PD2415M model:V2458A device:PD2415 transport_id:2"
     ],
     "stderrTail": [],
-    "devices": [],
-    "onlineDeviceCount": 0,
+    "devices": [
+      {
+        "serial": "10.76.222.13:42401",
+        "state": "device",
+        "raw": "10.76.222.13:42401     device product:PD2415M model:V2458A device:PD2415 transport_id:2"
+      }
+    ],
+    "onlineDeviceCount": 1,
     "reportOnlineDeviceCounts": {
-      "fixtureStaging": 0,
-      "appLaunchPrep": 0,
-      "deviceEvidence": 0,
-      "nextActions": 0
+      "fixtureStaging": 1,
+      "appLaunchPrep": 1,
+      "deviceEvidence": 1,
+      "nextActions": 1
     },
     "reportCountsAligned": true,
-    "currentTargetStillAvailable": false
+    "currentTargetStillAvailable": true
   },
   "gates": {
     "sessionExecutionGate": "RUN_NATIVE_SESSION=1",
@@ -293,13 +300,11 @@
       }
     ],
     "recommendedConnectedDeviceSequence": [
-      "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
+      "npm run test:native-unblocker",
       "npm run test:wireless-adb-target",
       "WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
       "WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
       "WIRELESS_ADB_RETRY_HISTORICAL=1 RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
-      "npm run test:native-target-signal",
-      "npm run test:native-unblocker",
       "npm run test:native-target-signal",
       "npm run test:native-manual-session-script",
       "npm run native-manual-post-signal-check",
@@ -849,22 +854,22 @@
       "captureCommandCount": 31,
       "missingEvidence": 1,
       "rerunGate": {
-        "status": "blocked_until_new_native_target_signal",
-        "shouldRepeatBlockedNativeAttempts": false,
-        "hasOnlineAdbDevice": false,
+        "status": "native_target_signal_available",
+        "shouldRepeatBlockedNativeAttempts": true,
+        "hasOnlineAdbDevice": true,
         "hasHardwareAcceleratedEmulator": false,
         "acceptableNewSignals": [
           "An adb device reports state=device and can launch the app UI.",
           "The host exposes /dev/kvm and emulator -accel-check succeeds.",
           "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
         ],
-        "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+        "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
       }
     },
     "sessionScript": {
       "file": "docs/test-cases/native-manual-device-session.sh",
-      "sha256": "fcb6809616ce0b28d8ce8f1ccb598b61e6991c2a1dd8d57e2d3a08c23de73bfc",
-      "lineCount": 737,
+      "sha256": "44709b36b1b89a73b56dc830448069a84837541e8c6515becd850af63571a078",
+      "lineCount": 739,
       "defaultMode": "plan-only",
       "androidSdkPathBootstrap": {
         "defaultAndroidSdkRoot": "/data00/home/liucaiyu/Android/Sdk",
@@ -896,118 +901,78 @@
       "captureCommandCount": 31,
       "finalizationCommandCount": 9,
       "rerunGate": {
-        "status": "blocked_until_new_native_target_signal",
-        "shouldRepeatBlockedNativeAttempts": false,
-        "hasOnlineAdbDevice": false,
+        "status": "native_target_signal_available",
+        "shouldRepeatBlockedNativeAttempts": true,
+        "hasOnlineAdbDevice": true,
         "hasHardwareAcceleratedEmulator": false,
         "acceptableNewSignals": [
           "An adb device reports state=device and can launch the app UI.",
           "The host exposes /dev/kvm and emulator -accel-check succeeds.",
           "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
         ],
-        "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+        "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
       },
       "rerunGateExecutionBlockCheck": {
-        "name": "prepare-rerun-gate-closed",
+        "name": "prepare-rerun-gate-open",
         "phase": "prepare",
-        "skipped": false,
-        "exitCode": 1,
+        "skipped": true,
+        "exitCode": null,
         "signal": null,
         "stdoutTail": [],
-        "stderrTail": [
-          "Native rerun gate is closed: blocked_until_new_native_target_signal",
-          "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
-          "Acceptable new native target signals:",
-          "- An adb device reports state=device and can launch the app UI.",
-          "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
-          "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
-          "Refresh command: npm run test:native-target-signal"
-        ],
-        "stderrIncludesClosedGateReason": true,
+        "stderrTail": [],
+        "stderrIncludesClosedGateReason": false,
         "stoppedBeforePhaseWork": true,
-        "acceptableNewSignalsPrinted": true,
+        "acceptableNewSignalsPrinted": false,
         "stoppedBeforePrepareMessage": true
       },
       "rerunGateExecutionBlockChecks": [
         {
-          "name": "prepare-rerun-gate-closed",
+          "name": "prepare-rerun-gate-open",
           "phase": "prepare",
-          "skipped": false,
-          "exitCode": 1,
+          "skipped": true,
+          "exitCode": null,
           "signal": null,
           "stdoutTail": [],
-          "stderrTail": [
-            "Native rerun gate is closed: blocked_until_new_native_target_signal",
-            "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
-            "Acceptable new native target signals:",
-            "- An adb device reports state=device and can launch the app UI.",
-            "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
-            "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
-            "Refresh command: npm run test:native-target-signal"
-          ],
-          "stderrIncludesClosedGateReason": true,
+          "stderrTail": [],
+          "stderrIncludesClosedGateReason": false,
           "stoppedBeforePhaseWork": true,
-          "acceptableNewSignalsPrinted": true
+          "acceptableNewSignalsPrinted": false
         },
         {
-          "name": "capture-preflight-rerun-gate-closed",
+          "name": "capture-preflight-rerun-gate-open",
           "phase": "capture-preflight",
-          "skipped": false,
-          "exitCode": 1,
+          "skipped": true,
+          "exitCode": null,
           "signal": null,
           "stdoutTail": [],
-          "stderrTail": [
-            "Native rerun gate is closed: blocked_until_new_native_target_signal",
-            "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
-            "Acceptable new native target signals:",
-            "- An adb device reports state=device and can launch the app UI.",
-            "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
-            "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
-            "Refresh command: npm run test:native-target-signal"
-          ],
-          "stderrIncludesClosedGateReason": true,
+          "stderrTail": [],
+          "stderrIncludesClosedGateReason": false,
           "stoppedBeforePhaseWork": true,
-          "acceptableNewSignalsPrinted": true
+          "acceptableNewSignalsPrinted": false
         },
         {
-          "name": "capture-interactive-rerun-gate-closed",
+          "name": "capture-interactive-rerun-gate-open",
           "phase": "capture-interactive",
-          "skipped": false,
-          "exitCode": 1,
+          "skipped": true,
+          "exitCode": null,
           "signal": null,
           "stdoutTail": [],
-          "stderrTail": [
-            "Native rerun gate is closed: blocked_until_new_native_target_signal",
-            "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
-            "Acceptable new native target signals:",
-            "- An adb device reports state=device and can launch the app UI.",
-            "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
-            "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
-            "Refresh command: npm run test:native-target-signal"
-          ],
-          "stderrIncludesClosedGateReason": true,
+          "stderrTail": [],
+          "stderrIncludesClosedGateReason": false,
           "stoppedBeforePhaseWork": true,
-          "acceptableNewSignalsPrinted": true
+          "acceptableNewSignalsPrinted": false
         },
         {
-          "name": "capture-continuous-rerun-gate-closed",
+          "name": "capture-continuous-rerun-gate-open",
           "phase": "capture-continuous",
-          "skipped": false,
-          "exitCode": 1,
+          "skipped": true,
+          "exitCode": null,
           "signal": null,
           "stdoutTail": [],
-          "stderrTail": [
-            "Native rerun gate is closed: blocked_until_new_native_target_signal",
-            "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
-            "Acceptable new native target signals:",
-            "- An adb device reports state=device and can launch the app UI.",
-            "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
-            "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
-            "Refresh command: npm run test:native-target-signal"
-          ],
-          "stderrIncludesClosedGateReason": true,
+          "stderrTail": [],
+          "stderrIncludesClosedGateReason": false,
           "stoppedBeforePhaseWork": true,
-          "acceptableNewSignalsPrinted": true
+          "acceptableNewSignalsPrinted": false
         }
       ],
       "resultEntrySummary": {
@@ -1069,21 +1034,21 @@
       }
     },
     "fixtureStaging": {
-      "status": "blocked",
-      "fixturesReadyOnDevice": false,
-      "result": "no_adb_device_online_for_native_fixture_staging"
+      "status": "staged",
+      "fixturesReadyOnDevice": true,
+      "result": "native_fixtures_staged_to_device"
     },
     "appLaunchPrep": {
       "status": "blocked",
       "launchReady": false,
       "packageInstalled": false,
       "mainActivityForeground": false,
-      "result": "no_adb_device_online_for_native_app_launch"
+      "result": "adb_device_online_but_install_failed"
     },
     "deviceEvidence": {
       "status": "blocked",
       "deviceEvidenceReady": false,
-      "result": "no_adb_device_online_for_native_device_evidence",
+      "result": "adb_device_online_but_app_package_not_installed",
       "appSourceFingerprint": {
         "algorithm": "sha256",
         "value": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
@@ -1111,7 +1076,7 @@
       "topLevelTempEntries": []
     }
   },
-  "nextAction": "Connect a real Android device or stable emulator, run this preflight as the local/session gate before prepare, execute the prepare phase, then rerun this preflight as the device-readiness gate before capture.",
+  "nextAction": "Execute the prepare phase or rerun native device evidence, fixture staging, and app launch prep for the selected device, then rerun this preflight before capture execution.",
   "assertions": [
     "device session preflight records current adb online-device state",
     "device session preflight preserves the native rerun gate from the generated session plan",

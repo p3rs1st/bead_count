@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T10:56:11.150Z",
+  "generatedAt": "2026-08-18T11:58:47.583Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
@@ -23,7 +23,7 @@
     },
     {
       "file": "scripts/verify-native-target-handoff-consistency.ts",
-      "sha256": "7a225e1d75a8a749ba03bbe89a46093ac8df8619c40d5fb63da78635e5ea30ad"
+      "sha256": "367668e3365775432a854dfb18cc4e0800363f39b9fd5cbb75c8f4da6e368cef"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -103,7 +103,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "1bb74230e37aa08e4ae7a6717714080ce1d58431756237b9307050742cf5130f"
+      "sha256": "3ca6e1845a78375e6144e619f7e2799f2bf4df70c48f7790f25d0b14518a01ca"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -111,15 +111,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "5f60a66568721c0801da36b0c3cfb032e95064d316616449145ce9f3a722e26f"
+      "sha256": "cde76bae475f852f00dbc9fbac32d2dfd84230d979dff0099e1480f59bd28059"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "6cad704e240ec034037b922543e1e1c36027582ae19fb9341693237c084ec8d0"
+      "sha256": "18124d68f83e701a6b1bc4d6a7616fea2f5d55295b12abf776360157aee85a0f"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "3150b1e8f20e2f47c2eadb49deac319182e014b27064ddeee10f4f9d48966270"
+      "sha256": "4c90848d632f657bf47a3e001d3d6868dce41fe4a0436d5fb00396edc6ad8bbc"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -128,16 +128,16 @@
   ],
   "passed": true,
   "rerunGate": {
-    "status": "blocked_until_new_native_target_signal",
-    "shouldRepeatBlockedNativeAttempts": false,
-    "hasOnlineAdbDevice": false,
+    "status": "native_target_signal_available",
+    "shouldRepeatBlockedNativeAttempts": true,
+    "hasOnlineAdbDevice": true,
     "hasHardwareAcceleratedEmulator": false,
     "acceptableNewSignals": [
       "An adb device reports state=device and can launch the app UI.",
       "The host exposes /dev/kvm and emulator -accel-check succeeds.",
       "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
     ],
-    "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+    "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
   },
   "plan": {
     "file": "docs/test-cases/manual-native-plan.json",
@@ -253,7 +253,7 @@
   "connectTarget": {
     "sourceReport": "docs/test-cases/native-manual-next-actions-report.json",
     "phase": "connect-target",
-    "status": "no_current_local_native_unblocker_available",
+    "status": "native_target_available_manual_validation_can_start",
     "recommendedAdbCommand": "adb",
     "recommendedAdbCommandSource": "bootstrapped Android SDK platform-tools PATH",
     "fallbackAdbCommand": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb",
@@ -262,59 +262,45 @@
     "hostCapabilityCommand": "npm run test:native-host-capability",
     "hostCapabilityReport": "docs/test-cases/native-host-capability-report.json",
     "rerunGate": {
-      "status": "blocked_until_new_native_target_signal",
-      "shouldRepeatBlockedNativeAttempts": false,
-      "hasOnlineAdbDevice": false,
+      "status": "native_target_signal_available",
+      "shouldRepeatBlockedNativeAttempts": true,
+      "hasOnlineAdbDevice": true,
       "hasHardwareAcceleratedEmulator": false,
       "acceptableNewSignals": [
         "An adb device reports state=device and can launch the app UI.",
         "The host exposes /dev/kvm and emulator -accel-check succeeds.",
         "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
       ],
-      "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+      "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
     },
     "unblockSequence": [
       {
-        "id": "wait-for-native-target",
-        "action": "Run the bounded native-target wait helper while connecting a real Android device, moving to a KVM-capable host, or providing a stable simulator session.",
-        "command": "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
-        "evidence": "docs/test-cases/native-target-signal-wait-report.json",
-        "executableNow": false
-      },
-      {
-        "id": "refresh-target-signal",
-        "action": "After the bounded wait helper observes a target signal, refresh the lightweight target-signal report.",
-        "command": "npm run test:native-target-signal",
-        "evidence": "docs/test-cases/native-target-signal-report.json",
-        "executableNow": false
-      },
-      {
         "id": "refresh-native-unblocker",
-        "action": "After a target signal appears, refresh the full native unblocker gate.",
+        "action": "Refresh the full native unblocker gate now that a target signal is available.",
         "command": "npm run test:native-unblocker",
         "evidence": "docs/test-cases/native-unblocker-report.json",
-        "executableNow": false
+        "executableNow": true
       },
       {
         "id": "confirm-target-signal",
-        "action": "Rerun the lightweight target-signal report and continue only when it mirrors the refreshed unblocker gate.",
+        "action": "Confirm the lightweight target-signal report mirrors the refreshed unblocker gate.",
         "command": "npm run test:native-target-signal",
         "evidence": "docs/test-cases/native-target-signal-report.json",
-        "executableNow": false
+        "executableNow": true
       },
       {
         "id": "refresh-native-manual-session-script",
-        "action": "After the refreshed target signal is confirmed, regenerate the phase-gated native/manual session helper.",
+        "action": "Regenerate the phase-gated native/manual session helper before using the post-signal gate.",
         "command": "npm run test:native-manual-session-script",
         "evidence": "docs/test-cases/native-manual-device-session.sh",
-        "executableNow": false
+        "executableNow": true
       },
       {
         "id": "run-native-manual-post-signal-check",
         "action": "Run the canonical post-signal native/manual gate refresh before preparing device fixtures.",
         "command": "npm run native-manual-post-signal-check",
         "evidence": "docs/test-cases/native-manual-session-preflight-report.json",
-        "executableNow": false
+        "executableNow": true
       }
     ]
   },
@@ -373,13 +359,11 @@
       }
     ],
     "recommendedConnectedDeviceSequence": [
-      "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
+      "npm run test:native-unblocker",
       "npm run test:wireless-adb-target",
       "WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
       "WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
       "WIRELESS_ADB_RETRY_HISTORICAL=1 RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
-      "npm run test:native-target-signal",
-      "npm run test:native-unblocker",
       "npm run test:native-target-signal",
       "npm run test:native-manual-session-script",
       "npm run native-manual-post-signal-check",
@@ -558,7 +542,7 @@
     "steps": [
       "Connect a real Android device or stable simulator that can launch the app UI.",
       "Run `npm run test:native-host-capability` to refresh host adb/KVM/emulator diagnostics; it writes `docs/test-cases/native-host-capability-report.json` and is not completion evidence.",
-      "Run `NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait` for the current native-target gate; it is gate evidence only, not completion evidence.",
+      "Run `npm run test:native-unblocker` for the current native-target gate; it is gate evidence only, not completion evidence.",
       "Run `npm run test:wireless-adb-target` to discover wireless adb services if USB adb is not already online.",
       "If the device shows a pairing code, run `WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target`; the pair code is redacted from saved reports.",
       "If the device is already paired, run `WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target`.",
@@ -2213,12 +2197,12 @@
     "file": "docs/test-cases/native-app-launch-prep-report.json",
     "packageName": "com.anonymous.bead_count",
     "mainActivity": "com.anonymous.bead_count/.MainActivity",
-    "result": "no_adb_device_online_for_native_app_launch",
+    "result": "adb_device_online_but_install_failed",
     "manualCasesStillRequired": true
   },
   "caseEvidenceCapture": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
-    "result": "no_case_selected_for_native_case_capture",
+    "result": "adb_device_online_but_app_package_not_installed_for_case_capture",
     "manualCasesStillRequired": true,
     "commandExamples": {
       "native-pattern-generated-grid": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
@@ -2290,7 +2274,18 @@
       "human-visual-review": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt"
     },
     "capturedArtifacts": {
-      "adbDevices": "docs/test-cases/native-device-evidence/adb-devices.txt"
+      "adbDevices": "docs/test-cases/native-device-evidence/adb-devices.txt",
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
+      "packagePath": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-pm-path.txt",
+      "currentFocus": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-focus.txt",
+      "topActivity": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-activity-top.txt",
+      "logcat": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-logcat.txt",
+      "screenshotStatus": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt",
+      "screenshot": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
+      "uiHierarchyStatus": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt",
+      "uiHierarchy": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml",
+      "performance": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-gfxinfo.txt",
+      "captureProvenance": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt"
     }
   },
   "draft": {

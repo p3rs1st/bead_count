@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-18T10:56:32.023Z",
+  "generatedAt": "2026-08-18T11:58:47.905Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-target-handoff-consistency.ts",
-      "sha256": "7a225e1d75a8a749ba03bbe89a46093ac8df8619c40d5fb63da78635e5ea30ad"
+      "sha256": "367668e3365775432a854dfb18cc4e0800363f39b9fd5cbb75c8f4da6e368cef"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -15,19 +15,19 @@
     },
     {
       "file": "docs/test-cases/native-target-signal-report.json",
-      "sha256": "4bfab3623dfd6851f08e7139c57f7ec8474655406d8b34b7797a46018a739ed4"
+      "sha256": "2f3f5eaa8eda110d55c5aea20ca1151118de895338e6a1c6d3581afb68709bbb"
     },
     {
       "file": "docs/test-cases/native-target-signal.md",
-      "sha256": "f9fcf0cfb2c0bc203639b913b4f682cc180136f1039f497c0518e37d1de84ce1"
+      "sha256": "346ca3b211aaefb690434d73c6548b92f89cabca8ff7ff57c242973dcb40bc53"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "4fe1a90310b4835b1d6b7bf6037868cc561337c44fa54756965e70e8b2bbba93"
+      "sha256": "5f0ac2de0df8612d5f6cd50d2bf916a1105599e8d400e8a5c6028180ca134e93"
     },
     {
       "file": "docs/test-cases/native-manual-handoff.md",
-      "sha256": "c62b19742106dc92777da86b4356f95fa8c06f128d7e1f388a9b99157e39583d"
+      "sha256": "693125d7175b9007f91819935dfa4171cfe7e5251dc7cbb166857d82d3a3792c"
     },
     {
       "file": "docs/verification.md",
@@ -38,6 +38,8 @@
   "status": "consistent",
   "consistencyChecks": {
     "rerunGateMatches": true,
+    "completionAuditNeedsRefresh": true,
+    "completionAuditMirrorsCanonical": false,
     "acceptableSignalsMatch": true,
     "waitBoundaryMatches": true,
     "nextRequiredGateMirrorsTopLevel": true,
@@ -52,16 +54,16 @@
     "nextCaptureStillRequiresRecapture": true
   },
   "canonicalRerunGate": {
-    "status": "blocked_until_new_native_target_signal",
-    "shouldRepeatBlockedNativeAttempts": false,
-    "hasOnlineAdbDevice": false,
+    "status": "native_target_signal_available",
+    "shouldRepeatBlockedNativeAttempts": true,
+    "hasOnlineAdbDevice": true,
     "hasHardwareAcceleratedEmulator": false,
     "acceptableNewSignals": [
       "An adb device reports state=device and can launch the app UI.",
       "The host exposes /dev/kvm and emulator -accel-check succeeds.",
       "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
     ],
-    "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+    "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
   },
   "acceptableNewNativeTargetSignalsLabel": "Acceptable new native target signals:",
   "acceptableNewNativeTargetSignals": [
@@ -102,7 +104,6 @@
     "npm run test:completion-audit"
   ],
   "handoffPostSignalFullCommands": [
-    "npm run test:native-target-signal",
     "npm run test:native-unblocker",
     "npm run test:native-target-signal",
     "npm run test:native-manual-session-script",
@@ -118,13 +119,11 @@
     "npm run test:completion-audit"
   ],
   "connectedDeviceSequence": [
-    "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
+    "npm run test:native-unblocker",
     "npm run test:wireless-adb-target",
     "WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
     "WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
     "WIRELESS_ADB_RETRY_HISTORICAL=1 RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
-    "npm run test:native-target-signal",
-    "npm run test:native-unblocker",
     "npm run test:native-target-signal",
     "npm run test:native-manual-session-script",
     "npm run native-manual-post-signal-check",
@@ -225,6 +224,24 @@
     "command": "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
     "evidence": "docs/test-cases/native-target-signal-wait-report.json",
     "executableNow": false
+  },
+  "completionAuditRefreshStatus": {
+    "needsRefresh": true,
+    "rerunGateMatchesCanonical": false,
+    "targetStatusMatchesCanonical": false,
+    "summaryMatchesCanonical": false,
+    "currentRerunGate": {
+      "status": "blocked_until_new_native_target_signal",
+      "shouldRepeatBlockedNativeAttempts": false,
+      "hasOnlineAdbDevice": false,
+      "hasHardwareAcceleratedEmulator": false,
+      "acceptableNewSignals": [
+        "An adb device reports state=device and can launch the app UI.",
+        "The host exposes /dev/kvm and emulator -accel-check succeeds.",
+        "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
+      ],
+      "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+    }
   },
   "nextRecommendedCapture": {
     "caseId": "native-pattern-generated-grid",

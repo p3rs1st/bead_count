@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T09:42:28.959Z",
+  "generatedAt": "2026-08-18T11:43:47.022Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-unblocker.ts",
@@ -15,7 +15,7 @@
     },
     {
       "file": "docs/test-cases/native-launch-attempt-report.json",
-      "sha256": "ace6c0a9d605eae51080459a3e5d82881f9f86c4dff30166c936548f24fa5ac7"
+      "sha256": "0ba5cbd5dad1677ebf7ea7fac64dad89d0842d47fa08e80db8094e7ed021f471"
     }
   ],
   "passed": true,
@@ -33,11 +33,18 @@
   "adb": {
     "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
     "exitCode": 0,
-    "devices": [],
-    "onlineDeviceCount": 0,
-    "realOrStableDeviceAvailable": false,
+    "devices": [
+      {
+        "serial": "10.76.222.13:42401",
+        "state": "device",
+        "raw": "10.76.222.13:42401     device product:PD2415M model:V2458A device:PD2415 transport_id:2"
+      }
+    ],
+    "onlineDeviceCount": 1,
+    "realOrStableDeviceAvailable": true,
     "stdoutTail": [
-      "List of devices attached"
+      "List of devices attached",
+      "10.76.222.13:42401     device product:PD2415M model:V2458A device:PD2415 transport_id:2"
     ],
     "stderrTail": []
   },
@@ -106,52 +113,52 @@
     "quickCaptureResult": "start_ok_screenshot_captured_but_not_usable_app_ui"
   },
   "rerunGate": {
-    "status": "blocked_until_new_native_target_signal",
-    "shouldRepeatBlockedNativeAttempts": false,
-    "hasOnlineAdbDevice": false,
+    "status": "native_target_signal_available",
+    "shouldRepeatBlockedNativeAttempts": true,
+    "hasOnlineAdbDevice": true,
     "hasHardwareAcceleratedEmulator": false,
     "acceptableNewSignals": [
       "An adb device reports state=device and can launch the app UI.",
       "The host exposes /dev/kvm and emulator -accel-check succeeds.",
       "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
     ],
-    "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+    "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
   },
   "assessment": {
-    "localUnblockerAvailable": false,
-    "result": "no_current_local_native_unblocker_available",
-    "reason": "No adb device is online, /dev/kvm is unavailable, emulator acceleration check fails, and prior persisted-package plus quick-capture probes did not produce usable app UI."
+    "localUnblockerAvailable": true,
+    "result": "native_target_available_manual_validation_can_start",
+    "reason": "At least one adb device is online or the emulator reports hardware acceleration."
   },
   "afterTargetSignalActions": [
     {
       "id": "refresh-target-signal",
       "command": "npm run test:native-target-signal",
       "evidence": "docs/test-cases/native-target-signal-report.json",
-      "executableNow": false
+      "executableNow": true
     },
     {
       "id": "refresh-native-unblocker",
       "command": "npm run test:native-unblocker",
       "evidence": "docs/test-cases/native-unblocker-report.json",
-      "executableNow": false
+      "executableNow": true
     },
     {
       "id": "confirm-target-signal",
       "command": "npm run test:native-target-signal",
       "evidence": "docs/test-cases/native-target-signal-report.json",
-      "executableNow": false
+      "executableNow": true
     },
     {
       "id": "refresh-native-manual-session-script",
       "command": "npm run test:native-manual-session-script",
       "evidence": "docs/test-cases/native-manual-device-session.sh",
-      "executableNow": false
+      "executableNow": true
     },
     {
       "id": "run-native-manual-post-signal-check",
       "command": "npm run native-manual-post-signal-check",
       "evidence": "docs/test-cases/native-manual-session-preflight-report.json",
-      "executableNow": false
+      "executableNow": true
     }
   ],
   "verificationCommandsAfterNewSignal": [
@@ -188,17 +195,12 @@
     "blockedUntil": "A real device or stable simulator target signal is available, native/manual picker, share-sheet, gesture, responsiveness, and visual-review cases are executed, results are applied from a readiness-accepted completed candidate, and completion audit has zero blockers."
   },
   "nextActions": [
-    "Use /data00/home/liucaiyu/Android/Sdk/platform-tools/adb directly if adb is not on PATH.",
-    "Use a host with hardware virtualization/KVM or connect a real Android device.",
+    "Run the optimized Android APK or Expo app on the available native target.",
     "For host adb/KVM/emulator diagnostics, run npm run test:native-host-capability; it writes docs/test-cases/native-host-capability-report.json and is not completion evidence.",
-    "For wireless adb discovery and guarded pair/connect/historical retry commands, run npm run test:wireless-adb-target; it writes docs/test-cases/wireless-adb-target-report.json and is not completion evidence.",
-    "While waiting for the target, run NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait; it writes docs/test-cases/native-target-signal-wait-report.json and is not completion evidence.",
-    "After a new native target signal, run npm run test:native-target-signal, npm run test:native-unblocker, npm run test:native-target-signal, npm run test:native-manual-session-script, and npm run native-manual-post-signal-check before preparing device fixtures.",
-    "Then refresh npm run test:native-readiness and use docs/test-cases/native-readiness-report.json nativeManualCaseNextSteps for the per-case CASE_ID/CAPTURE_LABEL commands.",
-    "Then refresh npm run test:native-manual-handoff and use docs/test-cases/native-manual-handoff.md Case Next Steps for the connected-device handoff table.",
-    "Then run the native/manual cases in docs/test-cases/manual-native-plan.json.",
-    "Then record native picker, share-sheet, gesture, responsiveness, and visual evidence in docs/test-cases/manual-native-results.completed-candidate.json, then run readiness and apply so the helper writes docs/test-cases/manual-native-results.json.",
-    "Re-run npm run test:native-unblocker, npm run test:manual-plan, and npm run test:completion-audit after applying the completed candidate."
+    "Refresh npm run test:native-readiness and use docs/test-cases/native-readiness-report.json nativeManualCaseNextSteps for the per-case CASE_ID/CAPTURE_LABEL commands.",
+    "Refresh npm run test:native-manual-handoff and use docs/test-cases/native-manual-handoff.md Case Next Steps for the connected-device handoff table.",
+    "Execute docs/test-cases/manual-native-plan.json.",
+    "Record native picker, share-sheet, gesture, responsiveness, and visual evidence in docs/test-cases/manual-native-results.completed-candidate.json, then run readiness and apply so the helper writes docs/test-cases/manual-native-results.json."
   ],
   "limitation": "This is a lightweight native unblocker assessment. It does not launch the app, run OS pickers, run share sheets, test gestures, or replace manual/native validation."
 }

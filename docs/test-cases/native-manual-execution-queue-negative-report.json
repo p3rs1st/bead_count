@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T10:56:33.382Z",
+  "generatedAt": "2026-08-18T11:58:49.756Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue-negative.ts",
@@ -35,15 +35,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-      "sha256": "b7b63a9e7c3e3ed85780708340033a7dcff57ba6e73f7baffdf055a679e8f28b"
+      "sha256": "bb135e6dfc9eacba80f570ae3da6e2f51998c8d104fffc1879f1622f2724c737"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "4fe1a90310b4835b1d6b7bf6037868cc561337c44fa54756965e70e8b2bbba93"
+      "sha256": "5f0ac2de0df8612d5f6cd50d2bf916a1105599e8d400e8a5c6028180ca134e93"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "6cad704e240ec034037b922543e1e1c36027582ae19fb9341693237c084ec8d0"
+      "sha256": "18124d68f83e701a6b1bc4d6a7616fea2f5d55295b12abf776360157aee85a0f"
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
@@ -62,9 +62,9 @@
     "stdoutTail": [
       "> bead_count@1.0.0 test:native-manual-execution-queue",
       "> tsx scripts/verify-native-manual-execution-queue.ts",
-      "Native rerun gate: blocked_until_new_native_target_signal",
-      "Repeat blocked native attempts: false",
-      "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+      "Native rerun gate: native_target_signal_available",
+      "Repeat blocked native attempts: true",
+      "Native rerun gate reason: A native target signal is currently available, so the native/manual capture sequence can be attempted.",
       "Acceptable new native target signals:",
       "- An adb device reports state=device and can launch the app UI.",
       "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
@@ -172,12 +172,12 @@
     ]
   },
   "preservedReports": {
-    "queueReport": "6cad704e240ec034037b922543e1e1c36027582ae19fb9341693237c084ec8d0",
-    "queueChecklist": "52da0a70c87f9712f3e13dbf91b77d079db77ab80b7a87fd4592b196dc3ec7ba",
+    "queueReport": "18124d68f83e701a6b1bc4d6a7616fea2f5d55295b12abf776360157aee85a0f",
+    "queueChecklist": "c83d7a5ab0e0f7d76a7f2b8a80a29f7e7f58a2246f18cde735cb74f915b7770e",
     "candidateSkeleton": "c896103033cdb464b199e22112afd90ceef50f1b3bc78508b7e3389162eb50e4",
     "draftReport": "89c950218ec849b3a4042cd678a579a1954f7f7a9e8e935f4b05db8e00ec894f",
-    "evidenceGapsReport": "b7b63a9e7c3e3ed85780708340033a7dcff57ba6e73f7baffdf055a679e8f28b",
-    "handoffReport": "4fe1a90310b4835b1d6b7bf6037868cc561337c44fa54756965e70e8b2bbba93"
+    "evidenceGapsReport": "bb135e6dfc9eacba80f570ae3da6e2f51998c8d104fffc1879f1622f2724c737",
+    "handoffReport": "5f0ac2de0df8612d5f6cd50d2bf916a1105599e8d400e8a5c6028180ca134e93"
   },
   "assertions": [
     "a zero-byte expected capture artifact remains in missingArtifacts",

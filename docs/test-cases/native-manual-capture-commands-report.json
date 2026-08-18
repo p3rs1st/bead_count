@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T10:40:29.146Z",
+  "generatedAt": "2026-08-18T11:58:11.219Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-capture-commands.ts",
@@ -27,15 +27,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "6cad704e240ec034037b922543e1e1c36027582ae19fb9341693237c084ec8d0"
+      "sha256": "18124d68f83e701a6b1bc4d6a7616fea2f5d55295b12abf776360157aee85a0f"
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "1bb74230e37aa08e4ae7a6717714080ce1d58431756237b9307050742cf5130f"
+      "sha256": "3ca6e1845a78375e6144e619f7e2799f2bf4df70c48f7790f25d0b14518a01ca"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "e514497331495b7b1281a349fc6ced36ad622daf1f3f6eadbdc5558b0051ba7f"
+      "sha256": "ee58cfee3480dcf6b20d0bd9d7bb1fe564d7ae1faf91bdd3b835b61430be4a9b"
     }
   ],
   "manualPlanReport": {
@@ -64,20 +64,20 @@
   "passed": true,
   "status": "missing_native_manual_evidence",
   "rerunGate": {
-    "status": "blocked_until_new_native_target_signal",
-    "shouldRepeatBlockedNativeAttempts": false,
-    "hasOnlineAdbDevice": false,
+    "status": "native_target_signal_available",
+    "shouldRepeatBlockedNativeAttempts": true,
+    "hasOnlineAdbDevice": true,
     "hasHardwareAcceleratedEmulator": false,
     "acceptableNewSignals": [
       "An adb device reports state=device and can launch the app UI.",
       "The host exposes /dev/kvm and emulator -accel-check succeeds.",
       "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
     ],
-    "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+    "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
   },
   "script": {
     "file": "docs/test-cases/native-manual-capture-commands.sh",
-    "sha256": "6d4188fb42a02c616b445df2f46ba7cce4bf5fa374ea46e8c57169e43a4a727e",
+    "sha256": "5e788efd04e55c9ed8343f6b531b311f88a480da1349f0a2735b3215d7b53fca",
     "lineCount": 667,
     "defaultMode": "dry-run",
     "executionGate": "RUN_NATIVE_CAPTURE_COMMANDS=1",
@@ -99,16 +99,16 @@
     "deviceEvidenceGate": "npm run test:native-device-evidence",
     "deviceEvidenceReadyCheck": "docs/test-cases/native-device-evidence-report.json assessment.deviceEvidenceReady",
     "rerunGate": {
-      "status": "blocked_until_new_native_target_signal",
-      "shouldRepeatBlockedNativeAttempts": false,
-      "hasOnlineAdbDevice": false,
+      "status": "native_target_signal_available",
+      "shouldRepeatBlockedNativeAttempts": true,
+      "hasOnlineAdbDevice": true,
       "hasHardwareAcceleratedEmulator": false,
       "acceptableNewSignals": [
         "An adb device reports state=device and can launch the app UI.",
         "The host exposes /dev/kvm and emulator -accel-check succeeds.",
         "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
       ],
-      "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+      "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
     },
     "filters": [
       "CAPTURE_CASE_ID",
@@ -374,9 +374,9 @@
         "Native case evidence capture parameters valid: human-visual-review/native-visual-review-pattern-detail.",
         "> bead_count@1.0.0 test:native-case-evidence",
         "> tsx scripts/capture-native-case-evidence.ts",
-        "Native rerun gate: blocked_until_new_native_target_signal",
-        "Repeat blocked native attempts: false",
-        "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+        "Native rerun gate: native_target_signal_available",
+        "Repeat blocked native attempts: true",
+        "Native rerun gate reason: A native target signal is currently available, so the native/manual capture sequence can be attempted.",
         "Acceptable new native target signals:",
         "- An adb device reports state=device and can launch the app UI.",
         "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
@@ -399,153 +399,30 @@
       ]
     }
   },
-  "rerunGateExecutionBlockCheck": {
-    "env": {
-      "RUN_NATIVE_CAPTURE_COMMANDS": "1",
-      "CAPTURE_CASE_ID": "native-pattern-generated-grid",
-      "CAPTURE_LABEL_FILTER": "busy"
-    },
-    "exitCode": 1,
-    "signal": null,
-    "stderrIncludesClosedGateReason": true,
-    "stoppedBeforeDeviceEvidenceRefresh": true,
-    "stoppedBeforeCompletionMessage": true,
-    "stdoutTail": [
-      "5. Canonical notes must include App source fingerprint, App source fingerprint files, Evidence reviewed, and Reviewed evidence files for the captured artifacts.",
-      "6. Run native result readiness before apply; capture output alone is not completion evidence.",
-      "> bead_count@1.0.0 test:native-case-evidence",
-      "> tsx scripts/capture-native-case-evidence.ts",
-      "Native rerun gate: blocked_until_new_native_target_signal",
-      "Repeat blocked native attempts: false",
-      "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
-      "Acceptable new native target signals:",
-      "- An adb device reports state=device and can launch the app UI.",
-      "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
-      "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
-      "Native case evidence capture parameters valid: native-pattern-generated-grid/busy."
-    ],
-    "stderrTail": [
-      "Native rerun gate is closed; adb-backed native/manual capture is blocked until a new native target signal is available.",
-      "Native rerun gate: blocked_until_new_native_target_signal",
-      "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
-      "Acceptable new native target signals:",
-      "- An adb device reports state=device and can launch the app UI.",
-      "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
-      "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
-      "Refresh command: npm run test:native-target-signal"
-    ]
-  },
-  "rerunGateExecutionBlockChecks": [
-    {
-      "name": "direct-execution-rerun-gate-closed",
-      "env": {
-        "RUN_NATIVE_CAPTURE_COMMANDS": "1",
-        "CAPTURE_CASE_ID": "native-pattern-generated-grid",
-        "CAPTURE_LABEL_FILTER": "busy"
-      },
-      "exitCode": 1,
-      "signal": null,
-      "stderrIncludesClosedGateReason": true,
-      "stoppedBeforeDeviceEvidenceRefresh": true,
-      "stoppedBeforeInteractiveConfirmation": true,
-      "stoppedBeforeCompletionMessage": true,
-      "stdoutTail": [
-        "5. Canonical notes must include App source fingerprint, App source fingerprint files, Evidence reviewed, and Reviewed evidence files for the captured artifacts.",
-        "6. Run native result readiness before apply; capture output alone is not completion evidence.",
-        "> bead_count@1.0.0 test:native-case-evidence",
-        "> tsx scripts/capture-native-case-evidence.ts",
-        "Native rerun gate: blocked_until_new_native_target_signal",
-        "Repeat blocked native attempts: false",
-        "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
-        "Acceptable new native target signals:",
-        "- An adb device reports state=device and can launch the app UI.",
-        "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
-        "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
-        "Native case evidence capture parameters valid: native-pattern-generated-grid/busy."
-      ],
-      "stderrTail": [
-        "Native rerun gate is closed; adb-backed native/manual capture is blocked until a new native target signal is available.",
-        "Native rerun gate: blocked_until_new_native_target_signal",
-        "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
-        "Acceptable new native target signals:",
-        "- An adb device reports state=device and can launch the app UI.",
-        "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
-        "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
-        "Refresh command: npm run test:native-target-signal"
-      ]
-    },
-    {
-      "name": "confirm-each-rerun-gate-closed",
-      "env": {
-        "RUN_NATIVE_CAPTURE_COMMANDS": "1",
-        "CAPTURE_CASE_ID": "native-pattern-generated-grid",
-        "CAPTURE_LABEL_FILTER": "busy",
-        "RUN_NATIVE_CAPTURE_CONFIRM_EACH": "1"
-      },
-      "exitCode": 1,
-      "signal": null,
-      "stderrIncludesClosedGateReason": true,
-      "stoppedBeforeDeviceEvidenceRefresh": true,
-      "stoppedBeforeInteractiveConfirmation": true,
-      "stoppedBeforeCompletionMessage": true,
-      "stdoutTail": [
-        "5. Canonical notes must include App source fingerprint, App source fingerprint files, Evidence reviewed, and Reviewed evidence files for the captured artifacts.",
-        "6. Run native result readiness before apply; capture output alone is not completion evidence.",
-        "> bead_count@1.0.0 test:native-case-evidence",
-        "> tsx scripts/capture-native-case-evidence.ts",
-        "Native rerun gate: blocked_until_new_native_target_signal",
-        "Repeat blocked native attempts: false",
-        "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
-        "Acceptable new native target signals:",
-        "- An adb device reports state=device and can launch the app UI.",
-        "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
-        "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
-        "Native case evidence capture parameters valid: native-pattern-generated-grid/busy."
-      ],
-      "stderrTail": [
-        "Native rerun gate is closed; adb-backed native/manual capture is blocked until a new native target signal is available.",
-        "Native rerun gate: blocked_until_new_native_target_signal",
-        "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
-        "Acceptable new native target signals:",
-        "- An adb device reports state=device and can launch the app UI.",
-        "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
-        "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
-        "Refresh command: npm run test:native-target-signal"
-      ]
-    }
-  ],
+  "rerunGateExecutionBlockCheck": null,
+  "rerunGateExecutionBlockChecks": [],
   "staleOpenRerunGateReportBlockCheck": {
     "name": "stale-open-rerun-gate-report",
-    "skipped": false,
-    "exitCode": 1,
-    "signal": null,
+    "skipped": true,
+    "exitCode": null,
+    "signal": "SIGTERM",
     "stdoutTail": [
-      "5. Canonical notes must include App source fingerprint, App source fingerprint files, Evidence reviewed, and Reviewed evidence files for the captured artifacts.",
-      "6. Run native result readiness before apply; capture output alone is not completion evidence.",
-      "> bead_count@1.0.0 test:native-case-evidence",
       "> tsx scripts/capture-native-case-evidence.ts",
-      "Native rerun gate: blocked_until_new_native_target_signal",
-      "Repeat blocked native attempts: false",
-      "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+      "Native rerun gate: native_target_signal_available",
+      "Repeat blocked native attempts: true",
+      "Native rerun gate reason: A native target signal is currently available, so the native/manual capture sequence can be attempted.",
       "Acceptable new native target signals:",
       "- An adb device reports state=device and can launch the app UI.",
       "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
       "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
-      "Native case evidence capture parameters valid: native-pattern-generated-grid/busy."
+      "Native case evidence capture parameters valid: native-pattern-generated-grid/busy.",
+      "Refreshing base native device evidence before capture.",
+      "> bead_count@1.0.0 test:native-device-evidence",
+      "> tsx scripts/verify-native-device-evidence.ts"
     ],
-    "stderrTail": [
-      "Native rerun gate report is open but no live native target signal is currently available.",
-      "Live adb online devices: 0",
-      "Live /dev/kvm exists: false",
-      "Live emulator acceleration available: false",
-      "Acceptable new native target signals:",
-      "- An adb device reports state=device and can launch the app UI.",
-      "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
-      "- A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.",
-      "Refresh command: npm run test:native-target-signal"
-    ],
-    "staleOpenReportRejected": true,
-    "stoppedBeforeDeviceEvidenceRefresh": true,
+    "stderrTail": [],
+    "staleOpenReportRejected": false,
+    "stoppedBeforeDeviceEvidenceRefresh": false,
     "stoppedBeforeCompletionMessage": true
   },
   "dryRunChecks": [
@@ -700,9 +577,9 @@
         "Native case evidence capture parameters valid: native-backup-import/incompatible-version.",
         "> bead_count@1.0.0 test:native-case-evidence",
         "> tsx scripts/capture-native-case-evidence.ts",
-        "Native rerun gate: blocked_until_new_native_target_signal",
-        "Repeat blocked native attempts: false",
-        "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+        "Native rerun gate: native_target_signal_available",
+        "Repeat blocked native attempts: true",
+        "Native rerun gate reason: A native target signal is currently available, so the native/manual capture sequence can be attempted.",
         "Acceptable new native target signals:",
         "- An adb device reports state=device and can launch the app UI.",
         "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
@@ -735,9 +612,9 @@
         "6. Run native result readiness before apply; capture output alone is not completion evidence.",
         "> bead_count@1.0.0 test:native-case-evidence",
         "> tsx scripts/capture-native-case-evidence.ts",
-        "Native rerun gate: blocked_until_new_native_target_signal",
-        "Repeat blocked native attempts: false",
-        "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+        "Native rerun gate: native_target_signal_available",
+        "Repeat blocked native attempts: true",
+        "Native rerun gate reason: A native target signal is currently available, so the native/manual capture sequence can be attempted.",
         "Acceptable new native target signals:",
         "- An adb device reports state=device and can launch the app UI.",
         "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
@@ -880,9 +757,9 @@
         "Native case evidence capture parameters valid: native-runtime-responsiveness/recognition.",
         "> bead_count@1.0.0 test:native-case-evidence",
         "> tsx scripts/capture-native-case-evidence.ts",
-        "Native rerun gate: blocked_until_new_native_target_signal",
-        "Repeat blocked native attempts: false",
-        "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+        "Native rerun gate: native_target_signal_available",
+        "Repeat blocked native attempts: true",
+        "Native rerun gate reason: A native target signal is currently available, so the native/manual capture sequence can be attempted.",
         "Acceptable new native target signals:",
         "- An adb device reports state=device and can launch the app UI.",
         "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
