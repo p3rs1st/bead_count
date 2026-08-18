@@ -2347,6 +2347,7 @@ const expectedWebUiSavedEvidenceIds = [
 ] as const;
 const expectedCoreSourceSnapshotFiles = [
   "scripts/verify-core.ts",
+  "scripts/stableGeneratedReport.ts",
   "src/lib/inventory.ts",
   "src/lib/files.ts",
   "src/lib/storage.ts",

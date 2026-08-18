@@ -23,13 +23,16 @@ import {
 import { recognizePatternImageBase64 } from "../src/lib/patternRecognition";
 import { emptyAccountData, normalizeAppState, normalizeAppStateResponsive, safeRestoredPatternImageFileName } from "../src/lib/storage";
 import type { Account, AccountData, AppState, BeadItem, Pattern } from "../src/lib/types";
+import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type Rgb = { r: number; g: number; b: number };
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const PATTERN_DIR = path.join(ARTIFACT_DIR, "patterns");
+const OUTPUT_PATH = path.join(ARTIFACT_DIR, "core-report.json");
 const sourceSnapshotPaths = [
   "scripts/verify-core.ts",
+  "scripts/stableGeneratedReport.ts",
   "src/lib/inventory.ts",
   "src/lib/files.ts",
   "src/lib/storage.ts",
@@ -1742,7 +1745,6 @@ const saveArtifacts = (
   recognition: Awaited<ReturnType<typeof runRecognitionChecks>>,
 ) => {
   mkdirSync(PATTERN_DIR, { recursive: true });
-  const generatedAt = new Date().toISOString();
   const completionBoundary = {
     isCompletionEvidence: false,
     coreLogicAndFixtureOnly: true,
@@ -1775,13 +1777,11 @@ const saveArtifacts = (
   writeFileSync(legendImagePath, Buffer.from(recognition.legendPatternBase64, "base64"));
   writeFileSync(incompleteLegendImagePath, Buffer.from(recognition.incompleteLegendPatternBase64, "base64"));
   writeFileSync(zeroCountLegendImagePath, Buffer.from(recognition.zeroCountLegendPatternBase64, "base64"));
-  writeFileSync(
-    path.join(ARTIFACT_DIR, "core-report.json"),
-    `${JSON.stringify({
-      generatedAt,
-      sourceSnapshots: buildSourceSnapshots(),
-      commands: ["npm run typecheck", "npm run test:core"],
-      cases: {
+  const report = reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, {
+    generatedAt: new Date().toISOString(),
+    sourceSnapshots: buildSourceSnapshots(),
+    commands: ["npm run typecheck", "npm run test:core"],
+    cases: {
         inventory: [
           "F2 +120 by MARD",
           "F08 +80 by COCO completion",
@@ -1842,7 +1842,7 @@ const saveArtifacts = (
           "zero-count legend usage fails instead of saving no-op bead counts",
         ],
       },
-      artifacts: {
+    artifacts: {
         generatedGridPattern: "docs/test-cases/patterns/generated-grid-pattern.jpg",
         generatedVariableCellGridPattern: "docs/test-cases/patterns/generated-variable-cell-grid-pattern.jpg",
         generatedSingleColorGridPattern: "docs/test-cases/patterns/generated-single-color-grid-pattern.jpg",
@@ -1853,10 +1853,10 @@ const saveArtifacts = (
         generatedIncompleteLegendPattern: "docs/test-cases/patterns/generated-incomplete-legend-pattern.jpg",
         generatedZeroCountLegendPattern: "docs/test-cases/patterns/generated-zero-count-legend-pattern.jpg",
       },
-      inventoryResults: inventory,
-      fileResults: files,
-      storageResults: storage,
-      recognitionResults: {
+    inventoryResults: inventory,
+    fileResults: files,
+    storageResults: storage,
+    recognitionResults: {
         grid: recognition.gridResult,
         variableCellGrid: recognition.variableCellGridResult,
         singleColorGrid: recognition.singleColorGridResult,
@@ -1871,11 +1871,11 @@ const saveArtifacts = (
           error: recognition.zeroCountLegendError,
         },
       },
-      completionBoundary,
-      limitation:
-        "This verifier proves local core logic, generated pattern fixtures, workbook/backup parsing, and recognition priority. It does not execute native UI workflows, collect device evidence, apply completed native/manual results, or replace the zero-blocker completion audit.",
-    }, null, 2)}\n`,
-  );
+    completionBoundary,
+    limitation:
+      "This verifier proves local core logic, generated pattern fixtures, workbook/backup parsing, and recognition priority. It does not execute native UI workflows, collect device evidence, apply completed native/manual results, or replace the zero-blocker completion audit.",
+  });
+  writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 };
 
 const main = async () => {
