@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T10:40:10.067Z",
+  "generatedAt": "2026-08-18T10:52:14.809Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-evidence-gaps.ts",
@@ -39,7 +39,7 @@
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "7c9146583203c82d843ecf075f99156c9fecda738788967dbba5b03b46b53805"
+      "sha256": "79654fd1cda92d8b9b1c12a08ec5e3f99a1e926ce0e15e2ba0972526950f8fc1"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
@@ -119,7 +119,7 @@
   },
   "caseEvidenceCapture": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
-    "result": "native_rerun_gate_closed_for_case_capture",
+    "result": "no_case_selected_for_native_case_capture",
     "commandExamples": {
       "native-pattern-generated-grid": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
       "native-pattern-downloaded-webp": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence",
@@ -2168,7 +2168,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-activity-top.txt",
           "kind": "supporting",
-          "bytes": 10917
+          "bytes": 10899
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui.xml",
@@ -2183,7 +2183,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-gfxinfo.txt",
           "kind": "performance",
-          "bytes": 3108
+          "bytes": 3107
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import.png",
@@ -2208,7 +2208,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-activity-top.txt",
           "kind": "supporting",
-          "bytes": 10917
+          "bytes": 10899
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-ui.xml",
@@ -2223,7 +2223,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-gfxinfo.txt",
           "kind": "performance",
-          "bytes": 3108
+          "bytes": 3107
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export.mp4",
@@ -2233,7 +2233,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-screenrecord-status.txt",
           "kind": "status",
-          "bytes": 7629
+          "bytes": 7624
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-capture-provenance.txt",
@@ -2248,7 +2248,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-activity-top.txt",
           "kind": "supporting",
-          "bytes": 10917
+          "bytes": 10899
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui.xml",
@@ -2263,7 +2263,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-gfxinfo.txt",
           "kind": "performance",
-          "bytes": 3108
+          "bytes": 3107
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
