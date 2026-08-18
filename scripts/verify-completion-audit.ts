@@ -10707,6 +10707,21 @@ assert.deepEqual(
   [],
   "local audit has failed steps",
 );
+const localNativeTargetWaitStep = localAuditReport.steps.find((step) => step.id === "native-target-wait");
+assert(localNativeTargetWaitStep, "local audit must include the native-target-wait verifier step");
+assert(
+  localNativeTargetWaitStep.stdoutTail.some(
+    (line) =>
+      line.includes("Native target wait verifier generated:") &&
+      line.includes(`saved=${nativeTargetSignalWaitReport.status}`) &&
+      line.includes(`currentRun=${nativeTargetSignalWaitReport.currentRun.status}`) &&
+      line.includes(`completionEvidence=${nativeTargetSignalWaitReport.currentRun.isCompletionEvidence}`) &&
+      line.includes(
+        `requiresFreshTargetSignalReport=${nativeTargetSignalWaitReport.currentRun.requiresFreshTargetSignalReport}`,
+      ),
+  ),
+  "local audit native-target-wait stdout must expose saved wait status separately from current-run completion state",
+);
 assert(localAuditReport.durationMs > 0, "local audit report must include a positive total duration");
 assert(
   localAuditReport.steps.every((step) => Number.isInteger(step.durationMs) && step.durationMs >= 0),

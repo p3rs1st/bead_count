@@ -503,10 +503,22 @@ try {
     /completion audit has zero blockers/.test(report.completionBoundary.blockedUntil),
     "native target wait verifier boundary must point to the zero-blocker audit",
   );
+  const currentWaitRunSummary =
+    `saved=${report.currentWaitReport.status}; currentRun=${report.currentWaitReport.currentRun.status}; ` +
+    `attempts=${report.currentWaitReport.currentRun.attemptCount}/${report.currentWaitReport.currentRun.maxAttempts}; ` +
+    `onlineAdb=${report.currentWaitReport.currentRun.onlineAdbDeviceCount}; ` +
+    `devKvm=${report.currentWaitReport.currentRun.devKvmExists}; ` +
+    `accel=${report.currentWaitReport.currentRun.hardwareAcceleratedEmulatorAvailable}; ` +
+    `completionEvidence=${report.currentWaitReport.currentRun.isCompletionEvidence}; ` +
+    `requiresFreshTargetSignalReport=${report.currentWaitReport.currentRun.requiresFreshTargetSignalReport}`;
+  assert(
+    currentWaitRunSummary.includes("currentRun=") && currentWaitRunSummary.includes("completionEvidence=false"),
+    "native target wait verifier stdout summary must include current-run and non-completion-evidence state",
+  );
 
   mkdirSync(ARTIFACT_DIR, { recursive: true });
   writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
-  console.log(`Native target wait verifier generated: ${waitReport.status}.`);
+  console.log(`Native target wait verifier generated: ${currentWaitRunSummary}.`);
 } finally {
   rmSync(VERIFIER_TEMP_DIR, { recursive: true, force: true });
 }
