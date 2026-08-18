@@ -1,6 +1,6 @@
 # Native Manual Blocker Action Matrix
 
-Generated: 2026-08-18T13:43:49.756Z
+Generated: 2026-08-18T13:52:39.415Z
 
 This file is generated from `docs/test-cases/completion-audit-report.json` and is not completion evidence.
 
@@ -100,9 +100,9 @@ This file is generated from `docs/test-cases/completion-audit-report.json` and i
   - Canonical notes file: `docs/test-cases/native-device-evidence/native-excel-import-notes.txt`
   - Readiness: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
   - Apply: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
-  - Result-entry statuses: stale_app_source_evidence_needs_recapture
+  - Result-entry statuses: needs_manual_observations_and_candidate_apply
   - Candidate checks: blocked_missing_evidence_files
-  - Case report blockers: stale_app_source_evidence_needs_recapture
+  - Case report blockers: needs_manual_observations_and_candidate_apply
   - Blocked until: native target signal, session preflight, real capture evidence, completed candidate readiness, candidate apply, and zero-blocker completion audit all pass
 - native-backup-import
   - Blocking requirements: 多次测试并保证功能正确性; 支持导入导出账号内容; 方便使用：常用流程可快捷完成且状态清晰; 测试所有 UI; 测试所有功能; 测试用例尽可能覆盖
