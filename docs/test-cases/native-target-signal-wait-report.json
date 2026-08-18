@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T00:42:48.391Z",
+  "generatedAt": "2026-08-18T06:57:58.822Z",
   "sourceSnapshots": [
     {
       "file": "scripts/wait-native-target-signal.ts",
@@ -21,7 +21,7 @@
   "recommendedWaitCommand": "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
   "singleProbeIsRecommendedWaitRun": true,
   "finalProbe": {
-    "checkedAt": "2026-08-18T00:42:48.390Z",
+    "checkedAt": "2026-08-18T06:57:58.822Z",
     "adb": {
       "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
       "exitCode": 0,
@@ -51,7 +51,7 @@
   },
   "attempts": [
     {
-      "checkedAt": "2026-08-18T00:32:49.875Z",
+      "checkedAt": "2026-08-18T06:48:00.281Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -59,7 +59,10 @@
         "stdoutTail": [
           "List of devices attached"
         ],
-        "stderrTail": [],
+        "stderrTail": [
+          "* daemon not running; starting now at tcp:5037",
+          "* daemon started successfully"
+        ],
         "onlineDeviceCount": 0,
         "devices": []
       },
@@ -80,7 +83,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:32:54.906Z",
+      "checkedAt": "2026-08-18T06:48:05.312Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -109,7 +112,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:32:59.932Z",
+      "checkedAt": "2026-08-18T06:48:10.340Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -138,7 +141,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:33:04.960Z",
+      "checkedAt": "2026-08-18T06:48:15.370Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -167,7 +170,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:33:09.991Z",
+      "checkedAt": "2026-08-18T06:48:20.399Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -196,7 +199,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:33:15.020Z",
+      "checkedAt": "2026-08-18T06:48:25.429Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -225,7 +228,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:33:20.045Z",
+      "checkedAt": "2026-08-18T06:48:30.457Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -254,7 +257,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:33:25.074Z",
+      "checkedAt": "2026-08-18T06:48:35.486Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -283,7 +286,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:33:30.105Z",
+      "checkedAt": "2026-08-18T06:48:40.523Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -312,7 +315,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:33:35.135Z",
+      "checkedAt": "2026-08-18T06:48:45.553Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -341,7 +344,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:33:40.165Z",
+      "checkedAt": "2026-08-18T06:48:50.582Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -370,7 +373,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:33:45.191Z",
+      "checkedAt": "2026-08-18T06:48:55.612Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -399,7 +402,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:33:50.221Z",
+      "checkedAt": "2026-08-18T06:49:00.642Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -428,7 +431,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:33:55.250Z",
+      "checkedAt": "2026-08-18T06:49:05.673Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -457,7 +460,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:34:00.281Z",
+      "checkedAt": "2026-08-18T06:49:10.702Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -486,7 +489,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:34:05.309Z",
+      "checkedAt": "2026-08-18T06:49:15.732Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -515,7 +518,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:34:10.339Z",
+      "checkedAt": "2026-08-18T06:49:20.763Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -544,7 +547,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:34:15.369Z",
+      "checkedAt": "2026-08-18T06:49:25.796Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -573,7 +576,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:34:20.399Z",
+      "checkedAt": "2026-08-18T06:49:30.826Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -602,7 +605,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:34:25.429Z",
+      "checkedAt": "2026-08-18T06:49:35.855Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -631,7 +634,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:34:30.459Z",
+      "checkedAt": "2026-08-18T06:49:40.884Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -660,7 +663,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:34:35.489Z",
+      "checkedAt": "2026-08-18T06:49:45.914Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -689,7 +692,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:34:40.517Z",
+      "checkedAt": "2026-08-18T06:49:50.948Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -718,7 +721,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:34:45.547Z",
+      "checkedAt": "2026-08-18T06:49:55.978Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -747,7 +750,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:34:50.576Z",
+      "checkedAt": "2026-08-18T06:50:01.008Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -776,7 +779,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:34:55.604Z",
+      "checkedAt": "2026-08-18T06:50:06.038Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -805,7 +808,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:35:00.634Z",
+      "checkedAt": "2026-08-18T06:50:11.068Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -834,7 +837,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:35:05.664Z",
+      "checkedAt": "2026-08-18T06:50:16.098Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -863,7 +866,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:35:10.693Z",
+      "checkedAt": "2026-08-18T06:50:21.127Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -892,7 +895,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:35:15.723Z",
+      "checkedAt": "2026-08-18T06:50:26.159Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -921,7 +924,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:35:20.753Z",
+      "checkedAt": "2026-08-18T06:50:31.189Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -950,7 +953,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:35:25.783Z",
+      "checkedAt": "2026-08-18T06:50:36.219Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -979,7 +982,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:35:30.813Z",
+      "checkedAt": "2026-08-18T06:50:41.248Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -1008,7 +1011,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:35:35.842Z",
+      "checkedAt": "2026-08-18T06:50:46.278Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -1037,7 +1040,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:35:40.871Z",
+      "checkedAt": "2026-08-18T06:50:51.305Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -1066,7 +1069,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:35:45.909Z",
+      "checkedAt": "2026-08-18T06:50:56.335Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -1095,7 +1098,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:35:50.939Z",
+      "checkedAt": "2026-08-18T06:51:01.360Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -1124,7 +1127,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:35:55.968Z",
+      "checkedAt": "2026-08-18T06:51:06.390Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -1153,7 +1156,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:36:00.999Z",
+      "checkedAt": "2026-08-18T06:51:11.420Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -1182,7 +1185,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:36:06.029Z",
+      "checkedAt": "2026-08-18T06:51:16.450Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -1211,7 +1214,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:36:11.058Z",
+      "checkedAt": "2026-08-18T06:51:21.479Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -1240,7 +1243,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:36:16.089Z",
+      "checkedAt": "2026-08-18T06:51:26.509Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -1269,7 +1272,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:36:21.117Z",
+      "checkedAt": "2026-08-18T06:51:31.537Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -1298,7 +1301,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:36:26.145Z",
+      "checkedAt": "2026-08-18T06:51:36.563Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -1327,7 +1330,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:36:31.175Z",
+      "checkedAt": "2026-08-18T06:51:41.594Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -1356,7 +1359,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:36:36.205Z",
+      "checkedAt": "2026-08-18T06:51:46.620Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -1385,7 +1388,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:36:41.235Z",
+      "checkedAt": "2026-08-18T06:51:51.653Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -1414,7 +1417,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:36:46.265Z",
+      "checkedAt": "2026-08-18T06:51:56.682Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -1443,7 +1446,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:36:51.294Z",
+      "checkedAt": "2026-08-18T06:52:01.712Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -1472,7 +1475,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:36:56.320Z",
+      "checkedAt": "2026-08-18T06:52:06.740Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -1501,7 +1504,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:37:01.350Z",
+      "checkedAt": "2026-08-18T06:52:11.770Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -1530,7 +1533,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:37:06.382Z",
+      "checkedAt": "2026-08-18T06:52:16.801Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -1559,7 +1562,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:37:11.409Z",
+      "checkedAt": "2026-08-18T06:52:21.830Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -1588,7 +1591,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:37:16.439Z",
+      "checkedAt": "2026-08-18T06:52:26.861Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -1617,7 +1620,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:37:21.469Z",
+      "checkedAt": "2026-08-18T06:52:31.890Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -1646,7 +1649,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:37:26.499Z",
+      "checkedAt": "2026-08-18T06:52:36.920Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -1675,7 +1678,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:37:31.529Z",
+      "checkedAt": "2026-08-18T06:52:41.949Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -1704,7 +1707,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:37:36.558Z",
+      "checkedAt": "2026-08-18T06:52:46.978Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -1733,7 +1736,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:37:41.586Z",
+      "checkedAt": "2026-08-18T06:52:52.008Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -1762,7 +1765,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:37:46.610Z",
+      "checkedAt": "2026-08-18T06:52:57.037Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -1791,7 +1794,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:37:51.640Z",
+      "checkedAt": "2026-08-18T06:53:02.068Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -1820,7 +1823,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:37:56.670Z",
+      "checkedAt": "2026-08-18T06:53:07.097Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -1849,7 +1852,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:38:01.701Z",
+      "checkedAt": "2026-08-18T06:53:12.126Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -1878,7 +1881,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:38:06.730Z",
+      "checkedAt": "2026-08-18T06:53:17.155Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -1907,7 +1910,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:38:11.761Z",
+      "checkedAt": "2026-08-18T06:53:22.186Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -1936,7 +1939,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:38:16.791Z",
+      "checkedAt": "2026-08-18T06:53:27.215Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -1965,7 +1968,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:38:21.820Z",
+      "checkedAt": "2026-08-18T06:53:32.245Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -1994,7 +1997,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:38:26.847Z",
+      "checkedAt": "2026-08-18T06:53:37.273Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -2023,7 +2026,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:38:31.877Z",
+      "checkedAt": "2026-08-18T06:53:42.311Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -2052,7 +2055,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:38:36.907Z",
+      "checkedAt": "2026-08-18T06:53:47.340Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -2081,7 +2084,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:38:41.937Z",
+      "checkedAt": "2026-08-18T06:53:52.371Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -2110,7 +2113,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:38:46.967Z",
+      "checkedAt": "2026-08-18T06:53:57.400Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -2139,7 +2142,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:38:51.996Z",
+      "checkedAt": "2026-08-18T06:54:02.432Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -2168,7 +2171,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:38:57.025Z",
+      "checkedAt": "2026-08-18T06:54:07.458Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -2197,7 +2200,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:39:02.056Z",
+      "checkedAt": "2026-08-18T06:54:12.489Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -2226,7 +2229,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:39:07.085Z",
+      "checkedAt": "2026-08-18T06:54:17.517Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -2255,7 +2258,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:39:12.116Z",
+      "checkedAt": "2026-08-18T06:54:22.547Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -2284,7 +2287,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:39:17.146Z",
+      "checkedAt": "2026-08-18T06:54:27.576Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -2313,7 +2316,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:39:22.176Z",
+      "checkedAt": "2026-08-18T06:54:32.607Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -2342,7 +2345,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:39:27.206Z",
+      "checkedAt": "2026-08-18T06:54:37.632Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -2371,7 +2374,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:39:32.231Z",
+      "checkedAt": "2026-08-18T06:54:42.662Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -2400,7 +2403,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:39:37.260Z",
+      "checkedAt": "2026-08-18T06:54:47.692Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -2429,7 +2432,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:39:42.290Z",
+      "checkedAt": "2026-08-18T06:54:52.722Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -2458,7 +2461,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:39:47.317Z",
+      "checkedAt": "2026-08-18T06:54:57.752Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -2487,7 +2490,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:39:52.345Z",
+      "checkedAt": "2026-08-18T06:55:02.782Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -2516,7 +2519,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:39:57.375Z",
+      "checkedAt": "2026-08-18T06:55:07.811Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -2545,7 +2548,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:40:02.403Z",
+      "checkedAt": "2026-08-18T06:55:12.840Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -2574,7 +2577,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:40:07.433Z",
+      "checkedAt": "2026-08-18T06:55:17.875Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -2603,7 +2606,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:40:12.462Z",
+      "checkedAt": "2026-08-18T06:55:22.907Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -2632,7 +2635,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:40:17.492Z",
+      "checkedAt": "2026-08-18T06:55:27.937Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -2661,7 +2664,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:40:22.522Z",
+      "checkedAt": "2026-08-18T06:55:32.967Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -2690,7 +2693,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:40:27.552Z",
+      "checkedAt": "2026-08-18T06:55:37.993Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -2719,7 +2722,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:40:32.582Z",
+      "checkedAt": "2026-08-18T06:55:43.022Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -2748,7 +2751,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:40:37.612Z",
+      "checkedAt": "2026-08-18T06:55:48.051Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -2777,7 +2780,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:40:42.642Z",
+      "checkedAt": "2026-08-18T06:55:53.081Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -2806,7 +2809,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:40:47.680Z",
+      "checkedAt": "2026-08-18T06:55:58.111Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -2835,7 +2838,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:40:52.710Z",
+      "checkedAt": "2026-08-18T06:56:03.141Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -2864,7 +2867,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:40:57.740Z",
+      "checkedAt": "2026-08-18T06:56:08.171Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -2893,7 +2896,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:41:02.769Z",
+      "checkedAt": "2026-08-18T06:56:13.200Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -2922,7 +2925,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:41:07.799Z",
+      "checkedAt": "2026-08-18T06:56:18.230Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -2951,7 +2954,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:41:12.826Z",
+      "checkedAt": "2026-08-18T06:56:23.258Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -2980,7 +2983,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:41:17.854Z",
+      "checkedAt": "2026-08-18T06:56:28.289Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -3009,7 +3012,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:41:22.884Z",
+      "checkedAt": "2026-08-18T06:56:33.318Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -3038,7 +3041,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:41:27.914Z",
+      "checkedAt": "2026-08-18T06:56:38.349Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -3067,7 +3070,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:41:32.944Z",
+      "checkedAt": "2026-08-18T06:56:43.379Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -3096,7 +3099,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:41:37.973Z",
+      "checkedAt": "2026-08-18T06:56:48.407Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -3125,7 +3128,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:41:43.003Z",
+      "checkedAt": "2026-08-18T06:56:53.438Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -3154,7 +3157,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:41:48.037Z",
+      "checkedAt": "2026-08-18T06:56:58.467Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -3183,7 +3186,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:41:53.069Z",
+      "checkedAt": "2026-08-18T06:57:03.497Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -3212,7 +3215,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:41:58.099Z",
+      "checkedAt": "2026-08-18T06:57:08.527Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -3241,7 +3244,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:42:03.126Z",
+      "checkedAt": "2026-08-18T06:57:13.556Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -3270,7 +3273,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:42:08.156Z",
+      "checkedAt": "2026-08-18T06:57:18.587Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -3299,7 +3302,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:42:13.186Z",
+      "checkedAt": "2026-08-18T06:57:23.616Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -3328,7 +3331,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:42:18.215Z",
+      "checkedAt": "2026-08-18T06:57:28.641Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -3357,7 +3360,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:42:23.245Z",
+      "checkedAt": "2026-08-18T06:57:33.671Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -3386,7 +3389,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:42:28.276Z",
+      "checkedAt": "2026-08-18T06:57:38.704Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -3415,7 +3418,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:42:33.306Z",
+      "checkedAt": "2026-08-18T06:57:43.735Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -3444,7 +3447,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:42:38.334Z",
+      "checkedAt": "2026-08-18T06:57:48.764Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -3473,7 +3476,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:42:43.365Z",
+      "checkedAt": "2026-08-18T06:57:53.794Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -3502,7 +3505,7 @@
       "localTargetSignalAvailable": false
     },
     {
-      "checkedAt": "2026-08-18T00:42:48.390Z",
+      "checkedAt": "2026-08-18T06:57:58.822Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
