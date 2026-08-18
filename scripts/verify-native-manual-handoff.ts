@@ -83,6 +83,24 @@ type NativeTargetUnblockStep = {
   executableNow: boolean;
 };
 
+type HostCapabilitySummary = {
+  command: typeof NATIVE_HOST_CAPABILITY_COMMAND;
+  report: typeof NATIVE_HOST_CAPABILITY_REPORT;
+  localNativeTargetSignalAvailable: boolean;
+  onlineAdbDeviceCount: number;
+  devKvmExists: boolean;
+  hardwareAcceleratedEmulatorAvailable: boolean;
+  usb: {
+    sysfsRoot: string;
+    sysfsExists: boolean;
+    devBusUsbExists: boolean;
+    lsusbPath: string;
+    deviceCount: number;
+    androidLikeDeviceCount: number;
+  };
+  completionEvidence: boolean;
+};
+
 type CaseNextStepSummary = {
   caseCount: number;
   blockedCaseCount: number;
@@ -809,6 +827,7 @@ const nextActionsReport = readJson<{
       diagnosticAdbCommand: string;
       hostCapabilityCommand: string;
       hostCapabilityReport: string;
+      hostCapability: HostCapabilitySummary;
       rerunGate: NativeRerunGate;
       unblockSequence: NativeTargetUnblockStep[];
     },
@@ -2975,7 +2994,7 @@ const connectedDeviceQuickStart: ConnectedDeviceQuickStart = {
   title: "Connected-Device Quick Start",
   steps: [
     "Connect a real Android device or stable simulator that can launch the app UI.",
-    `Run \`${NATIVE_HOST_CAPABILITY_COMMAND}\` to refresh host adb/KVM/emulator diagnostics; it writes \`${NATIVE_HOST_CAPABILITY_REPORT}\` and is not completion evidence.`,
+    `Run \`${NATIVE_HOST_CAPABILITY_COMMAND}\` to refresh host adb/KVM/emulator/USB diagnostics; it writes \`${NATIVE_HOST_CAPABILITY_REPORT}\` and is not completion evidence. Current USB visibility: sysfs=${nextActionsReport.recommendedSequence[0].hostCapability.usb.sysfsExists}, /dev/bus/usb=${nextActionsReport.recommendedSequence[0].hostCapability.usb.devBusUsbExists}, usbDevices=${nextActionsReport.recommendedSequence[0].hostCapability.usb.deviceCount}, androidUsb=${nextActionsReport.recommendedSequence[0].hostCapability.usb.androidLikeDeviceCount}.`,
     `Run \`${currentTargetGateCommand}\` for the current native-target gate; it is gate evidence only, not completion evidence.`,
     `Run \`${wirelessAdbDiscoverCommand}\` to discover wireless adb services if USB adb is not already online.`,
     `If the device shows a pairing code, run \`${wirelessAdbPairCommand}\`; the pair code is redacted from saved reports.`,
@@ -3030,6 +3049,7 @@ let report = {
     diagnosticAdbCommand: nextActionsReport.recommendedSequence[0].diagnosticAdbCommand,
     hostCapabilityCommand: nextActionsReport.recommendedSequence[0].hostCapabilityCommand,
     hostCapabilityReport: nextActionsReport.recommendedSequence[0].hostCapabilityReport,
+    hostCapability: nextActionsReport.recommendedSequence[0].hostCapability as HostCapabilitySummary,
     rerunGate: nextActionsReport.recommendedSequence[0].rerunGate,
     unblockSequence: nextActionsReport.recommendedSequence[0].unblockSequence,
   },
@@ -3218,6 +3238,14 @@ const handoffMarkdown = [
   `- Connect target status: ${report.connectTarget.status}`,
   `- Recommended adb command: \`${report.connectTarget.recommendedAdbCommand}\` (${report.connectTarget.recommendedAdbCommandSource})`,
   `- Fallback adb command: \`${report.connectTarget.fallbackAdbCommand}\` (${report.connectTarget.fallbackAdbCommandSource})`,
+  `- Host local native target signal: ${report.connectTarget.hostCapability.localNativeTargetSignalAvailable}`,
+  `- Host adb online devices: ${report.connectTarget.hostCapability.onlineAdbDeviceCount}`,
+  `- Host KVM device: ${report.connectTarget.hostCapability.devKvmExists}`,
+  `- Host emulator acceleration: ${report.connectTarget.hostCapability.hardwareAcceleratedEmulatorAvailable}`,
+  `- Host USB sysfs \`${report.connectTarget.hostCapability.usb.sysfsRoot}\`: ${report.connectTarget.hostCapability.usb.sysfsExists}`,
+  `- Host /dev/bus/usb: ${report.connectTarget.hostCapability.usb.devBusUsbExists}`,
+  `- Host USB devices: ${report.connectTarget.hostCapability.usb.deviceCount}`,
+  `- Host Android-like USB devices: ${report.connectTarget.hostCapability.usb.androidLikeDeviceCount}`,
   "",
   "Connect target unblock sequence:",
   ...report.connectTarget.unblockSequence.flatMap((step) => [

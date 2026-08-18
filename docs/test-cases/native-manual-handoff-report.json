@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-18T18:38:05.376Z",
+  "generatedAt": "2026-08-18T19:08:58.045Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "9109cc257d0518c0a54fd01010bca08331763001317d718cb42db5f76b6cac57"
+      "sha256": "c527d856794356b8da8986a2a58eaed312eebcea2e1863c705bdadc0870686b8"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -19,7 +19,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "8bbbb023718360ef777354858ecc60333ba2a6f2cd18dbd6d786a5dc425ffe81"
+      "sha256": "644cf480b1d94c80072f0a8749a66f76e32e7d5529ebf33dd746470cae0c5887"
     },
     {
       "file": "scripts/verify-native-target-handoff-consistency.ts",
@@ -103,7 +103,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "5449c69da25d4346ec400c21602b0be6dbda7a0c3747e2a1444bcdb279fdb891"
+      "sha256": "fa7eb805bc88647a621d9ddf4c057b42d6fd3a20a517f6e1cc48a0fb1160fae2"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -111,15 +111,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "29e1f6c00e6b67f99564f88ca04944bcc1f6c6e76630af189c40a8d817181b26"
+      "sha256": "3ed10475ec69f92ad8b24f2782a6ddd9d6a57f4daa8179ab6b24c769c2d1a845"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "75ed324b5101852b875005fc110aa0cbe83acbecb211ccedf88b5624d4cecc79"
+      "sha256": "3af5b82b9680ae6832a6bbdc77a48ca4fa9fc31fcc94dd9707c1d1d67b9a16ed"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "570b97e5ecf28f6c5106eca2833c7f29ba3b3cf52a56747e64b434f1ef1a2b52"
+      "sha256": "d0266605b4b7baca74206088e0e8e8b1c50f547a3b633047df0ba3436f65e9ee"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -261,6 +261,23 @@
     "diagnosticAdbCommand": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb",
     "hostCapabilityCommand": "npm run test:native-host-capability",
     "hostCapabilityReport": "docs/test-cases/native-host-capability-report.json",
+    "hostCapability": {
+      "command": "npm run test:native-host-capability",
+      "report": "docs/test-cases/native-host-capability-report.json",
+      "localNativeTargetSignalAvailable": false,
+      "onlineAdbDeviceCount": 0,
+      "devKvmExists": false,
+      "hardwareAcceleratedEmulatorAvailable": false,
+      "usb": {
+        "sysfsRoot": "/sys/bus/usb/devices",
+        "sysfsExists": false,
+        "devBusUsbExists": false,
+        "lsusbPath": "",
+        "deviceCount": 0,
+        "androidLikeDeviceCount": 0
+      },
+      "completionEvidence": false
+    },
     "rerunGate": {
       "status": "blocked_until_new_native_target_signal",
       "shouldRepeatBlockedNativeAttempts": false,
@@ -604,7 +621,7 @@
     "title": "Connected-Device Quick Start",
     "steps": [
       "Connect a real Android device or stable simulator that can launch the app UI.",
-      "Run `npm run test:native-host-capability` to refresh host adb/KVM/emulator diagnostics; it writes `docs/test-cases/native-host-capability-report.json` and is not completion evidence.",
+      "Run `npm run test:native-host-capability` to refresh host adb/KVM/emulator/USB diagnostics; it writes `docs/test-cases/native-host-capability-report.json` and is not completion evidence. Current USB visibility: sysfs=false, /dev/bus/usb=false, usbDevices=0, androidUsb=0.",
       "Run `NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait` for the current native-target gate; it is gate evidence only, not completion evidence.",
       "Run `npm run test:wireless-adb-target` to discover wireless adb services if USB adb is not already online.",
       "If the device shows a pairing code, run `WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target`; the pair code is redacted from saved reports.",

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-18T18:32:52.772Z",
+  "generatedAt": "2026-08-18T19:08:51.445Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-next-actions.ts",
-      "sha256": "f52988d0bcac085160704ec3b6b1154446f509c05ce2c04a636275334122b88d"
+      "sha256": "01a1229f07ca678db30d81ee4ed6cb530c25d0710639d1ef43eb0310a7ccbbb7"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -31,27 +31,31 @@
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-      "sha256": "eb04f39575a7db5d87305cda98010064d9234853bb9ce834829f3dee7af27c83"
+      "sha256": "7526d6b4ca3673645dcb49d56a7fb30d9a1501852dcb82507043a98d51b3eeb9"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "75ed324b5101852b875005fc110aa0cbe83acbecb211ccedf88b5624d4cecc79"
+      "sha256": "3af5b82b9680ae6832a6bbdc77a48ca4fa9fc31fcc94dd9707c1d1d67b9a16ed"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "c382c342371f095284a13707ce2c8f0cf6a49da01d05175d02d004b444737c90"
+      "sha256": "077db0d10cf03becd83d1fca28cf8394f8459fee03c740bb48ff65f854953385"
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "5449c69da25d4346ec400c21602b0be6dbda7a0c3747e2a1444bcdb279fdb891"
+      "sha256": "fa7eb805bc88647a621d9ddf4c057b42d6fd3a20a517f6e1cc48a0fb1160fae2"
+    },
+    {
+      "file": "docs/test-cases/native-host-capability-report.json",
+      "sha256": "d2ed5b44bd64fce08ea8638b94dbe5fda1b5c616779d1bbd4bffce555b6e9986"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "6a35ec5bd924f532774741f68bd6d947979b7dd6d9c4729e71095bd3a3171b51"
+      "sha256": "82fbc1135a85f1dc9e29f207d2bffe8521c69921c1e37024c1d76994c66449d2"
     },
     {
       "file": "docs/test-cases/native-target-signal-report.json",
-      "sha256": "839b9dffa806031f30716a9aa866a29c68b3267d4a5065ef338ce869bb938e79"
+      "sha256": "683171a8341d1def1df75cf627cf0f2242ebe87a519f1bb4bb95c46631f67800"
     },
     {
       "file": "docs/test-cases/wireless-adb-target-report.json",
@@ -59,19 +63,19 @@
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "6b0ea83b4dd4411cc2f4194032838c53e63bb65a158418100bb036e02b7922e2"
+      "sha256": "f8c105d4a9b77042e76eb39517567191c8717cfa413925a96dcbfc74201f501f"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "b90aede647710933c51ed3b21d26b1277f07b46a1727c6fdc9ee33ad5cef3c3e"
+      "sha256": "afd22b46860e9d8b2859128d982086d17445d3e42641e8824e8bb4083f4f7337"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "6366dd3d99dc47768f6ed60f73f32992c08796aead1a294809594bb0ff99bdd6"
+      "sha256": "421e28cc89f6e46a5469dfbc417c86a1830a2684ab40a5baf67e30de430c0ef6"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "95f457ac11636afd8c16d5eeb48a560bcc05dbf826c578b4706b6ae100557bb1"
+      "sha256": "3259ba07692be768dc7aa261b3858d8ccd86f888cce69f69e4b56793a703bdb0"
     }
   ],
   "manualPlanReport": {
@@ -966,6 +970,23 @@
       "diagnosticAdbCommand": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb",
       "hostCapabilityCommand": "npm run test:native-host-capability",
       "hostCapabilityReport": "docs/test-cases/native-host-capability-report.json",
+      "hostCapability": {
+        "command": "npm run test:native-host-capability",
+        "report": "docs/test-cases/native-host-capability-report.json",
+        "localNativeTargetSignalAvailable": false,
+        "onlineAdbDeviceCount": 0,
+        "devKvmExists": false,
+        "hardwareAcceleratedEmulatorAvailable": false,
+        "usb": {
+          "sysfsRoot": "/sys/bus/usb/devices",
+          "sysfsExists": false,
+          "devBusUsbExists": false,
+          "lsusbPath": "",
+          "deviceCount": 0,
+          "androidLikeDeviceCount": 0
+        },
+        "completionEvidence": false
+      },
       "rerunGate": {
         "status": "blocked_until_new_native_target_signal",
         "shouldRepeatBlockedNativeAttempts": false,

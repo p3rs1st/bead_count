@@ -216,6 +216,40 @@ type NativeTargetSignalReport = {
   limitation: string;
 };
 
+type HostCapabilitySummary = {
+  command: typeof NATIVE_HOST_CAPABILITY_COMMAND;
+  report: typeof NATIVE_HOST_CAPABILITY_REPORT;
+  localNativeTargetSignalAvailable: boolean;
+  onlineAdbDeviceCount: number;
+  devKvmExists: boolean;
+  hardwareAcceleratedEmulatorAvailable: boolean;
+  usb: {
+    sysfsRoot: string;
+    sysfsExists: boolean;
+    devBusUsbExists: boolean;
+    lsusbPath: string;
+    deviceCount: number;
+    androidLikeDeviceCount: number;
+  };
+  completionEvidence: boolean;
+};
+
+type NativeHostCapabilityReport = {
+  passed: boolean;
+  adb: {
+    onlineDeviceCount: number;
+  };
+  kvm: {
+    devKvmExists: boolean;
+    hardwareAcceleratedEmulatorAvailable: boolean;
+  };
+  usb: HostCapabilitySummary["usb"];
+  localNativeTargetSignalAvailable: boolean;
+  completionBoundary: {
+    isCompletionEvidence: boolean;
+  };
+};
+
 type WirelessAdbTargetReport = {
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
@@ -371,6 +405,7 @@ const sourceSnapshotPaths = [
   "docs/test-cases/native-manual-execution-queue-report.json",
   "docs/test-cases/native-manual-capture-commands-report.json",
   "docs/test-cases/manual-native-plan-report.json",
+  NATIVE_HOST_CAPABILITY_REPORT,
   "docs/test-cases/native-unblocker-report.json",
   "docs/test-cases/native-target-signal-report.json",
   WIRELESS_ADB_TARGET_REPORT,
@@ -599,6 +634,7 @@ const staleSourceOnlyCapture = {
     "Use STALE_SOURCE_ONLY=1 to limit the capture helper to queue cases whose readyForResultEntry is stale_app_source_evidence_needs_recapture; rerun dry run and preflight before adb-backed capture.",
 } as const;
 const staleSourceOnlyCaseIdSet = new Set(staleSourceOnlyCapture.caseIds);
+const nativeHostCapabilityReport = readJson<NativeHostCapabilityReport>(NATIVE_HOST_CAPABILITY_REPORT);
 const nativeUnblockerReport = readJson<NativeUnblockerReport>("docs/test-cases/native-unblocker-report.json");
 const nativeTargetSignalReport = readJson<NativeTargetSignalReport>("docs/test-cases/native-target-signal-report.json");
 const wirelessAdbTargetReport = readJson<WirelessAdbTargetReport>(WIRELESS_ADB_TARGET_REPORT);
@@ -725,6 +761,23 @@ assert(
   "capture helper limitation must keep completion boundary explicit",
 );
 
+assert.equal(nativeHostCapabilityReport.passed, true, "native host capability report must pass before next-action summary");
+assert.equal(
+  nativeHostCapabilityReport.completionBoundary.isCompletionEvidence,
+  false,
+  "native host capability report must remain diagnostic-only before next-action summary",
+);
+assert.equal(
+  nativeHostCapabilityReport.localNativeTargetSignalAvailable,
+  nativeHostCapabilityReport.adb.onlineDeviceCount > 0 ||
+    nativeHostCapabilityReport.kvm.hardwareAcceleratedEmulatorAvailable,
+  "native host capability target signal must derive from adb or accelerated emulator signals",
+);
+assert.equal(
+  nativeHostCapabilityReport.usb.androidLikeDeviceCount <= nativeHostCapabilityReport.usb.deviceCount,
+  true,
+  "native host capability Android-like USB count cannot exceed visible USB devices",
+);
 assert.equal(nativeUnblockerReport.passed, true, "native unblocker report must pass before next-action summary");
 assert.equal(nativeTargetSignalReport.passed, true, "native target signal report must pass before next-action summary");
 assert.equal(
@@ -812,6 +865,33 @@ assert.equal(
   nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts,
   nativeUnblockerReport.assessment.localUnblockerAvailable,
   "next-action rerun gate must mirror local unblocker availability",
+);
+const hostCapabilitySummary: HostCapabilitySummary = {
+  command: NATIVE_HOST_CAPABILITY_COMMAND,
+  report: NATIVE_HOST_CAPABILITY_REPORT,
+  localNativeTargetSignalAvailable: nativeHostCapabilityReport.localNativeTargetSignalAvailable,
+  onlineAdbDeviceCount: nativeHostCapabilityReport.adb.onlineDeviceCount,
+  devKvmExists: nativeHostCapabilityReport.kvm.devKvmExists,
+  hardwareAcceleratedEmulatorAvailable: nativeHostCapabilityReport.kvm.hardwareAcceleratedEmulatorAvailable,
+  usb: {
+    sysfsRoot: nativeHostCapabilityReport.usb.sysfsRoot,
+    sysfsExists: nativeHostCapabilityReport.usb.sysfsExists,
+    devBusUsbExists: nativeHostCapabilityReport.usb.devBusUsbExists,
+    lsusbPath: nativeHostCapabilityReport.usb.lsusbPath,
+    deviceCount: nativeHostCapabilityReport.usb.deviceCount,
+    androidLikeDeviceCount: nativeHostCapabilityReport.usb.androidLikeDeviceCount,
+  },
+  completionEvidence: nativeHostCapabilityReport.completionBoundary.isCompletionEvidence,
+};
+assert.equal(
+  hostCapabilitySummary.completionEvidence,
+  false,
+  "next-actions host capability summary must not be completion evidence",
+);
+assert.equal(
+  hostCapabilitySummary.report,
+  NATIVE_HOST_CAPABILITY_REPORT,
+  "next-actions host capability summary must point at the native host capability report",
 );
 assert.equal(nativeDeviceEvidenceReport.manualCasesStillRequired, true, "device evidence report must keep manual cases required");
 assert.equal(nativeFixtureStagingReport.manualCasesStillRequired, true, "fixture staging report must keep manual cases required");
@@ -1179,6 +1259,7 @@ const recommendedSequence = [
     diagnosticAdbCommand: nativeUnblockerReport.currentEnvironment.recommendedAdbCommand,
     hostCapabilityCommand: NATIVE_HOST_CAPABILITY_COMMAND,
     hostCapabilityReport: NATIVE_HOST_CAPABILITY_REPORT,
+    hostCapability: hostCapabilitySummary,
     rerunGate: nativeUnblockerReport.rerunGate,
     unblockSequence: nativeTargetSignalReport.unblockSequence,
   },
@@ -1239,6 +1320,7 @@ assert.deepEqual(
     diagnosticAdbCommand: recommendedSequence[0].diagnosticAdbCommand,
     hostCapabilityCommand: recommendedSequence[0].hostCapabilityCommand,
     hostCapabilityReport: recommendedSequence[0].hostCapabilityReport,
+    hostCapability: recommendedSequence[0].hostCapability,
     unblockSequence: recommendedSequence[0].unblockSequence,
   },
   {
@@ -1249,6 +1331,7 @@ assert.deepEqual(
     diagnosticAdbCommand: nativeUnblockerReport.currentEnvironment.recommendedAdbCommand,
     hostCapabilityCommand: NATIVE_HOST_CAPABILITY_COMMAND,
     hostCapabilityReport: NATIVE_HOST_CAPABILITY_REPORT,
+    hostCapability: hostCapabilitySummary,
     unblockSequence: nativeTargetSignalReport.unblockSequence,
   },
   "connect phase must recommend bootstrapped adb while preserving host diagnostics",
@@ -1266,6 +1349,11 @@ assert.equal(
   recommendedSequence[0].hostCapabilityReport,
   NATIVE_HOST_CAPABILITY_REPORT,
   "connect phase must expose the host capability diagnostic report",
+);
+assert.deepEqual(
+  recommendedSequence[0].hostCapability,
+  hostCapabilitySummary,
+  "connect phase must expose the current host capability USB and local target signal summary",
 );
 assert.equal(
   recommendedSequence[0].unblockSequence[0].id,

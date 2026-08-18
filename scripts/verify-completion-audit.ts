@@ -3457,6 +3457,7 @@ const expectedNativeManualNextActionsSourceSnapshotFiles = [
   "docs/test-cases/native-manual-execution-queue-report.json",
   "docs/test-cases/native-manual-capture-commands-report.json",
   "docs/test-cases/manual-native-plan-report.json",
+  "docs/test-cases/native-host-capability-report.json",
   "docs/test-cases/native-unblocker-report.json",
   "docs/test-cases/native-target-signal-report.json",
   "docs/test-cases/wireless-adb-target-report.json",
@@ -9764,6 +9765,23 @@ const nativeManualNextActionsReport = JSON.parse(readText("docs/test-cases/nativ
       diagnosticAdbCommand: string;
       hostCapabilityCommand: string;
       hostCapabilityReport: string;
+      hostCapability: {
+        command: string;
+        report: string;
+        localNativeTargetSignalAvailable: boolean;
+        onlineAdbDeviceCount: number;
+        devKvmExists: boolean;
+        hardwareAcceleratedEmulatorAvailable: boolean;
+        usb: {
+          sysfsRoot: string;
+          sysfsExists: boolean;
+          devBusUsbExists: boolean;
+          lsusbPath: string;
+          deviceCount: number;
+          androidLikeDeviceCount: number;
+        };
+        completionEvidence: boolean;
+      };
       rerunGate: NativeRerunGate;
       unblockSequence: NativeTargetUnblockStep[];
     },
@@ -14756,6 +14774,23 @@ assert(
     nativeHostCapabilityMarkdown.includes(`Android-like USB device count: ${nativeHostCapabilityReport.usb.androidLikeDeviceCount}`),
   "native host capability markdown must expose the non-completion boundary and recommended route",
 );
+const expectedNativeHostCapabilitySummary = {
+  command: nativeHostCapabilityCommand,
+  report: nativeHostCapabilityEvidence,
+  localNativeTargetSignalAvailable: nativeHostCapabilityReport.localNativeTargetSignalAvailable,
+  onlineAdbDeviceCount: nativeHostCapabilityReport.adb.onlineDeviceCount,
+  devKvmExists: nativeHostCapabilityReport.kvm.devKvmExists,
+  hardwareAcceleratedEmulatorAvailable: nativeHostCapabilityReport.kvm.hardwareAcceleratedEmulatorAvailable,
+  usb: {
+    sysfsRoot: nativeHostCapabilityReport.usb.sysfsRoot,
+    sysfsExists: nativeHostCapabilityReport.usb.sysfsExists,
+    devBusUsbExists: nativeHostCapabilityReport.usb.devBusUsbExists,
+    lsusbPath: nativeHostCapabilityReport.usb.lsusbPath,
+    deviceCount: nativeHostCapabilityReport.usb.deviceCount,
+    androidLikeDeviceCount: nativeHostCapabilityReport.usb.androidLikeDeviceCount,
+  },
+  completionEvidence: nativeHostCapabilityReport.completionBoundary.isCompletionEvidence,
+};
 assertSourceSnapshotsCurrent(
   "wireless adb target report",
   wirelessAdbTargetReport.sourceSnapshots,
@@ -24002,6 +24037,16 @@ assert.deepEqual(
   nativeTargetSignalReport.unblockSequence,
   "native manual next-actions connect phase must mirror the native target-signal unblock sequence",
 );
+assert.deepEqual(
+  nextActionConnectPhase.hostCapability,
+  expectedNativeHostCapabilitySummary,
+  "native manual next-actions connect phase must expose current host capability USB and local target signal summary",
+);
+assert.equal(
+  nextActionConnectPhase.hostCapability.completionEvidence,
+  false,
+  "native manual next-actions host capability summary must not be completion evidence",
+);
 const nextActionWirelessAdbPhase = nativeManualNextActionsReport.recommendedSequence[1];
 assert.equal(
   nextActionWirelessAdbPhase.phase,
@@ -24785,7 +24830,7 @@ assert.deepEqual(
     title: "Connected-Device Quick Start",
     steps: [
       "Connect a real Android device or stable simulator that can launch the app UI.",
-      `Run \`${nativeHostCapabilityCommand}\` to refresh host adb/KVM/emulator diagnostics; it writes \`${nativeHostCapabilityEvidence}\` and is not completion evidence.`,
+      `Run \`${nativeHostCapabilityCommand}\` to refresh host adb/KVM/emulator/USB diagnostics; it writes \`${nativeHostCapabilityEvidence}\` and is not completion evidence. Current USB visibility: sysfs=${expectedNativeHostCapabilitySummary.usb.sysfsExists}, /dev/bus/usb=${expectedNativeHostCapabilitySummary.usb.devBusUsbExists}, usbDevices=${expectedNativeHostCapabilitySummary.usb.deviceCount}, androidUsb=${expectedNativeHostCapabilitySummary.usb.androidLikeDeviceCount}.`,
       `Run \`${nativeTargetWaitCommand}\` for the current native-target gate; it is gate evidence only, not completion evidence.`,
       "Run `npm run test:wireless-adb-target` to discover wireless adb services if USB adb is not already online.",
       "If the device shows a pairing code, run `WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target`; the pair code is redacted from saved reports.",
@@ -24809,6 +24854,20 @@ assert.deepEqual(
     rerunGuard: "Do not run blocked emulator/package-reuse attempts again until the native target signal changes.",
   },
   "native manual handoff report must expose the connected-device quick start",
+);
+assert(
+  [
+    `Host local native target signal: ${expectedNativeHostCapabilitySummary.localNativeTargetSignalAvailable}`,
+    `Host adb online devices: ${expectedNativeHostCapabilitySummary.onlineAdbDeviceCount}`,
+    `Host KVM device: ${expectedNativeHostCapabilitySummary.devKvmExists}`,
+    `Host emulator acceleration: ${expectedNativeHostCapabilitySummary.hardwareAcceleratedEmulatorAvailable}`,
+    `Host USB sysfs \`${expectedNativeHostCapabilitySummary.usb.sysfsRoot}\`: ${expectedNativeHostCapabilitySummary.usb.sysfsExists}`,
+    `Host /dev/bus/usb: ${expectedNativeHostCapabilitySummary.usb.devBusUsbExists}`,
+    `Host USB devices: ${expectedNativeHostCapabilitySummary.usb.deviceCount}`,
+    `Host Android-like USB devices: ${expectedNativeHostCapabilitySummary.usb.androidLikeDeviceCount}`,
+    `Current USB visibility: sysfs=${expectedNativeHostCapabilitySummary.usb.sysfsExists}, /dev/bus/usb=${expectedNativeHostCapabilitySummary.usb.devBusUsbExists}, usbDevices=${expectedNativeHostCapabilitySummary.usb.deviceCount}, androidUsb=${expectedNativeHostCapabilitySummary.usb.androidLikeDeviceCount}.`,
+  ].every((line) => nativeManualHandoffMarkdown.includes(line)),
+  "native manual handoff markdown must expose current host USB visibility and local target signal summary",
 );
 assert(
   nativeManualHandoffReport.connectedDeviceQuickStart.steps.every((step) => nativeManualHandoffMarkdown.includes(step)) &&
@@ -24961,6 +25020,7 @@ assert.deepEqual(
     diagnosticAdbCommand: nativeManualNextActionsReport.recommendedSequence[0].diagnosticAdbCommand,
     hostCapabilityCommand: nativeManualNextActionsReport.recommendedSequence[0].hostCapabilityCommand,
     hostCapabilityReport: nativeManualNextActionsReport.recommendedSequence[0].hostCapabilityReport,
+    hostCapability: nativeManualNextActionsReport.recommendedSequence[0].hostCapability,
     rerunGate: nativeManualNextActionsReport.recommendedSequence[0].rerunGate,
     unblockSequence: nativeManualNextActionsReport.recommendedSequence[0].unblockSequence,
   },
