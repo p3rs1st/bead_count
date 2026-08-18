@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T15:57:06.279Z",
+  "generatedAt": "2026-08-18T16:08:22.184Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-unblocker.ts",
@@ -39,7 +39,10 @@
     "stdoutTail": [
       "List of devices attached"
     ],
-    "stderrTail": []
+    "stderrTail": [
+      "* daemon not running; starting now at tcp:5037",
+      "* daemon started successfully"
+    ]
   },
   "adbMdns": {
     "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb mdns services",
