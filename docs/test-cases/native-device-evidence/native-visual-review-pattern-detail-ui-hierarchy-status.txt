@@ -1,17 +1,17 @@
-$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:39409 shell uiautomator dump /sdcard/Download/bead-count-test-fixtures/native-visual-review-pattern-detail-ui.xml
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.76.222.119:41173 shell uiautomator dump /sdcard/Download/bead-count-test-fixtures/native-visual-review-pattern-detail-ui.xml
 exitCode=0
 signal=null
-$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:39409 pull /sdcard/Download/bead-count-test-fixtures/native-visual-review-pattern-detail-ui.xml docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui.xml
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.76.222.119:41173 pull /sdcard/Download/bead-count-test-fixtures/native-visual-review-pattern-detail-ui.xml docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui.xml
 pullExitCode=0
 pullSignal=null
-outputBytes=21807
-outputSha256=1259d08e2a17c0c7e32a1316054865823e34b54cafbed3e4ca4e5475ec6e637b
+outputBytes=18205
+outputSha256=a8a5d0f85c2bb5386696921daae3abbbba41e4cd3fecc3d92c234c40c3461cbd
 
 pull stdout:
 
 
 pull stderr:
-/sdcard/Download/bead-count-test-fixtures/native-visual-review-pattern-detail-ui.xml: 1 file pulled, 0 skipped. 0.2 MB/s (21807 bytes in 0.088s)
+/sdcard/Download/bead-count-test-fixtures/native-visual-review-pattern-detail-ui.xml: 1 file pulled, 0 skipped. 1.4 MB/s (18205 bytes in 0.013s)
 
 stdout:
 UI hierchary dumped to: /sdcard/Download/bead-count-test-fixtures/native-visual-review-pattern-detail-ui.xml

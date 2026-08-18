@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T12:25:09.448Z",
+  "generatedAt": "2026-08-18T12:35:31.773Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
@@ -309,8 +309,8 @@
   },
   "caseEvidenceCapture": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
-    "status": "blocked",
-    "result": "adb_device_online_but_app_package_not_installed_for_case_capture",
+    "status": "captured",
+    "result": "native_case_evidence_captured_manual_result_still_required",
     "commandExamples": {
       "native-pattern-generated-grid": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
       "native-pattern-downloaded-webp": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence",
@@ -382,17 +382,17 @@
     },
     "capturedArtifacts": {
       "adbDevices": "docs/test-cases/native-device-evidence/adb-devices.txt",
-      "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
-      "packagePath": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-pm-path.txt",
-      "currentFocus": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-focus.txt",
-      "topActivity": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-activity-top.txt",
-      "logcat": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-logcat.txt",
-      "screenshotStatus": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt",
-      "screenshot": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
-      "uiHierarchyStatus": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt",
-      "uiHierarchy": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml",
-      "performance": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-gfxinfo.txt",
-      "captureProvenance": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt"
+      "notesTemplate": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt",
+      "packagePath": "docs/test-cases/native-device-evidence/native-visual-review-account-export-pm-path.txt",
+      "currentFocus": "docs/test-cases/native-device-evidence/native-visual-review-account-export-focus.txt",
+      "topActivity": "docs/test-cases/native-device-evidence/native-visual-review-account-export-activity-top.txt",
+      "logcat": "docs/test-cases/native-device-evidence/native-visual-review-account-export-logcat.txt",
+      "screenshotStatus": "docs/test-cases/native-device-evidence/native-visual-review-account-export-screenshot-status.txt",
+      "screenshot": "docs/test-cases/native-device-evidence/native-visual-review-account-export.png",
+      "uiHierarchyStatus": "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui-hierarchy-status.txt",
+      "uiHierarchy": "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui.xml",
+      "performance": "docs/test-cases/native-device-evidence/native-visual-review-account-export-gfxinfo.txt",
+      "captureProvenance": "docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt"
     }
   },
   "draft": {

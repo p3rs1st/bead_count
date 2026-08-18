@@ -1,8 +1,10 @@
-$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.76.222.199:33793 logcat -d -t 200 # filtered by verifier: /bead_count|ReactNativeJS|AndroidRuntime|ANR|FATAL/i
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.76.222.119:41173 logcat -d -t 200 # filtered by verifier: /bead_count|ReactNativeJS|AndroidRuntime|ANR|FATAL/i
 exitCode=0
 signal=null
 
 stdout:
-
+08-18 20:32:29.540  2941  2941 I adbd    : in ShellService: pm path com.anonymous.bead_count
+08-18 20:32:29.574  2941  2941 I adbd    : in ShellService: cmd package resolve-activity --brief com.anonymous.bead_count
+08-18 20:32:29.733  2941  2941 I adbd    : in ShellService: pidof com.anonymous.bead_count
 
 stderr:

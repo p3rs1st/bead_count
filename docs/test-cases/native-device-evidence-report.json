@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T12:24:07.521Z",
+  "generatedAt": "2026-08-18T12:32:32.573Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-device-evidence.ts",
@@ -23,7 +23,7 @@
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "d2574cf6031992a0b175508662bf3d2924c89e01d9614a56d9a7b4609c5338a9"
+      "sha256": "180b83c57c39049878468daed0538236c604bbeae8108249de9f6c85fa5c663e"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
@@ -87,7 +87,7 @@
     ],
     "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
   },
-  "selectedSerial": "10.76.222.199:33793",
+  "selectedSerial": "10.76.222.119:41173",
   "androidSdk": {
     "root": "/data00/home/liucaiyu/Android/Sdk",
     "rootSource": "default",
@@ -99,9 +99,9 @@
     "adbExists": true,
     "devices": [
       {
-        "serial": "10.76.222.199:33793",
+        "serial": "10.76.222.119:41173",
         "state": "device",
-        "raw": "10.76.222.199:33793    device product:pa2qzcx model:SM_S9360 device:pa2q transport_id:2"
+        "raw": "10.76.222.119:41173    device product:dada model:24129PN74C device:dada transport_id:3"
       }
     ],
     "onlineDeviceCount": 1,
@@ -113,26 +113,24 @@
     "packageInstalled": true,
     "mainActivityForeground": true,
     "currentFocus": [
-      "mCurrentFocus=Window{a1919b8 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity}",
-      "  mFocusedApp=ActivityRecord{60587f6 u0 com.anonymous.bead_count/.MainActivity t19503}"
+      "mCurrentFocus=Window{80cbfe9 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity}",
+      "  mFocusedApp=ActivityRecord{1f3a8fb u0 com.anonymous.bead_count/.MainActivity t15863}"
     ],
-    "pidof": "29182"
+    "pidof": "4927"
   },
   "device": {
     "props": [
-      "samsung",
-      "SM-S9360",
+      "Xiaomi",
+      "24129PN74C",
       "15",
       "35",
       "arm64-v8a"
     ],
     "wmSize": [
-      "Physical size: 1440x3120",
-      "Override size: 1080x2340"
+      "Physical size: 1200x2670"
     ],
     "wmDensity": [
-      "Physical density: 450",
-      "Override density: 600"
+      "Physical density: 520"
     ]
   },
   "evidenceArtifacts": {
@@ -164,15 +162,15 @@
   "screenshot": {
     "path": "docs/test-cases/native-device-evidence/current-screen.png",
     "present": true,
-    "bytes": 207510,
+    "bytes": 265722,
     "validPng": true,
-    "width": 1080,
-    "height": 2340
+    "width": 1200,
+    "height": 2670
   },
   "uiHierarchy": {
     "path": "docs/test-cases/native-device-evidence/current-ui.xml",
     "present": true,
-    "bytes": 24394,
+    "bytes": 22611,
     "validXml": true,
     "nodeCount": 63,
     "textLikeAttributeCount": 56

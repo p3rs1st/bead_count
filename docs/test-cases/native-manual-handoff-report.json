@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T12:25:09.773Z",
+  "generatedAt": "2026-08-18T12:35:32.094Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
@@ -111,7 +111,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "34325b2061c2e3276a26fcec62c57206c5c9a182ff298be166b84d2658d4f3d1"
+      "sha256": "d1a41df875f801d030afab3f0923e643787be4ad546347f2fbe8be878a52dbc4"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -119,7 +119,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "3331b311e0ad3ce9daf20280d02b203e21b9e2fb0a84b3e30c154cd50392ecad"
+      "sha256": "4ef92745c26082b2275913df6c35b0158a95c3bed90fb5ec22339a0a3e349d34"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -2202,7 +2202,7 @@
   },
   "caseEvidenceCapture": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
-    "result": "adb_device_online_but_app_package_not_installed_for_case_capture",
+    "result": "native_case_evidence_captured_manual_result_still_required",
     "manualCasesStillRequired": true,
     "commandExamples": {
       "native-pattern-generated-grid": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
@@ -2275,17 +2275,17 @@
     },
     "capturedArtifacts": {
       "adbDevices": "docs/test-cases/native-device-evidence/adb-devices.txt",
-      "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
-      "packagePath": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-pm-path.txt",
-      "currentFocus": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-focus.txt",
-      "topActivity": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-activity-top.txt",
-      "logcat": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-logcat.txt",
-      "screenshotStatus": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt",
-      "screenshot": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
-      "uiHierarchyStatus": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt",
-      "uiHierarchy": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml",
-      "performance": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-gfxinfo.txt",
-      "captureProvenance": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt"
+      "notesTemplate": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt",
+      "packagePath": "docs/test-cases/native-device-evidence/native-visual-review-account-export-pm-path.txt",
+      "currentFocus": "docs/test-cases/native-device-evidence/native-visual-review-account-export-focus.txt",
+      "topActivity": "docs/test-cases/native-device-evidence/native-visual-review-account-export-activity-top.txt",
+      "logcat": "docs/test-cases/native-device-evidence/native-visual-review-account-export-logcat.txt",
+      "screenshotStatus": "docs/test-cases/native-device-evidence/native-visual-review-account-export-screenshot-status.txt",
+      "screenshot": "docs/test-cases/native-device-evidence/native-visual-review-account-export.png",
+      "uiHierarchyStatus": "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui-hierarchy-status.txt",
+      "uiHierarchy": "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui.xml",
+      "performance": "docs/test-cases/native-device-evidence/native-visual-review-account-export-gfxinfo.txt",
+      "captureProvenance": "docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt"
     }
   },
   "draft": {

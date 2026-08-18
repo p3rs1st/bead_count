@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T12:23:31.600Z",
+  "generatedAt": "2026-08-18T12:32:10.818Z",
   "sourceSnapshots": [
     {
       "file": "scripts/prepare-native-app-launch.ts",
@@ -15,7 +15,7 @@
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "d2574cf6031992a0b175508662bf3d2924c89e01d9614a56d9a7b4609c5338a9"
+      "sha256": "180b83c57c39049878468daed0538236c604bbeae8108249de9f6c85fa5c663e"
     }
   ],
   "passed": true,
@@ -84,13 +84,13 @@
     "adbExists": true,
     "devices": [
       {
-        "serial": "10.76.222.199:33793",
+        "serial": "10.76.222.119:41173",
         "state": "device",
-        "raw": "10.76.222.199:33793    device product:pa2qzcx model:SM_S9360 device:pa2q transport_id:2"
+        "raw": "10.76.222.119:41173    device product:dada model:24129PN74C device:dada transport_id:3"
       }
     ],
     "onlineDeviceCount": 1,
-    "selectedSerial": "10.76.222.199:33793",
+    "selectedSerial": "10.76.222.119:41173",
     "commandArtifact": "docs/test-cases/native-device-evidence/adb-devices.txt"
   },
   "app": {
@@ -100,10 +100,10 @@
     "mainActivityForeground": true,
     "runtimeLoadErrorVisible": false,
     "currentFocus": [
-      "mCurrentFocus=Window{a1919b8 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity}",
-      "  mFocusedApp=ActivityRecord{60587f6 u0 com.anonymous.bead_count/.MainActivity t19503}"
+      "mCurrentFocus=Window{80cbfe9 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity}",
+      "  mFocusedApp=ActivityRecord{1f3a8fb u0 com.anonymous.bead_count/.MainActivity t15863}"
     ],
-    "pidof": "29182"
+    "pidof": "4927"
   },
   "evidenceArtifacts": {
     "adbDevices": "docs/test-cases/native-device-evidence/adb-devices.txt",
@@ -138,10 +138,10 @@
   "screenshot": {
     "path": "docs/test-cases/native-device-evidence/native-app-launch-prep.png",
     "present": true,
-    "bytes": 207963,
+    "bytes": 265722,
     "validPng": true,
-    "width": 1080,
-    "height": 2340
+    "width": 1200,
+    "height": 2670
   },
   "assessment": {
     "launchReady": true,

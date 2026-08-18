@@ -1,19 +1,19 @@
-$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.76.222.199:33793 shell uiautomator dump /sdcard/current-ui.xml
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.76.222.119:41173 shell uiautomator dump /sdcard/current-ui.xml
 exitCode=0
 signal=null
-$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.76.222.199:33793 pull /sdcard/current-ui.xml docs/test-cases/native-device-evidence/current-ui.xml
-pullExitCode=1
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.76.222.119:41173 pull /sdcard/current-ui.xml docs/test-cases/native-device-evidence/current-ui.xml
+pullExitCode=0
 pullSignal=null
-outputBytes=24394
-outputSha256=1de22e7d38aa014fdeb43381e1c8bfd63f0ba1b89cee3a13b9bc4835e512e57b
+outputBytes=22611
+outputSha256=161465557d1e2bbb116c89a70112e82e6985d818fa605b307bd28619f1191a4c
 
 pull stdout:
 
 
 pull stderr:
-adb: error: remote object '/sdcard/current-ui.xml' does not exist
+/sdcard/current-ui.xml: 1 file pulled, 0 skipped. 1.1 MB/s (22611 bytes in 0.020s)
 
 stdout:
-
+UI hierchary dumped to: /sdcard/current-ui.xml
 
 stderr:

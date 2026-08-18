@@ -1,11 +1,9 @@
-$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.76.222.199:33793 logcat -d -t 250 # filtered by verifier: /bead_count|ReactNativeJS|AndroidRuntime|ANR|FATAL/i
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.76.222.119:41173 logcat -d -t 250 # filtered by verifier: /bead_count|ReactNativeJS|AndroidRuntime|ANR|FATAL/i
 exitCode=0
 signal=null
 
 stdout:
-08-18 20:23:45.214 16766 16775 W ung.android.scs: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~wtHcBnGN_4gLhaaqpyrlCA==/com.anonymous.bead_count-yq0za9Mse7g2Ytq1s2xeyA==/base.apk' with 2 weak references
-08-18 20:23:46.394  2496  3763 D SGM:GameManager: identifyGamePackage. com.anonymous.bead_count, mCurrentUserId: 0, callerUserId: 0, callingMethodInfo: com.samsung.android.game.SemGameManager.isGamePackage(SemGameManager.java:105)
-08-18 20:23:46.394  2496  3763 D SGM:SemGameManager: isGamePackage(), pkgName=com.anonymous.bead_count, ret=false
-08-18 20:23:47.682 29182 29346 D ProfileInstaller: Installing profile for com.anonymous.bead_count
+08-18 20:32:26.378  4927 10491 D ProfileInstaller: Installing profile for com.anonymous.bead_count
+08-18 20:32:26.516  2941  2941 I adbd    : in ShellService: pidof com.anonymous.bead_count
 
 stderr:
