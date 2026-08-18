@@ -40658,6 +40658,12 @@ const formatMarkdownArtifacts = (artifacts: string[], empty = "None") =>
     .map((artifact) => `  - \`${artifact}\``)
     .join("\n") || `  - ${empty}`;
 const formatInlineList = (items: string[], empty = "None") => (items.length ? items.join(", ") : empty);
+const formatCurrentWaitRunLine = (prefix = "-") =>
+  `${prefix} Current wait run: status=${currentNativeTargetSignalStatus.waitReport.currentRun.status}; attempts=${currentNativeTargetSignalStatus.waitReport.currentRun.attemptCount}/${currentNativeTargetSignalStatus.waitReport.currentRun.maxAttempts}; interval=${currentNativeTargetSignalStatus.waitReport.currentRun.intervalSeconds}s; onlineAdb=${currentNativeTargetSignalStatus.waitReport.currentRun.onlineAdbDeviceCount}; devKvm=${currentNativeTargetSignalStatus.waitReport.currentRun.devKvmExists}; accel=${currentNativeTargetSignalStatus.waitReport.currentRun.hardwareAcceleratedEmulatorAvailable}; completionEvidence=${currentNativeTargetSignalStatus.waitReport.currentRun.isCompletionEvidence}; requiresFreshTargetSignalReport=${currentNativeTargetSignalStatus.waitReport.currentRun.requiresFreshTargetSignalReport}`;
+const formatPreservedWaitRunLine = (prefix = "-") =>
+  currentNativeTargetSignalStatus.waitReport.preservedLatestRun
+    ? `${prefix} Latest preserved wait run: status=${currentNativeTargetSignalStatus.waitReport.preservedLatestRun.currentRunStatus}; attempts=${currentNativeTargetSignalStatus.waitReport.preservedLatestRun.currentRunAttemptCount}/${currentNativeTargetSignalStatus.waitReport.preservedLatestRun.currentRunMaxAttempts}; interval=${currentNativeTargetSignalStatus.waitReport.preservedLatestRun.currentRunIntervalSeconds}s; onlineAdb=${currentNativeTargetSignalStatus.waitReport.preservedLatestRun.currentRunOnlineAdbDeviceCount}; devKvm=${currentNativeTargetSignalStatus.waitReport.preservedLatestRun.currentRunDevKvmExists}; accel=${currentNativeTargetSignalStatus.waitReport.preservedLatestRun.currentRunHardwareAcceleratedEmulatorAvailable}; completionEvidence=${currentNativeTargetSignalStatus.waitReport.preservedLatestRun.currentRunIsCompletionEvidence}`
+    : `${prefix} Latest preserved wait run: none`;
 const markdownGateLines = (gates: PromptArtifactGate[]) =>
   gates
     .map((gate) => `  - ${gate.name}: ${gate.status} via \`${gate.command}\` -> \`${gate.artifact}\`; ${gate.detail}`)
@@ -40691,10 +40697,8 @@ const completionAuditMarkdown = [
   `- Incomplete prompt items blocked by native-target/manual evidence: ${localActionableGapSummary.promptChecklist.allIncompleteBlockedByNativeTargetOrManualEvidence}`,
   `- Native target signal status: ${currentNativeTargetSignalStatus.status}`,
   `- Saved native target wait status: ${currentNativeTargetSignalStatus.waitReportStatus}`,
-  `- Current wait run: status=${currentNativeTargetSignalStatus.waitReport.currentRun.status}; attempts=${currentNativeTargetSignalStatus.waitReport.currentRun.attemptCount}/${currentNativeTargetSignalStatus.waitReport.currentRun.maxAttempts}; interval=${currentNativeTargetSignalStatus.waitReport.currentRun.intervalSeconds}s; onlineAdb=${currentNativeTargetSignalStatus.waitReport.currentRun.onlineAdbDeviceCount}; devKvm=${currentNativeTargetSignalStatus.waitReport.currentRun.devKvmExists}; accel=${currentNativeTargetSignalStatus.waitReport.currentRun.hardwareAcceleratedEmulatorAvailable}; completionEvidence=${currentNativeTargetSignalStatus.waitReport.currentRun.isCompletionEvidence}; requiresFreshTargetSignalReport=${currentNativeTargetSignalStatus.waitReport.currentRun.requiresFreshTargetSignalReport}`,
-  currentNativeTargetSignalStatus.waitReport.preservedLatestRun
-    ? `- Latest preserved wait run: status=${currentNativeTargetSignalStatus.waitReport.preservedLatestRun.currentRunStatus}; attempts=${currentNativeTargetSignalStatus.waitReport.preservedLatestRun.currentRunAttemptCount}/${currentNativeTargetSignalStatus.waitReport.preservedLatestRun.currentRunMaxAttempts}; interval=${currentNativeTargetSignalStatus.waitReport.preservedLatestRun.currentRunIntervalSeconds}s; onlineAdb=${currentNativeTargetSignalStatus.waitReport.preservedLatestRun.currentRunOnlineAdbDeviceCount}; devKvm=${currentNativeTargetSignalStatus.waitReport.preservedLatestRun.currentRunDevKvmExists}; accel=${currentNativeTargetSignalStatus.waitReport.preservedLatestRun.currentRunHardwareAcceleratedEmulatorAvailable}; completionEvidence=${currentNativeTargetSignalStatus.waitReport.preservedLatestRun.currentRunIsCompletionEvidence}`
-    : "- Latest preserved wait run: none",
+  formatCurrentWaitRunLine(),
+  formatPreservedWaitRunLine(),
   `- Native target signals: onlineAdb=${currentNativeTargetSignalStatus.onlineAdbDeviceCount}; devKvm=${currentNativeTargetSignalStatus.devKvmExists}; accel=${currentNativeTargetSignalStatus.hardwareAcceleratedEmulatorAvailable}; localSignal=${currentNativeTargetSignalStatus.localTargetSignalAvailable}`,
   `- Host capability signals: onlineAdb=${currentNativeTargetSignalStatus.hostCapability.onlineAdbDeviceCount}; usb=${currentNativeTargetSignalStatus.hostCapability.usbDeviceCount}; androidUsb=${currentNativeTargetSignalStatus.hostCapability.androidLikeUsbDeviceCount}; devKvm=${currentNativeTargetSignalStatus.hostCapability.devKvmExists}; accel=${currentNativeTargetSignalStatus.hostCapability.hardwareAcceleratedEmulatorAvailable}; nestedVirt=${currentNativeTargetSignalStatus.hostCapability.nestedVirtualizationExposedToGuest}; route=${currentNativeTargetSignalStatus.hostCapability.recommendedRoute}`,
   `- Wireless ADB signals: status=${currentNativeTargetSignalStatus.wirelessAdb.status}; runGate=${currentNativeTargetSignalStatus.wirelessAdb.executionEnabled}; onlineAdb=${currentNativeTargetSignalStatus.wirelessAdb.onlineAdbDeviceCount}; mdns=${currentNativeTargetSignalStatus.wirelessAdb.mdnsServiceCount}; connect=${currentNativeTargetSignalStatus.wirelessAdb.connectServiceCount}; pair=${currentNativeTargetSignalStatus.wirelessAdb.pairingServiceCount}`,
@@ -41261,7 +41265,8 @@ const completionAuditMarkdown = [
   `  - Evidence: \`${finalCompletionDecisionAudit.nextRequiredGate.evidence}\``,
   `  - Native target signal status: ${currentNativeTargetSignalStatus.status}`,
   `  - Saved native target wait status: ${currentNativeTargetSignalStatus.waitReportStatus}`,
-  `  - Current wait run: status=${currentNativeTargetSignalStatus.waitReport.currentRun.status}; attempts=${currentNativeTargetSignalStatus.waitReport.currentRun.attemptCount}/${currentNativeTargetSignalStatus.waitReport.currentRun.maxAttempts}; interval=${currentNativeTargetSignalStatus.waitReport.currentRun.intervalSeconds}s; onlineAdb=${currentNativeTargetSignalStatus.waitReport.currentRun.onlineAdbDeviceCount}; devKvm=${currentNativeTargetSignalStatus.waitReport.currentRun.devKvmExists}; accel=${currentNativeTargetSignalStatus.waitReport.currentRun.hardwareAcceleratedEmulatorAvailable}; completionEvidence=${currentNativeTargetSignalStatus.waitReport.currentRun.isCompletionEvidence}; requiresFreshTargetSignalReport=${currentNativeTargetSignalStatus.waitReport.currentRun.requiresFreshTargetSignalReport}`,
+  formatCurrentWaitRunLine("  -"),
+  formatPreservedWaitRunLine("  -"),
   `  - Host capability evidence: \`${currentNativeTargetSignalStatus.hostCapability.evidence}\``,
   `  - Host capability signals: onlineAdb=${currentNativeTargetSignalStatus.hostCapability.onlineAdbDeviceCount}; usb=${currentNativeTargetSignalStatus.hostCapability.usbDeviceCount}; androidUsb=${currentNativeTargetSignalStatus.hostCapability.androidLikeUsbDeviceCount}; devKvm=${currentNativeTargetSignalStatus.hostCapability.devKvmExists}; accel=${currentNativeTargetSignalStatus.hostCapability.hardwareAcceleratedEmulatorAvailable}; nestedVirt=${currentNativeTargetSignalStatus.hostCapability.nestedVirtualizationExposedToGuest}; route=${currentNativeTargetSignalStatus.hostCapability.recommendedRoute}`,
   `  - Wireless ADB evidence: \`${currentNativeTargetSignalStatus.wirelessAdb.evidence}\``,
@@ -42135,14 +42140,8 @@ assert(
     completionAuditMarkdown.includes(`    - Evidence: \`${nativeHostCapabilityEvidence}\``) &&
     completionAuditMarkdown.includes(`- Native target signal status: ${currentNativeTargetSignalStatus.status}`) &&
     completionAuditMarkdown.includes(`- Saved native target wait status: ${currentNativeTargetSignalStatus.waitReportStatus}`) &&
-    completionAuditMarkdown.includes(
-      `- Current wait run: status=${currentNativeTargetSignalStatus.waitReport.currentRun.status}; attempts=${currentNativeTargetSignalStatus.waitReport.currentRun.attemptCount}/${currentNativeTargetSignalStatus.waitReport.currentRun.maxAttempts}; interval=${currentNativeTargetSignalStatus.waitReport.currentRun.intervalSeconds}s; onlineAdb=${currentNativeTargetSignalStatus.waitReport.currentRun.onlineAdbDeviceCount}; devKvm=${currentNativeTargetSignalStatus.waitReport.currentRun.devKvmExists}; accel=${currentNativeTargetSignalStatus.waitReport.currentRun.hardwareAcceleratedEmulatorAvailable}; completionEvidence=${currentNativeTargetSignalStatus.waitReport.currentRun.isCompletionEvidence}; requiresFreshTargetSignalReport=${currentNativeTargetSignalStatus.waitReport.currentRun.requiresFreshTargetSignalReport}`,
-    ) &&
-    (currentNativeTargetSignalStatus.waitReport.preservedLatestRun
-      ? completionAuditMarkdown.includes(
-          `- Latest preserved wait run: status=${currentNativeTargetSignalStatus.waitReport.preservedLatestRun.currentRunStatus}; attempts=${currentNativeTargetSignalStatus.waitReport.preservedLatestRun.currentRunAttemptCount}/${currentNativeTargetSignalStatus.waitReport.preservedLatestRun.currentRunMaxAttempts}; interval=${currentNativeTargetSignalStatus.waitReport.preservedLatestRun.currentRunIntervalSeconds}s; onlineAdb=${currentNativeTargetSignalStatus.waitReport.preservedLatestRun.currentRunOnlineAdbDeviceCount}; devKvm=${currentNativeTargetSignalStatus.waitReport.preservedLatestRun.currentRunDevKvmExists}; accel=${currentNativeTargetSignalStatus.waitReport.preservedLatestRun.currentRunHardwareAcceleratedEmulatorAvailable}; completionEvidence=${currentNativeTargetSignalStatus.waitReport.preservedLatestRun.currentRunIsCompletionEvidence}`,
-        )
-      : completionAuditMarkdown.includes("- Latest preserved wait run: none")) &&
+    completionAuditMarkdown.includes(formatCurrentWaitRunLine()) &&
+    completionAuditMarkdown.includes(formatPreservedWaitRunLine()) &&
     completionAuditMarkdown.includes(
       `- Native target signals: onlineAdb=${currentNativeTargetSignalStatus.onlineAdbDeviceCount}; devKvm=${currentNativeTargetSignalStatus.devKvmExists}; accel=${currentNativeTargetSignalStatus.hardwareAcceleratedEmulatorAvailable}; localSignal=${currentNativeTargetSignalStatus.localTargetSignalAvailable}`,
     ) &&
@@ -43034,9 +43033,8 @@ assert(
     finalDecisionNextRequiredGateSection.includes(
       `  - Saved native target wait status: ${currentNativeTargetSignalStatus.waitReportStatus}`,
     ) &&
-    finalDecisionNextRequiredGateSection.includes(
-      `  - Current wait run: status=${currentNativeTargetSignalStatus.waitReport.currentRun.status}; attempts=${currentNativeTargetSignalStatus.waitReport.currentRun.attemptCount}/${currentNativeTargetSignalStatus.waitReport.currentRun.maxAttempts}; interval=${currentNativeTargetSignalStatus.waitReport.currentRun.intervalSeconds}s; onlineAdb=${currentNativeTargetSignalStatus.waitReport.currentRun.onlineAdbDeviceCount}; devKvm=${currentNativeTargetSignalStatus.waitReport.currentRun.devKvmExists}; accel=${currentNativeTargetSignalStatus.waitReport.currentRun.hardwareAcceleratedEmulatorAvailable}; completionEvidence=${currentNativeTargetSignalStatus.waitReport.currentRun.isCompletionEvidence}; requiresFreshTargetSignalReport=${currentNativeTargetSignalStatus.waitReport.currentRun.requiresFreshTargetSignalReport}`,
-    ) &&
+    finalDecisionNextRequiredGateSection.includes(formatCurrentWaitRunLine("  -")) &&
+    finalDecisionNextRequiredGateSection.includes(formatPreservedWaitRunLine("  -")) &&
     finalDecisionNextRequiredGateSection.includes(`  - Guarded native session command: \`${guardedNativeSessionCommand.command}\``) &&
     finalDecisionNextRequiredGateSection.includes(
       `  - Closed native target gate boundary: ${closedNativeTargetGateBoundaryAudit.status}`,
