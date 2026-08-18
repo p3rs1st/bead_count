@@ -42964,6 +42964,37 @@ assert(
     completionAuditMarkdown.includes(`- Decision: ${finalCompletionDecisionAudit.decision}`),
   "completion audit markdown summary must expose the final completion decision audit and proxy-signal rejection",
 );
+const finalDecisionNextRequiredGateHeading = "\n- Next required gate:\n";
+const finalDecisionNextRequiredGateIndex = completionAuditMarkdown.indexOf(finalDecisionNextRequiredGateHeading);
+const finalDecisionDecisionIndex = completionAuditMarkdown.indexOf(
+  `\n- Decision: ${finalCompletionDecisionAudit.decision}`,
+  finalDecisionNextRequiredGateIndex,
+);
+assert(
+  finalDecisionNextRequiredGateIndex >= 0 && finalDecisionDecisionIndex > finalDecisionNextRequiredGateIndex,
+  "completion audit markdown final decision section must expose the next required gate subsection",
+);
+const finalDecisionNextRequiredGateSection = completionAuditMarkdown.slice(
+  finalDecisionNextRequiredGateIndex,
+  finalDecisionDecisionIndex,
+);
+assert(
+  finalDecisionNextRequiredGateSection.includes(`  - Id: ${finalCompletionDecisionAudit.nextRequiredGate.id}`) &&
+    finalDecisionNextRequiredGateSection.includes(`  - Command: \`${finalCompletionDecisionAudit.nextRequiredGate.command}\``) &&
+    finalDecisionNextRequiredGateSection.includes(`  - Evidence: \`${finalCompletionDecisionAudit.nextRequiredGate.evidence}\``) &&
+    finalDecisionNextRequiredGateSection.includes(`  - Native target signal status: ${currentNativeTargetSignalStatus.status}`) &&
+    finalDecisionNextRequiredGateSection.includes(
+      `  - Native target wait status: ${currentNativeTargetSignalStatus.waitReportStatus}`,
+    ) &&
+    finalDecisionNextRequiredGateSection.includes(
+      `  - Current wait run: status=${currentNativeTargetSignalStatus.waitReport.currentRun.status}; attempts=${currentNativeTargetSignalStatus.waitReport.currentRun.attemptCount}/${currentNativeTargetSignalStatus.waitReport.currentRun.maxAttempts}; interval=${currentNativeTargetSignalStatus.waitReport.currentRun.intervalSeconds}s; onlineAdb=${currentNativeTargetSignalStatus.waitReport.currentRun.onlineAdbDeviceCount}; devKvm=${currentNativeTargetSignalStatus.waitReport.currentRun.devKvmExists}; accel=${currentNativeTargetSignalStatus.waitReport.currentRun.hardwareAcceleratedEmulatorAvailable}; completionEvidence=${currentNativeTargetSignalStatus.waitReport.currentRun.isCompletionEvidence}; requiresFreshTargetSignalReport=${currentNativeTargetSignalStatus.waitReport.currentRun.requiresFreshTargetSignalReport}`,
+    ) &&
+    finalDecisionNextRequiredGateSection.includes(`  - Guarded native session command: \`${guardedNativeSessionCommand.command}\``) &&
+    finalDecisionNextRequiredGateSection.includes(
+      `  - Closed native target gate boundary: ${closedNativeTargetGateBoundaryAudit.status}`,
+    ),
+  "completion audit markdown final decision next gate must expose the current native target wait run and closed-gate boundary",
+);
 assert(
   completionAuditMarkdown.includes(
     `- Report path count: ${Object.keys(report.verifiedArtifacts.reportPaths).length}`,
