@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T12:35:19.729Z",
+  "generatedAt": "2026-08-18T13:09:43.815Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-entry-checklist.ts",
@@ -43,11 +43,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "18124d68f83e701a6b1bc4d6a7616fea2f5d55295b12abf776360157aee85a0f"
+      "sha256": "67846def05f89532bbef1462359ce80cd1620f24a1de11a01f177475efd2381e"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "d1a41df875f801d030afab3f0923e643787be4ad546347f2fbe8be878a52dbc4"
+      "sha256": "04f4f5462c168a06ad7e70894c31711bf20a96251031b6c71ae15520bf6e5fc1"
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
@@ -179,9 +179,9 @@
       },
       {
         "id": "native-excel-import",
-        "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+        "readyForResultEntry": "needs_manual_observations_and_candidate_apply",
         "candidateCheckStatus": "blocked_missing_evidence_files",
-        "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+        "candidateBlockedWhileCaseReports": "needs_manual_observations_and_candidate_apply",
         "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-excel-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-excel-import-notes.txt is completed."
       },
       {
@@ -282,11 +282,11 @@
       {
         "id": "native-excel-import",
         "category": "native-inventory-import",
-        "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+        "readyForResultEntry": "needs_manual_observations_and_candidate_apply",
         "nextCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
         "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
         "candidateCheckStatus": "blocked_missing_evidence_files",
-        "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+        "candidateBlockedWhileCaseReports": "needs_manual_observations_and_candidate_apply",
         "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-excel-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-excel-import-notes.txt is completed.",
         "captureManifestInvalidArtifactCount": 0,
         "requiredFieldCount": 12,
@@ -365,14 +365,13 @@
     "caseIds": [
       "native-pattern-generated-grid",
       "native-pattern-downloaded-webp",
-      "native-excel-import",
       "native-backup-import",
       "native-export-share-sheets",
       "native-runtime-responsiveness",
       "human-visual-review"
     ],
-    "caseCount": 7,
-    "commandCount": 27,
+    "caseCount": 6,
+    "commandCount": 23,
     "dryRunCommand": "STALE_SOURCE_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
     "executionPreflightCommand": "STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
     "interactiveExecutionCommand": "STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
@@ -395,14 +394,6 @@
         "captureCommandCount": 2,
         "nextCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
         "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt"
-      },
-      {
-        "id": "native-excel-import",
-        "category": "native-inventory-import",
-        "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
-        "captureCommandCount": 4,
-        "nextCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
-        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt"
       },
       {
         "id": "native-backup-import",
@@ -1097,7 +1088,7 @@
         "测试用例尽可能覆盖"
       ],
       "candidateStatus": "pending",
-      "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+      "readyForResultEntry": "needs_manual_observations_and_candidate_apply",
       "missingEvidenceCount": 0,
       "missingEvidenceRecoveryInstructions": [],
       "missingRequiredEvidenceCount": 6,
@@ -1127,7 +1118,7 @@
         "CASE_ID=native-excel-import CAPTURE_LABEL=empty-failure npm run test:native-case-evidence"
       ],
       "candidateCheckStatus": "blocked_missing_evidence_files",
-      "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+      "candidateBlockedWhileCaseReports": "needs_manual_observations_and_candidate_apply",
       "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-excel-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-excel-import-notes.txt is completed.",
       "initializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
       "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",

@@ -46,8 +46,8 @@ Current app source fingerprint source: `docs/test-cases/manual-native-plan-repor
   - `native-pattern-downloaded-webp`: case=`stale_app_source_evidence_needs_recapture`, candidate=`blocked_missing_evidence_files`
     - blocked while case reports: `stale_app_source_evidence_needs_recapture`
     - reason: Candidate init, readiness, and apply are blocked for native-pattern-downloaded-webp until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt is completed.
-  - `native-excel-import`: case=`stale_app_source_evidence_needs_recapture`, candidate=`blocked_missing_evidence_files`
-    - blocked while case reports: `stale_app_source_evidence_needs_recapture`
+  - `native-excel-import`: case=`needs_manual_observations_and_candidate_apply`, candidate=`blocked_missing_evidence_files`
+    - blocked while case reports: `needs_manual_observations_and_candidate_apply`
     - reason: Candidate init, readiness, and apply are blocked for native-excel-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-excel-import-notes.txt is completed.
   - `native-backup-import`: case=`stale_app_source_evidence_needs_recapture`, candidate=`blocked_missing_evidence_files`
     - blocked while case reports: `stale_app_source_evidence_needs_recapture`
@@ -80,8 +80,8 @@ Current app source fingerprint source: `docs/test-cases/manual-native-plan-repor
 Use this only after dry-run and preflight when a real native target is available. It narrows the capture helper to cases whose current evidence is stale for the current app source fingerprint.
 
 Gate: `STALE_SOURCE_ONLY=1`
-Cases: 7
-Capture commands: 27
+Cases: 6
+Capture commands: 23
 Completion evidence: no
 Rule: Use STALE_SOURCE_ONLY=1 to limit the capture helper to queue cases whose readyForResultEntry is stale_app_source_evidence_needs_recapture; rerun dry run and preflight before adb-backed capture.
 
@@ -96,7 +96,6 @@ STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-ma
 Cases covered by this shortcut:
 - `native-pattern-generated-grid`: 2 commands, next=`CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`, notes=`docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt`
 - `native-pattern-downloaded-webp`: 2 commands, next=`CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence`, notes=`docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt`
-- `native-excel-import`: 4 commands, next=`CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence`, notes=`docs/test-cases/native-device-evidence/native-excel-import-notes.txt`
 - `native-backup-import`: 9 commands, next=`CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence`, notes=`docs/test-cases/native-device-evidence/native-backup-import-notes.txt`
 - `native-export-share-sheets`: 4 commands, next=`CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence`, notes=`docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt`
 - `native-runtime-responsiveness`: 3 commands, next=`CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence`, notes=`docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt`
@@ -116,10 +115,10 @@ Completion evidence: no
   - next capture: `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence`
   - canonical notes: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt`
   - candidate blocked while case reports: `stale_app_source_evidence_needs_recapture`
-- `native-excel-import`: stale_app_source_evidence_needs_recapture
+- `native-excel-import`: needs_manual_observations_and_candidate_apply
   - next capture: `CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence`
   - canonical notes: `docs/test-cases/native-device-evidence/native-excel-import-notes.txt`
-  - candidate blocked while case reports: `stale_app_source_evidence_needs_recapture`
+  - candidate blocked while case reports: `needs_manual_observations_and_candidate_apply`
 - `native-backup-import`: stale_app_source_evidence_needs_recapture
   - next capture: `CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence`
   - canonical notes: `docs/test-cases/native-device-evidence/native-backup-import-notes.txt`
@@ -514,7 +513,7 @@ MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candi
 Title: Native inventory Excel import through DocumentPicker
 Category: native-inventory-import
 Candidate status now: `pending`
-Ready for result entry now: `stale_app_source_evidence_needs_recapture`
+Ready for result entry now: `needs_manual_observations_and_candidate_apply`
 Next capture: `CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt`
 Canonical notes: `docs/test-cases/native-device-evidence/native-excel-import-notes.txt`
@@ -522,7 +521,7 @@ Notes replacement rule: Copy docs/test-cases/native-device-evidence/native-excel
 Candidate evidence uses canonical notes: yes
 Candidate evidence uses notes template: no
 Candidate checks now: `blocked_missing_evidence_files`
-Candidate checks blocked while case reports: `stale_app_source_evidence_needs_recapture`
+Candidate checks blocked while case reports: `needs_manual_observations_and_candidate_apply`
 Candidate checks blocked reason: Candidate init, readiness, and apply are blocked for native-excel-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-excel-import-notes.txt is completed.
 Missing evidence recovery: none
 Completion blockers covered when passed: `方便使用：常用流程可快捷完成且状态清晰`, `多次测试并保证功能正确性`, `测试所有功能`, `测试所有 UI`, `测试用例尽可能覆盖`
@@ -664,7 +663,7 @@ Notes review guardrails:
 - Candidate captureCommands must match the queue commands exactly before running readiness.
 - Run MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness before apply; readiness rejects stale screenshots, UI hierarchy XML, videos, gfxinfo, focus files, serial mismatches, invalid capture provenance, and thin notes.
 
-Candidate checks are listed for after real-device evidence is complete. They are blocked now while this case reports `stale_app_source_evidence_needs_recapture`.
+Candidate checks are listed for after real-device evidence is complete. They are blocked now while this case reports `needs_manual_observations_and_candidate_apply`.
 
 Candidate checks:
 ```bash

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T11:51:35.513Z",
+  "generatedAt": "2026-08-18T12:58:11.263Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
@@ -35,7 +35,7 @@
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "ee58cfee3480dcf6b20d0bd9d7bb1fe564d7ae1faf91bdd3b835b61430be4a9b"
+      "sha256": "180b83c57c39049878468daed0538236c604bbeae8108249de9f6c85fa5c663e"
     }
   ],
   "passed": true,
@@ -1698,9 +1698,9 @@
         "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
-      "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+      "readyForResultEntry": "needs_manual_observations_and_candidate_apply",
       "candidateCheckStatus": "blocked_missing_evidence_files",
-      "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+      "candidateBlockedWhileCaseReports": "needs_manual_observations_and_candidate_apply",
       "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-excel-import until every listed capture artifact exists and manual observations for docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt are complete."
     },
     {
@@ -4350,9 +4350,9 @@
         "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
       },
       "resultDraftStatus": "pending",
-      "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+      "readyForResultEntry": "needs_manual_observations_and_candidate_apply",
       "candidateCheckStatus": "blocked_missing_evidence_files",
-      "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+      "candidateBlockedWhileCaseReports": "needs_manual_observations_and_candidate_apply",
       "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-excel-import until every listed capture artifact exists and manual observations for docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt are complete."
     },
     {

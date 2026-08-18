@@ -1,7 +1,7 @@
 Case: native-excel-import
 Capture label: after-main
-Captured at: 2026-08-18T09:30:28.113Z
-Selected adb serial: 10.90.213.85:39409
+Captured at: 2026-08-18T12:51:48.210Z
+Selected adb serial: 10.76.222.119:41173
 Package: com.anonymous.bead_count
 Package installed: yes
 Main activity foreground: yes
@@ -9,7 +9,7 @@ Capture ready: yes
 App source fingerprint: 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27
 App source fingerprint files: App.tsx, app.json, package.json, package-lock.json, tsconfig.json, src/lib/files.ts, src/lib/inventory.ts, src/lib/palette.ts, src/lib/patternRecognition.ts, src/lib/storage.ts, src/lib/types.ts
 ADB devices:
-- 10.90.213.85:39409     device product:PHK110 model:PHK110 device:OP5913L1 transport_id:1
+- 10.76.222.119:41173    device product:dada model:24129PN74C device:dada transport_id:1
 Capture helper source snapshots:
 - scripts/capture-native-case-evidence.ts: f888528a047bdfa4075e1ace2721fdd693f513d1fbaa18255bbc535095c2b015
 - scripts/native-manual-prompts.ts: 99eabbf57d06aad81137230c0743102df74b115a8b179b814c85c412ef3d41bc
@@ -17,8 +17,8 @@ Capture helper source snapshots:
 - scripts/nativeManualMediaEvidence.ts: 8c2e094cf5c352755640d6915b40d9e83335c05e3e8a43f48c474d0e498ef6d6
 - docs/test-cases/manual-native-plan.json: 9650885280f92ae4a3086403a6d731e8da18ee51960cbf0ded90cd257d237f2d
 - docs/test-cases/manual-native-results.device-draft.json: 7edfe87127fc36a87743c3b2fc313362fb8444e35c9432e29b78d72cde1ce222
-- docs/test-cases/native-unblocker-report.json: 11666917b4a7565e418d18ab883dfd1f264ed1ee27b552748c9c31c4e92ce763
-- docs/test-cases/native-target-signal-report.json: 99fdf1c6cce4adedd6c246c7682e8acfa39e62068cd08a5ff528d1b5444e92a3
+- docs/test-cases/native-unblocker-report.json: 180b83c57c39049878468daed0538236c604bbeae8108249de9f6c85fa5c663e
+- docs/test-cases/native-target-signal-report.json: 20d77c19472aa417230dd4f457222e585b6d2c73135362ab98077b1ec1714c98
 Captured artifact references:
 - adbDevices: docs/test-cases/native-device-evidence/adb-devices.txt
 - notesTemplate: docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt

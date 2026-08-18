@@ -2,11 +2,12 @@ Case: native-excel-import
 Title: Native inventory Excel import through DocumentPicker
 
 Tester: TRAE CLI adb real-device capture
-Executed at: 2026-08-05T10:58:00+08:00
-Environment: OnePlus real Android device model PHK110, Android 13 SDK 33 arm64-v8a, adb serial 10.90.213.85:34571, app package com.anonymous.bead_count/.MainActivity.
-App build/source revision: Release APK installed from /tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/release/app-release.apk for the current source tree after commit 9a97b98fc78cebc6a07f69ae866174cb2dc034c4.
-App source fingerprint: e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c
-Evidence reviewed: Reviewed PHK110 adb/device identity, base current screen and UI hierarchy, four native Excel import capture sets, screenshot status files, capture provenance files, foreground focus/activity files, and UI hierarchy XML files for before, after-main, filtered-rows, and empty-failure states.
+Executed at: 2026-08-18T20:54:00+08:00
+Environment: Xiaomi real Android device model 24129PN74C, Android 15 SDK 35 arm64-v8a, adb serial 10.76.222.119:41173, app package com.anonymous.bead_count/.MainActivity.
+App build/source revision: Native APK installed and launched by the current native app launch prep chain for app source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27.
+App source fingerprint: 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27
+App source fingerprint files: App.tsx, app.json, package.json, package-lock.json, tsconfig.json, src/lib/files.ts, src/lib/inventory.ts, src/lib/palette.ts, src/lib/patternRecognition.ts, src/lib/storage.ts, src/lib/types.ts
+Evidence reviewed: Reviewed Xiaomi adb/device identity, device props, current native app foreground state, four native Excel import capture sets, screenshot status files, capture provenance files, foreground focus/activity files, logcat/gfxinfo files, and UI hierarchy XML files for before, after-main, filtered-rows, and empty-failure states.
 
 Capture commands executed:
 - CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence
@@ -52,18 +53,18 @@ Reviewed evidence files:
 - docs/test-cases/native-device-evidence/native-excel-import-notes.txt
 
 Execution observations:
-The target inventory before Excel import started at 默认账号 · 0 色 · 0 个. To make the C5 -2 delta observable, C5/H07 was seeded through the app UI with quantity 2; the app showed 库存已更新 / 已处理 1 种拼豆，库存总数 0 → 2（+2）. The main Excel import completion notice was Excel 已导入 / 已处理 3 种拼豆，库存总数 2 → 15（+13）, covering F2 +11, B2 +4, and C5 -2. The missing-amount workbook ignored missing, zero, and fractional rows and applied only the valid B2 +6 row, changing the visible total from 15 to 21. The empty Excel failure notice was 没有可导入的记录 / 请填写 MARD 或 COCO，并填写非 0 整数数量, and the inventory stayed at 默认账号 · 3 色 · 21 个. DocumentPicker first showed the staged subdirectory files poorly in recent-file search; after copying the three workbooks to /sdcard/Download and rescanning media, each file appeared in 最近 and could be selected. Busy labels and processing feedback were visible during picker, parse, and save transitions where observable, then cleared after each import. The app stayed foregrounded and responsive after every import and after the empty Excel failure.
+The app data was cleared through the Android package manager, then C5/H07 was seeded through the app UI with quantity 2 to make the C5 -2 delta observable. The before capture shows 默认账号 · 1 色 · 2 个 and the visible seed notice 库存已更新 / 已处理 1 种拼豆，库存总数 0 → 2（+2）. The main Excel import was selected through Android DocumentsUI from /sdcard/Download/web-import-deltas.xlsx and returned to the app with Excel 已导入 / 已处理 3 种拼豆，库存总数 2 → 15（+13）, covering F2 +11, B2 +4, and C5 -2. The missing-amount workbook was selected from /sdcard/Download/web-missing-amount-deltas.xlsx; missing, zero, and fractional quantity rows were ignored while only the valid B2 +6 row applied, changing the visible total from 15 to 21. The empty workbook was selected from /sdcard/Download/web-empty-deltas.xlsx; the app showed 没有可导入的记录 / 请填写 MARD 或 COCO，并填写非 0 整数数量 and inventory stayed at 默认账号 · 3 色 · 21 个. The three staged workbooks were copied from /sdcard/Download/bead-count-test-fixtures to /sdcard/Download and media-scanned so DocumentsUI Recent showed them as selectable XLSX files. After each picker return, the app cleared busy state, stayed foregrounded, and remained responsive enough to immediately open the next import.
 
 Required evidence checklist:
-- E1: Device or simulator platform and OS version. Covered by adb-devices.txt and device-props.txt: OnePlus PHK110, Android 13, SDK 33, arm64-v8a, adb serial 10.90.213.85:34571.
-- E2: Screenshot and UI hierarchy before Excel import showing target inventory. Covered by native-excel-import-before.png and native-excel-import-before-ui.xml showing 默认账号 · 0 色 · 0 个 before the Excel flow.
+- E1: Device or simulator platform and OS version. Covered by adb-devices.txt and device-props.txt: Xiaomi 24129PN74C, Android 15, SDK 35, arm64-v8a, adb serial 10.76.222.119:41173.
+- E2: Screenshot and UI hierarchy before Excel import showing target inventory. Covered by native-excel-import-before.png and native-excel-import-before-ui.xml showing 默认账号 · 1 色 · 2 个 after UI seed and before selecting the main Excel fixture.
 - E3: Screenshot and UI hierarchy after main Excel import showing updated inventory. Covered by native-excel-import-after-main.png and native-excel-import-after-main-ui.xml showing 默认账号 · 3 色 · 15 个 and the Excel 已导入 completion notice.
 - E4: Screenshot and UI hierarchy showing missing, zero, and fractional rows ignored. Covered by native-excel-import-filtered-rows.png and native-excel-import-filtered-rows-ui.xml showing the valid B2 row applied, total 15 → 21（+6）, with only 1 processed bead color.
 - E5: Screenshot and UI hierarchy of empty Excel failure notice and unchanged inventory. Covered by native-excel-import-empty-failure.png and native-excel-import-empty-failure-ui.xml showing 没有可导入的记录 and unchanged 默认账号 · 3 色 · 21 个.
 - E6: Tester notes on DocumentPicker behavior and responsiveness. Covered by this notes file, including the /sdcard/Download staging workaround, visible feedback, and post-import responsiveness notes.
 
 Required execution steps:
-- S1: Run the Expo app on a native simulator or real device. Completed on the OnePlus PHK110 real Android device through adb serial 10.90.213.85:34571.
+- S1: Run the Expo app on a native simulator or real device. Completed on the Xiaomi 24129PN74C real Android device through adb serial 10.76.222.119:41173.
 - S2: Seed or create an account with F2, B2, and C5 inventory so import deltas can be checked before and after. The default account was present; C5/H07 was seeded to 2 so the C5 -2 delete delta could be observed instead of flooring at zero, and F2/B2 were introduced by the main import.
 - S3: Open Data and import the main Excel delta fixture through the native document picker. Completed with web-import-deltas.xlsx through DocumentPicker after staging the workbook in /sdcard/Download.
 - S4: Confirm positive and negative deltas are applied and the visible completion notice reports three processed bead colors. Confirmed by Excel 已导入 / 已处理 3 种拼豆，库存总数 2 → 15（+13）.
@@ -81,10 +82,10 @@ Expected results:
 - R6: The app clears busy state and remains responsive after each import. Confirmed after main import, filtered-row import, and empty-import failure; the app remained foregrounded and tappable.
 
 Required outcome notes:
-- Q1: Record the target inventory before Excel import. Target inventory before Excel import was 默认账号 · 0 色 · 0 个, then C5/H07 was seeded to 2 to make the delete delta observable.
+- Q1: Record the target inventory before Excel import. Target inventory before selecting the main Excel fixture was 默认账号 · 1 色 · 2 个 after seeding C5/H07 to 2 through the app UI.
 - Q2: Record the main Excel import completion notice and the three processed bead colors. Main completion notice: Excel 已导入 / 已处理 3 种拼豆，库存总数 2 → 15（+13）.
 - Q3: Confirm F2 +11, B2 +4, and C5 -2 were applied to the active account. Confirmed from the web-import-deltas.xlsx flow: F2 +11 and B2 +4 were added, C5 -2 reduced the seeded C5 count, and the total net change was +13.
 - Q4: Record that missing, zero, and fractional Excel rows were ignored. Confirmed with web-missing-amount-deltas.xlsx: missing amount, 0 amount, and 0.5 amount rows were ignored.
 - Q5: Confirm the missing-amount workbook applied only the valid B2 +6 row. Confirmed by Excel 已导入 / 已处理 1 种拼豆，库存总数 15 → 21（+6）.
 - Q6: Record the empty Excel import failure notice and unchanged inventory. Empty workbook notice: 没有可导入的记录 / 请填写 MARD 或 COCO，并填写非 0 整数数量; inventory remained 默认账号 · 3 色 · 21 个.
-- Q7: Record DocumentPicker behavior, busy labels, and responsiveness during Excel imports. DocumentPicker could not reliably surface the nested staged files through 最近 search until the workbooks were copied to /sdcard/Download and rescanned; after that, file selection returned to the app and each import completed. Busy and processing labels appeared where observable, cleared after completion or failure, and no silent hang, crash, or foreground loss occurred.
+- Q7: Record DocumentPicker behavior, busy labels, and responsiveness during Excel imports. DocumentsUI Recent showed the three XLSX files after copying them to /sdcard/Download and rescanning; selecting each file returned to the app and produced a visible completion or failure notice. Busy and processing state cleared after completion or failure, and no silent hang, crash, or foreground loss occurred.

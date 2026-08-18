@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T12:32:34.167Z",
+  "generatedAt": "2026-08-18T13:09:44.122Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-preflight.ts",
@@ -39,11 +39,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "d1a41df875f801d030afab3f0923e643787be4ad546347f2fbe8be878a52dbc4"
+      "sha256": "04f4f5462c168a06ad7e70894c31711bf20a96251031b6c71ae15520bf6e5fc1"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "440c688091f3f3109bcee2a92f9302ad9a505f8d5ee61d6d97c5900cfb2b41f5"
+      "sha256": "86eb1e6843526b69bdc16e8a8628158b80422c049bd98809985edca96b220bb1"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
@@ -55,7 +55,7 @@
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "589486750a8d7d460633f7d9728ce7a0e685b21e3086a708618022a8f6f2da48"
+      "sha256": "3d4c76239e2bd0762c6bd5241210b19993e794142d0a9c5ff2f2fdaed9286e76"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
@@ -88,14 +88,14 @@
     "signal": null,
     "stdoutTail": [
       "List of devices attached",
-      "10.76.222.119:41173    device product:dada model:24129PN74C device:dada transport_id:3"
+      "10.76.222.119:41173    device product:dada model:24129PN74C device:dada transport_id:1"
     ],
     "stderrTail": [],
     "devices": [
       {
         "serial": "10.76.222.119:41173",
         "state": "device",
-        "raw": "10.76.222.119:41173    device product:dada model:24129PN74C device:dada transport_id:3"
+        "raw": "10.76.222.119:41173    device product:dada model:24129PN74C device:dada transport_id:1"
       }
     ],
     "onlineDeviceCount": 1,
@@ -411,14 +411,13 @@
       "caseIds": [
         "native-pattern-generated-grid",
         "native-pattern-downloaded-webp",
-        "native-excel-import",
         "native-backup-import",
         "native-export-share-sheets",
         "native-runtime-responsiveness",
         "human-visual-review"
       ],
-      "caseCount": 7,
-      "commandCount": 27,
+      "caseCount": 6,
+      "commandCount": 23,
       "dryRunCommand": "STALE_SOURCE_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
       "executionPreflightCommand": "STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
       "interactiveExecutionCommand": "STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
@@ -561,9 +560,9 @@
       },
       {
         "id": "native-excel-import",
-        "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+        "readyForResultEntry": "needs_manual_observations_and_candidate_apply",
         "candidateCheckStatus": "blocked_missing_evidence_files",
-        "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+        "candidateBlockedWhileCaseReports": "needs_manual_observations_and_candidate_apply",
         "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-excel-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-excel-import-notes.txt is completed.",
         "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt"
       },

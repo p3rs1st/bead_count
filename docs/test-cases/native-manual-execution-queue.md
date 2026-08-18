@@ -177,7 +177,7 @@ npm run test:completion-audit
      - empty-failure: ready (0 missing artifacts, 0 invalid artifacts)
    - Invalid artifact reasons: none
    - Notes: `docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt`
-   - Result entry: stale_app_source_evidence_needs_recapture
+   - Result entry: needs_manual_observations_and_candidate_apply
    - Result candidate: initialize `docs/test-cases/manual-native-results.completed-candidate.json` with `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/native-excel-import-notes.txt`
    - Notes replacement rule: Copy docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt to docs/test-cases/native-device-evidence/native-excel-import-notes.txt after real-device execution, replace every TODO with observations, and list only the canonical notes file in candidate evidence.
@@ -607,10 +607,10 @@ CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export np
 
 ## Fixture Staging
 
-Fixture staging status: blocked
-Fixture staging result: no_adb_device_online_for_native_fixture_staging
+Fixture staging status: staged
+Fixture staging result: native_fixtures_staged_to_device
 Device fixture directory: /sdcard/Download/bead-count-test-fixtures
-Fixtures ready on device: no
+Fixtures ready on device: yes
 
 ### native-pattern-generated-grid
 

@@ -54,7 +54,7 @@ matches_filter() {
 }
 
 stale_source_case_ids() {
-  printf '%s ' 'native-pattern-generated-grid' 'native-pattern-downloaded-webp' 'native-excel-import' 'native-backup-import' 'native-export-share-sheets' 'native-runtime-responsiveness' 'human-visual-review'
+  printf '%s ' 'native-pattern-generated-grid' 'native-pattern-downloaded-webp' 'native-backup-import' 'native-export-share-sheets' 'native-runtime-responsiveness' 'human-visual-review'
 }
 
 validate_optional_filter() {
@@ -283,8 +283,8 @@ if [[ "${RUN_NATIVE_CAPTURE_COMMANDS:-0}" != "1" ]]; then
   echo '5. Canonical notes must include App source fingerprint, App source fingerprint files, Evidence reviewed, and Reviewed evidence files for the captured artifacts.'
   echo '6. Run native result readiness before apply; capture output alone is not completion evidence.'
   echo "Command count: 31"
-  echo "Stale source recapture case count: 7"
-  echo "Stale source recapture command count: 27"
+  echo "Stale source recapture case count: 6"
+  echo "Stale source recapture command count: 23"
 fi
 
 require_native_rerun_gate_open() {
@@ -412,9 +412,9 @@ echo '  Notes replacement rule: Copy docs/test-cases/native-device-evidence/nati
 echo "  Candidate evidence uses canonical notes: yes"
 echo "  Candidate evidence uses notes template: no"
 echo "  Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json"
-echo "  Result-entry status: stale_app_source_evidence_needs_recapture"
+echo "  Result-entry status: needs_manual_observations_and_candidate_apply"
 echo "  Candidate checks: blocked_missing_evidence_files"
-echo "  Candidate checks blocked while case reports: stale_app_source_evidence_needs_recapture"
+echo "  Candidate checks blocked while case reports: needs_manual_observations_and_candidate_apply"
 echo "  Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-excel-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-excel-import-notes.txt is completed."
 echo "  Candidate init: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init"
 echo "  Candidate readiness: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness"

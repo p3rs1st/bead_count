@@ -106,9 +106,9 @@ Result entry guidance:
 - Canonical notes file: docs/test-cases/native-device-evidence/native-excel-import-notes.txt
 - Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json
 - Live results target written by apply helper: docs/test-cases/manual-native-results.json
-- Ready for result entry: stale_app_source_evidence_needs_recapture
+- Ready for result entry: needs_manual_observations_and_candidate_apply
 - Candidate checks: blocked_missing_evidence_files
-- Candidate checks blocked while case reports: stale_app_source_evidence_needs_recapture
+- Candidate checks blocked while case reports: needs_manual_observations_and_candidate_apply
 - Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-excel-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-excel-import-notes.txt is completed.
 - Candidate initialization command: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init
 - Candidate readiness command: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness

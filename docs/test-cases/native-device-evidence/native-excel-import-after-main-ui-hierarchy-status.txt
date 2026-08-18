@@ -1,17 +1,17 @@
-$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:39409 shell uiautomator dump /sdcard/Download/bead-count-test-fixtures/native-excel-import-after-main-ui.xml
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.76.222.119:41173 shell uiautomator dump /sdcard/Download/bead-count-test-fixtures/native-excel-import-after-main-ui.xml
 exitCode=0
 signal=null
-$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:39409 pull /sdcard/Download/bead-count-test-fixtures/native-excel-import-after-main-ui.xml docs/test-cases/native-device-evidence/native-excel-import-after-main-ui.xml
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.76.222.119:41173 pull /sdcard/Download/bead-count-test-fixtures/native-excel-import-after-main-ui.xml docs/test-cases/native-device-evidence/native-excel-import-after-main-ui.xml
 pullExitCode=0
 pullSignal=null
-outputBytes=21807
-outputSha256=1259d08e2a17c0c7e32a1316054865823e34b54cafbed3e4ca4e5475ec6e637b
+outputBytes=26607
+outputSha256=e26d641c65b523db4b12c76b17ef3e62021d8081142c2ab4e8748ba225c2ef91
 
 pull stdout:
 
 
 pull stderr:
-/sdcard/Download/bead-count-test-fixtures/native-excel-import-after-main-ui.xml: 1 file pulled, 0 skipped. 0.2 MB/s (21807 bytes in 0.126s)
+/sdcard/Download/bead-count-test-fixtures/native-excel-import-after-main-ui.xml: 1 file pulled, 0 skipped. 2.1 MB/s (26607 bytes in 0.012s)
 
 stdout:
 UI hierchary dumped to: /sdcard/Download/bead-count-test-fixtures/native-excel-import-after-main-ui.xml

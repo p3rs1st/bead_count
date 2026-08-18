@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T12:32:32.573Z",
+  "generatedAt": "2026-08-18T13:09:09.403Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-device-evidence.ts",
@@ -27,11 +27,11 @@
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "09a56446442d2f996c6bd31937d444ea9a849ccdd10b6016624675949772432a"
+      "sha256": "88d13e77ff1bcf0c85fd1447dc66b3b887181edec0599b8ef61b07bb78a00697"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "18124d68f83e701a6b1bc4d6a7616fea2f5d55295b12abf776360157aee85a0f"
+      "sha256": "67846def05f89532bbef1462359ce80cd1620f24a1de11a01f177475efd2381e"
     }
   ],
   "appSourceFingerprint": {
@@ -90,7 +90,7 @@
   "selectedSerial": "10.76.222.119:41173",
   "androidSdk": {
     "root": "/data00/home/liucaiyu/Android/Sdk",
-    "rootSource": "default",
+    "rootSource": "ANDROID_SDK_ROOT",
     "defaultRoot": "/data00/home/liucaiyu/Android/Sdk",
     "adbPath": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb",
     "adbExists": true
@@ -101,7 +101,7 @@
       {
         "serial": "10.76.222.119:41173",
         "state": "device",
-        "raw": "10.76.222.119:41173    device product:dada model:24129PN74C device:dada transport_id:3"
+        "raw": "10.76.222.119:41173    device product:dada model:24129PN74C device:dada transport_id:1"
       }
     ],
     "onlineDeviceCount": 1,
@@ -113,10 +113,10 @@
     "packageInstalled": true,
     "mainActivityForeground": true,
     "currentFocus": [
-      "mCurrentFocus=Window{80cbfe9 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity}",
-      "  mFocusedApp=ActivityRecord{1f3a8fb u0 com.anonymous.bead_count/.MainActivity t15863}"
+      "mCurrentFocus=Window{4e751a1 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity}",
+      "  mFocusedApp=ActivityRecord{41e5218 u0 com.anonymous.bead_count/.MainActivity t15864}"
     ],
-    "pidof": "4927"
+    "pidof": "16507"
   },
   "device": {
     "props": [
@@ -162,7 +162,7 @@
   "screenshot": {
     "path": "docs/test-cases/native-device-evidence/current-screen.png",
     "present": true,
-    "bytes": 265722,
+    "bytes": 291037,
     "validPng": true,
     "width": 1200,
     "height": 2670
@@ -170,10 +170,10 @@
   "uiHierarchy": {
     "path": "docs/test-cases/native-device-evidence/current-ui.xml",
     "present": true,
-    "bytes": 22611,
+    "bytes": 26528,
     "validXml": true,
-    "nodeCount": 63,
-    "textLikeAttributeCount": 56
+    "nodeCount": 74,
+    "textLikeAttributeCount": 66
   },
   "assessment": {
     "deviceEvidenceReady": true,

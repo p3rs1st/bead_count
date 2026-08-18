@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T12:32:33.869Z",
+  "generatedAt": "2026-08-18T13:09:43.215Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-next-actions.ts",
@@ -31,15 +31,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-      "sha256": "e3e9ae63cddf039e9d1e66befbb93e7ac2aaaccbcae8450afc9f9b00f714db8a"
+      "sha256": "749e57bd25104dcad2099214023b29cd079e9646e0a4db992597dbef54454db2"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "18124d68f83e701a6b1bc4d6a7616fea2f5d55295b12abf776360157aee85a0f"
+      "sha256": "67846def05f89532bbef1462359ce80cd1620f24a1de11a01f177475efd2381e"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "440c688091f3f3109bcee2a92f9302ad9a505f8d5ee61d6d97c5900cfb2b41f5"
+      "sha256": "86eb1e6843526b69bdc16e8a8628158b80422c049bd98809985edca96b220bb1"
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
@@ -59,7 +59,7 @@
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "589486750a8d7d460633f7d9728ce7a0e685b21e3086a708618022a8f6f2da48"
+      "sha256": "3d4c76239e2bd0762c6bd5241210b19993e794142d0a9c5ff2f2fdaed9286e76"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
@@ -157,20 +157,6 @@
         "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
         "nextCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
         "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt from observed results, and only then use it in completed-candidate evidence."
-      },
-      {
-        "caseId": "native-excel-import",
-        "path": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
-        "kind": "notes",
-        "action": "recapture_on_current_app_source",
-        "observedFingerprints": [
-          "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
-        ],
-        "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
-        "notesTemplate": "docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt",
-        "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
-        "nextCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
-        "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-excel-import-notes.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-excel-import-notes.txt from observed results, and only then use it in completed-candidate evidence."
       },
       {
         "caseId": "native-backup-import",
@@ -404,14 +390,13 @@
       "caseIds": [
         "native-pattern-generated-grid",
         "native-pattern-downloaded-webp",
-        "native-excel-import",
         "native-backup-import",
         "native-export-share-sheets",
         "native-runtime-responsiveness",
         "human-visual-review"
       ],
-      "caseCount": 7,
-      "commandCount": 27,
+      "caseCount": 6,
+      "commandCount": 23,
       "dryRunCommand": "STALE_SOURCE_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
       "executionPreflightCommand": "STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
       "interactiveExecutionCommand": "STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
@@ -616,14 +601,13 @@
         "caseIds": [
           "native-pattern-generated-grid",
           "native-pattern-downloaded-webp",
-          "native-excel-import",
           "native-backup-import",
           "native-export-share-sheets",
           "native-runtime-responsiveness",
           "human-visual-review"
         ],
-        "caseCount": 7,
-        "commandCount": 27,
+        "caseCount": 6,
+        "commandCount": 23,
         "dryRunCommand": "STALE_SOURCE_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
         "executionPreflightCommand": "STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
         "interactiveExecutionCommand": "STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
@@ -761,29 +745,15 @@
             "测试所有 UI",
             "测试用例尽可能覆盖"
           ],
-          "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+          "readyForResultEntry": "needs_manual_observations_and_candidate_apply",
           "candidateCheckStatus": "blocked_missing_evidence_files",
-          "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+          "candidateBlockedWhileCaseReports": "needs_manual_observations_and_candidate_apply",
           "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-excel-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-excel-import-notes.txt is completed.",
           "missingEvidenceCount": 0,
           "missingEvidence": [],
           "missingEvidenceRecoveryInstructions": [],
-          "staleAppSourceFingerprintRecoveryInstructionCount": 1,
-          "staleAppSourceFingerprintRecoveryInstructions": [
-            {
-              "path": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
-              "kind": "notes",
-              "action": "recapture_on_current_app_source",
-              "observedFingerprints": [
-                "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
-              ],
-              "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
-              "notesTemplate": "docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt",
-              "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
-              "nextCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
-              "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-excel-import-notes.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-excel-import-notes.txt from observed results, and only then use it in completed-candidate evidence."
-            }
-          ],
+          "staleAppSourceFingerprintRecoveryInstructionCount": 0,
+          "staleAppSourceFingerprintRecoveryInstructions": [],
           "missingRequiredEvidenceCount": 6,
           "missingRequiredStepCount": 8,
           "missingExpectedResultCount": 6,
