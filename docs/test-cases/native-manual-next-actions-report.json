@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T13:09:43.215Z",
+  "generatedAt": "2026-08-18T13:41:32.280Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-next-actions.ts",
@@ -31,47 +31,47 @@
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-      "sha256": "749e57bd25104dcad2099214023b29cd079e9646e0a4db992597dbef54454db2"
+      "sha256": "39bd2cfa34413da86946370953540c41dce33f5b616200782a0468a047c9b593"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "67846def05f89532bbef1462359ce80cd1620f24a1de11a01f177475efd2381e"
+      "sha256": "e16973bce180846c945f4a629c9b851bc45e9df7543c7af568a2f24aad364da8"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "86eb1e6843526b69bdc16e8a8628158b80422c049bd98809985edca96b220bb1"
+      "sha256": "10a158dd58e09c69747276619c0ffd901c06d7b51d84d0c50190fea42860841f"
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "3ca6e1845a78375e6144e619f7e2799f2bf4df70c48f7790f25d0b14518a01ca"
+      "sha256": "c678d14bc0cc5fdcbeab80a8e5602f17119a061ff6f41961f95179fd23b4d924"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "180b83c57c39049878468daed0538236c604bbeae8108249de9f6c85fa5c663e"
+      "sha256": "46dd0de5005324c059660a7eed77de358d135105f54038a04b39ba6f1ea5e20a"
     },
     {
       "file": "docs/test-cases/native-target-signal-report.json",
-      "sha256": "20d77c19472aa417230dd4f457222e585b6d2c73135362ab98077b1ec1714c98"
+      "sha256": "5ec2b9935a0cfac9ff7aa08c03ea437f7a3979c830f5e0adf1f3c312f4a8b754"
     },
     {
       "file": "docs/test-cases/wireless-adb-target-report.json",
-      "sha256": "4e20b03cc72ed2402436f6524e42164bce3a359eb3b53412de9e78a557ca7f75"
+      "sha256": "edc3c17593e39d74a623e7197964be570aeb2aa1f7c2b6c10e1757a92fd65eef"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "3d4c76239e2bd0762c6bd5241210b19993e794142d0a9c5ff2f2fdaed9286e76"
+      "sha256": "b757bc9ce384574e2157263510129b2d2c2a70999408244e69be2b3bb51460ae"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "92a9dc135f2db64c9ba53cfbdaf5586576d20e60a71df9bfb6bdd12c3d030ed6"
+      "sha256": "ff430c81e0a2c68671eeba323c01b1ed42c80d8fe6cb1c174cef173aa0c9fc26"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "3155271047ba344e269684d0ed5f07d0e0728195f407a0973932af531160815e"
+      "sha256": "689889666408ff809121d9c491cd1de9f89def753a65a106010af76d02989faa"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "9b7075563d34be74f9002c5ca6fe215e73bb7f9a8bcbb2d04c529e905dbeabff"
+      "sha256": "640bb84e7c0ff066e47dcfa6b933fe76a412d96c311756b4ae64f137afccda8f"
     }
   ],
   "manualPlanReport": {
@@ -100,23 +100,23 @@
   "passed": true,
   "status": "missing_native_manual_evidence",
   "rerunGate": {
-    "status": "native_target_signal_available",
-    "shouldRepeatBlockedNativeAttempts": true,
-    "hasOnlineAdbDevice": true,
+    "status": "blocked_until_new_native_target_signal",
+    "shouldRepeatBlockedNativeAttempts": false,
+    "hasOnlineAdbDevice": false,
     "hasHardwareAcceleratedEmulator": false,
     "acceptableNewSignals": [
       "An adb device reports state=device and can launch the app UI.",
       "The host exposes /dev/kvm and emulator -accel-check succeeds.",
       "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
     ],
-    "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
+    "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
   },
   "currentBlockers": {
-    "localUnblockerAvailable": true,
-    "onlineDeviceCount": 1,
-    "deviceEvidenceStatus": "evidence_collected",
-    "fixtureStagingStatus": "staged",
-    "appLaunchPrepStatus": "launched",
+    "localUnblockerAvailable": false,
+    "onlineDeviceCount": 0,
+    "deviceEvidenceStatus": "blocked",
+    "fixtureStagingStatus": "blocked",
+    "appLaunchPrepStatus": "blocked",
     "manualCasesStillRequired": true
   },
   "totals": {
@@ -279,11 +279,13 @@
       }
     ],
     "recommendedConnectedDeviceSequence": [
-      "npm run test:native-unblocker",
+      "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
       "npm run test:wireless-adb-target",
       "WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
       "WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
       "WIRELESS_ADB_RETRY_HISTORICAL=1 RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
+      "npm run test:native-target-signal",
+      "npm run test:native-unblocker",
       "npm run test:native-target-signal",
       "npm run test:native-manual-session-script",
       "npm run native-manual-post-signal-check",
@@ -459,8 +461,8 @@
   "recommendedSequence": [
     {
       "phase": "connect-target",
-      "status": "native_target_available_manual_validation_can_start",
-      "detail": "At least one adb device is online or the emulator reports hardware acceleration.",
+      "status": "no_current_local_native_unblocker_available",
+      "detail": "No adb device is online, /dev/kvm is unavailable, emulator acceleration check fails, and prior persisted-package plus quick-capture probes did not produce usable app UI.",
       "recommendedAdbCommand": "adb",
       "recommendedAdbCommandSource": "bootstrapped Android SDK platform-tools PATH",
       "fallbackAdbCommand": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb",
@@ -469,51 +471,65 @@
       "hostCapabilityCommand": "npm run test:native-host-capability",
       "hostCapabilityReport": "docs/test-cases/native-host-capability-report.json",
       "rerunGate": {
-        "status": "native_target_signal_available",
-        "shouldRepeatBlockedNativeAttempts": true,
-        "hasOnlineAdbDevice": true,
+        "status": "blocked_until_new_native_target_signal",
+        "shouldRepeatBlockedNativeAttempts": false,
+        "hasOnlineAdbDevice": false,
         "hasHardwareAcceleratedEmulator": false,
         "acceptableNewSignals": [
           "An adb device reports state=device and can launch the app UI.",
           "The host exposes /dev/kvm and emulator -accel-check succeeds.",
           "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
         ],
-        "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
+        "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
       },
       "unblockSequence": [
         {
+          "id": "wait-for-native-target",
+          "action": "Run the bounded native-target wait helper while connecting a real Android device, moving to a KVM-capable host, or providing a stable simulator session.",
+          "command": "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
+          "evidence": "docs/test-cases/native-target-signal-wait-report.json",
+          "executableNow": false
+        },
+        {
+          "id": "refresh-target-signal",
+          "action": "After the bounded wait helper observes a target signal, refresh the lightweight target-signal report.",
+          "command": "npm run test:native-target-signal",
+          "evidence": "docs/test-cases/native-target-signal-report.json",
+          "executableNow": false
+        },
+        {
           "id": "refresh-native-unblocker",
-          "action": "Refresh the full native unblocker gate now that a target signal is available.",
+          "action": "After a target signal appears, refresh the full native unblocker gate.",
           "command": "npm run test:native-unblocker",
           "evidence": "docs/test-cases/native-unblocker-report.json",
-          "executableNow": true
+          "executableNow": false
         },
         {
           "id": "confirm-target-signal",
-          "action": "Confirm the lightweight target-signal report mirrors the refreshed unblocker gate.",
+          "action": "Rerun the lightweight target-signal report and continue only when it mirrors the refreshed unblocker gate.",
           "command": "npm run test:native-target-signal",
           "evidence": "docs/test-cases/native-target-signal-report.json",
-          "executableNow": true
+          "executableNow": false
         },
         {
           "id": "refresh-native-manual-session-script",
-          "action": "Regenerate the phase-gated native/manual session helper before using the post-signal gate.",
+          "action": "After the refreshed target signal is confirmed, regenerate the phase-gated native/manual session helper.",
           "command": "npm run test:native-manual-session-script",
           "evidence": "docs/test-cases/native-manual-device-session.sh",
-          "executableNow": true
+          "executableNow": false
         },
         {
           "id": "run-native-manual-post-signal-check",
           "action": "Run the canonical post-signal native/manual gate refresh before preparing device fixtures.",
           "command": "npm run native-manual-post-signal-check",
           "evidence": "docs/test-cases/native-manual-session-preflight-report.json",
-          "executableNow": true
+          "executableNow": false
         }
       ]
     },
     {
       "phase": "wireless-adb-target",
-      "status": "wireless_or_usb_adb_target_available",
+      "status": "wireless_adb_guidance_only",
       "report": "docs/test-cases/wireless-adb-target-report.json",
       "markdown": "docs/test-cases/wireless-adb-target.md",
       "executionGate": {
@@ -522,8 +538,8 @@
         "defaultMode": "guidance_only_no_pair_or_connect",
         "missingInputs": []
       },
-      "localNativeTargetSignalAvailable": true,
-      "onlineDeviceCount": 1,
+      "localNativeTargetSignalAvailable": false,
+      "onlineDeviceCount": 0,
       "mdnsServiceCount": 0,
       "connectServiceCount": 0,
       "pairingServiceCount": 0,

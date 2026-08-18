@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T13:09:43.815Z",
+  "generatedAt": "2026-08-18T13:41:32.883Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-entry-checklist.ts",
@@ -39,15 +39,15 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "3ca6e1845a78375e6144e619f7e2799f2bf4df70c48f7790f25d0b14518a01ca"
+      "sha256": "c678d14bc0cc5fdcbeab80a8e5602f17119a061ff6f41961f95179fd23b4d924"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "67846def05f89532bbef1462359ce80cd1620f24a1de11a01f177475efd2381e"
+      "sha256": "e16973bce180846c945f4a629c9b851bc45e9df7543c7af568a2f24aad364da8"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "04f4f5462c168a06ad7e70894c31711bf20a96251031b6c71ae15520bf6e5fc1"
+      "sha256": "fe1a62c09b985cc51019331d8eedefa584111d15967838a64dfa380ac48c83e7"
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
@@ -55,30 +55,30 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-readiness-report.json",
-      "sha256": "709426709a40fa107cf324ec3ac9d14f5eb5cd9734657215f37a5fecaf428ab3"
+      "sha256": "c9559218a89cbd3d257732b347b125f585b16d65a435d8b36a1f3d9e9a5fd25b"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "1db959478b335cbcb76e4ab13a7090ef9ea93b8725b789fd8e258645a2250b05"
+      "sha256": "a760fdfa1566f36441590114d0b2df9787d697718753a12ab623670f785cc8c7"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "9b7075563d34be74f9002c5ca6fe215e73bb7f9a8bcbb2d04c529e905dbeabff"
+      "sha256": "640bb84e7c0ff066e47dcfa6b933fe76a412d96c311756b4ae64f137afccda8f"
     }
   ],
   "passed": true,
   "status": "missing_native_manual_evidence",
   "rerunGate": {
-    "status": "native_target_signal_available",
-    "shouldRepeatBlockedNativeAttempts": true,
-    "hasOnlineAdbDevice": true,
+    "status": "blocked_until_new_native_target_signal",
+    "shouldRepeatBlockedNativeAttempts": false,
+    "hasOnlineAdbDevice": false,
     "hasHardwareAcceleratedEmulator": false,
     "acceptableNewSignals": [
       "An adb device reports state=device and can launch the app UI.",
       "The host exposes /dev/kvm and emulator -accel-check succeeds.",
       "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
     ],
-    "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
+    "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
   },
   "appSourceFingerprint": {
     "algorithm": "sha256",

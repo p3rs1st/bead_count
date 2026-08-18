@@ -1,6 +1,6 @@
 # Native Manual Blocker Action Matrix
 
-Generated: 2026-08-18T11:58:48.219Z
+Generated: 2026-08-18T13:43:49.756Z
 
 This file is generated from `docs/test-cases/completion-audit-report.json` and is not completion evidence.
 
@@ -27,11 +27,11 @@ This file is generated from `docs/test-cases/completion-audit-report.json` and i
 ## Recapture Plan
 
 - Current app source fingerprint: 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27
-- Stale evidence files: 7
-- Artifact-level recapture actions: 7
-- Cases needing current app-source evidence: 7
+- Stale evidence files: 6
+- Artifact-level recapture actions: 6
+- Cases needing current app-source evidence: 6
 - Shortcut gate: `STALE_SOURCE_ONLY=1`
-- Shortcut covers 7 cases: native-pattern-generated-grid, native-pattern-downloaded-webp, native-excel-import, native-backup-import, native-export-share-sheets, native-runtime-responsiveness, human-visual-review
+- Shortcut covers 6 cases: native-pattern-generated-grid, native-pattern-downloaded-webp, native-backup-import, native-export-share-sheets, native-runtime-responsiveness, human-visual-review
 - Shortcut dry run: `STALE_SOURCE_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh`
 - Shortcut preflight: `STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh`
 - Shortcut interactive: `STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh`
@@ -42,7 +42,6 @@ This file is generated from `docs/test-cases/completion-audit-report.json` and i
 - Artifact-level recapture actions:
   - native-pattern-generated-grid: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt` -> `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`; Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt from observed results, and only then use it in completed-candidate evidence.
   - native-pattern-downloaded-webp: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt` -> `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence`; Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt from observed results, and only then use it in completed-candidate evidence.
-  - native-excel-import: `docs/test-cases/native-device-evidence/native-excel-import-notes.txt` -> `CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence`; Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-excel-import-notes.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-excel-import-notes.txt from observed results, and only then use it in completed-candidate evidence.
   - native-backup-import: `docs/test-cases/native-device-evidence/native-backup-import-notes.txt` -> `CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence`; Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-backup-import-notes.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-backup-import-notes.txt from observed results, and only then use it in completed-candidate evidence.
   - native-export-share-sheets: `docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt` -> `CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence`; Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt from observed results, and only then use it in completed-candidate evidence.
   - native-runtime-responsiveness: `docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt` -> `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence`; Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt from observed results, and only then use it in completed-candidate evidence.

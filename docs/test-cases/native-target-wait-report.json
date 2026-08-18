@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T11:59:46.872Z",
+  "generatedAt": "2026-08-18T13:14:02.782Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-target-wait.ts",
@@ -30,12 +30,12 @@
     "stdoutTail": [
       "> bead_count@1.0.0 native-target-wait",
       "> tsx scripts/wait-native-target-signal.ts",
-      "Native target wait progress: attempt=1/1, onlineAdb=1, devKvm=false, accel=false, signal=true",
-      "Native target wait native_target_signal_available: attempts=1, onlineAdb=1, devKvm=false, accel=false."
+      "Native target wait progress: attempt=1/1, onlineAdb=0, devKvm=false, accel=false, signal=false",
+      "Native target wait still_blocked: attempts=1, onlineAdb=0, devKvm=false, accel=false."
     ],
     "stderrTail": [],
     "tempReport": {
-      "status": "native_target_signal_available",
+      "status": "still_blocked",
       "attemptCount": 1,
       "maxAttempts": 1
     }
@@ -45,8 +45,8 @@
     "stdoutTail": [
       "> bead_count@1.0.0 native-target-wait",
       "> tsx scripts/wait-native-target-signal.ts",
-      "Native target wait progress: attempt=1/1, onlineAdb=1, devKvm=false, accel=false, signal=true",
-      "Native target wait native_target_signal_available: attempts=1, onlineAdb=1, devKvm=false, accel=false."
+      "Native target wait progress: attempt=1/1, onlineAdb=0, devKvm=false, accel=false, signal=false",
+      "Native target wait still_blocked: attempts=1, onlineAdb=0, devKvm=false, accel=false; preserved existing native_target_signal_available report with attempts=1."
     ],
     "stderrTail": [],
     "preservedWaitReport": "docs/test-cases/native-target-signal-wait-report.json"

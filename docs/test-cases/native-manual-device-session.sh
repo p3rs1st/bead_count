@@ -254,7 +254,7 @@ print_current_adb_state() {
 
 print_plan() {
   echo "Native/manual status: missing_native_manual_evidence"
-  echo "Generated report online adb devices: 1"
+  echo "Generated report online adb devices: 0"
   print_current_adb_state
   echo "Missing evidence files: 1"
   echo "Missing evidence file paths:"
@@ -265,10 +265,10 @@ print_plan() {
   echo "Fallback adb command: /data00/home/liucaiyu/Android/Sdk/platform-tools/adb (absolute Android SDK platform-tools path for shells that do not bootstrap PATH)"
   echo "Current app source fingerprint (sha256): 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
   echo "App source fingerprint files: App.tsx, app.json, package.json, package-lock.json, tsconfig.json, src/lib/files.ts, src/lib/inventory.ts, src/lib/palette.ts, src/lib/patternRecognition.ts, src/lib/storage.ts, src/lib/types.ts"
-  echo "Device-readiness blockers: device_evidence=blocked, fixture_staging=staged, app_launch=blocked"
-  echo "Native rerun gate: native_target_signal_available"
-  echo "Repeat blocked native attempts: true"
-  echo "Native rerun gate reason: A native target signal is currently available, so the native/manual capture sequence can be attempted."
+  echo "Device-readiness blockers: device_evidence=blocked, fixture_staging=blocked, app_launch=blocked"
+  echo "Native rerun gate: blocked_until_new_native_target_signal"
+  echo "Repeat blocked native attempts: false"
+  echo "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
   echo "Acceptable new native target signals:"
   echo '- An adb device reports state=device and can launch the app UI.'
   echo '- The host exposes /dev/kvm and emulator -accel-check succeeds.'
@@ -279,16 +279,16 @@ print_plan() {
   echo
   echo "Connected-device quick start:"
   echo '  1. Connect a real Android device or stable simulator that can launch the app UI.'
-  echo '  2. Run npm run test:native-unblocker; continue only when it reports a native target signal.'
+  echo '  2. Run NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait while connecting the target; it is wait evidence only, not completion evidence.'
   echo '  3. Run npm run test:wireless-adb-target to discover wireless adb services if USB adb is not already online.'
   echo '  4. If the device shows a pairing code, run WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target; the pair code is redacted from saved reports.'
   echo '  5. If the device is already paired, run WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target.'
   echo '  6. If a prior device endpoint may still be reusable, run WIRELESS_ADB_RETRY_HISTORICAL=1 RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target; it writes sidecar diagnostic evidence only.'
   echo '  7. Run npm run test:native-target-signal after a target signal appears.'
-  echo '  8. Run npm run test:native-manual-session-script to refresh the phase-gated session helper.'
-  echo '  9. Run npm run native-manual-post-signal-check; continue only when the post-signal gates pass.'
-  echo '  10. Run NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh.'
-  echo '  11. Run npm run test:native-manual-session-preflight.'
+  echo '  8. Run npm run test:native-unblocker; continue only when it reports a native target signal.'
+  echo '  9. Run npm run test:native-target-signal to confirm the target signal after unblocker refresh.'
+  echo '  10. Run npm run test:native-manual-session-script to refresh the phase-gated session helper.'
+  echo '  11. Run npm run native-manual-post-signal-check; continue only when the post-signal gates pass.'
   echo '  12. Run NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh'
   echo '  13. Rerun npm run test:native-manual-session-preflight after prepare.'
   echo '  14. Run NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh'
@@ -448,9 +448,9 @@ print_plan() {
   echo '    Candidate evidence uses canonical notes: yes'
   echo '    Candidate evidence uses notes template: no'
   echo '    Suggested completed candidate: docs/test-cases/manual-native-results.completed-candidate.json'
-  echo '    Result-entry status: stale_app_source_evidence_needs_recapture'
+  echo '    Result-entry status: needs_manual_observations_and_candidate_apply'
   echo '    Candidate checks: blocked_missing_evidence_files'
-  echo '    Candidate checks blocked while case reports: stale_app_source_evidence_needs_recapture'
+  echo '    Candidate checks blocked while case reports: needs_manual_observations_and_candidate_apply'
   echo '    Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-excel-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-excel-import-notes.txt is completed.'
   echo '    Missing evidence recovery: none'
   echo '    Evidence paths to list: 35'
@@ -573,8 +573,8 @@ print_plan() {
   echo 'Filtered preflight example: CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh'
   echo 'Filtered interactive capture example: CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label> RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh'
   echo 'Stale-source-only capture gate: STALE_SOURCE_ONLY=1'
-  echo 'Stale-source-only cases: 7'
-  echo 'Stale-source-only commands: 27'
+  echo 'Stale-source-only cases: 6'
+  echo 'Stale-source-only commands: 23'
   echo 'Stale-source-only rule: Use STALE_SOURCE_ONLY=1 to limit the capture helper to queue cases whose readyForResultEntry is stale_app_source_evidence_needs_recapture; rerun dry run and preflight before adb-backed capture.'
   echo 'Stale-source-only dry run example: STALE_SOURCE_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh'
   echo 'Stale-source-only preflight example: STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh'
@@ -582,11 +582,10 @@ print_plan() {
   echo 'Shortcut-excluded stale/invalid cases: 0'
   echo 'Shortcut-excluded commands: 0'
   echo 'Shortcut-excluded rule: Do not stop after STALE_SOURCE_ONLY=1 when this list is non-empty; these cases still have invalid capture artifacts but are excluded from the stale-source-only shortcut by a stronger result-entry blocker.'
-  echo 'Artifact-level stale app-source recapture actions: 7'
+  echo 'Artifact-level stale app-source recapture actions: 6'
   echo 'Artifact-level recapture rule: Do not edit stale fingerprints by hand; rerun each listed command on a real device or stable simulator and refresh canonical notes from observed results before completed-candidate evidence.'
   echo '  native-pattern-generated-grid: docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt -> CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt'
   echo '  native-pattern-downloaded-webp: docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt -> CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt'
-  echo '  native-excel-import: docs/test-cases/native-device-evidence/native-excel-import-notes.txt -> CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-excel-import-notes.txt'
   echo '  native-backup-import: docs/test-cases/native-device-evidence/native-backup-import-notes.txt -> CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-backup-import-notes.txt'
   echo '  native-export-share-sheets: docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt -> CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt'
   echo '  native-runtime-responsiveness: docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt -> CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence; notes docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt'
@@ -608,21 +607,21 @@ run_connect_target_guidance() {
   echo "Connect-target guidance only."
   echo 'Recommended adb command: adb (resolved from bootstrapped Android SDK platform-tools PATH)'
   echo 'Fallback adb command: /data00/home/liucaiyu/Android/Sdk/platform-tools/adb (absolute Android SDK platform-tools path for shells that do not bootstrap PATH)'
-  echo 'Native rerun gate: native_target_signal_available'
-  echo 'Repeat blocked native attempts: true'
-  echo 'Native rerun gate reason: A native target signal is currently available, so the native/manual capture sequence can be attempted.'
+  echo 'Native rerun gate: blocked_until_new_native_target_signal'
+  echo 'Repeat blocked native attempts: false'
+  echo 'Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.'
   echo "Connected-device quick start:"
   echo '  1. Connect a real Android device or stable simulator that can launch the app UI.'
-  echo '  2. Run npm run test:native-unblocker; continue only when it reports a native target signal.'
+  echo '  2. Run NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait while connecting the target; it is wait evidence only, not completion evidence.'
   echo '  3. Run npm run test:wireless-adb-target to discover wireless adb services if USB adb is not already online.'
   echo '  4. If the device shows a pairing code, run WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target; the pair code is redacted from saved reports.'
   echo '  5. If the device is already paired, run WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target.'
   echo '  6. If a prior device endpoint may still be reusable, run WIRELESS_ADB_RETRY_HISTORICAL=1 RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target; it writes sidecar diagnostic evidence only.'
   echo '  7. Run npm run test:native-target-signal after a target signal appears.'
-  echo '  8. Run npm run test:native-manual-session-script to refresh the phase-gated session helper.'
-  echo '  9. Run npm run native-manual-post-signal-check; continue only when the post-signal gates pass.'
-  echo '  10. Run NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh.'
-  echo '  11. Run npm run test:native-manual-session-preflight.'
+  echo '  8. Run npm run test:native-unblocker; continue only when it reports a native target signal.'
+  echo '  9. Run npm run test:native-target-signal to confirm the target signal after unblocker refresh.'
+  echo '  10. Run npm run test:native-manual-session-script to refresh the phase-gated session helper.'
+  echo '  11. Run npm run native-manual-post-signal-check; continue only when the post-signal gates pass.'
   echo '  12. Run NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh'
   echo '  13. Rerun npm run test:native-manual-session-preflight after prepare.'
   echo '  14. Run NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh'

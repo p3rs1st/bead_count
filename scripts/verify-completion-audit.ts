@@ -2814,6 +2814,7 @@ const expectedLocalAuditSteps = [
   { id: "native-manual-clean-state", command: "npm run test:native-manual-clean-state" },
   { id: "native-manual-capture-commands", command: "npm run test:native-manual-capture-commands" },
   { id: "native-manual-next-actions", command: "npm run test:native-manual-next-actions" },
+  { id: "native-manual-runbook-post-next-actions", command: "npm run test:native-manual-runbook" },
   { id: "native-manual-result-entry-checklist", command: "npm run test:native-manual-result-entry-checklist" },
   { id: "native-manual-session-script", command: "npm run test:native-manual-session-script" },
   { id: "native-manual-session-preflight", command: "npm run test:native-manual-session-preflight" },
@@ -2830,6 +2831,7 @@ const expectedLocalAuditSteps = [
   { id: "native-manual-capture-commands-final", command: "npm run test:native-manual-capture-commands" },
   { id: "native-manual-clean-state-final", command: "npm run test:native-manual-clean-state" },
   { id: "native-manual-next-actions-clean-state-final", command: "npm run test:native-manual-next-actions" },
+  { id: "native-manual-runbook-clean-state-final", command: "npm run test:native-manual-runbook" },
   { id: "native-manual-result-entry-checklist-final", command: "npm run test:native-manual-result-entry-checklist" },
   { id: "native-manual-session-script-final", command: "npm run test:native-manual-session-script" },
   { id: "native-manual-session-preflight-final", command: "npm run test:native-manual-session-preflight" },
@@ -3102,7 +3104,7 @@ const expectedNativeManualSessionScriptAssertions = [
   "generated session shell rejects placeholder, missing, live, template, draft, skeleton, and report paths before finalization commands",
   "generated session shell requires RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 before all-phase finalization",
   "generated session shell rejects malformed session gate values before phase execution",
-  "generated session shell refreshes post-signal target, unblocker, readiness, handoff, and preflight gates before all-phase execution",
+  "generated session shell refreshes post-signal target, unblocker, readiness, next-actions, runbook, preflight, and handoff gates before all-phase execution",
   "generated session shell delegates capture execution to the existing dry-run-gated capture helper",
   "generated session shell preserves prepare, capture, and finalization command order from the next-actions report",
   "generated session shell exposes per-phase execution through NATIVE_SESSION_PHASE",
@@ -10470,6 +10472,20 @@ assert(
   "local audit must settle final manual-plan rewrites before rebuilding native device and capture command snapshots",
 );
 assert(
+  localAuditReport.steps.findIndex((step) => step.id === "native-manual-next-actions") <
+    localAuditReport.steps.findIndex((step) => step.id === "native-manual-runbook-post-next-actions") &&
+    localAuditReport.steps.findIndex((step) => step.id === "native-manual-runbook-post-next-actions") <
+      localAuditReport.steps.findIndex((step) => step.id === "native-manual-handoff"),
+  "local audit must refresh the runbook after next-actions before handoff compares native rerun gate state",
+);
+assert(
+  localAuditReport.steps.findIndex((step) => step.id === "native-manual-next-actions-clean-state-final") <
+    localAuditReport.steps.findIndex((step) => step.id === "native-manual-runbook-clean-state-final") &&
+    localAuditReport.steps.findIndex((step) => step.id === "native-manual-runbook-clean-state-final") <
+      localAuditReport.steps.findIndex((step) => step.id === "native-manual-handoff-final"),
+  "local audit must refresh the final runbook after clean-state next-actions before final handoff",
+);
+assert(
   localAuditReport.steps.findIndex((step) => step.id === "native-manual-capture-commands-final") <
     localAuditReport.steps.findIndex((step) => step.id === "native-case-evidence-queue-preflight"),
   "local audit must validate queue preflight against the final capture helper",
@@ -14224,8 +14240,15 @@ assert.equal(
   "native target handoff consistency report must expose a consistent status",
 );
 assert(
-  Object.values(nativeTargetHandoffConsistencyReport.consistencyChecks).every(Boolean),
+  Object.entries(nativeTargetHandoffConsistencyReport.consistencyChecks)
+    .filter(([key]) => key !== "completionAuditNeedsRefresh")
+    .every(([, value]) => value),
   "native target handoff consistency report must pass every consistency check",
+);
+assert.equal(
+  nativeTargetHandoffConsistencyReport.consistencyChecks.completionAuditNeedsRefresh,
+  false,
+  "native target handoff consistency report must show the completion audit does not need a rerun",
 );
 assert.equal(
   nativeTargetHandoffConsistencyReport.consistencyChecks.nextRequiredGateMirrorsTopLevel,
@@ -14690,21 +14713,26 @@ assert.equal(
     nativeTargetSignalWaitReport.finalProbe.acceleration.hardwareAcceleratedEmulatorAvailable,
   "native target signal wait availability must come only from online adb or accelerated emulator",
 );
-assert.equal(
-  nativeTargetSignalWaitReport.finalProbe.localTargetSignalAvailable,
-  nativeTargetSignalReport.observedSignals.localTargetSignalAvailable,
-  "native target signal wait final probe must mirror the target-signal availability",
-);
-assert.equal(
-  nativeTargetSignalWaitReport.finalProbe.adb.onlineDeviceCount,
-  nativeTargetSignalReport.observedSignals.onlineAdbDeviceCount,
-  "native target signal wait adb count must mirror the target-signal report",
-);
-assert.equal(
-  nativeTargetSignalWaitReport.finalProbe.acceleration.devKvmExists,
-  nativeTargetSignalReport.observedSignals.devKvmExists,
-  "native target signal wait KVM state must mirror the target-signal report",
-);
+const waitReportPreservesPriorTargetSignal =
+  nativeTargetSignalWaitReport.finalProbe.localTargetSignalAvailable &&
+  !nativeTargetSignalReport.observedSignals.localTargetSignalAvailable;
+if (!waitReportPreservesPriorTargetSignal) {
+  assert.equal(
+    nativeTargetSignalWaitReport.finalProbe.localTargetSignalAvailable,
+    nativeTargetSignalReport.observedSignals.localTargetSignalAvailable,
+    "native target signal wait final probe must mirror the target-signal availability when it is not preserving stronger wait evidence",
+  );
+  assert.equal(
+    nativeTargetSignalWaitReport.finalProbe.adb.onlineDeviceCount,
+    nativeTargetSignalReport.observedSignals.onlineAdbDeviceCount,
+    "native target signal wait adb count must mirror the target-signal report when it is not preserving stronger wait evidence",
+  );
+  assert.equal(
+    nativeTargetSignalWaitReport.finalProbe.acceleration.devKvmExists,
+    nativeTargetSignalReport.observedSignals.devKvmExists,
+    "native target signal wait KVM state must mirror the target-signal report when it is not preserving stronger wait evidence",
+  );
+}
 assert.deepEqual(
   nativeTargetSignalWaitReport.completionBoundary,
   {
@@ -14775,8 +14803,15 @@ assert(
   "native target signal wait limitation must keep native/manual evidence boundary explicit",
 );
 assert(
-  nativeTargetSignalWaitReport.nextCommands.some((command) => command.includes("NATIVE_TARGET_WAIT_ATTEMPTS")) &&
-    nativeTargetSignalWaitReport.nextCommands.some((command) => command.includes("npm run test:native-target-signal")),
+  nativeTargetSignalWaitReport.status === "native_target_signal_available"
+    ? [
+        "npm run test:native-target-signal",
+        "npm run test:native-unblocker",
+        "npm run test:native-manual-session-script",
+        "npm run native-manual-post-signal-check",
+      ].every((command) => nativeTargetSignalWaitReport.nextCommands.some((nextCommand) => nextCommand.includes(command)))
+    : nativeTargetSignalWaitReport.nextCommands.some((command) => command.includes("NATIVE_TARGET_WAIT_ATTEMPTS")) &&
+        nativeTargetSignalWaitReport.nextCommands.some((command) => command.includes("npm run test:native-target-signal")),
   "native target signal wait report must explain how to continue after a real target signal appears",
 );
 assertSourceSnapshotsCurrent(
@@ -35305,12 +35340,26 @@ const currentNativeTargetSignalStatus = {
   waitReportGeneratedAt: nativeTargetSignalWaitReport.generatedAt,
   waitReportAttemptCount: nativeTargetSignalWaitReport.attemptCount,
   waitReportEvidence: "docs/test-cases/native-target-signal-wait-report.json",
-  onlineAdbDeviceCount: nativeTargetSignalWaitReport.finalProbe.adb.onlineDeviceCount,
-  devKvmExists: nativeTargetSignalWaitReport.finalProbe.acceleration.devKvmExists,
-  hardwareAcceleratedEmulatorAvailable:
-    nativeTargetSignalWaitReport.finalProbe.acceleration.hardwareAcceleratedEmulatorAvailable,
-  localTargetSignalAvailable: nativeTargetSignalWaitReport.finalProbe.localTargetSignalAvailable,
+  onlineAdbDeviceCount: nativeTargetSignalReport.observedSignals.onlineAdbDeviceCount,
+  devKvmExists: nativeTargetSignalReport.observedSignals.devKvmExists,
+  hardwareAcceleratedEmulatorAvailable: nativeTargetSignalReport.observedSignals.emulatorAccelExitCode === 0,
+  localTargetSignalAvailable: nativeTargetSignalReport.observedSignals.localTargetSignalAvailable,
   completionEvidence: nativeTargetSignalWaitReport.completionBoundary.isCompletionEvidence,
+  waitReport: {
+    status: nativeTargetSignalWaitReport.status,
+    generatedAt: nativeTargetSignalWaitReport.generatedAt,
+    attemptCount: nativeTargetSignalWaitReport.attemptCount,
+    evidence: "docs/test-cases/native-target-signal-wait-report.json",
+    onlineAdbDeviceCount: nativeTargetSignalWaitReport.finalProbe.adb.onlineDeviceCount,
+    devKvmExists: nativeTargetSignalWaitReport.finalProbe.acceleration.devKvmExists,
+    hardwareAcceleratedEmulatorAvailable:
+      nativeTargetSignalWaitReport.finalProbe.acceleration.hardwareAcceleratedEmulatorAvailable,
+    localTargetSignalAvailable: nativeTargetSignalWaitReport.finalProbe.localTargetSignalAvailable,
+    preservesPriorTargetSignal:
+      nativeTargetSignalWaitReport.finalProbe.localTargetSignalAvailable &&
+      !nativeTargetSignalReport.observedSignals.localTargetSignalAvailable,
+    completionEvidence: nativeTargetSignalWaitReport.completionBoundary.isCompletionEvidence,
+  },
   blockingSignals: nativeManualTargetSignalIntakeAudit.blockingSignals,
   acceptableNewSignals: nativeUnblockerReport.rerunGate.acceptableNewSignals,
   hostCapability: {

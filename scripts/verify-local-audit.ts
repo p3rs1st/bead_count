@@ -674,6 +674,13 @@ const steps: Step[] = [
     requiredArtifacts: ["docs/test-cases/native-manual-next-actions-report.json"],
   },
   {
+    id: "native-manual-runbook-post-next-actions",
+    command: "npm run test:native-manual-runbook",
+    purpose:
+      "Refresh the runbook after next-actions so handoff compares the same current native rerun gate.",
+    requiredArtifacts: ["docs/test-cases/native-manual-runbook-report.json"],
+  },
+  {
     id: "native-manual-result-entry-checklist",
     command: "npm run test:native-manual-result-entry-checklist",
     purpose:
@@ -806,6 +813,13 @@ const steps: Step[] = [
     purpose:
       "Refresh the next-actions report after the final queue, capture helper, and clean-state reports are current.",
     requiredArtifacts: ["docs/test-cases/native-manual-next-actions-report.json"],
+  },
+  {
+    id: "native-manual-runbook-clean-state-final",
+    command: "npm run test:native-manual-runbook",
+    purpose:
+      "Refresh the runbook after the final next-actions report so final handoff uses the same rerun gate snapshot.",
+    requiredArtifacts: ["docs/test-cases/native-manual-runbook-report.json"],
   },
   {
     id: "native-manual-result-entry-checklist-final",

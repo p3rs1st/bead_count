@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T12:32:10.529Z",
+  "generatedAt": "2026-08-18T13:14:01.323Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-target-signal.ts",
@@ -15,11 +15,11 @@
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "180b83c57c39049878468daed0538236c604bbeae8108249de9f6c85fa5c663e"
+      "sha256": "46dd0de5005324c059660a7eed77de358d135105f54038a04b39ba6f1ea5e20a"
     }
   ],
   "passed": true,
-  "status": "native_target_signal_available",
+  "status": "blocked_until_new_native_target_signal",
   "androidSdk": {
     "root": "/data00/home/liucaiyu/Android/Sdk",
     "rootSource": "default",
@@ -34,38 +34,31 @@
     "adbSignalMatches": true,
     "emulatorSignalMatches": true,
     "adbMdnsMatches": true,
-    "upstreamStatus": "native_target_signal_available",
-    "localStatus": "native_target_signal_available",
+    "upstreamStatus": "blocked_until_new_native_target_signal",
+    "localStatus": "blocked_until_new_native_target_signal",
     "refreshRequired": false,
     "refreshGuidance": "The lightweight target signal currently matches the refreshed native-unblocker gate."
   },
   "rerunGate": {
-    "status": "native_target_signal_available",
-    "shouldRepeatBlockedNativeAttempts": true,
-    "hasOnlineAdbDevice": true,
+    "status": "blocked_until_new_native_target_signal",
+    "shouldRepeatBlockedNativeAttempts": false,
+    "hasOnlineAdbDevice": false,
     "hasHardwareAcceleratedEmulator": false,
     "acceptableNewSignals": [
       "An adb device reports state=device and can launch the app UI.",
       "The host exposes /dev/kvm and emulator -accel-check succeeds.",
       "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
     ],
-    "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
+    "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
   },
   "observedSignals": {
     "adbCommand": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
     "adbExitCode": 0,
     "adbSignal": null,
-    "onlineAdbDeviceCount": 1,
-    "adbDevices": [
-      {
-        "serial": "10.76.222.119:41173",
-        "state": "device",
-        "raw": "10.76.222.119:41173    device product:dada model:24129PN74C device:dada transport_id:3"
-      }
-    ],
+    "onlineAdbDeviceCount": 0,
+    "adbDevices": [],
     "adbStdoutTail": [
-      "List of devices attached",
-      "10.76.222.119:41173    device product:dada model:24129PN74C device:dada transport_id:3"
+      "List of devices attached"
     ],
     "adbStderrTail": [],
     "adbMdnsCommand": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb mdns services",
@@ -103,22 +96,16 @@
       "accel"
     ],
     "emulatorAccelStderrTail": [],
-    "localTargetSignalAvailable": true
+    "localTargetSignalAvailable": false
   },
   "nextCommands": [
-    "npm run test:native-unblocker",
-    "npm run test:native-target-signal",
-    "npm run test:native-manual-session-script",
-    "npm run native-manual-post-signal-check",
-    "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
-    "npm run test:native-manual-session-preflight",
-    "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
-    "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
-    "npm run test:native-manual-result-entry-checklist",
-    "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
-    "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
-    "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
-    "npm run test:completion-audit"
+    "Run npm run test:native-host-capability to refresh host adb/KVM/emulator diagnostics; it writes docs/test-cases/native-host-capability-report.json and is not completion evidence.",
+    "Run npm run test:wireless-adb-target to discover wireless adb services; it writes docs/test-cases/wireless-adb-target-report.json and is not completion evidence.",
+    "If the device is already paired, run WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target.",
+    "If the device shows a pairing code, run WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target; the pair code is redacted from saved reports.",
+    "Do not repeat prior blocked native attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+    "Connect a real Android device or move to a host where /dev/kvm exists and emulator -accel-check succeeds.",
+    "Then run npm run test:native-target-signal, npm run test:native-unblocker, npm run test:native-target-signal, npm run test:native-manual-session-script, and npm run native-manual-post-signal-check before preparing device fixtures."
   ],
   "postSignalVerificationCommands": [
     "npm run test:native-target-signal",
@@ -165,32 +152,46 @@
   },
   "unblockSequence": [
     {
+      "id": "wait-for-native-target",
+      "action": "Run the bounded native-target wait helper while connecting a real Android device, moving to a KVM-capable host, or providing a stable simulator session.",
+      "command": "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
+      "evidence": "docs/test-cases/native-target-signal-wait-report.json",
+      "executableNow": false
+    },
+    {
+      "id": "refresh-target-signal",
+      "action": "After the bounded wait helper observes a target signal, refresh the lightweight target-signal report.",
+      "command": "npm run test:native-target-signal",
+      "evidence": "docs/test-cases/native-target-signal-report.json",
+      "executableNow": false
+    },
+    {
       "id": "refresh-native-unblocker",
-      "action": "Refresh the full native unblocker gate now that a target signal is available.",
+      "action": "After a target signal appears, refresh the full native unblocker gate.",
       "command": "npm run test:native-unblocker",
       "evidence": "docs/test-cases/native-unblocker-report.json",
-      "executableNow": true
+      "executableNow": false
     },
     {
       "id": "confirm-target-signal",
-      "action": "Confirm the lightweight target-signal report mirrors the refreshed unblocker gate.",
+      "action": "Rerun the lightweight target-signal report and continue only when it mirrors the refreshed unblocker gate.",
       "command": "npm run test:native-target-signal",
       "evidence": "docs/test-cases/native-target-signal-report.json",
-      "executableNow": true
+      "executableNow": false
     },
     {
       "id": "refresh-native-manual-session-script",
-      "action": "Regenerate the phase-gated native/manual session helper before using the post-signal gate.",
+      "action": "After the refreshed target signal is confirmed, regenerate the phase-gated native/manual session helper.",
       "command": "npm run test:native-manual-session-script",
       "evidence": "docs/test-cases/native-manual-device-session.sh",
-      "executableNow": true
+      "executableNow": false
     },
     {
       "id": "run-native-manual-post-signal-check",
       "action": "Run the canonical post-signal native/manual gate refresh before preparing device fixtures.",
       "command": "npm run native-manual-post-signal-check",
       "evidence": "docs/test-cases/native-manual-session-preflight-report.json",
-      "executableNow": true
+      "executableNow": false
     }
   ],
   "completionBoundary": {

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T11:59:01.161Z",
+  "generatedAt": "2026-08-18T13:41:52.402Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-readiness.ts",
@@ -19,45 +19,45 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "3ca6e1845a78375e6144e619f7e2799f2bf4df70c48f7790f25d0b14518a01ca"
+      "sha256": "c678d14bc0cc5fdcbeab80a8e5602f17119a061ff6f41961f95179fd23b4d924"
     },
     {
       "file": "docs/test-cases/android-emulator-probe-report.json",
-      "sha256": "9f6578beb4aa8f496e983b9fe8ff8c1c4523286f2e89e6e838f1738d654b66c8"
+      "sha256": "681385dfe5a4a452c3ff7cc79b7ff38dc624ef118db8b8fe1074c7bc1b4d6af6"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "18124d68f83e701a6b1bc4d6a7616fea2f5d55295b12abf776360157aee85a0f"
+      "sha256": "e16973bce180846c945f4a629c9b851bc45e9df7543c7af568a2f24aad364da8"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "cde76bae475f852f00dbc9fbac32d2dfd84230d979dff0099e1480f59bd28059"
+      "sha256": "fe1a62c09b985cc51019331d8eedefa584111d15967838a64dfa380ac48c83e7"
     },
     {
       "file": "docs/test-cases/native-manual-result-candidate-init-report.json",
-      "sha256": "3fd5bde56ad8c730c908d7f3ac5f5bdb40a5d2287b8de90a9cf290f3d1d3140f"
+      "sha256": "7caf2e318beb6f162b470ece84e759baf033fc9278f7be5d3f3f91a03d095278"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "b4b1655a6f21bc8142cc8c4eb2228de87c8d93d2542cc288d689ab6aa3cadf19"
+      "sha256": "4f95f34675e9bdc024a6211df48c60b86151964c6ffc8a052c5f93380f008fb2"
     }
   ],
-  "automatedNativeReady": true,
+  "automatedNativeReady": false,
   "manualExpoStartReady": true,
   "rerunGate": {
-    "status": "native_target_signal_available",
-    "shouldRepeatBlockedNativeAttempts": true,
-    "hasOnlineAdbDevice": true,
+    "status": "blocked_until_new_native_target_signal",
+    "shouldRepeatBlockedNativeAttempts": false,
+    "hasOnlineAdbDevice": false,
     "hasHardwareAcceleratedEmulator": false,
     "acceptableNewSignals": [
       "An adb device reports state=device and can launch the app UI.",
       "The host exposes /dev/kvm and emulator -accel-check succeeds.",
       "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
     ],
-    "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
+    "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
   },
   "readiness": {
-    "androidAutomatedReady": true,
+    "androidAutomatedReady": false,
     "iosAutomatedReady": false,
     "manualExpoStartReady": true
   },
@@ -99,11 +99,9 @@
   },
   "adbDevices": {
     "checked": true,
-    "connectedDeviceCount": 1,
-    "devices": [
-      "10.76.222.13:42401\tdevice"
-    ],
-    "note": "At least one Android device is visible to adb."
+    "connectedDeviceCount": 0,
+    "devices": [],
+    "note": "No adb-connected Android device is visible."
   },
   "environment": {
     "ANDROID_HOME": "",
@@ -640,16 +638,16 @@
     "defaultCandidateExists": false,
     "defaultSuggestedCandidateBlocked": true,
     "rerunGate": {
-      "status": "native_target_signal_available",
-      "shouldRepeatBlockedNativeAttempts": true,
-      "hasOnlineAdbDevice": true,
+      "status": "blocked_until_new_native_target_signal",
+      "shouldRepeatBlockedNativeAttempts": false,
+      "hasOnlineAdbDevice": false,
       "hasHardwareAcceleratedEmulator": false,
       "acceptableNewSignals": [
         "An adb device reports state=device and can launch the app UI.",
         "The host exposes /dev/kvm and emulator -accel-check succeeds.",
         "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
       ],
-      "reason": "A native target signal is currently available, so the native/manual capture sequence can be attempted."
+      "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
     }
   },
   "nativeManualCaseNextSteps": {
@@ -688,11 +686,11 @@
       {
         "id": "native-excel-import",
         "category": "native-inventory-import",
-        "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+        "readyForResultEntry": "needs_manual_observations_and_candidate_apply",
         "nextCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
         "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
         "candidateCheckStatus": "blocked_missing_evidence_files",
-        "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+        "candidateBlockedWhileCaseReports": "needs_manual_observations_and_candidate_apply",
         "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-excel-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-excel-import-notes.txt is completed.",
         "captureManifestInvalidArtifactCount": 0,
         "requiredFieldCount": 12,
@@ -769,8 +767,8 @@
     "sourceReport": "docs/test-cases/native-manual-evidence-gaps-report.json",
     "status": "missing_native_manual_evidence",
     "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
-    "caseCount": 7,
-    "staleEvidenceCount": 7,
+    "caseCount": 6,
+    "staleEvidenceCount": 6,
     "completionEvidence": false,
     "instruction": "Present native/manual files with stale App source fingerprints cannot be used as completion evidence. Recapture these cases on a connected target and rewrite canonical notes with the current fingerprint before result entry.",
     "shortcut": {
@@ -779,14 +777,13 @@
       "caseIds": [
         "native-pattern-generated-grid",
         "native-pattern-downloaded-webp",
-        "native-excel-import",
         "native-backup-import",
         "native-export-share-sheets",
         "native-runtime-responsiveness",
         "human-visual-review"
       ],
-      "caseCount": 7,
-      "commandCount": 27,
+      "caseCount": 6,
+      "commandCount": 23,
       "dryRunCommand": "STALE_SOURCE_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
       "executionPreflightCommand": "STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
       "interactiveExecutionCommand": "STALE_SOURCE_ONLY=1 RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
@@ -825,22 +822,6 @@
         "candidateCheckStatus": "blocked_missing_evidence_files",
         "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
         "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-pattern-downloaded-webp until every listed capture artifact exists and manual observations for docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt are complete."
-      },
-      {
-        "id": "native-excel-import",
-        "category": "native-inventory-import",
-        "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
-        "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
-        "staleEvidenceCount": 1,
-        "currentEvidenceCount": 4,
-        "staleEvidencePaths": [
-          "docs/test-cases/native-device-evidence/native-excel-import-notes.txt"
-        ],
-        "nextCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
-        "notesTemplate": "docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt",
-        "candidateCheckStatus": "blocked_missing_evidence_files",
-        "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
-        "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-excel-import until every listed capture artifact exists and manual observations for docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt are complete."
       },
       {
         "id": "native-backup-import",
@@ -911,11 +892,13 @@
   "recommendedNativeManualSession": {
     "preflightCommand": "npm run test:native-manual-session-preflight",
     "recommendedConnectedDeviceSequence": [
-      "npm run test:native-unblocker",
+      "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
       "npm run test:wireless-adb-target",
       "WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
       "WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
       "WIRELESS_ADB_RETRY_HISTORICAL=1 RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
+      "npm run test:native-target-signal",
+      "npm run test:native-unblocker",
       "npm run test:native-target-signal",
       "npm run test:native-manual-session-script",
       "npm run native-manual-post-signal-check",
@@ -957,6 +940,10 @@
   },
   "blockers": [
     {
+      "area": "android",
+      "reason": "Android SDK and AVD are installed, and the emulator probe result is adb_online_without_system_boot; automated Android validation still needs a boot-completed emulator target or a real device."
+    },
+    {
       "area": "ios",
       "reason": "Automated iOS native validation needs xcrun and an available simulator runtime."
     },
@@ -966,10 +953,11 @@
     }
   ],
   "nextActions": [
-    "Run the app on the available native target.",
+    "Use a host with hardware virtualization/KVM, extend the emulator boot path until it reports sys.boot_completed=1, or connect a real Android device.",
+    "Recapture 6 stale App source fingerprint native/manual case(s) before result entry; see staleAppSourceRecapture.cases for the first capture command per case.",
     "npm run test:native-manual-session-preflight",
-    "Execute the connected-device native/manual session sequence from recommendedNativeManualSession.",
-    "Record completed observations in a completed candidate and run readiness/apply commands."
+    "Alternatively run the Expo app on a real device and execute the connected-device native/manual session sequence from recommendedNativeManualSession.",
+    "Re-run npm run test:native-readiness, npm run test:manual-plan, and npm run test:completion-audit after results are recorded."
   ],
   "limitation": "This readiness report checks whether this machine can launch or support native validation and mirrors the current native/manual execution queue. It does not execute picker, share-sheet, gesture, responsiveness, or visual-review cases."
 }

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T11:43:52.494Z",
+  "generatedAt": "2026-08-18T13:36:49.633Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-wireless-adb-endpoint-reachability.ts",
@@ -25,47 +25,19 @@
       "docs/test-cases/wireless-adb-historical-retry-report.json"
     ],
     "endpoints": [
-      "10.76.222.13:42401",
       "10.90.213.85:34571",
       "10.90.213.85:35317",
       "10.90.213.85:35923",
       "10.90.213.85:44357"
     ],
-    "hostCount": 2,
+    "hostCount": 1,
     "hosts": [
-      "10.76.222.13",
       "10.90.213.85"
     ]
   },
   "probes": {
     "tcpTimeoutMs": 1500,
     "pingResults": [
-      {
-        "host": "10.76.222.13",
-        "route": {
-          "command": "ip route get 10.76.222.13",
-          "exitCode": 0,
-          "signal": null,
-          "stdoutTail": [
-            "10.76.222.13 via 10.37.124.1 dev eth0 src 10.37.126.54 uid 1001 ",
-            "    cache"
-          ],
-          "stderrTail": []
-        },
-        "ping": {
-          "command": "ping -c 2 -W 1 10.76.222.13",
-          "exitCode": 0,
-          "signal": null,
-          "stdoutTail": [
-            "PING 10.76.222.13 (10.76.222.13) 56(84) bytes of data.",
-            "64 bytes from 10.76.222.13: icmp_seq=1 ttl=49 time=1665 ms",
-            "--- 10.76.222.13 ping statistics ---",
-            "2 packets transmitted, 1 received, 50% packet loss, time 1004ms",
-            "rtt min/avg/max/mdev = 1665.227/1665.227/1665.227/0.000 ms, pipe 2"
-          ],
-          "stderrTail": []
-        }
-      },
       {
         "host": "10.90.213.85",
         "route": {
@@ -84,11 +56,11 @@
           "signal": null,
           "stdoutTail": [
             "PING 10.90.213.85 (10.90.213.85) 56(84) bytes of data.",
-            "64 bytes from 10.90.213.85: icmp_seq=1 ttl=48 time=45.9 ms",
-            "64 bytes from 10.90.213.85: icmp_seq=2 ttl=48 time=43.7 ms",
+            "64 bytes from 10.90.213.85: icmp_seq=1 ttl=48 time=41.1 ms",
+            "64 bytes from 10.90.213.85: icmp_seq=2 ttl=48 time=41.4 ms",
             "--- 10.90.213.85 ping statistics ---",
             "2 packets transmitted, 2 received, 0% packet loss, time 1001ms",
-            "rtt min/avg/max/mdev = 43.748/44.802/45.856/1.054 ms"
+            "rtt min/avg/max/mdev = 41.127/41.279/41.431/0.152 ms"
           ],
           "stderrTail": []
         }
@@ -96,28 +68,12 @@
     ],
     "tcpResults": [
       {
-        "endpoint": "10.76.222.13:42401",
-        "host": "10.76.222.13",
-        "port": 42401,
-        "status": "tcp_timeout",
-        "detail": "timeout_1500ms",
-        "durationMs": 1502
-      },
-      {
-        "endpoint": "10.76.222.13:5555",
-        "host": "10.76.222.13",
-        "port": 5555,
-        "status": "tcp_timeout",
-        "detail": "timeout_1500ms",
-        "durationMs": 1501
-      },
-      {
         "endpoint": "10.90.213.85:34571",
         "host": "10.90.213.85",
         "port": 34571,
         "status": "tcp_error",
         "detail": "ECONNREFUSED",
-        "durationMs": 42
+        "durationMs": 43
       },
       {
         "endpoint": "10.90.213.85:35317",
@@ -133,7 +89,7 @@
         "port": 35923,
         "status": "tcp_error",
         "detail": "ECONNREFUSED",
-        "durationMs": 42
+        "durationMs": 40
       },
       {
         "endpoint": "10.90.213.85:44357",
@@ -155,12 +111,11 @@
   },
   "summary": {
     "reachableHosts": [
-      "10.76.222.13",
       "10.90.213.85"
     ],
     "connectableEndpoints": [],
-    "historicalEndpointCount": 5,
-    "reachableHostCount": 2,
+    "historicalEndpointCount": 4,
+    "reachableHostCount": 1,
     "connectableEndpointCount": 0,
     "localNativeTargetSignalAvailable": false
   },

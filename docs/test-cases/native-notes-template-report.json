@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T11:59:00.183Z",
+  "generatedAt": "2026-08-18T13:41:51.427Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-notes-templates.ts",
@@ -35,11 +35,11 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "3ca6e1845a78375e6144e619f7e2799f2bf4df70c48f7790f25d0b14518a01ca"
+      "sha256": "c678d14bc0cc5fdcbeab80a8e5602f17119a061ff6f41961f95179fd23b4d924"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "09a56446442d2f996c6bd31937d444ea9a849ccdd10b6016624675949772432a"
+      "sha256": "39bb17de2ae25d3313c9ddabe2861b0086277c063d3b03edf44cba201cbc272c"
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
@@ -47,7 +47,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "18124d68f83e701a6b1bc4d6a7616fea2f5d55295b12abf776360157aee85a0f"
+      "sha256": "e16973bce180846c945f4a629c9b851bc45e9df7543c7af568a2f24aad364da8"
     }
   ],
   "passed": true,
@@ -152,9 +152,9 @@
       "requiredStepCount": 8,
       "expectedResultCount": 6,
       "requiredOutcomeNoteCount": 7,
-      "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
+      "readyForResultEntry": "needs_manual_observations_and_candidate_apply",
       "candidateCheckStatus": "blocked_missing_evidence_files",
-      "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
+      "candidateBlockedWhileCaseReports": "needs_manual_observations_and_candidate_apply",
       "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-excel-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-excel-import-notes.txt is completed.",
       "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
       "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",

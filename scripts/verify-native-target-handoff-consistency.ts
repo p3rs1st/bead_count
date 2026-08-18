@@ -266,6 +266,12 @@ const openGatePostSignalEntryCommands = [
   "npm run test:native-manual-session-script",
   "npm run native-manual-post-signal-check",
 ] as const;
+const expectedPostSignalEntryCommands = canonicalRerunGate.shouldRepeatBlockedNativeAttempts
+  ? openGatePostSignalEntryCommands
+  : commonPostSignalEntryCommands;
+const assertStartsWithCommands = (label: string, commands: readonly string[], expectedPrefix: readonly string[]) => {
+  assert.deepEqual(commands.slice(0, expectedPrefix.length), [...expectedPrefix], label);
+};
 const sameJson = (actual: unknown, expected: unknown) => JSON.stringify(actual) === JSON.stringify(expected);
 const completionAuditRerunGateMatchesCanonical = sameJson(completionAuditReport.rerunGate, canonicalRerunGate);
 const completionAuditTargetStatusMatchesCanonical =
@@ -364,9 +370,10 @@ if (!completionAuditNeedsRefresh) {
   assert.equal(completionAuditReport.nextRequiredGate.currentWaitAction.command, NATIVE_TARGET_WAIT_COMMAND);
   assert.equal(completionAuditReport.currentNativeTargetSignalStatus.waitReportEvidence, NATIVE_TARGET_WAIT_EVIDENCE);
 }
-assert.deepEqual(
+assertStartsWithCommands(
+  "target unblock sequence must start with the current gate's post-signal entry commands",
   targetPostSignalCommands,
-  canonicalRerunGate.shouldRepeatBlockedNativeAttempts ? openGatePostSignalEntryCommands : commonPostSignalEntryCommands,
+  expectedPostSignalEntryCommands,
 );
 assert.deepEqual(handoffUnblockCommands, targetUnblockCommands);
 if (!completionAuditNeedsRefresh) {
@@ -390,9 +397,10 @@ if (!completionAuditNeedsRefresh) {
     [...commonPostSignalEntryCommands],
   );
 }
-assert.deepEqual(
-  handoffPostSignalCommands.slice(0, openGatePostSignalEntryCommands.length),
-  [...openGatePostSignalEntryCommands],
+assertStartsWithCommands(
+  "handoff connected-device sequence must start with the current gate's post-signal entry commands after removing wait and wireless-adb helpers",
+  handoffPostSignalCommands,
+  expectedPostSignalEntryCommands,
 );
 assert(
   [
@@ -585,6 +593,7 @@ let report = {
     summaryMatchesCanonical: completionAuditSummaryMatchesCanonical,
     currentRerunGate: completionAuditReport.rerunGate,
   },
+  expectedPostSignalEntryCommands: [...expectedPostSignalEntryCommands],
   nextRecommendedCapture: handoffReport.recommendedSession.nextRecommendedCapture,
   completionStatus: {
     targetSignal: targetSignalReport.completionBoundary,

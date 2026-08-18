@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T11:43:45.867Z",
+  "generatedAt": "2026-08-18T13:13:57.213Z",
   "passed": true,
   "sourceSnapshots": [
     {
@@ -56,7 +56,7 @@
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
-      "sha256": "607d725f574fc97b97c8a6eb77618b883b4b20347d6aa5078bd4d213f2ea0b84"
+      "sha256": "2d4c0c38e71c7f1b44ee1b419397cfa8084c450cac5bb791d6d16e7b2c6e8684"
     }
   ],
   "sdk": {
@@ -158,10 +158,12 @@
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
-        "List of devices attached",
-        "10.76.222.13:42401     device product:PD2415M model:V2458A device:PD2415 transport_id:2"
+        "List of devices attached"
       ],
-      "stderrTail": []
+      "stderrTail": [
+        "* daemon not running; starting now at tcp:5037",
+        "* daemon started successfully"
+      ]
     }
   },
   "observedAttempt": {

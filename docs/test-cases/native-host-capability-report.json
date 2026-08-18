@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T11:43:47.349Z",
+  "generatedAt": "2026-08-18T13:13:58.758Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-host-capability.ts",
@@ -35,17 +35,10 @@
   "adb": {
     "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
     "exitCode": 0,
-    "devices": [
-      {
-        "serial": "10.76.222.13:42401",
-        "state": "device",
-        "raw": "10.76.222.13:42401     device product:PD2415M model:V2458A device:PD2415 transport_id:2"
-      }
-    ],
-    "onlineDeviceCount": 1,
+    "devices": [],
+    "onlineDeviceCount": 0,
     "stdoutTail": [
-      "List of devices attached",
-      "10.76.222.13:42401     device product:PD2415M model:V2458A device:PD2415 transport_id:2"
+      "List of devices attached"
     ],
     "stderrTail": []
   },
@@ -87,8 +80,8 @@
     ],
     "stderrTail": []
   },
-  "localNativeTargetSignalAvailable": true,
-  "recommendedRoute": "A local native target signal is available; run the native target gate sequence before native/manual evidence capture.",
+  "localNativeTargetSignalAvailable": false,
+  "recommendedRoute": "This guest does not expose vmx/svm CPU virtualization flags, so use a real Android device or move to a host with nested virtualization/KVM exposed.",
   "completionBoundary": {
     "isCompletionEvidence": false,
     "hostDiagnosticOnly": true,

@@ -259,9 +259,9 @@ execute_matched_commands() {
 validate_filters
 validate_gate_values
 
-echo "Native rerun gate: native_target_signal_available"
-echo "Repeat blocked native attempts: true"
-echo "Native rerun gate reason: A native target signal is currently available, so the native/manual capture sequence can be attempted."
+echo "Native rerun gate: blocked_until_new_native_target_signal"
+echo "Repeat blocked native attempts: false"
+echo "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
 echo "Current app source fingerprint (sha256): 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
 echo "App source fingerprint files: App.tsx, app.json, package.json, package-lock.json, tsconfig.json, src/lib/files.ts, src/lib/inventory.ts, src/lib/palette.ts, src/lib/patternRecognition.ts, src/lib/storage.ts, src/lib/types.ts"
 echo "Acceptable new native target signals:"
