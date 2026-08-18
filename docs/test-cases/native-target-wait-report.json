@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-18T15:23:21.766Z",
+  "generatedAt": "2026-08-18T15:55:33.305Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-target-wait.ts",
-      "sha256": "b2616205b02f530b4d2567a8f0764ca92ef59a3e69615ee2270086b4cafedd9d"
+      "sha256": "ccffc2eb4b9c26085ded9b5f45dd54875646624065ca3b51dea46558c238cc54"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/wait-native-target-signal.ts",
-      "sha256": "e06bc2dd219df7c003e859d8dec55ce225ebc6310ac030ad731ae131f89d33f8"
+      "sha256": "da84356d493320fbaed78cbacd7c5921e85af0d5cb2ac1ce18ef56d53ebca034"
     }
   ],
   "passed": true,
@@ -65,7 +65,7 @@
       "savedStatus": "native_target_signal_available",
       "savedAttemptCount": 1,
       "currentRunStatus": "still_blocked",
-      "currentRunAttemptCount": 1,
+      "currentRunAttemptCount": 120,
       "currentRunOnlineAdbDeviceCount": 0,
       "currentRunDevKvmExists": false,
       "currentRunHardwareAcceleratedEmulatorAvailable": false,
@@ -98,9 +98,9 @@
     "stderrTail": [
       "AssertionError [ERR_ASSERTION]: NATIVE_TARGET_WAIT_ATTEMPTS must be between 1 and 120",
       "    at readPositiveInteger (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:153:3)",
-      "    at run (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:245:23)",
-      "    at assert (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:384:1)",
-      "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:387:2)",
+      "    at run (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:268:23)",
+      "    at assert (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:407:1)",
+      "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:410:2)",
       "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
       "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
       "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
@@ -124,9 +124,9 @@
     "stderrTail": [
       "AssertionError [ERR_ASSERTION]: NATIVE_TARGET_WAIT_INTERVAL_SECONDS must be a positive integer",
       "    at readPositiveInteger (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:151:3)",
-      "    at run (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:246:27)",
-      "    at assert (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:384:1)",
-      "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:387:2)",
+      "    at run (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:269:27)",
+      "    at assert (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:407:1)",
+      "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:410:2)",
       "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
       "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
       "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
@@ -146,6 +146,7 @@
     "native target wait helper prints visible progress for each probe",
     "default single-probe wait preserves stronger saved wait evidence while refreshing metadata snapshots",
     "preserved saved wait evidence records the latest non-completion probe so stale target signals are not mistaken for current execution permission",
+    "short verifier probes do not downgrade a longer preserved still-blocked wait run",
     "single-probe verifier output is explicitly separated from the recommended 120-attempt native target wait command",
     "wait report status follows adb or hardware-accelerated emulator availability",
     "wait helper rejects invalid polling attempt and interval values",

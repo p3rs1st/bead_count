@@ -276,16 +276,29 @@ try {
     "native target wait evidence must require post-signal target/unblocker refresh",
   );
   if (waitReportAfterDefaultSingleProbe.preservedLatestRun) {
+    const previousPreservedLatestRun = waitReportBeforeDefaultSingleProbe.preservedLatestRun;
     assert.equal(
       waitReportAfterDefaultSingleProbe.preservedLatestRun.savedStatus,
       waitReportBeforeDefaultSingleProbe.status,
       "preserved wait metadata must record the saved wait status",
     );
-    assert.equal(
-      waitReportAfterDefaultSingleProbe.preservedLatestRun.currentRunAttemptCount,
-      1,
-      "default single-probe preserve metadata must record the latest one-attempt probe",
-    );
+    if (
+      previousPreservedLatestRun &&
+      previousPreservedLatestRun.currentRunStatus === "still_blocked" &&
+      previousPreservedLatestRun.currentRunAttemptCount > 1
+    ) {
+      assert.equal(
+        waitReportAfterDefaultSingleProbe.preservedLatestRun.currentRunAttemptCount,
+        previousPreservedLatestRun.currentRunAttemptCount,
+        "default single-probe preserve metadata must not downgrade a longer still-blocked wait run",
+      );
+    } else {
+      assert.equal(
+        waitReportAfterDefaultSingleProbe.preservedLatestRun.currentRunAttemptCount,
+        1,
+        "default single-probe preserve metadata must record the latest one-attempt probe when no stronger run exists",
+      );
+    }
     assert.equal(
       waitReportAfterDefaultSingleProbe.preservedLatestRun.currentRunStatus,
       waitReportAfterDefaultSingleProbe.preservedLatestRun.currentRunFinalProbe.localTargetSignalAvailable
@@ -400,6 +413,7 @@ try {
       "native target wait helper prints visible progress for each probe",
       "default single-probe wait preserves stronger saved wait evidence while refreshing metadata snapshots",
       "preserved saved wait evidence records the latest non-completion probe so stale target signals are not mistaken for current execution permission",
+      "short verifier probes do not downgrade a longer preserved still-blocked wait run",
       "single-probe verifier output is explicitly separated from the recommended 120-attempt native target wait command",
       "wait report status follows adb or hardware-accelerated emulator availability",
       "wait helper rejects invalid polling attempt and interval values",

@@ -186,6 +186,44 @@ const shouldPreserveExistingWaitReport = (existingReport: WaitReport | undefined
   return existingAttempts > nextAttempts;
 };
 
+const buildPreservedLatestRun = (existingReport: WaitReport, nextReport: WaitReport): NonNullable<WaitReport["preservedLatestRun"]> => ({
+  reason:
+    existingReport.status === "native_target_signal_available"
+      ? "existing_native_target_signal_available_report_preserved_to_avoid_downgrade"
+      : "longer_existing_still_blocked_report_preserved_to_avoid_replacing_it_with_a_shorter_probe",
+  preservedAt: String(nextReport.generatedAt),
+  savedStatus: existingReport.status,
+  savedAttemptCount: existingReport.attemptCount ?? existingReport.maxAttempts ?? 0,
+  currentRunStatus: nextReport.status,
+  currentRunAttemptCount: nextReport.attemptCount ?? nextReport.maxAttempts ?? 0,
+  currentRunMaxAttempts: nextReport.maxAttempts,
+  currentRunIntervalSeconds: nextReport.intervalSeconds,
+  currentRunFinalProbe: nextReport.finalProbe as ProbeResult | undefined,
+  currentRunIsCompletionEvidence: false,
+  requiresFreshTargetSignalReport: true,
+});
+
+const choosePreservedLatestRun = (
+  existingReport: WaitReport,
+  nextReport: WaitReport,
+): NonNullable<WaitReport["preservedLatestRun"]> => {
+  const existingPreserved = existingReport.preservedLatestRun;
+  const nextPreserved = buildPreservedLatestRun(existingReport, nextReport);
+  if (!existingPreserved) {
+    return nextPreserved;
+  }
+  if (existingPreserved.currentRunStatus === "still_blocked" && nextPreserved.currentRunStatus === "native_target_signal_available") {
+    return nextPreserved;
+  }
+  if (
+    existingPreserved.currentRunStatus === nextPreserved.currentRunStatus &&
+    existingPreserved.currentRunAttemptCount > nextPreserved.currentRunAttemptCount
+  ) {
+    return existingPreserved;
+  }
+  return nextPreserved;
+};
+
 const refreshPreservedWaitReportMetadata = (existingReport: WaitReport, nextReport: WaitReport): WaitReport => ({
   ...existingReport,
   recommendedWaitCommand: nextReport.recommendedWaitCommand,
@@ -198,22 +236,7 @@ const refreshPreservedWaitReportMetadata = (existingReport: WaitReport, nextRepo
   nextCommands: nextReport.nextCommands,
   completionBoundary: nextReport.completionBoundary,
   waitEvidenceBoundary: nextReport.waitEvidenceBoundary,
-  preservedLatestRun: {
-    reason:
-      existingReport.status === "native_target_signal_available"
-        ? "existing_native_target_signal_available_report_preserved_to_avoid_downgrade"
-        : "longer_existing_still_blocked_report_preserved_to_avoid_replacing_it_with_a_shorter_probe",
-    preservedAt: String(nextReport.generatedAt),
-    savedStatus: existingReport.status,
-    savedAttemptCount: existingReport.attemptCount ?? existingReport.maxAttempts ?? 0,
-    currentRunStatus: nextReport.status,
-    currentRunAttemptCount: nextReport.attemptCount ?? nextReport.maxAttempts ?? 0,
-    currentRunMaxAttempts: nextReport.maxAttempts,
-    currentRunIntervalSeconds: nextReport.intervalSeconds,
-    currentRunFinalProbe: nextReport.finalProbe as ProbeResult | undefined,
-    currentRunIsCompletionEvidence: false,
-    requiresFreshTargetSignalReport: true,
-  },
+  preservedLatestRun: choosePreservedLatestRun(existingReport, nextReport),
   limitation: nextReport.limitation,
 });
 
