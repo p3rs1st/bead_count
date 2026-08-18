@@ -756,6 +756,20 @@ type ResponsivenessProxyCompletionBoundary = {
   blockedUntil: string;
 };
 
+type CoreReportCompletionBoundary = {
+  isCompletionEvidence: boolean;
+  coreLogicAndFixtureOnly: boolean;
+  executesNativeRuntime: boolean;
+  executesNativeManualCases: boolean;
+  collectsNativeEvidence: boolean;
+  createsOrAppliesCompletedCandidate: boolean;
+  editsLiveManualResults: boolean;
+  clearsCompletionAuditBlockers: boolean;
+  requiresRealNativeManualEvidence: boolean;
+  requiresZeroBlockerCompletionAudit: boolean;
+  blockedUntil: string;
+};
+
 type VisualProxyCompletionBoundary = {
   isCompletionEvidence: boolean;
   savedScreenshotAnalysisOnly?: boolean;
@@ -846,6 +860,21 @@ const expectedResponsivenessProxyCompletionBoundary: ResponsivenessProxyCompleti
   requiresRealNativeManualEvidence: true,
   requiresZeroBlockerCompletionAudit: true,
   blockedUntil: "real native/manual responsiveness evidence plus zero-blocker completion audit",
+};
+
+const expectedCoreReportCompletionBoundary: CoreReportCompletionBoundary = {
+  isCompletionEvidence: false,
+  coreLogicAndFixtureOnly: true,
+  executesNativeRuntime: false,
+  executesNativeManualCases: false,
+  collectsNativeEvidence: false,
+  createsOrAppliesCompletedCandidate: false,
+  editsLiveManualResults: false,
+  clearsCompletionAuditBlockers: false,
+  requiresRealNativeManualEvidence: true,
+  requiresZeroBlockerCompletionAudit: true,
+  blockedUntil:
+    "real native/manual UI, gesture, responsiveness, visual review evidence plus completed candidate apply and zero-blocker completion audit",
 };
 
 const expectedVisualScreenshotProxyCompletionBoundary: VisualProxyCompletionBoundary = {
@@ -1054,6 +1083,34 @@ function assertResponsivenessProxyCompletionBoundary(reportName: string, boundar
     boundary.blockedUntil.includes("real native/manual responsiveness evidence") &&
       boundary.blockedUntil.includes("zero-blocker completion audit"),
     `${reportName} completion boundary must name real responsiveness evidence and final audit gates`,
+  );
+}
+
+function assertCoreReportCompletionBoundary(boundary: CoreReportCompletionBoundary) {
+  assert.deepEqual(
+    boundary,
+    expectedCoreReportCompletionBoundary,
+    "core report completion boundary must keep local core logic and fixtures separate from final native/manual completion evidence",
+  );
+  assert.equal(boundary.isCompletionEvidence, false, "core report must not be completion evidence");
+  assert.equal(boundary.coreLogicAndFixtureOnly, true, "core report must identify local core logic and fixture scope");
+  assert.equal(boundary.executesNativeRuntime, false, "core report must not execute native runtime flows");
+  assert.equal(boundary.executesNativeManualCases, false, "core report must not execute native/manual cases");
+  assert.equal(boundary.collectsNativeEvidence, false, "core report must not collect native evidence");
+  assert.equal(
+    boundary.createsOrAppliesCompletedCandidate,
+    false,
+    "core report must not create or apply completed candidates",
+  );
+  assert.equal(boundary.editsLiveManualResults, false, "core report must not edit live manual results");
+  assert.equal(boundary.clearsCompletionAuditBlockers, false, "core report must not clear completion audit blockers");
+  assert.equal(boundary.requiresRealNativeManualEvidence, true, "core report must require real native/manual evidence");
+  assert.equal(boundary.requiresZeroBlockerCompletionAudit, true, "core report must require zero-blocker completion audit");
+  assert(
+    boundary.blockedUntil.includes("real native/manual") &&
+      boundary.blockedUntil.includes("completed candidate apply") &&
+      boundary.blockedUntil.includes("zero-blocker completion audit"),
+    "core report completion boundary must name native/manual evidence, candidate apply, and final audit gates",
   );
 }
 
@@ -6094,6 +6151,8 @@ const coreReport = JSON.parse(readText("docs/test-cases/core-report.json")) as {
       error: string;
     };
   };
+  completionBoundary: CoreReportCompletionBoundary;
+  limitation: string;
 };
 const recognitionResponsivenessReport = JSON.parse(readText("docs/test-cases/recognition-responsiveness-report.json")) as {
   passed: boolean;
@@ -11056,6 +11115,13 @@ assert(
 );
 assertSourceSnapshotsCurrent("core report", coreReport.sourceSnapshots, expectedCoreSourceSnapshotFiles);
 assert.deepEqual(coreReport.commands, ["npm run typecheck", "npm run test:core"], "core report commands changed unexpectedly");
+assertCoreReportCompletionBoundary(coreReport.completionBoundary);
+assert(
+  /local core logic/.test(coreReport.limitation) &&
+    /does not execute native UI workflows/.test(coreReport.limitation) &&
+    /zero-blocker completion audit/.test(coreReport.limitation),
+  "core report limitation must keep local core coverage separate from native/manual completion evidence",
+);
 assert.deepEqual(
   coreReport.cases.inventory,
   [
@@ -39469,6 +39535,8 @@ let report = {
     core: {
       inventory: coreReport.inventoryResults,
       files: coreReport.fileResults,
+      completionBoundary: coreReport.completionBoundary,
+      limitation: coreReport.limitation,
       gridRecognition: {
         method: coreReport.recognitionResults.grid.method,
         confidence: coreReport.recognitionResults.grid.confidence,

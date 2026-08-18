@@ -1743,6 +1743,20 @@ const saveArtifacts = (
 ) => {
   mkdirSync(PATTERN_DIR, { recursive: true });
   const generatedAt = new Date().toISOString();
+  const completionBoundary = {
+    isCompletionEvidence: false,
+    coreLogicAndFixtureOnly: true,
+    executesNativeRuntime: false,
+    executesNativeManualCases: false,
+    collectsNativeEvidence: false,
+    createsOrAppliesCompletedCandidate: false,
+    editsLiveManualResults: false,
+    clearsCompletionAuditBlockers: false,
+    requiresRealNativeManualEvidence: true,
+    requiresZeroBlockerCompletionAudit: true,
+    blockedUntil:
+      "real native/manual UI, gesture, responsiveness, visual review evidence plus completed candidate apply and zero-blocker completion audit",
+  };
   const gridImagePath = path.join(PATTERN_DIR, "generated-grid-pattern.jpg");
   const variableCellGridImagePath = path.join(PATTERN_DIR, "generated-variable-cell-grid-pattern.jpg");
   const singleColorGridImagePath = path.join(PATTERN_DIR, "generated-single-color-grid-pattern.jpg");
@@ -1857,6 +1871,9 @@ const saveArtifacts = (
           error: recognition.zeroCountLegendError,
         },
       },
+      completionBoundary,
+      limitation:
+        "This verifier proves local core logic, generated pattern fixtures, workbook/backup parsing, and recognition priority. It does not execute native UI workflows, collect device evidence, apply completed native/manual results, or replace the zero-blocker completion audit.",
     }, null, 2)}\n`,
   );
 };

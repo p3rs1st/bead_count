@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-18T14:30:19.270Z",
+  "generatedAt": "2026-08-18T14:44:44.158Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-core.ts",
-      "sha256": "9c3778faa911c31d9d0e46eb080f5d5fa147b75a6dfef8ca572e7a6d85a74a1f"
+      "sha256": "8cc95c43afcdac56f1439a1d99cd968914240e80241eb9eec709fbb9a034cfa6"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -649,5 +649,19 @@
     "zeroCountLegend": {
       "error": "图纸色号栏识别不完整：检测到 2 个色号标签，成功读取 1 个。为避免错误扣减，未保存本次结果。请放大或裁正图纸后重试。"
     }
-  }
+  },
+  "completionBoundary": {
+    "isCompletionEvidence": false,
+    "coreLogicAndFixtureOnly": true,
+    "executesNativeRuntime": false,
+    "executesNativeManualCases": false,
+    "collectsNativeEvidence": false,
+    "createsOrAppliesCompletedCandidate": false,
+    "editsLiveManualResults": false,
+    "clearsCompletionAuditBlockers": false,
+    "requiresRealNativeManualEvidence": true,
+    "requiresZeroBlockerCompletionAudit": true,
+    "blockedUntil": "real native/manual UI, gesture, responsiveness, visual review evidence plus completed candidate apply and zero-blocker completion audit"
+  },
+  "limitation": "This verifier proves local core logic, generated pattern fixtures, workbook/backup parsing, and recognition priority. It does not execute native UI workflows, collect device evidence, apply completed native/manual results, or replace the zero-blocker completion audit."
 }
