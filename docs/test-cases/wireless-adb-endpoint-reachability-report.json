@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T17:37:10.644Z",
+  "generatedAt": "2026-08-18T17:52:51.494Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-wireless-adb-endpoint-reachability.ts",
@@ -56,11 +56,11 @@
           "signal": null,
           "stdoutTail": [
             "PING 10.90.213.85 (10.90.213.85) 56(84) bytes of data.",
-            "64 bytes from 10.90.213.85: icmp_seq=1 ttl=48 time=42.1 ms",
-            "64 bytes from 10.90.213.85: icmp_seq=2 ttl=48 time=41.2 ms",
+            "64 bytes from 10.90.213.85: icmp_seq=1 ttl=48 time=41.8 ms",
+            "64 bytes from 10.90.213.85: icmp_seq=2 ttl=48 time=40.7 ms",
             "--- 10.90.213.85 ping statistics ---",
             "2 packets transmitted, 2 received, 0% packet loss, time 1001ms",
-            "rtt min/avg/max/mdev = 41.160/41.653/42.147/0.493 ms"
+            "rtt min/avg/max/mdev = 40.748/41.264/41.780/0.516 ms"
           ],
           "stderrTail": []
         }
@@ -73,7 +73,7 @@
         "port": 34571,
         "status": "tcp_error",
         "detail": "ECONNREFUSED",
-        "durationMs": 42
+        "durationMs": 43
       },
       {
         "endpoint": "10.90.213.85:35317",
@@ -81,7 +81,7 @@
         "port": 35317,
         "status": "tcp_error",
         "detail": "ECONNREFUSED",
-        "durationMs": 41
+        "durationMs": 42
       },
       {
         "endpoint": "10.90.213.85:35923",
@@ -89,7 +89,7 @@
         "port": 35923,
         "status": "tcp_error",
         "detail": "ECONNREFUSED",
-        "durationMs": 41
+        "durationMs": 42
       },
       {
         "endpoint": "10.90.213.85:44357",
@@ -97,7 +97,7 @@
         "port": 44357,
         "status": "tcp_error",
         "detail": "ECONNREFUSED",
-        "durationMs": 41
+        "durationMs": 42
       },
       {
         "endpoint": "10.90.213.85:5555",
@@ -105,7 +105,7 @@
         "port": 5555,
         "status": "tcp_error",
         "detail": "ECONNREFUSED",
-        "durationMs": 41
+        "durationMs": 42
       }
     ]
   },

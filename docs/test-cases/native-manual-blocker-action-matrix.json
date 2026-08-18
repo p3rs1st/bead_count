@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T17:42:03.646Z",
+  "generatedAt": "2026-08-18T17:57:45.170Z",
   "passed": true,
   "sourceSnapshots": [
     {
@@ -16,15 +16,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "2af13f765db4154704d98edac7843eb5038d45c2cebbc089a57e68e3eaed80e9"
+      "sha256": "32cc0971a910b9686b744ad2c5e0139d090352f7d5bc0dece5b4537f317317f4"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "e33d33b29723ed7f9dace81e018abd1dbb25cc57e0953f52b46b004fc09b827d"
+      "sha256": "be604b2de4e5681e786941c5a6903154f385a1adaa0619d4efad402eb4f03486"
     },
     {
       "file": "docs/test-cases/native-manual-session-script-report.json",
-      "sha256": "ea245a364ca8c020fd72cd2ff2cc3722f150b801bf4371990dceb43110fb79b2"
+      "sha256": "e9f1e951f4523323475f7173e072c285544c615cf75a3ca1927d18b9dcaee2e9"
     }
   ],
   "summary": {
@@ -141,9 +141,9 @@
           },
           {
             "caseId": "native-excel-import",
-            "readyForResultEntry": "needs_manual_observations_and_candidate_apply",
+            "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
             "candidateCheckStatus": "blocked_missing_evidence_files",
-            "candidateBlockedWhileCaseReports": "needs_manual_observations_and_candidate_apply",
+            "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
             "firstBlockedCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
@@ -550,9 +550,9 @@
           },
           {
             "caseId": "native-excel-import",
-            "readyForResultEntry": "needs_manual_observations_and_candidate_apply",
+            "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
             "candidateCheckStatus": "blocked_missing_evidence_files",
-            "candidateBlockedWhileCaseReports": "needs_manual_observations_and_candidate_apply",
+            "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
             "firstBlockedCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
@@ -731,9 +731,9 @@
           },
           {
             "caseId": "native-excel-import",
-            "readyForResultEntry": "needs_manual_observations_and_candidate_apply",
+            "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
             "candidateCheckStatus": "blocked_missing_evidence_files",
-            "candidateBlockedWhileCaseReports": "needs_manual_observations_and_candidate_apply",
+            "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
             "firstBlockedCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
@@ -912,9 +912,9 @@
           },
           {
             "caseId": "native-excel-import",
-            "readyForResultEntry": "needs_manual_observations_and_candidate_apply",
+            "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
             "candidateCheckStatus": "blocked_missing_evidence_files",
-            "candidateBlockedWhileCaseReports": "needs_manual_observations_and_candidate_apply",
+            "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
             "firstBlockedCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
@@ -1093,9 +1093,9 @@
           },
           {
             "caseId": "native-excel-import",
-            "readyForResultEntry": "needs_manual_observations_and_candidate_apply",
+            "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
             "candidateCheckStatus": "blocked_missing_evidence_files",
-            "candidateBlockedWhileCaseReports": "needs_manual_observations_and_candidate_apply",
+            "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
             "firstBlockedCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
             "firstMissingCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
             "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
@@ -1305,13 +1305,13 @@
       "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
       "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
       "readyForResultEntryStatuses": [
-        "needs_manual_observations_and_candidate_apply"
+        "stale_app_source_evidence_needs_recapture"
       ],
       "candidateCheckStatuses": [
         "blocked_missing_evidence_files"
       ],
       "candidateBlockedWhileCaseReports": [
-        "needs_manual_observations_and_candidate_apply"
+        "stale_app_source_evidence_needs_recapture"
       ],
       "blockedUntil": "native target signal, session preflight, real capture evidence, completed candidate readiness, candidate apply, and zero-blocker completion audit all pass"
     },

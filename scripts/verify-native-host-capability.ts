@@ -32,7 +32,14 @@ const ADB = path.join(SDK_ROOT, "platform-tools", "adb");
 const EMULATOR = path.join(SDK_ROOT, "emulator", "emulator");
 const sourceSnapshotPaths = ["scripts/verify-native-host-capability.ts", "scripts/stableGeneratedReport.ts"] as const;
 
-const tail = (text: string, lines = 24) => text.trim().split(/\r?\n/).filter(Boolean).slice(-lines);
+const isVolatileAdbDaemonLine = (line: string) =>
+  /^\* daemon (?:not running; starting now at tcp:\d+|started successfully)$/.test(line.trim());
+const tail = (text: string, lines = 24) =>
+  text
+    .trim()
+    .split(/\r?\n/)
+    .filter((line) => line && !isVolatileAdbDaemonLine(line))
+    .slice(-lines);
 const sha256File = (relativePath: string) =>
   createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
 const buildSourceSnapshots = () =>
