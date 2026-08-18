@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T21:40:27.381Z",
+  "generatedAt": "2026-08-18T22:25:00.230Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
@@ -27,7 +27,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "a6e4d8db270945f963cf7c56337bc58e07e1085b63ff94cb4aad928178c0f944"
+      "sha256": "ee0cfe3188569a0cb9094158c807268370cb82ccfb473fc20c95ab09382b1b06"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -309,8 +309,8 @@
   },
   "caseEvidenceCapture": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
-    "status": "blocked",
-    "result": "native_rerun_gate_closed_for_case_capture",
+    "status": "not_requested",
+    "result": "no_case_selected_for_native_case_capture",
     "commandExamples": {
       "native-pattern-generated-grid": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
       "native-pattern-downloaded-webp": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence",
@@ -1453,11 +1453,11 @@
     "savedStatus": "native_target_signal_available",
     "currentRun": {
       "status": "still_blocked",
-      "attemptCount": 1,
-      "maxAttempts": 1,
-      "intervalSeconds": 1,
+      "attemptCount": 120,
+      "maxAttempts": 120,
+      "intervalSeconds": 5,
       "finalProbe": {
-        "checkedAt": "2026-08-18T21:39:32.797Z",
+        "checkedAt": "2026-08-18T21:59:24.254Z",
         "adb": {
           "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
           "exitCode": 0,

@@ -63,8 +63,8 @@ Saved wait-report context from `docs/test-cases/native-target-signal-wait-report
 
 - Saved wait report status: `native_target_signal_available`
 - Current wait run: `still_blocked`
-- Current wait attempts: `1/1`
-- Current wait interval: `1s`
+- Current wait attempts: `120/120`
+- Current wait interval: `5s`
 - Current wait signals: onlineAdb=`0`; devKvm=`false`; accel=`false`
 - Current wait completion evidence: `false`
 - Current wait requires fresh target signal report: `true`
