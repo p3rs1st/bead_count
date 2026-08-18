@@ -1,20 +1,19 @@
-$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.76.222.201:41231 shell uiautomator dump /sdcard/Download/bead-count-test-fixtures/native-zoom-gesture-viewer-closed-ui.xml
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:39409 shell uiautomator dump /sdcard/Download/bead-count-test-fixtures/native-zoom-gesture-viewer-closed-ui.xml
 exitCode=0
 signal=null
-$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.76.222.201:41231 pull /sdcard/Download/bead-count-test-fixtures/native-zoom-gesture-viewer-closed-ui.xml docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui.xml
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:39409 pull /sdcard/Download/bead-count-test-fixtures/native-zoom-gesture-viewer-closed-ui.xml docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui.xml
 pullExitCode=0
 pullSignal=null
-outputBytes=26022
-outputSha256=e513507a56d9d4ad2e54395bf7214d2676da02ba970aaa19fc28a37926a3c74f
+outputBytes=21807
+outputSha256=1259d08e2a17c0c7e32a1316054865823e34b54cafbed3e4ca4e5475ec6e637b
 
 pull stdout:
 
 
 pull stderr:
-/sdcard/Download/bead-count-test-fixtures/native-zoom-gesture-viewer-closed-ui.xml: 1 file pulled, 0 skipped. 4.5 MB/s (26022 bytes in 0.005s)
+/sdcard/Download/bead-count-test-fixtures/native-zoom-gesture-viewer-closed-ui.xml: 1 file pulled, 0 skipped. 0.2 MB/s (21807 bytes in 0.126s)
 
 stdout:
 UI hierchary dumped to: /sdcard/Download/bead-count-test-fixtures/native-zoom-gesture-viewer-closed-ui.xml
 
 stderr:
-

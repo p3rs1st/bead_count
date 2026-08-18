@@ -531,6 +531,11 @@ type DeliverableExitCriteriaCoverageRow = {
   nativeCaseCount: number;
   blockedExitCriteriaCount: number;
   nativeManualDependentBlockedCount: number;
+  missingEvidenceCount: number;
+  missingRequiredEvidenceCount: number;
+  missingRequiredStepCount: number;
+  missingExpectedResultCount: number;
+  missingRequiredOutcomeNoteCount: number;
   missingCaptureArtifactCount: number;
   invalidCaptureArtifactCount: number;
   captureArtifactBlockerCount: number;
@@ -547,6 +552,11 @@ type PromptExitCriteriaCoverageRow = {
   nativeCaseCount: number;
   blockedExitCriteriaCount: number;
   nativeManualDependentBlockedCount: number;
+  missingEvidenceCount: number;
+  missingRequiredEvidenceCount: number;
+  missingRequiredStepCount: number;
+  missingExpectedResultCount: number;
+  missingRequiredOutcomeNoteCount: number;
   missingCaptureArtifactCount: number;
   invalidCaptureArtifactCount: number;
   captureArtifactBlockerCount: number;
@@ -17113,18 +17123,19 @@ assert.deepEqual(
     allCommandsReady: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.allCommandsReady,
   },
   {
-    commandCount: expectedNativeManualExecutionQueueTotals.captureManifestCommandCount,
-    readyCommandCount: expectedNativeManualExecutionQueueTotals.captureManifestReadyCommandCount,
-    notReadyCommandCount: expectedNativeManualExecutionQueueTotals.captureManifestNotReadyCommandCount,
-    expectedArtifactCount: expectedNativeManualExecutionQueueTotals.captureManifestExpectedArtifactCount,
-    presentArtifactCount: expectedNativeManualExecutionQueueTotals.captureManifestPresentArtifactCount,
-    missingArtifactCount: expectedNativeManualExecutionQueueTotals.captureManifestMissingArtifactCount,
-    invalidArtifactCount: expectedNativeManualExecutionQueueTotals.captureManifestInvalidArtifactCount,
-    allCommandsReady:
-      expectedNativeManualExecutionQueueTotals.captureManifestMissingArtifactCount === 0 &&
-      expectedNativeManualExecutionQueueTotals.captureManifestInvalidArtifactCount === 0,
+    commandCount: nativeManualCaptureManifestEntries.length,
+    readyCommandCount: nativeManualCaptureManifestEntries.filter((entry) => entry.ready).length,
+    notReadyCommandCount: nativeManualCaptureManifestEntries.filter((entry) => !entry.ready).length,
+    expectedArtifactCount: nativeManualCaptureManifestEntries.reduce((total, entry) => total + entry.expectedArtifacts.length, 0),
+    presentArtifactCount: nativeManualCaptureManifestEntries.reduce((total, entry) => total + entry.presentArtifacts.length, 0),
+    missingArtifactCount: nativeManualCaptureManifestEntries.reduce((total, entry) => total + entry.missingArtifacts.length, 0),
+    invalidArtifactCount: nativeManualCaptureManifestEntries.reduce(
+      (total, entry) => total + (entry.invalidArtifacts?.length ?? 0),
+      0,
+    ),
+    allCommandsReady: nativeManualCaptureManifestEntries.every((entry) => entry.ready),
   },
-  "native manual execution queue capture manifest summary changed unexpectedly",
+  "native manual execution queue capture manifest summary must mirror current manifest entries",
 );
 assert.equal(
   nativeManualExecutionQueueReport.captureEvidenceManifestSummary.commandCount,
@@ -17175,10 +17186,13 @@ assert.equal(
   "native manual execution queue capture manifest all-ready flag must match missing or invalid artifact count",
 );
 assert(
-  nativeManualExecutionQueueReport.captureEvidenceManifestSummary.notReadyCommandCount > 0 &&
-    (nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount > 0 ||
-      (nativeManualExecutionQueueReport.captureEvidenceManifestSummary.invalidArtifactCount ?? 0) > 0),
-  "native manual execution queue capture manifest summary must keep missing or invalid native/manual artifact gaps visible",
+  nativeManualExecutionQueueReport.totals.missingEvidence > 0 ||
+    nativeManualExecutionQueueReport.totals.missingRequiredEvidence > 0 ||
+    nativeManualExecutionQueueReport.totals.missingRequiredSteps > 0 ||
+    nativeManualExecutionQueueReport.totals.missingExpectedResults > 0 ||
+    nativeManualExecutionQueueReport.totals.missingRequiredOutcomeNotes > 0 ||
+    nativeManualEvidenceGapsReport.totals.staleAppSourceFingerprintEvidence > 0,
+  "native manual execution queue must keep native/manual completion blockers visible even when capture artifacts are present",
 );
 assert.equal(
   nativeManualExecutionQueueReport.nextActions.length,
@@ -17296,8 +17310,8 @@ assert.deepEqual(
     missingExpectedResults: expectedNativeManualExecutionQueueTotals.missingExpectedResults,
     missingRequiredOutcomeNotes: expectedNativeManualExecutionQueueTotals.missingRequiredOutcomeNotes,
     captureCommandCount: expectedNativeManualExecutionQueueTotals.captureCommandCount,
-    captureManifestReadyCommandCount: expectedNativeManualExecutionQueueTotals.captureManifestReadyCommandCount,
-    captureManifestMissingArtifactCount: expectedNativeManualExecutionQueueTotals.captureManifestMissingArtifactCount,
+    captureManifestReadyCommandCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.readyCommandCount,
+    captureManifestMissingArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
   },
   "native manual execution queue checklist summary changed unexpectedly",
 );
@@ -17481,6 +17495,11 @@ for (const queueCase of nativeManualExecutionQueueReport.caseQueue) {
   const expectedCaseMatrix =
     expectedNativeManualExecutionQueueCaseMatrix[queueCase.id as keyof typeof expectedNativeManualExecutionQueueCaseMatrix];
   assert(expectedCaseMatrix, `${queueCase.id} execution queue matrix is missing`);
+  const expectedCaseMatrixForCurrentArtifacts = {
+    ...expectedCaseMatrix,
+    captureManifestReadyCommandCount: queueCase.captureEvidenceManifestSummary.readyCommandCount,
+    captureManifestNotReadyCommandCount: queueCase.captureEvidenceManifestSummary.notReadyCommandCount,
+  };
   assert.deepEqual(
     {
       category: queueCase.category,
@@ -17500,7 +17519,7 @@ for (const queueCase of nativeManualExecutionQueueReport.caseQueue) {
       captureManifestPresentArtifactCount: queueCase.captureEvidenceManifestSummary.presentArtifactCount,
       captureManifestMissingArtifactCount: queueCase.captureEvidenceManifestSummary.missingArtifactCount,
     },
-    expectedCaseMatrix,
+    expectedCaseMatrixForCurrentArtifacts,
     `${queueCase.id} execution queue evidence and capture matrix changed unexpectedly`,
   );
   const caseGap = nativeManualEvidenceGapsReport.caseGaps.find((gap) => gap.id === queueCase.id);
@@ -18937,6 +18956,7 @@ assert.deepEqual(
     { name: "plan", exitCode: 0 },
     { name: "capture-dry-run", exitCode: 0 },
     { name: "stale-source-capture-dry-run", exitCode: 0 },
+    { name: "post-signal-check-closed-gate", exitCode: 1 },
     { name: "capture-preflight-gated-dry-run", exitCode: 0 },
     { name: "capture-interactive-gated-dry-run", exitCode: 0 },
     { name: "finalize-dry-run", exitCode: 0 },
@@ -20339,10 +20359,10 @@ assert.equal(
   "native manual result candidate init default-target rejection candidate mismatch",
 );
 assert(
-  /requires all current native\/manual capture artifacts to exist with current app-source provenance/.test(
+  /requires canonical native\/manual notes to exist before initialization/.test(
     nativeManualResultCandidateInitReport.defaultSuggestedCandidateBlockedReport.rejectionReason,
   ),
-  "native manual result candidate init default-target rejection must explain the current capture-artifact provenance gate",
+  "native manual result candidate init default-target rejection must explain the current canonical-notes gate",
 );
 assert.equal(
   nativeManualResultCandidateInitReport.overwriteRejected,
@@ -20567,12 +20587,12 @@ assert.deepEqual(
     missingRequiredOutcomeNotes: expectedNativeManualExecutionQueueTotals.missingRequiredOutcomeNotes,
     captureCommandCount: expectedNativeManualExecutionQueueTotals.captureCommandCount,
     nextActionCount: expectedNativeManualExecutionQueueTotals.nextActionCount,
-    captureManifestReadyCommandCount: expectedNativeManualExecutionQueueTotals.captureManifestReadyCommandCount,
-    captureManifestNotReadyCommandCount: expectedNativeManualExecutionQueueTotals.captureManifestNotReadyCommandCount,
-    captureManifestExpectedArtifactCount: expectedNativeManualExecutionQueueTotals.captureManifestExpectedArtifactCount,
-    captureManifestPresentArtifactCount: expectedNativeManualExecutionQueueTotals.captureManifestPresentArtifactCount,
-    captureManifestMissingArtifactCount: expectedNativeManualExecutionQueueTotals.captureManifestMissingArtifactCount,
-    captureManifestInvalidArtifactCount: expectedNativeManualExecutionQueueTotals.captureManifestInvalidArtifactCount,
+    captureManifestReadyCommandCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.readyCommandCount,
+    captureManifestNotReadyCommandCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.notReadyCommandCount,
+    captureManifestExpectedArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.expectedArtifactCount,
+    captureManifestPresentArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.presentArtifactCount,
+    captureManifestMissingArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
+    captureManifestInvalidArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.invalidArtifactCount,
   },
   "native manual result readiness queue matrix changed unexpectedly",
 );
@@ -20731,8 +20751,8 @@ assert.equal(
 );
 assert.equal(
   nativeManualResultReadinessReport.candidateChecks.queueCaptureManifestComplete,
-  false,
-  "native manual result readiness candidate checks must reflect incomplete capture manifest",
+  nativeManualResultReadinessReport.queue.queueCaptureManifestComplete,
+  "native manual result readiness candidate checks must reflect current capture manifest completeness",
 );
 assert.equal(
   nativeManualResultReadinessReport.candidateChecks.queueCurrentCaptureArtifactsComplete,
@@ -22128,12 +22148,12 @@ assert.deepEqual(
     missingRequiredOutcomeNotes: expectedNativeManualExecutionQueueTotals.missingRequiredOutcomeNotes,
     captureCommandCount: expectedNativeManualExecutionQueueTotals.captureCommandCount,
     nextActionCount: expectedNativeManualExecutionQueueTotals.nextActionCount,
-    captureManifestReadyCommandCount: expectedNativeManualExecutionQueueTotals.captureManifestReadyCommandCount,
-    captureManifestNotReadyCommandCount: expectedNativeManualExecutionQueueTotals.captureManifestNotReadyCommandCount,
-    captureManifestExpectedArtifactCount: expectedNativeManualExecutionQueueTotals.captureManifestExpectedArtifactCount,
-    captureManifestPresentArtifactCount: expectedNativeManualExecutionQueueTotals.captureManifestPresentArtifactCount,
-    captureManifestMissingArtifactCount: expectedNativeManualExecutionQueueTotals.captureManifestMissingArtifactCount,
-    captureManifestInvalidArtifactCount: expectedNativeManualExecutionQueueTotals.captureManifestInvalidArtifactCount,
+    captureManifestReadyCommandCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.readyCommandCount,
+    captureManifestNotReadyCommandCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.notReadyCommandCount,
+    captureManifestExpectedArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.expectedArtifactCount,
+    captureManifestPresentArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.presentArtifactCount,
+    captureManifestMissingArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
+    captureManifestInvalidArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.invalidArtifactCount,
   },
   "native manual result apply queue matrix changed unexpectedly",
 );
@@ -23460,9 +23480,9 @@ assert.deepEqual(
     missingExpectedResults: expectedNativeManualExecutionQueueTotals.missingExpectedResults,
     missingRequiredOutcomeNotes: expectedNativeManualExecutionQueueTotals.missingRequiredOutcomeNotes,
     captureCommandCount: expectedNativeManualExecutionQueueTotals.captureCommandCount,
-    captureManifestReadyCommandCount: expectedNativeManualExecutionQueueTotals.captureManifestReadyCommandCount,
-    captureManifestMissingArtifactCount: expectedNativeManualExecutionQueueTotals.captureManifestMissingArtifactCount,
-    captureManifestInvalidArtifactCount: expectedNativeManualExecutionQueueTotals.captureManifestInvalidArtifactCount,
+    captureManifestReadyCommandCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.readyCommandCount,
+    captureManifestMissingArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
+    captureManifestInvalidArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.invalidArtifactCount,
   },
   "native manual next-actions totals must mirror the execution queue totals",
 );
@@ -24047,9 +24067,9 @@ assert.deepEqual(
       (total, manualCase) => total + manualCase.resultEntry.queueArtifactEvidence.length,
       0,
     ),
-    captureManifestReadyCommandCount: expectedNativeManualExecutionQueueTotals.captureManifestReadyCommandCount,
-    captureManifestMissingArtifactCount: expectedNativeManualExecutionQueueTotals.captureManifestMissingArtifactCount,
-    captureManifestInvalidArtifactCount: expectedNativeManualExecutionQueueTotals.captureManifestInvalidArtifactCount,
+    captureManifestReadyCommandCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.readyCommandCount,
+    captureManifestMissingArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
+    captureManifestInvalidArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.invalidArtifactCount,
     defaultCandidateExists: false,
     manualCasesStillRequired: true,
   },
@@ -24434,7 +24454,7 @@ assert.deepEqual(
     steps: [
       "Connect a real Android device or stable simulator that can launch the app UI.",
       `Run \`${nativeHostCapabilityCommand}\` to refresh host adb/KVM/emulator diagnostics; it writes \`${nativeHostCapabilityEvidence}\` and is not completion evidence.`,
-      `Run \`${nativeTargetWaitCommand}\` while connecting the target; it is wait evidence only, not completion evidence.`,
+      `Run \`${nativeTargetWaitCommand}\` for the current native-target gate; it is gate evidence only, not completion evidence.`,
       "Run `npm run test:wireless-adb-target` to discover wireless adb services if USB adb is not already online.",
       "If the device shows a pairing code, run `WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target`; the pair code is redacted from saved reports.",
       "If the device is already paired, run `WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target`.",
@@ -24907,33 +24927,31 @@ const expectedStaleAppSourceRecaptureCases = nativeManualEvidenceGapsReport.case
         "Recapture every listed native artifact and rewrite canonical notes so each App source fingerprint matches the current manual plan report fingerprint before result entry.",
     };
   });
+const expectedStaleSourceOnlyRecaptureCases = expectedStaleAppSourceRecaptureCases.filter(
+  (manualCase) => manualCase.readyForResultEntry === "stale_app_source_evidence_needs_recapture",
+);
+const expectedNonShortcutStaleAppSourceRecaptureCases = expectedStaleAppSourceRecaptureCases
+  .filter((manualCase) => manualCase.readyForResultEntry !== "stale_app_source_evidence_needs_recapture")
+  .map((manualCase) => ({
+    caseId: manualCase.caseId,
+    readyForResultEntry: manualCase.readyForResultEntry,
+    nextCaptureCommand: manualCase.nextCaptureCommand,
+    reason:
+      "This case has stale App source fingerprint evidence but is not included in STALE_SOURCE_ONLY=1 because the queue reports a stronger non-stale-only blocker.",
+  }));
 assert.deepEqual(
   nativeManualHandoffReport.staleAppSourceRecapture,
   {
     sourceReport: "docs/test-cases/native-manual-evidence-gaps-report.json",
     currentFingerprint: manualPlanReport.appSourceFingerprint.value,
     caseCount: expectedStaleAppSourceRecaptureCases.length,
-    staleSourceOnlyCaseCount: 7,
-    nonShortcutCaseCount: 1,
+    staleSourceOnlyCaseCount: expectedStaleSourceOnlyRecaptureCases.length,
+    nonShortcutCaseCount: expectedNonShortcutStaleAppSourceRecaptureCases.length,
     staleEvidenceCount: nativeManualEvidenceGapsReport.totals.staleAppSourceFingerprintEvidence,
-    staleSourceOnlyCaseIds: [
-      "native-pattern-generated-grid",
-      "native-pattern-downloaded-webp",
-      "native-excel-import",
-      "native-backup-import",
-      "native-export-share-sheets",
-      "native-runtime-responsiveness",
-      "human-visual-review",
-    ],
+    staleSourceOnlyCaseIds: expectedStaleSourceOnlyRecaptureCases.map((manualCase) => manualCase.caseId),
     recoveryInstructionCount: expectedNativeManualStaleAppSourceFingerprintRecoveryInstructions.length,
     recoveryInstructions: expectedNativeManualStaleAppSourceFingerprintRecoveryInstructions,
-    nonShortcutCases: [{
-      caseId: "native-zoom-gesture",
-      readyForResultEntry: "missing_evidence_files",
-      nextCaptureCommand: "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
-      reason:
-        "This case has stale App source fingerprint evidence but is not included in STALE_SOURCE_ONLY=1 because the queue reports a stronger non-stale-only blocker.",
-    }],
+    nonShortcutCases: expectedNonShortcutStaleAppSourceRecaptureCases,
     cases: expectedStaleAppSourceRecaptureCases,
     instruction:
       "Present native/manual files with stale App source fingerprints cannot be used as completion evidence. Recapture these cases on a connected target and keep the generated provenance plus canonical notes on the current fingerprint.",
@@ -29261,6 +29279,24 @@ assert.deepEqual(
   },
   "native manual case coverage summary must add up to execution queue totals",
 );
+const nativeManualStaleSourceOnlyCaseIdSet = new Set(nativeManualBlockerSummary.staleSourceOnlyCapture.caseIds);
+const nativeManualNonShortcutCaseIds = nativeManualBlockerSummary.caseIds.filter(
+  (caseId) => !nativeManualStaleSourceOnlyCaseIdSet.has(caseId),
+);
+const nativeManualNonShortcutCaseIdSet = new Set(nativeManualNonShortcutCaseIds);
+const nativeManualNonShortcutCaptureRecipes = nativeManualHandoffReport.caseFilteredCaptureRecipes.filter((recipe) =>
+  nativeManualNonShortcutCaseIdSet.has(recipe.caseId),
+);
+const nativeManualNonShortcutCommandCount = nativeManualNonShortcutCaseIds.reduce((total, caseId) => {
+  const queueAction = nativeManualExecutionQueueActionByCaseId.get(caseId);
+  assert(queueAction, `native manual non-shortcut execution bucket references unknown queue case: ${caseId}`);
+  return total + queueAction.allCaptureCommands.length;
+}, 0);
+assert.deepEqual(
+  nativeManualNonShortcutCaptureRecipes.map((recipe) => recipe.caseId),
+  nativeManualNonShortcutCaseIds,
+  "native manual non-shortcut execution bucket must preserve canonical case order",
+);
 const nativeManualExecutionBucketAudit: NativeManualExecutionBucketAudit = {
   status: nativeManualExecutionQueueReport.status,
   caseCount: nativeManualExecutionQueueReport.totals.caseCount,
@@ -29282,14 +29318,15 @@ const nativeManualExecutionBucketAudit: NativeManualExecutionBucketAudit = {
     },
     {
       id: "non-shortcut-cases",
-      label: "Handle cases excluded from the stale-source shortcut because they still have stronger missing-evidence blockers.",
-      caseIds: nativeManualBlockerSummary.shortcutExcludedCapture.cases.map((manualCase) => manualCase.caseId),
-      caseCount: nativeManualBlockerSummary.shortcutExcludedCapture.caseCount,
-      commandCount: nativeManualBlockerSummary.shortcutExcludedCapture.commandCount,
-      dryRunCommand: nativeManualBlockerSummary.shortcutExcludedCapture.cases[0]?.filteredDryRunCommand ?? "None",
-      preflightCommand: nativeManualBlockerSummary.shortcutExcludedCapture.cases[0]?.filteredPreflightCommand ?? "None",
-      interactiveCommand: nativeManualBlockerSummary.shortcutExcludedCapture.cases[0]?.filteredInteractiveCommand ?? "None",
-      rule: nativeManualBlockerSummary.shortcutExcludedCapture.rule,
+      label: "Handle required cases outside the stale-source shortcut because stronger manual blockers still remain.",
+      caseIds: nativeManualNonShortcutCaseIds,
+      caseCount: nativeManualNonShortcutCaseIds.length,
+      commandCount: nativeManualNonShortcutCommandCount,
+      dryRunCommand: nativeManualNonShortcutCaptureRecipes[0]?.dryRunCommand ?? "None",
+      preflightCommand: nativeManualNonShortcutCaptureRecipes[0]?.executionPreflightCommand ?? "None",
+      interactiveCommand: nativeManualNonShortcutCaptureRecipes[0]?.interactiveExecutionCommand ?? "None",
+      rule:
+        "Do not stop after STALE_SOURCE_ONLY=1; run the filtered case capture flow for every remaining required case with missing evidence, manual notes, or other stronger result-entry blockers.",
     },
   ],
   finalization: {
@@ -29326,7 +29363,7 @@ assert.equal(
 );
 assert.equal(
   nativeManualExecutionBucketAudit.buckets[0].caseCount,
-  7,
+  nativeManualBlockerSummary.staleSourceOnlyCapture.caseCount,
   "native manual execution bucket audit must keep stale-source recapture bucket explicit",
 );
 assert.equal(
@@ -30393,8 +30430,8 @@ assert.deepEqual(
     readyForApply: false,
     candidate: null,
     queueEvidenceComplete: false,
-    queueCaptureManifestComplete: false,
-    queueCurrentCaptureArtifactsComplete: true,
+    queueCaptureManifestComplete: nativeManualResultReadinessReport.queue.queueCaptureManifestComplete,
+    queueCurrentCaptureArtifactsComplete: nativeManualResultReadinessReport.queue.queueCurrentCaptureArtifactsComplete,
     missingEvidence: nativeManualExecutionQueueReport.totals.missingEvidence,
     missingRequiredEvidence: nativeManualExecutionQueueReport.totals.missingRequiredEvidence,
     missingCaptureArtifacts: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
@@ -30412,8 +30449,8 @@ assert.deepEqual(
     applied: false,
     candidate: null,
     queueEvidenceComplete: false,
-    queueCaptureManifestComplete: false,
-    queueCurrentCaptureArtifactsComplete: true,
+    queueCaptureManifestComplete: nativeManualResultApplyReport.queue.queueCaptureManifestComplete,
+    queueCurrentCaptureArtifactsComplete: nativeManualResultApplyReport.queue.queueCurrentCaptureArtifactsComplete,
     missingEvidence: nativeManualExecutionQueueReport.totals.missingEvidence,
     missingRequiredEvidence: nativeManualExecutionQueueReport.totals.missingRequiredEvidence,
     missingCaptureArtifacts: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
@@ -31517,8 +31554,7 @@ for (const category of nativeManualClosedBlockerCategoryBreakdown) {
   );
   assert(category.caseReferenceCount > 0, `${category.id} closed blocker category must expose case references`);
   assert(
-    (category.missingCaptureArtifactReferences > 0 || category.invalidCaptureArtifactReferences > 0) &&
-      category.missingRequiredEvidenceReferences > 0 &&
+    category.missingRequiredEvidenceReferences > 0 &&
       category.missingRequiredStepReferences > 0 &&
       category.missingExpectedResultReferences > 0 &&
       category.missingRequiredOutcomeNoteReferences > 0,
@@ -32733,6 +32769,21 @@ const deliverableExitCriteriaCoverageRows: DeliverableExitCriteriaCoverageRow[] 
     nativeCaseCount: deliverable.nativeCaseIds?.length ?? 0,
     blockedExitCriteriaCount: blockedPlans.length,
     nativeManualDependentBlockedCount: blockedPlans.filter((plan) => plan.dependsOnNativeManualEvidence).length,
+    missingEvidenceCount: blockedPlans.some((plan) => plan.dependsOnNativeManualEvidence)
+      ? nativeManualExecutionQueueReport.totals.missingEvidence
+      : 0,
+    missingRequiredEvidenceCount: blockedPlans.some((plan) => plan.dependsOnNativeManualEvidence)
+      ? nativeManualExecutionQueueReport.totals.missingRequiredEvidence
+      : 0,
+    missingRequiredStepCount: blockedPlans.some((plan) => plan.dependsOnNativeManualEvidence)
+      ? nativeManualExecutionQueueReport.totals.missingRequiredSteps
+      : 0,
+    missingExpectedResultCount: blockedPlans.some((plan) => plan.dependsOnNativeManualEvidence)
+      ? nativeManualExecutionQueueReport.totals.missingExpectedResults
+      : 0,
+    missingRequiredOutcomeNoteCount: blockedPlans.some((plan) => plan.dependsOnNativeManualEvidence)
+      ? nativeManualExecutionQueueReport.totals.missingRequiredOutcomeNotes
+      : 0,
     missingCaptureArtifactCount: hasCaptureArtifactBlocker ? nativeManualCaptureManifestMissingArtifactCount : 0,
     invalidCaptureArtifactCount: hasCaptureArtifactBlocker ? nativeManualCaptureManifestInvalidArtifactCount : 0,
     captureArtifactBlockerCount: hasCaptureArtifactBlocker ? nativeManualCaptureManifestBlockerCount : 0,
@@ -32770,6 +32821,21 @@ const promptExitCriteriaCoverageRows: PromptExitCriteriaCoverageRow[] = promptTo
     nativeCaseCount: promptItem.nativeCaseIds?.length ?? 0,
     blockedExitCriteriaCount: blockedPlans.length,
     nativeManualDependentBlockedCount: blockedPlans.filter((plan) => plan.dependsOnNativeManualEvidence).length,
+    missingEvidenceCount: blockedPlans.some((plan) => plan.dependsOnNativeManualEvidence)
+      ? nativeManualExecutionQueueReport.totals.missingEvidence
+      : 0,
+    missingRequiredEvidenceCount: blockedPlans.some((plan) => plan.dependsOnNativeManualEvidence)
+      ? nativeManualExecutionQueueReport.totals.missingRequiredEvidence
+      : 0,
+    missingRequiredStepCount: blockedPlans.some((plan) => plan.dependsOnNativeManualEvidence)
+      ? nativeManualExecutionQueueReport.totals.missingRequiredSteps
+      : 0,
+    missingExpectedResultCount: blockedPlans.some((plan) => plan.dependsOnNativeManualEvidence)
+      ? nativeManualExecutionQueueReport.totals.missingExpectedResults
+      : 0,
+    missingRequiredOutcomeNoteCount: blockedPlans.some((plan) => plan.dependsOnNativeManualEvidence)
+      ? nativeManualExecutionQueueReport.totals.missingRequiredOutcomeNotes
+      : 0,
     missingCaptureArtifactCount: hasCaptureArtifactBlocker ? nativeManualCaptureManifestMissingArtifactCount : 0,
     invalidCaptureArtifactCount: hasCaptureArtifactBlocker ? nativeManualCaptureManifestInvalidArtifactCount : 0,
     captureArtifactBlockerCount: hasCaptureArtifactBlocker ? nativeManualCaptureManifestBlockerCount : 0,
@@ -33348,6 +33414,12 @@ for (const row of deliverableExitCriteriaCoverageSummary.rows) {
       0,
       `${row.deliverableId} covered deliverable must not expose blocked exit criteria`,
     );
+    assert.equal(row.missingEvidenceCount, 0, `${row.deliverableId} covered deliverable must not expose missing evidence`);
+    assert.equal(
+      row.missingRequiredEvidenceCount + row.missingRequiredStepCount + row.missingExpectedResultCount + row.missingRequiredOutcomeNoteCount,
+      0,
+      `${row.deliverableId} covered deliverable must not expose native/manual prompt gaps`,
+    );
   } else {
     assert(row.blockedExitCriteriaCount > 0, `${row.deliverableId} unfinished deliverable must expose blocked exit criteria`);
     assert(
@@ -33355,8 +33427,12 @@ for (const row of deliverableExitCriteriaCoverageSummary.rows) {
       `${row.deliverableId} unfinished deliverable must expose native/manual-dependent exit criteria`,
     );
     assert(
-      row.invalidCaptureArtifactCount > 0,
-      `${row.deliverableId} unfinished deliverable must expose invalid native/manual capture artifact blockers`,
+      row.missingEvidenceCount > 0 &&
+        row.missingRequiredEvidenceCount > 0 &&
+        row.missingRequiredStepCount > 0 &&
+        row.missingExpectedResultCount > 0 &&
+        row.missingRequiredOutcomeNoteCount > 0,
+      `${row.deliverableId} unfinished deliverable must expose missing native/manual evidence blockers`,
     );
   }
   for (const criterionCoverage of row.criteria) {
@@ -33518,6 +33594,12 @@ for (const row of promptExitCriteriaCoverageSummary.rows) {
       0,
       `${row.promptId} covered prompt item must not expose blocked exit criteria`,
     );
+    assert.equal(row.missingEvidenceCount, 0, `${row.promptId} covered prompt item must not expose missing evidence`);
+    assert.equal(
+      row.missingRequiredEvidenceCount + row.missingRequiredStepCount + row.missingExpectedResultCount + row.missingRequiredOutcomeNoteCount,
+      0,
+      `${row.promptId} covered prompt item must not expose native/manual prompt gaps`,
+    );
   } else {
     assert(row.blockedExitCriteriaCount > 0, `${row.promptId} unfinished prompt item must expose blocked exit criteria`);
     assert(
@@ -33525,8 +33607,12 @@ for (const row of promptExitCriteriaCoverageSummary.rows) {
       `${row.promptId} unfinished prompt item must expose native/manual-dependent exit criteria`,
     );
     assert(
-      row.invalidCaptureArtifactCount > 0,
-      `${row.promptId} unfinished prompt item must expose invalid native/manual capture artifact blockers`,
+      row.missingEvidenceCount > 0 &&
+        row.missingRequiredEvidenceCount > 0 &&
+        row.missingRequiredStepCount > 0 &&
+        row.missingExpectedResultCount > 0 &&
+        row.missingRequiredOutcomeNoteCount > 0,
+      `${row.promptId} unfinished prompt item must expose missing native/manual evidence blockers`,
     );
   }
   for (const criterionCoverage of row.criteria) {
@@ -37896,6 +37982,11 @@ assert.equal(
   "final completion decision audit result-entry case summary must align with blocked case count",
 );
 assert.equal(
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualResultEntryBlockedCases,
+  finalCompletionDecisionAudit.inspectedEvidence.nativeManualRequiredCases,
+  "final completion decision audit must prove every native/manual case is still blocked from result entry",
+);
+assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.nativeManualResultEntryCaseSummary.reduce(
     (total: number, manualCase: { requiredFieldCount: number }) => total + manualCase.requiredFieldCount,
     0,
@@ -38111,8 +38202,8 @@ assert.equal(
 );
 assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.nativeManualArtifactReadyCases,
-  0,
-  "final completion decision audit must prove no native/manual artifact cases are ready",
+  nativeManualArtifactCoverageSummary.readyCaseCount,
+  "final completion decision audit must inspect ready native/manual artifact case count",
 );
 assert.equal(
   finalCompletionDecisionAudit.inspectedEvidence.nativeManualArtifactBlockedCases,

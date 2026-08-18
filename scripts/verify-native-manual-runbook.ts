@@ -447,6 +447,9 @@ const evidenceGapsReport = readJson<{
     missingRequiredEvidence: number;
     missingRequiredSteps: number;
     missingExpectedResults: number;
+    missingRequiredOutcomeNotes: number;
+    staleAppSourceFingerprintEvidence: number;
+    staleAppSourceFingerprintRecoveryInstructions: number;
     localFixtureFilesReady: number;
   };
   fixtureStaging: {
@@ -835,7 +838,7 @@ assert(
 );
 assert.equal(
   nextActionsReport.totals.staleAppSourceFingerprintRecoveryInstructions.length,
-  38,
+  evidenceGapsReport.totals.staleAppSourceFingerprintRecoveryInstructions,
   "runbook verification expects the current artifact-level stale app-source recapture action count",
 );
 for (const instruction of nextActionsReport.totals.staleAppSourceFingerprintRecoveryInstructions) {

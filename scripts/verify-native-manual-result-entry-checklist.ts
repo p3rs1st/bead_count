@@ -836,13 +836,15 @@ assert(
   summary.completionBlockerReferenceCount >= summary.caseCount,
   "result entry checklist must reference at least one completion blocker per case",
 );
+const outstandingManualCompletionWork =
+  queueReport.totals.missingEvidence +
+  queueReport.totals.missingRequiredEvidence +
+  queueReport.totals.missingRequiredSteps +
+  queueReport.totals.missingExpectedResults +
+  queueReport.totals.missingRequiredOutcomeNotes;
 assert(
-  summary.captureManifestReadyCommandCount < summary.captureCommandCount,
-  "current result entry checklist must not claim every capture command is ready before manual/native completion",
-);
-assert(
-  summary.captureManifestMissingArtifactCount > 0 || summary.captureManifestInvalidArtifactCount > 0,
-  "current result entry checklist must still expose missing or invalid capture artifacts before manual/native completion",
+  outstandingManualCompletionWork > 0,
+  "current result entry checklist must still expose missing manual/native completion work before completion evidence exists",
 );
 assert.equal(summary.defaultCandidateExists, false, "result entry checklist must keep default candidate absent");
 

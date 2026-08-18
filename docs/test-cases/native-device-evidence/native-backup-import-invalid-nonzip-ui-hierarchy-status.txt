@@ -1,20 +1,19 @@
-$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:35317 shell uiautomator dump /sdcard/Download/bead-count-test-fixtures/native-backup-import-invalid-nonzip-ui.xml
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:39409 shell uiautomator dump /sdcard/Download/bead-count-test-fixtures/native-backup-import-invalid-nonzip-ui.xml
 exitCode=0
 signal=null
-$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:35317 pull /sdcard/Download/bead-count-test-fixtures/native-backup-import-invalid-nonzip-ui.xml docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-ui.xml
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:39409 pull /sdcard/Download/bead-count-test-fixtures/native-backup-import-invalid-nonzip-ui.xml docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-ui.xml
 pullExitCode=0
 pullSignal=null
-outputBytes=23168
-outputSha256=765152f66b749f8f9b829a2a8dcb68d86be47857c58b2838a066eea97af989d8
+outputBytes=21807
+outputSha256=1259d08e2a17c0c7e32a1316054865823e34b54cafbed3e4ca4e5475ec6e637b
 
 pull stdout:
 
 
 pull stderr:
-/sdcard/Download/bead-count-test-fixtures/native-backup-import-invalid-nonzip-ui.xml: 1 file pulled, 0 skipped. 0.2 MB/s (23168 bytes in 0.110s)
+/sdcard/Download/bead-count-test-fixtures/native-backup-import-invalid-nonzip-ui.xml: 1 file pulled, 0 skipped. 0.2 MB/s (21807 bytes in 0.121s)
 
 stdout:
 UI hierchary dumped to: /sdcard/Download/bead-count-test-fixtures/native-backup-import-invalid-nonzip-ui.xml
 
 stderr:
-

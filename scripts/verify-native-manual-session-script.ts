@@ -50,6 +50,12 @@ type StaleAppSourceFingerprintRecoveryInstruction = {
   rule: string;
 };
 
+type EvidenceGapsReport = {
+  totals: {
+    staleAppSourceFingerprintRecoveryInstructions: number;
+  };
+};
+
 type ShortcutExcludedCapture = {
   gate: "STALE_SOURCE_ONLY=1";
   caseCount: number;
@@ -566,6 +572,7 @@ const manualPlanReportGate: ManualPlanReportGate = {
   manualCompletionAchieved: manualPlanReport.manualCompletionAchieved === true,
 };
 const nextActionsReport = readJson<NextActionsReport>("docs/test-cases/native-manual-next-actions-report.json");
+const evidenceGapsReport = readJson<EvidenceGapsReport>("docs/test-cases/native-manual-evidence-gaps-report.json");
 const connectPhase = requireRecommendedPhase(nextActionsReport, "connect-target") as NextActionsConnectPhase;
 const preparePhase = requireRecommendedPhase(nextActionsReport, "prepare-device") as NextActionsPreparePhase;
 const capturePhase = requireRecommendedPhase(nextActionsReport, "capture-evidence") as NextActionsCapturePhase;
@@ -770,13 +777,22 @@ assert.deepEqual(
 assert.deepEqual(
   recommendedConnectedDeviceSequence.slice(1, 5),
   wirelessAdbCommands,
-  "session script recommended connected-device sequence must expose wireless ADB discover, pair, connect, and historical retry immediately after native-target wait",
+  "session script recommended connected-device sequence must expose wireless ADB discover, pair, connect, and historical retry immediately after the current native-target gate command",
 );
 assert(
-  deviceReadinessSummary.connectTargetCommands.includes(
-    "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
-  ),
-  "session script connect-target commands must include the native-target wait helper",
+  deviceReadinessSummary.rerunGate.shouldRepeatBlockedNativeAttempts ||
+    deviceReadinessSummary.connectTargetCommands.includes(
+      "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
+    ),
+  "session script connect-target commands must include the native-target wait helper while the native rerun gate is closed",
+);
+assert(
+  !deviceReadinessSummary.rerunGate.shouldRepeatBlockedNativeAttempts ||
+    (deviceReadinessSummary.connectTargetCommands.includes("npm run test:native-unblocker") &&
+      deviceReadinessSummary.connectTargetCommands.includes("npm run test:native-target-signal") &&
+      deviceReadinessSummary.connectTargetCommands.includes("npm run test:native-manual-session-script") &&
+      deviceReadinessSummary.connectTargetCommands.includes("npm run native-manual-post-signal-check")),
+  "session script connect-target commands must include the post-signal refresh sequence while the native rerun gate is open",
 );
 assert(
   deviceReadinessSummary.connectTargetCommands.includes("npm run test:native-manual-session-script") &&
@@ -1017,7 +1033,7 @@ assert(
 );
 assert.equal(
   staleAppSourceRecoveryInstructions.length,
-  38,
+  evidenceGapsReport.totals.staleAppSourceFingerprintRecoveryInstructions,
   "session script expects the current artifact-level stale app-source recovery instruction count",
 );
 assert(
@@ -1937,23 +1953,45 @@ assert(
   "session script post-signal dry-run must show the ordered post-signal refresh gates",
 );
 
-const postSignalCheckBlocked = spawnSync("bash", [SESSION_SCRIPT_PATH], {
-  cwd: process.cwd(),
-  encoding: "utf8",
-  timeout: 30000,
-  env: {
-    ...process.env,
-    NATIVE_SESSION_PHASE: "post-signal-check",
-    RUN_NATIVE_SESSION: "1",
-  },
-});
-assert.notEqual(postSignalCheckBlocked.status, 0, "session script post-signal execution must fail closed while rerun gate is blocked");
-assert(
-  postSignalCheckBlocked.stdout.includes("Refreshing post-signal native/manual gates.") &&
-    postSignalCheckBlocked.stderr.includes("Native rerun gate is closed: blocked_until_new_native_target_signal") &&
-    postSignalCheckBlocked.stderr.includes("Refresh command: npm run test:native-target-signal"),
-  "session script post-signal execution must refresh target signal then stop on the closed rerun gate",
-);
+const postSignalCheckExecutionCheck = (() => {
+  if (deviceReadinessSummary.rerunGate.shouldRepeatBlockedNativeAttempts) {
+    return {
+      name: "post-signal-check-open-gate-generation-skip",
+      skipped: true,
+      reason:
+        "post-signal execution is covered by npm run native-manual-post-signal-check after this generator writes its refreshed session report",
+      exitCode: null,
+      signal: null,
+      stdoutTail: [],
+      stderrTail: [],
+    };
+  }
+  const result = spawnSync("bash", [SESSION_SCRIPT_PATH], {
+    cwd: process.cwd(),
+    encoding: "utf8",
+    timeout: 30000,
+    env: {
+      ...process.env,
+      NATIVE_SESSION_PHASE: "post-signal-check",
+      RUN_NATIVE_SESSION: "1",
+    },
+  });
+  assert.notEqual(result.status, 0, "session script post-signal execution must fail closed while rerun gate is blocked");
+  assert(
+    result.stdout.includes("Refreshing post-signal native/manual gates.") &&
+      result.stderr.includes("Native rerun gate is closed: blocked_until_new_native_target_signal") &&
+      result.stderr.includes("Refresh command: npm run test:native-target-signal"),
+    "session script post-signal execution must refresh target signal then stop on the closed rerun gate",
+  );
+  return {
+    name: "post-signal-check-closed-gate",
+    skipped: false,
+    exitCode: result.status,
+    signal: result.signal,
+    stdoutTail: outputTail(result.stdout),
+    stderrTail: outputTail(result.stderr),
+  };
+})();
 
 const capturePreflightDryRun = runSessionScript({ NATIVE_SESSION_PHASE: "capture-preflight" });
 assert.equal(capturePreflightDryRun.status, 0, `session script capture preflight dry-run must pass: ${capturePreflightDryRun.stderr}`);
@@ -2465,6 +2503,7 @@ let report = {
       stdoutTail: outputTail(staleSourceCaptureDryRun.stdout),
       stderrTail: outputTail(staleSourceCaptureDryRun.stderr),
     },
+    postSignalCheckExecutionCheck,
     {
       name: "capture-preflight-gated-dry-run",
       exitCode: capturePreflightDryRun.status,

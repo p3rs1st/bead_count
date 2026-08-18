@@ -1299,31 +1299,28 @@ assert(
   nextActionsReport.recommendedSequence[0].fallbackAdbCommand.endsWith("/platform-tools/adb"),
   "native manual handoff fallback adb command must expose the absolute platform-tools adb path",
 );
+const expectedConnectedDeviceSequence = [
+  nextActionsReport.recommendedSequence[0].unblockSequence[0].command,
+  "npm run test:wireless-adb-target",
+  "WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
+  "WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
+  "WIRELESS_ADB_RETRY_HISTORICAL=1 RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
+  ...nextActionsReport.recommendedSequence[0].unblockSequence.slice(1).map((step) => step.command),
+  nativeManualResultArtifactCommands.sessionPrepare,
+  "npm run test:native-manual-session-preflight",
+  nativeManualResultArtifactCommands.sessionCapturePreflight,
+  nativeManualResultArtifactCommands.sessionCaptureInteractive,
+  "npm run test:native-manual-result-entry-checklist",
+  nativeManualResultArtifactCommands.completedCandidateInit,
+  nativeManualResultArtifactCommands.completedCandidateReadiness,
+  nativeManualResultArtifactCommands.completedCandidateApply,
+  FINALIZE_SESSION_COMMAND,
+  "npm run test:completion-audit",
+];
 assert.deepEqual(
   nextActionsReport.recommendedSession.recommendedConnectedDeviceSequence,
-  [
-    "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
-    "npm run test:wireless-adb-target",
-    "WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
-    "WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
-    "WIRELESS_ADB_RETRY_HISTORICAL=1 RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
-    "npm run test:native-target-signal",
-    "npm run test:native-unblocker",
-    "npm run test:native-target-signal",
-    "npm run test:native-manual-session-script",
-    "npm run native-manual-post-signal-check",
-    nativeManualResultArtifactCommands.sessionPrepare,
-    "npm run test:native-manual-session-preflight",
-    nativeManualResultArtifactCommands.sessionCapturePreflight,
-    nativeManualResultArtifactCommands.sessionCaptureInteractive,
-    "npm run test:native-manual-result-entry-checklist",
-    nativeManualResultArtifactCommands.completedCandidateInit,
-    nativeManualResultArtifactCommands.completedCandidateReadiness,
-    nativeManualResultArtifactCommands.completedCandidateApply,
-    FINALIZE_SESSION_COMMAND,
-    "npm run test:completion-audit",
-  ],
-  "native manual handoff must consume the target-wait, post-signal gate refresh, post-prepare preflight, candidate initialization, and completion audit sequence from next-actions",
+  expectedConnectedDeviceSequence,
+  "native manual handoff must consume the current native-target gate, post-signal gate refresh, post-prepare preflight, candidate initialization, and completion audit sequence from next-actions",
 );
 assert.deepEqual(
   nextActionsReport.recommendedSession.finalizationHandoff,
@@ -2943,9 +2940,7 @@ const requireRecommendedSessionCommand = (command: string) => {
   );
   return command;
 };
-const waitForTargetCommand = requireRecommendedSessionCommand(
-  "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
-);
+const currentTargetGateCommand = requireRecommendedSessionCommand(nextActionsReport.recommendedSequence[0].unblockSequence[0].command);
 const wirelessAdbDiscoverCommand = requireRecommendedSessionCommand("npm run test:wireless-adb-target");
 const wirelessAdbPairCommand = requireRecommendedSessionCommand(
   "WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
@@ -2981,7 +2976,7 @@ const connectedDeviceQuickStart: ConnectedDeviceQuickStart = {
   steps: [
     "Connect a real Android device or stable simulator that can launch the app UI.",
     `Run \`${NATIVE_HOST_CAPABILITY_COMMAND}\` to refresh host adb/KVM/emulator diagnostics; it writes \`${NATIVE_HOST_CAPABILITY_REPORT}\` and is not completion evidence.`,
-    `Run \`${waitForTargetCommand}\` while connecting the target; it is wait evidence only, not completion evidence.`,
+    `Run \`${currentTargetGateCommand}\` for the current native-target gate; it is gate evidence only, not completion evidence.`,
     `Run \`${wirelessAdbDiscoverCommand}\` to discover wireless adb services if USB adb is not already online.`,
     `If the device shows a pairing code, run \`${wirelessAdbPairCommand}\`; the pair code is redacted from saved reports.`,
     `If the device is already paired, run \`${wirelessAdbConnectCommand}\`.`,

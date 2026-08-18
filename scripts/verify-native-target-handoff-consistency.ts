@@ -111,8 +111,10 @@ type NativeManualHandoffReport = {
       filteredDryRunCommand: string;
       filteredPreflightCommand: string;
       filteredInteractiveCommand: string;
+      canonicalNotesFile: string;
       readyForResultEntry: string;
       candidateCheckStatus: string;
+      candidateCheckBlockedReason: string;
       artifactStatus: {
         ready: boolean;
         missingArtifactCount: number;
@@ -452,10 +454,12 @@ assert.equal(
   handoffReport.recommendedSession.nextRecommendedCapture.readyForResultEntry,
   "stale_app_source_evidence_needs_recapture",
 );
-assert.equal(handoffReport.recommendedSession.nextRecommendedCapture.artifactStatus.ready, false);
 assert(
-  handoffReport.recommendedSession.nextRecommendedCapture.artifactStatus.invalidArtifactCount > 0,
-  "next recommended capture must keep stale current-source recapture visible",
+  handoffReport.recommendedSession.nextRecommendedCapture.candidateCheckStatus === "blocked_missing_evidence_files" &&
+    handoffReport.recommendedSession.nextRecommendedCapture.candidateCheckBlockedReason.includes(
+      handoffReport.recommendedSession.nextRecommendedCapture.canonicalNotesFile,
+    ),
+  "next recommended capture must keep stale current-source recapture blocked even when capture artifacts are present",
 );
 assertIncludesAll("native target signal markdown", targetSignalMarkdown, [
   `Status: ${canonicalRerunGate.status}`,

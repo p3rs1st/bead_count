@@ -51,6 +51,9 @@ Current local blocker reports remain useful context, but they do not satisfy the
 
 Current native rerun gate from `docs/test-cases/native-manual-next-actions-report.json`:
 
+- Native rerun gate: `native_target_signal_available`
+- Repeat blocked native attempts: `true`
+- Rerun gate reason: A native target signal is currently available, so the native/manual capture sequence can be attempted.
 - Native rerun gate: `blocked_until_new_native_target_signal`
 - Repeat blocked native attempts: `false`
 - Rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.

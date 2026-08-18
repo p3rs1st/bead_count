@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T07:16:09.072Z",
+  "generatedAt": "2026-08-18T09:43:28.276Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
@@ -35,7 +35,7 @@
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "a68580afd958dd5b64d62ed8af17074984972f628087088a7623c7bb9089a9f5"
+      "sha256": "e514497331495b7b1281a349fc6ced36ad622daf1f3f6eadbdc5558b0051ba7f"
     }
   ],
   "passed": true,
@@ -142,16 +142,9 @@
           "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt"
         ],
         "missingArtifacts": [],
-        "invalidArtifacts": [
-          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt"
-        ],
-        "invalidArtifactDetails": [
-          {
-            "artifact": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
-            "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-          }
-        ],
-        "ready": false
+        "invalidArtifacts": [],
+        "invalidArtifactDetails": [],
+        "ready": true
       },
       {
         "command": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
@@ -175,16 +168,9 @@
           "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui-hierarchy-status.txt"
         ],
         "missingArtifacts": [],
-        "invalidArtifacts": [
-          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt"
-        ],
-        "invalidArtifactDetails": [
-          {
-            "artifact": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt",
-            "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-          }
-        ],
-        "ready": false
+        "invalidArtifacts": [],
+        "invalidArtifactDetails": [],
+        "ready": true
       }
     ],
     "native-pattern-downloaded-webp": [
@@ -210,16 +196,9 @@
           "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui-hierarchy-status.txt"
         ],
         "missingArtifacts": [],
-        "invalidArtifacts": [
-          "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt"
-        ],
-        "invalidArtifactDetails": [
-          {
-            "artifact": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt",
-            "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-          }
-        ],
-        "ready": false
+        "invalidArtifacts": [],
+        "invalidArtifactDetails": [],
+        "ready": true
       },
       {
         "command": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence",
@@ -243,16 +222,9 @@
           "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui-hierarchy-status.txt"
         ],
         "missingArtifacts": [],
-        "invalidArtifacts": [
-          "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt"
-        ],
-        "invalidArtifactDetails": [
-          {
-            "artifact": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt",
-            "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-          }
-        ],
-        "ready": false
+        "invalidArtifacts": [],
+        "invalidArtifactDetails": [],
+        "ready": true
       }
     ],
     "native-excel-import": [
@@ -278,16 +250,9 @@
           "docs/test-cases/native-device-evidence/native-excel-import-before-ui-hierarchy-status.txt"
         ],
         "missingArtifacts": [],
-        "invalidArtifacts": [
-          "docs/test-cases/native-device-evidence/native-excel-import-before-capture-provenance.txt"
-        ],
-        "invalidArtifactDetails": [
-          {
-            "artifact": "docs/test-cases/native-device-evidence/native-excel-import-before-capture-provenance.txt",
-            "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-          }
-        ],
-        "ready": false
+        "invalidArtifacts": [],
+        "invalidArtifactDetails": [],
+        "ready": true
       },
       {
         "command": "CASE_ID=native-excel-import CAPTURE_LABEL=after-main npm run test:native-case-evidence",
@@ -311,16 +276,9 @@
           "docs/test-cases/native-device-evidence/native-excel-import-after-main-ui-hierarchy-status.txt"
         ],
         "missingArtifacts": [],
-        "invalidArtifacts": [
-          "docs/test-cases/native-device-evidence/native-excel-import-after-main-capture-provenance.txt"
-        ],
-        "invalidArtifactDetails": [
-          {
-            "artifact": "docs/test-cases/native-device-evidence/native-excel-import-after-main-capture-provenance.txt",
-            "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-          }
-        ],
-        "ready": false
+        "invalidArtifacts": [],
+        "invalidArtifactDetails": [],
+        "ready": true
       },
       {
         "command": "CASE_ID=native-excel-import CAPTURE_LABEL=filtered-rows npm run test:native-case-evidence",
@@ -344,16 +302,9 @@
           "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui-hierarchy-status.txt"
         ],
         "missingArtifacts": [],
-        "invalidArtifacts": [
-          "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-capture-provenance.txt"
-        ],
-        "invalidArtifactDetails": [
-          {
-            "artifact": "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-capture-provenance.txt",
-            "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-          }
-        ],
-        "ready": false
+        "invalidArtifacts": [],
+        "invalidArtifactDetails": [],
+        "ready": true
       },
       {
         "command": "CASE_ID=native-excel-import CAPTURE_LABEL=empty-failure npm run test:native-case-evidence",
@@ -377,16 +328,9 @@
           "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui-hierarchy-status.txt"
         ],
         "missingArtifacts": [],
-        "invalidArtifacts": [
-          "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-capture-provenance.txt"
-        ],
-        "invalidArtifactDetails": [
-          {
-            "artifact": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-capture-provenance.txt",
-            "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-          }
-        ],
-        "ready": false
+        "invalidArtifacts": [],
+        "invalidArtifactDetails": [],
+        "ready": true
       }
     ],
     "native-backup-import": [
@@ -412,16 +356,9 @@
           "docs/test-cases/native-device-evidence/native-backup-import-before-ui-hierarchy-status.txt"
         ],
         "missingArtifacts": [],
-        "invalidArtifacts": [
-          "docs/test-cases/native-device-evidence/native-backup-import-before-capture-provenance.txt"
-        ],
-        "invalidArtifactDetails": [
-          {
-            "artifact": "docs/test-cases/native-device-evidence/native-backup-import-before-capture-provenance.txt",
-            "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-          }
-        ],
-        "ready": false
+        "invalidArtifacts": [],
+        "invalidArtifactDetails": [],
+        "ready": true
       },
       {
         "command": "CASE_ID=native-backup-import CAPTURE_LABEL=after npm run test:native-case-evidence",
@@ -445,16 +382,9 @@
           "docs/test-cases/native-device-evidence/native-backup-import-after-ui-hierarchy-status.txt"
         ],
         "missingArtifacts": [],
-        "invalidArtifacts": [
-          "docs/test-cases/native-device-evidence/native-backup-import-after-capture-provenance.txt"
-        ],
-        "invalidArtifactDetails": [
-          {
-            "artifact": "docs/test-cases/native-device-evidence/native-backup-import-after-capture-provenance.txt",
-            "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-          }
-        ],
-        "ready": false
+        "invalidArtifacts": [],
+        "invalidArtifactDetails": [],
+        "ready": true
       },
       {
         "command": "CASE_ID=native-backup-import CAPTURE_LABEL=missing-image-warning npm run test:native-case-evidence",
@@ -478,16 +408,9 @@
           "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-ui-hierarchy-status.txt"
         ],
         "missingArtifacts": [],
-        "invalidArtifacts": [
-          "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-capture-provenance.txt"
-        ],
-        "invalidArtifactDetails": [
-          {
-            "artifact": "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-capture-provenance.txt",
-            "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-          }
-        ],
-        "ready": false
+        "invalidArtifacts": [],
+        "invalidArtifactDetails": [],
+        "ready": true
       },
       {
         "command": "CASE_ID=native-backup-import CAPTURE_LABEL=dirty-sanitized npm run test:native-case-evidence",
@@ -511,16 +434,9 @@
           "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-ui-hierarchy-status.txt"
         ],
         "missingArtifacts": [],
-        "invalidArtifacts": [
-          "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-capture-provenance.txt"
-        ],
-        "invalidArtifactDetails": [
-          {
-            "artifact": "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-capture-provenance.txt",
-            "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-          }
-        ],
-        "ready": false
+        "invalidArtifacts": [],
+        "invalidArtifactDetails": [],
+        "ready": true
       },
       {
         "command": "CASE_ID=native-backup-import CAPTURE_LABEL=invalid-nonzip npm run test:native-case-evidence",
@@ -544,16 +460,9 @@
           "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-ui-hierarchy-status.txt"
         ],
         "missingArtifacts": [],
-        "invalidArtifacts": [
-          "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-capture-provenance.txt"
-        ],
-        "invalidArtifactDetails": [
-          {
-            "artifact": "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-capture-provenance.txt",
-            "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-          }
-        ],
-        "ready": false
+        "invalidArtifacts": [],
+        "invalidArtifactDetails": [],
+        "ready": true
       },
       {
         "command": "CASE_ID=native-backup-import CAPTURE_LABEL=corrupt-manifest npm run test:native-case-evidence",
@@ -577,16 +486,9 @@
           "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-ui-hierarchy-status.txt"
         ],
         "missingArtifacts": [],
-        "invalidArtifacts": [
-          "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-capture-provenance.txt"
-        ],
-        "invalidArtifactDetails": [
-          {
-            "artifact": "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-capture-provenance.txt",
-            "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-          }
-        ],
-        "ready": false
+        "invalidArtifacts": [],
+        "invalidArtifactDetails": [],
+        "ready": true
       },
       {
         "command": "CASE_ID=native-backup-import CAPTURE_LABEL=missing-manifest npm run test:native-case-evidence",
@@ -610,16 +512,9 @@
           "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-ui-hierarchy-status.txt"
         ],
         "missingArtifacts": [],
-        "invalidArtifacts": [
-          "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-capture-provenance.txt"
-        ],
-        "invalidArtifactDetails": [
-          {
-            "artifact": "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-capture-provenance.txt",
-            "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-          }
-        ],
-        "ready": false
+        "invalidArtifacts": [],
+        "invalidArtifactDetails": [],
+        "ready": true
       },
       {
         "command": "CASE_ID=native-backup-import CAPTURE_LABEL=incompatible-version npm run test:native-case-evidence",
@@ -643,16 +538,9 @@
           "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-ui-hierarchy-status.txt"
         ],
         "missingArtifacts": [],
-        "invalidArtifacts": [
-          "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-capture-provenance.txt"
-        ],
-        "invalidArtifactDetails": [
-          {
-            "artifact": "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-capture-provenance.txt",
-            "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-          }
-        ],
-        "ready": false
+        "invalidArtifacts": [],
+        "invalidArtifactDetails": [],
+        "ready": true
       },
       {
         "command": "CASE_ID=native-backup-import CAPTURE_LABEL=incomplete-failure npm run test:native-case-evidence",
@@ -676,16 +564,9 @@
           "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui-hierarchy-status.txt"
         ],
         "missingArtifacts": [],
-        "invalidArtifacts": [
-          "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-capture-provenance.txt"
-        ],
-        "invalidArtifactDetails": [
-          {
-            "artifact": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-capture-provenance.txt",
-            "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-          }
-        ],
-        "ready": false
+        "invalidArtifacts": [],
+        "invalidArtifactDetails": [],
+        "ready": true
       }
     ],
     "native-export-share-sheets": [
@@ -711,16 +592,9 @@
           "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui-hierarchy-status.txt"
         ],
         "missingArtifacts": [],
-        "invalidArtifacts": [
-          "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-capture-provenance.txt"
-        ],
-        "invalidArtifactDetails": [
-          {
-            "artifact": "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-capture-provenance.txt",
-            "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-          }
-        ],
-        "ready": false
+        "invalidArtifacts": [],
+        "invalidArtifactDetails": [],
+        "ready": true
       },
       {
         "command": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=backup-share-sheet npm run test:native-case-evidence",
@@ -744,16 +618,9 @@
           "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui-hierarchy-status.txt"
         ],
         "missingArtifacts": [],
-        "invalidArtifacts": [
-          "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-capture-provenance.txt"
-        ],
-        "invalidArtifactDetails": [
-          {
-            "artifact": "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-capture-provenance.txt",
-            "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-          }
-        ],
-        "ready": false
+        "invalidArtifacts": [],
+        "invalidArtifactDetails": [],
+        "ready": true
       },
       {
         "command": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=pattern-share-sheet npm run test:native-case-evidence",
@@ -777,16 +644,9 @@
           "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui-hierarchy-status.txt"
         ],
         "missingArtifacts": [],
-        "invalidArtifacts": [
-          "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-capture-provenance.txt"
-        ],
-        "invalidArtifactDetails": [
-          {
-            "artifact": "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-capture-provenance.txt",
-            "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-          }
-        ],
-        "ready": false
+        "invalidArtifacts": [],
+        "invalidArtifactDetails": [],
+        "ready": true
       },
       {
         "command": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=completion npm run test:native-case-evidence",
@@ -810,16 +670,9 @@
           "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui-hierarchy-status.txt"
         ],
         "missingArtifacts": [],
-        "invalidArtifacts": [
-          "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-capture-provenance.txt"
-        ],
-        "invalidArtifactDetails": [
-          {
-            "artifact": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-capture-provenance.txt",
-            "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-          }
-        ],
-        "ready": false
+        "invalidArtifacts": [],
+        "invalidArtifactDetails": [],
+        "ready": true
       }
     ],
     "native-runtime-responsiveness": [
@@ -847,16 +700,9 @@
           "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-gfxinfo.txt"
         ],
         "missingArtifacts": [],
-        "invalidArtifacts": [
-          "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-capture-provenance.txt"
-        ],
-        "invalidArtifactDetails": [
-          {
-            "artifact": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-capture-provenance.txt",
-            "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-          }
-        ],
-        "ready": false
+        "invalidArtifacts": [],
+        "invalidArtifactDetails": [],
+        "ready": true
       },
       {
         "command": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-import npm run test:native-case-evidence",
@@ -882,16 +728,9 @@
           "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-gfxinfo.txt"
         ],
         "missingArtifacts": [],
-        "invalidArtifacts": [
-          "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-capture-provenance.txt"
-        ],
-        "invalidArtifactDetails": [
-          {
-            "artifact": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-capture-provenance.txt",
-            "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-          }
-        ],
-        "ready": false
+        "invalidArtifacts": [],
+        "invalidArtifactDetails": [],
+        "ready": true
       },
       {
         "command": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
@@ -917,16 +756,9 @@
           "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-gfxinfo.txt"
         ],
         "missingArtifacts": [],
-        "invalidArtifacts": [
-          "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-capture-provenance.txt"
-        ],
-        "invalidArtifactDetails": [
-          {
-            "artifact": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-capture-provenance.txt",
-            "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-          }
-        ],
-        "ready": false
+        "invalidArtifacts": [],
+        "invalidArtifactDetails": [],
+        "ready": true
       }
     ],
     "native-zoom-gesture": [
@@ -952,16 +784,9 @@
           "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-ui-hierarchy-status.txt"
         ],
         "missingArtifacts": [],
-        "invalidArtifacts": [
-          "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt"
-        ],
-        "invalidArtifactDetails": [
-          {
-            "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt",
-            "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-          }
-        ],
-        "ready": false
+        "invalidArtifacts": [],
+        "invalidArtifactDetails": [],
+        "ready": true
       },
       {
         "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=pinch-zoomed npm run test:native-case-evidence",
@@ -985,16 +810,9 @@
           "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-ui-hierarchy-status.txt"
         ],
         "missingArtifacts": [],
-        "invalidArtifacts": [
-          "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt"
-        ],
-        "invalidArtifactDetails": [
-          {
-            "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt",
-            "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-          }
-        ],
-        "ready": false
+        "invalidArtifacts": [],
+        "invalidArtifactDetails": [],
+        "ready": true
       },
       {
         "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=dragged-zoomed npm run test:native-case-evidence",
@@ -1018,16 +836,9 @@
           "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-ui-hierarchy-status.txt"
         ],
         "missingArtifacts": [],
-        "invalidArtifacts": [
-          "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt"
-        ],
-        "invalidArtifactDetails": [
-          {
-            "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt",
-            "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-          }
-        ],
-        "ready": false
+        "invalidArtifacts": [],
+        "invalidArtifactDetails": [],
+        "ready": true
       },
       {
         "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-closed npm run test:native-case-evidence",
@@ -1051,16 +862,9 @@
           "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui-hierarchy-status.txt"
         ],
         "missingArtifacts": [],
-        "invalidArtifacts": [
-          "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt"
-        ],
-        "invalidArtifactDetails": [
-          {
-            "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt",
-            "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-          }
-        ],
-        "ready": false
+        "invalidArtifacts": [],
+        "invalidArtifactDetails": [],
+        "ready": true
       }
     ],
     "human-visual-review": [
@@ -1086,16 +890,9 @@
           "docs/test-cases/native-device-evidence/native-visual-review-inventory-ui-hierarchy-status.txt"
         ],
         "missingArtifacts": [],
-        "invalidArtifacts": [
-          "docs/test-cases/native-device-evidence/native-visual-review-inventory-capture-provenance.txt"
-        ],
-        "invalidArtifactDetails": [
-          {
-            "artifact": "docs/test-cases/native-device-evidence/native-visual-review-inventory-capture-provenance.txt",
-            "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-          }
-        ],
-        "ready": false
+        "invalidArtifacts": [],
+        "invalidArtifactDetails": [],
+        "ready": true
       },
       {
         "command": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence",
@@ -1119,16 +916,9 @@
           "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui-hierarchy-status.txt"
         ],
         "missingArtifacts": [],
-        "invalidArtifacts": [
-          "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-capture-provenance.txt"
-        ],
-        "invalidArtifactDetails": [
-          {
-            "artifact": "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-capture-provenance.txt",
-            "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-          }
-        ],
-        "ready": false
+        "invalidArtifacts": [],
+        "invalidArtifactDetails": [],
+        "ready": true
       },
       {
         "command": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export npm run test:native-case-evidence",
@@ -1152,28 +942,21 @@
           "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui-hierarchy-status.txt"
         ],
         "missingArtifacts": [],
-        "invalidArtifacts": [
-          "docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt"
-        ],
-        "invalidArtifactDetails": [
-          {
-            "artifact": "docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt",
-            "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-          }
-        ],
-        "ready": false
+        "invalidArtifacts": [],
+        "invalidArtifactDetails": [],
+        "ready": true
       }
     ]
   },
   "captureEvidenceManifestSummary": {
     "commandCount": 31,
-    "readyCommandCount": 0,
-    "notReadyCommandCount": 31,
+    "readyCommandCount": 31,
+    "notReadyCommandCount": 0,
     "expectedArtifactCount": 220,
     "presentArtifactCount": 220,
     "missingArtifactCount": 0,
-    "invalidArtifactCount": 31,
-    "allCommandsReady": false
+    "invalidArtifactCount": 0,
+    "allCommandsReady": true
   },
   "nextActions": [
     {
@@ -1264,16 +1047,9 @@
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
@@ -1297,27 +1073,20 @@
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         }
       ],
       "captureEvidenceManifestSummary": {
         "commandCount": 2,
-        "readyCommandCount": 0,
-        "notReadyCommandCount": 2,
+        "readyCommandCount": 2,
+        "notReadyCommandCount": 0,
         "expectedArtifactCount": 14,
         "presentArtifactCount": 14,
         "missingArtifactCount": 0,
-        "invalidArtifactCount": 2,
-        "allCommandsReady": false
+        "invalidArtifactCount": 0,
+        "allCommandsReady": true
       },
       "nextCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
@@ -1496,16 +1265,9 @@
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence",
@@ -1529,27 +1291,20 @@
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         }
       ],
       "captureEvidenceManifestSummary": {
         "commandCount": 2,
-        "readyCommandCount": 0,
-        "notReadyCommandCount": 2,
+        "readyCommandCount": 2,
+        "notReadyCommandCount": 0,
         "expectedArtifactCount": 14,
         "presentArtifactCount": 14,
         "missingArtifactCount": 0,
-        "invalidArtifactCount": 2,
-        "allCommandsReady": false
+        "invalidArtifactCount": 0,
+        "allCommandsReady": true
       },
       "nextCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt",
@@ -1755,16 +1510,9 @@
             "docs/test-cases/native-device-evidence/native-excel-import-before-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-excel-import-before-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-excel-import-before-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-excel-import CAPTURE_LABEL=after-main npm run test:native-case-evidence",
@@ -1788,16 +1536,9 @@
             "docs/test-cases/native-device-evidence/native-excel-import-after-main-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-excel-import-after-main-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-excel-import-after-main-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-excel-import CAPTURE_LABEL=filtered-rows npm run test:native-case-evidence",
@@ -1821,16 +1562,9 @@
             "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-excel-import CAPTURE_LABEL=empty-failure npm run test:native-case-evidence",
@@ -1854,27 +1588,20 @@
             "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         }
       ],
       "captureEvidenceManifestSummary": {
         "commandCount": 4,
-        "readyCommandCount": 0,
-        "notReadyCommandCount": 4,
+        "readyCommandCount": 4,
+        "notReadyCommandCount": 0,
         "expectedArtifactCount": 28,
         "presentArtifactCount": 28,
         "missingArtifactCount": 0,
-        "invalidArtifactCount": 4,
-        "allCommandsReady": false
+        "invalidArtifactCount": 0,
+        "allCommandsReady": true
       },
       "nextCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt",
@@ -2237,16 +1964,9 @@
             "docs/test-cases/native-device-evidence/native-backup-import-before-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-backup-import-before-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-backup-import-before-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-backup-import CAPTURE_LABEL=after npm run test:native-case-evidence",
@@ -2270,16 +1990,9 @@
             "docs/test-cases/native-device-evidence/native-backup-import-after-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-backup-import-after-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-backup-import-after-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-backup-import CAPTURE_LABEL=missing-image-warning npm run test:native-case-evidence",
@@ -2303,16 +2016,9 @@
             "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-backup-import CAPTURE_LABEL=dirty-sanitized npm run test:native-case-evidence",
@@ -2336,16 +2042,9 @@
             "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-backup-import CAPTURE_LABEL=invalid-nonzip npm run test:native-case-evidence",
@@ -2369,16 +2068,9 @@
             "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-backup-import CAPTURE_LABEL=corrupt-manifest npm run test:native-case-evidence",
@@ -2402,16 +2094,9 @@
             "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-backup-import CAPTURE_LABEL=missing-manifest npm run test:native-case-evidence",
@@ -2435,16 +2120,9 @@
             "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-backup-import CAPTURE_LABEL=incompatible-version npm run test:native-case-evidence",
@@ -2468,16 +2146,9 @@
             "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-backup-import CAPTURE_LABEL=incomplete-failure npm run test:native-case-evidence",
@@ -2501,27 +2172,20 @@
             "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         }
       ],
       "captureEvidenceManifestSummary": {
         "commandCount": 9,
-        "readyCommandCount": 0,
-        "notReadyCommandCount": 9,
+        "readyCommandCount": 9,
+        "notReadyCommandCount": 0,
         "expectedArtifactCount": 63,
         "presentArtifactCount": 63,
         "missingArtifactCount": 0,
-        "invalidArtifactCount": 9,
-        "allCommandsReady": false
+        "invalidArtifactCount": 0,
+        "allCommandsReady": true
       },
       "nextCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
@@ -2768,16 +2432,9 @@
             "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=backup-share-sheet npm run test:native-case-evidence",
@@ -2801,16 +2458,9 @@
             "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=pattern-share-sheet npm run test:native-case-evidence",
@@ -2834,16 +2484,9 @@
             "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=completion npm run test:native-case-evidence",
@@ -2867,27 +2510,20 @@
             "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         }
       ],
       "captureEvidenceManifestSummary": {
         "commandCount": 4,
-        "readyCommandCount": 0,
-        "notReadyCommandCount": 4,
+        "readyCommandCount": 4,
+        "notReadyCommandCount": 0,
         "expectedArtifactCount": 28,
         "presentArtifactCount": 28,
         "missingArtifactCount": 0,
-        "invalidArtifactCount": 4,
-        "allCommandsReady": false
+        "invalidArtifactCount": 0,
+        "allCommandsReady": true
       },
       "nextCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt",
@@ -3099,16 +2735,9 @@
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-gfxinfo.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-import npm run test:native-case-evidence",
@@ -3134,16 +2763,9 @@
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-gfxinfo.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
@@ -3169,27 +2791,20 @@
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-gfxinfo.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         }
       ],
       "captureEvidenceManifestSummary": {
         "commandCount": 3,
-        "readyCommandCount": 0,
-        "notReadyCommandCount": 3,
+        "readyCommandCount": 3,
+        "notReadyCommandCount": 0,
         "expectedArtifactCount": 24,
         "presentArtifactCount": 24,
         "missingArtifactCount": 0,
-        "invalidArtifactCount": 3,
-        "allCommandsReady": false
+        "invalidArtifactCount": 0,
+        "allCommandsReady": true
       },
       "nextCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",
@@ -3385,16 +3000,9 @@
             "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=pinch-zoomed npm run test:native-case-evidence",
@@ -3418,16 +3026,9 @@
             "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=dragged-zoomed npm run test:native-case-evidence",
@@ -3451,16 +3052,9 @@
             "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-closed npm run test:native-case-evidence",
@@ -3484,27 +3078,20 @@
             "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         }
       ],
       "captureEvidenceManifestSummary": {
         "commandCount": 4,
-        "readyCommandCount": 0,
-        "notReadyCommandCount": 4,
+        "readyCommandCount": 4,
+        "notReadyCommandCount": 0,
         "expectedArtifactCount": 28,
         "presentArtifactCount": 28,
         "missingArtifactCount": 0,
-        "invalidArtifactCount": 4,
-        "allCommandsReady": false
+        "invalidArtifactCount": 0,
+        "allCommandsReady": true
       },
       "nextCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt",
@@ -3686,16 +3273,9 @@
             "docs/test-cases/native-device-evidence/native-visual-review-inventory-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-visual-review-inventory-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-visual-review-inventory-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence",
@@ -3719,16 +3299,9 @@
             "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export npm run test:native-case-evidence",
@@ -3752,27 +3325,20 @@
             "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         }
       ],
       "captureEvidenceManifestSummary": {
         "commandCount": 3,
-        "readyCommandCount": 0,
-        "notReadyCommandCount": 3,
+        "readyCommandCount": 3,
+        "notReadyCommandCount": 0,
         "expectedArtifactCount": 21,
         "presentArtifactCount": 21,
         "missingArtifactCount": 0,
-        "invalidArtifactCount": 3,
-        "allCommandsReady": false
+        "invalidArtifactCount": 0,
+        "allCommandsReady": true
       },
       "nextCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt",
@@ -3889,7 +3455,7 @@
   "executionChecklist": {
     "file": "docs/test-cases/native-manual-execution-queue.md",
     "captureCommandScript": "docs/test-cases/native-manual-capture-commands.sh",
-    "lineCount": 2238,
+    "lineCount": 2176,
     "caseCount": 8,
     "missingEvidence": 1,
     "missingRequiredEvidence": 55,
@@ -3897,7 +3463,7 @@
     "missingExpectedResults": 39,
     "missingRequiredOutcomeNotes": 45,
     "captureCommandCount": 31,
-    "captureManifestReadyCommandCount": 0,
+    "captureManifestReadyCommandCount": 31,
     "captureManifestMissingArtifactCount": 0
   },
   "candidateSkeleton": {
@@ -4071,16 +3637,9 @@
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
@@ -4104,27 +3663,20 @@
             "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         }
       ],
       "captureEvidenceManifestSummary": {
         "commandCount": 2,
-        "readyCommandCount": 0,
-        "notReadyCommandCount": 2,
+        "readyCommandCount": 2,
+        "notReadyCommandCount": 0,
         "expectedArtifactCount": 14,
         "presentArtifactCount": 14,
         "missingArtifactCount": 0,
-        "invalidArtifactCount": 2,
-        "allCommandsReady": false
+        "invalidArtifactCount": 0,
+        "allCommandsReady": true
       },
       "nextCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
@@ -4330,16 +3882,9 @@
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence",
@@ -4363,27 +3908,20 @@
             "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         }
       ],
       "captureEvidenceManifestSummary": {
         "commandCount": 2,
-        "readyCommandCount": 0,
-        "notReadyCommandCount": 2,
+        "readyCommandCount": 2,
+        "notReadyCommandCount": 0,
         "expectedArtifactCount": 14,
         "presentArtifactCount": 14,
         "missingArtifactCount": 0,
-        "invalidArtifactCount": 2,
-        "allCommandsReady": false
+        "invalidArtifactCount": 0,
+        "allCommandsReady": true
       },
       "nextCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt",
@@ -4623,16 +4161,9 @@
             "docs/test-cases/native-device-evidence/native-excel-import-before-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-excel-import-before-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-excel-import-before-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-excel-import CAPTURE_LABEL=after-main npm run test:native-case-evidence",
@@ -4656,16 +4187,9 @@
             "docs/test-cases/native-device-evidence/native-excel-import-after-main-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-excel-import-after-main-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-excel-import-after-main-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-excel-import CAPTURE_LABEL=filtered-rows npm run test:native-case-evidence",
@@ -4689,16 +4213,9 @@
             "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-excel-import CAPTURE_LABEL=empty-failure npm run test:native-case-evidence",
@@ -4722,27 +4239,20 @@
             "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         }
       ],
       "captureEvidenceManifestSummary": {
         "commandCount": 4,
-        "readyCommandCount": 0,
-        "notReadyCommandCount": 4,
+        "readyCommandCount": 4,
+        "notReadyCommandCount": 0,
         "expectedArtifactCount": 28,
         "presentArtifactCount": 28,
         "missingArtifactCount": 0,
-        "invalidArtifactCount": 4,
-        "allCommandsReady": false
+        "invalidArtifactCount": 0,
+        "allCommandsReady": true
       },
       "nextCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt",
@@ -5158,16 +4668,9 @@
             "docs/test-cases/native-device-evidence/native-backup-import-before-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-backup-import-before-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-backup-import-before-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-backup-import CAPTURE_LABEL=after npm run test:native-case-evidence",
@@ -5191,16 +4694,9 @@
             "docs/test-cases/native-device-evidence/native-backup-import-after-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-backup-import-after-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-backup-import-after-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-backup-import CAPTURE_LABEL=missing-image-warning npm run test:native-case-evidence",
@@ -5224,16 +4720,9 @@
             "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-backup-import CAPTURE_LABEL=dirty-sanitized npm run test:native-case-evidence",
@@ -5257,16 +4746,9 @@
             "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-backup-import CAPTURE_LABEL=invalid-nonzip npm run test:native-case-evidence",
@@ -5290,16 +4772,9 @@
             "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-backup-import CAPTURE_LABEL=corrupt-manifest npm run test:native-case-evidence",
@@ -5323,16 +4798,9 @@
             "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-backup-import CAPTURE_LABEL=missing-manifest npm run test:native-case-evidence",
@@ -5356,16 +4824,9 @@
             "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-backup-import CAPTURE_LABEL=incompatible-version npm run test:native-case-evidence",
@@ -5389,16 +4850,9 @@
             "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-backup-import CAPTURE_LABEL=incomplete-failure npm run test:native-case-evidence",
@@ -5422,27 +4876,20 @@
             "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         }
       ],
       "captureEvidenceManifestSummary": {
         "commandCount": 9,
-        "readyCommandCount": 0,
-        "notReadyCommandCount": 9,
+        "readyCommandCount": 9,
+        "notReadyCommandCount": 0,
         "expectedArtifactCount": 63,
         "presentArtifactCount": 63,
         "missingArtifactCount": 0,
-        "invalidArtifactCount": 9,
-        "allCommandsReady": false
+        "invalidArtifactCount": 0,
+        "allCommandsReady": true
       },
       "nextCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
@@ -5713,16 +5160,9 @@
             "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=backup-share-sheet npm run test:native-case-evidence",
@@ -5746,16 +5186,9 @@
             "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=pattern-share-sheet npm run test:native-case-evidence",
@@ -5779,16 +5212,9 @@
             "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=completion npm run test:native-case-evidence",
@@ -5812,27 +5238,20 @@
             "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         }
       ],
       "captureEvidenceManifestSummary": {
         "commandCount": 4,
-        "readyCommandCount": 0,
-        "notReadyCommandCount": 4,
+        "readyCommandCount": 4,
+        "notReadyCommandCount": 0,
         "expectedArtifactCount": 28,
         "presentArtifactCount": 28,
         "missingArtifactCount": 0,
-        "invalidArtifactCount": 4,
-        "allCommandsReady": false
+        "invalidArtifactCount": 0,
+        "allCommandsReady": true
       },
       "nextCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt",
@@ -6070,16 +5489,9 @@
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-gfxinfo.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-import npm run test:native-case-evidence",
@@ -6105,16 +5517,9 @@
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-gfxinfo.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
@@ -6140,27 +5545,20 @@
             "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-gfxinfo.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         }
       ],
       "captureEvidenceManifestSummary": {
         "commandCount": 3,
-        "readyCommandCount": 0,
-        "notReadyCommandCount": 3,
+        "readyCommandCount": 3,
+        "notReadyCommandCount": 0,
         "expectedArtifactCount": 24,
         "presentArtifactCount": 24,
         "missingArtifactCount": 0,
-        "invalidArtifactCount": 3,
-        "allCommandsReady": false
+        "invalidArtifactCount": 0,
+        "allCommandsReady": true
       },
       "nextCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",
@@ -6380,16 +5778,9 @@
             "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=pinch-zoomed npm run test:native-case-evidence",
@@ -6413,16 +5804,9 @@
             "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=dragged-zoomed npm run test:native-case-evidence",
@@ -6446,16 +5830,9 @@
             "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-closed npm run test:native-case-evidence",
@@ -6479,27 +5856,20 @@
             "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         }
       ],
       "captureEvidenceManifestSummary": {
         "commandCount": 4,
-        "readyCommandCount": 0,
-        "notReadyCommandCount": 4,
+        "readyCommandCount": 4,
+        "notReadyCommandCount": 0,
         "expectedArtifactCount": 28,
         "presentArtifactCount": 28,
         "missingArtifactCount": 0,
-        "invalidArtifactCount": 4,
-        "allCommandsReady": false
+        "invalidArtifactCount": 0,
+        "allCommandsReady": true
       },
       "nextCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt",
@@ -6705,16 +6075,9 @@
             "docs/test-cases/native-device-evidence/native-visual-review-inventory-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-visual-review-inventory-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-visual-review-inventory-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence",
@@ -6738,16 +6101,9 @@
             "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         },
         {
           "command": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export npm run test:native-case-evidence",
@@ -6771,27 +6127,20 @@
             "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui-hierarchy-status.txt"
           ],
           "missingArtifacts": [],
-          "invalidArtifacts": [
-            "docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt"
-          ],
-          "invalidArtifactDetails": [
-            {
-              "artifact": "docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "ready": false
+          "invalidArtifacts": [],
+          "invalidArtifactDetails": [],
+          "ready": true
         }
       ],
       "captureEvidenceManifestSummary": {
         "commandCount": 3,
-        "readyCommandCount": 0,
-        "notReadyCommandCount": 3,
+        "readyCommandCount": 3,
+        "notReadyCommandCount": 0,
         "expectedArtifactCount": 21,
         "presentArtifactCount": 21,
         "missingArtifactCount": 0,
-        "invalidArtifactCount": 3,
-        "allCommandsReady": false
+        "invalidArtifactCount": 0,
+        "allCommandsReady": true
       },
       "nextCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt",

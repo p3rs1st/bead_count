@@ -1,20 +1,19 @@
-$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:35317 shell uiautomator dump /sdcard/Download/bead-count-test-fixtures/native-backup-import-missing-manifest-ui.xml
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:39409 shell uiautomator dump /sdcard/Download/bead-count-test-fixtures/native-backup-import-missing-manifest-ui.xml
 exitCode=0
 signal=null
-$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:35317 pull /sdcard/Download/bead-count-test-fixtures/native-backup-import-missing-manifest-ui.xml docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-ui.xml
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:39409 pull /sdcard/Download/bead-count-test-fixtures/native-backup-import-missing-manifest-ui.xml docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-ui.xml
 pullExitCode=0
 pullSignal=null
-outputBytes=23130
-outputSha256=23bfc08ee8084aae3ac76144d1c09600606409cf821aa85304038571acab355e
+outputBytes=21807
+outputSha256=1259d08e2a17c0c7e32a1316054865823e34b54cafbed3e4ca4e5475ec6e637b
 
 pull stdout:
 
 
 pull stderr:
-/sdcard/Download/bead-count-test-fixtures/native-backup-import-missing-manifest-ui.xml: 1 file pulled, 0 skipped. 0.3 MB/s (23130 bytes in 0.075s)
+/sdcard/Download/bead-count-test-fixtures/native-backup-import-missing-manifest-ui.xml: 1 file pulled, 0 skipped. 0.2 MB/s (21807 bytes in 0.085s)
 
 stdout:
 UI hierchary dumped to: /sdcard/Download/bead-count-test-fixtures/native-backup-import-missing-manifest-ui.xml
 
 stderr:
-

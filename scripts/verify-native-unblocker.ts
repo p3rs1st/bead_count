@@ -349,6 +349,7 @@ let report = {
   nextActions: localUnblockerAvailable
     ? [
         "Run the optimized Android APK or Expo app on the available native target.",
+        `For host adb/KVM/emulator diagnostics, run ${NATIVE_HOST_CAPABILITY_COMMAND}; it writes ${NATIVE_HOST_CAPABILITY_ARTIFACT} and is not completion evidence.`,
         `Refresh npm run test:native-readiness and use ${NATIVE_READINESS_REPORT_ARTIFACT} nativeManualCaseNextSteps for the per-case CASE_ID/CAPTURE_LABEL commands.`,
         `Refresh npm run test:native-manual-handoff and use ${NATIVE_MANUAL_HANDOFF_ARTIFACT} Case Next Steps for the connected-device handoff table.`,
         "Execute docs/test-cases/manual-native-plan.json.",

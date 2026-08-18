@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T07:18:05.539Z",
+  "generatedAt": "2026-08-18T09:45:23.705Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-candidate-init.ts",
@@ -27,7 +27,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "816f938003bd0cb3d08888d185e30c91a80ecbacca773ed1a7bf7bb5c25cb019"
+      "sha256": "6cad704e240ec034037b922543e1e1c36027582ae19fb9341693237c084ec8d0"
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
@@ -83,7 +83,7 @@
   "defaultSuggestedCandidateBlocked": true,
   "defaultSuggestedCandidateBlockedReport": {
     "candidate": "docs/test-cases/manual-native-results.completed-candidate.json",
-    "rejectionReason": "default completed-candidate target requires all current native/manual capture artifacts to exist with current app-source provenance before initialization; run the connected-device capture flow first"
+    "rejectionReason": "default completed-candidate target requires canonical native/manual notes to exist before initialization; complete the notes files first"
   },
   "overwriteRejected": true,
   "symlinkRejected": true,

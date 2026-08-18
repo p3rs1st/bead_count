@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T07:20:59.867Z",
+  "generatedAt": "2026-08-18T10:40:49.446Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-readiness.ts",
@@ -19,27 +19,27 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "5b391a8fc29851fb38ae6406bc5d2b1aae565b8c832d38c99ac1584b796baba5"
+      "sha256": "1bb74230e37aa08e4ae7a6717714080ce1d58431756237b9307050742cf5130f"
     },
     {
       "file": "docs/test-cases/android-emulator-probe-report.json",
-      "sha256": "60b72985dc6c5bf89a1f81815bd27c6559fa7ce93e6b931bcc90d79ccbe69982"
+      "sha256": "d85eed8df4f68672a5ccd124e4fbc18566132eadbacb226935b56ba09b81966f"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "816f938003bd0cb3d08888d185e30c91a80ecbacca773ed1a7bf7bb5c25cb019"
+      "sha256": "6cad704e240ec034037b922543e1e1c36027582ae19fb9341693237c084ec8d0"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "b6d3adab2efba6a7efdb75fecc046b0a8b237d69d6371172a57d007efd0fa6ea"
+      "sha256": "ffcc628bd677cd128bf424fb4c1c324108c41c701704138783bc2d55d2608e04"
     },
     {
       "file": "docs/test-cases/native-manual-result-candidate-init-report.json",
-      "sha256": "6bd075677c55c0f52bb2219952286fe665601f214b54a2a92e1aaecb8d39f3ad"
+      "sha256": "b0ee9a9a490443acb35130c333ee22895d74eb6fda703e1a7647e329c6faba62"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "2198038e746e170ca00ebb9e2475558efa62875a40b503397afabb27472f8d92"
+      "sha256": "df5f996c74c445818882371a6610a1de4b388e3d35de4d80ccb151b5499365ad"
     }
   ],
   "automatedNativeReady": false,
@@ -630,10 +630,10 @@
     "missingExpectedResults": 39,
     "missingRequiredOutcomeNotes": 45,
     "captureCommandCount": 31,
-    "captureManifestReadyCommandCount": 0,
+    "captureManifestReadyCommandCount": 31,
     "captureManifestMissingArtifactCount": 0,
-    "captureManifestInvalidArtifactCount": 31,
-    "captureManifestAllCommandsReady": false,
+    "captureManifestInvalidArtifactCount": 0,
+    "captureManifestAllCommandsReady": true,
     "suggestedCandidate": "docs/test-cases/manual-native-results.completed-candidate.json",
     "defaultCandidateExists": false,
     "defaultSuggestedCandidateBlocked": true,
@@ -666,7 +666,7 @@
         "candidateCheckStatus": "blocked_missing_evidence_files",
         "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
         "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-pattern-generated-grid until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt is completed.",
-        "captureManifestInvalidArtifactCount": 2,
+        "captureManifestInvalidArtifactCount": 0,
         "requiredFieldCount": 12,
         "evidenceToListCount": 21
       },
@@ -679,7 +679,7 @@
         "candidateCheckStatus": "blocked_missing_evidence_files",
         "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
         "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-pattern-downloaded-webp until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt is completed.",
-        "captureManifestInvalidArtifactCount": 2,
+        "captureManifestInvalidArtifactCount": 0,
         "requiredFieldCount": 12,
         "evidenceToListCount": 21
       },
@@ -692,7 +692,7 @@
         "candidateCheckStatus": "blocked_missing_evidence_files",
         "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
         "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-excel-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-excel-import-notes.txt is completed.",
-        "captureManifestInvalidArtifactCount": 4,
+        "captureManifestInvalidArtifactCount": 0,
         "requiredFieldCount": 12,
         "evidenceToListCount": 35
       },
@@ -705,7 +705,7 @@
         "candidateCheckStatus": "blocked_missing_evidence_files",
         "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
         "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-backup-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-backup-import-notes.txt is completed.",
-        "captureManifestInvalidArtifactCount": 9,
+        "captureManifestInvalidArtifactCount": 0,
         "requiredFieldCount": 12,
         "evidenceToListCount": 70
       },
@@ -718,7 +718,7 @@
         "candidateCheckStatus": "blocked_missing_evidence_files",
         "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
         "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-export-share-sheets until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt is completed.",
-        "captureManifestInvalidArtifactCount": 4,
+        "captureManifestInvalidArtifactCount": 0,
         "requiredFieldCount": 12,
         "evidenceToListCount": 35
       },
@@ -731,7 +731,7 @@
         "candidateCheckStatus": "blocked_missing_evidence_files",
         "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
         "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-runtime-responsiveness until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt is completed.",
-        "captureManifestInvalidArtifactCount": 3,
+        "captureManifestInvalidArtifactCount": 0,
         "requiredFieldCount": 12,
         "evidenceToListCount": 31
       },
@@ -744,7 +744,7 @@
         "candidateCheckStatus": "blocked_missing_evidence_files",
         "candidateBlockedWhileCaseReports": "missing_evidence_files",
         "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-zoom-gesture until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt is completed.",
-        "captureManifestInvalidArtifactCount": 4,
+        "captureManifestInvalidArtifactCount": 0,
         "requiredFieldCount": 12,
         "evidenceToListCount": 35
       },
@@ -757,7 +757,7 @@
         "candidateCheckStatus": "blocked_missing_evidence_files",
         "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
         "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for human-visual-review until every listed capture artifact exists and docs/test-cases/native-device-evidence/human-visual-review-notes.txt is completed.",
-        "captureManifestInvalidArtifactCount": 3,
+        "captureManifestInvalidArtifactCount": 0,
         "requiredFieldCount": 12,
         "evidenceToListCount": 30
       }
@@ -767,8 +767,8 @@
     "sourceReport": "docs/test-cases/native-manual-evidence-gaps-report.json",
     "status": "missing_native_manual_evidence",
     "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
-    "caseCount": 8,
-    "staleEvidenceCount": 38,
+    "caseCount": 7,
+    "staleEvidenceCount": 7,
     "completionEvidence": false,
     "instruction": "Present native/manual files with stale App source fingerprints cannot be used as completion evidence. Recapture these cases on a connected target and rewrite canonical notes with the current fingerprint before result entry.",
     "shortcut": {
@@ -797,11 +797,9 @@
         "category": "native-pattern-import",
         "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
         "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
-        "staleEvidenceCount": 3,
-        "currentEvidenceCount": 0,
+        "staleEvidenceCount": 1,
+        "currentEvidenceCount": 2,
         "staleEvidencePaths": [
-          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
-          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt",
           "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt"
         ],
         "nextCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
@@ -815,11 +813,9 @@
         "category": "native-pattern-import",
         "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
         "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
-        "staleEvidenceCount": 3,
-        "currentEvidenceCount": 0,
+        "staleEvidenceCount": 1,
+        "currentEvidenceCount": 2,
         "staleEvidencePaths": [
-          "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt",
-          "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt",
           "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt"
         ],
         "nextCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
@@ -833,13 +829,9 @@
         "category": "native-inventory-import",
         "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
         "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
-        "staleEvidenceCount": 5,
-        "currentEvidenceCount": 0,
+        "staleEvidenceCount": 1,
+        "currentEvidenceCount": 4,
         "staleEvidencePaths": [
-          "docs/test-cases/native-device-evidence/native-excel-import-before-capture-provenance.txt",
-          "docs/test-cases/native-device-evidence/native-excel-import-after-main-capture-provenance.txt",
-          "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-capture-provenance.txt",
-          "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-capture-provenance.txt",
           "docs/test-cases/native-device-evidence/native-excel-import-notes.txt"
         ],
         "nextCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
@@ -853,18 +845,9 @@
         "category": "native-backup",
         "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
         "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
-        "staleEvidenceCount": 10,
-        "currentEvidenceCount": 0,
+        "staleEvidenceCount": 1,
+        "currentEvidenceCount": 9,
         "staleEvidencePaths": [
-          "docs/test-cases/native-device-evidence/native-backup-import-before-capture-provenance.txt",
-          "docs/test-cases/native-device-evidence/native-backup-import-after-capture-provenance.txt",
-          "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-capture-provenance.txt",
-          "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-capture-provenance.txt",
-          "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-capture-provenance.txt",
-          "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-capture-provenance.txt",
-          "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-capture-provenance.txt",
-          "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-capture-provenance.txt",
-          "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-capture-provenance.txt",
           "docs/test-cases/native-device-evidence/native-backup-import-notes.txt"
         ],
         "nextCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
@@ -878,13 +861,9 @@
         "category": "native-export",
         "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
         "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
-        "staleEvidenceCount": 5,
-        "currentEvidenceCount": 0,
+        "staleEvidenceCount": 1,
+        "currentEvidenceCount": 4,
         "staleEvidencePaths": [
-          "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-capture-provenance.txt",
-          "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-capture-provenance.txt",
-          "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-capture-provenance.txt",
-          "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-capture-provenance.txt",
           "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt"
         ],
         "nextCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
@@ -898,12 +877,9 @@
         "category": "native-responsiveness",
         "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
         "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
-        "staleEvidenceCount": 4,
-        "currentEvidenceCount": 0,
+        "staleEvidenceCount": 1,
+        "currentEvidenceCount": 3,
         "staleEvidencePaths": [
-          "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-capture-provenance.txt",
-          "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-capture-provenance.txt",
-          "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-capture-provenance.txt",
           "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt"
         ],
         "nextCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
@@ -913,36 +889,14 @@
         "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-runtime-responsiveness until every listed capture artifact exists and manual observations for docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt are complete."
       },
       {
-        "id": "native-zoom-gesture",
-        "category": "native-gesture",
-        "readyForResultEntry": "missing_evidence_files",
-        "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
-        "staleEvidenceCount": 4,
-        "currentEvidenceCount": 0,
-        "staleEvidencePaths": [
-          "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt",
-          "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt",
-          "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt",
-          "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt"
-        ],
-        "nextCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
-        "notesTemplate": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt",
-        "candidateCheckStatus": "blocked_missing_evidence_files",
-        "candidateBlockedWhileCaseReports": "missing_evidence_files",
-        "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-zoom-gesture until every listed capture artifact exists and manual observations for docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt are complete."
-      },
-      {
         "id": "human-visual-review",
         "category": "manual-visual-review",
         "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
         "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
-        "staleEvidenceCount": 4,
-        "currentEvidenceCount": 0,
+        "staleEvidenceCount": 1,
+        "currentEvidenceCount": 3,
         "staleEvidencePaths": [
-          "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
-          "docs/test-cases/native-device-evidence/native-visual-review-inventory-capture-provenance.txt",
-          "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-capture-provenance.txt",
-          "docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt"
+          "docs/test-cases/native-device-evidence/human-visual-review-notes.txt"
         ],
         "nextCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
         "notesTemplate": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt",
@@ -1012,12 +966,12 @@
     },
     {
       "area": "native-manual-evidence",
-      "reason": "8 native/manual case(s) still require real device or stable simulator execution; 0 capture artifact(s) are still missing and 31 capture artifact(s) are invalid."
+      "reason": "8 native/manual case(s) still require real device or stable simulator execution; 0 capture artifact(s) are still missing and 0 capture artifact(s) are invalid."
     }
   ],
   "nextActions": [
     "Use a host with hardware virtualization/KVM, extend the emulator boot path until it reports sys.boot_completed=1, or connect a real Android device.",
-    "Recapture 8 stale App source fingerprint native/manual case(s) before result entry; see staleAppSourceRecapture.cases for the first capture command per case.",
+    "Recapture 7 stale App source fingerprint native/manual case(s) before result entry; see staleAppSourceRecapture.cases for the first capture command per case.",
     "npm run test:native-manual-session-preflight",
     "Alternatively run the Expo app on a real device and execute the connected-device native/manual session sequence from recommendedNativeManualSession.",
     "Re-run npm run test:native-readiness, npm run test:manual-plan, and npm run test:completion-audit after results are recorded."

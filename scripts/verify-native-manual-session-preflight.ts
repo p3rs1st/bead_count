@@ -163,6 +163,8 @@ type NativeRerunGate = {
   reason: string;
 };
 
+type NextActionsRecommendedUnblockStep = NextActionsRecommendedPhase["unblockSequence"][number];
+
 type SessionScriptReport = {
   passed: boolean;
   status: string;
@@ -818,30 +820,29 @@ assert(
   nextActionsReport.recommendedSession.commands.every((command) => command.purpose.length > 0),
   "session preflight requires next-actions session commands to include purpose text",
 );
+const expectedConnectedDeviceSequence = [
+  nextActionsReport.recommendedSequence[0].unblockSequence[0].command,
+  "npm run test:wireless-adb-target",
+  "WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
+  "WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
+  "WIRELESS_ADB_RETRY_HISTORICAL=1 RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
+    ...nextActionsReport.recommendedSequence[0].unblockSequence
+      .slice(1)
+      .map((step: NextActionsRecommendedUnblockStep) => step.command),
+  nativeManualResultArtifactCommands.sessionPrepare,
+  "npm run test:native-manual-session-preflight",
+  nativeManualResultArtifactCommands.sessionCapturePreflight,
+  nativeManualResultArtifactCommands.sessionCaptureInteractive,
+  "npm run test:native-manual-result-entry-checklist",
+  nativeManualResultArtifactCommands.completedCandidateInit,
+  nativeManualResultArtifactCommands.completedCandidateReadiness,
+  nativeManualResultArtifactCommands.completedCandidateApply,
+  FINALIZE_SESSION_COMMAND,
+  "npm run test:completion-audit",
+];
 assert.deepEqual(
   nextActionsReport.recommendedSession.recommendedConnectedDeviceSequence,
-  [
-    "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
-    "npm run test:wireless-adb-target",
-    "WIRELESS_ADB_PAIR_TARGET=<device-ip:pair-port> WIRELESS_ADB_PAIR_CODE=<pair-code> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
-    "WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
-    "WIRELESS_ADB_RETRY_HISTORICAL=1 RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
-    "npm run test:native-target-signal",
-    "npm run test:native-unblocker",
-    "npm run test:native-target-signal",
-    "npm run test:native-manual-session-script",
-    "npm run native-manual-post-signal-check",
-    nativeManualResultArtifactCommands.sessionPrepare,
-    "npm run test:native-manual-session-preflight",
-    nativeManualResultArtifactCommands.sessionCapturePreflight,
-    nativeManualResultArtifactCommands.sessionCaptureInteractive,
-    "npm run test:native-manual-result-entry-checklist",
-    nativeManualResultArtifactCommands.completedCandidateInit,
-    nativeManualResultArtifactCommands.completedCandidateReadiness,
-    nativeManualResultArtifactCommands.completedCandidateApply,
-    FINALIZE_SESSION_COMMAND,
-    "npm run test:completion-audit",
-  ],
+  expectedConnectedDeviceSequence,
   "session preflight requires next-actions to expose the phase-by-phase connected-device, candidate initialization, and completion audit sequence",
 );
 assert.deepEqual(

@@ -1,17 +1,8 @@
-$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.76.222.201:41231 logcat -d -t 300 # filtered by verifier: /bead_count|ReactNativeJS|AndroidRuntime|ANR|FATAL/i
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:39409 logcat -d -t 300 # filtered by verifier: /bead_count|ReactNativeJS|AndroidRuntime|ANR|FATAL/i
 exitCode=0
 signal=null
 
 stdout:
-08-05 14:49:18.666 25550 26210 D SGM:GameManager: identifyGamePackage. com.anonymous.bead_count, mCurrentUserId: 0, callerUserId: 0, callingMethodInfo: com.samsung.android.game.SemGameManager.isGamePackage(SemGameManager.java:105)
-08-05 14:49:18.666 25550 26210 D SGM:SemGameManager: isGamePackage(), pkgName=com.anonymous.bead_count, ret=false
-08-05 14:49:18.667 25550 26144 I JobScheduler.Connectivity: Connectivity unchanged for JobStatus{c863fbc #1000/554297 com.sec.android.diagmonagent/.dma.anr.ANRJobService u=0 s=1000 TIME=+16m13s265ms:none NET satisfied:0x13600000 unsatisfied:0x80000000}: usable=true satisfied=true
-08-05 14:49:18.929  1806  1907 D RenderEngine: [SEC_SF_EFFECTS] drawLayersInternal,1296, Rendering layer com.anonymous.bead_count/com.anonymous.bead_count.MainActivity$_7869#20379 at index 1
-08-05 14:49:18.929  1806  1907 D RenderEngine: [SEC_SF_EFFECTS] drawLayersInternal,1296, Rendering layer com.anonymous.bead_count/com.anonymous.bead_count.MainActivity$_7869#20395 at index 3
-08-05 14:49:19.136  1806  1907 D RenderEngine: [SEC_SF_EFFECTS] drawLayersInternal,1296, Rendering layer com.anonymous.bead_count/com.anonymous.bead_count.MainActivity$_7869#20379 at index 1
-08-05 14:49:19.136  1806  1907 D RenderEngine: [SEC_SF_EFFECTS] drawLayersInternal,1296, Rendering layer com.anonymous.bead_count/com.anonymous.bead_count.MainActivity$_7869#20395 at index 3
-08-05 14:49:19.236  1806  1907 D RenderEngine: [SEC_SF_EFFECTS] drawLayersInternal,1296, Rendering layer com.anonymous.bead_count/com.anonymous.bead_count.MainActivity$_7869#20379 at index 1
-08-05 14:49:19.237  1806  1907 D RenderEngine: [SEC_SF_EFFECTS] drawLayersInternal,1296, Rendering layer com.anonymous.bead_count/com.anonymous.bead_count.MainActivity$_7869#20395 at index 3
+
 
 stderr:
-

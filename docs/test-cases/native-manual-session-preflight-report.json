@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-18T07:20:55.058Z",
+  "generatedAt": "2026-08-18T10:40:31.453Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-preflight.ts",
-      "sha256": "f27e193b54d104a856b51cc6c93b533257875edadcbadaea5d30b0adc71d820f"
+      "sha256": "c241744129924bde7f3e7b36a6f0cba61a9cfbb2a8ad0715911de201d19fbe30"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -27,43 +27,43 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "5b391a8fc29851fb38ae6406bc5d2b1aae565b8c832d38c99ac1584b796baba5"
+      "sha256": "1bb74230e37aa08e4ae7a6717714080ce1d58431756237b9307050742cf5130f"
     },
     {
       "file": "docs/test-cases/native-manual-device-session.sh",
-      "sha256": "990818bc7ad2f74d4df3d4a9412b5afd6d828295d90beab7aecc58de4cd42c50"
+      "sha256": "fcb6809616ce0b28d8ce8f1ccb598b61e6991c2a1dd8d57e2d3a08c23de73bfc"
     },
     {
       "file": "docs/test-cases/native-manual-session-script-report.json",
-      "sha256": "a07c132ba75aa45d9b95587f285a6bea03cbb4c092cd3bdab9ea12ffd6997abd"
+      "sha256": "022ecad2ecf046479ac3e557cee6bea5af075023ca876e30f939f1db9ccfb174"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "b6d3adab2efba6a7efdb75fecc046b0a8b237d69d6371172a57d007efd0fa6ea"
+      "sha256": "ffcc628bd677cd128bf424fb4c1c324108c41c701704138783bc2d55d2608e04"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "64e687ffe51e6ca6936e0d281de593499379f20c224645f951420ba5b41485ca"
+      "sha256": "e2beedc8cafb49aeb7f6ef52cee650c7d143606a5da3d2f1ba10a5566965f3a6"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "1c776fcfbba3c4be760932aa2e592cc8b7af9021e7dcb5959c2d61b68d910e46"
+      "sha256": "236db5a0ff8e4d664d8c76536c05b39c1ccdd1bd2143fdcb1c4e4c3ad56d26f6"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "d502929e7cfca40f8891934ccbc416b99749fcd1db444c0b1cfacb06517dade5"
+      "sha256": "6375ecac6dae94d9d4b204dda282344537ef5090b14ccc35e48a2a8de02cce14"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "4ecaea409a4fb6e9b63de03f7660d2fe6ba74ca4e6c1213ab9a08e00529daaf6"
+      "sha256": "debdaf27461338113b8d14e58f5e7498be01c598dfa07cca47e236cdfd782fdd"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "25ffeca247e3a026b6ad728ba0098b80661ef31f65113e88c86f19cd914774c3"
+      "sha256": "4c1c171940de370a1f26bfbd2ab0ddc909ec7679d87580dfdb6cc40516a8a510"
     },
     {
       "file": "docs/test-cases/native-direct-build-attempt-report.json",
-      "sha256": "968e2fa4df75d1fb4a9982b9d83bcc6e7998081cebe778c1b21d5188dda00baf"
+      "sha256": "1745034045f07f822d9590defff12b74d20b5b113e6a6ed296b0cf15ca831e9a"
     }
   ],
   "passed": true,
@@ -372,11 +372,11 @@
       "candidateCheckStatus": "blocked_missing_evidence_files",
       "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-pattern-generated-grid until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt is completed.",
       "artifactStatus": {
-        "ready": false,
+        "ready": true,
         "expectedArtifactCount": 7,
         "presentArtifactCount": 7,
         "missingArtifactCount": 0,
-        "invalidArtifactCount": 1,
+        "invalidArtifactCount": 0,
         "expectedArtifacts": [
           "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
           "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt",
@@ -396,15 +396,8 @@
           "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt"
         ],
         "missingArtifacts": [],
-        "invalidArtifacts": [
-          "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt"
-        ],
-        "invalidArtifactDetails": [
-          {
-            "artifact": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
-            "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-          }
-        ]
+        "invalidArtifacts": [],
+        "invalidArtifactDetails": []
       }
     },
     "staleSourceOnlyCapture": {
@@ -429,49 +422,9 @@
     },
     "shortcutExcludedCapture": {
       "gate": "STALE_SOURCE_ONLY=1",
-      "caseCount": 1,
-      "commandCount": 4,
-      "cases": [
-        {
-          "caseId": "native-zoom-gesture",
-          "readyForResultEntry": "missing_evidence_files",
-          "commandCount": 4,
-          "invalidArtifactCount": 4,
-          "invalidArtifactDetails": [
-            {
-              "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
-              "label": "viewer-open",
-              "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            },
-            {
-              "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=pinch-zoomed npm run test:native-case-evidence",
-              "label": "pinch-zoomed",
-              "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            },
-            {
-              "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=dragged-zoomed npm run test:native-case-evidence",
-              "label": "dragged-zoomed",
-              "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            },
-            {
-              "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-closed npm run test:native-case-evidence",
-              "label": "viewer-closed",
-              "artifact": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt",
-              "reason": "capture provenance must include current App source fingerprint 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
-            }
-          ],
-          "nextCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
-          "filteredDryRunCommand": "CAPTURE_CASE_ID=native-zoom-gesture CAPTURE_LABEL_FILTER=viewer-open bash docs/test-cases/native-manual-capture-commands.sh",
-          "filteredPreflightCommand": "CAPTURE_CASE_ID=native-zoom-gesture CAPTURE_LABEL_FILTER=viewer-open RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
-          "filteredInteractiveCommand": "CAPTURE_CASE_ID=native-zoom-gesture CAPTURE_LABEL_FILTER=viewer-open RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1 bash docs/test-cases/native-manual-capture-commands.sh",
-          "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
-          "notesTemplate": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt",
-          "reason": "native-zoom-gesture is not covered by STALE_SOURCE_ONLY=1 because readyForResultEntry is missing_evidence_files; run the full capture helper or these filtered commands separately after the shortcut."
-        }
-      ],
+      "caseCount": 0,
+      "commandCount": 0,
+      "cases": [],
       "rule": "Do not stop after STALE_SOURCE_ONLY=1 when this list is non-empty; these cases still have invalid capture artifacts but are excluded from the stale-source-only shortcut by a stronger result-entry blocker."
     },
     "captureProvenanceChecklist": [
@@ -533,9 +486,9 @@
     "completionBlockerReferenceCount": 47,
     "evidenceToListCount": 278,
     "queueArtifactEvidenceCount": 220,
-    "captureManifestReadyCommandCount": 0,
+    "captureManifestReadyCommandCount": 31,
     "captureManifestMissingArtifactCount": 0,
-    "captureManifestInvalidArtifactCount": 31,
+    "captureManifestInvalidArtifactCount": 0,
     "defaultCandidateExists": false
   },
   "resultEntryCompletionBoundary": {
@@ -910,8 +863,8 @@
     },
     "sessionScript": {
       "file": "docs/test-cases/native-manual-device-session.sh",
-      "sha256": "990818bc7ad2f74d4df3d4a9412b5afd6d828295d90beab7aecc58de4cd42c50",
-      "lineCount": 784,
+      "sha256": "fcb6809616ce0b28d8ce8f1ccb598b61e6991c2a1dd8d57e2d3a08c23de73bfc",
+      "lineCount": 737,
       "defaultMode": "plan-only",
       "androidSdkPathBootstrap": {
         "defaultAndroidSdkRoot": "/data00/home/liucaiyu/Android/Sdk",
@@ -1070,9 +1023,9 @@
         "completionBlockerReferenceCount": 47,
         "evidenceToListCount": 278,
         "queueArtifactEvidenceCount": 220,
-        "captureManifestReadyCommandCount": 0,
+        "captureManifestReadyCommandCount": 31,
         "captureManifestMissingArtifactCount": 0,
-        "captureManifestInvalidArtifactCount": 31,
+        "captureManifestInvalidArtifactCount": 0,
         "defaultCandidateExists": false
       },
       "parserNegativeChecks": [

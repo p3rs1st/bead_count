@@ -1,29 +1,8 @@
-$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.76.222.201:41231 logcat -d -t 200 # filtered by verifier: /bead_count|ReactNativeJS|AndroidRuntime|ANR|FATAL/i
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:39409 logcat -d -t 200 # filtered by verifier: /bead_count|ReactNativeJS|AndroidRuntime|ANR|FATAL/i
 exitCode=0
 signal=null
 
 stdout:
-08-05 14:17:48.817  1806  1806 D SurfaceFlinger:        DEVICE |   0xb400007117156a00 | 0001 | RGBA_8888    |    0.0    0.0 1440.0 3120.0 |    0    0 1440 3120 | com.anonymous.bead_count/com.anonymous.bead_count.MainActivity$_21253#20050 (9)
-08-05 14:17:48.817  2450 15308 I InputDispatcher: setInputWindows displayId=0 [Gesture Monitor] iaft [Gesture Monitor] secinputdev [Gesture Monitor] PalmMotion 32995e3 NavigationBar0 f4571a com.sec.android.app.launcher/com.samsung.app.honeyspace.edge.edgepanel.app.CocktailBarService de693ce StatusBar b8abf44 RecentsTransitionOverlay d26cf3b Splash Screen com.anonymous.bead_count 577eb19 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity 7db8bf8 ActivityRecordInputSink com.anonymous.bead_count/.MainActivity 68e3a4a com.sec.android.app.launcher/com.sec.android.app.launcher.activities.LauncherActivity 5a15318 ActivityRecordInputSink com.sec.android.app.launcher/.Launcher 37b42fc com.samsung.android.wallpaper.live.infinity.InfinityWallpaper b7db745 com.android.systemui.wallpapers.ImageWallpaper 
-08-05 14:17:48.824  1806  1806 I SurfaceFlinger: [LayerHierarchy{RequestedLayerState{ImeContainer#16 parentId=20042 relativeParentId=20049 z=1} 1 children}] RelativeParent to LayerHierarchy{RequestedLayerState{577eb19 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity#20049 parentId=20042} 2 children}
-08-05 14:17:48.824  1806  1806 I SurfaceFlinger: [LayerHierarchy{RequestedLayerState{d26cf3b Splash Screen com.anonymous.bead_count#20043 z=2147483647} 1 children}] reparent to OffscreenRoot
-08-05 14:17:48.824  1806  1806 I SurfaceFlinger: [LayerHierarchy{RequestedLayerState{d26cf3b Splash Screen com.anonymous.bead_count#20043 z=2147483647} 1 children}] RelativeParent to null
-08-05 14:17:48.824  1806  1806 I SurfaceFlinger: [LayerHierarchy{RequestedLayerState{Splash Screen com.anonymous.bead_count$_3947#20044} no children}] reparent to OffscreenRoot
-08-05 14:17:48.824  1806  1806 I SurfaceFlinger: [LayerHierarchy{RequestedLayerState{Splash Screen com.anonymous.bead_count$_3947#20044} no children}] RelativeParent to null
-08-05 14:17:48.824  1806  1806 I SurfaceFlinger: id=20043 Removed d26cf3b Splash Screen com.anonymous.bead_count#20043 (114)
-08-05 14:17:48.824  1806  1806 I SurfaceFlinger: id=20044 Removed Splash Screen com.anonymous.bead_count$_3947#20044 (114)
-08-05 14:17:48.825  2450  5715 I InputDispatcher: setInputWindows displayId=0 [Gesture Monitor] iaft [Gesture Monitor] secinputdev [Gesture Monitor] PalmMotion 32995e3 NavigationBar0 f4571a com.sec.android.app.launcher/com.samsung.app.honeyspace.edge.edgepanel.app.CocktailBarService de693ce StatusBar b8abf44 RecentsTransitionOverlay 577eb19 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity 7db8bf8 ActivityRecordInputSink com.anonymous.bead_count/.MainActivity 68e3a4a com.sec.android.app.launcher/com.sec.android.app.launcher.activities.LauncherActivity 5a15318 ActivityRecordInputSink com.sec.android.app.launcher/.Launcher 37b42fc com.samsung.android.wallpaper.live.infinity.InfinityWallpaper b7db745 com.android.systemui.wallpapers.ImageWallpaper 
-08-05 14:17:48.825  2450  5715 D InputDispatcher: Window went away: d26cf3b Splash Screen com.anonymous.bead_count
-08-05 14:17:48.831  2450  2777 D SGM:FgCheckThread: getForegroundApp(), foregroundPkgName=com.anonymous.bead_count
-08-05 14:17:48.831  2450  2777 D SGM:FgCheckThread: noteStopComponent(), received pkgName: com.sec.android.app.launcher, focusedPkgName: com.anonymous.bead_count, userId: 0
-08-05 14:17:48.832  2450  2775 D HomeVisibilityListener: Task#0: activity=ComponentInfo{com.anonymous.bead_count/com.anonymous.bead_count.MainActivity}, visible=true, flg=10200000, type=1
-08-05 14:17:48.832  2450  2775 D HomeVisibilityListener: Task#0: activity=ComponentInfo{com.anonymous.bead_count/com.anonymous.bead_count.MainActivity}, visible=true, flg=10200000, type=1
-08-05 14:17:48.832  1806  1806 I SurfaceFlinger: destroyed d26cf3b Splash Screen com.anonymous.bead_count#20043
-08-05 14:17:48.832  1806  1806 I SurfaceFlinger: destroyed Splash Screen com.anonymous.bead_count$_3947#20044
-08-05 14:17:48.833  1806  1806 I Layer   : id=20044 Destroyed Splash Screen com.anonymous.bead_count$_3947#20044
-08-05 14:17:48.833  1806  1806 I Layer   : id=20043 Destroyed d26cf3b Splash Screen com.anonymous.bead_count#20043
-08-05 14:17:48.834  2450 17314 I InputDispatcher: setInputWindows displayId=0 [Gesture Monitor] iaft [Gesture Monitor] secinputdev [Gesture Monitor] PalmMotion 32995e3 NavigationBar0 f4571a com.sec.android.app.launcher/com.samsung.app.honeyspace.edge.edgepanel.app.CocktailBarService de693ce StatusBar b8abf44 RecentsTransitionOverlay 577eb19 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity 7db8bf8 ActivityRecordInputSink com.anonymous.bead_count/.MainActivity 5a15318 ActivityRecordInputSink com.sec.android.app.launcher/.Launcher 37b42fc com.samsung.android.wallpaper.live.infinity.InfinityWallpaper b7db745 com.android.systemui.wallpapers.ImageWallpaper 
-08-05 14:17:48.841  2450 17314 I InputDispatcher: setInputWindows displayId=0 [Gesture Monitor] iaft [Gesture Monitor] secinputdev [Gesture Monitor] PalmMotion 32995e3 NavigationBar0 f4571a com.sec.android.app.launcher/com.samsung.app.honeyspace.edge.edgepanel.app.CocktailBarService de693ce StatusBar b8abf44 RecentsTransitionOverlay 577eb19 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity 7db8bf8 ActivityRecordInputSink com.anonymous.bead_count/.MainActivity 5a15318 ActivityRecordInputSink com.sec.android.app.launcher/.Launcher 37b42fc com.samsung.android.wallpaper.live.infinity.InfinityWallpaper b7db745 com.android.systemui.wallpapers.ImageWallpaper
+
 
 stderr:
-

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T07:20:24.491Z",
+  "generatedAt": "2026-08-18T10:40:10.067Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-evidence-gaps.ts",
@@ -31,7 +31,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "5b391a8fc29851fb38ae6406bc5d2b1aae565b8c832d38c99ac1584b796baba5"
+      "sha256": "1bb74230e37aa08e4ae7a6717714080ce1d58431756237b9307050742cf5130f"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -39,19 +39,19 @@
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "35eac2e345a298e71f0cf7cbe263c36cd608376d8d9db1f1364a2cced9256744"
+      "sha256": "7c9146583203c82d843ecf075f99156c9fecda738788967dbba5b03b46b53805"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "1c776fcfbba3c4be760932aa2e592cc8b7af9021e7dcb5959c2d61b68d910e46"
+      "sha256": "236db5a0ff8e4d664d8c76536c05b39c1ccdd1bd2143fdcb1c4e4c3ad56d26f6"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "d502929e7cfca40f8891934ccbc416b99749fcd1db444c0b1cfacb06517dade5"
+      "sha256": "6375ecac6dae94d9d4b204dda282344537ef5090b14ccc35e48a2a8de02cce14"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "a68580afd958dd5b64d62ed8af17074984972f628087088a7623c7bb9089a9f5"
+      "sha256": "e514497331495b7b1281a349fc6ced36ad622daf1f3f6eadbdc5558b0051ba7f"
     }
   ],
   "passed": true,
@@ -84,7 +84,7 @@
       "src/lib/storage.ts",
       "src/lib/types.ts"
     ],
-    "staleEvidenceCount": 38
+    "staleEvidenceCount": 7
   },
   "plan": "docs/test-cases/manual-native-plan.json",
   "draft": "docs/test-cases/manual-native-results.device-draft.json",
@@ -97,8 +97,8 @@
     "missingRequiredSteps": 49,
     "missingExpectedResults": 39,
     "missingRequiredOutcomeNotes": 45,
-    "staleAppSourceFingerprintEvidence": 38,
-    "staleAppSourceFingerprintRecoveryInstructions": 38,
+    "staleAppSourceFingerprintEvidence": 7,
+    "staleAppSourceFingerprintRecoveryInstructions": 7,
     "localFixtureFilesReady": 15
   },
   "fixtureStaging": {
@@ -119,7 +119,7 @@
   },
   "caseEvidenceCapture": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
-    "result": "no_case_selected_for_native_case_capture",
+    "result": "native_rerun_gate_closed_for_case_capture",
     "commandExamples": {
       "native-pattern-generated-grid": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
       "native-pattern-downloaded-webp": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence",
@@ -208,97 +208,97 @@
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
           "kind": "supporting",
-          "bytes": 637
+          "bytes": 629
         },
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
           "kind": "status",
-          "bytes": 333
+          "bytes": 331
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
           "kind": "screenshot",
-          "bytes": 304849
+          "bytes": 277636
         },
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 612
+          "bytes": 609
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 22846
+          "bytes": 21807
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
           "kind": "screenshot",
-          "bytes": 297188
+          "bytes": 277556
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt",
           "kind": "status",
-          "bytes": 352
+          "bytes": 351
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
           "kind": "supporting",
-          "bytes": 2709
+          "bytes": 2823
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-focus.txt",
           "kind": "supporting",
-          "bytes": 376
+          "bytes": 375
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-activity-top.txt",
           "kind": "supporting",
-          "bytes": 10694
+          "bytes": 10917
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 23376
+          "bytes": 21807
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 881
+          "bytes": 880
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail.png",
           "kind": "screenshot",
-          "bytes": 157432
+          "bytes": 277607
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-screenshot-status.txt",
           "kind": "status",
-          "bytes": 354
+          "bytes": 353
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt",
           "kind": "supporting",
-          "bytes": 2729
+          "bytes": 2843
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-focus.txt",
           "kind": "supporting",
-          "bytes": 376
+          "bytes": 375
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-activity-top.txt",
           "kind": "supporting",
-          "bytes": 10694
+          "bytes": 10917
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 16937
+          "bytes": 21807
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 891
+          "bytes": 890
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
@@ -309,32 +309,6 @@
       "missingEvidence": [],
       "missingEvidenceRecoveryInstructions": [],
       "staleAppSourceFingerprintRecoveryInstructions": [
-        {
-          "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
-          "kind": "supporting",
-          "action": "recapture_on_current_app_source",
-          "observedFingerprints": [
-            "99a2817a1a644f631e21eee31e87d112846458cc2f97b22ddb2639e6d97fbf5e"
-          ],
-          "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
-          "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
-          "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
-          "nextCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
-          "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt from observed results, and only then use it in completed-candidate evidence."
-        },
-        {
-          "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt",
-          "kind": "supporting",
-          "action": "recapture_on_current_app_source",
-          "observedFingerprints": [
-            "99a2817a1a644f631e21eee31e87d112846458cc2f97b22ddb2639e6d97fbf5e"
-          ],
-          "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
-          "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
-          "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
-          "nextCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
-          "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt from observed results, and only then use it in completed-candidate evidence."
-        },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
           "kind": "notes",
@@ -352,26 +326,27 @@
       "appSourceFingerprintEvidence": {
         "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
         "evidenceWithFingerprintCount": 3,
-        "currentEvidenceCount": 0,
-        "staleEvidenceCount": 3,
-        "currentEvidence": [],
-        "staleEvidence": [
+        "currentEvidenceCount": 2,
+        "staleEvidenceCount": 1,
+        "currentEvidence": [
           {
             "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
             "kind": "supporting",
             "fingerprints": [
-              "99a2817a1a644f631e21eee31e87d112846458cc2f97b22ddb2639e6d97fbf5e"
+              "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
             ],
-            "current": false
+            "current": true
           },
           {
             "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-capture-provenance.txt",
             "kind": "supporting",
             "fingerprints": [
-              "99a2817a1a644f631e21eee31e87d112846458cc2f97b22ddb2639e6d97fbf5e"
+              "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
             ],
-            "current": false
-          },
+            "current": true
+          }
+        ],
+        "staleEvidence": [
           {
             "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
             "kind": "notes",
@@ -479,97 +454,97 @@
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
           "kind": "supporting",
-          "bytes": 637
+          "bytes": 629
         },
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
           "kind": "status",
-          "bytes": 333
+          "bytes": 331
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
           "kind": "screenshot",
-          "bytes": 304849
+          "bytes": 277636
         },
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 612
+          "bytes": 609
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 22846
+          "bytes": 21807
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker.png",
           "kind": "screenshot",
-          "bytes": 4212137
+          "bytes": 277607
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-screenshot-status.txt",
           "kind": "status",
-          "bytes": 356
+          "bytes": 354
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt",
           "kind": "supporting",
-          "bytes": 2737
+          "bytes": 2854
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-focus.txt",
           "kind": "supporting",
-          "bytes": 464
+          "bytes": 375
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-activity-top.txt",
           "kind": "supporting",
-          "bytes": 10919
+          "bytes": 10917
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 32440
+          "bytes": 21807
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 896
+          "bytes": 895
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result.png",
           "kind": "screenshot",
-          "bytes": 428929
+          "bytes": 277607
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-screenshot-status.txt",
           "kind": "status",
-          "bytes": 355
+          "bytes": 354
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt",
           "kind": "supporting",
-          "bytes": 2738
+          "bytes": 2854
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-focus.txt",
           "kind": "supporting",
-          "bytes": 376
+          "bytes": 375
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-activity-top.txt",
           "kind": "supporting",
-          "bytes": 10919
+          "bytes": 10917
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 28241
+          "bytes": 21807
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 896
+          "bytes": 895
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
@@ -580,32 +555,6 @@
       "missingEvidence": [],
       "missingEvidenceRecoveryInstructions": [],
       "staleAppSourceFingerprintRecoveryInstructions": [
-        {
-          "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt",
-          "kind": "supporting",
-          "action": "recapture_on_current_app_source",
-          "observedFingerprints": [
-            "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
-          ],
-          "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
-          "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt",
-          "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
-          "nextCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
-          "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt from observed results, and only then use it in completed-candidate evidence."
-        },
-        {
-          "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt",
-          "kind": "supporting",
-          "action": "recapture_on_current_app_source",
-          "observedFingerprints": [
-            "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
-          ],
-          "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
-          "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt",
-          "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
-          "nextCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
-          "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt from observed results, and only then use it in completed-candidate evidence."
-        },
         {
           "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
           "kind": "notes",
@@ -623,26 +572,27 @@
       "appSourceFingerprintEvidence": {
         "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
         "evidenceWithFingerprintCount": 3,
-        "currentEvidenceCount": 0,
-        "staleEvidenceCount": 3,
-        "currentEvidence": [],
-        "staleEvidence": [
+        "currentEvidenceCount": 2,
+        "staleEvidenceCount": 1,
+        "currentEvidence": [
           {
             "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-capture-provenance.txt",
             "kind": "supporting",
             "fingerprints": [
-              "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+              "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
             ],
-            "current": false
+            "current": true
           },
           {
             "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-capture-provenance.txt",
             "kind": "supporting",
             "fingerprints": [
-              "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+              "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
             ],
-            "current": false
-          },
+            "current": true
+          }
+        ],
+        "staleEvidence": [
           {
             "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
             "kind": "notes",
@@ -754,167 +704,167 @@
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
           "kind": "supporting",
-          "bytes": 637
+          "bytes": 629
         },
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
           "kind": "status",
-          "bytes": 333
+          "bytes": 331
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
           "kind": "screenshot",
-          "bytes": 304849
+          "bytes": 277636
         },
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 612
+          "bytes": 609
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 22846
+          "bytes": 21807
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-before.png",
           "kind": "screenshot",
-          "bytes": 264673
+          "bytes": 277607
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-before-screenshot-status.txt",
           "kind": "status",
-          "bytes": 344
+          "bytes": 343
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-before-capture-provenance.txt",
           "kind": "supporting",
-          "bytes": 2617
+          "bytes": 2733
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-before-focus.txt",
           "kind": "supporting",
-          "bytes": 376
+          "bytes": 375
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-before-activity-top.txt",
           "kind": "supporting",
-          "bytes": 10919
+          "bytes": 10917
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-before-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 21311
+          "bytes": 21807
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-before-ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 841
+          "bytes": 840
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-after-main.png",
           "kind": "screenshot",
-          "bytes": 285833
+          "bytes": 277556
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-after-main-screenshot-status.txt",
           "kind": "status",
-          "bytes": 348
+          "bytes": 347
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-after-main-capture-provenance.txt",
           "kind": "supporting",
-          "bytes": 2657
+          "bytes": 2773
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-after-main-focus.txt",
           "kind": "supporting",
-          "bytes": 376
+          "bytes": 375
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-after-main-activity-top.txt",
           "kind": "supporting",
-          "bytes": 10919
+          "bytes": 10917
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-after-main-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 24983
+          "bytes": 21807
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-after-main-ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 861
+          "bytes": 860
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows.png",
           "kind": "screenshot",
-          "bytes": 285386
+          "bytes": 277556
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-screenshot-status.txt",
           "kind": "status",
-          "bytes": 351
+          "bytes": 350
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-capture-provenance.txt",
           "kind": "supporting",
-          "bytes": 2687
+          "bytes": 2803
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-focus.txt",
           "kind": "supporting",
-          "bytes": 376
+          "bytes": 375
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-activity-top.txt",
           "kind": "supporting",
-          "bytes": 10919
+          "bytes": 10917
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 24983
+          "bytes": 21807
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 876
+          "bytes": 875
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure.png",
           "kind": "screenshot",
-          "bytes": 290703
+          "bytes": 277586
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-screenshot-status.txt",
           "kind": "status",
-          "bytes": 351
+          "bytes": 350
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-capture-provenance.txt",
           "kind": "supporting",
-          "bytes": 2687
+          "bytes": 2803
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-focus.txt",
           "kind": "supporting",
-          "bytes": 376
+          "bytes": 375
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-activity-top.txt",
           "kind": "supporting",
-          "bytes": 10919
+          "bytes": 10917
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 24991
+          "bytes": 21807
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 876
+          "bytes": 875
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
@@ -925,58 +875,6 @@
       "missingEvidence": [],
       "missingEvidenceRecoveryInstructions": [],
       "staleAppSourceFingerprintRecoveryInstructions": [
-        {
-          "path": "docs/test-cases/native-device-evidence/native-excel-import-before-capture-provenance.txt",
-          "kind": "supporting",
-          "action": "recapture_on_current_app_source",
-          "observedFingerprints": [
-            "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
-          ],
-          "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
-          "notesTemplate": "docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt",
-          "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
-          "nextCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
-          "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-excel-import-before-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-excel-import-notes.txt from observed results, and only then use it in completed-candidate evidence."
-        },
-        {
-          "path": "docs/test-cases/native-device-evidence/native-excel-import-after-main-capture-provenance.txt",
-          "kind": "supporting",
-          "action": "recapture_on_current_app_source",
-          "observedFingerprints": [
-            "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
-          ],
-          "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
-          "notesTemplate": "docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt",
-          "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
-          "nextCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
-          "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-excel-import-after-main-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-excel-import-notes.txt from observed results, and only then use it in completed-candidate evidence."
-        },
-        {
-          "path": "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-capture-provenance.txt",
-          "kind": "supporting",
-          "action": "recapture_on_current_app_source",
-          "observedFingerprints": [
-            "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
-          ],
-          "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
-          "notesTemplate": "docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt",
-          "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
-          "nextCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
-          "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-excel-import-notes.txt from observed results, and only then use it in completed-candidate evidence."
-        },
-        {
-          "path": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-capture-provenance.txt",
-          "kind": "supporting",
-          "action": "recapture_on_current_app_source",
-          "observedFingerprints": [
-            "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
-          ],
-          "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
-          "notesTemplate": "docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt",
-          "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
-          "nextCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
-          "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-excel-import-empty-failure-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-excel-import-notes.txt from observed results, and only then use it in completed-candidate evidence."
-        },
         {
           "path": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
           "kind": "notes",
@@ -994,42 +892,43 @@
       "appSourceFingerprintEvidence": {
         "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
         "evidenceWithFingerprintCount": 5,
-        "currentEvidenceCount": 0,
-        "staleEvidenceCount": 5,
-        "currentEvidence": [],
-        "staleEvidence": [
+        "currentEvidenceCount": 4,
+        "staleEvidenceCount": 1,
+        "currentEvidence": [
           {
             "path": "docs/test-cases/native-device-evidence/native-excel-import-before-capture-provenance.txt",
             "kind": "supporting",
             "fingerprints": [
-              "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+              "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
             ],
-            "current": false
+            "current": true
           },
           {
             "path": "docs/test-cases/native-device-evidence/native-excel-import-after-main-capture-provenance.txt",
             "kind": "supporting",
             "fingerprints": [
-              "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+              "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
             ],
-            "current": false
+            "current": true
           },
           {
             "path": "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-capture-provenance.txt",
             "kind": "supporting",
             "fingerprints": [
-              "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+              "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
             ],
-            "current": false
+            "current": true
           },
           {
             "path": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-capture-provenance.txt",
             "kind": "supporting",
             "fingerprints": [
-              "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+              "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
             ],
-            "current": false
-          },
+            "current": true
+          }
+        ],
+        "staleEvidence": [
           {
             "path": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
             "kind": "notes",
@@ -1181,342 +1080,342 @@
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
           "kind": "supporting",
-          "bytes": 637
+          "bytes": 629
         },
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
           "kind": "status",
-          "bytes": 333
+          "bytes": 331
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
           "kind": "screenshot",
-          "bytes": 304849
+          "bytes": 277636
         },
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 612
+          "bytes": 609
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 22846
+          "bytes": 21807
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-before.png",
           "kind": "screenshot",
-          "bytes": 264170
+          "bytes": 277659
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-before-screenshot-status.txt",
           "kind": "status",
-          "bytes": 345
+          "bytes": 344
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-before-capture-provenance.txt",
           "kind": "supporting",
-          "bytes": 2628
+          "bytes": 2744
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-before-focus.txt",
           "kind": "supporting",
-          "bytes": 376
+          "bytes": 375
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-before-activity-top.txt",
           "kind": "supporting",
-          "bytes": 10919
+          "bytes": 10917
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-before-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 21311
+          "bytes": 21807
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-before-ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 846
+          "bytes": 845
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-after.png",
           "kind": "screenshot",
-          "bytes": 361365
+          "bytes": 277647
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-after-screenshot-status.txt",
           "kind": "status",
-          "bytes": 344
+          "bytes": 343
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-after-capture-provenance.txt",
           "kind": "supporting",
-          "bytes": 2618
+          "bytes": 2734
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-after-focus.txt",
           "kind": "supporting",
-          "bytes": 376
+          "bytes": 375
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-after-activity-top.txt",
           "kind": "supporting",
-          "bytes": 10919
+          "bytes": 10917
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-after-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 23258
+          "bytes": 21807
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-after-ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 841
+          "bytes": 840
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning.png",
           "kind": "screenshot",
-          "bytes": 359489
+          "bytes": 277647
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-screenshot-status.txt",
           "kind": "status",
-          "bytes": 360
+          "bytes": 359
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-capture-provenance.txt",
           "kind": "supporting",
-          "bytes": 2778
+          "bytes": 2894
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-focus.txt",
           "kind": "supporting",
-          "bytes": 376
+          "bytes": 375
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-activity-top.txt",
           "kind": "supporting",
-          "bytes": 10919
+          "bytes": 10917
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 23313
+          "bytes": 21807
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 921
+          "bytes": 920
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized.png",
           "kind": "screenshot",
-          "bytes": 372305
+          "bytes": 277586
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-screenshot-status.txt",
           "kind": "status",
-          "bytes": 354
+          "bytes": 353
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-capture-provenance.txt",
           "kind": "supporting",
-          "bytes": 2718
+          "bytes": 2834
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-focus.txt",
           "kind": "supporting",
-          "bytes": 376
+          "bytes": 375
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-activity-top.txt",
           "kind": "supporting",
-          "bytes": 10919
+          "bytes": 10917
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 23260
+          "bytes": 21807
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 891
+          "bytes": 890
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip.png",
           "kind": "screenshot",
-          "bytes": 367746
+          "bytes": 277586
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-screenshot-status.txt",
           "kind": "status",
-          "bytes": 353
+          "bytes": 352
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-capture-provenance.txt",
           "kind": "supporting",
-          "bytes": 2708
+          "bytes": 2824
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-focus.txt",
           "kind": "supporting",
-          "bytes": 376
+          "bytes": 375
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-activity-top.txt",
           "kind": "supporting",
-          "bytes": 10919
+          "bytes": 10917
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 23168
+          "bytes": 21807
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 886
+          "bytes": 885
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest.png",
           "kind": "screenshot",
-          "bytes": 363332
+          "bytes": 276792
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-screenshot-status.txt",
           "kind": "status",
-          "bytes": 355
+          "bytes": 354
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-capture-provenance.txt",
           "kind": "supporting",
-          "bytes": 2728
+          "bytes": 2844
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-focus.txt",
           "kind": "supporting",
-          "bytes": 376
+          "bytes": 375
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-activity-top.txt",
           "kind": "supporting",
-          "bytes": 10919
+          "bytes": 10917
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 23167
+          "bytes": 21807
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 896
+          "bytes": 895
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest.png",
           "kind": "screenshot",
-          "bytes": 356192
+          "bytes": 276792
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-screenshot-status.txt",
           "kind": "status",
-          "bytes": 355
+          "bytes": 354
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-capture-provenance.txt",
           "kind": "supporting",
-          "bytes": 2728
+          "bytes": 2844
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-focus.txt",
           "kind": "supporting",
-          "bytes": 376
+          "bytes": 375
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-activity-top.txt",
           "kind": "supporting",
-          "bytes": 10919
+          "bytes": 10917
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 23130
+          "bytes": 21807
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 896
+          "bytes": 895
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version.png",
           "kind": "screenshot",
-          "bytes": 352034
+          "bytes": 276835
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-screenshot-status.txt",
           "kind": "status",
-          "bytes": 359
+          "bytes": 358
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-capture-provenance.txt",
           "kind": "supporting",
-          "bytes": 2768
+          "bytes": 2884
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-focus.txt",
           "kind": "supporting",
-          "bytes": 376
+          "bytes": 375
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-activity-top.txt",
           "kind": "supporting",
-          "bytes": 10919
+          "bytes": 10917
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 23116
+          "bytes": 21807
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 916
+          "bytes": 915
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure.png",
           "kind": "screenshot",
-          "bytes": 264466
+          "bytes": 276835
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-screenshot-status.txt",
           "kind": "status",
-          "bytes": 357
+          "bytes": 356
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-capture-provenance.txt",
           "kind": "supporting",
-          "bytes": 2748
+          "bytes": 2864
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-focus.txt",
           "kind": "supporting",
-          "bytes": 376
+          "bytes": 375
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-activity-top.txt",
           "kind": "supporting",
-          "bytes": 10920
+          "bytes": 10917
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 21311
+          "bytes": 21807
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 906
+          "bytes": 905
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
@@ -1527,123 +1426,6 @@
       "missingEvidence": [],
       "missingEvidenceRecoveryInstructions": [],
       "staleAppSourceFingerprintRecoveryInstructions": [
-        {
-          "path": "docs/test-cases/native-device-evidence/native-backup-import-before-capture-provenance.txt",
-          "kind": "supporting",
-          "action": "recapture_on_current_app_source",
-          "observedFingerprints": [
-            "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
-          ],
-          "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
-          "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
-          "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
-          "nextCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
-          "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-backup-import-before-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-backup-import-notes.txt from observed results, and only then use it in completed-candidate evidence."
-        },
-        {
-          "path": "docs/test-cases/native-device-evidence/native-backup-import-after-capture-provenance.txt",
-          "kind": "supporting",
-          "action": "recapture_on_current_app_source",
-          "observedFingerprints": [
-            "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
-          ],
-          "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
-          "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
-          "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
-          "nextCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
-          "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-backup-import-after-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-backup-import-notes.txt from observed results, and only then use it in completed-candidate evidence."
-        },
-        {
-          "path": "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-capture-provenance.txt",
-          "kind": "supporting",
-          "action": "recapture_on_current_app_source",
-          "observedFingerprints": [
-            "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
-          ],
-          "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
-          "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
-          "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
-          "nextCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
-          "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-backup-import-notes.txt from observed results, and only then use it in completed-candidate evidence."
-        },
-        {
-          "path": "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-capture-provenance.txt",
-          "kind": "supporting",
-          "action": "recapture_on_current_app_source",
-          "observedFingerprints": [
-            "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
-          ],
-          "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
-          "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
-          "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
-          "nextCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
-          "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-backup-import-notes.txt from observed results, and only then use it in completed-candidate evidence."
-        },
-        {
-          "path": "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-capture-provenance.txt",
-          "kind": "supporting",
-          "action": "recapture_on_current_app_source",
-          "observedFingerprints": [
-            "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
-          ],
-          "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
-          "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
-          "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
-          "nextCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
-          "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-backup-import-notes.txt from observed results, and only then use it in completed-candidate evidence."
-        },
-        {
-          "path": "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-capture-provenance.txt",
-          "kind": "supporting",
-          "action": "recapture_on_current_app_source",
-          "observedFingerprints": [
-            "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
-          ],
-          "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
-          "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
-          "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
-          "nextCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
-          "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-backup-import-notes.txt from observed results, and only then use it in completed-candidate evidence."
-        },
-        {
-          "path": "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-capture-provenance.txt",
-          "kind": "supporting",
-          "action": "recapture_on_current_app_source",
-          "observedFingerprints": [
-            "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
-          ],
-          "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
-          "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
-          "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
-          "nextCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
-          "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-backup-import-notes.txt from observed results, and only then use it in completed-candidate evidence."
-        },
-        {
-          "path": "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-capture-provenance.txt",
-          "kind": "supporting",
-          "action": "recapture_on_current_app_source",
-          "observedFingerprints": [
-            "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
-          ],
-          "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
-          "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
-          "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
-          "nextCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
-          "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-backup-import-notes.txt from observed results, and only then use it in completed-candidate evidence."
-        },
-        {
-          "path": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-capture-provenance.txt",
-          "kind": "supporting",
-          "action": "recapture_on_current_app_source",
-          "observedFingerprints": [
-            "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
-          ],
-          "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
-          "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
-          "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
-          "nextCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
-          "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-backup-import-notes.txt from observed results, and only then use it in completed-candidate evidence."
-        },
         {
           "path": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
           "kind": "notes",
@@ -1661,82 +1443,83 @@
       "appSourceFingerprintEvidence": {
         "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
         "evidenceWithFingerprintCount": 10,
-        "currentEvidenceCount": 0,
-        "staleEvidenceCount": 10,
-        "currentEvidence": [],
-        "staleEvidence": [
+        "currentEvidenceCount": 9,
+        "staleEvidenceCount": 1,
+        "currentEvidence": [
           {
             "path": "docs/test-cases/native-device-evidence/native-backup-import-before-capture-provenance.txt",
             "kind": "supporting",
             "fingerprints": [
-              "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+              "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
             ],
-            "current": false
+            "current": true
           },
           {
             "path": "docs/test-cases/native-device-evidence/native-backup-import-after-capture-provenance.txt",
             "kind": "supporting",
             "fingerprints": [
-              "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+              "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
             ],
-            "current": false
+            "current": true
           },
           {
             "path": "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-capture-provenance.txt",
             "kind": "supporting",
             "fingerprints": [
-              "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+              "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
             ],
-            "current": false
+            "current": true
           },
           {
             "path": "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-capture-provenance.txt",
             "kind": "supporting",
             "fingerprints": [
-              "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+              "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
             ],
-            "current": false
+            "current": true
           },
           {
             "path": "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-capture-provenance.txt",
             "kind": "supporting",
             "fingerprints": [
-              "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+              "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
             ],
-            "current": false
+            "current": true
           },
           {
             "path": "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-capture-provenance.txt",
             "kind": "supporting",
             "fingerprints": [
-              "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+              "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
             ],
-            "current": false
+            "current": true
           },
           {
             "path": "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-capture-provenance.txt",
             "kind": "supporting",
             "fingerprints": [
-              "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+              "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
             ],
-            "current": false
+            "current": true
           },
           {
             "path": "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-capture-provenance.txt",
             "kind": "supporting",
             "fingerprints": [
-              "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+              "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
             ],
-            "current": false
+            "current": true
           },
           {
             "path": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-capture-provenance.txt",
             "kind": "supporting",
             "fingerprints": [
-              "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+              "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
             ],
-            "current": false
-          },
+            "current": true
+          }
+        ],
+        "staleEvidence": [
           {
             "path": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
             "kind": "notes",
@@ -1996,167 +1779,167 @@
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
           "kind": "supporting",
-          "bytes": 637
+          "bytes": 629
         },
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
           "kind": "status",
-          "bytes": 333
+          "bytes": 331
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
           "kind": "screenshot",
-          "bytes": 304849
+          "bytes": 277636
         },
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 612
+          "bytes": 609
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 22846
+          "bytes": 21807
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet.png",
           "kind": "screenshot",
-          "bytes": 295388
+          "bytes": 276835
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-screenshot-status.txt",
           "kind": "status",
-          "bytes": 366
+          "bytes": 365
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-capture-provenance.txt",
           "kind": "supporting",
-          "bytes": 2843
+          "bytes": 2960
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-focus.txt",
           "kind": "supporting",
-          "bytes": 372
+          "bytes": 375
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-activity-top.txt",
           "kind": "supporting",
-          "bytes": 10920
+          "bytes": 10917
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 18582
+          "bytes": 21807
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 951
+          "bytes": 950
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet.png",
           "kind": "screenshot",
-          "bytes": 327267
+          "bytes": 276835
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-screenshot-status.txt",
           "kind": "status",
-          "bytes": 363
+          "bytes": 362
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-capture-provenance.txt",
           "kind": "supporting",
-          "bytes": 2813
+          "bytes": 2930
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-focus.txt",
           "kind": "supporting",
-          "bytes": 372
+          "bytes": 375
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-activity-top.txt",
           "kind": "supporting",
-          "bytes": 10920
+          "bytes": 10917
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 16858
+          "bytes": 21807
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 936
+          "bytes": 935
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet.png",
           "kind": "screenshot",
-          "bytes": 276712
+          "bytes": 276835
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-screenshot-status.txt",
           "kind": "status",
-          "bytes": 364
+          "bytes": 363
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-capture-provenance.txt",
           "kind": "supporting",
-          "bytes": 2823
+          "bytes": 2940
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-focus.txt",
           "kind": "supporting",
-          "bytes": 371
+          "bytes": 375
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-activity-top.txt",
           "kind": "supporting",
-          "bytes": 10920
+          "bytes": 10917
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 18579
+          "bytes": 21807
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 941
+          "bytes": 940
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion.png",
           "kind": "screenshot",
-          "bytes": 352224
+          "bytes": 276792
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-screenshot-status.txt",
           "kind": "status",
-          "bytes": 355
+          "bytes": 354
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-capture-provenance.txt",
           "kind": "supporting",
-          "bytes": 2734
+          "bytes": 2850
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-focus.txt",
           "kind": "supporting",
-          "bytes": 376
+          "bytes": 375
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-activity-top.txt",
           "kind": "supporting",
-          "bytes": 10920
+          "bytes": 10917
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 27669
+          "bytes": 21807
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 896
+          "bytes": 895
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
@@ -2167,58 +1950,6 @@
       "missingEvidence": [],
       "missingEvidenceRecoveryInstructions": [],
       "staleAppSourceFingerprintRecoveryInstructions": [
-        {
-          "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-capture-provenance.txt",
-          "kind": "supporting",
-          "action": "recapture_on_current_app_source",
-          "observedFingerprints": [
-            "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
-          ],
-          "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
-          "notesTemplate": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt",
-          "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
-          "nextCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
-          "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt from observed results, and only then use it in completed-candidate evidence."
-        },
-        {
-          "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-capture-provenance.txt",
-          "kind": "supporting",
-          "action": "recapture_on_current_app_source",
-          "observedFingerprints": [
-            "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
-          ],
-          "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
-          "notesTemplate": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt",
-          "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
-          "nextCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
-          "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt from observed results, and only then use it in completed-candidate evidence."
-        },
-        {
-          "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-capture-provenance.txt",
-          "kind": "supporting",
-          "action": "recapture_on_current_app_source",
-          "observedFingerprints": [
-            "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
-          ],
-          "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
-          "notesTemplate": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt",
-          "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
-          "nextCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
-          "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt from observed results, and only then use it in completed-candidate evidence."
-        },
-        {
-          "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-capture-provenance.txt",
-          "kind": "supporting",
-          "action": "recapture_on_current_app_source",
-          "observedFingerprints": [
-            "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
-          ],
-          "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
-          "notesTemplate": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt",
-          "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
-          "nextCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
-          "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-export-share-sheets-completion-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt from observed results, and only then use it in completed-candidate evidence."
-        },
         {
           "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
           "kind": "notes",
@@ -2236,42 +1967,43 @@
       "appSourceFingerprintEvidence": {
         "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
         "evidenceWithFingerprintCount": 5,
-        "currentEvidenceCount": 0,
-        "staleEvidenceCount": 5,
-        "currentEvidence": [],
-        "staleEvidence": [
+        "currentEvidenceCount": 4,
+        "staleEvidenceCount": 1,
+        "currentEvidence": [
           {
             "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-capture-provenance.txt",
             "kind": "supporting",
             "fingerprints": [
-              "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+              "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
             ],
-            "current": false
+            "current": true
           },
           {
             "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-capture-provenance.txt",
             "kind": "supporting",
             "fingerprints": [
-              "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+              "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
             ],
-            "current": false
+            "current": true
           },
           {
             "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-capture-provenance.txt",
             "kind": "supporting",
             "fingerprints": [
-              "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+              "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
             ],
-            "current": false
+            "current": true
           },
           {
             "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-capture-provenance.txt",
             "kind": "supporting",
             "fingerprints": [
-              "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+              "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
             ],
-            "current": false
-          },
+            "current": true
+          }
+        ],
+        "staleEvidence": [
           {
             "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
             "kind": "notes",
@@ -2391,32 +2123,32 @@
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
           "kind": "supporting",
-          "bytes": 637
+          "bytes": 629
         },
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
           "kind": "status",
-          "bytes": 333
+          "bytes": 331
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
           "kind": "screenshot",
-          "bytes": 304849
+          "bytes": 277636
         },
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 612
+          "bytes": 609
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 22846
+          "bytes": 21807
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition.png",
           "kind": "screenshot",
-          "bytes": 378024
+          "bytes": 276769
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-screenshot-status.txt",
@@ -2426,7 +2158,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-capture-provenance.txt",
           "kind": "supporting",
-          "bytes": 2777
+          "bytes": 2893
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-focus.txt",
@@ -2436,12 +2168,12 @@
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-activity-top.txt",
           "kind": "supporting",
-          "bytes": 10901
+          "bytes": 10917
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 26214
+          "bytes": 21807
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui-hierarchy-status.txt",
@@ -2451,12 +2183,12 @@
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-gfxinfo.txt",
           "kind": "performance",
-          "bytes": 3157
+          "bytes": 3108
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import.png",
           "kind": "screenshot",
-          "bytes": 361975
+          "bytes": 276769
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-screenshot-status.txt",
@@ -2466,7 +2198,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-capture-provenance.txt",
           "kind": "supporting",
-          "bytes": 2797
+          "bytes": 2913
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-focus.txt",
@@ -2476,12 +2208,12 @@
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-activity-top.txt",
           "kind": "supporting",
-          "bytes": 10901
+          "bytes": 10917
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 23283
+          "bytes": 21807
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-ui-hierarchy-status.txt",
@@ -2491,22 +2223,22 @@
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-gfxinfo.txt",
           "kind": "performance",
-          "bytes": 3149
+          "bytes": 3108
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export.mp4",
           "kind": "video",
-          "bytes": 197343
+          "bytes": 159526
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-screenrecord-status.txt",
           "kind": "status",
-          "bytes": 7624
+          "bytes": 7629
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-capture-provenance.txt",
           "kind": "supporting",
-          "bytes": 3015
+          "bytes": 3131
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-focus.txt",
@@ -2516,12 +2248,12 @@
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-activity-top.txt",
           "kind": "supporting",
-          "bytes": 10901
+          "bytes": 10917
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 23200
+          "bytes": 21807
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui-hierarchy-status.txt",
@@ -2531,7 +2263,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-gfxinfo.txt",
           "kind": "performance",
-          "bytes": 3149
+          "bytes": 3108
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
@@ -2542,45 +2274,6 @@
       "missingEvidence": [],
       "missingEvidenceRecoveryInstructions": [],
       "staleAppSourceFingerprintRecoveryInstructions": [
-        {
-          "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-capture-provenance.txt",
-          "kind": "supporting",
-          "action": "recapture_on_current_app_source",
-          "observedFingerprints": [
-            "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
-          ],
-          "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
-          "notesTemplate": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",
-          "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
-          "nextCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
-          "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt from observed results, and only then use it in completed-candidate evidence."
-        },
-        {
-          "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-capture-provenance.txt",
-          "kind": "supporting",
-          "action": "recapture_on_current_app_source",
-          "observedFingerprints": [
-            "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
-          ],
-          "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
-          "notesTemplate": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",
-          "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
-          "nextCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
-          "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt from observed results, and only then use it in completed-candidate evidence."
-        },
-        {
-          "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-capture-provenance.txt",
-          "kind": "supporting",
-          "action": "recapture_on_current_app_source",
-          "observedFingerprints": [
-            "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
-          ],
-          "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
-          "notesTemplate": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",
-          "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
-          "nextCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
-          "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt from observed results, and only then use it in completed-candidate evidence."
-        },
         {
           "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
           "kind": "notes",
@@ -2598,34 +2291,35 @@
       "appSourceFingerprintEvidence": {
         "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
         "evidenceWithFingerprintCount": 4,
-        "currentEvidenceCount": 0,
-        "staleEvidenceCount": 4,
-        "currentEvidence": [],
-        "staleEvidence": [
+        "currentEvidenceCount": 3,
+        "staleEvidenceCount": 1,
+        "currentEvidence": [
           {
             "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-capture-provenance.txt",
             "kind": "supporting",
             "fingerprints": [
-              "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+              "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
             ],
-            "current": false
+            "current": true
           },
           {
             "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-capture-provenance.txt",
             "kind": "supporting",
             "fingerprints": [
-              "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+              "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
             ],
-            "current": false
+            "current": true
           },
           {
             "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-capture-provenance.txt",
             "kind": "supporting",
             "fingerprints": [
-              "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
+              "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
             ],
-            "current": false
-          },
+            "current": true
+          }
+        ],
+        "staleEvidence": [
           {
             "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
             "kind": "notes",
@@ -2745,167 +2439,167 @@
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
           "kind": "supporting",
-          "bytes": 637
+          "bytes": 629
         },
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
           "kind": "status",
-          "bytes": 333
+          "bytes": 331
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
           "kind": "screenshot",
-          "bytes": 304849
+          "bytes": 277636
         },
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 612
+          "bytes": 609
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 22846
+          "bytes": 21807
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open.png",
           "kind": "screenshot",
-          "bytes": 136073
+          "bytes": 276769
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-screenshot-status.txt",
           "kind": "status",
-          "bytes": 350
+          "bytes": 348
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt",
           "kind": "supporting",
-          "bytes": 2667
+          "bytes": 2783
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-focus.txt",
           "kind": "supporting",
-          "bytes": 382
+          "bytes": 375
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-activity-top.txt",
           "kind": "supporting",
-          "bytes": 9736
+          "bytes": 10917
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 5389
+          "bytes": 21807
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 866
+          "bytes": 865
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed.png",
           "kind": "screenshot",
-          "bytes": 182149
+          "bytes": 277504
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-screenshot-status.txt",
           "kind": "status",
-          "bytes": 351
+          "bytes": 349
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt",
           "kind": "supporting",
-          "bytes": 2677
+          "bytes": 2793
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-focus.txt",
           "kind": "supporting",
-          "bytes": 382
+          "bytes": 375
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-activity-top.txt",
           "kind": "supporting",
-          "bytes": 9736
+          "bytes": 10917
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 5389
+          "bytes": 21807
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 871
+          "bytes": 870
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed.png",
           "kind": "screenshot",
-          "bytes": 177829
+          "bytes": 277551
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-screenshot-status.txt",
           "kind": "status",
-          "bytes": 353
+          "bytes": 351
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt",
           "kind": "supporting",
-          "bytes": 2697
+          "bytes": 2813
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-focus.txt",
           "kind": "supporting",
-          "bytes": 382
+          "bytes": 375
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-activity-top.txt",
           "kind": "supporting",
-          "bytes": 9736
+          "bytes": 10917
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 5401
+          "bytes": 21807
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 881
+          "bytes": 880
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed.png",
           "kind": "screenshot",
-          "bytes": 330501
+          "bytes": 277551
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-screenshot-status.txt",
           "kind": "status",
-          "bytes": 352
+          "bytes": 350
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt",
           "kind": "supporting",
-          "bytes": 2687
+          "bytes": 2803
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-focus.txt",
           "kind": "supporting",
-          "bytes": 382
+          "bytes": 375
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-activity-top.txt",
           "kind": "supporting",
-          "bytes": 9736
+          "bytes": 10917
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 26022
+          "bytes": 21807
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 878
+          "bytes": 875
         }
       ],
       "missingEvidence": [
@@ -2925,100 +2619,47 @@
           "rule": "Do not pre-create docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt. After the native case runs on a real device or stable simulator, copy docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt to docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt, replace every TODO with observed results, and list only the canonical notes file in completed-candidate evidence."
         }
       ],
-      "staleAppSourceFingerprintRecoveryInstructions": [
-        {
-          "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt",
-          "kind": "supporting",
-          "action": "recapture_on_current_app_source",
-          "observedFingerprints": [
-            "1b814bcbbfc8c64a411c84e4d35d3d5b2ae736bcaa800b1d0f93a24dd9861315"
-          ],
-          "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
-          "notesTemplate": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt",
-          "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
-          "nextCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
-          "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt from observed results, and only then use it in completed-candidate evidence."
-        },
-        {
-          "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt",
-          "kind": "supporting",
-          "action": "recapture_on_current_app_source",
-          "observedFingerprints": [
-            "1b814bcbbfc8c64a411c84e4d35d3d5b2ae736bcaa800b1d0f93a24dd9861315"
-          ],
-          "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
-          "notesTemplate": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt",
-          "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
-          "nextCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
-          "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt from observed results, and only then use it in completed-candidate evidence."
-        },
-        {
-          "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt",
-          "kind": "supporting",
-          "action": "recapture_on_current_app_source",
-          "observedFingerprints": [
-            "1b814bcbbfc8c64a411c84e4d35d3d5b2ae736bcaa800b1d0f93a24dd9861315"
-          ],
-          "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
-          "notesTemplate": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt",
-          "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
-          "nextCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
-          "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt from observed results, and only then use it in completed-candidate evidence."
-        },
-        {
-          "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt",
-          "kind": "supporting",
-          "action": "recapture_on_current_app_source",
-          "observedFingerprints": [
-            "1b814bcbbfc8c64a411c84e4d35d3d5b2ae736bcaa800b1d0f93a24dd9861315"
-          ],
-          "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
-          "notesTemplate": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt",
-          "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
-          "nextCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
-          "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt from observed results, and only then use it in completed-candidate evidence."
-        }
-      ],
+      "staleAppSourceFingerprintRecoveryInstructions": [],
       "appSourceFingerprintEvidence": {
         "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
         "evidenceWithFingerprintCount": 4,
-        "currentEvidenceCount": 0,
-        "staleEvidenceCount": 4,
-        "currentEvidence": [],
-        "staleEvidence": [
+        "currentEvidenceCount": 4,
+        "staleEvidenceCount": 0,
+        "currentEvidence": [
           {
             "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-capture-provenance.txt",
             "kind": "supporting",
             "fingerprints": [
-              "1b814bcbbfc8c64a411c84e4d35d3d5b2ae736bcaa800b1d0f93a24dd9861315"
+              "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
             ],
-            "current": false
+            "current": true
           },
           {
             "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-capture-provenance.txt",
             "kind": "supporting",
             "fingerprints": [
-              "1b814bcbbfc8c64a411c84e4d35d3d5b2ae736bcaa800b1d0f93a24dd9861315"
+              "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
             ],
-            "current": false
+            "current": true
           },
           {
             "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-capture-provenance.txt",
             "kind": "supporting",
             "fingerprints": [
-              "1b814bcbbfc8c64a411c84e4d35d3d5b2ae736bcaa800b1d0f93a24dd9861315"
+              "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
             ],
-            "current": false
+            "current": true
           },
           {
             "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-capture-provenance.txt",
             "kind": "supporting",
             "fingerprints": [
-              "1b814bcbbfc8c64a411c84e4d35d3d5b2ae736bcaa800b1d0f93a24dd9861315"
+              "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
             ],
-            "current": false
+            "current": true
           }
-        ]
+        ],
+        "staleEvidence": []
       },
       "missingRequiredEvidence": [
         {
@@ -3125,27 +2766,27 @@
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
           "kind": "supporting",
-          "bytes": 637
+          "bytes": 629
         },
         {
           "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
           "kind": "status",
-          "bytes": 333
+          "bytes": 331
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-screen.png",
           "kind": "screenshot",
-          "bytes": 304849
+          "bytes": 277636
         },
         {
           "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 612
+          "bytes": 609
         },
         {
           "path": "docs/test-cases/native-device-evidence/current-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 22846
+          "bytes": 21807
         },
         {
           "path": "docs/test-cases/visual-review-report.json",
@@ -3165,17 +2806,17 @@
         {
           "path": "docs/test-cases/native-device-evidence/native-visual-review-inventory.png",
           "kind": "screenshot",
-          "bytes": 270525
+          "bytes": 277551
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-visual-review-inventory-screenshot-status.txt",
           "kind": "status",
-          "bytes": 348
+          "bytes": 347
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-visual-review-inventory-capture-provenance.txt",
           "kind": "supporting",
-          "bytes": 2553
+          "bytes": 2793
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-visual-review-inventory-focus.txt",
@@ -3185,32 +2826,32 @@
         {
           "path": "docs/test-cases/native-device-evidence/native-visual-review-inventory-activity-top.txt",
           "kind": "supporting",
-          "bytes": 16545
+          "bytes": 10917
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-visual-review-inventory-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 21355
+          "bytes": 21807
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-visual-review-inventory-ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 861
+          "bytes": 860
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail.png",
           "kind": "screenshot",
-          "bytes": 763432
+          "bytes": 277551
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-screenshot-status.txt",
           "kind": "status",
-          "bytes": 353
+          "bytes": 352
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-capture-provenance.txt",
           "kind": "supporting",
-          "bytes": 2603
+          "bytes": 2843
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-focus.txt",
@@ -3220,32 +2861,32 @@
         {
           "path": "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-activity-top.txt",
           "kind": "supporting",
-          "bytes": 16545
+          "bytes": 10917
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 15297
+          "bytes": 21807
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 886
+          "bytes": 885
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-visual-review-account-export.png",
           "kind": "screenshot",
-          "bytes": 270145
+          "bytes": 277551
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-visual-review-account-export-screenshot-status.txt",
           "kind": "status",
-          "bytes": 353
+          "bytes": 352
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt",
           "kind": "supporting",
-          "bytes": 2603
+          "bytes": 2843
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-visual-review-account-export-focus.txt",
@@ -3255,17 +2896,17 @@
         {
           "path": "docs/test-cases/native-device-evidence/native-visual-review-account-export-activity-top.txt",
           "kind": "supporting",
-          "bytes": 16546
+          "bytes": 10917
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui.xml",
           "kind": "uiHierarchy",
-          "bytes": 20765
+          "bytes": 21807
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui-hierarchy-status.txt",
           "kind": "status",
-          "bytes": 886
+          "bytes": 885
         }
       ],
       "missingEvidence": [],
@@ -3283,83 +2924,45 @@
           "canonicalNotesFile": "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
           "nextCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
           "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/human-visual-review-notes.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/human-visual-review-notes.txt from observed results, and only then use it in completed-candidate evidence."
-        },
-        {
-          "path": "docs/test-cases/native-device-evidence/native-visual-review-inventory-capture-provenance.txt",
-          "kind": "supporting",
-          "action": "recapture_on_current_app_source",
-          "observedFingerprints": [
-            "7d264734a01225b450ddd18ab22c440364112b74a8d3e8e96b2386633dd99cf5"
-          ],
-          "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
-          "notesTemplate": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt",
-          "canonicalNotesFile": "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
-          "nextCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
-          "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-visual-review-inventory-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/human-visual-review-notes.txt from observed results, and only then use it in completed-candidate evidence."
-        },
-        {
-          "path": "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-capture-provenance.txt",
-          "kind": "supporting",
-          "action": "recapture_on_current_app_source",
-          "observedFingerprints": [
-            "7d264734a01225b450ddd18ab22c440364112b74a8d3e8e96b2386633dd99cf5"
-          ],
-          "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
-          "notesTemplate": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt",
-          "canonicalNotesFile": "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
-          "nextCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
-          "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/human-visual-review-notes.txt from observed results, and only then use it in completed-candidate evidence."
-        },
-        {
-          "path": "docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt",
-          "kind": "supporting",
-          "action": "recapture_on_current_app_source",
-          "observedFingerprints": [
-            "7d264734a01225b450ddd18ab22c440364112b74a8d3e8e96b2386633dd99cf5"
-          ],
-          "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
-          "notesTemplate": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt",
-          "canonicalNotesFile": "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
-          "nextCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
-          "rule": "Do not edit the fingerprint inside docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt by hand. After the app source changes, rerun this case on a real device or stable simulator with CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence; regenerate capture provenance from the current app source, refresh docs/test-cases/native-device-evidence/human-visual-review-notes.txt from observed results, and only then use it in completed-candidate evidence."
         }
       ],
       "appSourceFingerprintEvidence": {
         "currentFingerprint": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
         "evidenceWithFingerprintCount": 4,
-        "currentEvidenceCount": 0,
-        "staleEvidenceCount": 4,
-        "currentEvidence": [],
+        "currentEvidenceCount": 3,
+        "staleEvidenceCount": 1,
+        "currentEvidence": [
+          {
+            "path": "docs/test-cases/native-device-evidence/native-visual-review-inventory-capture-provenance.txt",
+            "kind": "supporting",
+            "fingerprints": [
+              "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
+            ],
+            "current": true
+          },
+          {
+            "path": "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-capture-provenance.txt",
+            "kind": "supporting",
+            "fingerprints": [
+              "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
+            ],
+            "current": true
+          },
+          {
+            "path": "docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt",
+            "kind": "supporting",
+            "fingerprints": [
+              "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
+            ],
+            "current": true
+          }
+        ],
         "staleEvidence": [
           {
             "path": "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
             "kind": "notes",
             "fingerprints": [
               "f22f0e61fdc189dcd8fc80ddaa5958e87fe4a53cb4efd7f576376c68dfddade4"
-            ],
-            "current": false
-          },
-          {
-            "path": "docs/test-cases/native-device-evidence/native-visual-review-inventory-capture-provenance.txt",
-            "kind": "supporting",
-            "fingerprints": [
-              "7d264734a01225b450ddd18ab22c440364112b74a8d3e8e96b2386633dd99cf5"
-            ],
-            "current": false
-          },
-          {
-            "path": "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-capture-provenance.txt",
-            "kind": "supporting",
-            "fingerprints": [
-              "7d264734a01225b450ddd18ab22c440364112b74a8d3e8e96b2386633dd99cf5"
-            ],
-            "current": false
-          },
-          {
-            "path": "docs/test-cases/native-device-evidence/native-visual-review-account-export-capture-provenance.txt",
-            "kind": "supporting",
-            "fingerprints": [
-              "7d264734a01225b450ddd18ab22c440364112b74a8d3e8e96b2386633dd99cf5"
             ],
             "current": false
           }

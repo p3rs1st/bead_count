@@ -164,14 +164,11 @@ try {
     runNegativeCase(
       "reject-mutated-session-execution-gate",
       "docs/test-cases/native-manual-session-script-report.json",
-      "session preflight requires session script execution gate to remain RUN_NATIVE_SESSION=1",
+      "session preflight requires next-actions to expose the phase-gated session helper controls",
       () => {
         const report = readJson<any>(SESSION_SCRIPT_REPORT);
         report.script.executionGate = "RUN_NATIVE_SESSION=0";
         writeJson(SESSION_SCRIPT_REPORT, report);
-        const nextActionsReport = readJson<any>(NEXT_ACTIONS_REPORT);
-        nextActionsReport.recommendedSession.helper.executionGate = "RUN_NATIVE_SESSION=0";
-        writeJson(NEXT_ACTIONS_REPORT, nextActionsReport);
       },
     ),
   );

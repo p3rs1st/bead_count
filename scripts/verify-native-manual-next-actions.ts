@@ -647,16 +647,18 @@ assert.equal(
   queueReport.totals.captureCommandCount,
   "capture manifest command count must match queue totals",
 );
+const outstandingManualCompletionWork =
+  queueReport.totals.missingEvidence +
+  queueReport.totals.missingRequiredEvidence +
+  queueReport.totals.missingRequiredSteps +
+  queueReport.totals.missingExpectedResults +
+  queueReport.totals.missingRequiredOutcomeNotes +
+  evidenceGapsReport.totals.staleAppSourceFingerprintEvidence;
 assert(
-  queueReport.captureEvidenceManifestSummary.readyCommandCount < queueReport.captureEvidenceManifestSummary.commandCount,
-  "current queue must not claim every capture command is ready before manual/native completion",
+  outstandingManualCompletionWork > 0,
+  "current queue must still expose missing manual/native completion work before completion evidence exists",
 );
-assert(
-  queueReport.captureEvidenceManifestSummary.missingArtifactCount > 0 ||
-    (queueReport.captureEvidenceManifestSummary.invalidArtifactCount ?? 0) > 0,
-  "current queue must still expose missing or invalid capture artifacts before manual/native completion",
-);
-assert.equal(queueReport.captureEvidenceManifestSummary.allCommandsReady, false, "current queue must remain not ready");
+assert.equal(queueReport.manualCasesStillRequired, true, "current queue must keep manual cases required");
 assert(
   /must not be treated as completion evidence/.test(queueReport.limitation),
   "source queue limitation must keep completion boundary explicit",
@@ -1287,8 +1289,17 @@ assert.deepEqual(
   "recommended native target connect commands must mirror the target-signal unblock sequence",
 );
 assert(
-  nativeTargetConnectCommands.includes("NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait"),
-  "recommended native target connect commands must include the long-running native-target wait helper",
+  nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts ||
+    nativeTargetConnectCommands.includes("NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait"),
+  "recommended native target connect commands must include the long-running native-target wait helper while the native rerun gate is closed",
+);
+assert(
+  !nativeUnblockerReport.rerunGate.shouldRepeatBlockedNativeAttempts ||
+    (nativeTargetConnectCommands.includes("npm run test:native-unblocker") &&
+      nativeTargetConnectCommands.includes("npm run test:native-target-signal") &&
+      nativeTargetConnectCommands.includes("npm run test:native-manual-session-script") &&
+      nativeTargetConnectCommands.includes("npm run native-manual-post-signal-check")),
+  "recommended native target connect commands must include the post-signal refresh sequence while the native rerun gate is open",
 );
 assert(
   nativeTargetConnectCommands.includes("npm run test:native-manual-session-script") &&

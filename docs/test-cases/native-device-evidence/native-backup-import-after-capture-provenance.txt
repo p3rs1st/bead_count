@@ -1,23 +1,24 @@
 Case: native-backup-import
 Capture label: after
-Captured at: 2026-08-05T03:26:39.319Z
-Selected adb serial: 10.90.213.85:35317
+Captured at: 2026-08-18T09:30:46.505Z
+Selected adb serial: 10.90.213.85:39409
 Package: com.anonymous.bead_count
 Package installed: yes
 Main activity foreground: yes
 Capture ready: yes
-App source fingerprint: e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c
+App source fingerprint: 50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27
 App source fingerprint files: App.tsx, app.json, package.json, package-lock.json, tsconfig.json, src/lib/files.ts, src/lib/inventory.ts, src/lib/palette.ts, src/lib/patternRecognition.ts, src/lib/storage.ts, src/lib/types.ts
 ADB devices:
-- 10.90.213.85:35317     device product:PHK110 model:PHK110 device:OP5913L1 transport_id:20
+- 10.90.213.85:39409     device product:PHK110 model:PHK110 device:OP5913L1 transport_id:1
 Capture helper source snapshots:
-- scripts/capture-native-case-evidence.ts: a812a1fa671ecaff419d3ad3f93ae75d48790c09a2ced2f9e831c48cc8ab24f6
-- scripts/native-manual-prompts.ts: d6351e4a851eb002f34fff963de45617bc7e28ca8efdd61c142c89313dd0bf02
+- scripts/capture-native-case-evidence.ts: f888528a047bdfa4075e1ace2721fdd693f513d1fbaa18255bbc535095c2b015
+- scripts/native-manual-prompts.ts: 99eabbf57d06aad81137230c0743102df74b115a8b179b814c85c412ef3d41bc
 - scripts/nativeManualCaptureProvenance.ts: 73ad0c81d188c66004be8dbc5ec6b563a5f10cb72ceb0dce1700feb702d4816f
 - scripts/nativeManualMediaEvidence.ts: 8c2e094cf5c352755640d6915b40d9e83335c05e3e8a43f48c474d0e498ef6d6
-- docs/test-cases/manual-native-plan.json: 7072ecd432b7e24d2d3c319f8fec6398d2d915d097a62736e6d9aa58c2dafdd9
-- docs/test-cases/manual-native-results.device-draft.json: 0cad90a8a9ca268e3f2edda3dcb15e99c9fd09b0fad4992017dc71e8bee12ef2
-- docs/test-cases/native-unblocker-report.json: 70a32d1b8d10dd8bc90627b538997f8cd749be34951f882673370e952a0b55cc
+- docs/test-cases/manual-native-plan.json: 9650885280f92ae4a3086403a6d731e8da18ee51960cbf0ded90cd257d237f2d
+- docs/test-cases/manual-native-results.device-draft.json: 7edfe87127fc36a87743c3b2fc313362fb8444e35c9432e29b78d72cde1ce222
+- docs/test-cases/native-unblocker-report.json: 11666917b4a7565e418d18ab883dfd1f264ed1ee27b552748c9c31c4e92ce763
+- docs/test-cases/native-target-signal-report.json: 99fdf1c6cce4adedd6c246c7682e8acfa39e62068cd08a5ff528d1b5444e92a3
 Captured artifact references:
 - adbDevices: docs/test-cases/native-device-evidence/adb-devices.txt
 - notesTemplate: docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt

@@ -1,10 +1,9 @@
-$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:44357 shell dumpsys window # filtered by verifier: /mCurrentFocus|mFocusedApp/
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:39409 shell dumpsys window # filtered by verifier: /mCurrentFocus|mFocusedApp/
 exitCode=0
 signal=null
 
 stdout:
-mCurrentFocus=Window{796c724 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity}
-  mFocusedApp=ActivityRecord{df777a5 u0 com.anonymous.bead_count/.MainActivity} t34170}
+mCurrentFocus=Window{e005226 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity}
+  mFocusedApp=ActivityRecord{d92ab65 u0 com.anonymous.bead_count/.MainActivity} t38839}
 
 stderr:
-
