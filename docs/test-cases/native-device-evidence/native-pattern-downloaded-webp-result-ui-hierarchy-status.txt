@@ -1,17 +1,17 @@
-$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:39409 shell uiautomator dump /sdcard/Download/bead-count-test-fixtures/native-pattern-downloaded-webp-result-ui.xml
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.76.222.119:41173 shell uiautomator dump /sdcard/Download/bead-count-test-fixtures/native-pattern-downloaded-webp-result-ui.xml
 exitCode=0
 signal=null
-$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.90.213.85:39409 pull /sdcard/Download/bead-count-test-fixtures/native-pattern-downloaded-webp-result-ui.xml docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui.xml
+$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s 10.76.222.119:41173 pull /sdcard/Download/bead-count-test-fixtures/native-pattern-downloaded-webp-result-ui.xml docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui.xml
 pullExitCode=0
 pullSignal=null
-outputBytes=21807
-outputSha256=1259d08e2a17c0c7e32a1316054865823e34b54cafbed3e4ca4e5475ec6e637b
+outputBytes=18446
+outputSha256=99c09707da5b80d93bcd1e90b216f19adda4a986def600866006fe48873b1de2
 
 pull stdout:
 
 
 pull stderr:
-/sdcard/Download/bead-count-test-fixtures/native-pattern-downloaded-webp-result-ui.xml: 1 file pulled, 0 skipped. 0.2 MB/s (21807 bytes in 0.133s)
+/sdcard/Download/bead-count-test-fixtures/native-pattern-downloaded-webp-result-ui.xml: 1 file pulled, 0 skipped. 0.1 MB/s (18446 bytes in 0.202s)
 
 stdout:
 UI hierchary dumped to: /sdcard/Download/bead-count-test-fixtures/native-pattern-downloaded-webp-result-ui.xml
