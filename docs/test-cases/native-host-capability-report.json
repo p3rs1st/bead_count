@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-18T17:51:50.652Z",
+  "generatedAt": "2026-08-18T18:27:03.908Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-host-capability.ts",
-      "sha256": "966a57c1d13d4ade99995bdb38dd495609f528b8033a2558a5ecbc91bd44d90c"
+      "sha256": "87fd544e2aacbfa6a53595a8dcd415ea876ab66753e5b7aa540bd6e835bd8fb2"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -41,6 +41,15 @@
       "List of devices attached"
     ],
     "stderrTail": []
+  },
+  "usb": {
+    "sysfsRoot": "/sys/bus/usb/devices",
+    "sysfsExists": false,
+    "devBusUsbExists": false,
+    "lsusbPath": "",
+    "deviceCount": 0,
+    "androidLikeDeviceCount": 0,
+    "devices": []
   },
   "androidSdk": {
     "root": "/data00/home/liucaiyu/Android/Sdk",

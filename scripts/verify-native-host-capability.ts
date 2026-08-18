@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
@@ -30,7 +30,22 @@ const resolvedSdk = resolveSdkRoot();
 const SDK_ROOT = resolvedSdk.root;
 const ADB = path.join(SDK_ROOT, "platform-tools", "adb");
 const EMULATOR = path.join(SDK_ROOT, "emulator", "emulator");
+const USB_SYSFS_ROOT = "/sys/bus/usb/devices";
 const sourceSnapshotPaths = ["scripts/verify-native-host-capability.ts", "scripts/stableGeneratedReport.ts"] as const;
+const androidUsbVendorIds = new Set([
+  "04e8",
+  "0bb4",
+  "0fce",
+  "1004",
+  "12d1",
+  "17ef",
+  "18d1",
+  "22b8",
+  "22d9",
+  "2717",
+  "2a70",
+  "2d95",
+]);
 
 const isVolatileAdbDaemonLine = (line: string) =>
   /^\* daemon (?:not running; starting now at tcp:\d+|started successfully)$/.test(line.trim());
@@ -85,6 +100,13 @@ const runCommandStdout = (command: string, args: string[], timeout = 15000) => {
 };
 
 const readIfExists = (filePath: string) => (existsSync(filePath) ? readFileSync(filePath, "utf8") : "");
+const readTrimIfExists = (filePath: string) => readIfExists(filePath).trim();
+const commandPath = (name: string) =>
+  (process.env.PATH ?? "")
+    .split(path.delimiter)
+    .filter(Boolean)
+    .map((directory) => path.join(directory, name))
+    .find((candidatePath) => existsSync(candidatePath));
 const parseFirstCpuFlags = (cpuInfo: string) =>
   cpuInfo
     .split(/\r?\n/)
@@ -106,6 +128,34 @@ const parseAvdNames = (stdoutTail: string[]) =>
   stdoutTail.map((line) => line.trim()).filter((line) => line && !/^INFO\s+\|/.test(line));
 const formatList = (items: readonly string[], empty = "None") =>
   items.length ? items.map((item) => `- ${item}`).join("\n") : `- ${empty}`;
+const listUsbDevices = () => {
+  if (!existsSync(USB_SYSFS_ROOT)) {
+    return [];
+  }
+
+  return readdirSync(USB_SYSFS_ROOT, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() || entry.isSymbolicLink())
+    .map((entry) => {
+      const devicePath = path.join(USB_SYSFS_ROOT, entry.name);
+      const idVendor = readTrimIfExists(path.join(devicePath, "idVendor")).toLowerCase();
+      const idProduct = readTrimIfExists(path.join(devicePath, "idProduct")).toLowerCase();
+      if (!idVendor || !idProduct) {
+        return undefined;
+      }
+
+      return {
+        name: entry.name,
+        idVendor,
+        idProduct,
+        manufacturer: readTrimIfExists(path.join(devicePath, "manufacturer")),
+        product: readTrimIfExists(path.join(devicePath, "product")),
+        authorized: readTrimIfExists(path.join(devicePath, "authorized")),
+        androidVendorId: androidUsbVendorIds.has(idVendor),
+      };
+    })
+    .filter((device): device is NonNullable<typeof device> => Boolean(device))
+    .sort((left, right) => left.name.localeCompare(right.name));
+};
 
 const unameResult = runCommand("uname", ["-a"]);
 const lscpuText = runCommandStdout("lscpu", []);
@@ -124,6 +174,8 @@ const kvmAmdModuleExists = existsSync("/sys/module/kvm_amd");
 const hardwareAcceleratedEmulatorAvailable = devKvmExists && accelCheckResult.exitCode === 0;
 const adbDevices = parseAdbDevices(adbDevicesResult.stdoutTail);
 const avdNames = parseAvdNames(avdListResult.stdoutTail);
+const usbDevices = listUsbDevices();
+const androidLikeUsbDevices = usbDevices.filter((device) => device.androidVendorId);
 const onlineAdbDevices = adbDevices.filter((device) => device.state === "device");
 const hypervisorVendor = parseLscpuField(lscpuText, "Hypervisor vendor");
 const virtualizationType = parseLscpuField(lscpuText, "Virtualization type");
@@ -169,6 +221,15 @@ let report = {
     onlineDeviceCount: onlineAdbDevices.length,
     stdoutTail: adbDevicesResult.stdoutTail,
     stderrTail: adbDevicesResult.stderrTail,
+  },
+  usb: {
+    sysfsRoot: USB_SYSFS_ROOT,
+    sysfsExists: existsSync(USB_SYSFS_ROOT),
+    devBusUsbExists: existsSync("/dev/bus/usb"),
+    lsusbPath: commandPath("lsusb") ?? "",
+    deviceCount: usbDevices.length,
+    androidLikeDeviceCount: androidLikeUsbDevices.length,
+    devices: usbDevices,
   },
   androidSdk: {
     root: SDK_ROOT,
@@ -262,6 +323,11 @@ assert.equal(
   report.adb.onlineDeviceCount > 0 || report.kvm.hardwareAcceleratedEmulatorAvailable,
   "local native target availability must derive only from online adb devices or accelerated emulator capability",
 );
+assert.equal(
+  report.usb.androidLikeDeviceCount,
+  report.usb.devices.filter((device) => device.androidVendorId).length,
+  "host capability USB Android-like device count must match listed devices",
+);
 assert.equal(report.androidSdk.adbExists, true, "host capability report must confirm the configured adb binary exists");
 assert.equal(report.androidSdk.emulatorExists, true, "host capability report must confirm the configured emulator binary exists");
 assert(
@@ -298,6 +364,10 @@ writeFileSync(
     "",
     `- Local native target signal available: ${report.localNativeTargetSignalAvailable}`,
     `- Online adb devices: ${report.adb.onlineDeviceCount}`,
+    `- USB sysfs exists: ${report.usb.sysfsExists}`,
+    `- /dev/bus/usb exists: ${report.usb.devBusUsbExists}`,
+    `- USB device count: ${report.usb.deviceCount}`,
+    `- Android-like USB device count: ${report.usb.androidLikeDeviceCount}`,
     `- CPU exposes vmx: ${report.cpuVirtualization.hasVmx}`,
     `- CPU exposes svm: ${report.cpuVirtualization.hasSvm}`,
     `- /dev/kvm exists: ${report.kvm.devKvmExists}`,
@@ -331,6 +401,17 @@ writeFileSync(
     `- Exit code: ${report.adb.exitCode}`,
     formatList(report.adb.devices.map((device) => device.raw)),
     "",
+    "## USB Devices",
+    "",
+    `- sysfs root: \`${report.usb.sysfsRoot}\``,
+    `- lsusb path: ${report.usb.lsusbPath || "None"}`,
+    formatList(
+      report.usb.devices.map(
+        (device) =>
+          `${device.name}: vendor=${device.idVendor}; product=${device.idProduct}; manufacturer=${device.manufacturer || "Unknown"}; productName=${device.product || "Unknown"}; authorized=${device.authorized || "Unknown"}; androidVendorId=${device.androidVendorId}`,
+      ),
+    ),
+    "",
     "## Boundary",
     "",
     "- This diagnostic does not launch the app, run OS pickers, run share sheets, test gestures, record responsiveness, or replace native/manual validation.",
@@ -340,5 +421,5 @@ writeFileSync(
 );
 
 console.log(
-  `Native host capability generated: localSignal=${report.localNativeTargetSignalAvailable}, onlineAdb=${report.adb.onlineDeviceCount}, vmx=${report.cpuVirtualization.hasVmx}, svm=${report.cpuVirtualization.hasSvm}, devKvm=${report.kvm.devKvmExists}, accel=${report.kvm.hardwareAcceleratedEmulatorAvailable}.`,
+  `Native host capability generated: localSignal=${report.localNativeTargetSignalAvailable}, onlineAdb=${report.adb.onlineDeviceCount}, usbDevices=${report.usb.deviceCount}, androidUsb=${report.usb.androidLikeDeviceCount}, vmx=${report.cpuVirtualization.hasVmx}, svm=${report.cpuVirtualization.hasSvm}, devKvm=${report.kvm.devKvmExists}, accel=${report.kvm.hardwareAcceleratedEmulatorAvailable}.`,
 );

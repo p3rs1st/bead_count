@@ -7709,6 +7709,23 @@ const nativeHostCapabilityReport = JSON.parse(readText("docs/test-cases/native-h
   adb: {
     onlineDeviceCount: number;
   };
+  usb: {
+    sysfsRoot: string;
+    sysfsExists: boolean;
+    devBusUsbExists: boolean;
+    lsusbPath: string;
+    deviceCount: number;
+    androidLikeDeviceCount: number;
+    devices: Array<{
+      name: string;
+      idVendor: string;
+      idProduct: string;
+      manufacturer: string;
+      product: string;
+      authorized: string;
+      androidVendorId: boolean;
+    }>;
+  };
   androidSdk: {
     root: string;
     rootSource: "ANDROID_SDK_ROOT" | "ANDROID_HOME" | "default";
@@ -14634,6 +14651,15 @@ assert.equal(
   "native host capability signal availability must require an online device or usable KVM acceleration",
 );
 assert.equal(
+  nativeHostCapabilityReport.usb.androidLikeDeviceCount,
+  nativeHostCapabilityReport.usb.devices.filter((device) => device.androidVendorId).length,
+  "native host capability USB Android-like device count must match listed devices",
+);
+assert(
+  nativeHostCapabilityReport.usb.sysfsExists || nativeHostCapabilityReport.usb.deviceCount === 0,
+  "native host capability USB device count must be zero when sysfs USB root is unavailable",
+);
+assert.equal(
   nativeHostCapabilityReport.androidSdk.root,
   "/data00/home/liucaiyu/Android/Sdk",
   "native host capability report must record the configured Android SDK root",
@@ -14725,7 +14751,9 @@ assert(
   nativeHostCapabilityMarkdown.includes("not completion evidence") &&
     nativeHostCapabilityMarkdown.includes(nativeHostCapabilityReport.recommendedRoute) &&
     nativeHostCapabilityMarkdown.includes(`Android SDK root source: ${nativeHostCapabilityReport.androidSdk.rootSource}`) &&
-    nativeHostCapabilityMarkdown.includes(`AVD count: ${nativeHostCapabilityReport.avdList.count}`),
+    nativeHostCapabilityMarkdown.includes(`AVD count: ${nativeHostCapabilityReport.avdList.count}`) &&
+    nativeHostCapabilityMarkdown.includes(`USB device count: ${nativeHostCapabilityReport.usb.deviceCount}`) &&
+    nativeHostCapabilityMarkdown.includes(`Android-like USB device count: ${nativeHostCapabilityReport.usb.androidLikeDeviceCount}`),
   "native host capability markdown must expose the non-completion boundary and recommended route",
 );
 assertSourceSnapshotsCurrent(
@@ -35659,6 +35687,8 @@ const currentNativeTargetSignalStatus = {
     evidence: nativeHostCapabilityEvidence,
     localNativeTargetSignalAvailable: nativeHostCapabilityReport.localNativeTargetSignalAvailable,
     onlineAdbDeviceCount: nativeHostCapabilityReport.adb.onlineDeviceCount,
+    usbDeviceCount: nativeHostCapabilityReport.usb.deviceCount,
+    androidLikeUsbDeviceCount: nativeHostCapabilityReport.usb.androidLikeDeviceCount,
     devKvmExists: nativeHostCapabilityReport.kvm.devKvmExists,
     hardwareAcceleratedEmulatorAvailable: nativeHostCapabilityReport.kvm.hardwareAcceleratedEmulatorAvailable,
     nestedVirtualizationExposedToGuest: nativeHostCapabilityReport.kvm.nestedVirtualizationExposedToGuest,
@@ -35812,6 +35842,8 @@ const nativeTargetCurrentSignalSummary = {
     localNativeTargetSignalAvailable:
       currentNativeTargetSignalStatus.hostCapability.localNativeTargetSignalAvailable,
     onlineAdbDeviceCount: currentNativeTargetSignalStatus.hostCapability.onlineAdbDeviceCount,
+    usbDeviceCount: currentNativeTargetSignalStatus.hostCapability.usbDeviceCount,
+    androidLikeUsbDeviceCount: currentNativeTargetSignalStatus.hostCapability.androidLikeUsbDeviceCount,
     devKvmExists: currentNativeTargetSignalStatus.hostCapability.devKvmExists,
     hardwareAcceleratedEmulatorAvailable:
       currentNativeTargetSignalStatus.hostCapability.hardwareAcceleratedEmulatorAvailable,
@@ -39967,6 +39999,8 @@ let report = {
     nativeHostCapability: {
       localNativeTargetSignalAvailable: nativeHostCapabilityReport.localNativeTargetSignalAvailable,
       onlineAdbDeviceCount: nativeHostCapabilityReport.adb.onlineDeviceCount,
+      usbDeviceCount: nativeHostCapabilityReport.usb.deviceCount,
+      androidLikeUsbDeviceCount: nativeHostCapabilityReport.usb.androidLikeDeviceCount,
       devKvmExists: nativeHostCapabilityReport.kvm.devKvmExists,
       hardwareAcceleratedEmulatorAvailable: nativeHostCapabilityReport.kvm.hardwareAcceleratedEmulatorAvailable,
       nestedVirtualizationExposedToGuest: nativeHostCapabilityReport.kvm.nestedVirtualizationExposedToGuest,
@@ -40463,7 +40497,7 @@ const completionAuditMarkdown = [
     ? `- Latest preserved wait run: status=${currentNativeTargetSignalStatus.waitReport.preservedLatestRun.currentRunStatus}; attempts=${currentNativeTargetSignalStatus.waitReport.preservedLatestRun.currentRunAttemptCount}/${currentNativeTargetSignalStatus.waitReport.preservedLatestRun.currentRunMaxAttempts}; interval=${currentNativeTargetSignalStatus.waitReport.preservedLatestRun.currentRunIntervalSeconds}s; onlineAdb=${currentNativeTargetSignalStatus.waitReport.preservedLatestRun.currentRunOnlineAdbDeviceCount}; devKvm=${currentNativeTargetSignalStatus.waitReport.preservedLatestRun.currentRunDevKvmExists}; accel=${currentNativeTargetSignalStatus.waitReport.preservedLatestRun.currentRunHardwareAcceleratedEmulatorAvailable}; completionEvidence=${currentNativeTargetSignalStatus.waitReport.preservedLatestRun.currentRunIsCompletionEvidence}`
     : "- Latest preserved wait run: none",
   `- Native target signals: onlineAdb=${currentNativeTargetSignalStatus.onlineAdbDeviceCount}; devKvm=${currentNativeTargetSignalStatus.devKvmExists}; accel=${currentNativeTargetSignalStatus.hardwareAcceleratedEmulatorAvailable}; localSignal=${currentNativeTargetSignalStatus.localTargetSignalAvailable}`,
-  `- Host capability signals: onlineAdb=${currentNativeTargetSignalStatus.hostCapability.onlineAdbDeviceCount}; devKvm=${currentNativeTargetSignalStatus.hostCapability.devKvmExists}; accel=${currentNativeTargetSignalStatus.hostCapability.hardwareAcceleratedEmulatorAvailable}; nestedVirt=${currentNativeTargetSignalStatus.hostCapability.nestedVirtualizationExposedToGuest}; route=${currentNativeTargetSignalStatus.hostCapability.recommendedRoute}`,
+  `- Host capability signals: onlineAdb=${currentNativeTargetSignalStatus.hostCapability.onlineAdbDeviceCount}; usb=${currentNativeTargetSignalStatus.hostCapability.usbDeviceCount}; androidUsb=${currentNativeTargetSignalStatus.hostCapability.androidLikeUsbDeviceCount}; devKvm=${currentNativeTargetSignalStatus.hostCapability.devKvmExists}; accel=${currentNativeTargetSignalStatus.hostCapability.hardwareAcceleratedEmulatorAvailable}; nestedVirt=${currentNativeTargetSignalStatus.hostCapability.nestedVirtualizationExposedToGuest}; route=${currentNativeTargetSignalStatus.hostCapability.recommendedRoute}`,
   `- Wireless ADB signals: status=${currentNativeTargetSignalStatus.wirelessAdb.status}; runGate=${currentNativeTargetSignalStatus.wirelessAdb.executionEnabled}; onlineAdb=${currentNativeTargetSignalStatus.wirelessAdb.onlineAdbDeviceCount}; mdns=${currentNativeTargetSignalStatus.wirelessAdb.mdnsServiceCount}; connect=${currentNativeTargetSignalStatus.wirelessAdb.connectServiceCount}; pair=${currentNativeTargetSignalStatus.wirelessAdb.pairingServiceCount}`,
   `- Guarded native session command: \`${guardedNativeSessionCommand.command}\``,
   `- Guarded native session executable now: ${guardedNativeSessionCommand.executableNow}`,
@@ -40651,7 +40685,7 @@ const completionAuditMarkdown = [
   formatMarkdownList(finalCompletionDecisionAudit.inspectedEvidence.nativeTargetAcceptableNewSignals),
   "  - Current native target signal summary:",
   `    - target status=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.status}; wait=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.waitStatus}; attempts=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.waitAttemptCount}; onlineAdb=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.onlineAdbDeviceCount}; devKvm=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.devKvmExists}; accel=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.hardwareAcceleratedEmulatorAvailable}; localSignal=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.localTargetSignalAvailable}; completionEvidence=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.completionEvidence}`,
-  `    - host evidence=\`${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.hostCapability.evidence}\`; localSignal=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.hostCapability.localNativeTargetSignalAvailable}; onlineAdb=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.hostCapability.onlineAdbDeviceCount}; devKvm=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.hostCapability.devKvmExists}; accel=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.hostCapability.hardwareAcceleratedEmulatorAvailable}; nestedVirt=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.hostCapability.nestedVirtualizationExposedToGuest}; completionEvidence=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.hostCapability.completionEvidence}`,
+  `    - host evidence=\`${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.hostCapability.evidence}\`; localSignal=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.hostCapability.localNativeTargetSignalAvailable}; onlineAdb=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.hostCapability.onlineAdbDeviceCount}; usb=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.hostCapability.usbDeviceCount}; androidUsb=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.hostCapability.androidLikeUsbDeviceCount}; devKvm=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.hostCapability.devKvmExists}; accel=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.hostCapability.hardwareAcceleratedEmulatorAvailable}; nestedVirt=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.hostCapability.nestedVirtualizationExposedToGuest}; completionEvidence=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.hostCapability.completionEvidence}`,
   `    - wireless evidence=\`${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.wirelessAdb.evidence}\`; status=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.wirelessAdb.status}; runGate=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.wirelessAdb.executionEnabled}; localSignal=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.wirelessAdb.localNativeTargetSignalAvailable}; onlineAdb=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.wirelessAdb.onlineAdbDeviceCount}; mdns=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.wirelessAdb.mdnsServiceCount}; connect=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.wirelessAdb.connectServiceCount}; pair=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.wirelessAdb.pairingServiceCount}; completionEvidence=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.wirelessAdb.completionEvidence}`,
   `    - diagnostics actions=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.diagnosticBoundary.diagnosticActionCount}; executable=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.diagnosticBoundary.diagnosticActionsExecutableNow}; completionEvidence=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.diagnosticBoundary.diagnosticActionsCompletionEvidence}; canRepeat=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.diagnosticBoundary.canRepeatBlockedNativeAttempts}; localUnblocker=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.diagnosticBoundary.localUnblockerAvailable}`,
   `    - blockingSignals=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.blockingSignalCount}; acceptableSignals=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.acceptableNewSignalCount}; completionEvidence=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.completionEvidence}`,
@@ -41028,7 +41062,7 @@ const completionAuditMarkdown = [
   `  - Native target signal status: ${currentNativeTargetSignalStatus.status}`,
   `  - Native target wait status: ${currentNativeTargetSignalStatus.waitReportStatus}`,
   `  - Host capability evidence: \`${currentNativeTargetSignalStatus.hostCapability.evidence}\``,
-  `  - Host capability signals: onlineAdb=${currentNativeTargetSignalStatus.hostCapability.onlineAdbDeviceCount}; devKvm=${currentNativeTargetSignalStatus.hostCapability.devKvmExists}; accel=${currentNativeTargetSignalStatus.hostCapability.hardwareAcceleratedEmulatorAvailable}; nestedVirt=${currentNativeTargetSignalStatus.hostCapability.nestedVirtualizationExposedToGuest}; route=${currentNativeTargetSignalStatus.hostCapability.recommendedRoute}`,
+  `  - Host capability signals: onlineAdb=${currentNativeTargetSignalStatus.hostCapability.onlineAdbDeviceCount}; usb=${currentNativeTargetSignalStatus.hostCapability.usbDeviceCount}; androidUsb=${currentNativeTargetSignalStatus.hostCapability.androidLikeUsbDeviceCount}; devKvm=${currentNativeTargetSignalStatus.hostCapability.devKvmExists}; accel=${currentNativeTargetSignalStatus.hostCapability.hardwareAcceleratedEmulatorAvailable}; nestedVirt=${currentNativeTargetSignalStatus.hostCapability.nestedVirtualizationExposedToGuest}; route=${currentNativeTargetSignalStatus.hostCapability.recommendedRoute}`,
   `  - Wireless ADB evidence: \`${currentNativeTargetSignalStatus.wirelessAdb.evidence}\``,
   `  - Wireless ADB signals: status=${currentNativeTargetSignalStatus.wirelessAdb.status}; runGate=${currentNativeTargetSignalStatus.wirelessAdb.executionEnabled}; onlineAdb=${currentNativeTargetSignalStatus.wirelessAdb.onlineAdbDeviceCount}; mdns=${currentNativeTargetSignalStatus.wirelessAdb.mdnsServiceCount}; connect=${currentNativeTargetSignalStatus.wirelessAdb.connectServiceCount}; pair=${currentNativeTargetSignalStatus.wirelessAdb.pairingServiceCount}`,
   `  - Guarded native session command: \`${guardedNativeSessionCommand.command}\``,
@@ -41909,7 +41943,7 @@ assert(
       `- Native target signals: onlineAdb=${currentNativeTargetSignalStatus.onlineAdbDeviceCount}; devKvm=${currentNativeTargetSignalStatus.devKvmExists}; accel=${currentNativeTargetSignalStatus.hardwareAcceleratedEmulatorAvailable}; localSignal=${currentNativeTargetSignalStatus.localTargetSignalAvailable}`,
     ) &&
     completionAuditMarkdown.includes(
-      `- Host capability signals: onlineAdb=${currentNativeTargetSignalStatus.hostCapability.onlineAdbDeviceCount}; devKvm=${currentNativeTargetSignalStatus.hostCapability.devKvmExists}; accel=${currentNativeTargetSignalStatus.hostCapability.hardwareAcceleratedEmulatorAvailable}; nestedVirt=${currentNativeTargetSignalStatus.hostCapability.nestedVirtualizationExposedToGuest}; route=${currentNativeTargetSignalStatus.hostCapability.recommendedRoute}`,
+      `- Host capability signals: onlineAdb=${currentNativeTargetSignalStatus.hostCapability.onlineAdbDeviceCount}; usb=${currentNativeTargetSignalStatus.hostCapability.usbDeviceCount}; androidUsb=${currentNativeTargetSignalStatus.hostCapability.androidLikeUsbDeviceCount}; devKvm=${currentNativeTargetSignalStatus.hostCapability.devKvmExists}; accel=${currentNativeTargetSignalStatus.hostCapability.hardwareAcceleratedEmulatorAvailable}; nestedVirt=${currentNativeTargetSignalStatus.hostCapability.nestedVirtualizationExposedToGuest}; route=${currentNativeTargetSignalStatus.hostCapability.recommendedRoute}`,
     ) &&
     completionAuditMarkdown.includes(
       `- Wireless ADB signals: status=${currentNativeTargetSignalStatus.wirelessAdb.status}; runGate=${currentNativeTargetSignalStatus.wirelessAdb.executionEnabled}; onlineAdb=${currentNativeTargetSignalStatus.wirelessAdb.onlineAdbDeviceCount}; mdns=${currentNativeTargetSignalStatus.wirelessAdb.mdnsServiceCount}; connect=${currentNativeTargetSignalStatus.wirelessAdb.connectServiceCount}; pair=${currentNativeTargetSignalStatus.wirelessAdb.pairingServiceCount}`,
@@ -42344,7 +42378,7 @@ assert(
       `    - target status=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.status}; wait=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.waitStatus}; attempts=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.waitAttemptCount}; onlineAdb=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.onlineAdbDeviceCount}; devKvm=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.devKvmExists}; accel=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.hardwareAcceleratedEmulatorAvailable}; localSignal=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.localTargetSignalAvailable}; completionEvidence=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.targetSignal.completionEvidence}`,
     ) &&
     completionAuditMarkdown.includes(
-      `    - host evidence=\`${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.hostCapability.evidence}\`; localSignal=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.hostCapability.localNativeTargetSignalAvailable}; onlineAdb=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.hostCapability.onlineAdbDeviceCount}; devKvm=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.hostCapability.devKvmExists}; accel=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.hostCapability.hardwareAcceleratedEmulatorAvailable}; nestedVirt=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.hostCapability.nestedVirtualizationExposedToGuest}; completionEvidence=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.hostCapability.completionEvidence}`,
+      `    - host evidence=\`${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.hostCapability.evidence}\`; localSignal=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.hostCapability.localNativeTargetSignalAvailable}; onlineAdb=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.hostCapability.onlineAdbDeviceCount}; usb=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.hostCapability.usbDeviceCount}; androidUsb=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.hostCapability.androidLikeUsbDeviceCount}; devKvm=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.hostCapability.devKvmExists}; accel=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.hostCapability.hardwareAcceleratedEmulatorAvailable}; nestedVirt=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.hostCapability.nestedVirtualizationExposedToGuest}; completionEvidence=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.hostCapability.completionEvidence}`,
     ) &&
     completionAuditMarkdown.includes(
       `    - wireless evidence=\`${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.wirelessAdb.evidence}\`; status=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.wirelessAdb.status}; runGate=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.wirelessAdb.executionEnabled}; localSignal=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.wirelessAdb.localNativeTargetSignalAvailable}; onlineAdb=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.wirelessAdb.onlineAdbDeviceCount}; mdns=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.wirelessAdb.mdnsServiceCount}; connect=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.wirelessAdb.connectServiceCount}; pair=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.wirelessAdb.pairingServiceCount}; completionEvidence=${finalCompletionDecisionAudit.inspectedEvidence.nativeTargetCurrentSignalSummary.wirelessAdb.completionEvidence}`,
@@ -42890,8 +42924,13 @@ assert(
     completionAuditMarkdown.includes(`- First blocked exit criterion: ${firstBlockedExitCriterion?.id ?? "None"}`),
   "completion audit markdown summary must expose the top-level blocker overview",
 );
-assert(
-  !completionAuditMarkdown.includes("undefined"),
+const completionAuditMarkdownUndefinedLines = completionAuditMarkdown
+  .split(/\r?\n/)
+  .map((line, index) => ({ lineNumber: index + 1, line }))
+  .filter((entry) => entry.line.includes("undefined"));
+assert.deepEqual(
+  completionAuditMarkdownUndefinedLines,
+  [],
   "completion audit markdown summary must not expose undefined values",
 );
 assert(
