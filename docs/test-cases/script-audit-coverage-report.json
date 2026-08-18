@@ -1,0 +1,684 @@
+{
+  "generatedAt": "2026-08-18T17:36:14.425Z",
+  "sourceSnapshots": [
+    {
+      "file": "scripts/verify-script-audit-coverage.ts",
+      "sha256": "3d9074d4631ab75f16bb79239fd80dd2a46a18b086346bcc64d8f4c6751f6c1e"
+    },
+    {
+      "file": "scripts/stableGeneratedReport.ts",
+      "sha256": "b202cd62a1c44d638a264aa2b6f17f8d37f529a79fe6fa3db8655a5fd85471d3"
+    },
+    {
+      "file": "package.json",
+      "sha256": "9850c58efb037418ef973cda3b1e0b0fde7555cc4396aff9cee4bbb65033e6f1"
+    },
+    {
+      "file": "scripts/verify-local-audit.ts",
+      "sha256": "713225ac3a6ecb709a5cdfdd99d4703fc9da3ca708d83e2c6c734d6facd5612f"
+    },
+    {
+      "file": "scripts/verify-completion-audit.ts",
+      "sha256": "ecbfdc0126b84d40eff3e4bf179ea12d35e954cffe2ec35cdeb4df51c1792a9a"
+    }
+  ],
+  "passed": true,
+  "scriptCount": 76,
+  "coveredScriptCount": 73,
+  "localAuditCoveredScriptCount": 66,
+  "completionAuditReferencedScriptCount": 73,
+  "intentionallyExcludedScriptCount": 5,
+  "uncoveredScriptCount": 0,
+  "intentionallyExcludedScripts": [
+    {
+      "name": "android",
+      "command": "npm run android",
+      "reason": "Lifecycle or dev-server entrypoint; not a standalone local audit verifier."
+    },
+    {
+      "name": "ios",
+      "command": "npm run ios",
+      "reason": "Lifecycle or dev-server entrypoint; not a standalone local audit verifier."
+    },
+    {
+      "name": "start",
+      "command": "npm run start",
+      "reason": "Lifecycle or dev-server entrypoint; not a standalone local audit verifier."
+    },
+    {
+      "name": "test:web",
+      "command": "npm run test:web",
+      "reason": "Lifecycle or dev-server entrypoint; not a standalone local audit verifier."
+    },
+    {
+      "name": "web",
+      "command": "npm run web",
+      "reason": "Lifecycle or dev-server entrypoint; not a standalone local audit verifier."
+    }
+  ],
+  "rows": [
+    {
+      "name": "android",
+      "command": "npm run android",
+      "category": "lifecycle-or-dev-server",
+      "coveredByLocalAudit": false,
+      "referencedByCompletionAudit": false,
+      "intentionallyExcluded": true
+    },
+    {
+      "name": "ios",
+      "command": "npm run ios",
+      "category": "lifecycle-or-dev-server",
+      "coveredByLocalAudit": false,
+      "referencedByCompletionAudit": false,
+      "intentionallyExcluded": true
+    },
+    {
+      "name": "native-manual-audit-refresh",
+      "command": "npm run native-manual-audit-refresh",
+      "category": "native-manual-action",
+      "coveredByLocalAudit": false,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "native-manual-post-signal-check",
+      "command": "npm run native-manual-post-signal-check",
+      "category": "native-manual-action",
+      "coveredByLocalAudit": false,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "native-manual-session",
+      "command": "npm run native-manual-session",
+      "category": "native-manual-action",
+      "coveredByLocalAudit": false,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "native-target-wait",
+      "command": "npm run native-target-wait",
+      "category": "native-manual-action",
+      "coveredByLocalAudit": false,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "start",
+      "command": "npm run start",
+      "category": "lifecycle-or-dev-server",
+      "coveredByLocalAudit": false,
+      "referencedByCompletionAudit": false,
+      "intentionallyExcluded": true
+    },
+    {
+      "name": "test:account-summary-performance",
+      "command": "npm run test:account-summary-performance",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:android-emulator-probe",
+      "command": "npm run test:android-emulator-probe",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:completion-audit",
+      "command": "npm run test:completion-audit",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:core",
+      "command": "npm run test:core",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:design-system",
+      "command": "npm run test:design-system",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:disabled-state-consistency",
+      "command": "npm run test:disabled-state-consistency",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:interaction-feedback",
+      "command": "npm run test:interaction-feedback",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:interactive-accessibility",
+      "command": "npm run test:interactive-accessibility",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:inventory-summary-performance",
+      "command": "npm run test:inventory-summary-performance",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:local-audit",
+      "command": "npm run test:local-audit",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": false,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:manual-plan",
+      "command": "npm run test:manual-plan",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:manual-plan-negative",
+      "command": "npm run test:manual-plan-negative",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:native-app-launch-prep",
+      "command": "npm run test:native-app-launch-prep",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:native-bundles",
+      "command": "npm run test:native-bundles",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:native-case-evidence",
+      "command": "npm run test:native-case-evidence",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:native-case-evidence-negative",
+      "command": "npm run test:native-case-evidence-negative",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:native-case-evidence-queue-preflight",
+      "command": "npm run test:native-case-evidence-queue-preflight",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:native-contracts",
+      "command": "npm run test:native-contracts",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:native-device-evidence",
+      "command": "npm run test:native-device-evidence",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:native-direct-build-attempt",
+      "command": "npm run test:native-direct-build-attempt",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:native-file-helpers",
+      "command": "npm run test:native-file-helpers",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:native-fixture-staging",
+      "command": "npm run test:native-fixture-staging",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:native-host-capability",
+      "command": "npm run test:native-host-capability",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:native-launch-attempt",
+      "command": "npm run test:native-launch-attempt",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:native-manual-audit-refresh",
+      "command": "npm run test:native-manual-audit-refresh",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:native-manual-blocker-action-matrix",
+      "command": "npm run test:native-manual-blocker-action-matrix",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:native-manual-capture-commands",
+      "command": "npm run test:native-manual-capture-commands",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:native-manual-clean-state",
+      "command": "npm run test:native-manual-clean-state",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:native-manual-evidence-gaps",
+      "command": "npm run test:native-manual-evidence-gaps",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:native-manual-execution-queue",
+      "command": "npm run test:native-manual-execution-queue",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:native-manual-execution-queue-negative",
+      "command": "npm run test:native-manual-execution-queue-negative",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:native-manual-handoff",
+      "command": "npm run test:native-manual-handoff",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:native-manual-next-actions",
+      "command": "npm run test:native-manual-next-actions",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:native-manual-result-entry-checklist",
+      "command": "npm run test:native-manual-result-entry-checklist",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:native-manual-runbook",
+      "command": "npm run test:native-manual-runbook",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:native-manual-session-preflight",
+      "command": "npm run test:native-manual-session-preflight",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:native-manual-session-preflight-negative",
+      "command": "npm run test:native-manual-session-preflight-negative",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:native-manual-session-script",
+      "command": "npm run test:native-manual-session-script",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:native-notes-templates",
+      "command": "npm run test:native-notes-templates",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:native-readiness",
+      "command": "npm run test:native-readiness",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:native-result-apply",
+      "command": "npm run test:native-result-apply",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:native-result-apply-negative",
+      "command": "npm run test:native-result-apply-negative",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:native-result-candidate-init",
+      "command": "npm run test:native-result-candidate-init",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:native-result-candidate-init-verify",
+      "command": "npm run test:native-result-candidate-init-verify",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:native-result-draft",
+      "command": "npm run test:native-result-draft",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:native-result-readiness",
+      "command": "npm run test:native-result-readiness",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:native-result-readiness-negative",
+      "command": "npm run test:native-result-readiness-negative",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:native-target-handoff-consistency",
+      "command": "npm run test:native-target-handoff-consistency",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:native-target-signal",
+      "command": "npm run test:native-target-signal",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:native-target-wait",
+      "command": "npm run test:native-target-wait",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:native-unblocker",
+      "command": "npm run test:native-unblocker",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:pattern-summary-performance",
+      "command": "npm run test:pattern-summary-performance",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:process-cleanup",
+      "command": "npm run test:process-cleanup",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:qa-tooling",
+      "command": "npm run test:qa-tooling",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:readme-entrypoint",
+      "command": "npm run test:readme-entrypoint",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:recognition-responsiveness",
+      "command": "npm run test:recognition-responsiveness",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:script-audit-coverage",
+      "command": "npm run test:script-audit-coverage",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:test-evidence-integrity",
+      "command": "npm run test:test-evidence-integrity",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:text-input-disabled-consistency",
+      "command": "npm run test:text-input-disabled-consistency",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:ui-artifacts",
+      "command": "npm run test:ui-artifacts",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:visual-review",
+      "command": "npm run test:visual-review",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:web",
+      "command": "npm run test:web",
+      "category": "lifecycle-or-dev-server",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": true
+    },
+    {
+      "name": "test:web-run-report",
+      "command": "npm run test:web-run-report",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": false,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:web-visual-review",
+      "command": "npm run test:web-visual-review",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:wireless-adb-endpoint-reachability",
+      "command": "npm run test:wireless-adb-endpoint-reachability",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:wireless-adb-preservation",
+      "command": "npm run test:wireless-adb-preservation",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:wireless-adb-target",
+      "command": "npm run test:wireless-adb-target",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "typecheck",
+      "command": "npm run typecheck",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "web",
+      "command": "npm run web",
+      "category": "lifecycle-or-dev-server",
+      "coveredByLocalAudit": false,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": true
+    }
+  ],
+  "completionBoundary": {
+    "isCompletionEvidence": false,
+    "scriptCoverageAuditOnly": true,
+    "startsWebServer": false,
+    "executesWebPlaywrightRerun": false,
+    "executesNativeManualCases": false,
+    "collectsNativeEvidence": false,
+    "createsOrAppliesCompletedCandidate": false,
+    "editsLiveManualResults": false,
+    "clearsCompletionAuditBlockers": false,
+    "requiresRealNativeManualEvidence": true,
+    "requiresZeroBlockerCompletionAudit": true,
+    "blockedUntil": "A real native target signal is available, native/manual evidence is captured and applied, and completion audit has zero blockers."
+  },
+  "limitation": "This verifier only proves npm script entrypoints are represented in the planned local audit or completion audit source evidence chain. It does not execute Web, native/manual, or completion workflows by itself."
+}

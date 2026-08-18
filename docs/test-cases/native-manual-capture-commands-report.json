@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T16:13:06.194Z",
+  "generatedAt": "2026-08-18T17:41:55.785Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-capture-commands.ts",
@@ -27,22 +27,22 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "fd83d300ff71a02a2760358db30ff850bb67cbaab6399d61b587bfc2e1dfd70c"
+      "sha256": "75ed324b5101852b875005fc110aa0cbe83acbecb211ccedf88b5624d4cecc79"
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "dff5514c4295c9e2472c6d0757277d2a8e8966dc67759ff397b3824c5a56c20d"
+      "sha256": "ade1726babf7927bb4be19d8a7eed29e42a65cbf94ebf2f796637c7d2ef654c9"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "57440c64ff88d358c5d4199776115e4c0b4b1f5b9f650d27a9865bd6e9cfe0eb"
+      "sha256": "6a35ec5bd924f532774741f68bd6d947979b7dd6d9c4729e71095bd3a3171b51"
     }
   ],
   "manualPlanReport": {
     "path": "docs/test-cases/manual-native-plan-report.json",
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
+      "value": "ecb3b848c169081308fb6e350721469c9becd24d00014dbb7e6c64fdc1ecf5e7",
       "files": [
         "App.tsx",
         "app.json",
@@ -77,7 +77,7 @@
   },
   "script": {
     "file": "docs/test-cases/native-manual-capture-commands.sh",
-    "sha256": "258916e299d40fa6f597ce8154713093752e14e4f1de5c8dda589a35200c6709",
+    "sha256": "ae9401fd6d5a6d9782f1e46e904e11887a9bccb11fcdae95e331cd277fcc96e0",
     "lineCount": 667,
     "defaultMode": "dry-run",
     "executionGate": "RUN_NATIVE_CAPTURE_COMMANDS=1",
@@ -199,9 +199,9 @@
       "initializationCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
       "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
       "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
-      "readyForResultEntry": "needs_manual_observations_and_candidate_apply",
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
       "candidateCheckStatus": "blocked_missing_evidence_files",
-      "candidateBlockedWhileCaseReports": "needs_manual_observations_and_candidate_apply",
+      "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
       "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-excel-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-excel-import-notes.txt is completed.",
       "evidenceToListCount": 35,
       "queueArtifactEvidenceCount": 28
@@ -326,20 +326,21 @@
     "caseIds": [
       "native-pattern-generated-grid",
       "native-pattern-downloaded-webp",
+      "native-excel-import",
       "native-backup-import",
       "native-export-share-sheets",
       "native-runtime-responsiveness",
       "human-visual-review"
     ],
-    "caseCount": 6,
-    "commandCount": 23,
+    "caseCount": 7,
+    "commandCount": 27,
     "dryRunCheck": {
       "env": {
         "STALE_SOURCE_ONLY": "1"
       },
       "exitCode": 0,
       "signal": null,
-      "expectedMatchedCommandCount": 23,
+      "expectedMatchedCommandCount": 27,
       "matchedCommandCountReported": true,
       "excludesNonStaleCases": true,
       "stdoutTail": [
@@ -353,7 +354,7 @@
         "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence",
         "Capture: human-visual-review / native-visual-review-account-export",
         "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export npm run test:native-case-evidence",
-        "Matched command count: 23",
+        "Matched command count: 27",
         "Native/manual capture command list finished. Refresh evidence gaps, canonical notes, and readiness before applying results."
       ],
       "stderrTail": []
@@ -366,7 +367,7 @@
       },
       "exitCode": 0,
       "signal": null,
-      "expectedMatchedCommandCount": 23,
+      "expectedMatchedCommandCount": 27,
       "matchedCommandCountReported": true,
       "stoppedBeforeAdbCapture": true,
       "stdoutTail": [
@@ -761,8 +762,8 @@
       "5. Canonical notes must include App source fingerprint, App source fingerprint files, Evidence reviewed, and Reviewed evidence files for the captured artifacts.",
       "6. Run native result readiness before apply; capture output alone is not completion evidence.",
       "Command count: 31",
-      "Stale source recapture case count: 6",
-      "Stale source recapture command count: 23",
+      "Stale source recapture case count: 7",
+      "Stale source recapture command count: 27",
       "Native/manual capture commands from the generated queue: 31",
       "Active filters: CAPTURE_CASE_ID=not-a-native-manual-case CAPTURE_LABEL_FILTER=all STALE_SOURCE_ONLY=0",
       "Matched command count: 0"

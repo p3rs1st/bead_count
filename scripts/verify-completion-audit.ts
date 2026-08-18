@@ -2773,6 +2773,7 @@ const expectedLocalAuditSourceSnapshotFiles = [
   "docs/verification.md",
   "README.md",
   "package.json",
+  "scripts/verify-script-audit-coverage.ts",
   "scripts/verify-qa-tooling.ts",
   "scripts/verify-process-cleanup.ts",
   "scripts/verify-core.ts",
@@ -2852,6 +2853,7 @@ const expectedNativeManualAuditRefreshSourceSnapshotFiles = [
 ] as const;
 const expectedLocalAuditSteps = [
   { id: "typecheck", command: "npm run typecheck" },
+  { id: "script-audit-coverage", command: "npm run test:script-audit-coverage" },
   { id: "qa-tooling", command: "npm run test:qa-tooling" },
   { id: "process-cleanup", command: "npm run test:process-cleanup" },
   { id: "core", command: "npm run test:core" },
@@ -2934,6 +2936,7 @@ const expectedLocalAuditSteps = [
   { id: "native-manual-execution-queue-negative", command: "npm run test:native-manual-execution-queue-negative" },
   { id: "native-manual-audit-refresh", command: "npm run test:native-manual-audit-refresh" },
   { id: "native-case-evidence-queue-preflight", command: "npm run test:native-case-evidence-queue-preflight" },
+  { id: "native-case-evidence-template-refresh-final", command: "npm run test:native-case-evidence" },
   { id: "native-notes-templates", command: "npm run test:native-notes-templates" },
   { id: "android-emulator-probe", command: "npm run test:android-emulator-probe" },
   { id: "native-readiness", command: "npm run test:native-readiness" },
@@ -2947,6 +2950,13 @@ const expectedReadmeEntrypointSourceSnapshotFiles = [
   "scripts/stableGeneratedReport.ts",
   "README.md",
   "package.json",
+] as const;
+const expectedScriptAuditCoverageSourceSnapshotFiles = [
+  "scripts/verify-script-audit-coverage.ts",
+  "scripts/stableGeneratedReport.ts",
+  "package.json",
+  "scripts/verify-local-audit.ts",
+  "scripts/verify-completion-audit.ts",
 ] as const;
 const expectedQaToolingSourceSnapshotFiles = [
   "scripts/verify-qa-tooling.ts",
@@ -2992,7 +3002,7 @@ const expectedTestEvidenceIntegritySourceSnapshotFiles = [
 const expectedTestEvidenceCountsByExtension = {
   ".err": 10,
   ".jpg": 9,
-  ".json": 103,
+  ".json": 104,
   ".log": 8,
   ".md": 11,
   ".mp4": 1,
@@ -5797,6 +5807,7 @@ const requiredFiles = [
   "src/lib/files.ts",
   "tests/web-ui.spec.ts",
   "scripts/verify-core.ts",
+  "scripts/verify-script-audit-coverage.ts",
   "scripts/verify-readme-entrypoint.ts",
   "scripts/verify-recognition-responsiveness.ts",
   "scripts/verify-pattern-summary-performance.ts",
@@ -5861,6 +5872,7 @@ const requiredFiles = [
   "docs/test-cases/pattern-summary-performance-report.json",
   "docs/test-cases/inventory-summary-performance-report.json",
   "docs/test-cases/account-summary-performance-report.json",
+  "docs/test-cases/script-audit-coverage-report.json",
   "docs/test-cases/readme-entrypoint-report.json",
   "docs/test-cases/local-audit-report.json",
   "docs/test-cases/qa-tooling-report.json",
@@ -5983,6 +5995,11 @@ assert.equal(
   "tsx scripts/verify-process-cleanup.ts",
   "package.json must expose the process cleanup verifier as an npm script",
 );
+assert.equal(
+  packageJson.scripts["test:script-audit-coverage"],
+  "tsx scripts/verify-script-audit-coverage.ts",
+  "package.json must expose the script audit coverage verifier as an npm script",
+);
 const localAuditReport = JSON.parse(readText("docs/test-cases/local-audit-report.json")) as {
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
@@ -6017,6 +6034,40 @@ const readmeEntrypointReport = JSON.parse(readText("docs/test-cases/readme-entry
   checkedReferences: string[];
   checkedBoundaryPhrases: string[];
   completionBoundary: ReadmeEntrypointCompletionBoundary;
+  limitation: string;
+};
+const scriptAuditCoverageReport = JSON.parse(readText("docs/test-cases/script-audit-coverage-report.json")) as {
+  sourceSnapshots: SourceSnapshot[];
+  passed: boolean;
+  scriptCount: number;
+  coveredScriptCount: number;
+  localAuditCoveredScriptCount: number;
+  completionAuditReferencedScriptCount: number;
+  intentionallyExcludedScriptCount: number;
+  uncoveredScriptCount: number;
+  intentionallyExcludedScripts: Array<{ name: string; command: string; reason: string }>;
+  rows: Array<{
+    name: string;
+    command: string;
+    category: string;
+    coveredByLocalAudit: boolean;
+    referencedByCompletionAudit: boolean;
+    intentionallyExcluded: boolean;
+  }>;
+  completionBoundary: {
+    isCompletionEvidence: boolean;
+    scriptCoverageAuditOnly: boolean;
+    startsWebServer: boolean;
+    executesWebPlaywrightRerun: boolean;
+    executesNativeManualCases: boolean;
+    collectsNativeEvidence: boolean;
+    createsOrAppliesCompletedCandidate: boolean;
+    editsLiveManualResults: boolean;
+    clearsCompletionAuditBlockers: boolean;
+    requiresRealNativeManualEvidence: boolean;
+    requiresZeroBlockerCompletionAudit: boolean;
+    blockedUntil: string;
+  };
   limitation: string;
 };
 const qaToolingReport = JSON.parse(readText("docs/test-cases/qa-tooling-report.json")) as QaToolingReport;
@@ -10826,6 +10877,58 @@ assert(
 assert(
   /records optional QA tooling availability/.test(localAuditReport.limitation),
   "local audit limitation must mention optional QA tooling availability",
+);
+const localScriptAuditCoverageStep = localAuditReport.steps.find((step) => step.id === "script-audit-coverage");
+assert(localScriptAuditCoverageStep, "local audit must include script audit coverage verification");
+assert.equal(localScriptAuditCoverageStep.passed, true, "local audit script audit coverage verification must pass");
+assertSourceSnapshotsCurrent(
+  "script audit coverage report",
+  scriptAuditCoverageReport.sourceSnapshots,
+  expectedScriptAuditCoverageSourceSnapshotFiles,
+);
+assert.equal(scriptAuditCoverageReport.passed, true, "script audit coverage report must pass");
+assert.equal(
+  scriptAuditCoverageReport.scriptCount,
+  Object.keys(packageJson.scripts).length,
+  "script audit coverage report must cover every package script",
+);
+assert.equal(
+  scriptAuditCoverageReport.uncoveredScriptCount,
+  0,
+  "script audit coverage report must not leave non-lifecycle scripts uncovered",
+);
+assert.deepEqual(
+  scriptAuditCoverageReport.intentionallyExcludedScripts.map((script) => script.name).sort(),
+  ["android", "ios", "start", "test:web", "web"],
+  "script audit coverage lifecycle/dev-server exclusions must stay explicit",
+);
+assert(
+  scriptAuditCoverageReport.rows.some(
+    (row) => row.name === "test:local-audit" && row.referencedByCompletionAudit && !row.intentionallyExcluded,
+  ) &&
+    scriptAuditCoverageReport.rows.some(
+      (row) => row.name === "test:completion-audit" && row.referencedByCompletionAudit && !row.intentionallyExcluded,
+    ),
+  "script audit coverage report must show local and completion audit commands are represented",
+);
+assert.deepEqual(
+  scriptAuditCoverageReport.completionBoundary,
+  {
+    isCompletionEvidence: false,
+    scriptCoverageAuditOnly: true,
+    startsWebServer: false,
+    executesWebPlaywrightRerun: false,
+    executesNativeManualCases: false,
+    collectsNativeEvidence: false,
+    createsOrAppliesCompletedCandidate: false,
+    editsLiveManualResults: false,
+    clearsCompletionAuditBlockers: false,
+    requiresRealNativeManualEvidence: true,
+    requiresZeroBlockerCompletionAudit: true,
+    blockedUntil:
+      "A real native target signal is available, native/manual evidence is captured and applied, and completion audit has zero blockers.",
+  },
+  "script audit coverage report must expose a structured non-completion boundary",
 );
 const assertLocalAuditNativeRerunGateOutput = (stepId: string) => {
   const step = localAuditReport.steps.find((candidate) => candidate.id === stepId);
@@ -34638,6 +34741,7 @@ assert(
 
 const requiredExportedSourceSnapshotKeys = [
   "localAudit",
+  "scriptAuditCoverage",
   "readmeEntrypoint",
   "qaTooling",
   "processCleanup",
@@ -34702,6 +34806,7 @@ const expectedExportedSourceSnapshotSetCount = requiredExportedSourceSnapshotKey
 
 const verifiedArtifactReportPaths = {
   localAudit: "docs/test-cases/local-audit-report.json",
+  scriptAuditCoverage: "docs/test-cases/script-audit-coverage-report.json",
   readmeEntrypoint: "docs/test-cases/readme-entrypoint-report.json",
   qaTooling: "docs/test-cases/qa-tooling-report.json",
   processCleanup: "docs/test-cases/process-cleanup-report.json",
@@ -36874,6 +36979,12 @@ const finalCompletionDecisionAudit = {
       completionEvidence: false,
     },
     {
+      signal: "script-audit-coverage-passed",
+      value: scriptAuditCoverageReport.passed,
+      reason: scriptAuditCoverageReport.limitation,
+      completionEvidence: false,
+    },
+    {
       signal: "readme-entrypoint-passed",
       value: readmeEntrypointReport.passed,
       reason: readmeEntrypointReport.limitation,
@@ -38752,7 +38863,7 @@ assert.equal(
   true,
   "final completion decision audit must expose that finalization requires a zero-blocker audit",
 );
-assert.equal(finalCompletionDecisionAudit.proxySignalsRejected.length, 74, "final completion decision audit must list rejected proxy signals");
+assert.equal(finalCompletionDecisionAudit.proxySignalsRejected.length, 75, "final completion decision audit must list rejected proxy signals");
 assert(
   finalCompletionDecisionAudit.proxySignalsRejected.every((signal) => signal.completionEvidence === false),
   "final completion decision audit must reject proxy signals as completion evidence",
@@ -39380,6 +39491,7 @@ if (blockerCount > 0) {
 
 const proxySignalCoverageMatrix = {
   localAudit: ["local-audit-passed"],
+  scriptAuditCoverage: ["script-audit-coverage-passed"],
   readmeEntrypoint: ["readme-entrypoint-passed"],
   qaTooling: ["qa-tooling-discovery"],
   processCleanup: ["process-cleanup-passed"],
@@ -39589,6 +39701,7 @@ let report = {
     reportPaths: verifiedArtifactReportPaths,
     sourceSnapshots: {
       localAudit: localAuditReport.sourceSnapshots,
+      scriptAuditCoverage: scriptAuditCoverageReport.sourceSnapshots,
       readmeEntrypoint: readmeEntrypointReport.sourceSnapshots,
       qaTooling: qaToolingReport.sourceSnapshots,
       processCleanup: processCleanupReport.sourceSnapshots,

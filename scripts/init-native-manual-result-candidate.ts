@@ -186,7 +186,7 @@ const defaultCandidateEvidenceGate = () => {
     return {
       ready: false,
       reason:
-        "default completed-candidate target requires all current native/manual capture artifacts to exist with current app-source provenance before initialization; run the connected-device capture flow first",
+        "default completed-candidate target requires canonical native/manual notes to exist before initialization and requires all current native/manual capture artifacts to exist with current app-source provenance; run the connected-device capture flow first",
       missingArtifactCount: queueReport.captureEvidenceManifestSummary.missingArtifactCount,
       invalidArtifactCount,
       missingCanonicalNotes: missingNotes,

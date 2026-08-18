@@ -323,9 +323,9 @@ try {
   );
   assert(!existsSync(DEFAULT_CANDIDATE_PATH), "blocked default target init must not create the default completed candidate");
   assert(
-    /requires all current native\/manual capture artifacts|requires canonical native\/manual notes|requires every required manual\/native case/.test(
-      `${defaultTargetBlockedResult.stdout}\n${defaultTargetBlockedResult.stderr}`,
-    ),
+    (/requires all current native\/manual capture artifacts/.test(`${defaultTargetBlockedResult.stdout}\n${defaultTargetBlockedResult.stderr}`) &&
+      /canonical native\/manual notes/.test(`${defaultTargetBlockedResult.stdout}\n${defaultTargetBlockedResult.stderr}`)) ||
+      /requires every required manual\/native case/.test(`${defaultTargetBlockedResult.stdout}\n${defaultTargetBlockedResult.stderr}`),
     "candidate init default target rejection reason mismatch",
   );
   const defaultTargetBlockedReport = JSON.parse(readFileSync(defaultTargetBlockedReportPath, "utf8")) as {
@@ -358,9 +358,9 @@ try {
     "default target blocked candidate init report must identify the refused default candidate",
   );
   assert(
-    /requires all current native\/manual capture artifacts|requires canonical native\/manual notes|requires every required manual\/native case/.test(
-      defaultTargetBlockedReport.rejectionReason,
-    ),
+    (/requires all current native\/manual capture artifacts/.test(defaultTargetBlockedReport.rejectionReason) &&
+      /canonical native\/manual notes/.test(defaultTargetBlockedReport.rejectionReason)) ||
+      /requires every required manual\/native case/.test(defaultTargetBlockedReport.rejectionReason),
     "default target blocked candidate init report rejection reason mismatch",
   );
 

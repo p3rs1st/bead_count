@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T16:13:13.636Z",
+  "generatedAt": "2026-08-18T17:42:03.331Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-target-handoff-consistency.ts",
@@ -15,23 +15,23 @@
     },
     {
       "file": "docs/test-cases/native-target-signal-report.json",
-      "sha256": "c7cb2e370072f4a440cc48456465561cfce6f613542090f0b21ab3de31551ac1"
+      "sha256": "839b9dffa806031f30716a9aa866a29c68b3267d4a5065ef338ce869bb938e79"
     },
     {
       "file": "docs/test-cases/native-target-signal.md",
-      "sha256": "a0f236b686cf5e21747ffa08b6fd42915c038d24c898ed0ef976b62aad18b95f"
+      "sha256": "848de64aa9259b8fd56e32ea8fa6411e473f234e97c419c03c743a0585146386"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "69c58893fc95426da378e1c13877435f3ca8181800d2467b509ef669ab35d7aa"
+      "sha256": "e33d33b29723ed7f9dace81e018abd1dbb25cc57e0953f52b46b004fc09b827d"
     },
     {
       "file": "docs/test-cases/native-manual-handoff.md",
-      "sha256": "0512719875f5d64ab99cbacd2d5b2c9b9fd9636bb2ba1cb08b8c6d7c17fdbe84"
+      "sha256": "373c1c7d2e4289f99fefb0021e98c7afcb08bfa25e3404b409692e45f3c7f161"
     },
     {
       "file": "docs/verification.md",
-      "sha256": "c6fa6285c5d5aecbae83a94fcde207d2dcf1de93af359b740eb9f132e3fae516"
+      "sha256": "b45121efe8f6987b5aec92c014a0468d0d1a85d0c92f56e501f0c533716eb4da"
     }
   ],
   "passed": true,
@@ -267,11 +267,11 @@
     "candidateCheckStatus": "blocked_missing_evidence_files",
     "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-pattern-generated-grid until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt is completed.",
     "artifactStatus": {
-      "ready": true,
+      "ready": false,
       "expectedArtifactCount": 7,
       "presentArtifactCount": 7,
       "missingArtifactCount": 0,
-      "invalidArtifactCount": 0,
+      "invalidArtifactCount": 1,
       "expectedArtifacts": [
         "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
         "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt",
@@ -291,8 +291,15 @@
         "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt"
       ],
       "missingArtifacts": [],
-      "invalidArtifacts": [],
-      "invalidArtifactDetails": []
+      "invalidArtifacts": [
+        "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt"
+      ],
+      "invalidArtifactDetails": [
+        {
+          "artifact": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-capture-provenance.txt",
+          "reason": "capture provenance must include current App source fingerprint ecb3b848c169081308fb6e350721469c9becd24d00014dbb7e6c64fdc1ecf5e7"
+        }
+      ]
     }
   },
   "completionStatus": {

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T16:13:06.498Z",
+  "generatedAt": "2026-08-18T17:41:56.088Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-clean-state.ts",
@@ -19,7 +19,7 @@
     },
     {
       "file": "scripts/verify-native-manual-result-candidate-init.ts",
-      "sha256": "b9c10aa1709d7d9dff5baf9b5d721f653111599543eedd884698272919ecc001"
+      "sha256": "eeb9f5e88505cbb735644ec41534bcda27d8729aa348f98d7cd51b146da1127a"
     },
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
@@ -47,27 +47,27 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "fd83d300ff71a02a2760358db30ff850bb67cbaab6399d61b587bfc2e1dfd70c"
+      "sha256": "75ed324b5101852b875005fc110aa0cbe83acbecb211ccedf88b5624d4cecc79"
     },
     {
       "file": "docs/test-cases/native-manual-result-candidate-init-report.json",
-      "sha256": "b60172569adda334dbfb40a77f6780a40376e053b5761fd3b58455b651e10837"
+      "sha256": "87cbe389dab2e5195db08dc502de2accf3540606e6aa34620f02959075a8b840"
     },
     {
       "file": "docs/test-cases/native-manual-result-readiness-report.json",
-      "sha256": "973be855f2f96af07a7eeac64d4e31c5e3e8020919e7624a22a325a8d1f888b5"
+      "sha256": "d5a2f93985376164526211217e9e84ceebfcaffef43011b1c9bcd03e41f828e0"
     },
     {
       "file": "docs/test-cases/native-manual-result-readiness-negative-report.json",
-      "sha256": "f212996ef53ea781bbf50d387278637dca702ecf88efce3de1f20bf7ee18d31e"
+      "sha256": "02d8b922876bec576408b3c92c6a64f0a5ba22c19bf912fd3b669e806783bf41"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "460bff9702cf1430a296be10b5cf70be8602104bb8df2a789272c9ac8583b76f"
+      "sha256": "27e2a977acd92406b97b0a70ba60f000e608f515b8f8071c660017a90dbf8251"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
-      "sha256": "1c746fa92ed4826394b4c6922a87dcdfa6ec2c7887054379183aae5ae0f624fc"
+      "sha256": "239fa2cc2b2f416a312ef1a81dad47c31a271eae0f2768c553fcfd81d599a25c"
     }
   ],
   "passed": true,
@@ -181,7 +181,7 @@
       "queueEvidenceComplete": false,
       "missingEvidence": 1,
       "captureManifestMissingArtifactCount": 0,
-      "captureManifestInvalidArtifactCount": 0,
+      "captureManifestInvalidArtifactCount": 31,
       "manualCasesStillRequired": true
     },
     "readinessNegative": {
@@ -196,7 +196,7 @@
       "queueEvidenceComplete": false,
       "missingEvidence": 1,
       "captureManifestMissingArtifactCount": 0,
-      "captureManifestInvalidArtifactCount": 0,
+      "captureManifestInvalidArtifactCount": 31,
       "manualCasesStillRequired": true
     },
     "applyNegative": {

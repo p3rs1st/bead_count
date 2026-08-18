@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T16:13:25.923Z",
+  "generatedAt": "2026-08-18T17:42:15.892Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-notes-templates.ts",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/capture-native-case-evidence.ts",
-      "sha256": "f888528a047bdfa4075e1ace2721fdd693f513d1fbaa18255bbc535095c2b015"
+      "sha256": "a9f291c3659307091da3d76d58f591c471275049f986ecbf44298eae543e70fc"
     },
     {
       "file": "scripts/nativeManualCaptureProvenance.ts",
@@ -35,19 +35,19 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "dff5514c4295c9e2472c6d0757277d2a8e8966dc67759ff397b3824c5a56c20d"
+      "sha256": "ade1726babf7927bb4be19d8a7eed29e42a65cbf94ebf2f796637c7d2ef654c9"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "919a32ff6620bbf96a7ffea2ce3cf88141273b7ba353366c63de22a01154366d"
+      "sha256": "50990b37bb1c15feeebf33f1e57a6582e92d59ecd952d8a98f611e01451cb02a"
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "89c950218ec849b3a4042cd678a579a1954f7f7a9e8e935f4b05db8e00ec894f"
+      "sha256": "936551e8bab80f36ed48150056df3f51b2362d5e4572d765b2f4c84fbaf143d8"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "fd83d300ff71a02a2760358db30ff850bb67cbaab6399d61b587bfc2e1dfd70c"
+      "sha256": "75ed324b5101852b875005fc110aa0cbe83acbecb211ccedf88b5624d4cecc79"
     }
   ],
   "passed": true,
@@ -56,7 +56,7 @@
     "path": "docs/test-cases/manual-native-plan-report.json",
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
+      "value": "ecb3b848c169081308fb6e350721469c9becd24d00014dbb7e6c64fdc1ecf5e7",
       "files": [
         "App.tsx",
         "app.json",
@@ -152,9 +152,9 @@
       "requiredStepCount": 8,
       "expectedResultCount": 6,
       "requiredOutcomeNoteCount": 7,
-      "readyForResultEntry": "needs_manual_observations_and_candidate_apply",
+      "readyForResultEntry": "stale_app_source_evidence_needs_recapture",
       "candidateCheckStatus": "blocked_missing_evidence_files",
-      "candidateBlockedWhileCaseReports": "needs_manual_observations_and_candidate_apply",
+      "candidateBlockedWhileCaseReports": "stale_app_source_evidence_needs_recapture",
       "candidateCheckBlockedReason": "Candidate init, readiness, and apply are blocked for native-excel-import until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-excel-import-notes.txt is completed.",
       "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
       "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",

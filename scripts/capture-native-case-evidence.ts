@@ -778,6 +778,21 @@ const existingTemplateMatchesDraftPrompts = (filePath: string, draftResult: Manu
   const templateText = readFileSync(filePath, "utf8");
   return draftResult.requiredOutcomeNotes.every((item, index) => templateText.includes(`- TODO: Q${index + 1}: ${item}`));
 };
+const existingTemplateMatchesResultEntryGuidance = (
+  filePath: string,
+  readyForResultEntry: string,
+  candidateBlockedReason: string,
+) => {
+  if (!existsSync(filePath)) {
+    return false;
+  }
+  const templateText = readFileSync(filePath, "utf8");
+  return (
+    templateText.includes(`- Ready for result entry: ${readyForResultEntry}`) &&
+    templateText.includes(`- Candidate checks blocked while case reports: ${readyForResultEntry}`) &&
+    templateText.includes(`- Candidate blocked reason: ${candidateBlockedReason}`)
+  );
+};
 
 const writeCaptureProvenance = (
   artifactStem: string,
@@ -1053,10 +1068,18 @@ const writeNotesTemplate = (manualCase: ManualCase) => {
   assert(representativeLabel, `${manualCase.id} is missing a representative capture label`);
   const draftResult = draftResultByCase.get(manualCase.id);
   assert(draftResult, `${manualCase.id} is missing from manual native result draft`);
+  const canonicalNotesFile = canonicalNotesFileForCase(manualCase.id);
+  const readyForResultEntry =
+    evidenceGapByCase.get(manualCase.id)?.readyForResultEntry ??
+    (draftResult.evidence.every(artifactReadyInRepo)
+      ? "needs_manual_observations_and_candidate_apply"
+      : "missing_evidence_files");
+  const candidateBlockedReason = `Candidate init, readiness, and apply are blocked for ${manualCase.id} until every listed capture artifact exists and ${canonicalNotesFile} is completed.`;
   if (
     shouldPreserveExistingNativeEvidenceArtifact(notesPath) &&
     existingTemplateMatchesCurrentAppSource(notesPath) &&
-    existingTemplateMatchesDraftPrompts(notesPath, draftResult)
+    existingTemplateMatchesDraftPrompts(notesPath, draftResult) &&
+    existingTemplateMatchesResultEntryGuidance(notesPath, readyForResultEntry, candidateBlockedReason)
   ) {
     return path.relative(process.cwd(), notesPath);
   }

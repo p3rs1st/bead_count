@@ -77,6 +77,7 @@ const sourceSnapshotPaths = [
   "docs/verification.md",
   "README.md",
   "package.json",
+  "scripts/verify-script-audit-coverage.ts",
   "scripts/verify-qa-tooling.ts",
   "scripts/verify-process-cleanup.ts",
   "scripts/verify-core.ts",
@@ -248,6 +249,12 @@ const steps: Step[] = [
     command: "npm run typecheck",
     purpose: "Verify TypeScript app, script, and test sources compile.",
     requiredArtifacts: [],
+  },
+  {
+    id: "script-audit-coverage",
+    command: "npm run test:script-audit-coverage",
+    purpose: "Verify package test scripts are represented in local or completion audit evidence.",
+    requiredArtifacts: ["docs/test-cases/script-audit-coverage-report.json"],
   },
   {
     id: "qa-tooling",
@@ -905,6 +912,14 @@ const steps: Step[] = [
     purpose:
       "Validate every generated native/manual capture command against the capture helper parameter gate without invoking adb capture.",
     requiredArtifacts: ["docs/test-cases/native-case-evidence-queue-preflight-report.json"],
+  },
+  {
+    id: "native-case-evidence-template-refresh-final",
+    command: "npm run test:native-case-evidence",
+    purpose:
+      "Refresh native/manual notes templates after the final execution queue settles source-freshness and readiness guidance.",
+    requiredArtifacts: ["docs/test-cases/native-case-evidence-capture-report.json"],
+    env: { CAPTURE_TEMPLATES_ONLY: "1" },
   },
   {
     id: "native-notes-templates",

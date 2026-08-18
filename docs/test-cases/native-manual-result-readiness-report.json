@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T16:11:10.653Z",
+  "generatedAt": "2026-08-18T17:39:57.662Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
@@ -47,11 +47,11 @@
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "7edfe87127fc36a87743c3b2fc313362fb8444e35c9432e29b78d72cde1ce222"
+      "sha256": "846430611cb01e747d8bad326fa27c5404a9a7601034bc852b2483fa0517cc9b"
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
-      "sha256": "c896103033cdb464b199e22112afd90ceef50f1b3bc78508b7e3389162eb50e4"
+      "sha256": "d125d6a5037b6ff5c2f7927e1431bd343f44d46c0da210892a4effdf66ba57e6"
     }
   ],
   "passed": true,
@@ -63,7 +63,7 @@
     "path": "docs/test-cases/manual-native-plan-report.json",
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
+      "value": "ecb3b848c169081308fb6e350721469c9becd24d00014dbb7e6c64fdc1ecf5e7",
       "files": [
         "App.tsx",
         "app.json",
@@ -104,13 +104,13 @@
     "missingRequiredOutcomeNotes": 45,
     "captureCommandCount": 31,
     "nextActionCount": 8,
-    "captureManifestReadyCommandCount": 31,
-    "captureManifestNotReadyCommandCount": 0,
+    "captureManifestReadyCommandCount": 0,
+    "captureManifestNotReadyCommandCount": 31,
     "captureManifestExpectedArtifactCount": 220,
     "captureManifestPresentArtifactCount": 220,
     "captureManifestMissingArtifactCount": 0,
-    "captureManifestInvalidArtifactCount": 0,
-    "queueCaptureManifestComplete": true,
+    "captureManifestInvalidArtifactCount": 31,
+    "queueCaptureManifestComplete": false,
     "currentCaptureArtifactCount": 220,
     "currentMissingCaptureArtifactCount": 0,
     "currentMissingCaptureArtifacts": [],
@@ -158,7 +158,7 @@
     "passedBaseUiHierarchyStatusCurrent": null,
     "manualPlanReportAppSourceFingerprintCurrent": true,
     "manualPlanReportSourceSnapshotsCurrent": true,
-    "queueCaptureManifestComplete": true,
+    "queueCaptureManifestComplete": false,
     "queueCurrentCaptureArtifactsComplete": true,
     "queueEvidenceComplete": false,
     "manualPlanValidationPassed": null,

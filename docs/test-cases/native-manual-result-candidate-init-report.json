@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-18T16:11:15.952Z",
+  "generatedAt": "2026-08-18T17:06:17.412Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-candidate-init.ts",
-      "sha256": "b9c10aa1709d7d9dff5baf9b5d721f653111599543eedd884698272919ecc001"
+      "sha256": "eeb9f5e88505cbb735644ec41534bcda27d8729aa348f98d7cd51b146da1127a"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/init-native-manual-result-candidate.ts",
-      "sha256": "f2d29df6033a843725d2d60373d5e06a6c4b3a3a0a240aaa12cd8af6d0da5c47"
+      "sha256": "524001d363e4eb3c13ad5f080d785584b8d2d58bee46963c031f6d6ec1c78243"
     },
     {
       "file": "scripts/nativeManualResultArtifacts.ts",
@@ -27,18 +27,18 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "fd83d300ff71a02a2760358db30ff850bb67cbaab6399d61b587bfc2e1dfd70c"
+      "sha256": "75ed324b5101852b875005fc110aa0cbe83acbecb211ccedf88b5624d4cecc79"
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
-      "sha256": "c896103033cdb464b199e22112afd90ceef50f1b3bc78508b7e3389162eb50e4"
+      "sha256": "d125d6a5037b6ff5c2f7927e1431bd343f44d46c0da210892a4effdf66ba57e6"
     }
   ],
   "manualPlanReport": {
     "path": "docs/test-cases/manual-native-plan-report.json",
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27",
+      "value": "ecb3b848c169081308fb6e350721469c9becd24d00014dbb7e6c64fdc1ecf5e7",
       "files": [
         "App.tsx",
         "app.json",
@@ -74,7 +74,7 @@
   "suggestedCandidate": "docs/test-cases/manual-native-results.completed-candidate.json",
   "defaultCandidateExists": false,
   "createdTempCandidate": "docs/test-cases/.tmp-native-result-candidate-init/manual-native-results.completed-candidate.json",
-  "createdTempCandidateSha256": "c896103033cdb464b199e22112afd90ceef50f1b3bc78508b7e3389162eb50e4",
+  "createdTempCandidateSha256": "d125d6a5037b6ff5c2f7927e1431bd343f44d46c0da210892a4effdf66ba57e6",
   "missingExplicitPathRejected": true,
   "missingExplicitPathReport": {
     "candidate": "docs/test-cases/manual-native-results.completed-candidate.json",
@@ -83,7 +83,7 @@
   "defaultSuggestedCandidateBlocked": true,
   "defaultSuggestedCandidateBlockedReport": {
     "candidate": "docs/test-cases/manual-native-results.completed-candidate.json",
-    "rejectionReason": "default completed-candidate target requires canonical native/manual notes to exist before initialization; complete the notes files first"
+    "rejectionReason": "default completed-candidate target requires canonical native/manual notes to exist before initialization and requires all current native/manual capture artifacts to exist with current app-source provenance; run the connected-device capture flow first"
   },
   "overwriteRejected": true,
   "symlinkRejected": true,
