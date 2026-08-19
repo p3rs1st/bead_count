@@ -119,7 +119,7 @@
   "limitation": "This helper only waits for adb/KVM target availability. It does not install or launch the app, run OS pickers, capture screenshots, fill manual results, or replace native/manual evidence.",
   "preservedLatestRun": {
     "reason": "existing_native_target_signal_available_report_preserved_to_avoid_downgrade",
-    "preservedAt": "2026-08-18T21:59:24.254Z",
+    "preservedAt": "2026-08-19T01:52:43.326Z",
     "savedStatus": "native_target_signal_available",
     "savedAttemptCount": 1,
     "currentRunStatus": "still_blocked",
@@ -127,7 +127,7 @@
     "currentRunMaxAttempts": 120,
     "currentRunIntervalSeconds": 5,
     "currentRunFinalProbe": {
-      "checkedAt": "2026-08-18T21:59:24.254Z",
+      "checkedAt": "2026-08-19T01:52:43.326Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,
@@ -160,11 +160,11 @@
   },
   "currentRun": {
     "status": "still_blocked",
-    "attemptCount": 1,
-    "maxAttempts": 1,
-    "intervalSeconds": 1,
+    "attemptCount": 120,
+    "maxAttempts": 120,
+    "intervalSeconds": 5,
     "finalProbe": {
-      "checkedAt": "2026-08-19T01:29:51.080Z",
+      "checkedAt": "2026-08-19T01:52:43.326Z",
       "adb": {
         "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
         "exitCode": 0,

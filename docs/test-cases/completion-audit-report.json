@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-19T01:35:10.825Z",
+  "generatedAt": "2026-08-19T01:53:13.309Z",
   "sourceSnapshots": [
     {
       "file": "App.tsx",
@@ -399,7 +399,7 @@
     },
     {
       "file": "docs/test-cases/native-target-signal-wait-report.json",
-      "sha256": "1197861200ed33721b55ae8f3231dcf80e6487eedaf6b35460988501672cd50a"
+      "sha256": "c0af644383c91e72970e43a9f417a79bc40fa4b8ba91f1abf58109f07d4ba4a5"
     },
     {
       "file": "docs/test-cases/native-target-wait-report.json",
@@ -697,9 +697,9 @@
       "localTargetSignalAvailable": true,
       "currentRun": {
         "status": "still_blocked",
-        "attemptCount": 1,
-        "maxAttempts": 1,
-        "intervalSeconds": 1,
+        "attemptCount": 120,
+        "maxAttempts": 120,
+        "intervalSeconds": 5,
         "onlineAdbDeviceCount": 0,
         "devKvmExists": false,
         "hardwareAcceleratedEmulatorAvailable": false,
@@ -12129,9 +12129,9 @@
           "waitAttemptCount": 1,
           "waitEvidence": "docs/test-cases/native-target-signal-wait-report.json",
           "currentWaitRunStatus": "still_blocked",
-          "currentWaitRunAttemptCount": 1,
-          "currentWaitRunMaxAttempts": 1,
-          "currentWaitRunIntervalSeconds": 1,
+          "currentWaitRunAttemptCount": 120,
+          "currentWaitRunMaxAttempts": 120,
+          "currentWaitRunIntervalSeconds": 5,
           "currentWaitRunOnlineAdbDeviceCount": 0,
           "currentWaitRunDevKvmExists": false,
           "currentWaitRunHardwareAcceleratedEmulatorAvailable": false,
