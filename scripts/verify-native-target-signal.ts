@@ -593,6 +593,12 @@ const nativeTargetSignalMarkdown = [
   "",
   formatMarkdownCommands(report.postSignalVerificationCommands),
   "",
+  "## Optional Continuous Capture",
+  "",
+  `- Command: \`${nativeManualResultArtifactCommands.sessionCaptureContinuous}\``,
+  "- Use this only after the matching filtered dry run and preflight command set is known to be safe to run without per-capture prompts.",
+  "- The post-signal verification sequence keeps interactive capture as the default path.",
+  "",
   "## Current Diagnostic Actions",
   "",
   ...report.currentDiagnosticActions.flatMap((action) => [
@@ -639,6 +645,7 @@ assert(
     nativeTargetSignalMarkdown.includes("## Native Unblocker Consistency") &&
     nativeTargetSignalMarkdown.includes("## Acceptable New Native Target Signals") &&
     nativeTargetSignalMarkdown.includes("## Next Commands") &&
+    nativeTargetSignalMarkdown.includes("## Optional Continuous Capture") &&
     nativeTargetSignalMarkdown.includes("## Current Diagnostic Actions") &&
     nativeTargetSignalMarkdown.includes("## Wait Evidence Boundary") &&
     nativeTargetSignalMarkdown.includes("## Unblock Sequence") &&
@@ -664,6 +671,11 @@ assert(
 assert(
   postSignalVerificationCommands.every((command) => nativeTargetSignalMarkdown.includes(`- \`${command}\``)),
   "native target signal markdown must include every post-signal verification command",
+);
+assert(
+  nativeTargetSignalMarkdown.includes(nativeManualResultArtifactCommands.sessionCaptureContinuous) &&
+    nativeTargetSignalMarkdown.includes("The post-signal verification sequence keeps interactive capture as the default path."),
+  "native target signal markdown must expose optional continuous capture without making it the default post-signal sequence",
 );
 assert(
   report.rerunGate.shouldRepeatBlockedNativeAttempts ||

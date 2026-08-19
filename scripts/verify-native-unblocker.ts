@@ -560,6 +560,12 @@ const nativeTargetGateMarkdown = [
   "",
   formatMarkdownCommands(report.verificationCommandsAfterNewSignal),
   "",
+  "## Optional Continuous Capture",
+  "",
+  `- Command: \`${nativeManualResultArtifactCommands.sessionCaptureContinuous}\``,
+  "- Use this only after the matching filtered dry run and preflight command set is known to be safe to run without per-capture prompts.",
+  "- The post-signal verification sequence keeps interactive capture as the default path.",
+  "",
   "## Completion Boundary",
   "",
   "- This gate summary, the JSON report, and any blocked adb/emulator diagnostics are not native/manual completion evidence.",
@@ -575,6 +581,7 @@ assert(
     nativeTargetGateMarkdown.includes("## Current Gate") &&
     nativeTargetGateMarkdown.includes("## Per-Case Command Sources") &&
     nativeTargetGateMarkdown.includes("## Stale Source Shortcut Source") &&
+    nativeTargetGateMarkdown.includes("## Optional Continuous Capture") &&
     nativeTargetGateMarkdown.includes("## Completion Boundary"),
   "native target gate markdown must expose current gate, command sources, stale-source shortcut source, and completion boundary sections",
 );
@@ -609,6 +616,13 @@ assert(
 assert(
   report.verificationCommandsAfterNewSignal.every((command) => nativeTargetGateMarkdown.includes(`- \`${command}\``)),
   "native target gate markdown must mirror every machine-readable post-signal verification command",
+);
+assert(
+  nativeTargetGateMarkdown.includes(nativeManualResultArtifactCommands.sessionCaptureContinuous) &&
+    nativeTargetGateMarkdown.includes("The post-signal verification sequence keeps interactive capture as the default path.") &&
+    report.verificationCommandsAfterNewSignal.includes(nativeManualResultArtifactCommands.sessionCaptureInteractive) &&
+    !report.verificationCommandsAfterNewSignal.includes(nativeManualResultArtifactCommands.sessionCaptureContinuous),
+  "native target gate markdown must expose optional continuous capture without making it the default post-signal sequence",
 );
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });

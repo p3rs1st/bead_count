@@ -42,6 +42,12 @@ MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candi
 npm run test:completion-audit
 ```
 
+## Optional Continuous Capture
+
+- Command: `NATIVE_SESSION_PHASE=capture-continuous RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh`
+- Use this only after the matching filtered dry run and preflight command set is known to be safe to run without per-capture prompts.
+- The post-signal verification sequence keeps interactive capture as the default path.
+
 ## Next Actions
 
 1. native-pattern-generated-grid

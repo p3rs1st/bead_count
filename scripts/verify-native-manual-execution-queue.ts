@@ -1025,6 +1025,12 @@ const checklistLines = [
   "",
   ...buildCommandBlock(postSignalVerificationCommands),
   "",
+  "## Optional Continuous Capture",
+  "",
+  `- Command: \`${nativeManualResultArtifactCommands.sessionCaptureContinuous}\``,
+  "- Use this only after the matching filtered dry run and preflight command set is known to be safe to run without per-capture prompts.",
+  "- The post-signal verification sequence keeps interactive capture as the default path.",
+  "",
   "## Next Actions",
   "",
   ...nextActions.flatMap((action, index) => [
@@ -1345,6 +1351,14 @@ assert(
 assert(
   checklistText.includes(`Native rerun gate reason: ${report.rerunGate.reason}`),
   "native/manual execution queue checklist must print native rerun gate reason",
+);
+assert(
+  checklistText.includes("## Optional Continuous Capture") &&
+    checklistText.includes(nativeManualResultArtifactCommands.sessionCaptureContinuous) &&
+    checklistText.includes("The post-signal verification sequence keeps interactive capture as the default path.") &&
+    postSignalVerificationCommands.includes(nativeManualResultArtifactCommands.sessionCaptureInteractive) &&
+    !(postSignalVerificationCommands as readonly string[]).includes(nativeManualResultArtifactCommands.sessionCaptureContinuous),
+  "native/manual execution queue checklist must expose optional continuous capture without making it the default post-signal sequence",
 );
 assert(
   checklistText.includes(`before completing \`${SUGGESTED_CANDIDATE_FILE}\``) &&
