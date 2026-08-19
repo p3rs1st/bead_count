@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-18T23:53:56.261Z",
+  "generatedAt": "2026-08-19T00:09:50.339Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
@@ -103,7 +103,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "d8002663f57284185479dc0977e8484c827d44ddee922afb6b32c17ff4eccad1"
+      "sha256": "f0d7dec349315d4222c8b0210fa7ccc940618c9cc3a4df24d19a6d26b954e734"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -111,19 +111,19 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "0fdb6d89ed8e0cdd67caa79e084e9fe9d294064e43b58c2fbf255fa487aa8371"
+      "sha256": "0042633481e6fb4158c4313c7cb6f31ee7ea01d5dd376d55f6a352561687d463"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "bbaa0c3cfa11d071c5c93e36f401879c540195ab453eed47bfd1274249df9569"
+      "sha256": "81aa14c06dee3417995ae455ae9c686a67112e4f36a9c26da816b9524e2d96f5"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "5a18bf3066b5d0b37868056134e352a34e10c5e8315bd724452c078c4782af88"
+      "sha256": "b06c1d34742cc676ba66cba64697150b52b7a4f3c1f2b04dc13beca823789a97"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "846430611cb01e747d8bad326fa27c5404a9a7601034bc852b2483fa0517cc9b"
+      "sha256": "8a678b9abb3baca885d8a78775caa743509e8a2338237e596228c96d3b99ba2a"
     }
   ],
   "passed": true,
@@ -2282,7 +2282,7 @@
   },
   "caseEvidenceCapture": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
-    "result": "no_case_selected_for_native_case_capture",
+    "result": "native_rerun_gate_closed_for_case_capture",
     "manualCasesStillRequired": true,
     "commandExamples": {
       "native-pattern-generated-grid": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
