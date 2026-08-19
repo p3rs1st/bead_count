@@ -805,6 +805,11 @@ assert.deepEqual(
       requiresConnectedDevice: true,
     },
     {
+      phase: "capture-continuous",
+      command: nativeManualResultArtifactCommands.sessionCaptureContinuous,
+      requiresConnectedDevice: true,
+    },
+    {
       phase: "finalize",
       command: FINALIZE_SESSION_COMMAND,
       requiresConnectedDevice: false,

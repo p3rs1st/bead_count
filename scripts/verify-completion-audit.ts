@@ -3579,6 +3579,11 @@ const expectedNativeManualSessionCommandSummaries = [
     requiresConnectedDevice: true,
   },
   {
+    phase: "capture-continuous",
+    command: "NATIVE_SESSION_PHASE=capture-continuous RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    requiresConnectedDevice: true,
+  },
+  {
     phase: "finalize",
     command:
       "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
@@ -31422,7 +31427,7 @@ assert.deepEqual(
 );
 assert.deepEqual(
   nativeManualSessionPreflightGateAudit.connectedDevicePhases,
-  ["post-signal-check", "prepare", "capture-preflight", "capture-interactive", "all"],
+  ["post-signal-check", "prepare", "capture-preflight", "capture-interactive", "capture-continuous", "all"],
   "native manual session preflight gate audit must identify every connected-device phase",
 );
 assert.equal(

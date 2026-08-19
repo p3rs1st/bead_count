@@ -772,6 +772,7 @@ const requiredCommands = [
   nativeManualResultArtifactCommands.sessionPrepare,
   nativeManualResultArtifactCommands.sessionCapturePreflight,
   nativeManualResultArtifactCommands.sessionCaptureInteractive,
+  nativeManualResultArtifactCommands.sessionCaptureContinuous,
   FINALIZE_SESSION_COMMAND,
   ALL_IN_ONE_SESSION_COMMAND,
   "STALE_SOURCE_ONLY=1 NATIVE_SESSION_PHASE=capture-dry-run bash docs/test-cases/native-manual-device-session.sh",

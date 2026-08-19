@@ -227,6 +227,7 @@ type RecommendedSession = {
     purpose: string;
   }>;
   recommendedConnectedDeviceSequence: string[];
+  optionalContinuousCaptureCommand: string;
   guardedAllInOneCommand: string;
   finalizationHandoff: {
     candidatePath: string;
@@ -2531,6 +2532,7 @@ const requiredRunbookCommands = [
   nativeManualResultArtifactCommands.sessionPrepare,
   nativeManualResultArtifactCommands.sessionCapturePreflight,
   nativeManualResultArtifactCommands.sessionCaptureInteractive,
+  nativeManualResultArtifactCommands.sessionCaptureContinuous,
   FINALIZE_SESSION_COMMAND,
   ALL_IN_ONE_SESSION_COMMAND,
   "npm run test:native-manual-session-preflight",
@@ -2953,6 +2955,11 @@ const formatMarkdownNumberedList = (items: readonly string[], empty = "None") =>
 const formatMarkdownTableRow = (cells: readonly string[]) => `| ${cells.join(" | ")} |`;
 const finalCompletionAuditCommand = nextActionsReport.recommendedSession.finalizationHandoff.completionAuditCommand;
 const recommendedSessionCommands = nextActionsReport.recommendedSession.recommendedConnectedDeviceSequence;
+const requireRecommendedSessionPhase = (phase: string) => {
+  const command = nextActionsReport.recommendedSession.commands.find((sessionCommand) => sessionCommand.phase === phase);
+  assert(command, `native manual handoff requires recommended session phase: ${phase}`);
+  return command;
+};
 const requireRecommendedSessionCommand = (command: string) => {
   assert(
     recommendedSessionCommands.includes(command),
@@ -2990,6 +2997,10 @@ const candidateApplyCommand = requireRecommendedSessionCommand(
   nativeManualResultArtifactCommands.completedCandidateApply,
 );
 const finalizeSessionCommand = requireRecommendedSessionCommand(FINALIZE_SESSION_COMMAND);
+assert(
+  requireRecommendedSessionPhase("capture-continuous").requiresConnectedDevice,
+  "capture-continuous session command must require a connected device",
+);
 
 const connectedDeviceQuickStart: ConnectedDeviceQuickStart = {
   title: "Connected-Device Quick Start",

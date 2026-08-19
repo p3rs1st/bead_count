@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-19T00:23:29.011Z",
+  "generatedAt": "2026-08-19T01:00:02.361Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
-      "sha256": "2284d8640fd837c1944911e95c3ed48fda5a9510962b86cd0ecca058b22e1631"
+      "sha256": "8a19f3d8c44641a87790ed62686d867af2d8309991fe8289485bb828e4a79f57"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -23,11 +23,11 @@
     },
     {
       "file": "scripts/nativeManualResultArtifacts.ts",
-      "sha256": "af96b7d6fe20104b9402d08e711b53b7e23af2897ed427c7d4ea8da754f84240"
+      "sha256": "dfba9d6cceaac0b2c46d47217056d06e7ba323df3c9e488f48c4cf124532bbf8"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "98340d9e46b0200d7722069008b0137f358c008e143149acc33cc0f9d6b3d08e"
+      "sha256": "625429e384a1742221eb78ebe9335c73e6a590cb2fad56aa86a47c5fc83eb3a0"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -269,6 +269,7 @@
       "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
       "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
       "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+      "NATIVE_SESSION_PHASE=capture-continuous RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
       "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
       "NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
       "STALE_SOURCE_ONLY=1 NATIVE_SESSION_PHASE=capture-dry-run bash docs/test-cases/native-manual-device-session.sh",
@@ -808,9 +809,9 @@
   },
   "connectedDeviceRunbookSummary": {
     "status": "blocked",
-    "phaseCount": 7,
-    "commandCount": 7,
-    "requiresConnectedDeviceCommandCount": 5,
+    "phaseCount": 8,
+    "commandCount": 8,
+    "requiresConnectedDeviceCommandCount": 6,
     "recommendedConnectedDeviceSequence": [
       "NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait",
       "npm run test:wireless-adb-target",
@@ -1457,7 +1458,7 @@
       "maxAttempts": 1,
       "intervalSeconds": 1,
       "finalProbe": {
-        "checkedAt": "2026-08-19T00:22:34.447Z",
+        "checkedAt": "2026-08-19T00:59:07.904Z",
         "adb": {
           "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
           "exitCode": 0,

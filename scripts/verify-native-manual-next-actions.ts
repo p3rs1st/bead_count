@@ -526,6 +526,12 @@ const sessionCommands = [
     purpose: "Collect native/manual evidence with per-capture confirmation prompts.",
   },
   {
+    phase: "capture-continuous",
+    command: `NATIVE_SESSION_PHASE=capture-continuous RUN_NATIVE_SESSION=1 bash ${sessionHelperFile}`,
+    requiresConnectedDevice: true,
+    purpose: "Collect native/manual evidence without per-capture prompts only after a filtered command set is known to be safe.",
+  },
+  {
     phase: "finalize",
     command:
       `NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 ` +
@@ -542,6 +548,11 @@ const sessionCommands = [
     purpose: "Run prepare, interactive capture, and guarded finalization in one connected-device session.",
   },
 ] as const;
+const sessionCommandByPhase = <Phase extends (typeof sessionCommands)[number]["phase"]>(phase: Phase) => {
+  const command = sessionCommands.find((sessionCommand) => sessionCommand.phase === phase);
+  assert(command, `missing session command for phase: ${phase}`);
+  return command;
+};
 const sha256File = (relativePath: string) =>
   createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
 const buildAppSourceFingerprint = () => {
@@ -1191,8 +1202,8 @@ const finalizationHandoff: FinalizationHandoff = {
   candidateInitializationCommand: candidateInitialization.command,
   candidateReadinessCommand: candidateReadiness.command,
   candidateApplyCommand: candidateApply.command,
-  finalizeSessionCommand: sessionCommands[5].command,
-  allInOneSessionCommand: sessionCommands[6].command,
+  finalizeSessionCommand: sessionCommandByPhase("finalize").command,
+  allInOneSessionCommand: sessionCommandByPhase("all").command,
   completionAuditCommand,
   preFinalizeChecklist: [
     "Run the result-entry checklist while reviewing every native/manual case.",
@@ -1445,18 +1456,19 @@ const recommendedSession = {
     WIRELESS_ADB_CONNECT_COMMAND,
     WIRELESS_ADB_RETRY_HISTORICAL_COMMAND,
     ...nativeTargetConnectCommands.slice(1),
-    sessionCommands[2].command,
+    sessionCommandByPhase("prepare").command,
     "npm run test:native-manual-session-preflight",
-    sessionCommands[3].command,
-    sessionCommands[4].command,
+    sessionCommandByPhase("capture-preflight").command,
+    sessionCommandByPhase("capture-interactive").command,
     resultEntryChecklist.command,
     candidateInitialization.command,
     candidateReadiness.command,
     candidateApply.command,
-    sessionCommands[5].command,
+    sessionCommandByPhase("finalize").command,
     completionAuditCommand,
   ],
-  guardedAllInOneCommand: sessionCommands[6].command,
+  optionalContinuousCaptureCommand: sessionCommandByPhase("capture-continuous").command,
+  guardedAllInOneCommand: sessionCommandByPhase("all").command,
   finalizationHandoff,
   dryRunCommands: ["npm run test:native-manual-session-script", sessionCommands[0].command],
   preflightCommand: "npm run test:native-manual-session-preflight",

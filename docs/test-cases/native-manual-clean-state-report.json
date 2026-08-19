@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-19T00:27:19.151Z",
+  "generatedAt": "2026-08-19T01:03:52.344Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-clean-state.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/nativeManualResultArtifacts.ts",
-      "sha256": "af96b7d6fe20104b9402d08e711b53b7e23af2897ed427c7d4ea8da754f84240"
+      "sha256": "dfba9d6cceaac0b2c46d47217056d06e7ba323df3c9e488f48c4cf124532bbf8"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -47,27 +47,27 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "8dc78cc9a001c42a56f138a16ae17821a5c964b2eb4778f0eefa6a8f51edf7f9"
+      "sha256": "2164a6410212cd18fc3a735f2598fa40205274356c519cc6a135cfbf44057469"
     },
     {
       "file": "docs/test-cases/native-manual-result-candidate-init-report.json",
-      "sha256": "768744d0d0632be4de889209b4b2f319eb04819487c67498f1af18cb11e774c0"
+      "sha256": "a94c21254a8e35e98b70b7550ff72762120d9153683faa9ae023d1dfc20de2c6"
     },
     {
       "file": "docs/test-cases/native-manual-result-readiness-report.json",
-      "sha256": "579a8f010d9b9088c3fb85a3178db49ce2998a3fcf44d929a9f493a4cc3462de"
+      "sha256": "bf38c0577de2350fa309cef37bc51f5ce43633d83ffe789c48bf6565d26953d6"
     },
     {
       "file": "docs/test-cases/native-manual-result-readiness-negative-report.json",
-      "sha256": "a4ac798e1c4a25e3b929ed1b88619c4e41093625f44e67b702b8886b4ab89933"
+      "sha256": "68eb251a3e2dea251f4b2f09a27c7974adb6ca9bd119ea2589476dafebebcebd"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "7d8d4b56a59f906557a9ca811d4788d62654ebfcb9fb1cc981d6cdc2124168ac"
+      "sha256": "94b05a46028fab8e8048dbc098fdba8cb584448e517ad2fd24b87ee81d82e568"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
-      "sha256": "918b54f221f48650083386c75df8d8d6f0526252d2cdf31bd9e3bbacb50c5203"
+      "sha256": "a5e10ba06bad05288a0feb453f0992a755b6b3ea244ccec3184004f76c71074c"
     }
   ],
   "passed": true,
@@ -137,6 +137,7 @@
       "sessionPrepare": "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
       "sessionCapturePreflight": "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
       "sessionCaptureInteractive": "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+      "sessionCaptureContinuous": "NATIVE_SESSION_PHASE=capture-continuous RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
       "placeholderSessionFinalize": "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
       "placeholderSessionAllInOne": "NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh"
     },

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-19T00:27:26.022Z",
+  "generatedAt": "2026-08-19T01:06:06.236Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "546071fabfb36ba6aefa81846ccbdbc8f65fcd16db74f38cb13496aa109863ec"
+      "sha256": "137192c39cd6b15478539b7ec14a3dcade48969213d0fe65d20d762d49ba8217"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -19,7 +19,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "0ccaaefd7539fc77106afc46dee285792692351c8a5cdc2b61bdb7f02c737f11"
+      "sha256": "470dd372f959dcb15baf94ee981eebac310f473131644d8afec1b5d1ef788d1c"
     },
     {
       "file": "scripts/verify-native-target-handoff-consistency.ts",
@@ -95,7 +95,7 @@
     },
     {
       "file": "scripts/nativeManualResultArtifacts.ts",
-      "sha256": "af96b7d6fe20104b9402d08e711b53b7e23af2897ed427c7d4ea8da754f84240"
+      "sha256": "dfba9d6cceaac0b2c46d47217056d06e7ba323df3c9e488f48c4cf124532bbf8"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -103,23 +103,23 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "ed43baf847af85d6b078c27a29676d42ef239853b94224a54765ea12e9fedfa4"
+      "sha256": "6133daa171a1a335969cbbe9f66264f865b05cc138acd84cd78971439eeb384c"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "98340d9e46b0200d7722069008b0137f358c008e143149acc33cc0f9d6b3d08e"
+      "sha256": "625429e384a1742221eb78ebe9335c73e6a590cb2fad56aa86a47c5fc83eb3a0"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "353c10269d8af761a60d43a6233287a7f5ac5631b6fa5f9c52cfa39ca05213c0"
+      "sha256": "20b9b32e5b8b178bb49d1eeaddb84d4edbd19ca714f3faea5c851d4659a363c8"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "8dc78cc9a001c42a56f138a16ae17821a5c964b2eb4778f0eefa6a8f51edf7f9"
+      "sha256": "2164a6410212cd18fc3a735f2598fa40205274356c519cc6a135cfbf44057469"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "5e171a3fb9f26a15b96bc002f8460e0eca07efcc75b832cf2d2e5bd70a28bb1c"
+      "sha256": "8ee6f2dbe09925f71af3d3a60ea8f68a30b2cba730a53c160d0f53992dcac3e8"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -199,7 +199,7 @@
   "runbook": {
     "file": "docs/test-cases/native-manual-runbook.md",
     "report": "docs/test-cases/native-manual-runbook-report.json",
-    "commandCount": 47,
+    "commandCount": 48,
     "requiredCommands": [
       "adb devices -l",
       "npm run test:native-device-evidence",
@@ -225,6 +225,7 @@
       "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
       "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
       "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+      "NATIVE_SESSION_PHASE=capture-continuous RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
       "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
       "NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
       "STALE_SOURCE_ONLY=1 NATIVE_SESSION_PHASE=capture-dry-run bash docs/test-cases/native-manual-device-session.sh",
@@ -377,6 +378,12 @@
         "purpose": "Collect native/manual evidence with per-capture confirmation prompts."
       },
       {
+        "phase": "capture-continuous",
+        "command": "NATIVE_SESSION_PHASE=capture-continuous RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+        "requiresConnectedDevice": true,
+        "purpose": "Collect native/manual evidence without per-capture prompts only after a filtered command set is known to be safe."
+      },
+      {
         "phase": "finalize",
         "command": "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
         "requiresConnectedDevice": false,
@@ -411,6 +418,7 @@
       "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
       "npm run test:completion-audit"
     ],
+    "optionalContinuousCaptureCommand": "NATIVE_SESSION_PHASE=capture-continuous RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
     "guardedAllInOneCommand": "NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
     "finalizationHandoff": {
       "candidatePath": "docs/test-cases/manual-native-results.completed-candidate.json",

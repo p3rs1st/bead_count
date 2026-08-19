@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-19T00:27:21.177Z",
+  "generatedAt": "2026-08-19T01:03:54.379Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "beb1a7e6b2847278c06ec4a1d07685f00d79d4aacd09638ef4d95f9fafce392b"
+      "sha256": "d9e771ae123b1b23220c566198e522855eb32d97a6c655e6368f675ddbb2018a"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -19,7 +19,7 @@
     },
     {
       "file": "scripts/nativeManualResultArtifacts.ts",
-      "sha256": "af96b7d6fe20104b9402d08e711b53b7e23af2897ed427c7d4ea8da754f84240"
+      "sha256": "dfba9d6cceaac0b2c46d47217056d06e7ba323df3c9e488f48c4cf124532bbf8"
     },
     {
       "file": "package.json",
@@ -27,19 +27,19 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "ed43baf847af85d6b078c27a29676d42ef239853b94224a54765ea12e9fedfa4"
+      "sha256": "6133daa171a1a335969cbbe9f66264f865b05cc138acd84cd78971439eeb384c"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "353c10269d8af761a60d43a6233287a7f5ac5631b6fa5f9c52cfa39ca05213c0"
+      "sha256": "20b9b32e5b8b178bb49d1eeaddb84d4edbd19ca714f3faea5c851d4659a363c8"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "9d9aaad026f6c82373c86142e58190f0c2e99e777d8f3250923f31dd85a3b045"
+      "sha256": "28a5c886fa0594c6fb646f217d5a97b7da1754b3df2d36b20abfb4e69858d070"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "e0b3e2549a333149fbce975da27f840622fd89ff7e05c5d8a49c33760358c958"
+      "sha256": "c0d9744802a38b34775c3c8325000f92705747dbe3f0676152dc4b2cbcfdec18"
     }
   ],
   "passed": true,
@@ -81,8 +81,8 @@
   },
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "c9dc454b7ed777c8179070f4bc6c761db59e85a2a03dd15a35f715d35ad581ff",
-    "lineCount": 786,
+    "sha256": "2bda6d8f031b954ab3069ae715b7c76630517b65763eaa460237365e28e34e97",
+    "lineCount": 787,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
     "phaseVariable": "NATIVE_SESSION_PHASE",
@@ -1334,6 +1334,7 @@
     "  NATIVE_SESSION_PHASE=capture-dry-run bash docs/test-cases/native-manual-device-session.sh",
     "  NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
     "  NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    "  NATIVE_SESSION_PHASE=capture-continuous RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
     "  STALE_SOURCE_ONLY=1 NATIVE_SESSION_PHASE=capture-dry-run bash docs/test-cases/native-manual-device-session.sh",
     "  STALE_SOURCE_ONLY=1 NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
     "  STALE_SOURCE_ONLY=1 NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
