@@ -3313,6 +3313,12 @@ const handoffMarkdown = [
   "",
   formatMarkdownCommands(report.recommendedSession.recommendedConnectedDeviceSequence),
   "",
+  "## Optional Continuous Capture",
+  "",
+  `- Command: \`${report.recommendedSession.optionalContinuousCaptureCommand}\``,
+  "- Use this only after the matching filtered dry run and preflight command set is known to be safe to run without per-capture prompts.",
+  "- The connected-device quick start keeps interactive capture as the default path.",
+  "",
   "## Finalization Handoff",
   "",
   `- Completed candidate path: \`${report.recommendedSession.finalizationHandoff.candidatePath}\``,
@@ -3562,6 +3568,7 @@ assert(
     handoffMarkdown.includes("## Connected-Device Quick Start") &&
     handoffMarkdown.includes("## Next Recommended Capture") &&
     handoffMarkdown.includes("## Connected-Device Sequence") &&
+    handoffMarkdown.includes("## Optional Continuous Capture") &&
     handoffMarkdown.includes("## Finalization Handoff") &&
     handoffMarkdown.includes("## Stale App Source Recapture") &&
     handoffMarkdown.includes("## First Blocked Case Filtered Capture") &&
@@ -3598,6 +3605,11 @@ assert(
     handoffMarkdown.includes(finalCompletionAuditCommand) &&
     handoffMarkdown.includes("session-wrapper finalization check"),
   "native manual handoff markdown must include the concise connected-device quick start",
+);
+assert(
+  handoffMarkdown.includes(report.recommendedSession.optionalContinuousCaptureCommand) &&
+    handoffMarkdown.includes("The connected-device quick start keeps interactive capture as the default path."),
+  "native manual handoff markdown must expose optional continuous capture without making it the default quick-start path",
 );
 assert(
   [
