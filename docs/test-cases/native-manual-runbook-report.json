@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-19T01:30:45.957Z",
+  "generatedAt": "2026-08-19T02:41:33.788Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
@@ -27,7 +27,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "625429e384a1742221eb78ebe9335c73e6a590cb2fad56aa86a47c5fc83eb3a0"
+      "sha256": "6ebe0631ee32126c81553ac5a4d7f2c41f10d0877027f06eee6aa6617187a588"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -1454,11 +1454,11 @@
     "savedStatus": "native_target_signal_available",
     "currentRun": {
       "status": "still_blocked",
-      "attemptCount": 1,
-      "maxAttempts": 1,
-      "intervalSeconds": 1,
+      "attemptCount": 120,
+      "maxAttempts": 120,
+      "intervalSeconds": 5,
       "finalProbe": {
-        "checkedAt": "2026-08-19T01:29:51.080Z",
+        "checkedAt": "2026-08-19T02:15:05.681Z",
         "adb": {
           "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
           "exitCode": 0,
@@ -1491,7 +1491,7 @@
     },
     "preservedLatestRun": {
       "reason": "existing_native_target_signal_available_report_preserved_to_avoid_downgrade",
-      "preservedAt": "2026-08-18T21:59:24.254Z",
+      "preservedAt": "2026-08-19T02:15:05.681Z",
       "savedStatus": "native_target_signal_available",
       "savedAttemptCount": 1,
       "currentRunStatus": "still_blocked",
@@ -1499,7 +1499,7 @@
       "currentRunMaxAttempts": 120,
       "currentRunIntervalSeconds": 5,
       "currentRunFinalProbe": {
-        "checkedAt": "2026-08-18T21:59:24.254Z",
+        "checkedAt": "2026-08-19T02:15:05.681Z",
         "adb": {
           "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
           "exitCode": 0,

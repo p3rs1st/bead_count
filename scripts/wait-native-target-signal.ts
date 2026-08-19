@@ -233,6 +233,38 @@ const choosePreservedLatestRun = (
   return nextPreserved;
 };
 
+const chooseCurrentRun = (existingReport: WaitReport, nextReport: WaitReport): NonNullable<WaitReport["currentRun"]> => {
+  const existingCurrentRun = existingReport.currentRun;
+  const nextCurrentRun = nextReport.currentRun;
+  const existingPreserved = existingReport.preservedLatestRun;
+  if (
+    existingPreserved?.currentRunStatus === "still_blocked" &&
+    nextCurrentRun?.status === "still_blocked" &&
+    existingPreserved.currentRunAttemptCount > nextCurrentRun.attemptCount &&
+    existingPreserved.currentRunFinalProbe
+  ) {
+    return {
+      status: existingPreserved.currentRunStatus,
+      attemptCount: existingPreserved.currentRunAttemptCount,
+      maxAttempts: existingPreserved.currentRunMaxAttempts,
+      intervalSeconds: existingPreserved.currentRunIntervalSeconds,
+      finalProbe: existingPreserved.currentRunFinalProbe,
+      isCompletionEvidence: existingPreserved.currentRunIsCompletionEvidence,
+      requiresFreshTargetSignalReport: existingPreserved.requiresFreshTargetSignalReport,
+    };
+  }
+  if (
+    existingCurrentRun &&
+    nextCurrentRun &&
+    existingCurrentRun.status === "still_blocked" &&
+    nextCurrentRun.status === "still_blocked" &&
+    existingCurrentRun.attemptCount > nextCurrentRun.attemptCount
+  ) {
+    return existingCurrentRun;
+  }
+  return nextCurrentRun as NonNullable<WaitReport["currentRun"]>;
+};
+
 const refreshPreservedWaitReportMetadata = (existingReport: WaitReport, nextReport: WaitReport): WaitReport => ({
   ...existingReport,
   recommendedWaitCommand: nextReport.recommendedWaitCommand,
@@ -245,7 +277,7 @@ const refreshPreservedWaitReportMetadata = (existingReport: WaitReport, nextRepo
   nextCommands: nextReport.nextCommands,
   completionBoundary: nextReport.completionBoundary,
   waitEvidenceBoundary: nextReport.waitEvidenceBoundary,
-  currentRun: nextReport.currentRun,
+  currentRun: chooseCurrentRun(existingReport, nextReport),
   preservedLatestRun: choosePreservedLatestRun(existingReport, nextReport),
   limitation: nextReport.limitation,
 });

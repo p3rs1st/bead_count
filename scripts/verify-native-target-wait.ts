@@ -259,13 +259,25 @@ try {
     waitReportBeforeDefaultSingleProbe.status,
     "default single-probe wait must preserve saved wait status",
   );
-  assert.equal(
-    waitReportAfterDefaultSingleProbe.currentRun.status,
-    waitReportAfterDefaultSingleProbe.currentRun.finalProbe.localTargetSignalAvailable
-      ? "native_target_signal_available"
-      : "still_blocked",
-    "default single-probe wait must expose the latest current run status independently of preserved saved status",
-  );
+  if (
+    waitReportBeforeDefaultSingleProbe.currentRun.status === "still_blocked" &&
+    waitReportBeforeDefaultSingleProbe.currentRun.attemptCount > 1 &&
+    waitReportAfterDefaultSingleProbe.preservedLatestRun?.currentRunStatus === "still_blocked"
+  ) {
+    assert.equal(
+      waitReportAfterDefaultSingleProbe.currentRun.attemptCount,
+      waitReportBeforeDefaultSingleProbe.currentRun.attemptCount,
+      "default single-probe wait must not downgrade a stronger still-blocked current run",
+    );
+  } else {
+    assert.equal(
+      waitReportAfterDefaultSingleProbe.currentRun.status,
+      waitReportAfterDefaultSingleProbe.currentRun.finalProbe.localTargetSignalAvailable
+        ? "native_target_signal_available"
+        : "still_blocked",
+      "default single-probe wait must expose the latest current run status independently of preserved saved status",
+    );
+  }
   assert.equal(
     waitReportAfterDefaultSingleProbe.currentRun.isCompletionEvidence,
     false,
@@ -466,6 +478,7 @@ try {
       "native target wait helper prints visible progress for each probe",
       "default single-probe wait preserves stronger saved wait evidence while refreshing metadata snapshots",
       "preserved saved wait evidence records the latest non-completion probe so stale target signals are not mistaken for current execution permission",
+      "top-level current-run evidence keeps a stronger still-blocked wait run when a short verifier probe is weaker",
       "short verifier probes do not downgrade a longer preserved still-blocked wait run",
       "single-probe verifier output is explicitly separated from the recommended 120-attempt native target wait command",
       "wait report status follows adb or hardware-accelerated emulator availability",

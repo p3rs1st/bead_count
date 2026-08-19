@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-18T21:18:49.579Z",
+  "generatedAt": "2026-08-19T02:33:45.893Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-target-wait.ts",
-      "sha256": "8abf991bae97978439475038a1b026171ad4b461fd1c9d9d65e8c3693bfa46fe"
+      "sha256": "260e4a35bc9361aeb3ab02b9a3fc9f2de13db573b7c6bf196904b744270cca48"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/wait-native-target-signal.ts",
-      "sha256": "09895d81c1906ab4cf8ecfa6fdb210a5d4fdce319a93d72cefaf1b5ba753f1b2"
+      "sha256": "d85cbe153a87faf5b7e68b87ff60d2213692b7ef867791dc5c6ea921eb5551ae"
     }
   ],
   "passed": true,
@@ -59,9 +59,9 @@
     "singleProbeIsRecommendedWaitRun": false,
     "currentRun": {
       "status": "still_blocked",
-      "attemptCount": 1,
-      "maxAttempts": 1,
-      "intervalSeconds": 1,
+      "attemptCount": 120,
+      "maxAttempts": 120,
+      "intervalSeconds": 5,
       "onlineAdbDeviceCount": 0,
       "devKvmExists": false,
       "hardwareAcceleratedEmulatorAvailable": false,
@@ -109,9 +109,9 @@
     "stderrTail": [
       "AssertionError [ERR_ASSERTION]: NATIVE_TARGET_WAIT_ATTEMPTS must be between 1 and 120",
       "    at readPositiveInteger (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:162:3)",
-      "    at run (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:278:23)",
-      "    at assert (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:439:1)",
-      "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:442:2)",
+      "    at run (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:310:23)",
+      "    at assert (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:471:1)",
+      "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:474:2)",
       "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
       "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
       "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
@@ -135,9 +135,9 @@
     "stderrTail": [
       "AssertionError [ERR_ASSERTION]: NATIVE_TARGET_WAIT_INTERVAL_SECONDS must be a positive integer",
       "    at readPositiveInteger (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:160:3)",
-      "    at run (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:279:27)",
-      "    at assert (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:439:1)",
-      "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:442:2)",
+      "    at run (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:311:27)",
+      "    at assert (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:471:1)",
+      "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/wait-native-target-signal.ts:474:2)",
       "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
       "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
       "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
@@ -157,6 +157,7 @@
     "native target wait helper prints visible progress for each probe",
     "default single-probe wait preserves stronger saved wait evidence while refreshing metadata snapshots",
     "preserved saved wait evidence records the latest non-completion probe so stale target signals are not mistaken for current execution permission",
+    "top-level current-run evidence keeps a stronger still-blocked wait run when a short verifier probe is weaker",
     "short verifier probes do not downgrade a longer preserved still-blocked wait run",
     "single-probe verifier output is explicitly separated from the recommended 120-attempt native target wait command",
     "wait report status follows adb or hardware-accelerated emulator availability",
