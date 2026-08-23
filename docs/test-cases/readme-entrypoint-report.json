@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-19T00:58:40.797Z",
+  "generatedAt": "2026-08-23T09:05:56.907Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-readme-entrypoint.ts",
-      "sha256": "b3d1b956e4b58bb184c386b1c0619ac57874f49473820c429609006267ab8881"
+      "sha256": "43cbb15c74b7cc60ca2589235b56534d9007de6bedd0dc401cd46268a9230afa"
     },
     {
       "file": "scripts/nativeManualResultArtifacts.ts",
@@ -15,7 +15,7 @@
     },
     {
       "file": "README.md",
-      "sha256": "2b0027b114b1589414738884f460b2b0b9268abf8728fdef61a324d598e6663a"
+      "sha256": "fc0ad2d608772aa5f21e943a7ee6f20baa81dacec8a19bea033f0d05ca49d583"
     },
     {
       "file": "package.json",
@@ -47,6 +47,7 @@
     "WIRELESS_ADB_CONNECT_TARGET=<device-ip:connect-port> RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
     "WIRELESS_ADB_RETRY_HISTORICAL=1 RUN_WIRELESS_ADB=1 npm run test:wireless-adb-target",
     "npm run test:native-manual-session-script",
+    "docs/test-cases/native-manual-device-session.sh",
     "npm run test:native-manual-blocker-action-matrix",
     "npm run native-manual-post-signal-check",
     "npm run native-manual-session"

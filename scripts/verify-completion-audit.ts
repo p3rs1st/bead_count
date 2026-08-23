@@ -10886,6 +10886,7 @@ assert.deepEqual(
     wirelessAdbConnectCommand,
     wirelessAdbRetryHistoricalCommand,
     "npm run test:native-manual-session-script",
+    "docs/test-cases/native-manual-device-session.sh",
     "npm run test:native-manual-blocker-action-matrix",
     "npm run native-manual-post-signal-check",
     "npm run native-manual-session",

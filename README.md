@@ -55,11 +55,15 @@ npm run test:native-target-signal
 npm run test:native-unblocker
 npm run test:native-target-signal
 npm run test:native-manual-session-script
+docs/test-cases/native-manual-device-session.sh
 npm run native-manual-post-signal-check
 NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh
+NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 docs/test-cases/native-manual-device-session.sh
 npm run test:native-manual-session-preflight
 NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh
+NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 docs/test-cases/native-manual-device-session.sh
 NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh
+NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 docs/test-cases/native-manual-device-session.sh
 npm run test:native-manual-result-entry-checklist
 MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init
 MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness
