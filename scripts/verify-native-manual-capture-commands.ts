@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { chmodSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import {
   nativeManualCompletionBlockedUntil,
@@ -720,6 +720,9 @@ for (const command of queueReport.allCaptureCommands) {
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
 writeFileSync(COMMAND_SCRIPT_PATH, scriptText);
+chmodSync(COMMAND_SCRIPT_PATH, 0o755);
+const commandScriptExecutable = Boolean(statSync(COMMAND_SCRIPT_PATH).mode & 0o111);
+assert(commandScriptExecutable, "capture command script must be executable for direct native/manual use");
 
 const runDryRun = (env: Record<string, string>) =>
   spawnSync("bash", [path.relative(process.cwd(), COMMAND_SCRIPT_PATH)], {
@@ -1180,6 +1183,7 @@ let report = {
   script: {
     file: path.relative(process.cwd(), COMMAND_SCRIPT_PATH),
     sha256: sha256Text(scriptText),
+    executable: commandScriptExecutable,
     lineCount: scriptText.trimEnd().split(/\r?\n/).length,
     defaultMode: "dry-run",
     executionGate: "RUN_NATIVE_CAPTURE_COMMANDS=1",
@@ -1312,6 +1316,7 @@ let report = {
   lastCommand: queueReport.allCaptureCommands[queueReport.allCaptureCommands.length - 1],
   assertions: [
     "generated shell script preserves every native/manual capture command in queue order",
+    "generated shell script is written with executable permissions for direct native/manual use",
     "generated shell script defaults to dry-run mode unless RUN_NATIVE_CAPTURE_COMMANDS=1 is set",
     "generated shell script can filter by CAPTURE_CASE_ID or CAPTURE_LABEL_FILTER without editing commands",
     "generated shell script preflights every matched command before adb-backed execution",

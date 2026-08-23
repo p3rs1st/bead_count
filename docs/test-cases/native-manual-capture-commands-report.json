@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-23T07:53:30.552Z",
+  "generatedAt": "2026-08-23T08:20:36.573Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-capture-commands.ts",
-      "sha256": "e11ca4ee8d1c27833db0517d9dc05a2e70b9576fec296c969ed4077ec51d2b5f"
+      "sha256": "7e7954b9f0d765c90fdf321c3f8e74e78b5f8c7f9e79df71a1be748145377b9d"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -27,15 +27,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "fca541d8171ed41b3cb7be7a35dd47ed79e398ac1568b28acd3fc2ece746f1d0"
+      "sha256": "127ba2c82973a112e50b24663fdbfe31bfaaa4a03fe64611e68b2d78c9561d04"
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "9feb4be6cc76480efb55653e06ee5abeb0d203ced6e7714c31daba9af310223c"
+      "sha256": "23556861ee4b0959ea6cd083a304912587da5859790f91beb91a52e24edd9d1c"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "0802176bf394489f06f61a643d6b9ae80ce5e4f3dcf96b443593f1fbda14f79b"
+      "sha256": "854820a19bd0ab78069acc6e81ee4da35f4174f8dca26d03beb892af90c7b9f9"
     }
   ],
   "manualPlanReport": {
@@ -78,6 +78,7 @@
   "script": {
     "file": "docs/test-cases/native-manual-capture-commands.sh",
     "sha256": "ae9401fd6d5a6d9782f1e46e904e11887a9bccb11fcdae95e331cd277fcc96e0",
+    "executable": true,
     "lineCount": 667,
     "defaultMode": "dry-run",
     "executionGate": "RUN_NATIVE_CAPTURE_COMMANDS=1",
@@ -921,6 +922,7 @@
   "lastCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export npm run test:native-case-evidence",
   "assertions": [
     "generated shell script preserves every native/manual capture command in queue order",
+    "generated shell script is written with executable permissions for direct native/manual use",
     "generated shell script defaults to dry-run mode unless RUN_NATIVE_CAPTURE_COMMANDS=1 is set",
     "generated shell script can filter by CAPTURE_CASE_ID or CAPTURE_LABEL_FILTER without editing commands",
     "generated shell script preflights every matched command before adb-backed execution",

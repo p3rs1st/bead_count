@@ -3193,6 +3193,7 @@ const expectedNativeManualCaptureCommandsSourceSnapshotFiles = [
 ] as const;
 const expectedNativeManualCaptureCommandAssertions = [
   "generated shell script preserves every native/manual capture command in queue order",
+  "generated shell script is written with executable permissions for direct native/manual use",
   "generated shell script defaults to dry-run mode unless RUN_NATIVE_CAPTURE_COMMANDS=1 is set",
   "generated shell script can filter by CAPTURE_CASE_ID or CAPTURE_LABEL_FILTER without editing commands",
   "generated shell script preflights every matched command before adb-backed execution",
