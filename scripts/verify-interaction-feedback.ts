@@ -308,6 +308,73 @@ const findAllIndexes = (source: string, snippet: string) => {
   }
   return indexes;
 };
+const appAsyncFunctionNames = Array.from(appSource.matchAll(/\n\s{2}const\s+([A-Za-z0-9_]+)\s*=\s*async\s*\(/g)).map(
+  (match) => match[1],
+);
+const expectedAppAsyncFunctionNames = [
+  "updateActiveData",
+  "updateState",
+  "replaceAccountPatternsAndSave",
+  "runBusy",
+  "setBusyStage",
+  "applyInventoryDeltas",
+  "onSingleApply",
+  "onBatchApply",
+  "fillCollectionToBatch",
+  "fillQueryColorToBatch",
+  "fillQueryPatternDemandToBatch",
+  "fillLowStockToBatch",
+  "onImportExcel",
+  "onImportPattern",
+  "deductPattern",
+  "onPatternUsePress",
+  "rollbackPattern",
+  "fillShortageToBatch",
+  "fillFilteredPatternShortageToBatch",
+  "recognizeStoredPatternImage",
+  "rerunPatternRecognition",
+  "openSelectedPattern",
+  "confirmDeletePattern",
+  "onExportBackup",
+  "onExportInventory",
+  "onExportPattern",
+  "onImportBackup",
+  "addAccount",
+  "switchAccount",
+  "saveRenameAccount",
+  "confirmDeleteAccount",
+];
+const userTriggeredAsyncHandlerNames = [
+  "onSingleApply",
+  "onBatchApply",
+  "fillCollectionToBatch",
+  "fillQueryColorToBatch",
+  "fillQueryPatternDemandToBatch",
+  "fillLowStockToBatch",
+  "onImportExcel",
+  "onImportPattern",
+  "deductPattern",
+  "onPatternUsePress",
+  "rollbackPattern",
+  "fillShortageToBatch",
+  "fillFilteredPatternShortageToBatch",
+  "rerunPatternRecognition",
+  "openSelectedPattern",
+  "confirmDeletePattern",
+  "onExportBackup",
+  "onExportInventory",
+  "onExportPattern",
+  "onImportBackup",
+  "addAccount",
+  "switchAccount",
+  "saveRenameAccount",
+  "confirmDeleteAccount",
+];
+assert.deepEqual(
+  appAsyncFunctionNames,
+  expectedAppAsyncFunctionNames,
+  "App async handler inventory changed; classify new async functions and ensure user-triggered long actions have feedback coverage",
+);
 const runBusyCallCount = Array.from(appSource.matchAll(/\brunBusy\s*\(/g)).length;
 const verifiedRunBusyCompletionFeedback = runBusyCompletionFeedbackChecks.map((check) => {
   const candidateBlocks = findAllIndexes(appSource, check.runBusySnippet).map((index) => {
@@ -425,6 +492,81 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
           "batch palette shortcut fills all MARD/COCO rows",
           "batch palette shortcut start notice explains batch draft generation and unchanged data",
           "batch palette shortcut closes pending color suggestions",
+        ],
+      },
+    ],
+  },
+  {
+    id: "query-replenishment-fill",
+    label: "补齐查询颜色到批量输入",
+    anchorSnippet: "accessibilityLabel={queryReplenishAccessibilityLabel}",
+    onPressSnippet: "onPress={fillQueryColorToBatch}",
+    handlerSnippets: [
+      "const fillQueryColorToBatch = async () => {\n    if (isActionBlockedByBusy())",
+      "const queryReplenishBusyActionText = busy === '生成查询补货' ? '生成中' : busy === '整理查询补货' ? '整理中' : '处理中';",
+      "const queryReplenishFillText = !queryColor ? '待查询' : queryReplenishAmount <= 0 ? '无需补货' : isBusy ? queryReplenishBusyActionText : '补齐';",
+      "const queryReplenishAccessibilityLabel = !queryColor ? '补齐查询颜色，待查询' : queryReplenishAmount <= 0 ? '补齐查询颜色，无需补货' : isBusy ? `补齐查询颜色，${queryReplenishBusyActionText}` : '补齐查询颜色';",
+      "const queryReplenishAccessibilityHint = queryColor && queryReplenishAmount > 0\n    ? `会把 ${displayCode(queryColor.mard, queryColor.coco)} 需补 ${queryReplenishAmount} 个填入批量输入，仅更新批量输入，库存数量未改变；批量应用后当前账号库存 ${totalBeads + queryReplenishAmount} 个。`\n    : unavailableBatchInputAccessibilityHint;",
+      "accessibilityHint={busyBatchFillAccessibilityHint(queryReplenishAccessibilityHint)}",
+      "await runBusy('生成查询补货', async () =>",
+      "notifyBatchDraftGenerationStarted('查询颜色补货生成', `${displayCode(queryColor.mard, queryColor.coco)} 的补货数量正在整理到批量输入`);",
+      "await setBusyStage('整理查询补货');",
+      "closeColorSuggestionMenu();\n      setBatchCodes(`${queryColor.mard} ${queryColor.coco} ${queryReplenishAmount}`);",
+      "notify('已填入查询颜色', appendBatchReplacementNotice(`${displayCode(queryColor.mard, queryColor.coco)} 需补 ${queryReplenishAmount} 个。${batchPrefillNoInventoryChangeText} 批量应用后当前账号库存 ${totalBeads + queryReplenishAmount} 个。`), 'info');",
+      "{queryReplenishFillText}",
+    ],
+    reportEvidence: [
+      {
+        reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
+        checkedItems: [
+          "query result can fill replenishment batch row",
+          "query replenishment notice shows inventory total after replenishment",
+          "query replenishment action closes pending color suggestions",
+        ],
+      },
+      {
+        reports: ["desktop-busy-interactions-report.json", "mobile-busy-interactions-report.json"],
+        checkedItems: [
+          "query action controls explain global busy state",
+          "query replenish button is disabled while a file action is pending",
+        ],
+      },
+    ],
+  },
+  {
+    id: "query-pattern-demand-fill",
+    label: "填入查询颜色图纸缺口到批量输入",
+    anchorSnippet: "accessibilityLabel={queryPatternDemandFillAccessibilityLabel}",
+    onPressSnippet: "onPress={fillQueryPatternDemandToBatch}",
+    handlerSnippets: [
+      "const fillQueryPatternDemandToBatch = async () => {\n    if (isActionBlockedByBusy())",
+      "const queryPatternDemandFillBusyActionText = busy === '生成查询缺口' ? '生成中' : busy === '整理查询缺口' ? '整理中' : '处理中';",
+      "const queryPatternDemandFillText = !queryColor ? '待查询' : !queryPatternDemand?.combinedMissing ? '无需补图纸' : isBusy ? queryPatternDemandFillBusyActionText : '补图纸';",
+      "const queryPatternDemandFillAccessibilityLabel = !queryColor ? '填入查询颜色图纸缺口到批量输入，待查询' : !queryPatternDemand?.combinedMissing ? '填入查询颜色图纸缺口到批量输入，无需补图纸' : isBusy ? `填入查询颜色图纸缺口到批量输入，${queryPatternDemandFillBusyActionText}` : '填入查询颜色图纸缺口到批量输入';",
+      "const queryPatternDemandFillAccessibilityHint = queryColor && queryPatternDemand?.combinedMissing\n    ? `会把 ${displayCode(queryColor.mard, queryColor.coco)} 当前未扣减图纸缺口 ${queryPatternDemand.combinedMissing} 个填入批量输入，仅更新批量输入，库存数量未改变；批量应用后当前账号库存 ${totalBeads + queryPatternDemand.combinedMissing} 个。`\n    : unavailableBatchInputAccessibilityHint;",
+      "accessibilityHint={busyBatchFillAccessibilityHint(queryPatternDemandFillAccessibilityHint)}",
+      "await runBusy('生成查询缺口', async () =>",
+      "notifyBatchDraftGenerationStarted('查询颜色图纸缺口生成', `${displayCode(queryColor.mard, queryColor.coco)} 的未扣减图纸缺口正在整理到批量输入`);",
+      "await setBusyStage('整理查询缺口');",
+      "closeColorSuggestionMenu();\n      setBatchCodes(`${queryColor.mard} ${queryColor.coco} ${combinedMissing}`);",
+      "notify('已填入图纸缺口', appendBatchReplacementNotice(`${displayCode(queryColor.mard, queryColor.coco)} 按当前未扣减图纸还缺 ${combinedMissing} 个。${batchPrefillNoInventoryChangeText} 批量应用后当前账号库存 ${totalBeads + combinedMissing} 个。`), 'info');",
+      "{queryPatternDemandFillText}",
+    ],
+    reportEvidence: [
+      {
+        reports: ["desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
+        checkedItems: [
+          "query result pattern shortage can be copied into batch inventory input",
+          "query result pattern shortage fill closes pending color suggestions",
+          "query result pattern shortage copy notice summarizes the selected color and missing bead total",
+          "query result pattern shortage copy notice shows inventory total after filling shortage",
+        ],
+      },
+      {
+        reports: ["desktop-busy-interactions-report.json", "mobile-busy-interactions-report.json"],
+        checkedItems: [
+          "query action controls explain global busy state",
+          "query pattern shortage fill button is disabled while a file action is pending",
         ],
       },
     ],
@@ -1166,6 +1308,20 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
     ],
   },
 ];
+const userTriggeredAsyncHandlerCoverage = userTriggeredAsyncHandlerNames.map((handlerName) => {
+  const declarationSnippet = `const ${handlerName} = async`;
+  const entryPointIds = longActionEntryPoints
+    .filter((entry) => entry.handlerSnippets.some((snippet) => snippet.includes(declarationSnippet)))
+    .map((entry) => entry.id);
+  assert(
+    entryPointIds.length > 0,
+    `${handlerName} must be covered by at least one long-action feedback entry point`,
+  );
+  return {
+    handlerName,
+    entryPointIds,
+  };
+});
 
 const paintBeforeWorkSteps: PaintBeforeWorkStep[] = [
   {
@@ -3038,6 +3194,8 @@ let report = {
   summary: {
     contractCount: verifiedContracts.length,
     longActionEntryPointCount: verifiedLongActionEntryPoints.length,
+    appAsyncFunctionCount: appAsyncFunctionNames.length,
+    userTriggeredAsyncHandlerCount: userTriggeredAsyncHandlerCoverage.length,
     runBusyCompletionFeedbackCount: verifiedRunBusyCompletionFeedback.length,
     paintBeforeWorkStepCount: verifiedPaintBeforeWork.length,
     paintBeforeWorkSnippetCount: verifiedPaintBeforeWork.reduce(
@@ -3053,6 +3211,7 @@ let report = {
   },
   contracts: verifiedContracts,
   longActionEntryPoints: verifiedLongActionEntryPoints,
+  userTriggeredAsyncHandlerCoverage,
   runBusyCompletionFeedback: verifiedRunBusyCompletionFeedback,
   paintBeforeWork: verifiedPaintBeforeWork,
   completionBoundary,

@@ -5669,7 +5669,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "busy-runner-contract",
-    sourceCheckCount: 374,
+    sourceCheckCount: 398,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 10,
@@ -5742,6 +5742,8 @@ const expectedLongActionEntryPointIds = [
   "single-inventory-apply",
   "batch-inventory-apply",
   "batch-palette-fill",
+  "query-replenishment-fill",
+  "query-pattern-demand-fill",
   "low-stock-replenishment-fill",
   "data-overview-low-stock-fill",
   "account-card-low-stock-fill",
@@ -5768,6 +5770,15 @@ const expectedLongActionEntryPointEvidence = [
   { id: "single-inventory-apply", label: "应用单色库存", sourceCheckCount: 14, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 5 },
   { id: "batch-inventory-apply", label: "应用批量库存", sourceCheckCount: 16, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 3 },
   { id: "batch-palette-fill", label: "填入常用色卡到批量输入", sourceCheckCount: 18, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 3 },
+  { id: "query-replenishment-fill", label: "补齐查询颜色到批量输入", sourceCheckCount: 16, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 5 },
+  {
+    id: "query-pattern-demand-fill",
+    label: "填入查询颜色图纸缺口到批量输入",
+    sourceCheckCount: 16,
+    reportEvidenceCount: 2,
+    reportCount: 4,
+    checkedItemCount: 6,
+  },
   { id: "low-stock-replenishment-fill", label: "填入低库存补货到批量输入", sourceCheckCount: 18, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 5 },
   {
     id: "data-overview-low-stock-fill",
@@ -5810,6 +5821,32 @@ const expectedLongActionEntryPointEvidence = [
   { id: "account-switch", label: "切换账号", sourceCheckCount: 10, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 7 },
   { id: "account-rename-save", label: "保存重命名账号", sourceCheckCount: 17, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 6 },
   { id: "account-delete-confirm", label: "确认删除账号", sourceCheckCount: 14, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 7 },
+] as const;
+const expectedUserTriggeredAsyncHandlerCoverage = [
+  { handlerName: "onSingleApply", entryPointIds: ["single-inventory-apply"] },
+  { handlerName: "onBatchApply", entryPointIds: ["batch-inventory-apply"] },
+  { handlerName: "fillCollectionToBatch", entryPointIds: ["batch-palette-fill"] },
+  { handlerName: "fillQueryColorToBatch", entryPointIds: ["query-replenishment-fill"] },
+  { handlerName: "fillQueryPatternDemandToBatch", entryPointIds: ["query-pattern-demand-fill"] },
+  { handlerName: "fillLowStockToBatch", entryPointIds: ["low-stock-replenishment-fill", "data-overview-low-stock-fill", "account-card-low-stock-fill"] },
+  { handlerName: "onImportExcel", entryPointIds: ["excel-import"] },
+  { handlerName: "onImportPattern", entryPointIds: ["pattern-import"] },
+  { handlerName: "deductPattern", entryPointIds: ["pattern-deduct-entry"] },
+  { handlerName: "onPatternUsePress", entryPointIds: ["pattern-deduct-entry"] },
+  { handlerName: "rollbackPattern", entryPointIds: ["pattern-rollback"] },
+  { handlerName: "fillShortageToBatch", entryPointIds: ["pattern-shortage-fill"] },
+  { handlerName: "fillFilteredPatternShortageToBatch", entryPointIds: ["filtered-pattern-shortage-fill"] },
+  { handlerName: "rerunPatternRecognition", entryPointIds: ["pattern-rerun-recognition"] },
+  { handlerName: "openSelectedPattern", entryPointIds: ["pattern-detail-open"] },
+  { handlerName: "confirmDeletePattern", entryPointIds: ["pattern-delete-confirm"] },
+  { handlerName: "onExportBackup", entryPointIds: ["backup-export"] },
+  { handlerName: "onExportInventory", entryPointIds: ["inventory-export"] },
+  { handlerName: "onExportPattern", entryPointIds: ["pattern-export"] },
+  { handlerName: "onImportBackup", entryPointIds: ["backup-import"] },
+  { handlerName: "addAccount", entryPointIds: ["account-create"] },
+  { handlerName: "switchAccount", entryPointIds: ["account-switch"] },
+  { handlerName: "saveRenameAccount", entryPointIds: ["account-rename-save"] },
+  { handlerName: "confirmDeleteAccount", entryPointIds: ["account-delete-confirm"] },
 ] as const;
 const expectedRunBusyCompletionFeedback = [
   { id: "single-inventory-save-completion", label: "保存库存", sourceCheckCount: 2 },
@@ -6505,6 +6542,8 @@ const interactionFeedbackReport = JSON.parse(readText("docs/test-cases/interacti
   summary: {
     contractCount: number;
     longActionEntryPointCount: number;
+    appAsyncFunctionCount: number;
+    userTriggeredAsyncHandlerCount: number;
     runBusyCompletionFeedbackCount: number;
     paintBeforeWorkStepCount: number;
     paintBeforeWorkSnippetCount: number;
@@ -6531,6 +6570,10 @@ const interactionFeedbackReport = JSON.parse(readText("docs/test-cases/interacti
       checkedItems: string[];
       reportCount: number;
     }>;
+  }>;
+  userTriggeredAsyncHandlerCoverage: Array<{
+    handlerName: string;
+    entryPointIds: string[];
   }>;
   runBusyCompletionFeedback: Array<{
     id: string;
@@ -12182,6 +12225,8 @@ assertSourceSnapshotsCurrent(
 const interactionFeedbackComputedSummary = {
   contractCount: interactionFeedbackReport.contracts.length,
   longActionEntryPointCount: interactionFeedbackReport.longActionEntryPoints.length,
+  appAsyncFunctionCount: Array.from(appSource.matchAll(/\n\s{2}const\s+([A-Za-z0-9_]+)\s*=\s*async\s*\(/g)).length,
+  userTriggeredAsyncHandlerCount: interactionFeedbackReport.userTriggeredAsyncHandlerCoverage.length,
   runBusyCompletionFeedbackCount: interactionFeedbackReport.runBusyCompletionFeedback.length,
   paintBeforeWorkStepCount: interactionFeedbackReport.paintBeforeWork.length,
   paintBeforeWorkSnippetCount: interactionFeedbackReport.paintBeforeWork.reduce(
@@ -12279,6 +12324,11 @@ for (const entryPoint of interactionFeedbackReport.longActionEntryPoints) {
     }
   }
 }
+assert.deepEqual(
+  interactionFeedbackReport.userTriggeredAsyncHandlerCoverage,
+  [...expectedUserTriggeredAsyncHandlerCoverage],
+  "interaction feedback user-triggered async handler coverage changed unexpectedly",
+);
 assert.deepEqual(
   interactionFeedbackReport.runBusyCompletionFeedback,
   [...expectedRunBusyCompletionFeedback],

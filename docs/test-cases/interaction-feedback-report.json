@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-17T10:08:59.201Z",
+  "generatedAt": "2026-08-23T12:42:28.984Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "cddd448936c693f3e8421e3e842be9bed46308cedb1fa515832adc695c30bbf3"
+      "sha256": "87beceb564cf54da6279ec5d6815b3df0fcc1460ddc2b5fd33d94b46588153b6"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -29,13 +29,15 @@
   ],
   "summary": {
     "contractCount": 11,
-    "longActionEntryPointCount": 24,
+    "longActionEntryPointCount": 26,
+    "appAsyncFunctionCount": 31,
+    "userTriggeredAsyncHandlerCount": 24,
     "runBusyCompletionFeedbackCount": 25,
     "paintBeforeWorkStepCount": 2,
     "paintBeforeWorkSnippetCount": 13,
-    "sourceCheckCount": 1848,
-    "reportReferenceCount": 104,
-    "checkedItemCount": 535
+    "sourceCheckCount": 1904,
+    "reportReferenceCount": 112,
+    "checkedItemCount": 546
   },
   "contracts": [
     {
@@ -64,7 +66,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 374,
+      "sourceCheckCount": 398,
       "reportEvidence": [
         {
           "reports": [
@@ -774,6 +776,67 @@
       ]
     },
     {
+      "id": "query-replenishment-fill",
+      "label": "补齐查询颜色到批量输入",
+      "sourceCheckCount": 16,
+      "reportEvidence": [
+        {
+          "reports": [
+            "desktop-direct-actions-report.json",
+            "mobile-direct-actions-report.json"
+          ],
+          "checkedItems": [
+            "query result can fill replenishment batch row",
+            "query replenishment notice shows inventory total after replenishment",
+            "query replenishment action closes pending color suggestions"
+          ],
+          "reportCount": 2
+        },
+        {
+          "reports": [
+            "desktop-busy-interactions-report.json",
+            "mobile-busy-interactions-report.json"
+          ],
+          "checkedItems": [
+            "query action controls explain global busy state",
+            "query replenish button is disabled while a file action is pending"
+          ],
+          "reportCount": 2
+        }
+      ]
+    },
+    {
+      "id": "query-pattern-demand-fill",
+      "label": "填入查询颜色图纸缺口到批量输入",
+      "sourceCheckCount": 16,
+      "reportEvidence": [
+        {
+          "reports": [
+            "desktop-pattern-actions-report.json",
+            "mobile-pattern-actions-report.json"
+          ],
+          "checkedItems": [
+            "query result pattern shortage can be copied into batch inventory input",
+            "query result pattern shortage fill closes pending color suggestions",
+            "query result pattern shortage copy notice summarizes the selected color and missing bead total",
+            "query result pattern shortage copy notice shows inventory total after filling shortage"
+          ],
+          "reportCount": 2
+        },
+        {
+          "reports": [
+            "desktop-busy-interactions-report.json",
+            "mobile-busy-interactions-report.json"
+          ],
+          "checkedItems": [
+            "query action controls explain global busy state",
+            "query pattern shortage fill button is disabled while a file action is pending"
+          ],
+          "reportCount": 2
+        }
+      ]
+    },
+    {
       "id": "low-stock-replenishment-fill",
       "label": "填入低库存补货到批量输入",
       "sourceCheckCount": 18,
@@ -1286,6 +1349,154 @@
           ],
           "reportCount": 2
         }
+      ]
+    }
+  ],
+  "userTriggeredAsyncHandlerCoverage": [
+    {
+      "handlerName": "onSingleApply",
+      "entryPointIds": [
+        "single-inventory-apply"
+      ]
+    },
+    {
+      "handlerName": "onBatchApply",
+      "entryPointIds": [
+        "batch-inventory-apply"
+      ]
+    },
+    {
+      "handlerName": "fillCollectionToBatch",
+      "entryPointIds": [
+        "batch-palette-fill"
+      ]
+    },
+    {
+      "handlerName": "fillQueryColorToBatch",
+      "entryPointIds": [
+        "query-replenishment-fill"
+      ]
+    },
+    {
+      "handlerName": "fillQueryPatternDemandToBatch",
+      "entryPointIds": [
+        "query-pattern-demand-fill"
+      ]
+    },
+    {
+      "handlerName": "fillLowStockToBatch",
+      "entryPointIds": [
+        "low-stock-replenishment-fill",
+        "data-overview-low-stock-fill",
+        "account-card-low-stock-fill"
+      ]
+    },
+    {
+      "handlerName": "onImportExcel",
+      "entryPointIds": [
+        "excel-import"
+      ]
+    },
+    {
+      "handlerName": "onImportPattern",
+      "entryPointIds": [
+        "pattern-import"
+      ]
+    },
+    {
+      "handlerName": "deductPattern",
+      "entryPointIds": [
+        "pattern-deduct-entry"
+      ]
+    },
+    {
+      "handlerName": "onPatternUsePress",
+      "entryPointIds": [
+        "pattern-deduct-entry"
+      ]
+    },
+    {
+      "handlerName": "rollbackPattern",
+      "entryPointIds": [
+        "pattern-rollback"
+      ]
+    },
+    {
+      "handlerName": "fillShortageToBatch",
+      "entryPointIds": [
+        "pattern-shortage-fill"
+      ]
+    },
+    {
+      "handlerName": "fillFilteredPatternShortageToBatch",
+      "entryPointIds": [
+        "filtered-pattern-shortage-fill"
+      ]
+    },
+    {
+      "handlerName": "rerunPatternRecognition",
+      "entryPointIds": [
+        "pattern-rerun-recognition"
+      ]
+    },
+    {
+      "handlerName": "openSelectedPattern",
+      "entryPointIds": [
+        "pattern-detail-open"
+      ]
+    },
+    {
+      "handlerName": "confirmDeletePattern",
+      "entryPointIds": [
+        "pattern-delete-confirm"
+      ]
+    },
+    {
+      "handlerName": "onExportBackup",
+      "entryPointIds": [
+        "backup-export"
+      ]
+    },
+    {
+      "handlerName": "onExportInventory",
+      "entryPointIds": [
+        "inventory-export"
+      ]
+    },
+    {
+      "handlerName": "onExportPattern",
+      "entryPointIds": [
+        "pattern-export"
+      ]
+    },
+    {
+      "handlerName": "onImportBackup",
+      "entryPointIds": [
+        "backup-import"
+      ]
+    },
+    {
+      "handlerName": "addAccount",
+      "entryPointIds": [
+        "account-create"
+      ]
+    },
+    {
+      "handlerName": "switchAccount",
+      "entryPointIds": [
+        "account-switch"
+      ]
+    },
+    {
+      "handlerName": "saveRenameAccount",
+      "entryPointIds": [
+        "account-rename-save"
+      ]
+    },
+    {
+      "handlerName": "confirmDeleteAccount",
+      "entryPointIds": [
+        "account-delete-confirm"
       ]
     }
   ],
