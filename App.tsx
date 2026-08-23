@@ -1759,7 +1759,7 @@ type ColorCodeInputProps = {
   accessibilityLabel: string;
   accessibilityHint?: string;
   value: string;
-  options: Array<{ value: string; searchValue: string }>;
+  options: Array<{ value: string; searchValue: string; pairedLabel: string }>;
   focused: boolean;
   disabled?: boolean;
   onChangeText: (value: string) => void;
@@ -1833,6 +1833,7 @@ function ColorCodeInput({ label, codeKind, accessibilityLabel, accessibilityHint
           <ScrollView keyboardShouldPersistTaps="handled" style={styles.suggestionMenu}>
             {suggestions.length ? suggestions.map((option) => {
               const selected = option.value === selectedSuggestionValue;
+              const suggestionLabel = `${option.value} · ${option.pairedLabel}`;
               return (
                 <Pressable
                   key={option.value}
@@ -1842,7 +1843,7 @@ function ColorCodeInput({ label, codeKind, accessibilityLabel, accessibilityHint
                     pressed && styles.suggestionItemPressed,
                   ]}
                   accessibilityRole="button"
-                  accessibilityLabel={`${label} 色号 ${option.value}${selected ? '，当前输入' : ''}`}
+                  accessibilityLabel={`${label} 色号 ${option.value}，${option.pairedLabel}${selected ? '，当前输入' : ''}`}
                   accessibilityHint="填入此色号并关闭建议列表；不会改变库存数量。"
                   accessibilityState={{ selected, disabled: false }}
                   onPress={() => {
@@ -1856,7 +1857,7 @@ function ColorCodeInput({ label, codeKind, accessibilityLabel, accessibilityHint
                     adjustsFontSizeToFit
                     minimumFontScale={0.75}
                   >
-                    {option.value}
+                    {suggestionLabel}
                   </Text>
                 </Pressable>
               );
@@ -2685,12 +2686,27 @@ function AppContent() {
     : '可选择图片导入当前账号，识别完成后会显示用量和缺口。';
   const mardOptions = useMemo(
     () => uniqueSorted(ALL_PALETTE_COLORS.map((item) => item.mard), compareMardCode)
-      .map((value) => ({ value, searchValue: value.toLowerCase() })),
+      .map((value) => {
+        const pairedColor = findPaletteColorByMard(value);
+        const pairedCoco = pairedColor?.coco ?? '';
+        return {
+          value,
+          pairedLabel: pairedCoco ? `COCO ${pairedCoco}` : 'COCO 未标注',
+          searchValue: `${value} ${pairedCoco}`.toLowerCase(),
+        };
+      }),
     [],
   );
   const cocoOptions = useMemo(
     () => uniqueSorted(ALL_PALETTE_COLORS.map((item) => item.coco))
-      .map((value) => ({ value, searchValue: value.toLowerCase() })),
+      .map((value) => {
+        const pairedMard = findPaletteColorByCoco(value)?.mard ?? '';
+        return {
+          value,
+          pairedLabel: `MARD ${pairedMard}`,
+          searchValue: `${value} ${pairedMard}`.toLowerCase(),
+        };
+      }),
     [],
   );
 

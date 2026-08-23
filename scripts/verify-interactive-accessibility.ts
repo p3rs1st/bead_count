@@ -360,8 +360,9 @@ for (const { block, line } of blocks(/<Pressable[\s\S]*?<\/Pressable>/gu)) {
       block.includes("selected && styles.suggestionItemSelected") &&
       block.includes("pressed && styles.suggestionItemPressed") &&
       block.includes("accessibilityState={{ selected, disabled: false }}") &&
-      block.includes("accessibilityLabel={`${label} 色号 ${option.value}${selected ? '，当前输入' : ''}`}") &&
+      block.includes("accessibilityLabel={`${label} 色号 ${option.value}，${option.pairedLabel}${selected ? '，当前输入' : ''}`}") &&
       block.includes("onChangeText(option.value);") &&
+      appSource.includes("const suggestionLabel = `${option.value} · ${option.pairedLabel}`;") &&
       appSource.includes("const selectedSuggestionValue = codeKind === 'coco' ? normalizeCocoCode(value) : normalizeMardCode(value);") &&
       appSource.includes("const isSuggestionOpen = focused && !disabled;") &&
       appSource.includes("{isSuggestionOpen ? (");

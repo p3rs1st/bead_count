@@ -287,9 +287,12 @@ assert(appSource.includes("const trimmedValue = value.trim();"), "ColorCodeInput
 assert(appSource.includes("codeKind: 'mard' | 'coco';"), "ColorCodeInput must receive an explicit code kind for suggestion normalization");
 assert(appSource.includes("const searchValue = (codeKind === 'coco' ? normalizeCocoCode(value) : trimmedValue).toLowerCase();"), "ColorCodeInput MARD search must reuse trimmed input");
 assert(appSource.includes("const rawSearchValue = trimmedValue.toLowerCase();"), "ColorCodeInput raw search must reuse trimmed input");
-assert(appSource.includes("options: Array<{ value: string; searchValue: string }>;"), "ColorCodeInput suggestions must receive precomputed searchable option text");
+assert(appSource.includes("options: Array<{ value: string; searchValue: string; pairedLabel: string }>;"), "ColorCodeInput suggestions must receive precomputed searchable option text and paired-code labels");
 assert(appSource.includes("option.searchValue.includes(rawSearchValue) || option.searchValue.includes(searchValue)"), "ColorCodeInput suggestions must filter against precomputed searchable option text");
-assert(appSource.includes(".map((value) => ({ value, searchValue: value.toLowerCase() }))"), "ColorCodeInput call sites must precompute lowercase searchable option text");
+assert(appSource.includes("const pairedCoco = pairedColor?.coco ?? '';"), "MARD suggestions must expose paired COCO text");
+assert(appSource.includes("const pairedMard = findPaletteColorByCoco(value)?.mard ?? '';"), "COCO suggestions must expose paired MARD text");
+assert(appSource.includes("searchValue: `${value} ${pairedCoco}`.toLowerCase(),"), "MARD suggestions must precompute lowercase searchable paired option text");
+assert(appSource.includes("searchValue: `${value} ${pairedMard}`.toLowerCase(),"), "COCO suggestions must precompute lowercase searchable paired option text");
 assert(!appSource.includes("const searchValue = (label === 'coco'"), "ColorCodeInput suggestion normalization must not depend on the display label");
 assert(!appSource.includes("const searchValue = (codeKind === 'coco' ? normalizeCocoCode(value) : value.trim()).toLowerCase();"), "ColorCodeInput MARD search must not trim the same input again");
 assert(!appSource.includes("const rawSearchValue = value.trim().toLowerCase();"), "ColorCodeInput raw search must not trim the same input again");

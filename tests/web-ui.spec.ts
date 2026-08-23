@@ -1699,7 +1699,7 @@ test("single and batch inventory edits plus account creation work from UI contro
 
   await singleMardInput.fill("F");
   await expect(page.getByText("mard 色号")).toBeVisible();
-  const f2Suggestion = page.getByRole("button", { name: "mard 色号 F2", exact: true });
+  const f2Suggestion = page.getByRole("button", { name: "mard 色号 F2，COCO C02", exact: true });
   await expect(f2Suggestion).toBeVisible();
   await f2Suggestion.click();
   await expect(singleMardInput).toHaveValue("F2");
