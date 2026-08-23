@@ -3194,6 +3194,7 @@ const expectedNativeManualCaptureCommandsSourceSnapshotFiles = [
 const expectedNativeManualCaptureCommandAssertions = [
   "generated shell script preserves every native/manual capture command in queue order",
   "generated shell script is written with executable permissions for direct native/manual use",
+  "generated shell script can run dry-run directly through its executable entrypoint",
   "generated shell script defaults to dry-run mode unless RUN_NATIVE_CAPTURE_COMMANDS=1 is set",
   "generated shell script can filter by CAPTURE_CASE_ID or CAPTURE_LABEL_FILTER without editing commands",
   "generated shell script preflights every matched command before adb-backed execution",
@@ -8751,6 +8752,18 @@ const nativeManualCaptureCommandsReport = JSON.parse(
     stdoutTail: string[];
     stderrTail: string[];
   }>;
+  directExecutableDryRun: {
+    name: string;
+    command: string;
+    env: Record<string, string>;
+    expectedMatchedCommandCount: number;
+    exitCode: number;
+    signal: NodeJS.Signals | null;
+    matchedCommandCountReported: boolean;
+    finishedWithoutAdbCapture: boolean;
+    stdoutTail: string[];
+    stderrTail: string[];
+  };
   executionPreflightOnlyChecks: Array<{
     name: string;
     env: Record<string, string>;
@@ -18769,6 +18782,43 @@ for (const check of nativeManualCaptureCommandsReport.dryRunChecks) {
   );
   assert.deepEqual(check.stderrTail, [], `${check.name} must not write stderr`);
 }
+assert.deepEqual(
+  {
+    name: nativeManualCaptureCommandsReport.directExecutableDryRun.name,
+    command: nativeManualCaptureCommandsReport.directExecutableDryRun.command,
+    env: nativeManualCaptureCommandsReport.directExecutableDryRun.env,
+    expectedMatchedCommandCount: nativeManualCaptureCommandsReport.directExecutableDryRun.expectedMatchedCommandCount,
+    exitCode: nativeManualCaptureCommandsReport.directExecutableDryRun.exitCode,
+  },
+  {
+    name: "direct executable case and label dry run",
+    command: "docs/test-cases/native-manual-capture-commands.sh",
+    env: { CAPTURE_CASE_ID: "native-pattern-generated-grid", CAPTURE_LABEL_FILTER: "busy" },
+    expectedMatchedCommandCount: 1,
+    exitCode: 0,
+  },
+  "native manual capture command report must cover direct executable dry-run entrypoint",
+);
+assert.equal(
+  nativeManualCaptureCommandsReport.directExecutableDryRun.signal,
+  null,
+  "direct executable dry run must exit without a signal",
+);
+assert.equal(
+  nativeManualCaptureCommandsReport.directExecutableDryRun.matchedCommandCountReported,
+  true,
+  "direct executable dry run must report the filtered matched command count",
+);
+assert.equal(
+  nativeManualCaptureCommandsReport.directExecutableDryRun.finishedWithoutAdbCapture,
+  true,
+  "direct executable dry run must finish without adb capture",
+);
+assert.deepEqual(
+  nativeManualCaptureCommandsReport.directExecutableDryRun.stderrTail,
+  [],
+  "direct executable dry run must not write stderr",
+);
 assert.deepEqual(
   nativeManualCaptureCommandsReport.executionPreflightOnlyChecks.map((check) => ({
     name: check.name,

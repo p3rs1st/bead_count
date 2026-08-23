@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-23T08:20:36.573Z",
+  "generatedAt": "2026-08-23T08:39:18.496Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-capture-commands.ts",
-      "sha256": "7e7954b9f0d765c90fdf321c3f8e74e78b5f8c7f9e79df71a1be748145377b9d"
+      "sha256": "bd5a9b7c61e8a3180bc6dde98a9d48e2c9e6df9e6256ed8e40aa9403344d6a81"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -31,7 +31,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "23556861ee4b0959ea6cd083a304912587da5859790f91beb91a52e24edd9d1c"
+      "sha256": "96d916e4a0249451713be2cd5bf2d019e56b9098c65f1bd2d2c5908bd3e1a1dc"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
@@ -678,6 +678,34 @@
       "stderrTail": []
     }
   ],
+  "directExecutableDryRun": {
+    "name": "direct executable case and label dry run",
+    "command": "docs/test-cases/native-manual-capture-commands.sh",
+    "env": {
+      "CAPTURE_CASE_ID": "native-pattern-generated-grid",
+      "CAPTURE_LABEL_FILTER": "busy"
+    },
+    "expectedMatchedCommandCount": 1,
+    "exitCode": 0,
+    "signal": null,
+    "matchedCommandCountReported": true,
+    "finishedWithoutAdbCapture": true,
+    "stdoutTail": [
+      "  Candidate checks: blocked_missing_evidence_files",
+      "  Candidate checks blocked while case reports: stale_app_source_evidence_needs_recapture",
+      "  Candidate blocked reason: Candidate init, readiness, and apply are blocked for native-pattern-generated-grid until every listed capture artifact exists and docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt is completed.",
+      "  Candidate init: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+      "  Candidate readiness: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+      "  Candidate apply: MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+      "  Evidence paths to list after capture: 21",
+      "  Queue artifact paths expected from capture: 14",
+      "Capture: native-pattern-generated-grid / busy",
+      "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+      "Matched command count: 1",
+      "Native/manual capture command list finished. Refresh evidence gaps, canonical notes, and readiness before applying results."
+    ],
+    "stderrTail": []
+  },
   "executionPreflightOnlyChecks": [
     {
       "name": "case filter execution preflight only",
@@ -923,6 +951,7 @@
   "assertions": [
     "generated shell script preserves every native/manual capture command in queue order",
     "generated shell script is written with executable permissions for direct native/manual use",
+    "generated shell script can run dry-run directly through its executable entrypoint",
     "generated shell script defaults to dry-run mode unless RUN_NATIVE_CAPTURE_COMMANDS=1 is set",
     "generated shell script can filter by CAPTURE_CASE_ID or CAPTURE_LABEL_FILTER without editing commands",
     "generated shell script preflights every matched command before adb-backed execution",

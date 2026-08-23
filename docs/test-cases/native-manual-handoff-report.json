@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-23T08:23:46.619Z",
+  "generatedAt": "2026-08-23T08:39:25.654Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
@@ -19,7 +19,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "6f150f7c5c3cb2e9acbae6b4f9f6d91f961480b7ea9e02dd7e5c1387975f297e"
+      "sha256": "d6b4b7051bf52ff2967c45a62d670db6f913fccdac5e6f828cb3692a06e3f114"
     },
     {
       "file": "scripts/verify-native-target-handoff-consistency.ts",
@@ -103,7 +103,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "23556861ee4b0959ea6cd083a304912587da5859790f91beb91a52e24edd9d1c"
+      "sha256": "96d916e4a0249451713be2cd5bf2d019e56b9098c65f1bd2d2c5908bd3e1a1dc"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -111,7 +111,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "5a48937696ee5cce935e46b70aedf927a2ea2da53960a1af224f096ccad49ec3"
+      "sha256": "84dc6a474043cef58d1df6966ef986336a7be423ec1755b2a53211f9a6cb4f46"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -119,7 +119,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "aad851fa9190971b1a10e8fb7efe3847d589659a57892ea6573d0ca8bef16acb"
+      "sha256": "930e88bdc6ff07d68b425a934f87f394d0f6f134bb88c5faf16d3949b951572a"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -2290,7 +2290,7 @@
   },
   "caseEvidenceCapture": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
-    "result": "no_case_selected_for_native_case_capture",
+    "result": "native_rerun_gate_closed_for_case_capture",
     "manualCasesStillRequired": true,
     "commandExamples": {
       "native-pattern-generated-grid": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",

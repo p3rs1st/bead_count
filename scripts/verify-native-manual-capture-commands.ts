@@ -723,9 +723,10 @@ writeFileSync(COMMAND_SCRIPT_PATH, scriptText);
 chmodSync(COMMAND_SCRIPT_PATH, 0o755);
 const commandScriptExecutable = Boolean(statSync(COMMAND_SCRIPT_PATH).mode & 0o111);
 assert(commandScriptExecutable, "capture command script must be executable for direct native/manual use");
+const commandScriptRelativePath = path.relative(process.cwd(), COMMAND_SCRIPT_PATH);
 
 const runDryRun = (env: Record<string, string>) =>
-  spawnSync("bash", [path.relative(process.cwd(), COMMAND_SCRIPT_PATH)], {
+  spawnSync("bash", [commandScriptRelativePath], {
     cwd: process.cwd(),
     env: {
       ...process.env,
@@ -809,6 +810,26 @@ const dryRunChecks = dryRunCheckInputs.map((check) => {
     stderrTail: outputTail(result.stderr),
   };
 });
+const directExecutableDryRun = spawnSync(commandScriptRelativePath, [], {
+  cwd: process.cwd(),
+  env: {
+    ...process.env,
+    CAPTURE_CASE_ID: "native-pattern-generated-grid",
+    CAPTURE_LABEL_FILTER: "busy",
+  },
+  encoding: "utf8",
+  timeout: 30000,
+});
+assert.equal(directExecutableDryRun.status, 0, "direct executable dry run must pass without an explicit bash wrapper");
+assert.equal(directExecutableDryRun.stderr.trim(), "", "direct executable dry run must not write stderr");
+assert(
+  directExecutableDryRun.stdout.includes("Matched command count: 1"),
+  "direct executable dry run must report the filtered command count",
+);
+assert(
+  directExecutableDryRun.stdout.includes("Native/manual capture command list finished"),
+  "direct executable dry run must finish without adb capture",
+);
 const staleSourceDryRun = runDryRun({ STALE_SOURCE_ONLY: "1" });
 assert.equal(staleSourceDryRun.status, 0, "stale source dry run must pass without executing native capture");
 assert(
@@ -1300,6 +1321,21 @@ let report = {
   rerunGateExecutionBlockChecks,
   staleOpenRerunGateReportBlockCheck,
   dryRunChecks,
+  directExecutableDryRun: {
+    name: "direct executable case and label dry run",
+    command: commandScriptRelativePath,
+    env: {
+      CAPTURE_CASE_ID: "native-pattern-generated-grid",
+      CAPTURE_LABEL_FILTER: "busy",
+    },
+    expectedMatchedCommandCount: 1,
+    exitCode: directExecutableDryRun.status,
+    signal: directExecutableDryRun.signal,
+    matchedCommandCountReported: directExecutableDryRun.stdout.includes("Matched command count: 1"),
+    finishedWithoutAdbCapture: directExecutableDryRun.stdout.includes("Native/manual capture command list finished"),
+    stdoutTail: outputTail(directExecutableDryRun.stdout),
+    stderrTail: outputTail(directExecutableDryRun.stderr),
+  },
   executionPreflightOnlyChecks,
   zeroMatchDryRun: {
     env: { CAPTURE_CASE_ID: "not-a-native-manual-case" },
@@ -1317,6 +1353,7 @@ let report = {
   assertions: [
     "generated shell script preserves every native/manual capture command in queue order",
     "generated shell script is written with executable permissions for direct native/manual use",
+    "generated shell script can run dry-run directly through its executable entrypoint",
     "generated shell script defaults to dry-run mode unless RUN_NATIVE_CAPTURE_COMMANDS=1 is set",
     "generated shell script can filter by CAPTURE_CASE_ID or CAPTURE_LABEL_FILTER without editing commands",
     "generated shell script preflights every matched command before adb-backed execution",
