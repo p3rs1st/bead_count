@@ -2107,10 +2107,10 @@ const expectedInteractiveAccessibilityLiveRegionLabels = [
 ] as const;
 const expectedInteractiveAccessibilityAssertions = [
   "all Pressable controls expose accessibility labels and button roles",
+  "all Pressable controls expose accessibility hints and disabled state metadata",
   "all Pressable onPress handlers are inventoried and classified by feedback behavior",
   "Pressable controls do not duplicate the same action across onPressIn and onPress",
-  "all disabled Pressable controls expose accessibility disabled state",
-  "only ColorCodeInput suggestion options omit an explicit disabled prop, and they are rendered behind the parent disabled gate",
+  "only registered enabled-only Pressable controls omit an explicit disabled prop",
   "all modals expose request-close handlers, labelled roots, and modal accessibility boundaries",
   "dynamic single preview, query result, batch preview, low-stock, and notice panels expose polite live regions",
   "all TextInput controls expose accessibility labels and state",

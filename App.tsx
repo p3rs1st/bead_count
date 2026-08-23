@@ -1836,6 +1836,8 @@ function ColorCodeInput({ label, codeKind, accessibilityLabel, accessibilityHint
                 style={({ pressed }) => [styles.suggestionItem, pressed && styles.suggestionItemPressed]}
                 accessibilityRole="button"
                 accessibilityLabel={`${label} 色号 ${option.value}`}
+                accessibilityHint="填入此色号并关闭建议列表；不会改变库存数量。"
+                accessibilityState={{ disabled: false }}
                 onPress={() => {
                   onChangeText(option.value);
                   onBlur();

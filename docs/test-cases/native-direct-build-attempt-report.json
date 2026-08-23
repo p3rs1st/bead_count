@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-23T13:56:28.266Z",
+  "generatedAt": "2026-08-23T15:29:41.997Z",
   "passed": true,
   "sourceSnapshots": [
     {
@@ -8,7 +8,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "dc0a32e5366bb19bf7a3ff0d997453a2295f2b696a104ee09f2756a957c70b2f"
+      "sha256": "d9b4c6d3fd4a9a3e43064c3a6e97c2ff19e3f2626a618b49136fdbc644ac340e"
     },
     {
       "file": "index.ts",
@@ -70,7 +70,7 @@
   "appSourceFreshness": {
     "currentAppSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "48045770ef19599990d1191fff2dbb1d203fdc90c154b95210befd053aed6db9",
+      "value": "2a93e48b2f1ec482a6fa506e4e9279bfeaf7dc0d3fa168c980d51a7fce8f9a29",
       "files": [
         "App.tsx",
         "app.json",
@@ -87,7 +87,7 @@
     },
     "builtAppSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "48045770ef19599990d1191fff2dbb1d203fdc90c154b95210befd053aed6db9",
+      "value": "2a93e48b2f1ec482a6fa506e4e9279bfeaf7dc0d3fa168c980d51a7fce8f9a29",
       "files": [
         "App.tsx",
         "app.json",
@@ -171,7 +171,7 @@
       "command": "JAVA_HOME=/data00/home/liucaiyu/.local/jdks/openjdk-17-deb12/usr/lib/jvm/java-17-openjdk-amd64 PATH=\"$JAVA_HOME/bin:$PATH\" NODE_ENV=production GRADLE_OPTS='-Xmx4096m -Dorg.gradle.jvmargs=-Xmx4096m' ANDROID_HOME=/data00/home/liucaiyu/Android/Sdk ANDROID_SDK_ROOT=/data00/home/liucaiyu/Android/Sdk EXPO_NO_TELEMETRY=1 timeout --kill-after=10s 1200s ./gradlew :app:assembleDebug --no-daemon --stacktrace --console=plain --info --max-workers=4",
       "exitCode": 0,
       "result": "apk_built_with_mirrors",
-      "duration": "1m 29s",
+      "duration": "49s",
       "taskSummary": "216 actionable tasks: 188 executed, 28 up-to-date",
       "apk": {
         "path": "/tmp/bead_count_prebuild_1786338261/android/app/build/outputs/apk/debug/app-debug.apk",
@@ -179,7 +179,7 @@
         "bytes": 140444242,
         "appSourceFingerprint": {
           "algorithm": "sha256",
-          "value": "48045770ef19599990d1191fff2dbb1d203fdc90c154b95210befd053aed6db9",
+          "value": "2a93e48b2f1ec482a6fa506e4e9279bfeaf7dc0d3fa168c980d51a7fce8f9a29",
           "files": [
             "App.tsx",
             "app.json",
@@ -232,14 +232,14 @@
           "signal": null,
           "stdoutTail": [
             "HTTP/1.1 307 Temporary Redirect",
-            "Date: Sun, 23 Aug 2026 13:56:07 GMT",
+            "Date: Sun, 23 Aug 2026 15:29:21 GMT",
             "Content-Type: text/html; charset=UTF-8",
             "Content-Length: 169",
             "Connection: keep-alive",
             "Location: https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
             "Strict-Transport-Security: max-age=31536000; includeSubDomains; preload",
             "Server: cloudflare",
-            "CF-RAY: a2fa9e69ee8cd26e-FRA"
+            "CF-RAY: a2fb26faaa48dcb2-FRA"
           ],
           "stderrTail": []
         },
@@ -251,11 +251,11 @@
           "stdoutTail": [
             "http_code=307",
             "url_effective=https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
-            "remote_ip=2606:4700::6810:4965",
-            "time_total=10.814101"
+            "remote_ip=2606:4700::6810:4865",
+            "time_total=10.829232"
           ],
           "stderrTail": [
-            "curl: (28) Failed to connect to github.com port 443 after 10001 ms: Timeout was reached"
+            "curl: (28) Failed to connect to github.com port 443 after 10000 ms: Timeout was reached"
           ]
         },
         "githubReleaseProbe": {
@@ -282,15 +282,15 @@
       "command": "JAVA_HOME=/data00/home/liucaiyu/.local/jdks/openjdk-17-deb12/usr/lib/jvm/java-17-openjdk-amd64 PATH=\"$JAVA_HOME/bin:$PATH\" NODE_ENV=production GRADLE_OPTS='-Xmx4096m -Dorg.gradle.jvmargs=-Xmx4096m' ANDROID_HOME=/data00/home/liucaiyu/Android/Sdk ANDROID_SDK_ROOT=/data00/home/liucaiyu/Android/Sdk EXPO_NO_TELEMETRY=1 timeout --kill-after=10s 1200s ./gradlew :app:assembleRelease --no-daemon --stacktrace --console=plain --info --max-workers=4",
       "exitCode": 0,
       "result": "release_apk_built_with_embedded_js_bundle",
-      "duration": "1m 10s",
+      "duration": "1m 11s",
       "taskSummary": "328 actionable tasks: 292 executed, 36 up-to-date",
       "apk": {
         "path": "/tmp/bead_count_prebuild_1786338261/android/app/build/outputs/apk/release/app-release.apk",
         "presentAtGeneration": true,
-        "bytes": 71884675,
+        "bytes": 71884743,
         "appSourceFingerprint": {
           "algorithm": "sha256",
-          "value": "48045770ef19599990d1191fff2dbb1d203fdc90c154b95210befd053aed6db9",
+          "value": "2a93e48b2f1ec482a6fa506e4e9279bfeaf7dc0d3fa168c980d51a7fce8f9a29",
           "files": [
             "App.tsx",
             "app.json",

@@ -339,6 +339,15 @@ for (const { block, line } of blocks(/<Pressable[\s\S]*?<\/Pressable>/gu)) {
   if (!block.includes('accessibilityRole="button"')) {
     issues.push(`${line} Pressable is missing accessibilityRole="button"`);
   }
+  if (!block.includes("accessibilityHint=")) {
+    issues.push(`${line} Pressable is missing accessibilityHint`);
+  }
+  const accessibilityState = extractBracedExpression(block, "accessibilityState={");
+  if (!accessibilityState) {
+    issues.push(`${line} Pressable is missing accessibilityState`);
+  } else if (!/disabled\s*:/u.test(accessibilityState)) {
+    issues.push(`${line} Pressable accessibilityState is missing disabled`);
+  }
   const disabledCondition = extractBracedExpression(block, "disabled={");
   if (disabledCondition) {
     checkedDisabledPressables.push({
@@ -346,9 +355,6 @@ for (const { block, line } of blocks(/<Pressable[\s\S]*?<\/Pressable>/gu)) {
       label,
       disabledCondition: disabledCondition.replace(/\s+/g, " "),
     });
-    if (!/accessibilityState=\{\{[\s\S]*?disabled:/u.test(block)) {
-      issues.push(`${line} Pressable with disabled={${disabledCondition}} is missing accessibilityState.disabled`);
-    }
   } else {
     const isColorSuggestionOption =
       block.includes("style={({ pressed }) => [styles.suggestionItem, pressed && styles.suggestionItemPressed]}") &&
@@ -917,10 +923,10 @@ let report = {
   completionBoundary,
   assertions: [
     "all Pressable controls expose accessibility labels and button roles",
+    "all Pressable controls expose accessibility hints and disabled state metadata",
     "all Pressable onPress handlers are inventoried and classified by feedback behavior",
     "Pressable controls do not duplicate the same action across onPressIn and onPress",
-    "all disabled Pressable controls expose accessibility disabled state",
-    "only ColorCodeInput suggestion options omit an explicit disabled prop, and they are rendered behind the parent disabled gate",
+    "only registered enabled-only Pressable controls omit an explicit disabled prop",
     "all modals expose request-close handlers, labelled roots, and modal accessibility boundaries",
     "dynamic single preview, query result, batch preview, low-stock, and notice panels expose polite live regions",
     "all TextInput controls expose accessibility labels and state",
