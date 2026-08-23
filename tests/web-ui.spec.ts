@@ -1803,9 +1803,10 @@ test("single and batch inventory edits plus account creation work from UI contro
 
   await replaceInputValue(singleCocoInput, "F08");
   await replaceInputValue(singleDeltaInput, "-50");
-  await expect(page.getByLabel("单色预览")).toContainText("M B2 / C F08 · 当前 5 · 变化 -50 · 实际 -5 → 0");
+  await expect(page.getByLabel("单色预览")).toContainText("M B2 / C F08 · 当前 5 · 变化 -50 · 实际 -5 → 0 · 扣到 0");
   await expect(page.getByLabel("单色预览")).toContainText("库存总数 30 → 25");
   await page.getByLabel("应用单色库存").click();
+  await expect(operationNotice(page)).toContainText("其中 1 色会扣到 0。");
   await expect(page.getByText("默认账号 · 2 色 · 25 个")).toBeVisible();
   await page.getByPlaceholder("coco").nth(1).fill("F08");
   await expect(page.getByText("B2 / F08")).toBeVisible();
@@ -2296,9 +2297,10 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByLabel("批量库存影响明细")).not.toContainText("还有 218 种将在应用后更新，合计 +654 · 实际");
   await batchDeltaInput(page).fill("-3");
   await expect(page.getByLabel("批量预览")).toContainText("将处理 221 种，合计 -663 · 实际 -9");
+  await expect(page.getByLabel("批量预览")).toContainText("其中 218 色会扣到 0。");
   await expect(page.getByLabel("批量预览")).toContainText("库存总数 45 → 36");
-  await expect(page.getByLabel("批量库存影响明细")).toContainText("M A1 / C E02 当前 0 · -3 · 实际 +0 → 0");
-  await expect(page.getByLabel("批量库存影响明细")).toContainText("还有 218 种将在应用后更新，合计 -654 · 实际 -9");
+  await expect(page.getByLabel("批量库存影响明细")).toContainText("M A1 / C E02 当前 0 · -3 · 实际 +0 → 0 · 扣到 0");
+  await expect(page.getByLabel("批量库存影响明细")).toContainText("还有 218 种将在应用后更新，合计 -654 · 实际 -9 · 215 色扣到 0");
   await expect(page.getByLabel("应用批量库存")).toContainText("批量应用");
   await expect(batchResetButton).not.toHaveAttribute("aria-disabled", "true");
   await expect(batchResetButton).toContainText("重置");
@@ -2437,7 +2439,8 @@ test("single and batch inventory edits plus account creation work from UI contro
   await batchCodesInput(page).fill("C5 H07 -30");
   await batchDeltaInput(page).fill("");
   await expect(page.getByLabel("批量预览")).toContainText("将处理 1 种，合计 -30 · 实际 -7");
-  await expect(page.getByLabel("批量库存影响明细")).toContainText("M C5 / C H07 当前 7 · -30 · 实际 -7 → 0");
+  await expect(page.getByLabel("批量预览")).toContainText("其中 1 色会扣到 0。");
+  await expect(page.getByLabel("批量库存影响明细")).toContainText("M C5 / C H07 当前 7 · -30 · 实际 -7 → 0 · 扣到 0");
 
   await batchCodesInput(page).fill("F2 C02 0.5\nB2 F08 0");
   await batchDeltaInput(page).fill("");

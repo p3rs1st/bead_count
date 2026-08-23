@@ -176,7 +176,8 @@ const checks = [
       /sanitizeImportedDataResponsive[\s\S]*?return sanitizeImportedDataWithRowYield\(imported\)/.test(filesSource) &&
       /onImportBackup[\s\S]*?await setBusyStage\('整理备份', \{ delay: 'file' \}\)[\s\S]*?sanitizeImportedDataResponsive\(manifest\.data\)/.test(appSource) &&
       /const waitForInventoryTaskYield = \(\) => new Promise<void>\(\(resolve\) => setTimeout\(resolve, 0\)\)/.test(inventorySource) &&
-      /applyDeltasResponsive[\s\S]*?sanitizeInventoryResponsive\(inventory\)[\s\S]*?deltas\.length[\s\S]*?await waitForInventoryTaskYield\(\)/.test(inventorySource) &&
+      /mergeValidDeltasResponsive[\s\S]*?deltas\.length[\s\S]*?await waitForInventoryTaskYield\(\)/.test(inventorySource) &&
+      /applyDeltasResponsive[\s\S]*?sanitizeInventoryResponsive\(inventory\)[\s\S]*?const mergedDeltas = await mergeValidDeltasResponsive\(deltas\)[\s\S]*?mergedDeltas\.length[\s\S]*?await waitForInventoryTaskYield\(\)/.test(inventorySource) &&
       /buildPatternDeductDeltasResponsive[\s\S]*?sortPatternBeadsByMard\(pattern\.beads\)[\s\S]*?await waitForInventoryTaskYield\(\)/.test(inventorySource) &&
       /patternRollbackDeltasResponsive[\s\S]*?await sanitizeDeductedDeltasResponsive\(pattern\.deductedDeltas, pattern\.beads\)[\s\S]*?await waitForInventoryTaskYield\(\)/.test(inventorySource) &&
       /applyInventoryDeltas[\s\S]*?await applyDeltasResponsive\(currentData\.inventory, deltas\)/.test(appSource) &&

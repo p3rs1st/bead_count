@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-18T15:01:48.788Z",
+  "generatedAt": "2026-08-23T20:29:51.255Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-core.ts",
-      "sha256": "80ec429c6579f684fe17005afe143fd833c561095d8e093f426a07d9b4b4ed88"
+      "sha256": "c6d895ada07993a8b8b13d47b0188a837189fd79b7df2b08fdcc3c53209432b2"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "src/lib/inventory.ts",
-      "sha256": "a17813fbc409b1380ed88840c105d0d36c92ee3c34f4dffcd758bd716f76863b"
+      "sha256": "aa474f7fda15da9bf9292800f7ae121eb2e9075df43abe03abd3aa6b37572139"
     },
     {
       "file": "src/lib/files.ts",
@@ -152,6 +152,7 @@
     "rejectedFractionalDelta": true,
     "rejectedZeroDelta": true,
     "ignoredAppliedZeroDelta": true,
+    "repeatedSameColorDeltasMergeBeforeZeroFloor": true,
     "responsiveApplyMatches": true,
     "afterInitialDeltas": {
       "F2": 120,

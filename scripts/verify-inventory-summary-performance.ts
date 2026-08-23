@@ -21,6 +21,8 @@ const sourceSnapshotPaths = [
   "scripts/verify-inventory-summary-performance.ts",
   "scripts/stableGeneratedReport.ts",
   "App.tsx",
+  "src/lib/inventory.ts",
+  "scripts/verify-core.ts",
   "scripts/verify-ui-artifacts.ts",
   "scripts/verify-interaction-feedback.ts",
 ] as const;
@@ -35,6 +37,8 @@ const buildSourceSnapshots = (): SourceSnapshot[] =>
   }));
 
 const appSource = readText("App.tsx");
+const inventorySource = readText("src/lib/inventory.ts");
+const coreVerifierSource = readText("scripts/verify-core.ts");
 const uiArtifactSource = readText("scripts/verify-ui-artifacts.ts");
 const interactionFeedbackSource = readText("scripts/verify-interaction-feedback.ts");
 
@@ -76,6 +80,18 @@ const checks: Check[] = [
       "visible inventory cells precompute swatch background, readable text color, labels, accessibility copy, and search-match copy before rendering",
       "selected color notices and pattern detail rows read inventory count from activeInventoryCountMap",
       "selected color notices append reused single-edit quantity text without changing the mapped count lookup",
+    ],
+  },
+  {
+    id: "merged-inventory-deltas-before-zero-floor",
+    requirement: "Repeated same-color inventory deltas merge by normalized color before previewing or applying the zero floor, and over-deductions visibly explain when the count clamps to 0.",
+    evidence: [
+      "batch preview merges valid deltas before computing mapped current counts and impact rows",
+      "single and batch preview impact text appends '扣到 0' when a requested negative delta is clamped",
+      "completion notices append the number of colors that clamp to 0",
+      "applyDeltas and applyDeltasResponsive merge repeated valid deltas before applying Math.max(0, current + delta)",
+      "core verifier pins a same-color -150 then +130 case from F2=100 to F2=80",
+      "UI and interaction verifiers pin the new zero-floor completion and preview snippets",
     ],
   },
   {
@@ -206,6 +222,9 @@ assertIncludes(appSource, "{queryPatternDemand.hiddenPatternText}", "query patte
 assertIncludes(appSource, "const current = getMappedInventoryCount(activeInventoryCountMap, delta);", "mapped inventory preview counts");
 assertIncludes(appSource, "const previousTotal = totalBeads;", "inventory preview totals");
 assertIncludes(appSource, "impactText: describePreviewImpact(delta.delta, current, next),", "single preview impact text");
+assertIncludes(appSource, "const isZeroFloorProtectedDelta = (requestedDelta: number, current: number, next: number) =>", "zero-floor preview impact text");
+assertIncludes(appSource, "const floorText = isZeroFloorProtectedDelta(requestedDelta, current, next) ? ' · 扣到 0' : '';", "zero-floor preview impact text");
+assertIncludes(appSource, "const describeZeroFloorProtectedCount = (count: number) =>\n  count ? `其中 ${count} 色会扣到 0。` : '';", "zero-floor preview summary");
 assertIncludes(appSource, "{singlePreview.code} · 当前 {singlePreview.current} · 变化 {singlePreview.impactText}", "single preview impact UI");
 assertIncludes(appSource, "const trimmedSingleMard = singleMard.trim();", "precomputed single edit input");
 assertIncludes(appSource, "const trimmedSingleCoco = singleCoco.trim();", "precomputed single edit input");
@@ -378,6 +397,12 @@ assertIncludes(appSource, "let processedLineCount = 0;", "streaming full batch a
 assertIncludes(appSource, "processedLineCount > 0 && processedLineCount % batchApplyParseYieldInterval === 0", "streaming full batch apply parsing");
 assertExcludes(appSource, "const lines = codes.split(/\\n+/).map((line) => line.trim()).filter(Boolean);", "full batch apply line materialization");
 assertIncludes(appSource, "const impactPreviewRows: BatchPreviewImpactRow[] = [];", "batch preview impact window");
+assertIncludes(appSource, "type BatchPreviewImpactRow = BeadDelta & {\n  current: number;\n  next: number;\n  zeroFloorProtected: boolean;\n};", "zero-floor batch preview row");
+assertIncludes(appSource, "const mergeInventoryDeltasForPreview = (deltas: BeadDelta[]) =>", "merged batch preview deltas");
+assertIncludes(appSource, "const mergedDeltas = mergeInventoryDeltasForPreview(preview.deltas);", "merged batch preview deltas");
+assertIncludes(appSource, "for (const delta of mergedDeltas.values()) {", "merged batch preview deltas");
+assertIncludes(appSource, "zeroFloorProtected: isZeroFloorProtectedDelta(delta.delta, current, next),", "zero-floor batch preview row");
+assertIncludes(appSource, "if (row.zeroFloorProtected) {\n        zeroFloorProtectedCount += 1;\n      }", "zero-floor batch preview summary");
 assertIncludes(appSource, "const insertIndex = impactPreviewRows.findIndex((item) => compareInventoryByMard(row, item) < 0);", "batch preview impact window");
 assertIncludes(appSource, "if (impactPreviewRows.length > batchImpactPreviewLimit)", "batch preview impact window");
 assertIncludes(appSource, "hiddenImpactCount,", "batch preview impact window");
@@ -387,11 +412,16 @@ assertIncludes(appSource, "label: displayCode(item.mard, item.coco),", "batch pr
 assertIncludes(appSource, "impactText: describePreviewImpact(item.delta, item.current, item.next),", "batch preview impact display rows");
 assertIncludes(appSource, "const hiddenImpactCount = Math.max(0, count - impactPreviewRows.length);", "batch preview hidden summary");
 assertIncludes(appSource, "const hiddenImpactSummaryText = hiddenImpactCount", "batch preview hidden summary");
+assertIncludes(appSource, "hiddenZeroFloorProtectedCount ? ` · ${hiddenZeroFloorProtectedCount} 色扣到 0` : ''", "batch preview hidden zero-floor summary");
+assertIncludes(appSource, "const zeroFloorSummaryText = describeZeroFloorProtectedCount(zeroFloorProtectedCount);", "zero-floor batch preview summary");
 assertExcludes(appSource, "const hiddenImpactSummaryText = hiddenImpactDelta", "batch preview hidden summary must not disappear when hidden deltas cancel out");
 assertIncludes(appSource, "impactPreviewDisplayRows,", "batch preview impact display rows");
 assertIncludes(appSource, "hiddenImpactSummaryText,", "batch preview hidden summary");
+assertIncludes(appSource, "zeroFloorSummaryText,", "zero-floor batch preview summary");
 assertIncludes(appSource, "{batchPreview.impactPreviewDisplayRows.map((item) => (", "batch preview impact UI");
 assertIncludes(appSource, "{item.label} 当前 {item.current} · {item.impactText}", "batch preview impact UI");
+assertIncludes(appSource, "{batchPreview.zeroFloorSummaryText ? (", "zero-floor batch preview UI");
+assertIncludes(appSource, "{batchPreview.zeroFloorSummaryText}", "zero-floor batch preview UI");
 assertIncludes(appSource, "const visibleInventoryCells = useMemo(() => {", "visible inventory cell memo");
 assertIncludes(appSource, "return visibleInventory.map((item) => {", "visible inventory cell memo");
 assertIncludes(appSource, "const backgroundColor = paletteColor?.hex ?? '#FFFFFF';", "visible inventory cell memo");
@@ -468,6 +498,7 @@ assertExcludes(appSource, "batchPreview.impactRows.slice(0, batchImpactPreviewLi
 assertExcludes(appSource, "{batchPreview.impactPreviewRows.map((item) => (", "render-time batch preview impact rows");
 assertExcludes(appSource, "{displayCode(item.mard, item.coco)} 当前 {item.current} · {describePreviewImpact(item.delta, item.current, item.next)}", "render-time batch preview impact text");
 assertExcludes(appSource, "{`还有 ${batchPreview.hiddenImpactCount} 种将在应用后更新，合计 ${formatSignedCount(batchPreview.hiddenImpactDelta)}", "render-time batch preview hidden summary");
+assertExcludes(appSource, "const impactRows = Array.from(preview.deltas.reduce", "unmerged batch preview impact rows");
 assertExcludes(appSource, "accessibilityLabel={`${displayCode(item.mard, item.coco)} 当前库存 ${item.count}${inventorySearchMatchText ? `，${inventorySearchMatchText}` : ''}，选择编辑`}", "render-time visible inventory accessibility label");
 assertExcludes(appSource, "{normalizeMardCode(item.mard) || '-'}", "render-time visible inventory mard label");
 assertExcludes(appSource, "{normalizeCocoCode(item.coco) || '-'}", "render-time visible inventory coco label");
@@ -475,12 +506,29 @@ assertExcludes(appSource, "{visibleInventory.map((item) => {\n                  
 assertExcludes(appSource, "{visibleInventory.map((item) => {\n                    const textColor = readableTextColor(backgroundColor);", "inline visible inventory cell text color");
 assertIncludes(uiArtifactSource, "const previousTotal = totalBeads;", "UI artifact verifier optimized snippet");
 assertIncludes(uiArtifactSource, "getMappedInventoryCount(activeInventoryCountMap, { mard, coco })", "UI artifact verifier optimized snippet");
+assertIncludes(uiArtifactSource, "notify(title, `已处理 ${recordCountText}，库存总数 ${previousTotal} → ${nextTotal}（${formatSignedCount(totalDelta)}）。${detail ?? ''}${zeroFloorDetail}${completionScopeText}`);", "UI artifact verifier zero-floor completion snippet");
+assertIncludes(uiArtifactSource, "const mergeInventoryDeltasForPreview = (deltas: BeadDelta[]) =>", "UI artifact verifier zero-floor preview snippet");
+assertIncludes(uiArtifactSource, "{batchPreview.zeroFloorSummaryText}", "UI artifact verifier zero-floor preview snippet");
 assertIncludes(uiArtifactSource, "const isSingleEditActionDisabled = !hasSingleEditInput || isBusy;", "UI artifact verifier precomputed disabled state snippet");
 assertIncludes(uiArtifactSource, "const isBatchActionDisabled = !hasBatchInput || isBusy;", "UI artifact verifier precomputed disabled state snippet");
 assertIncludes(uiArtifactSource, "const trimmedLowStockTargetText = lowStockTargetText.trim();", "UI artifact verifier optimized low stock target snippet");
 assertIncludes(uiArtifactSource, "const isLowStockTargetResetDisabled = !hasCustomLowStockTarget || isBusy;", "UI artifact verifier precomputed disabled state snippet");
 assertIncludes(uiArtifactSource, "const isInventorySearchClearDisabled = !hasInventorySearch || isBusy;", "UI artifact verifier precomputed disabled state snippet");
 assertIncludes(interactionFeedbackSource, "getMappedInventoryCount(activeInventoryCountMap, { mard, coco })", "interaction feedback verifier optimized snippet");
+assertIncludes(interactionFeedbackSource, "notify(title, `已处理 ${recordCountText}，库存总数 ${previousTotal} → ${nextTotal}（${formatSignedCount(totalDelta)}）。${detail ?? ''}${zeroFloorDetail}${completionScopeText}`);", "interaction feedback verifier zero-floor completion snippet");
+assertIncludes(interactionFeedbackSource, "const mergeInventoryDeltasForPreview = (deltas: BeadDelta[]) =>", "interaction feedback verifier zero-floor preview snippet");
+assertIncludes(interactionFeedbackSource, "{batchPreview.zeroFloorSummaryText}", "interaction feedback verifier zero-floor preview snippet");
+assertIncludes(appSource, "const zeroFloorDetail = await describeZeroFloorProtectedDeltasResponsive(\n      deltas,\n      buildInventoryCountMap(currentData.inventory),\n    );", "zero-floor completion detail");
+assertIncludes(appSource, "const completionScopeText = '只更新当前账号库存；不会修改图纸、账号列表或切换当前账号。';", "zero-floor completion notice");
+assertIncludes(appSource, "notify(title, `已处理 ${recordCountText}，库存总数 ${previousTotal} → ${nextTotal}（${formatSignedCount(totalDelta)}）。${detail ?? ''}${zeroFloorDetail}${completionScopeText}`);", "zero-floor completion notice");
+assertIncludes(inventorySource, "const mergeValidDeltas = (deltas: BeadDelta[]) => {", "merged inventory deltas before zero floor");
+assertIncludes(inventorySource, "delta: (existing?.delta ?? 0) + normalizedDelta.delta,", "merged inventory deltas before zero floor");
+assertIncludes(inventorySource, "return Array.from(map.values()).filter((delta) => delta.delta !== 0);", "merged inventory deltas before zero floor");
+assertIncludes(inventorySource, "mergeValidDeltas(deltas).forEach((delta) => {", "merged inventory deltas before zero floor");
+assertIncludes(inventorySource, "const mergedDeltas = await mergeValidDeltasResponsive(deltas);", "responsive merged inventory deltas before zero floor");
+assertIncludes(inventorySource, "const nextCount = Math.max(0, (existing?.count ?? 0) + delta.delta);", "merged inventory deltas before zero floor");
+assertIncludes(coreVerifierSource, "repeated same-color inventory deltas merge before the zero floor is applied", "core verifier merged delta assertion");
+assertIncludes(coreVerifierSource, "repeatedSameColorDeltasMergeBeforeZeroFloor: inventoryCount(netMerged, \"F2\") === 80,", "core verifier merged delta report");
 
 const completionBoundary = {
   isCompletionEvidence: false,

@@ -773,6 +773,15 @@ const runInventoryChecks = async () => {
   assert.equal(inventoryCount(updated, "A5"), 42, "single color add after zero");
   const zeroApplied = applyDeltas(updated, [{ mard: "F2", coco: "C02", delta: 0 }]);
   assert.deepEqual(zeroApplied, updated, "direct zero deltas are ignored without refreshing inventory records");
+  const netMerged = applyDeltas(updated, [
+    { mard: "F2", coco: "C02", delta: -150 },
+    { mard: "F2", coco: "C02", delta: 130 },
+  ]);
+  assert.equal(
+    inventoryCount(netMerged, "F2"),
+    80,
+    "repeated same-color inventory deltas merge before the zero floor is applied",
+  );
   const responsiveUpdated = await applyDeltasResponsive(inventory, [
     { mard: "F2", coco: "C02", delta: -20 },
     { mard: "A5", coco: "D03", delta: 42 },
@@ -819,6 +828,7 @@ const runInventoryChecks = async () => {
     rejectedFractionalDelta: decimalDelta === null,
     rejectedZeroDelta: zeroDelta === null,
     ignoredAppliedZeroDelta: JSON.stringify(zeroApplied) === JSON.stringify(updated),
+    repeatedSameColorDeltasMergeBeforeZeroFloor: inventoryCount(netMerged, "F2") === 80,
     responsiveApplyMatches: JSON.stringify(summarizeInventoryRows(responsiveUpdated)) === JSON.stringify(summarizeInventoryRows(updated)),
     afterInitialDeltas: {
       F2: inventoryCount(inventory, "F2"),

@@ -56,6 +56,7 @@ type BatchPreview = {
 type BatchPreviewImpactRow = BeadDelta & {
   current: number;
   next: number;
+  zeroFloorProtected: boolean;
 };
 type BatchPreviewImpactDisplayRow = BatchPreviewImpactRow & {
   label: string;
@@ -742,11 +743,18 @@ const summarizePatterns = (patterns: Pattern[], inventory: AccountData['inventor
 const formatSignedCount = (value: number) =>
   `${value >= 0 ? '+' : ''}${value}`;
 
+const isZeroFloorProtectedDelta = (requestedDelta: number, current: number, next: number) =>
+  requestedDelta < 0 && next === 0 && next - current !== requestedDelta;
+
 const describePreviewImpact = (requestedDelta: number, current: number, next: number) => {
   const actualDelta = next - current;
   const actualText = actualDelta === requestedDelta ? '' : ` · 实际 ${formatSignedCount(actualDelta)}`;
-  return `${formatSignedCount(requestedDelta)}${actualText} → ${next}`;
+  const floorText = isZeroFloorProtectedDelta(requestedDelta, current, next) ? ' · 扣到 0' : '';
+  return `${formatSignedCount(requestedDelta)}${actualText} → ${next}${floorText}`;
 };
+
+const describeZeroFloorProtectedCount = (count: number) =>
+  count ? `其中 ${count} 色会扣到 0。` : '';
 
 const patternMatchesFilterFromMap = (pattern: Pattern, filter: PatternFilter, inventoryMap: Map<string, number>) => {
   if (filter === 'all') {
@@ -1523,6 +1531,33 @@ const describeInventoryDeltaRecordCountResponsive = async (deltas: BeadDelta[]) 
   await waitForBackupImportMergeYield();
   const colorCount = colorKeys.size;
   return `${colorCount} 种拼豆${colorCount === deltas.length ? '' : `（${deltas.length} 条记录）`}`;
+};
+const mergeInventoryDeltasForPreview = (deltas: BeadDelta[]) =>
+  deltas.reduce<Map<string, BeadDelta>>((rows, delta) => {
+    const key = `${normalizeMardCode(delta.mard)}::${normalizeCocoCode(delta.coco)}`;
+    const existing = rows.get(key);
+    rows.set(key, {
+      ...delta,
+      mard: normalizeMardCode(delta.mard),
+      coco: normalizeCocoCode(delta.coco),
+      delta: (existing?.delta ?? 0) + delta.delta,
+    });
+    return rows;
+  }, new Map());
+const describeZeroFloorProtectedDeltasResponsive = async (
+  deltas: BeadDelta[],
+  inventoryMap: Map<string, number>,
+) => {
+  let protectedCount = 0;
+  for (const delta of mergeInventoryDeltasForPreview(deltas).values()) {
+    const current = getMappedInventoryCount(inventoryMap, delta);
+    const next = Math.max(0, current + delta.delta);
+    if (isZeroFloorProtectedDelta(delta.delta, current, next)) {
+      protectedCount += 1;
+    }
+  }
+  await waitForBackupImportMergeYield();
+  return describeZeroFloorProtectedCount(protectedCount);
 };
 const describeDeltaImpactResponsive = async (deltas: BeadDelta[]) => {
   let total = 0;
@@ -3615,6 +3650,10 @@ function AppContent() {
     const nextInventory = await applyDeltasResponsive(currentData.inventory, deltas);
     const previousTotal = await totalInventoryBeadsResponsive(currentData.inventory);
     const nextTotal = await totalInventoryBeadsResponsive(nextInventory);
+    const zeroFloorDetail = await describeZeroFloorProtectedDeltasResponsive(
+      deltas,
+      buildInventoryCountMap(currentData.inventory),
+    );
     await updateActiveData((data) => ({
       ...data,
       inventory: nextInventory,
@@ -3622,7 +3661,7 @@ function AppContent() {
     const totalDelta = nextTotal - previousTotal;
     const recordCountText = await describeInventoryDeltaRecordCountResponsive(deltas);
     const completionScopeText = '只更新当前账号库存；不会修改图纸、账号列表或切换当前账号。';
-    notify(title, `已处理 ${recordCountText}，库存总数 ${previousTotal} → ${nextTotal}（${formatSignedCount(totalDelta)}）。${detail ?? ''}${completionScopeText}`);
+    notify(title, `已处理 ${recordCountText}，库存总数 ${previousTotal} → ${nextTotal}（${formatSignedCount(totalDelta)}）。${detail ?? ''}${zeroFloorDetail}${completionScopeText}`);
   };
 
   const onSingleApply = async () => {
@@ -3661,35 +3700,34 @@ function AppContent() {
   const trimmedBatchDelta = batchDelta.trim();
   const batchPreview = useMemo(() => {
     const preview = buildBatchPreview(batchCodes, trimmedBatchDelta);
-    const mergedDeltas = preview.deltas.reduce<Map<string, BeadDelta>>((rows, delta) => {
-      const key = `${delta.mard}::${delta.coco}`;
-      const existing = rows.get(key);
-      rows.set(key, {
-        ...delta,
-        delta: (existing?.delta ?? 0) + delta.delta,
-      });
-      return rows;
-    }, new Map());
+    const mergedDeltas = mergeInventoryDeltasForPreview(preview.deltas);
     const impactPreviewRows: BatchPreviewImpactRow[] = [];
     let count = 0;
     let totalDelta = 0;
     let actualTotalDelta = 0;
     let hiddenImpactDelta = 0;
     let hiddenActualImpactDelta = 0;
+    let zeroFloorProtectedCount = 0;
+    let hiddenZeroFloorProtectedCount = 0;
     for (const delta of mergedDeltas.values()) {
       if (delta.delta === 0) {
         continue;
       }
       const current = getMappedInventoryCount(activeInventoryCountMap, delta);
+      const next = Math.max(0, current + delta.delta);
       const row = {
         ...delta,
         current,
-        next: Math.max(0, current + delta.delta),
+        next,
+        zeroFloorProtected: isZeroFloorProtectedDelta(delta.delta, current, next),
       };
       const actualDelta = row.next - row.current;
       count += 1;
       totalDelta += row.delta;
       actualTotalDelta += actualDelta;
+      if (row.zeroFloorProtected) {
+        zeroFloorProtectedCount += 1;
+      }
       const insertIndex = impactPreviewRows.findIndex((item) => compareInventoryByMard(row, item) < 0);
       if (insertIndex === -1) {
         impactPreviewRows.push(row);
@@ -3701,6 +3739,9 @@ function AppContent() {
         if (hiddenRow) {
           hiddenImpactDelta += hiddenRow.delta;
           hiddenActualImpactDelta += hiddenRow.next - hiddenRow.current;
+          if (hiddenRow.zeroFloorProtected) {
+            hiddenZeroFloorProtectedCount += 1;
+          }
         }
       }
     }
@@ -3712,8 +3753,9 @@ function AppContent() {
     }));
     const hiddenImpactCount = Math.max(0, count - impactPreviewRows.length);
     const hiddenImpactSummaryText = hiddenImpactCount
-      ? `还有 ${hiddenImpactCount} 种将在应用后更新，合计 ${formatSignedCount(hiddenImpactDelta)}${hiddenActualImpactDelta === hiddenImpactDelta ? '' : ` · 实际 ${formatSignedCount(hiddenActualImpactDelta)}`}`
+      ? `还有 ${hiddenImpactCount} 种将在应用后更新，合计 ${formatSignedCount(hiddenImpactDelta)}${hiddenActualImpactDelta === hiddenImpactDelta ? '' : ` · 实际 ${formatSignedCount(hiddenActualImpactDelta)}`}${hiddenZeroFloorProtectedCount ? ` · ${hiddenZeroFloorProtectedCount} 色扣到 0` : ''}`
       : '';
+    const zeroFloorSummaryText = describeZeroFloorProtectedCount(zeroFloorProtectedCount);
     const batchParseSummaryText = trimmedBatchDelta
       ? preview.invalidSharedAmount
         ? `解析方式：共享数量 ${trimmedBatchDelta} 需为非 0 整数。`
@@ -3727,6 +3769,9 @@ function AppContent() {
       hiddenImpactDelta,
       hiddenActualImpactDelta,
       hiddenImpactSummaryText,
+      zeroFloorProtectedCount,
+      hiddenZeroFloorProtectedCount,
+      zeroFloorSummaryText,
       count,
       totalDelta,
       actualTotalDelta,
@@ -5702,6 +5747,11 @@ function AppContent() {
                 <Text style={styles.itemMeta} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                   {batchPreview.batchParseSummaryText}
                 </Text>
+                {batchPreview.zeroFloorSummaryText ? (
+                  <Text style={styles.itemMeta} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
+                    {batchPreview.zeroFloorSummaryText}
+                  </Text>
+                ) : null}
                 {batchPreview.ignored ? (
                   <Text style={styles.itemMeta} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                     已忽略 {batchPreview.ignored} 行（{batchIgnoredReasonText}）{batchPreview.firstIgnoredLine ? ` · ${batchPreview.firstIgnoredLine}` : ''}

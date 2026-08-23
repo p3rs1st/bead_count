@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-23T18:41:45.492Z",
+  "generatedAt": "2026-08-23T20:47:22.450Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-inventory-summary-performance.ts",
-      "sha256": "db6c2d793841cdc6d2a8719e3468f864cfe575f27c3c7a9f8772e8eeb8f9928e"
+      "sha256": "7562328617082a6dafd523fbd339919554c07ecfe586ff19a610349cc2157230"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,15 +11,23 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "8c27296cc6c6232c78585ac158ea33ebc70a51d73abc306699cc2e5efd0716aa"
+      "sha256": "e93d0d5d24563b5835e1cb973a44bb05067827d5bdad9302b07049352e6a0dd1"
+    },
+    {
+      "file": "src/lib/inventory.ts",
+      "sha256": "aa474f7fda15da9bf9292800f7ae121eb2e9075df43abe03abd3aa6b37572139"
+    },
+    {
+      "file": "scripts/verify-core.ts",
+      "sha256": "c6d895ada07993a8b8b13d47b0188a837189fd79b7df2b08fdcc3c53209432b2"
     },
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "884f8df8682b14f97ee9ecfed93032c00dd6a29ff6c552dc2d87314d4b673f38"
+      "sha256": "ea2c124b778b0a8f5ea249a071f4f5d07d41ffd7d1c67de9e10427d6114eb660"
     },
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "bc69304e6a70f6dcd8f4c0c12527a3866ec63281f661eb623113913e0aab2c2a"
+      "sha256": "3d3542da82ced2fcb3b4b998321cdcc85d269538bbbf42a00a0638b2228d62b0"
     }
   ],
   "passed": true,
@@ -54,6 +62,18 @@
         "visible inventory cells precompute swatch background, readable text color, labels, accessibility copy, and search-match copy before rendering",
         "selected color notices and pattern detail rows read inventory count from activeInventoryCountMap",
         "selected color notices append reused single-edit quantity text without changing the mapped count lookup"
+      ]
+    },
+    {
+      "id": "merged-inventory-deltas-before-zero-floor",
+      "requirement": "Repeated same-color inventory deltas merge by normalized color before previewing or applying the zero floor, and over-deductions visibly explain when the count clamps to 0.",
+      "evidence": [
+        "batch preview merges valid deltas before computing mapped current counts and impact rows",
+        "single and batch preview impact text appends '扣到 0' when a requested negative delta is clamped",
+        "completion notices append the number of colors that clamp to 0",
+        "applyDeltas and applyDeltasResponsive merge repeated valid deltas before applying Math.max(0, current + delta)",
+        "core verifier pins a same-color -150 then +130 case from F2=100 to F2=80",
+        "UI and interaction verifiers pin the new zero-floor completion and preview snippets"
       ]
     },
     {

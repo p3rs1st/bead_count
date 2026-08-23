@@ -97,6 +97,44 @@ export const buildBeadDelta = (
   };
 };
 
+const mergeValidDeltas = (deltas: BeadDelta[]) => {
+  const map = new Map<string, BeadDelta>();
+  deltas.forEach((delta) => {
+    const normalizedDelta = buildBeadDelta(delta.mard, delta.coco, delta.delta);
+    if (!normalizedDelta) {
+      return;
+    }
+    const key = beadKey(normalizedDelta.mard, normalizedDelta.coco);
+    const existing = map.get(key);
+    map.set(key, {
+      ...normalizedDelta,
+      delta: (existing?.delta ?? 0) + normalizedDelta.delta,
+    });
+  });
+  return Array.from(map.values()).filter((delta) => delta.delta !== 0);
+};
+
+const mergeValidDeltasResponsive = async (deltas: BeadDelta[]) => {
+  const map = new Map<string, BeadDelta>();
+  for (let index = 0; index < deltas.length; index += 1) {
+    if (index > 0 && index % inventoryTaskYieldInterval === 0) {
+      await waitForInventoryTaskYield();
+    }
+    const delta = deltas[index];
+    const normalizedDelta = buildBeadDelta(delta.mard, delta.coco, delta.delta);
+    if (!normalizedDelta) {
+      continue;
+    }
+    const key = beadKey(normalizedDelta.mard, normalizedDelta.coco);
+    const existing = map.get(key);
+    map.set(key, {
+      ...normalizedDelta,
+      delta: (existing?.delta ?? 0) + normalizedDelta.delta,
+    });
+  }
+  return Array.from(map.values()).filter((delta) => delta.delta !== 0);
+};
+
 export const sanitizePatternBeads = (beads: unknown): PatternBead[] => {
   if (!Array.isArray(beads)) {
     return [];
@@ -361,23 +399,14 @@ export const applyDeltas = (inventory: BeadItem[], deltas: BeadDelta[]) => {
     map.set(beadKey(item.mard, item.coco), { ...item });
   });
 
-  deltas.forEach((delta) => {
-    if (
-      !isKnownPalettePair(delta.mard, delta.coco) ||
-      !Number.isFinite(delta.delta) ||
-      !Number.isInteger(delta.delta) ||
-      delta.delta === 0
-    ) {
-      return;
-    }
-    const completed = completePaletteCodes(delta.mard, delta.coco);
-    const key = beadKey(completed.mard, completed.coco);
+  mergeValidDeltas(deltas).forEach((delta) => {
+    const key = beadKey(delta.mard, delta.coco);
     const existing = map.get(key);
     const nextCount = Math.max(0, (existing?.count ?? 0) + delta.delta);
     map.set(key, {
-      id: existing?.id ?? beadId(completed.mard, completed.coco),
-      mard: normalizeMardCode(existing?.mard || completed.mard),
-      coco: normalizeCocoCode(existing?.coco || completed.coco),
+      id: existing?.id ?? beadId(delta.mard, delta.coco),
+      mard: normalizeMardCode(existing?.mard || delta.mard),
+      coco: normalizeCocoCode(existing?.coco || delta.coco),
       count: nextCount,
       updatedAt: now,
     });
@@ -399,27 +428,19 @@ export const applyDeltasResponsive = async (inventory: BeadItem[], deltas: BeadD
     map.set(beadKey(item.mard, item.coco), { ...item });
   }
 
-  for (let index = 0; index < deltas.length; index += 1) {
+  const mergedDeltas = await mergeValidDeltasResponsive(deltas);
+  for (let index = 0; index < mergedDeltas.length; index += 1) {
     if (index > 0 && index % inventoryTaskYieldInterval === 0) {
       await waitForInventoryTaskYield();
     }
-    const delta = deltas[index];
-    if (
-      !isKnownPalettePair(delta.mard, delta.coco) ||
-      !Number.isFinite(delta.delta) ||
-      !Number.isInteger(delta.delta) ||
-      delta.delta === 0
-    ) {
-      continue;
-    }
-    const completed = completePaletteCodes(delta.mard, delta.coco);
-    const key = beadKey(completed.mard, completed.coco);
+    const delta = mergedDeltas[index];
+    const key = beadKey(delta.mard, delta.coco);
     const existing = map.get(key);
     const nextCount = Math.max(0, (existing?.count ?? 0) + delta.delta);
     map.set(key, {
-      id: existing?.id ?? beadId(completed.mard, completed.coco),
-      mard: normalizeMardCode(existing?.mard || completed.mard),
-      coco: normalizeCocoCode(existing?.coco || completed.coco),
+      id: existing?.id ?? beadId(delta.mard, delta.coco),
+      mard: normalizeMardCode(existing?.mard || delta.mard),
+      coco: normalizeCocoCode(existing?.coco || delta.coco),
       count: nextCount,
       updatedAt: now,
     });

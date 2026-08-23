@@ -2524,6 +2524,8 @@ const expectedInventorySummaryPerformanceSourceSnapshotFiles = [
   "scripts/verify-inventory-summary-performance.ts",
   "scripts/stableGeneratedReport.ts",
   "App.tsx",
+  "src/lib/inventory.ts",
+  "scripts/verify-core.ts",
   "scripts/verify-ui-artifacts.ts",
   "scripts/verify-interaction-feedback.ts",
 ] as const;
@@ -2537,6 +2539,10 @@ const expectedInventorySummaryPerformanceMatrix = {
     "mapped-inventory-preview-counts": {
       requirement: "Query, single-edit preview, batch preview, selected-color notices, visible inventory cells, query pattern demand, and pattern detail rows reuse optimized mapped or memoized paths.",
       evidenceCount: 13,
+    },
+    "merged-inventory-deltas-before-zero-floor": {
+      requirement: "Repeated same-color inventory deltas merge by normalized color before previewing or applying the zero floor, and over-deductions visibly explain when the count clamps to 0.",
+      evidenceCount: 6,
     },
     "low-stock-action-reuse": {
       requirement: "The low-stock refill action reuses precomputed low-stock rows and totals, then yields while building long batch input.",
@@ -4727,7 +4733,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存库存", "生成色卡", "整理色卡", "生成补库存", "整理补货", "生成查询补货", "整理查询补货", "生成查询缺口", "整理查询缺口", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "批量应用",
     completionFeedback: "库存已更新",
-    sourceCheckCount: 256,
+    sourceCheckCount: 267,
   },
   {
     id: "backup-export",
@@ -5716,7 +5722,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "inventory-feedback",
-    sourceCheckCount: 269,
+    sourceCheckCount: 280,
     reportEvidenceCount: 2,
     reportCount: 4,
     checkedItemCount: 73,
@@ -12005,6 +12011,7 @@ assert.deepEqual(
   [
     "single-inventory-summary-pass",
     "mapped-inventory-preview-counts",
+    "merged-inventory-deltas-before-zero-floor",
     "low-stock-action-reuse",
     "export-total-reuse",
     "verifier-contracts-updated",
