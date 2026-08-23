@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-15T10:08:07.864Z",
+  "generatedAt": "2026-08-23T13:04:39.492Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interactive-accessibility.ts",
-      "sha256": "bf9a53b46d0a655303536ae0c0ca89b6f7a30a4aa93eb693811d049189f89927"
+      "sha256": "6536dc647d8ccc28ea23a1e813f285fec0b2b8e860dc4dc954b958518d004583"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -485,6 +485,460 @@
       "label": "busyProgressAccessibilityLabel"
     }
   ],
+  "checkedPressableActionCount": 74,
+  "checkedPressableActionCategoryCounts": {
+    "async-feedback-covered": 28,
+    "sync-visible-feedback-or-navigation": 43,
+    "guarded-rendered-option": 1,
+    "immediate-gesture-control": 1,
+    "busy-feedback-exception": 1
+  },
+  "checkedPressableActions": [
+    {
+      "line": 1834,
+      "label": "`${label} 色号 ${option.value}`",
+      "onPress": "() => { onChangeText(option.value); onBlur(); }",
+      "category": "guarded-rendered-option"
+    },
+    {
+      "line": 1973,
+      "label": "transformedImageLabel",
+      "onPress": "onDoubleTapZoom",
+      "category": "immediate-gesture-control"
+    },
+    {
+      "line": 5264,
+      "label": "noticeCloseAccessibilityLabel",
+      "onPress": "dismissNotice",
+      "category": "busy-feedback-exception"
+    },
+    {
+      "line": 5344,
+      "label": "singleApplyAccessibilityLabel",
+      "onPress": "onSingleApply",
+      "category": "async-feedback-covered"
+    },
+    {
+      "line": 5366,
+      "label": "singleClearAccessibilityLabel",
+      "onPress": "clearSingleEditInput",
+      "category": "sync-visible-feedback-or-navigation"
+    },
+    {
+      "line": 5467,
+      "label": "queryEditAccessibilityLabel",
+      "onPress": "selectQueryColorForEdit",
+      "category": "sync-visible-feedback-or-navigation"
+    },
+    {
+      "line": 5489,
+      "label": "queryReplenishAccessibilityLabel",
+      "onPress": "fillQueryColorToBatch",
+      "category": "async-feedback-covered"
+    },
+    {
+      "line": 5511,
+      "label": "queryPatternDemandFillAccessibilityLabel",
+      "onPress": "fillQueryPatternDemandToBatch",
+      "category": "async-feedback-covered"
+    },
+    {
+      "line": 5533,
+      "label": "queryClearAccessibilityLabel",
+      "onPress": "clearQueryColor",
+      "category": "sync-visible-feedback-or-navigation"
+    },
+    {
+      "line": 5606,
+      "label": "collectionFillAccessibilityLabel(collection.label)",
+      "onPress": "() => fillCollectionToBatch(collection.id)",
+      "category": "async-feedback-covered"
+    },
+    {
+      "line": 5722,
+      "label": "batchApplyAccessibilityLabel",
+      "onPress": "onBatchApply",
+      "category": "async-feedback-covered"
+    },
+    {
+      "line": 5744,
+      "label": "batchResetAccessibilityLabel",
+      "onPress": "resetBatchInput",
+      "category": "sync-visible-feedback-or-navigation"
+    },
+    {
+      "line": 5767,
+      "label": "excelImportAccessibilityLabel",
+      "onPress": "onImportExcel",
+      "category": "async-feedback-covered"
+    },
+    {
+      "line": 5832,
+      "label": "lowStockTargetResetAccessibilityLabel",
+      "onPress": "resetLowStockTargetInput",
+      "category": "sync-visible-feedback-or-navigation"
+    },
+    {
+      "line": 5884,
+      "label": "lowStockReplenishmentAccessibilityLabel",
+      "onPress": "fillLowStockToBatch",
+      "category": "async-feedback-covered"
+    },
+    {
+      "line": 5927,
+      "label": "filter.accessibilityLabel",
+      "onPress": "() => switchInventoryFilter(filter.key)",
+      "category": "sync-visible-feedback-or-navigation"
+    },
+    {
+      "line": 5973,
+      "label": "inventorySearchClearAccessibilityLabel",
+      "onPress": "clearInventorySearch",
+      "category": "sync-visible-feedback-or-navigation"
+    },
+    {
+      "line": 6013,
+      "label": "inventoryListViewResetAccessibilityLabel",
+      "onPress": "resetInventoryListView",
+      "category": "sync-visible-feedback-or-navigation"
+    },
+    {
+      "line": 6041,
+      "label": "accessibilityLabel",
+      "onPress": "() => selectInventoryItemForEdit(item.mard, item.coco)",
+      "category": "sync-visible-feedback-or-navigation"
+    },
+    {
+      "line": 6089,
+      "label": "showMoreInventoryBusyAccessibilityLabel",
+      "onPress": "showMoreInventory",
+      "category": "sync-visible-feedback-or-navigation"
+    },
+    {
+      "line": 6113,
+      "label": "collapseInventoryBusyAccessibilityLabel",
+      "onPress": "collapseInventoryList",
+      "category": "sync-visible-feedback-or-navigation"
+    },
+    {
+      "line": 6148,
+      "label": "inventoryListViewResetAccessibilityLabel",
+      "onPress": "resetInventoryListView",
+      "category": "sync-visible-feedback-or-navigation"
+    },
+    {
+      "line": 6199,
+      "label": "patternNameClearAccessibilityLabel",
+      "onPress": "clearPatternNameInput",
+      "category": "sync-visible-feedback-or-navigation"
+    },
+    {
+      "line": 6237,
+      "label": "patternImportAccessibilityLabel",
+      "onPress": "onImportPattern",
+      "category": "async-feedback-covered"
+    },
+    {
+      "line": 6295,
+      "label": "filter.accessibilityLabel",
+      "onPress": "() => switchPatternFilter(filter.key)",
+      "category": "sync-visible-feedback-or-navigation"
+    },
+    {
+      "line": 6341,
+      "label": "patternSearchClearAccessibilityLabel",
+      "onPress": "clearPatternSearch",
+      "category": "sync-visible-feedback-or-navigation"
+    },
+    {
+      "line": 6381,
+      "label": "patternListViewResetAccessibilityLabel",
+      "onPress": "resetPatternListView",
+      "category": "sync-visible-feedback-or-navigation"
+    },
+    {
+      "line": 6406,
+      "label": "filteredPatternShortageFillAccessibilityLabel",
+      "onPress": "fillFilteredPatternShortageToBatch",
+      "category": "async-feedback-covered"
+    },
+    {
+      "line": 6561,
+      "label": "patternInspectAccessibilityLabel",
+      "onPress": "() => openSelectedPattern(pattern)",
+      "category": "async-feedback-covered"
+    },
+    {
+      "line": 6584,
+      "label": "patternZoomAccessibilityLabel",
+      "onPress": "() => openZoomedPattern(pattern)",
+      "category": "sync-visible-feedback-or-navigation"
+    },
+    {
+      "line": 6607,
+      "label": "patternRerunAccessibilityLabel",
+      "onPress": "() => rerunPatternRecognition(pattern)",
+      "category": "async-feedback-covered"
+    },
+    {
+      "line": 6630,
+      "label": "patternDeductAccessibilityLabel",
+      "onPress": "() => onPatternUsePress(pattern)",
+      "category": "async-feedback-covered"
+    },
+    {
+      "line": 6653,
+      "label": "patternRollbackAccessibilityLabel",
+      "onPress": "() => requestRollbackPattern(pattern)",
+      "category": "sync-visible-feedback-or-navigation"
+    },
+    {
+      "line": 6676,
+      "label": "patternExportAccessibilityLabel",
+      "onPress": "() => onExportPattern(pattern)",
+      "category": "async-feedback-covered"
+    },
+    {
+      "line": 6699,
+      "label": "patternDeleteAccessibilityLabel",
+      "onPress": "() => requestDeletePattern(pattern)",
+      "category": "sync-visible-feedback-or-navigation"
+    },
+    {
+      "line": 6733,
+      "label": "showMorePatternsBusyAccessibilityLabel",
+      "onPress": "showMorePatterns",
+      "category": "sync-visible-feedback-or-navigation"
+    },
+    {
+      "line": 6757,
+      "label": "collapsePatternsBusyAccessibilityLabel",
+      "onPress": "collapsePatternList",
+      "category": "sync-visible-feedback-or-navigation"
+    },
+    {
+      "line": 6792,
+      "label": "patternListViewResetAccessibilityLabel",
+      "onPress": "resetPatternListView",
+      "category": "sync-visible-feedback-or-navigation"
+    },
+    {
+      "line": 6864,
+      "label": "dataLowStockFillAccessibilityLabel",
+      "onPress": "fillLowStockToBatch",
+      "category": "async-feedback-covered"
+    },
+    {
+      "line": 6924,
+      "label": "inventoryExportAccessibilityLabel",
+      "onPress": "onExportInventory",
+      "category": "async-feedback-covered"
+    },
+    {
+      "line": 6946,
+      "label": "backupExportAccessibilityLabel",
+      "onPress": "onExportBackup",
+      "category": "async-feedback-covered"
+    },
+    {
+      "line": 6968,
+      "label": "backupImportAccessibilityLabel",
+      "onPress": "onImportBackup",
+      "category": "async-feedback-covered"
+    },
+    {
+      "line": 7018,
+      "label": "accountSearchClearAccessibilityLabel",
+      "onPress": "clearAccountSearch",
+      "category": "sync-visible-feedback-or-navigation"
+    },
+    {
+      "line": 7054,
+      "label": "accountSearchRestoreAccessibilityLabel",
+      "onPress": "restoreAccountSearch",
+      "category": "sync-visible-feedback-or-navigation"
+    },
+    {
+      "line": 7159,
+      "label": "renameClearAccessibilityLabel",
+      "onPress": "clearRenameAccountInput",
+      "category": "sync-visible-feedback-or-navigation"
+    },
+    {
+      "line": 7183,
+      "label": "renameCancelAccessibilityLabel",
+      "onPress": "cancelRenameAccount",
+      "category": "sync-visible-feedback-or-navigation"
+    },
+    {
+      "line": 7205,
+      "label": "renameSaveAccessibilityLabel",
+      "onPress": "saveRenameAccount",
+      "category": "async-feedback-covered"
+    },
+    {
+      "line": 7231,
+      "label": "accountMainAccessibilityLabel",
+      "onPress": "() => switchAccount(account.id)",
+      "category": "async-feedback-covered"
+    },
+    {
+      "line": 7301,
+      "label": "accountLowStockFillAccessibilityLabel",
+      "onPress": "fillLowStockToBatch",
+      "category": "async-feedback-covered"
+    },
+    {
+      "line": 7324,
+      "label": "accountRenameAccessibilityLabel",
+      "onPress": "() => startRenameAccount(account.id, account.name)",
+      "category": "sync-visible-feedback-or-navigation"
+    },
+    {
+      "line": 7346,
+      "label": "accountDeleteAccessibilityLabel",
+      "onPress": "() => requestDeleteAccount(account.id)",
+      "category": "sync-visible-feedback-or-navigation"
+    },
+    {
+      "line": 7381,
+      "label": "showMoreAccountsBusyAccessibilityLabel",
+      "onPress": "showMoreAccounts",
+      "category": "sync-visible-feedback-or-navigation"
+    },
+    {
+      "line": 7405,
+      "label": "collapseAccountsBusyAccessibilityLabel",
+      "onPress": "collapseAccountList",
+      "category": "sync-visible-feedback-or-navigation"
+    },
+    {
+      "line": 7439,
+      "label": "accountSearchRestoreAccessibilityLabel",
+      "onPress": "restoreAccountSearch",
+      "category": "sync-visible-feedback-or-navigation"
+    },
+    {
+      "line": 7481,
+      "label": "accountNameClearAccessibilityLabel",
+      "onPress": "clearAccountNameInput",
+      "category": "sync-visible-feedback-or-navigation"
+    },
+    {
+      "line": 7504,
+      "label": "accountCreateAccessibilityLabel",
+      "onPress": "addAccount",
+      "category": "async-feedback-covered"
+    },
+    {
+      "line": 7532,
+      "label": "item.accessibilityLabel",
+      "onPress": "() => switchTab(item.key)",
+      "category": "sync-visible-feedback-or-navigation"
+    },
+    {
+      "line": 7576,
+      "label": "selectedPatternCloseAccessibilityLabel",
+      "onPress": "closeSelectedPattern",
+      "category": "sync-visible-feedback-or-navigation"
+    },
+    {
+      "line": 7642,
+      "label": "selectedPatternShortageFillAccessibilityLabel",
+      "onPress": "() => fillShortageToBatch(selectedPattern, selectedPatternDetail.shortage)",
+      "category": "async-feedback-covered"
+    },
+    {
+      "line": 7678,
+      "label": "selectedPatternZoomAccessibilityLabel",
+      "onPress": "() => openZoomedPattern(selectedPattern)",
+      "category": "sync-visible-feedback-or-navigation"
+    },
+    {
+      "line": 7720,
+      "label": "isBusy ? `${bead.editAccessibilityLabel}，处理中` : bead.editAccessibilityLabel",
+      "onPress": "() => editPatternBeadInventory(bead.mard, bead.coco)",
+      "category": "sync-visible-feedback-or-navigation"
+    },
+    {
+      "line": 7752,
+      "label": "showMorePatternDetailBusyAccessibilityLabel",
+      "onPress": "showMorePatternDetailRows",
+      "category": "sync-visible-feedback-or-navigation"
+    },
+    {
+      "line": 7776,
+      "label": "collapsePatternDetailBusyAccessibilityLabel",
+      "onPress": "collapsePatternDetailRows",
+      "category": "sync-visible-feedback-or-navigation"
+    },
+    {
+      "line": 7867,
+      "label": "patternActionCancelAccessibilityLabel",
+      "onPress": "closePatternActionDialog",
+      "category": "sync-visible-feedback-or-navigation"
+    },
+    {
+      "line": 7891,
+      "label": "patternShortageFillAccessibilityLabel",
+      "onPress": "() => patternAction && fillShortageToBatch(patternAction, patternActionShortage)",
+      "category": "async-feedback-covered"
+    },
+    {
+      "line": 7915,
+      "label": "patternDeductConfirmAccessibilityLabel",
+      "onPress": "() => patternAction && deductPattern(patternAction, false)",
+      "category": "async-feedback-covered"
+    },
+    {
+      "line": 7939,
+      "label": "patternForceDeductAccessibilityLabel",
+      "onPress": "() => patternAction && deductPattern(patternAction, true)",
+      "category": "async-feedback-covered"
+    },
+    {
+      "line": 7984,
+      "label": "patternRollbackCancelAccessibilityLabel",
+      "onPress": "closeRollbackPatternDialog",
+      "category": "sync-visible-feedback-or-navigation"
+    },
+    {
+      "line": 8006,
+      "label": "patternRollbackConfirmAccessibilityLabel",
+      "onPress": "() => rollbackPatternTarget && rollbackPattern(rollbackPatternTarget)",
+      "category": "async-feedback-covered"
+    },
+    {
+      "line": 8049,
+      "label": "patternDeleteCancelAccessibilityLabel",
+      "onPress": "closeDeletePatternDialog",
+      "category": "sync-visible-feedback-or-navigation"
+    },
+    {
+      "line": 8071,
+      "label": "patternDeleteConfirmAccessibilityLabel",
+      "onPress": "() => deletePatternTarget && confirmDeletePattern(deletePatternTarget)",
+      "category": "async-feedback-covered"
+    },
+    {
+      "line": 8114,
+      "label": "accountDeleteCancelAccessibilityLabel",
+      "onPress": "closeDeleteAccountDialog",
+      "category": "sync-visible-feedback-or-navigation"
+    },
+    {
+      "line": 8136,
+      "label": "accountDeleteConfirmAccessibilityLabel",
+      "onPress": "confirmDeleteAccount",
+      "category": "async-feedback-covered"
+    },
+    {
+      "line": 8179,
+      "label": "zoomedPatternCloseAccessibilityLabel",
+      "onPress": "closeZoomedPattern",
+      "category": "sync-visible-feedback-or-navigation"
+    }
+  ],
   "checkedDisabledPressableCount": 72,
   "checkedDisabledPressables": [
     {
@@ -952,6 +1406,7 @@
   },
   "assertions": [
     "all Pressable controls expose accessibility labels and button roles",
+    "all Pressable onPress handlers are inventoried and classified by feedback behavior",
     "all disabled Pressable controls expose accessibility disabled state",
     "only ColorCodeInput suggestion options omit an explicit disabled prop, and they are rendered behind the parent disabled gate",
     "all modals expose request-close handlers, labelled roots, and modal accessibility boundaries",

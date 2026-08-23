@@ -32,6 +32,20 @@ type CheckedLiveRegion = {
   label: string;
 };
 
+type PressableActionCategory =
+  | "async-feedback-covered"
+  | "sync-visible-feedback-or-navigation"
+  | "guarded-rendered-option"
+  | "immediate-gesture-control"
+  | "busy-feedback-exception";
+
+type CheckedPressableAction = {
+  line: number;
+  label: string;
+  onPress: string;
+  category: PressableActionCategory;
+};
+
 type KeyboardTapPersistence = {
   handledCount: number;
   containers: string[];
@@ -58,6 +72,160 @@ const expectedDisabledPressableCount = 72;
 const expectedEnabledPressableExceptionCount = 2;
 const expectedModalCount = 6;
 const expectedLiveRegionCount = 6;
+const expectedPressableActionCategoryCounts: Record<PressableActionCategory, number> = {
+  "async-feedback-covered": 28,
+  "sync-visible-feedback-or-navigation": 43,
+  "guarded-rendered-option": 1,
+  "immediate-gesture-control": 1,
+  "busy-feedback-exception": 1,
+};
+const expectedPressableOnPressExpressions = [
+  "() => { onChangeText(option.value); onBlur(); }",
+  "onDoubleTapZoom",
+  "dismissNotice",
+  "onSingleApply",
+  "clearSingleEditInput",
+  "selectQueryColorForEdit",
+  "fillQueryColorToBatch",
+  "fillQueryPatternDemandToBatch",
+  "clearQueryColor",
+  "() => fillCollectionToBatch(collection.id)",
+  "onBatchApply",
+  "resetBatchInput",
+  "onImportExcel",
+  "resetLowStockTargetInput",
+  "fillLowStockToBatch",
+  "() => switchInventoryFilter(filter.key)",
+  "clearInventorySearch",
+  "resetInventoryListView",
+  "() => selectInventoryItemForEdit(item.mard, item.coco)",
+  "showMoreInventory",
+  "collapseInventoryList",
+  "resetInventoryListView",
+  "clearPatternNameInput",
+  "onImportPattern",
+  "() => switchPatternFilter(filter.key)",
+  "clearPatternSearch",
+  "resetPatternListView",
+  "fillFilteredPatternShortageToBatch",
+  "() => openSelectedPattern(pattern)",
+  "() => openZoomedPattern(pattern)",
+  "() => rerunPatternRecognition(pattern)",
+  "() => onPatternUsePress(pattern)",
+  "() => requestRollbackPattern(pattern)",
+  "() => onExportPattern(pattern)",
+  "() => requestDeletePattern(pattern)",
+  "showMorePatterns",
+  "collapsePatternList",
+  "resetPatternListView",
+  "fillLowStockToBatch",
+  "onExportInventory",
+  "onExportBackup",
+  "onImportBackup",
+  "clearAccountSearch",
+  "restoreAccountSearch",
+  "clearRenameAccountInput",
+  "cancelRenameAccount",
+  "saveRenameAccount",
+  "() => switchAccount(account.id)",
+  "fillLowStockToBatch",
+  "() => startRenameAccount(account.id, account.name)",
+  "() => requestDeleteAccount(account.id)",
+  "showMoreAccounts",
+  "collapseAccountList",
+  "restoreAccountSearch",
+  "clearAccountNameInput",
+  "addAccount",
+  "() => switchTab(item.key)",
+  "closeSelectedPattern",
+  "() => fillShortageToBatch(selectedPattern, selectedPatternDetail.shortage)",
+  "() => openZoomedPattern(selectedPattern)",
+  "() => editPatternBeadInventory(bead.mard, bead.coco)",
+  "showMorePatternDetailRows",
+  "collapsePatternDetailRows",
+  "closePatternActionDialog",
+  "() => patternAction && fillShortageToBatch(patternAction, patternActionShortage)",
+  "() => patternAction && deductPattern(patternAction, false)",
+  "() => patternAction && deductPattern(patternAction, true)",
+  "closeRollbackPatternDialog",
+  "() => rollbackPatternTarget && rollbackPattern(rollbackPatternTarget)",
+  "closeDeletePatternDialog",
+  "() => deletePatternTarget && confirmDeletePattern(deletePatternTarget)",
+  "closeDeleteAccountDialog",
+  "confirmDeleteAccount",
+  "closeZoomedPattern",
+] as const;
+const pressableActionCategoryByOnPress = new Map<string, PressableActionCategory>([
+  ["onSingleApply", "async-feedback-covered"],
+  ["fillQueryColorToBatch", "async-feedback-covered"],
+  ["fillQueryPatternDemandToBatch", "async-feedback-covered"],
+  ["() => fillCollectionToBatch(collection.id)", "async-feedback-covered"],
+  ["onBatchApply", "async-feedback-covered"],
+  ["onImportExcel", "async-feedback-covered"],
+  ["fillLowStockToBatch", "async-feedback-covered"],
+  ["onImportPattern", "async-feedback-covered"],
+  ["fillFilteredPatternShortageToBatch", "async-feedback-covered"],
+  ["() => openSelectedPattern(pattern)", "async-feedback-covered"],
+  ["() => rerunPatternRecognition(pattern)", "async-feedback-covered"],
+  ["() => onPatternUsePress(pattern)", "async-feedback-covered"],
+  ["() => onExportPattern(pattern)", "async-feedback-covered"],
+  ["onExportInventory", "async-feedback-covered"],
+  ["onExportBackup", "async-feedback-covered"],
+  ["onImportBackup", "async-feedback-covered"],
+  ["saveRenameAccount", "async-feedback-covered"],
+  ["() => switchAccount(account.id)", "async-feedback-covered"],
+  ["addAccount", "async-feedback-covered"],
+  ["() => fillShortageToBatch(selectedPattern, selectedPatternDetail.shortage)", "async-feedback-covered"],
+  ["() => patternAction && fillShortageToBatch(patternAction, patternActionShortage)", "async-feedback-covered"],
+  ["() => patternAction && deductPattern(patternAction, false)", "async-feedback-covered"],
+  ["() => patternAction && deductPattern(patternAction, true)", "async-feedback-covered"],
+  ["() => rollbackPatternTarget && rollbackPattern(rollbackPatternTarget)", "async-feedback-covered"],
+  ["() => deletePatternTarget && confirmDeletePattern(deletePatternTarget)", "async-feedback-covered"],
+  ["confirmDeleteAccount", "async-feedback-covered"],
+  ["clearSingleEditInput", "sync-visible-feedback-or-navigation"],
+  ["selectQueryColorForEdit", "sync-visible-feedback-or-navigation"],
+  ["clearQueryColor", "sync-visible-feedback-or-navigation"],
+  ["resetBatchInput", "sync-visible-feedback-or-navigation"],
+  ["resetLowStockTargetInput", "sync-visible-feedback-or-navigation"],
+  ["() => switchInventoryFilter(filter.key)", "sync-visible-feedback-or-navigation"],
+  ["clearInventorySearch", "sync-visible-feedback-or-navigation"],
+  ["resetInventoryListView", "sync-visible-feedback-or-navigation"],
+  ["() => selectInventoryItemForEdit(item.mard, item.coco)", "sync-visible-feedback-or-navigation"],
+  ["showMoreInventory", "sync-visible-feedback-or-navigation"],
+  ["collapseInventoryList", "sync-visible-feedback-or-navigation"],
+  ["clearPatternNameInput", "sync-visible-feedback-or-navigation"],
+  ["() => switchPatternFilter(filter.key)", "sync-visible-feedback-or-navigation"],
+  ["clearPatternSearch", "sync-visible-feedback-or-navigation"],
+  ["resetPatternListView", "sync-visible-feedback-or-navigation"],
+  ["() => openZoomedPattern(pattern)", "sync-visible-feedback-or-navigation"],
+  ["() => requestRollbackPattern(pattern)", "sync-visible-feedback-or-navigation"],
+  ["() => requestDeletePattern(pattern)", "sync-visible-feedback-or-navigation"],
+  ["showMorePatterns", "sync-visible-feedback-or-navigation"],
+  ["collapsePatternList", "sync-visible-feedback-or-navigation"],
+  ["clearAccountSearch", "sync-visible-feedback-or-navigation"],
+  ["restoreAccountSearch", "sync-visible-feedback-or-navigation"],
+  ["clearRenameAccountInput", "sync-visible-feedback-or-navigation"],
+  ["cancelRenameAccount", "sync-visible-feedback-or-navigation"],
+  ["() => startRenameAccount(account.id, account.name)", "sync-visible-feedback-or-navigation"],
+  ["() => requestDeleteAccount(account.id)", "sync-visible-feedback-or-navigation"],
+  ["showMoreAccounts", "sync-visible-feedback-or-navigation"],
+  ["collapseAccountList", "sync-visible-feedback-or-navigation"],
+  ["clearAccountNameInput", "sync-visible-feedback-or-navigation"],
+  ["() => switchTab(item.key)", "sync-visible-feedback-or-navigation"],
+  ["closeSelectedPattern", "sync-visible-feedback-or-navigation"],
+  ["() => openZoomedPattern(selectedPattern)", "sync-visible-feedback-or-navigation"],
+  ["() => editPatternBeadInventory(bead.mard, bead.coco)", "sync-visible-feedback-or-navigation"],
+  ["showMorePatternDetailRows", "sync-visible-feedback-or-navigation"],
+  ["collapsePatternDetailRows", "sync-visible-feedback-or-navigation"],
+  ["closePatternActionDialog", "sync-visible-feedback-or-navigation"],
+  ["closeRollbackPatternDialog", "sync-visible-feedback-or-navigation"],
+  ["closeDeletePatternDialog", "sync-visible-feedback-or-navigation"],
+  ["closeDeleteAccountDialog", "sync-visible-feedback-or-navigation"],
+  ["closeZoomedPattern", "sync-visible-feedback-or-navigation"],
+  ["() => { onChangeText(option.value); onBlur(); }", "guarded-rendered-option"],
+  ["onDoubleTapZoom", "immediate-gesture-control"],
+  ["dismissNotice", "busy-feedback-exception"],
+]);
 
 const readText = (relativePath: string) => readFileSync(path.join(process.cwd(), relativePath), "utf8");
 const sha256File = (relativePath: string) =>
@@ -112,6 +280,7 @@ const checkedDisabledPressables: CheckedDisabledPressable[] = [];
 const checkedEnabledPressableExceptions: CheckedEnabledPressableException[] = [];
 const checkedModals: CheckedModal[] = [];
 const checkedLiveRegions: CheckedLiveRegion[] = [];
+const checkedPressableActions: CheckedPressableAction[] = [];
 const issues: string[] = [];
 
 for (const { block, line } of blocks(/<Modal[\s\S]*?<\/Modal>/gu)) {
@@ -134,8 +303,23 @@ for (const { block, line } of blocks(/<Modal[\s\S]*?<\/Modal>/gu)) {
 
 for (const { block, line } of blocks(/<Pressable[\s\S]*?<\/Pressable>/gu)) {
   const label = extractLabel(block);
+  const onPress = extractBracedExpression(block, "onPress={")?.replace(/\s+/g, " ") ?? "";
+  const actionCategory = pressableActionCategoryByOnPress.get(onPress);
   if (!label) {
     issues.push(`${line} Pressable is missing an accessibilityLabel`);
+  }
+  if (!onPress) {
+    issues.push(`${line} Pressable is missing an onPress handler`);
+  }
+  if (!actionCategory) {
+    issues.push(`${line} Pressable onPress={${onPress}} is not classified by feedback behavior`);
+  } else {
+    checkedPressableActions.push({
+      line,
+      label,
+      onPress,
+      category: actionCategory,
+    });
   }
   if (!block.includes('accessibilityRole="button"')) {
     issues.push(`${line} Pressable is missing accessibilityRole="button"`);
@@ -246,6 +430,22 @@ assert.equal(
   "interactive accessibility checked element count changed unexpectedly",
 );
 assert.deepEqual(counts, expectedCounts, "interactive accessibility element-kind matrix changed unexpectedly");
+assert.deepEqual(
+  checkedPressableActions.map((action) => action.onPress),
+  [...expectedPressableOnPressExpressions],
+  "interactive accessibility Pressable action inventory changed unexpectedly",
+);
+assert.deepEqual(
+  checkedPressableActions.reduce<Record<PressableActionCategory, number>>(
+    (summary, action) => ({
+      ...summary,
+      [action.category]: summary[action.category] + 1,
+    }),
+    { ...expectedPressableActionCategoryCounts, ...Object.fromEntries(Object.keys(expectedPressableActionCategoryCounts).map((key) => [key, 0])) },
+  ),
+  expectedPressableActionCategoryCounts,
+  "interactive accessibility Pressable action category matrix changed unexpectedly",
+);
 assert.equal(
   checkedDisabledPressables.length,
   expectedDisabledPressableCount,
@@ -674,6 +874,15 @@ let report = {
   checkedElementCount: checkedElements.length,
   counts,
   checkedElements,
+  checkedPressableActionCount: checkedPressableActions.length,
+  checkedPressableActionCategoryCounts: checkedPressableActions.reduce<Record<PressableActionCategory, number>>(
+    (summary, action) => ({
+      ...summary,
+      [action.category]: summary[action.category] + 1,
+    }),
+    { ...expectedPressableActionCategoryCounts, ...Object.fromEntries(Object.keys(expectedPressableActionCategoryCounts).map((key) => [key, 0])) },
+  ),
+  checkedPressableActions,
   checkedDisabledPressableCount: checkedDisabledPressables.length,
   checkedDisabledPressables,
   checkedEnabledPressableExceptionCount: checkedEnabledPressableExceptions.length,
@@ -686,6 +895,7 @@ let report = {
   completionBoundary,
   assertions: [
     "all Pressable controls expose accessibility labels and button roles",
+    "all Pressable onPress handlers are inventoried and classified by feedback behavior",
     "all disabled Pressable controls expose accessibility disabled state",
     "only ColorCodeInput suggestion options omit an explicit disabled prop, and they are rendered behind the parent disabled gate",
     "all modals expose request-close handlers, labelled roots, and modal accessibility boundaries",

@@ -2083,10 +2083,18 @@ const expectedInteractiveAccessibilityCounts = {
 } as const;
 const expectedInteractiveAccessibilityMatrix = {
   checkedElementCount: 92,
+  checkedPressableActionCount: 74,
   checkedDisabledPressableCount: 72,
   checkedEnabledPressableExceptionCount: 2,
   checkedModalCount: 6,
   checkedLiveRegionCount: 6,
+} as const;
+const expectedInteractiveAccessibilityPressableActionCategoryCounts = {
+  "async-feedback-covered": 28,
+  "sync-visible-feedback-or-navigation": 43,
+  "guarded-rendered-option": 1,
+  "immediate-gesture-control": 1,
+  "busy-feedback-exception": 1,
 } as const;
 const expectedInteractiveAccessibilityLiveRegionLabels = [
   "操作通知",
@@ -2098,6 +2106,7 @@ const expectedInteractiveAccessibilityLiveRegionLabels = [
 ] as const;
 const expectedInteractiveAccessibilityAssertions = [
   "all Pressable controls expose accessibility labels and button roles",
+  "all Pressable onPress handlers are inventoried and classified by feedback behavior",
   "all disabled Pressable controls expose accessibility disabled state",
   "only ColorCodeInput suggestion options omit an explicit disabled prop, and they are rendered behind the parent disabled gate",
   "all modals expose request-close handlers, labelled roots, and modal accessibility boundaries",
@@ -6598,6 +6607,14 @@ const interactiveAccessibilityReport = JSON.parse(readText("docs/test-cases/inte
     line: number;
     kind: string;
     label: string;
+  }>;
+  checkedPressableActionCount: number;
+  checkedPressableActionCategoryCounts: Record<string, number>;
+  checkedPressableActions: Array<{
+    line: number;
+    label: string;
+    onPress: string;
+    category: string;
   }>;
   checkedDisabledPressableCount: number;
   checkedDisabledPressables: Array<{
@@ -12389,6 +12406,7 @@ assert.deepEqual(
 assert.deepEqual(
   {
     checkedElementCount: interactiveAccessibilityReport.checkedElementCount,
+    checkedPressableActionCount: interactiveAccessibilityReport.checkedPressableActionCount,
     checkedDisabledPressableCount: interactiveAccessibilityReport.checkedDisabledPressableCount,
     checkedEnabledPressableExceptionCount: interactiveAccessibilityReport.checkedEnabledPressableExceptionCount,
     checkedModalCount: interactiveAccessibilityReport.checkedModalCount,
@@ -12396,6 +12414,25 @@ assert.deepEqual(
   },
   expectedInteractiveAccessibilityMatrix,
   "interactive accessibility coverage matrix changed unexpectedly",
+);
+assert.equal(
+  interactiveAccessibilityReport.checkedPressableActionCount,
+  interactiveAccessibilityReport.counts.Pressable,
+  "interactive accessibility report must classify every Pressable onPress handler",
+);
+assert.equal(
+  interactiveAccessibilityReport.checkedPressableActionCount,
+  interactiveAccessibilityReport.checkedPressableActions.length,
+  "interactive accessibility report Pressable action count must match checked actions",
+);
+assert.deepEqual(
+  interactiveAccessibilityReport.checkedPressableActionCategoryCounts,
+  expectedInteractiveAccessibilityPressableActionCategoryCounts,
+  "interactive accessibility Pressable action category counts changed unexpectedly",
+);
+assert(
+  interactiveAccessibilityReport.checkedPressableActions.every((action) => action.onPress.length > 0 && action.category.length > 0),
+  "interactive accessibility Pressable action inventory must include onPress and feedback category for every row",
 );
 assert(
   interactiveAccessibilityReport.checkedDisabledPressableCount ===
