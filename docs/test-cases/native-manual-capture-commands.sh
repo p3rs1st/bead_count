@@ -262,7 +262,7 @@ validate_gate_values
 echo "Native rerun gate: blocked_until_new_native_target_signal"
 echo "Repeat blocked native attempts: false"
 echo "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
-echo "Current app source fingerprint (sha256): 2a93e48b2f1ec482a6fa506e4e9279bfeaf7dc0d3fa168c980d51a7fce8f9a29"
+echo "Current app source fingerprint (sha256): ab3f17b5f3455e35f153d8968f4d013d33f612c4c5b5de75900a921913096f3f"
 echo "App source fingerprint files: App.tsx, app.json, package.json, package-lock.json, tsconfig.json, src/lib/files.ts, src/lib/inventory.ts, src/lib/palette.ts, src/lib/patternRecognition.ts, src/lib/storage.ts, src/lib/types.ts"
 echo "Acceptable new native target signals:"
 echo '- An adb device reports state=device and can launch the app UI.'

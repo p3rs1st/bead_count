@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-23T14:46:03.450Z",
+  "generatedAt": "2026-08-23T16:27:17.835Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-design-system.ts",
-      "sha256": "78378bb0f7c681dfa8913a0f435b99962ee876faa308cf5a70beb718d790075e"
+      "sha256": "87404e4126f4d11ad057d4d607cc022a01f9dfb98eff79f854857fcb3a91019b"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "d9b4c6d3fd4a9a3e43064c3a6e97c2ff19e3f2626a618b49136fdbc644ac340e"
+      "sha256": "5e9a1d6ba19b91b67df9d342dce892fa0673c48aab669e491ae20d82fe2f9af3"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -64,7 +64,7 @@
       "bottom tabs expose pressed visual feedback without changing busy-disabled state",
       "inventory cells and account cards expose pressed feedback without hiding dynamic inventory color",
       "pattern action buttons expose pressed visual feedback without changing busy-disabled state",
-      "color-code suggestion options expose pressed visual feedback while keeping stable row height",
+      "color-code suggestion options expose pressed and selected visual feedback while keeping stable row height",
       "data transfer, utility, pagination, notice, and confirmation buttons expose pressed visual feedback without changing disabled state",
       "shared button, chip, and tab labels center and shrink text inside stable touch targets",
       "bottom tab labels and meta counts stay single-line and font-fit inside stable touch targets",

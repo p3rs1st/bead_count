@@ -2110,6 +2110,7 @@ const expectedInteractiveAccessibilityAssertions = [
   "all Pressable controls expose accessibility hints and disabled state metadata",
   "all Pressable onPress handlers are inventoried and classified by feedback behavior",
   "Pressable controls do not duplicate the same action across onPressIn and onPress",
+  "color-code suggestion options expose current-value selected state",
   "only registered enabled-only Pressable controls omit an explicit disabled prop",
   "all modals expose request-close handlers, labelled roots, and modal accessibility boundaries",
   "dynamic single preview, query result, batch preview, low-stock, and notice panels expose polite live regions",
@@ -4947,7 +4948,7 @@ const expectedAccessibilityStateEvidence = [
   {
     id: "color-suggestion-menu",
     requirement: "color suggestion menus remain tappable without a full-screen modal intercepting later controls",
-    sourceCheckCount: 43,
+    sourceCheckCount: 47,
   },
   {
     id: "input-purpose-labels",
@@ -5715,7 +5716,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "inventory-feedback",
-    sourceCheckCount: 264,
+    sourceCheckCount: 268,
     reportEvidenceCount: 2,
     reportCount: 4,
     checkedItemCount: 73,
@@ -6922,7 +6923,7 @@ const expectedDesignSystemStableDimensions = [
   "bottom tabs expose pressed visual feedback without changing busy-disabled state",
   "inventory cells and account cards expose pressed feedback without hiding dynamic inventory color",
   "pattern action buttons expose pressed visual feedback without changing busy-disabled state",
-  "color-code suggestion options expose pressed visual feedback while keeping stable row height",
+  "color-code suggestion options expose pressed and selected visual feedback while keeping stable row height",
   "data transfer, utility, pagination, notice, and confirmation buttons expose pressed visual feedback without changing disabled state",
   "shared button, chip, and tab labels center and shrink text inside stable touch targets",
   "bottom tab labels and meta counts stay single-line and font-fit inside stable touch targets",

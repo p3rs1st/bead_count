@@ -1787,6 +1787,7 @@ function ColorCodeInput({ label, codeKind, accessibilityLabel, accessibilityHint
         .slice(0, 80);
     })()
     : [];
+  const selectedSuggestionValue = codeKind === 'coco' ? normalizeCocoCode(value) : normalizeMardCode(value);
 
   return (
     <View style={styles.comboBox}>
@@ -1830,24 +1831,36 @@ function ColorCodeInput({ label, codeKind, accessibilityLabel, accessibilityHint
             onSubmitEditing={onBlur}
           />
           <ScrollView keyboardShouldPersistTaps="handled" style={styles.suggestionMenu}>
-            {suggestions.length ? suggestions.map((option) => (
-              <Pressable
-                key={option.value}
-                style={({ pressed }) => [styles.suggestionItem, pressed && styles.suggestionItemPressed]}
-                accessibilityRole="button"
-                accessibilityLabel={`${label} 色号 ${option.value}`}
-                accessibilityHint="填入此色号并关闭建议列表；不会改变库存数量。"
-                accessibilityState={{ disabled: false }}
-                onPress={() => {
-                  onChangeText(option.value);
-                  onBlur();
-                }}
-              >
-                <Text style={styles.suggestionText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
-                  {option.value}
-                </Text>
-              </Pressable>
-            )) : (
+            {suggestions.length ? suggestions.map((option) => {
+              const selected = option.value === selectedSuggestionValue;
+              return (
+                <Pressable
+                  key={option.value}
+                  style={({ pressed }) => [
+                    styles.suggestionItem,
+                    selected && styles.suggestionItemSelected,
+                    pressed && styles.suggestionItemPressed,
+                  ]}
+                  accessibilityRole="button"
+                  accessibilityLabel={`${label} 色号 ${option.value}${selected ? '，当前输入' : ''}`}
+                  accessibilityHint="填入此色号并关闭建议列表；不会改变库存数量。"
+                  accessibilityState={{ selected, disabled: false }}
+                  onPress={() => {
+                    onChangeText(option.value);
+                    onBlur();
+                  }}
+                >
+                  <Text
+                    style={[styles.suggestionText, selected && styles.suggestionTextSelected]}
+                    numberOfLines={1}
+                    adjustsFontSizeToFit
+                    minimumFontScale={0.75}
+                  >
+                    {option.value}
+                  </Text>
+                </Pressable>
+              );
+            }) : (
               <View style={styles.suggestionItem}>
                 <Text style={styles.suggestionMutedText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                   无匹配色号，可继续手动输入
@@ -8450,6 +8463,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     zIndex: 43,
   },
+  suggestionItemSelected: {
+    backgroundColor: '#E8F1FF',
+  },
   suggestionItemPressed: {
     backgroundColor: '#F0F6FF',
   },
@@ -8457,6 +8473,10 @@ const styles = StyleSheet.create({
     color: '#1C242C',
     fontSize: 14,
     fontWeight: '600',
+  },
+  suggestionTextSelected: {
+    color: '#0D47A1',
+    fontWeight: '800',
   },
   suggestionMutedText: {
     color: '#7A8794',

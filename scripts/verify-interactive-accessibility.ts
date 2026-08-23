@@ -357,9 +357,12 @@ for (const { block, line } of blocks(/<Pressable[\s\S]*?<\/Pressable>/gu)) {
     });
   } else {
     const isColorSuggestionOption =
-      block.includes("style={({ pressed }) => [styles.suggestionItem, pressed && styles.suggestionItemPressed]}") &&
-      block.includes('accessibilityLabel={`${label} 色号 ${option.value}`}') &&
+      block.includes("selected && styles.suggestionItemSelected") &&
+      block.includes("pressed && styles.suggestionItemPressed") &&
+      block.includes("accessibilityState={{ selected, disabled: false }}") &&
+      block.includes("accessibilityLabel={`${label} 色号 ${option.value}${selected ? '，当前输入' : ''}`}") &&
       block.includes("onChangeText(option.value);") &&
+      appSource.includes("const selectedSuggestionValue = codeKind === 'coco' ? normalizeCocoCode(value) : normalizeMardCode(value);") &&
       appSource.includes("const isSuggestionOpen = focused && !disabled;") &&
       appSource.includes("{isSuggestionOpen ? (");
     const isBusyNoticeCloseButton =
@@ -926,6 +929,7 @@ let report = {
     "all Pressable controls expose accessibility hints and disabled state metadata",
     "all Pressable onPress handlers are inventoried and classified by feedback behavior",
     "Pressable controls do not duplicate the same action across onPressIn and onPress",
+    "color-code suggestion options expose current-value selected state",
     "only registered enabled-only Pressable controls omit an explicit disabled prop",
     "all modals expose request-close handlers, labelled roots, and modal accessibility boundaries",
     "dynamic single preview, query result, batch preview, low-stock, and notice panels expose polite live regions",
