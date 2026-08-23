@@ -3680,6 +3680,7 @@ const expectedNativeCaseEvidenceNegativeSourceSnapshotFiles = [
 ] as const;
 const expectedNativeCaseEvidenceQueuePreflightSourceSnapshotFiles = [
   "scripts/verify-native-case-evidence-queue-preflight.ts",
+  "scripts/nativeManualMutationLock.ts",
   "scripts/stableGeneratedReport.ts",
   "scripts/capture-native-case-evidence.ts",
   "scripts/native-manual-prompts.ts",

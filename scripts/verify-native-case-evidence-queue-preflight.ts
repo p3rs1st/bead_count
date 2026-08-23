@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { acquireNativeManualMutationLock } from "./nativeManualMutationLock";
 import { nativeManualCompletionBlockedUntil } from "./nativeManualCompletionBoundary";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
@@ -42,6 +43,7 @@ const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-case-evidence-queue-prefligh
 const QUEUE_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-execution-queue-report.json");
 const CAPTURE_REPORT_PATH = path.join(ARTIFACT_DIR, "native-case-evidence-capture-report.json");
 const MANUAL_PLAN_REPORT_PATH = path.join(ARTIFACT_DIR, "manual-native-plan-report.json");
+const releaseMutationLock = acquireNativeManualMutationLock("verify-native-case-evidence-queue-preflight");
 
 const sha256Path = (filePath: string) => createHash("sha256").update(readFileSync(filePath)).digest("hex");
 const sha256File = (relativePath: string) => sha256Path(path.join(process.cwd(), relativePath));
@@ -52,6 +54,7 @@ const allowedEnvNames = new Set(["CASE_ID", "CAPTURE_LABEL", "CAPTURE_VIDEO", "C
 const buildSourceSnapshots = () =>
   [
     "scripts/verify-native-case-evidence-queue-preflight.ts",
+    "scripts/nativeManualMutationLock.ts",
     "scripts/stableGeneratedReport.ts",
     "scripts/capture-native-case-evidence.ts",
     "scripts/native-manual-prompts.ts",
@@ -97,6 +100,7 @@ const commandWithoutCaptureVideo = (command: string) =>
     .filter((token) => token !== "CAPTURE_VIDEO=1")
     .join(" ");
 
+const runPreflight = () => {
 assert(existsSync(QUEUE_REPORT_PATH), "native-manual-execution-queue-report.json is missing");
 assert(existsSync(CAPTURE_REPORT_PATH), "native-case-evidence-capture-report.json is missing");
 assert(existsSync(MANUAL_PLAN_REPORT_PATH), "manual-native-plan-report.json is missing");
@@ -319,3 +323,10 @@ writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 console.log(
   `Native case evidence queue preflight passed: ${positiveResults.length} commands, ${missingVideoResults.length} required-video negative checks.`,
 );
+};
+
+try {
+  runPreflight();
+} finally {
+  releaseMutationLock();
+}

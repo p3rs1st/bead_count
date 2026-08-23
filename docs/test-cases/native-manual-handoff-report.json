@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-23T11:20:49.015Z",
+  "generatedAt": "2026-08-23T11:47:41.168Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
@@ -19,7 +19,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "14d3a48088ac7b4e13d882c1763c55aff2173b31799cbb9fbbe4398f804a05b3"
+      "sha256": "4c5d40ada40cc525f23728f750b0cc09004c6e96bfccfb59b2b7ba31d226aacb"
     },
     {
       "file": "scripts/verify-native-target-handoff-consistency.ts",
@@ -103,7 +103,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "959472d1891fb42274e6ae7a9856cf8d8f8b35d28459685ea01c30f02904048c"
+      "sha256": "93c65dad221a4cd1fcc441e53efbbb9e2387f041286a2d423d6285605fa7ae7d"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -111,15 +111,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "559706d5aee7098256453d2f2772212400099805988492a138fa01fb13160950"
+      "sha256": "a0fd0bf134eebc62df32fe4d1c0b92a9ac1a94fe2e93f08fba4076939f0fbc44"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "9ed86748e35db7f6f27c9e8f85587f7fe0383d85bd363b4d57cd3d6ec0304dba"
+      "sha256": "465c49a9654918fba6277ab09bb7704f0617557c235e8c7f6ce46161c23e3588"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "e2b24528e75aa813a3512572691758820beefa695fd63761d36ebe99ae4b9cbc"
+      "sha256": "454890104a98add8f5716b81b8e40fdc733dbfcbf177fb5e8d11aa480ad73828"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -2290,7 +2290,7 @@
   },
   "caseEvidenceCapture": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
-    "result": "native_rerun_gate_closed_for_case_capture",
+    "result": "no_case_selected_for_native_case_capture",
     "manualCasesStillRequired": true,
     "commandExamples": {
       "native-pattern-generated-grid": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",

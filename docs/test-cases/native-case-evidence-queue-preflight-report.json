@@ -1,9 +1,13 @@
 {
-  "generatedAt": "2026-08-23T11:11:29.296Z",
+  "generatedAt": "2026-08-23T11:45:37.797Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-case-evidence-queue-preflight.ts",
-      "sha256": "5c1ed5efd208568810dedd8bf6cc1507432de41657025ecafbdbd88da4cae5a3"
+      "sha256": "fab51317599bad0a5bba78d5beeb53bd9701195a2f3448fb9172330106e4ba29"
+    },
+    {
+      "file": "scripts/nativeManualMutationLock.ts",
+      "sha256": "42990bb7a8fa63a2f73a272069ac3564a73bff13258a2069d96b9ab44685969a"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -35,11 +39,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "9ed86748e35db7f6f27c9e8f85587f7fe0383d85bd363b4d57cd3d6ec0304dba"
+      "sha256": "465c49a9654918fba6277ab09bb7704f0617557c235e8c7f6ce46161c23e3588"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "7c5727c792cbd5295f9616043bc643e152ccc7a303cb728474e3232bc5d7983a"
+      "sha256": "52f37e33e88a9a2b1bee6dc92683670be2f0ffb9203e5de36d5d0f7d012be944"
     }
   ],
   "passed": true,
@@ -773,7 +777,7 @@
   ],
   "preservedReport": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
-    "sha256": "7c5727c792cbd5295f9616043bc643e152ccc7a303cb728474e3232bc5d7983a",
+    "sha256": "52f37e33e88a9a2b1bee6dc92683670be2f0ffb9203e5de36d5d0f7d012be944",
     "appSourceFingerprint": {
       "algorithm": "sha256",
       "value": "ecb3b848c169081308fb6e350721469c9becd24d00014dbb7e6c64fdc1ecf5e7",
