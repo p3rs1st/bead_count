@@ -46,6 +46,12 @@ type CheckedPressableAction = {
   category: PressableActionCategory;
 };
 
+type CheckedPressablePressIn = {
+  line: number;
+  label: string;
+  onPressIn: string;
+};
+
 type KeyboardTapPersistence = {
   handledCount: number;
   containers: string[];
@@ -72,6 +78,7 @@ const expectedDisabledPressableCount = 72;
 const expectedEnabledPressableExceptionCount = 2;
 const expectedModalCount = 6;
 const expectedLiveRegionCount = 6;
+const expectedPressablePressInHandlerCount = 0;
 const expectedPressableActionCategoryCounts: Record<PressableActionCategory, number> = {
   "async-feedback-covered": 28,
   "sync-visible-feedback-or-navigation": 43,
@@ -281,6 +288,7 @@ const checkedEnabledPressableExceptions: CheckedEnabledPressableException[] = []
 const checkedModals: CheckedModal[] = [];
 const checkedLiveRegions: CheckedLiveRegion[] = [];
 const checkedPressableActions: CheckedPressableAction[] = [];
+const checkedPressablePressInHandlers: CheckedPressablePressIn[] = [];
 const issues: string[] = [];
 
 for (const { block, line } of blocks(/<Modal[\s\S]*?<\/Modal>/gu)) {
@@ -304,6 +312,7 @@ for (const { block, line } of blocks(/<Modal[\s\S]*?<\/Modal>/gu)) {
 for (const { block, line } of blocks(/<Pressable[\s\S]*?<\/Pressable>/gu)) {
   const label = extractLabel(block);
   const onPress = extractBracedExpression(block, "onPress={")?.replace(/\s+/g, " ") ?? "";
+  const onPressIn = extractBracedExpression(block, "onPressIn={")?.replace(/\s+/g, " ") ?? "";
   const actionCategory = pressableActionCategoryByOnPress.get(onPress);
   if (!label) {
     issues.push(`${line} Pressable is missing an accessibilityLabel`);
@@ -320,6 +329,12 @@ for (const { block, line } of blocks(/<Pressable[\s\S]*?<\/Pressable>/gu)) {
       onPress,
       category: actionCategory,
     });
+  }
+  if (onPressIn) {
+    checkedPressablePressInHandlers.push({ line, label, onPressIn });
+    if (onPressIn === onPress) {
+      issues.push(`${line} Pressable binds ${onPress} to both onPressIn and onPress`);
+    }
   }
   if (!block.includes('accessibilityRole="button"')) {
     issues.push(`${line} Pressable is missing accessibilityRole="button"`);
@@ -461,6 +476,11 @@ assert.equal(
   checkedLiveRegions.length,
   expectedLiveRegionCount,
   "interactive accessibility live-region count changed unexpectedly",
+);
+assert.equal(
+  checkedPressablePressInHandlers.length,
+  expectedPressablePressInHandlerCount,
+  "interactive accessibility Pressable onPressIn handler count changed unexpectedly",
 );
 assert(
   ["单色预览", "查询颜色结果", "批量预览", "低库存预警", "操作通知"].every((label) =>
@@ -883,6 +903,8 @@ let report = {
     { ...expectedPressableActionCategoryCounts, ...Object.fromEntries(Object.keys(expectedPressableActionCategoryCounts).map((key) => [key, 0])) },
   ),
   checkedPressableActions,
+  checkedPressablePressInHandlerCount: checkedPressablePressInHandlers.length,
+  checkedPressablePressInHandlers,
   checkedDisabledPressableCount: checkedDisabledPressables.length,
   checkedDisabledPressables,
   checkedEnabledPressableExceptionCount: checkedEnabledPressableExceptions.length,
@@ -896,6 +918,7 @@ let report = {
   assertions: [
     "all Pressable controls expose accessibility labels and button roles",
     "all Pressable onPress handlers are inventoried and classified by feedback behavior",
+    "Pressable controls do not duplicate the same action across onPressIn and onPress",
     "all disabled Pressable controls expose accessibility disabled state",
     "only ColorCodeInput suggestion options omit an explicit disabled prop, and they are rendered behind the parent disabled gate",
     "all modals expose request-close handlers, labelled roots, and modal accessibility boundaries",

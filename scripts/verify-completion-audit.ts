@@ -2084,6 +2084,7 @@ const expectedInteractiveAccessibilityCounts = {
 const expectedInteractiveAccessibilityMatrix = {
   checkedElementCount: 92,
   checkedPressableActionCount: 74,
+  checkedPressablePressInHandlerCount: 0,
   checkedDisabledPressableCount: 72,
   checkedEnabledPressableExceptionCount: 2,
   checkedModalCount: 6,
@@ -2107,6 +2108,7 @@ const expectedInteractiveAccessibilityLiveRegionLabels = [
 const expectedInteractiveAccessibilityAssertions = [
   "all Pressable controls expose accessibility labels and button roles",
   "all Pressable onPress handlers are inventoried and classified by feedback behavior",
+  "Pressable controls do not duplicate the same action across onPressIn and onPress",
   "all disabled Pressable controls expose accessibility disabled state",
   "only ColorCodeInput suggestion options omit an explicit disabled prop, and they are rendered behind the parent disabled gate",
   "all modals expose request-close handlers, labelled roots, and modal accessibility boundaries",
@@ -6615,6 +6617,12 @@ const interactiveAccessibilityReport = JSON.parse(readText("docs/test-cases/inte
     label: string;
     onPress: string;
     category: string;
+  }>;
+  checkedPressablePressInHandlerCount: number;
+  checkedPressablePressInHandlers: Array<{
+    line: number;
+    label: string;
+    onPressIn: string;
   }>;
   checkedDisabledPressableCount: number;
   checkedDisabledPressables: Array<{
@@ -12407,6 +12415,7 @@ assert.deepEqual(
   {
     checkedElementCount: interactiveAccessibilityReport.checkedElementCount,
     checkedPressableActionCount: interactiveAccessibilityReport.checkedPressableActionCount,
+    checkedPressablePressInHandlerCount: interactiveAccessibilityReport.checkedPressablePressInHandlerCount,
     checkedDisabledPressableCount: interactiveAccessibilityReport.checkedDisabledPressableCount,
     checkedEnabledPressableExceptionCount: interactiveAccessibilityReport.checkedEnabledPressableExceptionCount,
     checkedModalCount: interactiveAccessibilityReport.checkedModalCount,
@@ -12433,6 +12442,16 @@ assert.deepEqual(
 assert(
   interactiveAccessibilityReport.checkedPressableActions.every((action) => action.onPress.length > 0 && action.category.length > 0),
   "interactive accessibility Pressable action inventory must include onPress and feedback category for every row",
+);
+assert.equal(
+  interactiveAccessibilityReport.checkedPressablePressInHandlerCount,
+  expectedInteractiveAccessibilityMatrix.checkedPressablePressInHandlerCount,
+  "interactive accessibility Pressable onPressIn handler count changed unexpectedly",
+);
+assert.equal(
+  interactiveAccessibilityReport.checkedPressablePressInHandlerCount,
+  interactiveAccessibilityReport.checkedPressablePressInHandlers.length,
+  "interactive accessibility report Pressable onPressIn count must match checked handlers",
 );
 assert(
   interactiveAccessibilityReport.checkedDisabledPressableCount ===

@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-23T13:04:39.492Z",
+  "generatedAt": "2026-08-23T13:26:47.097Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interactive-accessibility.ts",
-      "sha256": "6536dc647d8ccc28ea23a1e813f285fec0b2b8e860dc4dc954b958518d004583"
+      "sha256": "553f5a3f616ab342c7c2965c6aefa87ac39edfd869694ad9477f0f0c5bdc68fb"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "eb2893ef1b1203dc73c18a0e4fd30bd60cee1609e35b72d8a1c0b263242976b6"
+      "sha256": "dc0a32e5366bb19bf7a3ff0d997453a2295f2b696a104ee09f2756a957c70b2f"
     }
   ],
   "checkedElementCount": 92,
@@ -939,6 +939,8 @@
       "category": "sync-visible-feedback-or-navigation"
     }
   ],
+  "checkedPressablePressInHandlerCount": 0,
+  "checkedPressablePressInHandlers": [],
   "checkedDisabledPressableCount": 72,
   "checkedDisabledPressables": [
     {
@@ -1407,6 +1409,7 @@
   "assertions": [
     "all Pressable controls expose accessibility labels and button roles",
     "all Pressable onPress handlers are inventoried and classified by feedback behavior",
+    "Pressable controls do not duplicate the same action across onPressIn and onPress",
     "all disabled Pressable controls expose accessibility disabled state",
     "only ColorCodeInput suggestion options omit an explicit disabled prop, and they are rendered behind the parent disabled gate",
     "all modals expose request-close handlers, labelled roots, and modal accessibility boundaries",

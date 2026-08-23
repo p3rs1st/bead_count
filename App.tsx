@@ -8189,7 +8189,6 @@ function AppContent() {
               accessibilityState={{ disabled: isBusy, busy: isBusy }}
               accessibilityLabel={zoomedPatternCloseAccessibilityLabel}
               accessibilityHint={zoomedPatternCloseAccessibilityHint}
-              onPressIn={closeZoomedPattern}
               onPress={closeZoomedPattern}
             >
               <Text
