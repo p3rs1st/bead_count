@@ -3229,6 +3229,8 @@ const expectedNativeManualSessionScriptSourceSnapshotFiles = [
 ] as const;
 const expectedNativeManualSessionScriptAssertions = [
   "generated session shell defaults to plan-only dry-run mode",
+  "generated session shell is written with executable permissions for direct native/manual use",
+  "generated session shell can run plan dry-run directly through its executable entrypoint",
   "generated session shell requires RUN_NATIVE_SESSION=1 before executing preparation, capture, or finalization commands",
   "generated session shell executes parsed session commands directly without bash -lc",
   "generated session shell rejects unsupported or duplicated parsed commands before execution",
@@ -8693,6 +8695,7 @@ const nativeManualCaptureCommandsReport = JSON.parse(
   script: {
     file: string;
     sha256: string;
+    executable: boolean;
     lineCount: number;
     defaultMode: string;
     executionGate: string;
@@ -9037,6 +9040,20 @@ const nativeManualSessionScriptReport = JSON.parse(
     shortcutExcludedCasesOmitted: boolean;
     expectedCommandCount: number;
     shortcutExcludedCaseIds: string[];
+  };
+  directExecutablePlanDryRun: {
+    name: string;
+    command: string;
+    env: Record<string, string>;
+    exitCode: number | null;
+    signal: NodeJS.Signals | null;
+    planOutputPrinted: boolean;
+    connectedDeviceQuickStartPrinted: boolean;
+    finalizationHandoffPrinted: boolean;
+    completionAuditGuidancePrinted: boolean;
+    skippedDevicePhaseExecution: boolean;
+    stdoutTail: string[];
+    stderrTail: string[];
   };
   dryRunChecks: Array<{
     name: string;
@@ -19240,6 +19257,11 @@ assert.equal(
   nativeManualSessionScript.split(/\r?\n/).length,
   "native manual session script line count is stale",
 );
+assert.equal(
+  nativeManualSessionScriptReport.script.executable,
+  true,
+  "native manual session script must be executable for direct native/manual use",
+);
 assert.equal(nativeManualSessionScriptReport.script.defaultMode, "plan-only", "native manual session script must default to plan-only");
 assert.equal(
   nativeManualSessionScriptReport.script.executionGate,
@@ -19475,6 +19497,39 @@ assert.deepEqual(
     { name: "unknown-phase", exitCode: 1 },
   ],
   "native manual session script dry-run checks changed unexpectedly",
+);
+assert.deepEqual(
+  {
+    name: nativeManualSessionScriptReport.directExecutablePlanDryRun.name,
+    command: nativeManualSessionScriptReport.directExecutablePlanDryRun.command,
+    env: nativeManualSessionScriptReport.directExecutablePlanDryRun.env,
+    exitCode: nativeManualSessionScriptReport.directExecutablePlanDryRun.exitCode,
+  },
+  {
+    name: "direct-executable-plan",
+    command: "docs/test-cases/native-manual-device-session.sh",
+    env: { RUN_NATIVE_SESSION: "0" },
+    exitCode: 0,
+  },
+  "native manual session script report must cover direct executable plan dry-run entrypoint",
+);
+assert.equal(
+  nativeManualSessionScriptReport.directExecutablePlanDryRun.signal,
+  null,
+  "direct executable session plan must exit without a signal",
+);
+assert.deepEqual(
+  nativeManualSessionScriptReport.directExecutablePlanDryRun.stderrTail,
+  [],
+  "direct executable session plan must not write stderr",
+);
+assert(
+  nativeManualSessionScriptReport.directExecutablePlanDryRun.planOutputPrinted &&
+    nativeManualSessionScriptReport.directExecutablePlanDryRun.connectedDeviceQuickStartPrinted &&
+    nativeManualSessionScriptReport.directExecutablePlanDryRun.finalizationHandoffPrinted &&
+    nativeManualSessionScriptReport.directExecutablePlanDryRun.completionAuditGuidancePrinted &&
+    nativeManualSessionScriptReport.directExecutablePlanDryRun.skippedDevicePhaseExecution,
+  "direct executable session plan must print plan guidance without executing device phases",
 );
 assert(
   nativeManualSessionScript.includes("NATIVE_SESSION_PHASE=prepare") &&

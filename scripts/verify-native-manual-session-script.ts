@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { chmodSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { nativeManualCompletionBlockedUntil } from "./nativeManualCompletionBoundary";
 import { nativeManualResultArtifactCommands, nativeManualResultArtifacts } from "./nativeManualResultArtifacts";
@@ -430,6 +430,8 @@ const sourceSnapshotPaths = [
 ] as const;
 const assertions = [
   "generated session shell defaults to plan-only dry-run mode",
+  "generated session shell is written with executable permissions for direct native/manual use",
+  "generated session shell can run plan dry-run directly through its executable entrypoint",
   "generated session shell requires RUN_NATIVE_SESSION=1 before executing preparation, capture, or finalization commands",
   "generated session shell executes parsed session commands directly without bash -lc",
   "generated session shell rejects unsupported or duplicated parsed commands before execution",
@@ -1665,9 +1667,31 @@ assert(!sessionScript.includes('bash -lc "$command"'), "session script must not 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
 writeFileSync(SESSION_SCRIPT_PATH, sessionScript);
 chmodSync(SESSION_SCRIPT_PATH, 0o755);
+const sessionScriptExecutable = Boolean(statSync(SESSION_SCRIPT_PATH).mode & 0o111);
+assert(sessionScriptExecutable, "session script must be executable for direct native/manual use");
+const sessionScriptRelativePath = path.relative(process.cwd(), SESSION_SCRIPT_PATH);
 
 const dryRun = runSessionScript();
 assert.equal(dryRun.status, 0, `session script plan dry-run must pass: ${dryRun.stderr}`);
+const directExecutablePlanDryRun = spawnSync(sessionScriptRelativePath, [], {
+  cwd: process.cwd(),
+  encoding: "utf8",
+  timeout: 30000,
+  env: { ...process.env, RUN_NATIVE_SESSION: "0" },
+});
+assert.equal(
+  directExecutablePlanDryRun.status,
+  0,
+  `session script direct executable plan dry-run must pass: ${directExecutablePlanDryRun.stderr}`,
+);
+assert.equal(directExecutablePlanDryRun.stderr.trim(), "", "session script direct executable plan dry-run must not write stderr");
+assert(
+  directExecutablePlanDryRun.stdout.includes("Native/manual status: missing_native_manual_evidence") &&
+    directExecutablePlanDryRun.stdout.includes("Connected-device quick start:") &&
+    directExecutablePlanDryRun.stdout.includes("Finalization handoff:") &&
+    !directExecutablePlanDryRun.stdout.includes("[dry-run] npm run test:native-device-evidence"),
+  "session script direct executable entrypoint must print the default plan without executing device phases",
+);
 const npmSessionDryRun = spawnSync(process.platform === "win32" ? "npm.cmd" : "npm", ["run", "native-manual-session"], {
   cwd: process.cwd(),
   encoding: "utf8",
@@ -2411,6 +2435,7 @@ let report = {
   script: {
     file: path.relative(process.cwd(), SESSION_SCRIPT_PATH),
     sha256: sha256Text(sessionScript),
+    executable: sessionScriptExecutable,
     lineCount: sessionLines.length,
     defaultMode: "plan-only",
     executionGate: "RUN_NATIVE_SESSION=1",
@@ -2477,6 +2502,20 @@ let report = {
   resultEntryCaseSummaries,
   planSummaryLines,
   staleSourceDryRunCheck,
+  directExecutablePlanDryRun: {
+    name: "direct-executable-plan",
+    command: sessionScriptRelativePath,
+    env: { RUN_NATIVE_SESSION: "0" },
+    exitCode: directExecutablePlanDryRun.status,
+    signal: directExecutablePlanDryRun.signal,
+    planOutputPrinted: directExecutablePlanDryRun.stdout.includes("Native/manual status: missing_native_manual_evidence"),
+    connectedDeviceQuickStartPrinted: directExecutablePlanDryRun.stdout.includes("Connected-device quick start:"),
+    finalizationHandoffPrinted: directExecutablePlanDryRun.stdout.includes("Finalization handoff:"),
+    completionAuditGuidancePrinted: directExecutablePlanDryRun.stdout.includes("Completion audit command: npm run test:completion-audit"),
+    skippedDevicePhaseExecution: !directExecutablePlanDryRun.stdout.includes("[dry-run] npm run test:native-device-evidence"),
+    stdoutTail: outputTail(directExecutablePlanDryRun.stdout),
+    stderrTail: outputTail(directExecutablePlanDryRun.stderr),
+  },
   commandSummary: {
     prepareCommandCount: prepareCommands.length,
     captureCommandCount: captureCommandsReport.commandCount,
