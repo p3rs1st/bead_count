@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-19T18:20:24.396Z",
+  "generatedAt": "2026-08-23T07:43:16.957Z",
   "passed": true,
   "sourceSnapshots": [
     {
@@ -120,7 +120,7 @@
     "applicationId": "com.anonymous.bead_count"
   },
   "observedAttempt": {
-    "observedAt": "2026-08-19",
+    "observedAt": "2026-08-23",
     "disposableDir": "/tmp/bead_count_prebuild_1786338261",
     "refresh": {
       "performed": false,
@@ -232,14 +232,14 @@
           "signal": null,
           "stdoutTail": [
             "HTTP/1.1 307 Temporary Redirect",
-            "Date: Wed, 19 Aug 2026 18:20:03 GMT",
+            "Date: Sun, 23 Aug 2026 07:42:56 GMT",
             "Content-Type: text/html; charset=UTF-8",
             "Content-Length: 169",
             "Connection: keep-alive",
             "Location: https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
             "Strict-Transport-Security: max-age=31536000; includeSubDomains; preload",
             "Server: cloudflare",
-            "CF-RAY: a2db2b8a3b09d28d-FRA"
+            "CF-RAY: a2f87bbffa9ed348-FRA"
           ],
           "stderrTail": []
         },
@@ -251,8 +251,8 @@
           "stdoutTail": [
             "http_code=307",
             "url_effective=https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
-            "remote_ip=104.16.73.101",
-            "time_total=10.735434"
+            "remote_ip=104.16.72.101",
+            "time_total=10.854917"
           ],
           "stderrTail": [
             "curl: (28) Failed to connect to github.com port 443 after 10000 ms: Timeout was reached"
@@ -264,7 +264,7 @@
           "signal": null,
           "stdoutTail": [],
           "stderrTail": [
-            "curl: (28) Failed to connect to github.com port 443 after 10001 ms: Timeout was reached"
+            "curl: (28) Failed to connect to github.com port 443 after 10000 ms: Timeout was reached"
           ]
         },
         "partialZipPath": "/home/liucaiyu/.gradle/wrapper/dists/gradle-9.3.1-bin/23ovyewtku6u96viwx3xl3oks/gradle-9.3.1-bin.zip.part",
