@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-23T11:45:05.193Z",
+  "generatedAt": "2026-08-23T12:26:39.563Z",
   "sourceSnapshots": [
     {
       "file": "scripts/capture-native-case-evidence.ts",
@@ -27,11 +27,11 @@
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "70842cda953273c5e8c4d630bae31b9cf49db4c109e74d621f116f8cc57ad853"
+      "sha256": "a7e0c71034cde5ba512ba3c0e046a84d809bc7d61244c64070d961628b2e0e9d"
     },
     {
       "file": "docs/test-cases/native-target-signal-report.json",
-      "sha256": "c9f7b53fa3b8259dd0a5ef60807176c07640efeac952142915d23b19a4b06b78"
+      "sha256": "cf49690a7047b53013f62425110abe32e9c55b993f2e31070628f88d24e24241"
     }
   ],
   "appSourceFingerprint": {
@@ -76,8 +76,8 @@
   "passed": true,
   "plan": "docs/test-cases/manual-native-plan.json",
   "caseCount": 8,
-  "selectedCaseId": "",
-  "captureLabel": "snapshot",
+  "selectedCaseId": "native-pattern-generated-grid",
+  "captureLabel": "busy",
   "rerunGate": {
     "status": "blocked_until_new_native_target_signal",
     "shouldRepeatBlockedNativeAttempts": false,
@@ -203,10 +203,10 @@
     "blockedUntil": "A native target signal is available, every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
   },
   "limitation": "This helper captures current-device artifacts for a named manual case only. It does not execute native picker, document picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it never marks manual-native-results.json cases as passed.",
-  "status": "not_requested",
+  "status": "blocked",
   "assessment": {
     "captureReady": false,
-    "result": "no_case_selected_for_native_case_capture",
-    "reason": "No CASE_ID was provided. The helper validated manual case ids and command examples without collecting case-specific evidence."
+    "result": "native_rerun_gate_closed_for_case_capture",
+    "reason": "Native rerun gate is closed; adb-backed native case capture is blocked until a new native target signal is available. Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
   }
 }
