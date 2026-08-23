@@ -40809,7 +40809,7 @@ const completionAuditMarkdown = [
   `- Incomplete deliverables blocked by native-target/manual evidence: ${localActionableGapSummary.deliverables.allIncompleteBlockedByNativeTargetOrManualEvidence}`,
   `- Incomplete prompt items blocked by native-target/manual evidence: ${localActionableGapSummary.promptChecklist.allIncompleteBlockedByNativeTargetOrManualEvidence}`,
   `- Native target signal status: ${currentNativeTargetSignalStatus.status}`,
-  `- Saved native target wait status: ${currentNativeTargetSignalStatus.waitReportStatus}`,
+  `- Historical saved native target wait status, not current completion evidence: ${currentNativeTargetSignalStatus.waitReportStatus}`,
   formatCurrentWaitRunLine(),
   formatPreservedWaitRunLine(),
   `- Native target signals: onlineAdb=${currentNativeTargetSignalStatus.onlineAdbDeviceCount}; devKvm=${currentNativeTargetSignalStatus.devKvmExists}; accel=${currentNativeTargetSignalStatus.hardwareAcceleratedEmulatorAvailable}; localSignal=${currentNativeTargetSignalStatus.localTargetSignalAvailable}`,
@@ -41377,7 +41377,7 @@ const completionAuditMarkdown = [
   `  - Command: \`${finalCompletionDecisionAudit.nextRequiredGate.command}\``,
   `  - Evidence: \`${finalCompletionDecisionAudit.nextRequiredGate.evidence}\``,
   `  - Native target signal status: ${currentNativeTargetSignalStatus.status}`,
-  `  - Saved native target wait status: ${currentNativeTargetSignalStatus.waitReportStatus}`,
+  `  - Historical saved native target wait status, not current completion evidence: ${currentNativeTargetSignalStatus.waitReportStatus}`,
   formatCurrentWaitRunLine("  -"),
   formatPreservedWaitRunLine("  -"),
   `  - Host capability evidence: \`${currentNativeTargetSignalStatus.hostCapability.evidence}\``,
@@ -42252,7 +42252,9 @@ assert(
     completionAuditMarkdown.includes(`  - \`${nativeHostCapabilityCommand}\``) &&
     completionAuditMarkdown.includes(`    - Evidence: \`${nativeHostCapabilityEvidence}\``) &&
     completionAuditMarkdown.includes(`- Native target signal status: ${currentNativeTargetSignalStatus.status}`) &&
-    completionAuditMarkdown.includes(`- Saved native target wait status: ${currentNativeTargetSignalStatus.waitReportStatus}`) &&
+    completionAuditMarkdown.includes(
+      `- Historical saved native target wait status, not current completion evidence: ${currentNativeTargetSignalStatus.waitReportStatus}`,
+    ) &&
     completionAuditMarkdown.includes(formatCurrentWaitRunLine()) &&
     completionAuditMarkdown.includes(formatPreservedWaitRunLine()) &&
     completionAuditMarkdown.includes(
@@ -43144,7 +43146,7 @@ assert(
     finalDecisionNextRequiredGateSection.includes(`  - Evidence: \`${finalCompletionDecisionAudit.nextRequiredGate.evidence}\``) &&
     finalDecisionNextRequiredGateSection.includes(`  - Native target signal status: ${currentNativeTargetSignalStatus.status}`) &&
     finalDecisionNextRequiredGateSection.includes(
-      `  - Saved native target wait status: ${currentNativeTargetSignalStatus.waitReportStatus}`,
+      `  - Historical saved native target wait status, not current completion evidence: ${currentNativeTargetSignalStatus.waitReportStatus}`,
     ) &&
     finalDecisionNextRequiredGateSection.includes(formatCurrentWaitRunLine("  -")) &&
     finalDecisionNextRequiredGateSection.includes(formatPreservedWaitRunLine("  -")) &&
