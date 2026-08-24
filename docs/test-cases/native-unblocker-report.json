@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-24T15:12:08.929Z",
+  "generatedAt": "2026-08-24T18:07:41.607Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-unblocker.ts",
@@ -15,7 +15,7 @@
     },
     {
       "file": "docs/test-cases/native-launch-attempt-report.json",
-      "sha256": "cc28844603e2f0739f190028c48c08a59300fe9bf7ee7d598d5aa545d68dbb64"
+      "sha256": "01b2d82783dbd617d7136b000bd742c2e50d5e65a277a07752658cd7c7d1fe54"
     }
   ],
   "passed": true,
@@ -39,10 +39,7 @@
     "stdoutTail": [
       "List of devices attached"
     ],
-    "stderrTail": [
-      "* daemon not running; starting now at tcp:5037",
-      "* daemon started successfully"
-    ]
+    "stderrTail": []
   },
   "adbMdns": {
     "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb mdns services",
