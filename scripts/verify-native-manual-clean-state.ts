@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { nativeManualCleanStateBoundary } from "./nativeManualCompletionBoundary";
+import { acquireNativeManualMutationLock } from "./nativeManualMutationLock";
 import { forbiddenNativeManualEvidenceFiles } from "./nativeManualProtectedArtifacts";
 import { nativeManualResultArtifactCommands, nativeManualResultArtifacts } from "./nativeManualResultArtifacts";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
@@ -90,6 +91,7 @@ const LIVE_RESULTS_PATH = path.join(process.cwd(), LIVE_RESULTS_RELATIVE_PATH);
 const DEFAULT_CANDIDATE_PATH = path.join(process.cwd(), nativeManualResultArtifacts.completedCandidate);
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-clean-state.ts",
+  "scripts/nativeManualMutationLock.ts",
   "scripts/nativeManualProtectedArtifacts.ts",
   "scripts/nativeManualResultArtifacts.ts",
   "scripts/stableGeneratedReport.ts",
@@ -125,6 +127,7 @@ const assertions = [
   "candidate init, readiness negative, and apply negative guardrail reports passed before this clean-state report",
   "execution queue, candidate-init, readiness, and apply reports agree on native/manual result artifact paths and finalization commands",
 ] as const;
+const releaseMutationLock = acquireNativeManualMutationLock("verify-native-manual-clean-state");
 
 const sha256RepoFile = (relativePath: string) =>
   createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
@@ -397,4 +400,5 @@ let report = {
 mkdirSync(ARTIFACT_DIR, { recursive: true });
 report = reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report);
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+releaseMutationLock();
 console.log("Native manual clean-state verification passed: no candidate or temporary result artifacts remain.");
