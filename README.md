@@ -26,13 +26,16 @@ Do not treat generated reports, runbooks, queue files, result-entry checklists, 
 
 ## Rollback Checkpoint
 
-The latest stable checkpoint for the refreshed local/Web/native-manual audit artifacts is:
+Current stable rollback anchors:
 
 ```bash
-git checkout checkpoint/native-manual-audit-20260825
+git tag -l 'checkpoint/*' --format='%(refname:short) %(objectname)'
 ```
 
-It points to commit `323bc7f19bf79f07d17a6603581ab081652c3887` (`test: refresh native manual audit evidence`). This checkpoint is a rollback anchor only; it does not mean the final objective is complete while `npm run test:completion-audit` still reports the `native-target-signal` gate.
+- `checkpoint/native-manual-audit-20260825` points to `323bc7f19bf79f07d17a6603581ab081652c3887` (`test: refresh native manual audit evidence`).
+- `checkpoint/readme-rollback-guidance-20260825` points to `abe1230755f924b32a8e3d17fe265cd79492c453` (`docs: record rollback checkpoint guidance`).
+
+These checkpoints are rollback anchors only; they do not mean the final objective is complete while `npm run test:completion-audit` still reports the `native-target-signal` gate.
 
 ## Main Commands
 
