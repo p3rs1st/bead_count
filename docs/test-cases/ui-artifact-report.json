@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-24T19:38:23.863Z",
+  "generatedAt": "2026-08-24T20:52:54.083Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "5be7927f03c3c29ab57a609c43dc57738bf9a21f3d313d7669e1a10057e59423"
+      "sha256": "5ad3eefdd37b652d508332e16e54e832b7599ec78210e5c201b8211eb445ba18"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "8f014ff60711c2d90ee93ca28a17a4a4efe508d27b1f080a6544ae8da0587bde"
+      "sha256": "f5823dfe6216c0e3a1bcf80d31dd9f504d88941dc764854745585e5746fb9dea"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "c9efab85e9d8c2d839cc431ba5542a39e38fa391123425b34aedc648649d2813"
+      "sha256": "05c879073a7a587c1c4a61655d0f377d2c13466c89bed6b88423cb51df0ecb73"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -71,7 +71,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 34532,
+      "bytes": 34534,
       "width": 1280,
       "height": 900
     },
@@ -79,7 +79,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 33815,
+      "bytes": 33167,
       "width": 1280,
       "height": 900
     },
@@ -103,7 +103,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 124832,
+      "bytes": 121913,
       "width": 1280,
       "height": 900
     },
@@ -143,7 +143,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 83482,
+      "bytes": 79517,
       "width": 1081,
       "height": 1999
     },
@@ -183,7 +183,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 449261,
+      "bytes": 448025,
       "width": 1081,
       "height": 1999
     },
@@ -221,7 +221,7 @@
       "file": "docs/test-cases/ui/desktop-account-management-report.json",
       "project": "desktop",
       "kind": "account-management-report",
-      "checkedCount": 83,
+      "checkedCount": 84,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -371,7 +371,7 @@
       "file": "docs/test-cases/ui/mobile-account-management-report.json",
       "project": "mobile",
       "kind": "account-management-report",
-      "checkedCount": 83,
+      "checkedCount": 84,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -1596,7 +1596,7 @@
           "mobile-account-management-report.json"
         ],
         "checkedItem": "account search result cards show the matched account, inventory, or pattern source",
-        "sourceCheckCount": 25,
+        "sourceCheckCount": 26,
         "absentSourceCheckCount": 4,
         "reportCount": 2
       },
@@ -1825,6 +1825,7 @@
           "account search narrows list by account name",
           "account search narrows list by inventory color",
           "account search narrows list by pattern name",
+          "account search result cards show matched pattern color codes when a color search hits pattern usage",
           "account search scope hint explains searchable account inventory and pattern fields",
           "account search result cards show the matched account, inventory, or pattern source",
           "account search empty state is explicit",

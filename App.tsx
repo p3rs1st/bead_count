@@ -987,15 +987,23 @@ const describeAccountSearchMatch = (
     matches.push(`库存 ${displayCode(matchedInventory.mard, matchedInventory.coco)}`);
   }
   if (matches.length < 2) {
-    const matchedPattern = accountData.patterns.find((pattern) => (
-      (normalizedNameSearch && pattern.name.toLowerCase().includes(normalizedNameSearch)) ||
-      ((normalizedMardSearch || normalizedCocoSearch) && pattern.beads.some((bead) => (
+    const matchedPatternName = normalizedNameSearch
+      ? accountData.patterns.find((pattern) => pattern.name.toLowerCase().includes(normalizedNameSearch))
+      : undefined;
+    if (matchedPatternName) {
+      matches.push(`图纸 ${matchedPatternName.name}`);
+    }
+  }
+  if (matches.length < 2 && (normalizedMardSearch || normalizedCocoSearch)) {
+    for (const pattern of accountData.patterns) {
+      const matchedPatternBead = pattern.beads.find((bead) => (
         codeMatchesSearch(bead.mard, normalizedMardSearch, normalizeMardCode) ||
         codeMatchesSearch(bead.coco, normalizedCocoSearch, normalizeCocoCode)
-      )))
-    ));
-    if (matchedPattern) {
-      matches.push(`图纸 ${matchedPattern.name}`);
+      ));
+      if (matchedPatternBead) {
+        matches.push(`图纸用色 ${displayCode(matchedPatternBead.mard, matchedPatternBead.coco)} · ${pattern.name}`);
+        break;
+      }
     }
   }
   return matches.length ? `匹配：${matches.slice(0, 2).join(' · ')}` : '';
@@ -3328,8 +3336,8 @@ function AppContent() {
   const accountSearchRestoreActionText = hasAccountSearch ? '恢复全部' : '已全部';
   const accountNameClearActionText = hasAccountNameInput ? '清空' : '无内容';
   const accountSearchClearAccessibilityLabel = hasAccountSearch ? isBusy ? '清空账号搜索，处理中' : '清空账号搜索' : '账号搜索暂无内容可清空';
-  const accountSearchInputAccessibilityHint = '按账号名称、库存色号或图纸内容筛选账号列表，只改变显示结果，不会切换当前账号或修改账号列表、库存、图纸、页面草稿。';
-  const accountSearchScopeHintText = '可按账号名称、库存 MARD/COCO 色号或图纸名称搜索，只筛选列表，不会切换当前账号或修改账号列表、库存、图纸、页面草稿。';
+  const accountSearchInputAccessibilityHint = '按账号名称、库存色号、图纸名称或图纸用色筛选账号列表，只改变显示结果，不会切换当前账号或修改账号列表、库存、图纸、页面草稿。';
+  const accountSearchScopeHintText = '可按账号名称、库存 MARD/COCO 色号、图纸名称或图纸用色搜索，只筛选列表，不会切换当前账号或修改账号列表、库存、图纸、页面草稿。';
   const accountSearchClearAccessibilityHint = hasAccountSearch ? busyClearAccessibilityHint(inputClearAccessibilityHint, '账号搜索输入') : '当前没有可清空的账号搜索输入。';
   const accountSearchRestoreAccessibilityLabel = hasAccountSearch ? isBusy ? '恢复全部账号搜索，处理中' : '恢复全部账号搜索' : '账号已显示全部搜索结果';
   const accountSearchRestoreBaseAccessibilityHint = hasAccountSearch
@@ -3518,7 +3526,7 @@ function AppContent() {
       : `共 ${state.accounts.length} 个账号`
     : '';
   const accountEmptyTitleText = `当前搜索“${accountSearchTerm}”下没有账号。`;
-  const accountEmptyActionText = '可点“恢复全部”清空账号搜索，或换一个账号名称、库存色号、图纸名称关键词；不会切换当前账号或修改账号列表、库存、图纸、页面草稿。';
+  const accountEmptyActionText = '可点“恢复全部”清空账号搜索，或换一个账号名称、库存色号、图纸名称或图纸用色关键词；不会切换当前账号或修改账号列表、库存、图纸、页面草稿。';
   const accountWindowSummaryText = formatWindowedListSummaryText(
     visibleAccounts.length,
     filteredAccounts.length,

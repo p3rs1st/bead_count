@@ -192,7 +192,9 @@ assertIncludes(appSource, "const [visibleAccountCount, setVisibleAccountCount] =
 assertIncludes(appSource, "const buildFilteredAccountRows = (", "precomputed account search rows");
 assertIncludes(appSource, "const searchMatchText = hasSearch", "precomputed account search rows");
 assertIncludes(appSource, "if (hasSearch && !searchMatchText) {", "precomputed account search rows");
-assertIncludes(appSource, "if (matches.length < 2) {\n    const matchedPattern = accountData.patterns.find((pattern) => (", "bounded account search scan");
+assertIncludes(appSource, "if (matches.length < 2) {\n    const matchedPatternName = normalizedNameSearch", "bounded account search pattern-name scan");
+assertIncludes(appSource, "if (matches.length < 2 && (normalizedMardSearch || normalizedCocoSearch)) {\n    for (const pattern of accountData.patterns) {", "bounded account search pattern-color scan");
+assertIncludes(appSource, "matches.push(`图纸用色 ${displayCode(matchedPatternBead.mard, matchedPatternBead.coco)} · ${pattern.name}`);", "account search pattern-color match source");
 assertIncludes(appSource, "const filteredAccounts = useMemo(", "precomputed account search rows");
 assertIncludes(appSource, "() => buildFilteredAccountRows(", "precomputed account search rows");
 assertIncludes(appSource, "setVisibleAccountCount(accountListInitialVisibleCount);", "account list windowing");

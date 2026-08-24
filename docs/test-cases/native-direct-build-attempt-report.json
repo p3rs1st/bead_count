@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-24T19:15:49.224Z",
+  "generatedAt": "2026-08-24T20:47:50.901Z",
   "passed": true,
   "sourceSnapshots": [
     {
@@ -8,7 +8,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "8f014ff60711c2d90ee93ca28a17a4a4efe508d27b1f080a6544ae8da0587bde"
+      "sha256": "f5823dfe6216c0e3a1bcf80d31dd9f504d88941dc764854745585e5746fb9dea"
     },
     {
       "file": "index.ts",
@@ -70,7 +70,7 @@
   "appSourceFreshness": {
     "currentAppSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "63a172be51ee74353bb088fbdd7ba4cd81c29e3f4bde4e47d8c5f9938f1ba03c",
+      "value": "5442d2de8d00071e8086d4046b5f804d24e927963ff10ef5f129513bf36351bc",
       "files": [
         "App.tsx",
         "app.json",
@@ -87,7 +87,7 @@
     },
     "builtAppSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "63a172be51ee74353bb088fbdd7ba4cd81c29e3f4bde4e47d8c5f9938f1ba03c",
+      "value": "5442d2de8d00071e8086d4046b5f804d24e927963ff10ef5f129513bf36351bc",
       "files": [
         "App.tsx",
         "app.json",
@@ -123,8 +123,8 @@
     "observedAt": "2026-08-24",
     "disposableDir": "/tmp/bead_count_prebuild_1786338261",
     "refresh": {
-      "performed": true,
-      "reason": "source_fingerprint_marker_missing_or_stale",
+      "performed": false,
+      "reason": "current_source_apks_already_present",
       "freshnessMarkerPath": "/tmp/bead_count_prebuild_1786338261/.bead-count-direct-build-fingerprint.json",
       "copiedSourceInputs": [
         "App.tsx",
@@ -139,77 +139,24 @@
         "types"
       ],
       "prebuildRun": {
-        "command": "npx expo prebuild --platform android --no-install",
+        "command": "npx expo prebuild --platform android --no-install # skipped: current_source_apks_already_present",
         "exitCode": 0,
         "signal": null,
-        "stdoutTail": [
-          "› Android package name: com.anonymous.bead_count",
-          "- Creating native directory (./android)",
-          "✔ Created native directory",
-          "- Updating package.json",
-          "✔ Updated package.json",
-          "- Running prebuild",
-          "- Running prebuild",
-          "✔ Finished prebuild"
-        ],
-        "stderrTail": [
-          "» android: userInterfaceStyle: Install expo-system-ui in your project to enable this feature."
-        ]
+        "stdoutTail": [],
+        "stderrTail": []
       },
       "debugGradleRun": {
-        "command": "./gradlew :app:assembleDebug --no-daemon --stacktrace --console=plain --info --max-workers=4",
+        "command": "./gradlew :app:assembleDebug # skipped: current_source_apks_already_present",
         "exitCode": 0,
         "signal": null,
-        "stdoutTail": [
-          "Task ':app:createDebugApkListingFileRedirect' is not up-to-date because:",
-          "  No history is available.",
-          "Resolve mutations for :app:assembleDebug (Thread[Execution worker,5,main]) started.",
-          ":app:assembleDebug (Thread[Execution worker,5,main]) started.",
-          "> Task :app:assembleDebug",
-          "Skipping task ':app:assembleDebug' as it has no actions.",
-          "Build 024f6e08-0146-44c4-9b1f-8e6b30cb5acf is closed",
-          "Build 643685b2-caa1-4b0a-9697-7f4024dbacf2 is closed",
-          "Build 4e97f62d-c560-417a-9c47-c391001cc73d is closed",
-          "AAPT2 aapt2-8.12.0-13700139-linux Daemon #0: shutdown",
-          "Build 73d43013-7d2c-4b7e-b300-98a56809e199 is closed",
-          "[Incubating] Problems report is available at: file:///tmp/bead_count_prebuild_1786338261/android/build/reports/problems/problems-report.html",
-          "Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.",
-          "You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.",
-          "For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.",
-          "BUILD SUCCESSFUL in 1m 57s",
-          "216 actionable tasks: 188 executed, 28 up-to-date",
-          "dependencies-accessors (/data00/home/liucaiyu/.gradle/caches/9.3.1/dependencies-accessors) removing files not accessed on or after Tue Aug 18 03:14:14 CST 2026.",
-          "dependencies-accessors (/data00/home/liucaiyu/.gradle/caches/9.3.1/dependencies-accessors) cleanup deleted 0 files/directories.",
-          "dependencies-accessors (/data00/home/liucaiyu/.gradle/caches/9.3.1/dependencies-accessors) cleaned up in 0.001 secs."
-        ],
+        "stdoutTail": [],
         "stderrTail": []
       },
       "releaseGradleRun": {
-        "command": "./gradlew :app:assembleRelease --no-daemon --stacktrace --console=plain --info --max-workers=4",
+        "command": "./gradlew :app:assembleRelease # skipped: current_source_apks_already_present",
         "exitCode": 0,
         "signal": null,
-        "stdoutTail": [
-          "Task ':app:createReleaseApkListingFileRedirect' is not up-to-date because:",
-          "  No history is available.",
-          "Resolve mutations for :app:assembleRelease (Thread[Execution worker,5,main]) started.",
-          ":app:assembleRelease (Thread[Execution worker,5,main]) started.",
-          "> Task :app:assembleRelease",
-          "Skipping task ':app:assembleRelease' as it has no actions.",
-          "Build 54857ea8-c8c7-49ec-adc5-ac491c6f91b0 is closed",
-          "Build 29cbac5e-99ab-47ce-84fa-49fbe3c0667f is closed",
-          "Build a1db150a-1c38-41be-8155-7d000dd18985 is closed",
-          "AAPT2 aapt2-8.12.0-13700139-linux Daemon #0: shutdown",
-          "AAPT2 aapt2-8.12.0-13700139-linux Daemon #1: shutdown",
-          "Android Lint: Disposing Uast application environment in lint classloaders [31.12.0_false, 31.12.0_true]",
-          "Build 96cecab3-8f3a-414a-88cd-eb1aeccc0a89 is closed",
-          "[Incubating] Problems report is available at: file:///tmp/bead_count_prebuild_1786338261/android/build/reports/problems/problems-report.html",
-          "Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.",
-          "You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.",
-          "For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.",
-          "BUILD SUCCESSFUL in 1m 11s",
-          "328 actionable tasks: 292 executed, 36 up-to-date",
-          "Gradle was unable to watch the file system for changes. Unable to watch same file twice via different paths: Already watching path: /tmp/bead_count_prebuild_1786338261/android."
-        ],
+        "stdoutTail": [],
         "stderrTail": []
       }
     },
@@ -224,7 +171,7 @@
       "command": "JAVA_HOME=/data00/home/liucaiyu/.local/jdks/openjdk-17-deb12/usr/lib/jvm/java-17-openjdk-amd64 PATH=\"$JAVA_HOME/bin:$PATH\" NODE_ENV=production GRADLE_OPTS='-Xmx4096m -Dorg.gradle.jvmargs=-Xmx4096m' ANDROID_HOME=/data00/home/liucaiyu/Android/Sdk ANDROID_SDK_ROOT=/data00/home/liucaiyu/Android/Sdk EXPO_NO_TELEMETRY=1 timeout --kill-after=10s 1200s ./gradlew :app:assembleDebug --no-daemon --stacktrace --console=plain --info --max-workers=4",
       "exitCode": 0,
       "result": "apk_built_with_mirrors",
-      "duration": "1m 57s",
+      "duration": "50s",
       "taskSummary": "216 actionable tasks: 188 executed, 28 up-to-date",
       "apk": {
         "path": "/tmp/bead_count_prebuild_1786338261/android/app/build/outputs/apk/debug/app-debug.apk",
@@ -232,7 +179,7 @@
         "bytes": 140444242,
         "appSourceFingerprint": {
           "algorithm": "sha256",
-          "value": "63a172be51ee74353bb088fbdd7ba4cd81c29e3f4bde4e47d8c5f9938f1ba03c",
+          "value": "5442d2de8d00071e8086d4046b5f804d24e927963ff10ef5f129513bf36351bc",
           "files": [
             "App.tsx",
             "app.json",
@@ -285,14 +232,14 @@
           "signal": null,
           "stdoutTail": [
             "HTTP/1.1 307 Temporary Redirect",
-            "Date: Mon, 24 Aug 2026 19:15:28 GMT",
+            "Date: Mon, 24 Aug 2026 20:47:29 GMT",
             "Content-Type: text/html; charset=UTF-8",
             "Content-Length: 169",
             "Connection: keep-alive",
             "Location: https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
             "Strict-Transport-Security: max-age=31536000; includeSubDomains; preload",
             "Server: cloudflare",
-            "CF-RAY: a304af946b80d938-LAX"
+            "CF-RAY: a30536645aa4fbf8-LAX"
           ],
           "stderrTail": []
         },
@@ -305,10 +252,10 @@
             "http_code=307",
             "url_effective=https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
             "remote_ip=2606:4700::6810:4865",
-            "time_total=11.021957"
+            "time_total=10.791582"
           ],
           "stderrTail": [
-            "curl: (28) Failed to connect to github.com port 443 after 10001 ms: Timeout was reached"
+            "curl: (28) Failed to connect to github.com port 443 after 10000 ms: Timeout was reached"
           ]
         },
         "githubReleaseProbe": {
@@ -335,15 +282,15 @@
       "command": "JAVA_HOME=/data00/home/liucaiyu/.local/jdks/openjdk-17-deb12/usr/lib/jvm/java-17-openjdk-amd64 PATH=\"$JAVA_HOME/bin:$PATH\" NODE_ENV=production GRADLE_OPTS='-Xmx4096m -Dorg.gradle.jvmargs=-Xmx4096m' ANDROID_HOME=/data00/home/liucaiyu/Android/Sdk ANDROID_SDK_ROOT=/data00/home/liucaiyu/Android/Sdk EXPO_NO_TELEMETRY=1 timeout --kill-after=10s 1200s ./gradlew :app:assembleRelease --no-daemon --stacktrace --console=plain --info --max-workers=4",
       "exitCode": 0,
       "result": "release_apk_built_with_embedded_js_bundle",
-      "duration": "1m 11s",
+      "duration": "1m 10s",
       "taskSummary": "328 actionable tasks: 292 executed, 36 up-to-date",
       "apk": {
         "path": "/tmp/bead_count_prebuild_1786338261/android/app/build/outputs/apk/release/app-release.apk",
         "presentAtGeneration": true,
-        "bytes": 71893731,
+        "bytes": 71893915,
         "appSourceFingerprint": {
           "algorithm": "sha256",
-          "value": "63a172be51ee74353bb088fbdd7ba4cd81c29e3f4bde4e47d8c5f9938f1ba03c",
+          "value": "5442d2de8d00071e8086d4046b5f804d24e927963ff10ef5f129513bf36351bc",
           "files": [
             "App.tsx",
             "app.json",

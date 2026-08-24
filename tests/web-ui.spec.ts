@@ -3061,7 +3061,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(restoreAccountSearchButton).toHaveAttribute("aria-disabled", "true");
   await expect(restoreAccountSearchButton).toHaveAttribute("aria-label", "账号已显示全部搜索结果");
   await expect(restoreAccountSearchButton).toContainText("已全部");
-  await expect(page.getByText("可按账号名称、库存 MARD/COCO 色号或图纸名称搜索，只筛选列表，不会切换当前账号或修改账号列表、库存、图纸、页面草稿。")).toBeVisible();
+  await expect(page.getByText("可按账号名称、库存 MARD/COCO 色号、图纸名称或图纸用色搜索，只筛选列表，不会切换当前账号或修改账号列表、库存、图纸、页面草稿。")).toBeVisible();
   await expect(page.getByText("主账号", { exact: true })).toBeVisible();
   await expect(page.getByText("备用账号", { exact: true })).toBeVisible();
   await expect(page.getByText("临时账号", { exact: true })).toBeVisible();
@@ -3153,12 +3153,13 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(page.getByLabel("当前账号搜索摘要")).toContainText("当前搜索：B2 · 2 / 4 个账号");
   await expect(currentAccountList.getByText("主账号", { exact: true })).toBeVisible();
   await expect(currentAccountList.getByText("达标账号", { exact: true })).toBeVisible();
-  await expect(currentAccountList.getByText("匹配：库存 M B2 / C F08 · 图纸 账号图纸", { exact: true })).toBeVisible();
+  await expect(currentAccountList.getByText("匹配：库存 M B2 / C F08 · 图纸用色 M B2 / C F08 · 账号图纸", { exact: true })).toBeVisible();
   await expect(currentAccountList.getByText("匹配：库存 M B2 / C F08", { exact: true })).toBeVisible();
   await expect(currentAccountList.getByText("备用账号", { exact: true })).toHaveCount(0);
   await accountSearchInput.fill("C02");
   await expect(page.getByLabel("当前账号搜索摘要")).toContainText("当前搜索：C02 · 1 / 4 个账号");
   await expect(currentAccountList.getByText("主账号", { exact: true })).toBeVisible();
+  await expect(currentAccountList.getByText("匹配：库存 M F2 / C C02 · 图纸用色 M F2 / C C02 · 账号图纸", { exact: true })).toBeVisible();
   await expect(currentAccountList.getByText("达标账号", { exact: true })).toHaveCount(0);
   await expect(currentAccountList.getByText("临时账号", { exact: true })).toHaveCount(0);
   await accountSearchInput.fill("账号图纸");
@@ -3170,7 +3171,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(page.getByLabel("当前账号搜索摘要")).toContainText("当前搜索：不存在账号 · 0 / 4 个账号");
   await expect(page.getByText("当前搜索“不存在账号”下没有账号。")).toBeVisible();
   const accountEmptyHint = page.getByLabel("账号空结果提示");
-  await expect(accountEmptyHint).toContainText("可点“恢复全部”清空账号搜索，或换一个账号名称、库存色号、图纸名称关键词；不会切换当前账号或修改账号列表、库存、图纸、页面草稿。");
+  await expect(accountEmptyHint).toContainText("可点“恢复全部”清空账号搜索，或换一个账号名称、库存色号、图纸名称或图纸用色关键词；不会切换当前账号或修改账号列表、库存、图纸、页面草稿。");
   const accountEmptyRestoreButton = accountEmptyHint.getByRole("button", { name: "恢复全部账号搜索" });
   await expect(accountEmptyRestoreButton).toBeVisible();
   await expect(accountEmptyRestoreButton).toContainText("恢复全部");
@@ -3517,6 +3518,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "account search narrows list by account name",
         "account search narrows list by inventory color",
         "account search narrows list by pattern name",
+        "account search result cards show matched pattern color codes when a color search hits pattern usage",
         "account search scope hint explains searchable account inventory and pattern fields",
         "account search result cards show the matched account, inventory, or pattern source",
         "account search empty state is explicit",
