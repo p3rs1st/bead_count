@@ -7172,13 +7172,13 @@ function AppContent() {
             <View style={styles.row}>
               <TextInput
                 style={[styles.input, styles.inventorySearchInput, isBusy && styles.disabledInput]}
-                placeholder="搜索账号、库存或图纸"
+                placeholder="搜索账号、库存或图纸用色"
                 placeholderTextColor={inputPlaceholderColor}
                 value={accountSearch}
                 onChangeText={updateAccountSearchInput}
                 editable={!isBusy}
                 onFocus={closeColorSuggestionMenu}
-                accessibilityLabel="搜索账号、库存或图纸"
+                accessibilityLabel="搜索账号、库存或图纸用色"
                 accessibilityHint={busyInputAccessibilityHint(accountSearchInputAccessibilityHint)}
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
                 autoCapitalize="none"

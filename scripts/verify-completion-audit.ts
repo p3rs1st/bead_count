@@ -12980,7 +12980,7 @@ assert.deepEqual(
   {
     colorCodeInputAction: "closeSuggestions",
     listSearchAction: "dismissKeyboard",
-    listSearchInputLabels: ["搜索库存色号", "搜索图纸或色号", "搜索账号、库存或图纸"],
+    listSearchInputLabels: ["搜索库存色号", "搜索图纸或色号", "搜索账号、库存或图纸用色"],
   },
   "TextInput disabled-state consistency report must pin mobile search-key submit behavior",
 );
@@ -12988,7 +12988,7 @@ assert.deepEqual(
   textInputDisabledConsistencyReport.searchInputErgonomics,
   {
     codeOnlyInputLabels: ["搜索库存色号"],
-    mixedNameAndCodeInputLabels: ["搜索图纸或色号", "搜索账号、库存或图纸"],
+    mixedNameAndCodeInputLabels: ["搜索图纸或色号", "搜索账号、库存或图纸用色"],
     codeOnlyAutoCapitalize: "characters",
     mixedNameAndCodeAutoCapitalize: "none",
     autoCorrect: false,
@@ -13053,7 +13053,7 @@ assert.deepEqual(
       "图纸名称",
       "搜索库存色号",
       "搜索图纸或色号",
-      "搜索账号、库存或图纸",
+      "搜索账号、库存或图纸用色",
       "新账号名称",
       "重命名账号名称",
     ],

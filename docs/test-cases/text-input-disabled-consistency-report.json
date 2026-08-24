@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-24T20:15:28.638Z",
+  "generatedAt": "2026-08-24T21:07:15.588Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-text-input-disabled-consistency.ts",
-      "sha256": "28ce207913ffadd6452ab9526cbab65abbf9f344905e626da0adba54346c6343"
+      "sha256": "21bd33319fd0c0a6c9f28669d6a2f9c7d712f97e7af1e1b7fd7af89d3edbc2c2"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "f5823dfe6216c0e3a1bcf80d31dd9f504d88941dc764854745585e5746fb9dea"
+      "sha256": "600bcb0f73d3d28f7da2d91681ce4015bb1180c9fe31410f5335e61ff319d195"
     }
   ],
   "checkedInputCount": 12,
@@ -64,7 +64,7 @@
     },
     {
       "line": 7173,
-      "label": "搜索账号、库存或图纸",
+      "label": "搜索账号、库存或图纸用色",
       "disabledCondition": "isBusy"
     },
     {
@@ -215,7 +215,7 @@
     "listSearchInputLabels": [
       "搜索库存色号",
       "搜索图纸或色号",
-      "搜索账号、库存或图纸"
+      "搜索账号、库存或图纸用色"
     ]
   },
   "searchInputErgonomics": {
@@ -224,7 +224,7 @@
     ],
     "mixedNameAndCodeInputLabels": [
       "搜索图纸或色号",
-      "搜索账号、库存或图纸"
+      "搜索账号、库存或图纸用色"
     ],
     "codeOnlyAutoCapitalize": "characters",
     "mixedNameAndCodeAutoCapitalize": "none",
@@ -279,7 +279,7 @@
       "图纸名称",
       "搜索库存色号",
       "搜索图纸或色号",
-      "搜索账号、库存或图纸",
+      "搜索账号、库存或图纸用色",
       "新账号名称",
       "重命名账号名称"
     ],

@@ -3050,7 +3050,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
 
   await page.goto("/");
   await page.getByText("账号", { exact: true }).click();
-  const accountSearchInput = textInputByLabel(page, "搜索账号、库存或图纸");
+  const accountSearchInput = textInputByLabel(page, "搜索账号、库存或图纸用色");
   const clearAccountSearchButton = getAccountSearchClearButton(page);
   const restoreAccountSearchButton = getAccountSearchRestoreButton(page);
   const currentAccountList = page.getByLabel("当前账号列表");

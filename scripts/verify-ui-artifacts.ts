@@ -2672,7 +2672,7 @@ const accessibilityStateCoverage = [
       "accessibilityLabel=\"批量增删颜色列表\"",
       "accessibilityLabel=\"批量同增删数量\"",
       "accessibilityLabel=\"图纸名称\"",
-      "accessibilityLabel=\"搜索账号、库存或图纸\"",
+      "accessibilityLabel=\"搜索账号、库存或图纸用色\"",
       "accessibilityLabel=\"重命名账号名称\"",
       "accessibilityLabel=\"新账号名称\"",
     ],

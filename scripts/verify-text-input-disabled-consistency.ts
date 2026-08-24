@@ -130,9 +130,9 @@ const expectedSubmitShortcuts = [
   { label: "新账号名称", onSubmitEditing: "addAccount" },
 ] as const;
 const expectedPassiveDoneDismissInputLabels = ["低库存补货目标", "图纸名称"] as const;
-const expectedListSearchInputLabels = ["搜索库存色号", "搜索图纸或色号", "搜索账号、库存或图纸"] as const;
+const expectedListSearchInputLabels = ["搜索库存色号", "搜索图纸或色号", "搜索账号、库存或图纸用色"] as const;
 const expectedCodeOnlySearchInputLabels = ["搜索库存色号"] as const;
-const expectedMixedNameAndCodeSearchInputLabels = ["搜索图纸或色号", "搜索账号、库存或图纸"] as const;
+const expectedMixedNameAndCodeSearchInputLabels = ["搜索图纸或色号", "搜索账号、库存或图纸用色"] as const;
 const expectedInventoryEditInputHintLabels = ["单色增删数量", "批量增删颜色列表", "批量同增删数量"] as const;
 const expectedColorCodeInventoryEditInputHintLabels = ["单色 MARD 色号", "单色 COCO 色号"] as const;
 const expectedColorCodeQueryInputHintLabels = ["查询 MARD 色号", "查询 COCO 色号"] as const;
@@ -474,7 +474,7 @@ assert(
   "pattern search input must expose its filter-only hint and busy edit lockout",
 );
 assert(
-  findTextInputBlockByLabel("搜索账号、库存或图纸").block.includes("accessibilityHint={busyInputAccessibilityHint(accountSearchInputAccessibilityHint)}"),
+  findTextInputBlockByLabel("搜索账号、库存或图纸用色").block.includes("accessibilityHint={busyInputAccessibilityHint(accountSearchInputAccessibilityHint)}"),
   "account search input must expose its filter-only hint and busy edit lockout",
 );
 assert(
@@ -595,7 +595,7 @@ const busyInputAccessibilityHints: BusyInputAccessibilityHints = {
     "图纸名称",
     "搜索库存色号",
     "搜索图纸或色号",
-    "搜索账号、库存或图纸",
+    "搜索账号、库存或图纸用色",
     "新账号名称",
     "重命名账号名称",
   ],
