@@ -20,6 +20,7 @@ Current audited state:
 - Local, Web, static, and guardrail evidence is refreshed and saved under `docs/test-cases/`.
 - Native/manual evidence is still required on a real Android device, KVM-capable host, or stable simulator.
 - The current shell can resolve `adb` through `/home/liucaiyu/bin/adb`, but the latest audit still records 0 online adb devices and no `/dev/kvm`.
+- If `docs/test-cases/native-target-signal-wait-report.json` still shows a saved `native_target_signal_available` status, treat it as historical wait evidence only. It does not unlock the current `native-target-signal` gate unless a fresh `docs/test-cases/native-target-signal-report.json` also records a current native target signal.
 
 Do not treat generated reports, runbooks, queue files, result-entry checklists, or candidate skeletons as completion evidence. Final completion requires real native/manual capture artifacts for every required case, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit.
 

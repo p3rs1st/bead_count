@@ -137,6 +137,9 @@ const requiredReferences = [
 const requiredPhrases = [
   "Completion is not achieved yet.",
   "Native/manual evidence is still required",
+  "historical wait evidence only",
+  "does not unlock the current `native-target-signal` gate",
+  "fresh `docs/test-cases/native-target-signal-report.json`",
   "Do not treat generated reports, runbooks, queue files, result-entry checklists, or candidate skeletons as completion evidence.",
   "Final completion requires real native/manual capture artifacts",
   "Do not edit it directly.",
