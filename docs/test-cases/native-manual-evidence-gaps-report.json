@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-24T15:21:32.219Z",
+  "generatedAt": "2026-08-24T15:42:12.083Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-evidence-gaps.ts",
@@ -31,7 +31,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "8cc7da6d067156fd36f1eee6393bbe1d58e17158424f30a3f9c7890a1c70394e"
+      "sha256": "d2f57233da0134c3146bb4c0a364c998e68d2b836fe62bc699482f71fd9e9a79"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -39,11 +39,11 @@
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "a4d512e8c01af4db2836eef1669128fa6acb6df4e3fe1c08d1b08dbbc042fc55"
+      "sha256": "7ebe6756da282cf3c151f612bf7bf6c8801918eb1985041f3b496c2263c5ff83"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "bf2b0cd11cd7e1f8600686feea36b6069e3d39e23f777a29654094e8d182c4a1"
+      "sha256": "2a9d415bb7aee415b198f696ae6c9152b7ef6b54265f760dfada69b21ea98e7e"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
@@ -119,7 +119,7 @@
   },
   "caseEvidenceCapture": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
-    "result": "no_case_selected_for_native_case_capture",
+    "result": "native_rerun_gate_closed_for_case_capture",
     "commandExamples": {
       "native-pattern-generated-grid": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
       "native-pattern-downloaded-webp": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence",
@@ -203,7 +203,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
           "kind": "supporting",
-          "bytes": 209
+          "bytes": 132
         },
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
@@ -474,7 +474,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
           "kind": "supporting",
-          "bytes": 209
+          "bytes": 132
         },
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
@@ -749,7 +749,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
           "kind": "supporting",
-          "bytes": 209
+          "bytes": 132
         },
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
@@ -1176,7 +1176,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
           "kind": "supporting",
-          "bytes": 209
+          "bytes": 132
         },
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
@@ -1991,7 +1991,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
           "kind": "supporting",
-          "bytes": 209
+          "bytes": 132
         },
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
@@ -2386,7 +2386,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
           "kind": "supporting",
-          "bytes": 209
+          "bytes": 132
         },
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
@@ -2740,7 +2740,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
           "kind": "supporting",
-          "bytes": 209
+          "bytes": 132
         },
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
@@ -3120,7 +3120,7 @@
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
           "kind": "supporting",
-          "bytes": 209
+          "bytes": 132
         },
         {
           "path": "docs/test-cases/native-device-evidence/device-props.txt",
@@ -3150,7 +3150,7 @@
         {
           "path": "docs/test-cases/visual-review-report.json",
           "kind": "supporting",
-          "bytes": 12767
+          "bytes": 12765
         },
         {
           "path": "docs/test-cases/web-visual-review-report.json",
