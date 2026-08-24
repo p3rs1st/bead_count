@@ -577,6 +577,7 @@ const seedCorruptStateOnStartup = async (page: Page, rawState: string) => {
 };
 
 const operationNotice = (page: Page) => page.getByLabel("操作通知", { exact: true });
+const textInputByLabel = (page: Page, name: string) => page.getByLabel(name, { exact: true });
 const batchCodesInput = (page: Page) => page.getByPlaceholder("每行一种颜色，例如：\nA01 C01\nA02,C02\nF2 5\nC02 -2\nA03 C03 5");
 const batchDeltaInput = (page: Page) => page.getByPlaceholder("每种同增删数量，可留空用每行数量");
 const accountNameInput = (page: Page) => page.getByRole("textbox", { name: "重命名账号名称", exact: true });
@@ -1920,7 +1921,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByText("库存", { exact: true }).click();
   await expect(operationNotice(page)).toContainText("页面已保持");
   await expect(operationNotice(page)).toContainText("已保持“库存”页，3 色库存，45 个拼豆；只确认当前工作区，库存、图纸、账号数据和页面草稿均未改变。");
-  const inventorySearchInput = page.getByRole("textbox", { name: "搜索库存色号" });
+  const inventorySearchInput = textInputByLabel(page, "搜索库存色号");
   const clearInventorySearchButton = getInventorySearchClearButton(page);
   const resetInventoryListViewButton = getInventoryResetButton(page);
   const currentInventoryList = page.getByLabel("当前库存列表");
@@ -2717,7 +2718,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(singleDeltaInput).toHaveValue("");
   await expect(page.getByText("mard 色号")).toHaveCount(0);
   await expect(batchCodesInput(page)).toHaveValue("");
-  const resetInventorySearchInput = page.getByRole("textbox", { name: "搜索库存色号" });
+  const resetInventorySearchInput = textInputByLabel(page, "搜索库存色号");
   await expect(resetInventorySearchInput).toHaveValue("");
   await expect(inventoryFilterSummary).toContainText("当前筛选：全部 · 3 色 · 45 个");
   await page.getByText("图纸", { exact: true }).click();
@@ -2730,7 +2731,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByRole("button", { name: "显示识别异常图纸" }).click();
   await expect(page.getByLabel("图纸空结果提示")).toContainText("当前账号 默认账号 在“识别异常”筛选下没有图纸。");
   await expect(page.getByLabel("图纸空结果提示")).toContainText("可点“恢复全部”切回全部图纸，或先选择图片导入新的图纸；不会修改图纸、库存、账号数据或页面草稿。");
-  await page.getByRole("textbox", { name: "搜索图纸或色号" }).fill("筛选重置图纸");
+  await textInputByLabel(page, "搜索图纸或色号").fill("筛选重置图纸");
   await expect(page.getByLabel("当前图纸筛选摘要")).toContainText("当前筛选：识别异常 · 搜索：筛选重置图纸 · 0 张 · 总用量 0 个");
   await page.getByText("账号", { exact: true }).click();
   await page.getByLabel("新账号 切换账号").click();
@@ -2753,7 +2754,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByLabel("正在处理：保存账号")).toHaveCount(0);
   await page.evaluate(() => window.localStorage.removeItem("bead-count/test-save-delay-ms"));
   await page.getByText("图纸", { exact: true }).click();
-  await expect(page.getByRole("textbox", { name: "搜索图纸或色号" })).toHaveValue("");
+  await expect(textInputByLabel(page, "搜索图纸或色号")).toHaveValue("");
   await expect(page.getByLabel("当前图纸筛选摘要")).toContainText("当前筛选：全部 · 1 张 · 总用量 85 个");
   await expect(page.getByText("筛选重置图纸")).toBeVisible();
   await page.getByText("库存", { exact: true }).click();
@@ -3027,7 +3028,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
 
   await page.goto("/");
   await page.getByText("账号", { exact: true }).click();
-  const accountSearchInput = page.getByRole("textbox", { name: "搜索账号、库存或图纸" });
+  const accountSearchInput = textInputByLabel(page, "搜索账号、库存或图纸");
   const clearAccountSearchButton = getAccountSearchClearButton(page);
   const restoreAccountSearchButton = getAccountSearchRestoreButton(page);
   const currentAccountList = page.getByLabel("当前账号列表");
@@ -3786,7 +3787,7 @@ test("pattern image import recognizes a local file from the web picker", async (
   await expect(page.getByText("M H7 / C B09", { exact: true })).toBeVisible();
 
   await page.getByLabel("关闭图纸明细").click();
-  const patternSearchInput = page.getByRole("textbox", { name: "搜索图纸或色号" });
+  const patternSearchInput = textInputByLabel(page, "搜索图纸或色号");
   const patternFilterSummary = page.getByLabel("当前图纸筛选摘要");
   await patternSearchInput.fill("Web 导入图纸");
   await page.getByRole("button", { name: "显示识别异常图纸" }).click();
@@ -4501,7 +4502,7 @@ test("busy states disable long-action controls before file selection completes",
   await page.getByRole("textbox", { name: "单色 MARD 色号" }).fill("F2");
   await page.getByRole("textbox", { name: "单色增删数量" }).fill("2");
   await page.getByRole("textbox", { name: "查询 MARD 色号" }).fill("F3");
-  await page.getByRole("textbox", { name: "搜索库存色号" }).fill("F2");
+  await textInputByLabel(page, "搜索库存色号").fill("F2");
   const currentInventoryList = page.getByLabel("当前库存列表");
   await page.getByRole("textbox", { name: "低库存补货目标" }).fill("12");
   await batchCodesInput(page).fill("B2 F08 1");
@@ -4680,7 +4681,7 @@ test("busy states disable long-action controls before file selection completes",
   await page.getByText("图纸", { exact: true }).click();
   await expect(page.getByRole("textbox", { name: "图纸名称" })).toBeVisible();
   await page.getByRole("textbox", { name: "图纸名称" }).fill("Busy 图纸");
-  await page.getByRole("textbox", { name: "搜索图纸或色号" }).fill("图纸");
+  await textInputByLabel(page, "搜索图纸或色号").fill("图纸");
   await expect(getPatternNameClearButton(page)).toContainText("清空");
   await expect(getPatternSearchClearButton(page)).toContainText("清空");
   const patternImportButton = page.getByRole("button", { name: "选择图纸图片并识别" });
@@ -4691,7 +4692,7 @@ test("busy states disable long-action controls before file selection completes",
   await expect(operationNotice(page)).toContainText("正在为 主账号 选择图纸图片");
   await expect(operationNotice(page)).toContainText("取消选择不会修改库存、图纸或账号数据");
   await expect(page.getByRole("textbox", { name: "图纸名称" })).not.toBeEditable();
-  await expect(page.getByRole("textbox", { name: "搜索图纸或色号" })).not.toBeEditable();
+  await expect(textInputByLabel(page, "搜索图纸或色号")).not.toBeEditable();
   await expect(getPatternNameClearButton(page)).toHaveAttribute("aria-disabled", "true");
   await expect(getPatternNameClearButton(page)).toContainText("清空");
   await expect(getPatternSearchClearButton(page)).toHaveAttribute("aria-disabled", "true");
@@ -5120,7 +5121,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByText("库存不足 1 种 · 共缺 4 个 · M C5 / C H07 缺 4", { exact: true })).toBeVisible();
   const patternFilterSummary = page.getByLabel("当前图纸筛选摘要");
   const patternNameInput = page.getByRole("textbox", { name: "图纸名称" });
-  const patternSearchInput = page.getByRole("textbox", { name: "搜索图纸或色号" });
+  const patternSearchInput = textInputByLabel(page, "搜索图纸或色号");
   const clearPatternSearchButton = getPatternSearchClearButton(page);
   const resetPatternListViewButton = getPatternResetButton(page);
   const fillFilteredPatternShortageButton = page.getByLabel("填入当前筛选图纸合并缺口到批量输入");

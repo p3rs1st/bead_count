@@ -89,6 +89,8 @@ const INVENTORY_FILTERS: { key: InventoryFilter; label: string; accessibilityLab
 
 const numericKeyboard: KeyboardTypeOptions = 'numbers-and-punctuation';
 const colorCodeKeyboard: KeyboardTypeOptions = 'numbers-and-punctuation';
+const positiveIntegerInputMode = 'numeric';
+const listSearchInputMode = 'search';
 const inputPlaceholderColor = '#7A8794';
 const androidStatusBarInset = Platform.OS === 'android' ? NativeStatusBar.currentHeight ?? 0 : 0;
 const bottomSafeInset = Platform.OS === 'ios' ? 22 : 10;
@@ -5906,6 +5908,7 @@ function AppContent() {
                     accessibilityHint={busyInputAccessibilityHint(lowStockTargetInputAccessibilityHint)}
                     accessibilityState={{ disabled: isBusy, busy: isBusy }}
                     keyboardType={numericKeyboard}
+                    inputMode={positiveIntegerInputMode}
                     returnKeyType="done"
                     onSubmitEditing={Keyboard.dismiss}
                     selectTextOnFocus
@@ -6048,6 +6051,7 @@ function AppContent() {
                   accessibilityState={{ disabled: isBusy, busy: isBusy }}
                   autoCapitalize="characters"
                   autoCorrect={false}
+                  inputMode={listSearchInputMode}
                   returnKeyType="search"
                   onSubmitEditing={Keyboard.dismiss}
                 />
@@ -6416,6 +6420,7 @@ function AppContent() {
                   accessibilityState={{ disabled: isBusy, busy: isBusy }}
                   autoCapitalize="none"
                   autoCorrect={false}
+                  inputMode={listSearchInputMode}
                   returnKeyType="search"
                   onSubmitEditing={Keyboard.dismiss}
                 />
@@ -7093,6 +7098,7 @@ function AppContent() {
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
                 autoCapitalize="none"
                 autoCorrect={false}
+                inputMode={listSearchInputMode}
                 returnKeyType="search"
                 onSubmitEditing={Keyboard.dismiss}
               />

@@ -85,7 +85,12 @@ const sourceSnapshotPaths = [
 ] as const;
 
 const expectedProjects = ["desktop", "mobile"] as const;
-const playwrightRunTimeoutMs = 240_000;
+const defaultPlaywrightRunTimeoutMs = 240_000;
+const parsePositiveIntegerEnv = (value: string | undefined, fallback: number) => {
+  const parsed = Number.parseInt(value ?? "", 10);
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
+};
+const playwrightRunTimeoutMs = parsePositiveIntegerEnv(process.env.WEB_UI_RUN_TIMEOUT_MS, defaultPlaywrightRunTimeoutMs);
 const expectedTitles = [
   "inventory, query, patterns, data, and accounts render without layout regressions",
   "long inventory and pattern lists render in expandable windows",

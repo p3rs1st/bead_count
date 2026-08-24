@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-23T20:49:07.894Z",
+  "generatedAt": "2026-08-23T23:16:53.876Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-text-input-disabled-consistency.ts",
-      "sha256": "d57c9528c5870522ae390cb21937c95c4d5b90931cdae99a0dd59024f530b860"
+      "sha256": "d91c7d837ffe7deca580c43b17eaad3e4f797e9afcb746a5bf0848ea48eb2035"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,68 +12,68 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "e93d0d5d24563b5835e1cb973a44bb05067827d5bdad9302b07049352e6a0dd1"
+      "sha256": "1c8c0b9cb0e911232d65ec0a9b0fb29a6dffa27fe08aadc414aecdb1e1421020"
     }
   ],
   "checkedInputCount": 12,
   "checkedInputs": [
     {
-      "line": 1829,
+      "line": 1831,
       "label": "accessibilityLabel",
       "disabledCondition": "disabled"
     },
     {
-      "line": 1852,
+      "line": 1854,
       "label": "`${accessibilityLabel}搜索`",
       "disabledCondition": "disabled"
     },
     {
-      "line": 5404,
+      "line": 5406,
       "label": "单色增删数量",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 5716,
+      "line": 5718,
       "label": "批量增删颜色列表",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 5787,
+      "line": 5789,
       "label": "批量同增删数量",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 5897,
+      "line": 5899,
       "label": "低库存补货目标",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 6038,
+      "line": 6041,
       "label": "搜索库存色号",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 6263,
+      "line": 6267,
       "label": "图纸名称",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 6406,
+      "line": 6410,
       "label": "搜索图纸或色号",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 7083,
+      "line": 7088,
       "label": "搜索账号、库存或图纸",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 7222,
+      "line": 7228,
       "label": "重命名账号名称",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 7545,
+      "line": 7551,
       "label": "新账号名称",
       "disabledCondition": "isBusy"
     }
@@ -81,22 +81,22 @@
   "checkedColorCodeInputCount": 4,
   "checkedColorCodeInputs": [
     {
-      "line": 5376,
+      "line": 5378,
       "label": "单色 MARD 色号",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 5389,
+      "line": 5391,
       "label": "单色 COCO 色号",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 5483,
+      "line": 5485,
       "label": "查询 MARD 色号",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 5496,
+      "line": 5498,
       "label": "查询 COCO 色号",
       "disabledCondition": "isBusy"
     }
@@ -151,7 +151,15 @@
       "批量同增删数量",
       "低库存补货目标"
     ],
-    "selectTextOnFocus": true
+    "selectTextOnFocus": true,
+    "signedInputModeLabels": [
+      "单色增删数量",
+      "批量同增删数量"
+    ],
+    "positiveIntegerInputModeLabels": [
+      "低库存补货目标"
+    ],
+    "positiveIntegerInputMode": "numeric"
   },
   "nameInputErgonomics": {
     "inputLabels": [
@@ -205,7 +213,8 @@
     ],
     "codeOnlyAutoCapitalize": "characters",
     "mixedNameAndCodeAutoCapitalize": "none",
-    "autoCorrect": false
+    "autoCorrect": false,
+    "inputMode": "search"
   },
   "placeholderErgonomics": {
     "color": "#7A8794",
@@ -296,6 +305,7 @@
     "ColorCodeInput suggestion filtering uses precomputed lowercase option text",
     "ColorCodeInput suggestion filtering only runs while the dropdown is open",
     "single amount, batch shared amount, and low-stock target inputs use a numbers-and-punctuation keyboard for signed counts",
+    "positive-integer-only low-stock target input requests numeric inputMode while signed count inputs preserve negative entry",
     "Color-code and search inputs expose a search return key on mobile keyboards",
     "batch entry, count, and naming inputs expose a done return key on mobile keyboards",
     "batch color-list input auto-capitalizes bead codes and disables autocorrect",
@@ -305,6 +315,7 @@
     "single amount, batch shared amount, account rename, and account creation inputs submit from the mobile keyboard",
     "search key submits close color-code suggestions or dismiss list-search keyboards",
     "code-only search auto-capitalizes bead codes while mixed name/code search preserves user-typed case",
+    "list search inputs request search inputMode while preserving filter-only behavior",
     "all TextInput placeholders use a shared readable color and compact low-stock target placeholder",
     "low-stock target input explains valid and invalid target changes before replenishment suggestions update",
     "busy-disabled inputs append an accessibility hint explaining that current work must finish before editing",

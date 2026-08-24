@@ -28,6 +28,9 @@ type BatchCodeInputErgonomics = {
 type NumericInputErgonomics = {
   inputLabels: string[];
   selectTextOnFocus: true;
+  signedInputModeLabels: string[];
+  positiveIntegerInputModeLabels: string[];
+  positiveIntegerInputMode: "numeric";
 };
 
 type NameInputErgonomics = {
@@ -60,6 +63,7 @@ type SearchInputErgonomics = {
   codeOnlyAutoCapitalize: "characters";
   mixedNameAndCodeAutoCapitalize: "none";
   autoCorrect: false;
+  inputMode: "search";
 };
 
 type PlaceholderErgonomics = {
@@ -109,6 +113,8 @@ const expectedColorCodeInputCount = 4;
 const expectedColorCodeKeyboardInputCount = 2;
 const expectedNumericKeyboardInputCount = 3;
 const expectedNumericKeyboardInputLabels = ["单色增删数量", "批量同增删数量", "低库存补货目标"] as const;
+const expectedSignedNumericInputLabels = ["单色增删数量", "批量同增删数量"] as const;
+const expectedPositiveIntegerInputLabels = ["低库存补货目标"] as const;
 const expectedNameInputLabels = ["图纸名称", "重命名账号名称", "新账号名称"] as const;
 const expectedSubmitShortcuts = [
   { label: "单色增删数量", onSubmitEditing: "onSingleApply" },
@@ -299,6 +305,8 @@ assert(!appSource.includes("const rawSearchValue = value.trim().toLowerCase();")
 assert(!appSource.includes("const optionValue = option.toLowerCase();"), "ColorCodeInput suggestion filtering must not lowercase every option on each keystroke");
 assert(appSource.includes("const colorCodeKeyboard: KeyboardTypeOptions = 'numbers-and-punctuation';"), "ColorCodeInput must keep a dedicated color-code keyboard type");
 assert(appSource.includes("const numericKeyboard: KeyboardTypeOptions = 'numbers-and-punctuation';"), "numeric inputs must keep a dedicated signed-number keyboard type");
+assert(appSource.includes("const positiveIntegerInputMode = 'numeric';"), "positive integer-only inputs must keep an explicit numeric inputMode");
+assert(appSource.includes("const listSearchInputMode = 'search';"), "list search inputs must keep an explicit search inputMode");
 assert(appSource.includes(`const inputPlaceholderColor = '${expectedPlaceholderColor}';`), "TextInputs must share a readable placeholder color token");
 assert(appSource.includes(`const inventoryEditInputAccessibilityHint = '${expectedInventoryEditInputHint}';`), "inventory edit inputs must share a non-mutating preview accessibility hint");
 assert(appSource.includes(`const colorQueryInputAccessibilityHint = '${expectedColorQueryInputHint}';`), "color query inputs must share a non-mutating query accessibility hint");
@@ -350,6 +358,20 @@ for (const label of expectedNumericKeyboardInputLabels) {
   const numericInputBlock = findTextInputBlockByLabel(label).block;
   assert(numericInputBlock.includes("selectTextOnFocus"), `${label} must select existing text on focus`);
 }
+for (const label of expectedSignedNumericInputLabels) {
+  const numericInputBlock = findTextInputBlockByLabel(label).block;
+  assert(
+    !numericInputBlock.includes("inputMode={positiveIntegerInputMode}"),
+    `${label} must not use positiveIntegerInputMode because it needs signed quantities for deductions`,
+  );
+}
+for (const label of expectedPositiveIntegerInputLabels) {
+  const numericInputBlock = findTextInputBlockByLabel(label).block;
+  assert(
+    numericInputBlock.includes("inputMode={positiveIntegerInputMode}"),
+    `${label} must use positiveIntegerInputMode because it only accepts positive integer targets`,
+  );
+}
 const lowStockTargetBlock = findTextInputBlockByLabel("低库存补货目标").block;
 assert(lowStockTargetBlock.includes('placeholder="目标"'), "low-stock target input must expose a compact placeholder");
 assert(
@@ -377,6 +399,10 @@ for (const label of expectedListSearchInputLabels) {
   assert(
     searchInputBlock.includes("onSubmitEditing={Keyboard.dismiss}"),
     `${label} must dismiss the mobile keyboard on search submit`,
+  );
+  assert(
+    searchInputBlock.includes("inputMode={listSearchInputMode}"),
+    `${label} must request a search input mode without changing stored data`,
   );
 }
 for (const label of expectedCodeOnlySearchInputLabels) {
@@ -476,6 +502,9 @@ const batchCodeInputErgonomics: BatchCodeInputErgonomics = {
 const numericInputErgonomics: NumericInputErgonomics = {
   inputLabels: [...expectedNumericKeyboardInputLabels],
   selectTextOnFocus: true,
+  signedInputModeLabels: [...expectedSignedNumericInputLabels],
+  positiveIntegerInputModeLabels: [...expectedPositiveIntegerInputLabels],
+  positiveIntegerInputMode: "numeric",
 };
 const nameInputErgonomics: NameInputErgonomics = {
   inputLabels: [...expectedNameInputLabels],
@@ -500,6 +529,7 @@ const searchInputErgonomics: SearchInputErgonomics = {
   codeOnlyAutoCapitalize: "characters",
   mixedNameAndCodeAutoCapitalize: "none",
   autoCorrect: false,
+  inputMode: "search",
 };
 const placeholderErgonomics: PlaceholderErgonomics = {
   color: expectedPlaceholderColor,
@@ -660,6 +690,7 @@ let report = {
     "ColorCodeInput suggestion filtering uses precomputed lowercase option text",
     "ColorCodeInput suggestion filtering only runs while the dropdown is open",
     "single amount, batch shared amount, and low-stock target inputs use a numbers-and-punctuation keyboard for signed counts",
+    "positive-integer-only low-stock target input requests numeric inputMode while signed count inputs preserve negative entry",
     "Color-code and search inputs expose a search return key on mobile keyboards",
     "batch entry, count, and naming inputs expose a done return key on mobile keyboards",
     "batch color-list input auto-capitalizes bead codes and disables autocorrect",
@@ -669,6 +700,7 @@ let report = {
     "single amount, batch shared amount, account rename, and account creation inputs submit from the mobile keyboard",
     "search key submits close color-code suggestions or dismiss list-search keyboards",
     "code-only search auto-capitalizes bead codes while mixed name/code search preserves user-typed case",
+    "list search inputs request search inputMode while preserving filter-only behavior",
     "all TextInput placeholders use a shared readable color and compact low-stock target placeholder",
     "low-stock target input explains valid and invalid target changes before replenishment suggestions update",
     "busy-disabled inputs append an accessibility hint explaining that current work must finish before editing",

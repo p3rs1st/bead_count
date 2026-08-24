@@ -2189,6 +2189,7 @@ const expectedTextInputDisabledConsistencyAssertions = [
   "ColorCodeInput suggestion filtering uses precomputed lowercase option text",
   "ColorCodeInput suggestion filtering only runs while the dropdown is open",
   "single amount, batch shared amount, and low-stock target inputs use a numbers-and-punctuation keyboard for signed counts",
+  "positive-integer-only low-stock target input requests numeric inputMode while signed count inputs preserve negative entry",
   "Color-code and search inputs expose a search return key on mobile keyboards",
   "batch entry, count, and naming inputs expose a done return key on mobile keyboards",
   "batch color-list input auto-capitalizes bead codes and disables autocorrect",
@@ -2198,6 +2199,7 @@ const expectedTextInputDisabledConsistencyAssertions = [
   "single amount, batch shared amount, account rename, and account creation inputs submit from the mobile keyboard",
   "search key submits close color-code suggestions or dismiss list-search keyboards",
   "code-only search auto-capitalizes bead codes while mixed name/code search preserves user-typed case",
+  "list search inputs request search inputMode while preserving filter-only behavior",
   "all TextInput placeholders use a shared readable color and compact low-stock target placeholder",
   "low-stock target input explains valid and invalid target changes before replenishment suggestions update",
   "busy-disabled inputs append an accessibility hint explaining that current work must finish before editing",
@@ -6803,6 +6805,9 @@ const textInputDisabledConsistencyReport = JSON.parse(readText("docs/test-cases/
   numericInputErgonomics: {
     inputLabels: string[];
     selectTextOnFocus: boolean;
+    signedInputModeLabels: string[];
+    positiveIntegerInputModeLabels: string[];
+    positiveIntegerInputMode: string;
   };
   nameInputErgonomics: {
     inputLabels: string[];
@@ -6830,6 +6835,7 @@ const textInputDisabledConsistencyReport = JSON.parse(readText("docs/test-cases/
     codeOnlyAutoCapitalize: string;
     mixedNameAndCodeAutoCapitalize: string;
     autoCorrect: boolean;
+    inputMode: string;
   };
   placeholderErgonomics: {
     color: string;
@@ -12889,6 +12895,9 @@ assert.deepEqual(
   {
     inputLabels: ["单色增删数量", "批量同增删数量", "低库存补货目标"],
     selectTextOnFocus: true,
+    signedInputModeLabels: ["单色增删数量", "批量同增删数量"],
+    positiveIntegerInputModeLabels: ["低库存补货目标"],
+    positiveIntegerInputMode: "numeric",
   },
   "TextInput disabled-state consistency report must pin numeric input replacement ergonomics",
 );
@@ -12938,6 +12947,7 @@ assert.deepEqual(
     codeOnlyAutoCapitalize: "characters",
     mixedNameAndCodeAutoCapitalize: "none",
     autoCorrect: false,
+    inputMode: "search",
   },
   "TextInput disabled-state consistency report must pin mixed search keyboard capitalization ergonomics",
 );
