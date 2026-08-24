@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-24T07:45:03.430Z",
+  "generatedAt": "2026-08-24T08:17:27.988Z",
   "sourceSnapshots": [
     {
       "file": "scripts/capture-native-case-evidence.ts",
@@ -27,11 +27,11 @@
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "48ee0b9663c923ce74acc00eb1bc1493a6fb56d23d84fbe9443056ca223723d7"
+      "sha256": "7fe9442839a53ed403c47e9ddd52cfa89b6d7970b26e36e08a8c6da12f5029c5"
     },
     {
       "file": "docs/test-cases/native-target-signal-report.json",
-      "sha256": "6a1a355366679ba4a45685c8d71df15e5cc4fe4134a132243a291df391a1f89f"
+      "sha256": "6255467504d2f3291b85f9388a753f3426048da637bb0567cf94a19ba52cff8f"
     }
   ],
   "appSourceFingerprint": {
@@ -76,8 +76,8 @@
   "passed": true,
   "plan": "docs/test-cases/manual-native-plan.json",
   "caseCount": 8,
-  "selectedCaseId": "native-pattern-generated-grid",
-  "captureLabel": "busy",
+  "selectedCaseId": "",
+  "captureLabel": "snapshot",
   "rerunGate": {
     "status": "blocked_until_new_native_target_signal",
     "shouldRepeatBlockedNativeAttempts": false,
@@ -203,10 +203,10 @@
     "blockedUntil": "A native target signal is available, every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
   },
   "limitation": "This helper captures current-device artifacts for a named manual case only. It does not execute native picker, document picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it never marks manual-native-results.json cases as passed.",
-  "status": "blocked",
+  "status": "not_requested",
   "assessment": {
     "captureReady": false,
-    "result": "native_rerun_gate_closed_for_case_capture",
-    "reason": "Native rerun gate is closed; adb-backed native case capture is blocked until a new native target signal is available. Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+    "result": "no_case_selected_for_native_case_capture",
+    "reason": "No CASE_ID was provided. The helper validated manual case ids and command examples without collecting case-specific evidence."
   }
 }
