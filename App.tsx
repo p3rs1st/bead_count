@@ -3835,7 +3835,9 @@ function AppContent() {
   const collectionFillActionText = (label: string) => isBusy ? collectionFillBusyActionText : label;
   const collectionFillAccessibilityLabel = (label: string) => isBusy ? `填入${label}到批量输入，${collectionFillBusyActionText}` : `填入${label}到批量输入`;
   const collectionFillAccessibilityHint = (label: string, colorCount: number) => `会把 ${label} 的 ${colorCount} 种颜色填入批量输入，共享数量会清空；仅更新批量输入，库存数量未改变；批量应用后才会修改库存。`;
-  const isBatchActionDisabled = !hasBatchInput || isBusy;
+  const isBatchApplyBlockedByValidation = !hasBatchInput || batchPreview.invalidSharedAmount || (!batchPreview.count && !batchPreview.hasMoreLines);
+  const isBatchApplyDisabled = isBatchApplyBlockedByValidation || isBusy;
+  const isBatchResetDisabled = !hasBatchInput || isBusy;
   const batchPreviewScopeText = batchPreview.hasMoreLines ? '预览窗口内 ' : '';
   const batchPreviewTotalEffectText = batchPreview.hasMoreLines ? '预览内会使' : '原本会使';
   const batchHiddenReplacementText = batchPreview.hasMoreLines ? '后续行未预览但已一并替换。' : '';
@@ -3868,14 +3870,28 @@ function AppContent() {
     : '输入账号名称后才能创建并切换。';
   const accountCreateAccessibilityHint = busyAccountActionAccessibilityHint(accountCreateBaseAccessibilityHint, '创建或切换账号');
   const batchApplyBusyActionText = busy === '解析批量输入' ? '解析中' : busy === '应用批量库存' ? '应用中' : '处理中';
-  const batchApplyIdleActionText = !batchPreview.invalidSharedAmount && batchPreview.hasMoreLines ? '完整解析并应用' : '批量应用';
+  const batchApplyIdleActionText = batchPreview.invalidSharedAmount
+    ? '修正数量'
+    : !batchPreview.count && !batchPreview.hasMoreLines
+      ? '无有效记录'
+      : batchPreview.hasMoreLines ? '完整解析并应用' : '批量应用';
   const batchApplyActionText = hasBatchInput ? isBusy ? batchApplyBusyActionText : batchApplyIdleActionText : '待输入';
-  const batchApplyAccessibilityLabel = hasBatchInput ? isBusy ? `应用批量库存，${batchApplyBusyActionText}` : '应用批量库存' : '应用批量库存，待输入';
+  const batchApplyAccessibilityLabel = hasBatchInput
+    ? isBusy
+      ? `应用批量库存，${batchApplyBusyActionText}`
+      : batchPreview.invalidSharedAmount
+        ? '应用批量库存，共享数量无效'
+        : !batchPreview.count && !batchPreview.hasMoreLines ? '应用批量库存，无有效记录' : '应用批量库存'
+    : '应用批量库存，待输入';
   const batchApplyAccessibilityHint = hasBatchInput
-    ? busyConfirmActionAccessibilityHint(
-      appendCompletionFeedbackHint('会完整解析批量输入并更新库存，库存不会扣到负数。'),
-      '重复应用批量库存',
-    )
+    ? batchPreview.invalidSharedAmount
+      ? '共享数量需填写非 0 整数；已保留批量输入草稿，可修正数量或重置输入，库存数量未改变。'
+      : !batchPreview.count && !batchPreview.hasMoreLines
+        ? '当前没有可应用的有效颜色或数量；已保留批量输入草稿，可修正内容或重置输入，库存数量未改变。'
+        : busyConfirmActionAccessibilityHint(
+          appendCompletionFeedbackHint('会完整解析批量输入并更新库存，库存不会扣到负数。'),
+          '重复应用批量库存',
+        )
     : '填写批量颜色或共享数量后才能应用。';
   const batchResetActionText = hasBatchInput ? '重置' : '无内容';
   const batchResetAccessibilityLabel = hasBatchInput ? isBusy ? '重置批量输入，处理中' : '重置批量输入' : '批量输入暂无内容可重置';
@@ -3904,6 +3920,19 @@ function AppContent() {
 
   const onBatchApply = async () => {
     if (isActionBlockedByBusy()) {
+      return;
+    }
+    if (isBatchApplyBlockedByValidation) {
+      const invalidSharedAmountDetail = batchPreview.invalidSharedAmount ? '共享数量需填写非 0 整数。' : '';
+      const ignoredReasonDetail = describeBatchIgnoredReason(batchPreview.invalidSharedAmount);
+      const ignoredDetail = batchPreview.ignored
+        ? `已忽略 ${batchPreview.ignored} 行（${ignoredReasonDetail}）${batchPreview.firstIgnoredLine ? `，首行：${batchPreview.firstIgnoredLine}` : ''}。`
+        : '';
+      notify(
+        '无法操作',
+        `${invalidSharedAmountDetail}${ignoredDetail}请填写 MARD 或 COCO，并填写非 0 整数数量。已保留批量输入草稿，可直接修正或重置；库存数量未改变。`,
+        'error',
+      );
       return;
     }
     await runBusy(
@@ -5807,18 +5836,18 @@ function AppContent() {
               <Pressable
                 style={({ pressed }) => [
                   styles.primaryButton,
-                  pressed && !isBatchActionDisabled && styles.primaryButtonPressed,
-                  isBatchActionDisabled && styles.disabledButton,
+                  pressed && !isBatchApplyDisabled && styles.primaryButtonPressed,
+                  isBatchApplyDisabled && styles.disabledButton,
                 ]}
-                disabled={isBatchActionDisabled}
+                disabled={isBatchApplyDisabled}
                 accessibilityRole="button"
                 accessibilityLabel={batchApplyAccessibilityLabel}
                 accessibilityHint={batchApplyAccessibilityHint}
-                accessibilityState={{ disabled: isBatchActionDisabled, busy: isBusy }}
+                accessibilityState={{ disabled: isBatchApplyDisabled, busy: isBusy }}
                 onPress={onBatchApply}
               >
                 <Text
-                  style={[styles.primaryButtonText, isBatchActionDisabled && styles.disabledButtonText]}
+                  style={[styles.primaryButtonText, isBatchApplyDisabled && styles.disabledButtonText]}
                   numberOfLines={1}
                   adjustsFontSizeToFit
                   minimumFontScale={0.75}
@@ -5829,18 +5858,18 @@ function AppContent() {
               <Pressable
                 style={({ pressed }) => [
                   styles.compactSecondaryButton,
-                  pressed && !isBatchActionDisabled && styles.compactSecondaryButtonPressed,
-                  isBatchActionDisabled && styles.disabledButton,
+                  pressed && !isBatchResetDisabled && styles.compactSecondaryButtonPressed,
+                  isBatchResetDisabled && styles.disabledButton,
                 ]}
-                disabled={isBatchActionDisabled}
+                disabled={isBatchResetDisabled}
                 accessibilityRole="button"
                 accessibilityLabel={batchResetAccessibilityLabel}
                 accessibilityHint={batchResetAccessibilityHint}
-                accessibilityState={{ disabled: isBatchActionDisabled, busy: isBusy }}
+                accessibilityState={{ disabled: isBatchResetDisabled, busy: isBusy }}
                 onPress={resetBatchInput}
               >
                 <Text
-                  style={[styles.compactSecondaryButtonText, isBatchActionDisabled && styles.disabledButtonText]}
+                  style={[styles.compactSecondaryButtonText, isBatchResetDisabled && styles.disabledButtonText]}
                   numberOfLines={1}
                   adjustsFontSizeToFit
                   minimumFontScale={0.75}

@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-24T01:56:15.020Z",
+  "generatedAt": "2026-08-24T03:14:16.196Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "3d3542da82ced2fcb3b4b998321cdcc85d269538bbbf42a00a0638b2228d62b0"
+      "sha256": "d8521dbb53d97f739124cb3d9730c34b5310083abc6ddfb9c2d6ae9b7c500cc9"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "eeee1a31a3a1a99dd8a844a5603fa233a85154f3a479be2889e9af82ed99b327"
+      "sha256": "50ed3957c16f67bc6a128a8640f2dfd23ba9f31be192cb26990e2ddd8139f7ef"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,7 +24,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "05b6ac580c07a429a6919447bee9f2da4dc46c484438d3f604b11b2f0c1ca368"
+      "sha256": "057f0f39d95851a7ae9668a4b0351155f4ebd0e82ac3ee6b55328e5e15dbe0af"
     }
   ],
   "summary": {
@@ -35,7 +35,7 @@
     "runBusyCompletionFeedbackCount": 25,
     "paintBeforeWorkStepCount": 2,
     "paintBeforeWorkSnippetCount": 13,
-    "sourceCheckCount": 1920,
+    "sourceCheckCount": 1938,
     "reportReferenceCount": 112,
     "checkedItemCount": 546
   },
@@ -66,7 +66,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 398,
+      "sourceCheckCount": 404,
       "reportEvidence": [
         {
           "reports": [
@@ -224,7 +224,7 @@
     {
       "id": "inventory-feedback",
       "requirement": "Single and batch inventory edits validate input, run under busy state, disable controls, and show success or error notices without mutating active account data on failed saves.",
-      "sourceCheckCount": 280,
+      "sourceCheckCount": 286,
       "reportEvidence": [
         {
           "reports": [
@@ -740,7 +740,7 @@
     {
       "id": "batch-inventory-apply",
       "label": "应用批量库存",
-      "sourceCheckCount": 16,
+      "sourceCheckCount": 22,
       "reportEvidence": [
         {
           "reports": [
