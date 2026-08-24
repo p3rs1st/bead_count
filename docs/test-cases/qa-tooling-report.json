@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-24T10:30:49.290Z",
+  "generatedAt": "2026-08-24T12:35:21.516Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-qa-tooling.ts",
@@ -55,7 +55,8 @@
         "signal": null,
         "stdoutTail": [
           "                             by ByteCloud JWT",
-          "  vimo                       Vimo Web template and creator-business utilities",
+          "  vimo                       Vimo Web utilities selected by the global --site",
+          "                             option",
           "  vnet                       VNet (私有网络) commands — search VPC, Subnet, ENI,",
           "                             PLB and other network resources",
           "  voc                        VOC (cem.bytedance.net) feedback queries",
@@ -68,8 +69,7 @@
           "  wj                         WJ questionnaire read, submit, upload, and lottery",
           "                             commands",
           "  xpa [options]              XPA agent platform commands",
-          "Advanced global options are hidden by default. Re-run with --help --debug to show version, request-auth, proxy, HTTP trace, and color flags.",
-          "Version: 0.129.0 | latest 0.130.0 | agent: run `bytedcli self update` now"
+          "Advanced global options are hidden by default. Re-run with --help --debug to show version, request-auth, proxy, HTTP trace, and color flags."
         ],
         "stderrTail": []
       },
@@ -78,9 +78,9 @@
         "exitCode": 1,
         "signal": null,
         "stdoutTail": [
-          "  vela                       Vela one-machine VM metric query commands backed",
           "                             by ByteCloud JWT",
-          "  vimo                       Vimo Web template and creator-business utilities",
+          "  vimo                       Vimo Web utilities selected by the global --site",
+          "                             option",
           "  vnet                       VNet (私有网络) commands — search VPC, Subnet, ENI,",
           "                             PLB and other network resources",
           "  voc                        VOC (cem.bytedance.net) feedback queries",
