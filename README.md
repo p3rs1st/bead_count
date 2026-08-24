@@ -24,6 +24,16 @@ Current audited state:
 
 Do not treat generated reports, runbooks, queue files, result-entry checklists, or candidate skeletons as completion evidence. Final completion requires real native/manual capture artifacts for every required case, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit.
 
+## Rollback Checkpoint
+
+The latest stable checkpoint for the refreshed local/Web/native-manual audit artifacts is:
+
+```bash
+git checkout checkpoint/native-manual-audit-20260825
+```
+
+It points to commit `323bc7f19bf79f07d17a6603581ab081652c3887` (`test: refresh native manual audit evidence`). This checkpoint is a rollback anchor only; it does not mean the final objective is complete while `npm run test:completion-audit` still reports the `native-target-signal` gate.
+
 ## Main Commands
 
 Run the app:
