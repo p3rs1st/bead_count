@@ -3407,7 +3407,12 @@ function AppContent() {
       const accountTotalBeads = accountCardSummary.totalBeads;
       const accountPatternSummary = accountCardSummary.patternSummary;
       const accountLowStock = accountCardSummary.lowStock;
-      const accountSummaryHint = `${accountData.inventory.length} 色，${accountTotalBeads} 个库存，${accountData.patterns.length} 张图纸${accountData.patterns.length ? `，图纸用量 ${accountPatternSummary.beadTotal} 个，可开工 ${accountPatternSummary.ready} 张，需补货 ${accountPatternSummary.shortage} 张，已扣减 ${accountPatternSummary.deducted} 张` : ''}${accountLowStock.count ? `，低库存 ${accountLowStock.count} 色` : ''}`;
+      const accountLowStockSummaryHintText = accountLowStock.count
+        ? accountLowStock.replenish > 0
+          ? `，低库存 ${accountLowStock.count} 色，需补货 ${accountLowStock.replenish} 个`
+          : `，预警 ${accountLowStock.count} 色，无需补货`
+        : '';
+      const accountSummaryHint = `${accountData.inventory.length} 色，${accountTotalBeads} 个库存，${accountData.patterns.length} 张图纸${accountData.patterns.length ? `，图纸用量 ${accountPatternSummary.beadTotal} 个，可开工 ${accountPatternSummary.ready} 张，需补货 ${accountPatternSummary.shortage} 张，已扣减 ${accountPatternSummary.deducted} 张` : ''}${accountLowStockSummaryHintText}`;
       const isActiveAccount = account.id === state.activeAccountId;
       const accountMainBaseAccessibilityLabel = isActiveAccount ? `${account.name} 当前账号，重新选择` : `${account.name} 切换账号`;
       const accountMainBaseAccessibilityHint = isActiveAccount

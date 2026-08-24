@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-24T22:16:03.188Z",
+  "generatedAt": "2026-08-24T23:19:01.685Z",
   "sourceSnapshots": [
     {
       "file": "scripts/capture-native-case-evidence.ts",
@@ -23,20 +23,20 @@
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "2ce6b6f7bb722b798e78fdb8c63e04531a6b08c7a343ff9c219c4ef789524d87"
+      "sha256": "b9e46d63cd9325fea558ddbcb65261ff1541f049d15649c16cccb453ad84c3b1"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "76cd95b09a5cb04135fc04ada50b5dd817b38a05d49bfaf17b1d965c59aff79a"
+      "sha256": "0f81665c5cf5fe7513baf5b4fa0ce036a8f34cf2b1a0671516e879fb9a064f1f"
     },
     {
       "file": "docs/test-cases/native-target-signal-report.json",
-      "sha256": "fab4ad5b941f9ab39a2dd2e3379f03e7c159d8456e1c66d5ee2468d406088ede"
+      "sha256": "0c7337e225f904359a6fabd5482a25b032300205d58e5b1ab6c310aa9a799241"
     }
   ],
   "appSourceFingerprint": {
     "algorithm": "sha256",
-    "value": "e69a62a856d7868e794e9ebabea7014e25d74eb53368bd76003ae05c4501b19d",
+    "value": "2fc92f531613547364f0e913d604e4f144310b1238bde0bb7e48a2ff7dd695fa",
     "files": [
       "App.tsx",
       "app.json",
@@ -55,7 +55,7 @@
     "path": "docs/test-cases/manual-native-plan-report.json",
     "appSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "e69a62a856d7868e794e9ebabea7014e25d74eb53368bd76003ae05c4501b19d",
+      "value": "2fc92f531613547364f0e913d604e4f144310b1238bde0bb7e48a2ff7dd695fa",
       "files": [
         "App.tsx",
         "app.json",
@@ -76,8 +76,8 @@
   "passed": true,
   "plan": "docs/test-cases/manual-native-plan.json",
   "caseCount": 8,
-  "selectedCaseId": "native-pattern-generated-grid",
-  "captureLabel": "busy",
+  "selectedCaseId": "",
+  "captureLabel": "snapshot",
   "rerunGate": {
     "status": "blocked_until_new_native_target_signal",
     "shouldRepeatBlockedNativeAttempts": false,
@@ -203,10 +203,10 @@
     "blockedUntil": "A native target signal is available, every native/manual case has real device or stable simulator capture artifacts, completed canonical notes, a readiness-accepted completed candidate, applied live results, and a zero-blocker completion audit."
   },
   "limitation": "This helper captures current-device artifacts for a named manual case only. It does not execute native picker, document picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it never marks manual-native-results.json cases as passed.",
-  "status": "blocked",
+  "status": "not_requested",
   "assessment": {
     "captureReady": false,
-    "result": "native_rerun_gate_closed_for_case_capture",
-    "reason": "Native rerun gate is closed; adb-backed native case capture is blocked until a new native target signal is available. Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+    "result": "no_case_selected_for_native_case_capture",
+    "reason": "No CASE_ID was provided. The helper validated manual case ids and command examples without collecting case-specific evidence."
   }
 }

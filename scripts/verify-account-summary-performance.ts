@@ -129,6 +129,9 @@ assertExcludes(appSource, "const inventoryCountMap = buildInventoryCountMap(data
 assertIncludes(appSource, "const visibleAccountCards = useMemo(() => {", "memoized account card rows");
 assertIncludes(appSource, "return visibleAccounts.map(({ account, searchMatchText }) => {", "memoized account card rows");
 assertIncludes(appSource, "const accountCardSummary = summarizeAccountCardData(accountData, lowStockTarget);", "memoized account card rows");
+assertIncludes(appSource, "const accountLowStockSummaryHintText = accountLowStock.count", "memoized account card rows");
+assertIncludes(appSource, "低库存 ${accountLowStock.count} 色，需补货 ${accountLowStock.replenish} 个", "memoized account card rows");
+assertIncludes(appSource, "预警 ${accountLowStock.count} 色，无需补货", "memoized account card rows");
 assertIncludes(appSource, "const accountSummaryHint = `${accountData.inventory.length} 色，${accountTotalBeads} 个库存", "memoized account card rows");
 assertIncludes(appSource, "const accountMainBaseAccessibilityLabel = isActiveAccount ? `${account.name} 当前账号，重新选择` : `${account.name} 切换账号`;", "memoized account card rows");
 assertIncludes(appSource, "const accountMainBusyActionText = busy === '整理账号' ? '整理中' : busy === '保存账号' ? '保存中' : '处理中';", "memoized account card rows");

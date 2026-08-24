@@ -4801,7 +4801,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存账号", "整理账号", "检查账号", "整理删除", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "创建并切换",
     completionFeedback: "账号已创建",
-    sourceCheckCount: 230,
+    sourceCheckCount: 232,
   },
 ];
 const expectedBusyInteractionReportEvidence = [
@@ -5098,7 +5098,7 @@ const expectedLowStockTargetValidationEvidence = [
     requirement: "account cards show target-reached low-stock summaries without zero-replenishment copy",
     reports: ["desktop-account-management-report.json", "mobile-account-management-report.json"],
     checkedItem: "account list shows target-reached low-stock accounts without zero replenishment copy",
-    sourceCheckCount: 14,
+    sourceCheckCount: 17,
     reportCount: 2,
   },
   {
