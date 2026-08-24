@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-23T23:16:53.876Z",
+  "generatedAt": "2026-08-24T01:07:33.006Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-text-input-disabled-consistency.ts",
-      "sha256": "d91c7d837ffe7deca580c43b17eaad3e4f797e9afcb746a5bf0848ea48eb2035"
+      "sha256": "8c5c03d8361fb89213062aa8007f629b20299740c8ac2781324240756de156f1"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "1c8c0b9cb0e911232d65ec0a9b0fb29a6dffa27fe08aadc414aecdb1e1421020"
+      "sha256": "0e5fa4cee9b1471646fd29691ad34e6d420f2a9d4f7845feb8754d3b8acf79d7"
     }
   ],
   "checkedInputCount": 12,
@@ -53,27 +53,27 @@
       "disabledCondition": "isBusy"
     },
     {
-      "line": 6267,
+      "line": 6268,
       "label": "图纸名称",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 6410,
+      "line": 6411,
       "label": "搜索图纸或色号",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 7088,
+      "line": 7090,
       "label": "搜索账号、库存或图纸",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 7228,
+      "line": 7231,
       "label": "重命名账号名称",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 7551,
+      "line": 7554,
       "label": "新账号名称",
       "disabledCondition": "isBusy"
     }
@@ -214,7 +214,8 @@
     "codeOnlyAutoCapitalize": "characters",
     "mixedNameAndCodeAutoCapitalize": "none",
     "autoCorrect": false,
-    "inputMode": "search"
+    "inputMode": "search",
+    "selectTextOnFocus": true
   },
   "placeholderErgonomics": {
     "color": "#7A8794",
@@ -316,6 +317,7 @@
     "search key submits close color-code suggestions or dismiss list-search keyboards",
     "code-only search auto-capitalizes bead codes while mixed name/code search preserves user-typed case",
     "list search inputs request search inputMode while preserving filter-only behavior",
+    "list search inputs select existing text on focus for fast keyword replacement",
     "all TextInput placeholders use a shared readable color and compact low-stock target placeholder",
     "low-stock target input explains valid and invalid target changes before replenishment suggestions update",
     "busy-disabled inputs append an accessibility hint explaining that current work must finish before editing",

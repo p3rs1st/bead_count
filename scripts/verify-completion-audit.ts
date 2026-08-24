@@ -2200,6 +2200,7 @@ const expectedTextInputDisabledConsistencyAssertions = [
   "search key submits close color-code suggestions or dismiss list-search keyboards",
   "code-only search auto-capitalizes bead codes while mixed name/code search preserves user-typed case",
   "list search inputs request search inputMode while preserving filter-only behavior",
+  "list search inputs select existing text on focus for fast keyword replacement",
   "all TextInput placeholders use a shared readable color and compact low-stock target placeholder",
   "low-stock target input explains valid and invalid target changes before replenishment suggestions update",
   "busy-disabled inputs append an accessibility hint explaining that current work must finish before editing",
@@ -6836,6 +6837,7 @@ const textInputDisabledConsistencyReport = JSON.parse(readText("docs/test-cases/
     mixedNameAndCodeAutoCapitalize: string;
     autoCorrect: boolean;
     inputMode: string;
+    selectTextOnFocus: boolean;
   };
   placeholderErgonomics: {
     color: string;
@@ -12948,6 +12950,7 @@ assert.deepEqual(
     mixedNameAndCodeAutoCapitalize: "none",
     autoCorrect: false,
     inputMode: "search",
+    selectTextOnFocus: true,
   },
   "TextInput disabled-state consistency report must pin mixed search keyboard capitalization ergonomics",
 );

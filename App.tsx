@@ -6054,6 +6054,7 @@ function AppContent() {
                   inputMode={listSearchInputMode}
                   returnKeyType="search"
                   onSubmitEditing={Keyboard.dismiss}
+                  selectTextOnFocus
                 />
                 <Pressable
                   style={({ pressed }) => [
@@ -6423,6 +6424,7 @@ function AppContent() {
                   inputMode={listSearchInputMode}
                   returnKeyType="search"
                   onSubmitEditing={Keyboard.dismiss}
+                  selectTextOnFocus
                 />
                 <Pressable
                   style={({ pressed }) => [
@@ -7101,6 +7103,7 @@ function AppContent() {
                 inputMode={listSearchInputMode}
                 returnKeyType="search"
                 onSubmitEditing={Keyboard.dismiss}
+                selectTextOnFocus
               />
               <Pressable
                 style={({ pressed }) => [
