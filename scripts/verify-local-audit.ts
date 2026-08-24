@@ -82,6 +82,7 @@ const sourceSnapshotPaths = [
   "scripts/verify-process-cleanup.ts",
   "scripts/verify-core.ts",
   "scripts/verify-readme-entrypoint.ts",
+  "scripts/verify-completion-traceability.ts",
   "scripts/verify-recognition-responsiveness.ts",
   "scripts/verify-pattern-summary-performance.ts",
   "scripts/verify-inventory-summary-performance.ts",
@@ -291,6 +292,13 @@ const steps: Step[] = [
     command: "npm run test:readme-entrypoint",
     purpose: "Verify the root README points to the current completion gate, reports, and native/manual handoff boundary.",
     requiredArtifacts: ["docs/test-cases/readme-entrypoint-report.json"],
+  },
+  {
+    id: "completion-traceability",
+    command: "npm run test:completion-traceability",
+    purpose:
+      "Verify every prompt requirement maps to completion-audit evidence and every remaining blocker maps to native/manual cases and capture commands.",
+    requiredArtifacts: ["docs/test-cases/completion-traceability-report.json"],
   },
   {
     id: "recognition-responsiveness",

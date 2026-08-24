@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-24T10:22:47.222Z",
+  "generatedAt": "2026-08-24T19:30:29.542Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-script-audit-coverage.ts",
@@ -11,22 +11,22 @@
     },
     {
       "file": "package.json",
-      "sha256": "9850c58efb037418ef973cda3b1e0b0fde7555cc4396aff9cee4bbb65033e6f1"
+      "sha256": "c8ff77afca2266a1e45850b8b7fde362059042ec276a8765b21d83245600ac83"
     },
     {
       "file": "scripts/verify-local-audit.ts",
-      "sha256": "713225ac3a6ecb709a5cdfdd99d4703fc9da3ca708d83e2c6c734d6facd5612f"
+      "sha256": "9adb388165bc170b1167435ebc60dfd8b7374dbe389076e99f968c1ec986bfa6"
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "c08f95d0d9f9059f35c5e7f19ce434bc0c854d53affc9bd52bb3cc8013fc48c4"
+      "sha256": "c189bb93b2e477e8d873994f285264d1326cb824d92522c4073b65f24e05af81"
     }
   ],
   "passed": true,
-  "scriptCount": 76,
-  "coveredScriptCount": 73,
-  "localAuditCoveredScriptCount": 66,
-  "completionAuditReferencedScriptCount": 73,
+  "scriptCount": 77,
+  "coveredScriptCount": 74,
+  "localAuditCoveredScriptCount": 67,
+  "completionAuditReferencedScriptCount": 74,
   "intentionallyExcludedScriptCount": 5,
   "uncoveredScriptCount": 0,
   "intentionallyExcludedScripts": [
@@ -132,6 +132,14 @@
     {
       "name": "test:completion-audit",
       "command": "npm run test:completion-audit",
+      "category": "audit-verifier",
+      "coveredByLocalAudit": true,
+      "referencedByCompletionAudit": true,
+      "intentionallyExcluded": false
+    },
+    {
+      "name": "test:completion-traceability",
+      "command": "npm run test:completion-traceability",
       "category": "audit-verifier",
       "coveredByLocalAudit": true,
       "referencedByCompletionAudit": true,
