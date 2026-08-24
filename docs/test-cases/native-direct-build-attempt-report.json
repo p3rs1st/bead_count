@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-24T01:11:45.316Z",
+  "generatedAt": "2026-08-24T01:59:16.776Z",
   "passed": true,
   "sourceSnapshots": [
     {
@@ -8,7 +8,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "0e5fa4cee9b1471646fd29691ad34e6d420f2a9d4f7845feb8754d3b8acf79d7"
+      "sha256": "eeee1a31a3a1a99dd8a844a5603fa233a85154f3a479be2889e9af82ed99b327"
     },
     {
       "file": "index.ts",
@@ -70,7 +70,7 @@
   "appSourceFreshness": {
     "currentAppSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "50200c87834a569d9461dbda116b5ac5b59031193a45fdd89f31bd67aeeb75f4",
+      "value": "a8c5094bfac8c0435c9f29b31f257b848b2c568607748425228a3004a4e3f74b",
       "files": [
         "App.tsx",
         "app.json",
@@ -87,7 +87,7 @@
     },
     "builtAppSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "50200c87834a569d9461dbda116b5ac5b59031193a45fdd89f31bd67aeeb75f4",
+      "value": "a8c5094bfac8c0435c9f29b31f257b848b2c568607748425228a3004a4e3f74b",
       "files": [
         "App.tsx",
         "app.json",
@@ -170,11 +170,11 @@
           ":app:assembleDebug (Thread[included builds Thread 2,5,main]) started.",
           "> Task :app:assembleDebug",
           "Skipping task ':app:assembleDebug' as it has no actions.",
-          "Build 6f837e9b-2dcd-47ea-87c8-a5067200d6a5 is closed",
-          "Build 75227c93-5d82-49d3-9561-74a5238e7dd7 is closed",
-          "Build 58730440-371d-4ef8-a0a3-0ea26b10b216 is closed",
+          "Build 8e9748e1-36a6-4a18-bdea-e1c7ea6f104d is closed",
+          "Build 93158296-ce0e-4e5d-9fdd-061b79c9269e is closed",
+          "Build d1881c41-069f-4084-9d13-4c03f7605bae is closed",
           "AAPT2 aapt2-8.12.0-13700139-linux Daemon #0: shutdown",
-          "Build a804b2e0-6eb7-430d-878d-5ebf19d1c344 is closed",
+          "Build 25d535b4-198e-480b-a55f-d9b9803df824 is closed",
           "[Incubating] Problems report is available at: file:///tmp/bead_count_prebuild_1786338261/android/build/reports/problems/problems-report.html",
           "Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.",
           "You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.",
@@ -190,23 +190,23 @@
         "signal": null,
         "stdoutTail": [
           "  No history is available.",
-          "Resolve mutations for :app:assembleRelease (Thread[included builds Thread 2,5,main]) started.",
-          ":app:assembleRelease (Thread[included builds Thread 2,5,main]) started.",
+          "Resolve mutations for :app:assembleRelease (Thread[Execution worker Thread 3,5,main]) started.",
+          ":app:assembleRelease (Thread[Execution worker Thread 3,5,main]) started.",
           "> Task :app:assembleRelease",
           "Skipping task ':app:assembleRelease' as it has no actions.",
-          "Build e20eaa19-4b4d-4c77-a09d-ec64d6bb9557 is closed",
-          "Build 67c291ff-802e-4218-af73-433211e4a54f is closed",
-          "Build 1687d02a-44a6-458d-8a4c-6eae4a3d8b81 is closed",
+          "Build ef4a028e-5372-4dc8-b80c-d05c8da255e2 is closed",
+          "Build 18d130d0-f140-4902-801c-482e7188a959 is closed",
+          "Build 086fb47b-5ef2-4101-8c13-cf2c1bb92f8d is closed",
           "AAPT2 aapt2-8.12.0-13700139-linux Daemon #0: shutdown",
           "AAPT2 aapt2-8.12.0-13700139-linux Daemon #1: shutdown",
           "AAPT2 aapt2-8.12.0-13700139-linux Daemon #2: shutdown",
           "Android Lint: Disposing Uast application environment in lint classloaders [31.12.0_false, 31.12.0_true]",
-          "Build 33088e2f-1c4e-4f29-a0e8-d7441a9073c0 is closed",
+          "Build 668980b2-827f-400f-927c-ae20416c11e8 is closed",
           "[Incubating] Problems report is available at: file:///tmp/bead_count_prebuild_1786338261/android/build/reports/problems/problems-report.html",
           "Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.",
           "You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.",
           "For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.",
-          "BUILD SUCCESSFUL in 1m 8s",
+          "BUILD SUCCESSFUL in 1m 9s",
           "328 actionable tasks: 292 executed, 36 up-to-date",
           "Gradle was unable to watch the file system for changes. Unable to watch same file twice via different paths: Already watching path: /tmp/bead_count_prebuild_1786338261/android."
         ],
@@ -232,7 +232,7 @@
         "bytes": 140444242,
         "appSourceFingerprint": {
           "algorithm": "sha256",
-          "value": "50200c87834a569d9461dbda116b5ac5b59031193a45fdd89f31bd67aeeb75f4",
+          "value": "a8c5094bfac8c0435c9f29b31f257b848b2c568607748425228a3004a4e3f74b",
           "files": [
             "App.tsx",
             "app.json",
@@ -285,14 +285,14 @@
           "signal": null,
           "stdoutTail": [
             "HTTP/1.1 307 Temporary Redirect",
-            "Date: Mon, 24 Aug 2026 01:11:23 GMT",
+            "Date: Mon, 24 Aug 2026 01:58:55 GMT",
             "Content-Type: text/html; charset=UTF-8",
             "Content-Length: 169",
             "Connection: keep-alive",
             "Location: https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
             "Strict-Transport-Security: max-age=31536000; includeSubDomains; preload",
             "Server: cloudflare",
-            "CF-RAY: a2fe7b933dbc2973-LAX"
+            "CF-RAY: a2fec1371982515a-LAX"
           ],
           "stderrTail": []
         },
@@ -304,11 +304,11 @@
           "stdoutTail": [
             "http_code=307",
             "url_effective=https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
-            "remote_ip=2606:4700::6810:4965",
-            "time_total=11.794786"
+            "remote_ip=104.16.73.101",
+            "time_total=10.782368"
           ],
           "stderrTail": [
-            "curl: (28) Failed to connect to github.com port 443 after 10001 ms: Timeout was reached"
+            "curl: (28) Failed to connect to github.com port 443 after 10000 ms: Timeout was reached"
           ]
         },
         "githubReleaseProbe": {
@@ -317,7 +317,7 @@
           "signal": null,
           "stdoutTail": [],
           "stderrTail": [
-            "curl: (28) Failed to connect to github.com port 443 after 10001 ms: Timeout was reached"
+            "curl: (28) Failed to connect to github.com port 443 after 10000 ms: Timeout was reached"
           ]
         },
         "partialZipPath": "/home/liucaiyu/.gradle/wrapper/dists/gradle-9.3.1-bin/23ovyewtku6u96viwx3xl3oks/gradle-9.3.1-bin.zip.part",
@@ -335,15 +335,15 @@
       "command": "JAVA_HOME=/data00/home/liucaiyu/.local/jdks/openjdk-17-deb12/usr/lib/jvm/java-17-openjdk-amd64 PATH=\"$JAVA_HOME/bin:$PATH\" NODE_ENV=production GRADLE_OPTS='-Xmx4096m -Dorg.gradle.jvmargs=-Xmx4096m' ANDROID_HOME=/data00/home/liucaiyu/Android/Sdk ANDROID_SDK_ROOT=/data00/home/liucaiyu/Android/Sdk EXPO_NO_TELEMETRY=1 timeout --kill-after=10s 1200s ./gradlew :app:assembleRelease --no-daemon --stacktrace --console=plain --info --max-workers=4",
       "exitCode": 0,
       "result": "release_apk_built_with_embedded_js_bundle",
-      "duration": "1m 8s",
+      "duration": "1m 9s",
       "taskSummary": "328 actionable tasks: 292 executed, 36 up-to-date",
       "apk": {
         "path": "/tmp/bead_count_prebuild_1786338261/android/app/build/outputs/apk/release/app-release.apk",
         "presentAtGeneration": true,
-        "bytes": 71888839,
+        "bytes": 71888847,
         "appSourceFingerprint": {
           "algorithm": "sha256",
-          "value": "50200c87834a569d9461dbda116b5ac5b59031193a45fdd89f31bd67aeeb75f4",
+          "value": "a8c5094bfac8c0435c9f29b31f257b848b2c568607748425228a3004a4e3f74b",
           "files": [
             "App.tsx",
             "app.json",

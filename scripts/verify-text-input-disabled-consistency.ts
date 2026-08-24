@@ -16,6 +16,12 @@ type CheckedColorCodeInput = {
   disabledCondition: string;
 };
 
+type ColorCodeInputReplacementErgonomics = {
+  inputLabels: string[];
+  dropdownInputLabels: string[];
+  selectTextOnFocus: true;
+};
+
 type BatchCodeInputErgonomics = {
   label: string;
   autoCapitalize: "characters";
@@ -130,6 +136,7 @@ const expectedMixedNameAndCodeSearchInputLabels = ["搜索图纸或色号", "搜
 const expectedInventoryEditInputHintLabels = ["单色增删数量", "批量增删颜色列表", "批量同增删数量"] as const;
 const expectedColorCodeInventoryEditInputHintLabels = ["单色 MARD 色号", "单色 COCO 色号"] as const;
 const expectedColorCodeQueryInputHintLabels = ["查询 MARD 色号", "查询 COCO 色号"] as const;
+const expectedColorCodeInputLabels = [...expectedColorCodeInventoryEditInputHintLabels, ...expectedColorCodeQueryInputHintLabels] as const;
 const expectedSearchReturnKeyCount = 5;
 const expectedDoneReturnKeyCount = 7;
 const expectedPlaceholderColor = "#7A8794";
@@ -355,6 +362,18 @@ assert.equal(
   expectedColorCodeKeyboardInputCount,
   "ColorCodeInput search submits must close suggestions through onBlur",
 );
+const colorCodeInputTextInputs = Array.from(colorCodeInputFunctionSource.matchAll(/<TextInput[\s\S]*?\/>/gu)).map((match) => match[0]);
+assert.equal(colorCodeInputTextInputs.length, 2, "ColorCodeInput must render a main input and a dropdown search input");
+assert.equal(
+  colorCodeInputTextInputs[0]?.includes("accessibilityLabel={accessibilityLabel}") && colorCodeInputTextInputs[0]?.includes("selectTextOnFocus"),
+  true,
+  "ColorCodeInput main input must select the current color code on focus",
+);
+assert.equal(
+  colorCodeInputTextInputs[1]?.includes("accessibilityLabel={`${accessibilityLabel}搜索`}") && colorCodeInputTextInputs[1]?.includes("selectTextOnFocus"),
+  true,
+  "ColorCodeInput dropdown search input must select the current color code on focus",
+);
 for (const label of expectedNumericKeyboardInputLabels) {
   const numericInputBlock = findTextInputBlockByLabel(label).block;
   assert(numericInputBlock.includes("selectTextOnFocus"), `${label} must select existing text on focus`);
@@ -520,6 +539,11 @@ const nameInputHints: NameInputHints = {
   renameInputHint: expectedRenameInputHint,
 };
 const submitShortcuts: SubmitShortcut[] = expectedSubmitShortcuts.map((shortcut) => ({ ...shortcut }));
+const colorCodeInputReplacementErgonomics: ColorCodeInputReplacementErgonomics = {
+  inputLabels: [...expectedColorCodeInputLabels],
+  dropdownInputLabels: expectedColorCodeInputLabels.map((label) => `${label}搜索`),
+  selectTextOnFocus: true,
+};
 const searchSubmitBehavior: SearchSubmitBehavior = {
   colorCodeInputAction: "closeSuggestions",
   listSearchAction: "dismissKeyboard",
@@ -672,6 +696,7 @@ let report = {
   nameInputErgonomics,
   nameInputHints,
   submitShortcuts,
+  colorCodeInputReplacementErgonomics,
   searchSubmitBehavior,
   searchInputErgonomics,
   placeholderErgonomics,
@@ -701,6 +726,7 @@ let report = {
     "user-provided names keep typed capitalization, disable autocorrect, and select existing text on focus",
     "name inputs explain that typed names are pending until import, create, or save actions run",
     "single amount, batch shared amount, account rename, and account creation inputs submit from the mobile keyboard",
+    "ColorCodeInput main and dropdown inputs select the current color code on focus for fast replacement",
     "search key submits close color-code suggestions or dismiss list-search keyboards",
     "code-only search auto-capitalizes bead codes while mixed name/code search preserves user-typed case",
     "list search inputs request search inputMode while preserving filter-only behavior",

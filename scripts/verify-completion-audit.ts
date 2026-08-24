@@ -2197,6 +2197,7 @@ const expectedTextInputDisabledConsistencyAssertions = [
   "user-provided names keep typed capitalization, disable autocorrect, and select existing text on focus",
   "name inputs explain that typed names are pending until import, create, or save actions run",
   "single amount, batch shared amount, account rename, and account creation inputs submit from the mobile keyboard",
+  "ColorCodeInput main and dropdown inputs select the current color code on focus for fast replacement",
   "search key submits close color-code suggestions or dismiss list-search keyboards",
   "code-only search auto-capitalizes bead codes while mixed name/code search preserves user-typed case",
   "list search inputs request search inputMode while preserving filter-only behavior",
@@ -6794,6 +6795,11 @@ const textInputDisabledConsistencyReport = JSON.parse(readText("docs/test-cases/
       inputCount: number;
       inputGroups: string[];
     };
+  };
+  colorCodeInputReplacementErgonomics: {
+    inputLabels: string[];
+    dropdownInputLabels: string[];
+    selectTextOnFocus: boolean;
   };
   batchCodeInputErgonomics: {
     label: string;
@@ -12879,6 +12885,15 @@ assert.deepEqual(
     },
   },
   "TextInput disabled-state consistency report must pin mobile return-key ergonomics",
+);
+assert.deepEqual(
+  textInputDisabledConsistencyReport.colorCodeInputReplacementErgonomics,
+  {
+    inputLabels: ["单色 MARD 色号", "单色 COCO 色号", "查询 MARD 色号", "查询 COCO 色号"],
+    dropdownInputLabels: ["单色 MARD 色号搜索", "单色 COCO 色号搜索", "查询 MARD 色号搜索", "查询 COCO 色号搜索"],
+    selectTextOnFocus: true,
+  },
+  "TextInput disabled-state consistency report must pin ColorCodeInput replacement ergonomics",
 );
 assert.deepEqual(
   textInputDisabledConsistencyReport.batchCodeInputErgonomics,

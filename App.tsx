@@ -1845,6 +1845,7 @@ function ColorCodeInput({ label, codeKind, accessibilityLabel, accessibilityHint
         keyboardType={colorCodeKeyboard}
         returnKeyType="search"
         onSubmitEditing={onBlur}
+        selectTextOnFocus
       />
       {isSuggestionOpen ? (
         <View style={styles.dropdownPanel}>
@@ -1866,6 +1867,7 @@ function ColorCodeInput({ label, codeKind, accessibilityLabel, accessibilityHint
             keyboardType={colorCodeKeyboard}
             returnKeyType="search"
             onSubmitEditing={onBlur}
+            selectTextOnFocus
           />
           <ScrollView keyboardShouldPersistTaps="handled" style={styles.suggestionMenu}>
             {suggestions.length ? suggestions.map((option) => {
