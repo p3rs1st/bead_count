@@ -852,7 +852,7 @@ const summarizeInventory = (inventory: AccountData['inventory'], lowStockTarget:
         codeLabel: displayCode(item.mard, item.coco),
         countText: item.count < lowStockTarget
           ? `当前 ${item.count} · 需补 ${lowStockTarget - item.count}`
-          : `当前 ${item.count} · 已达目标`,
+          : `当前 ${item.count} · 阈值内 · 无需补`,
       };
       const insertIndex = summary.lowStockItems.findIndex((current) =>
         lowStockRow.count < current.count || (lowStockRow.count === current.count && compareInventoryByMard(lowStockRow, current) < 0),
@@ -878,7 +878,7 @@ const summarizeInventory = (inventory: AccountData['inventory'], lowStockTarget:
   summary.lowStockReplenishText = summary.lowStockTotal
     ? summary.lowStockReplenishTotal > 0
       ? `补到 ${lowStockTarget} 个还需 ${summary.lowStockReplenishTotal} 个，补齐后当前账号库存 ${summary.totalBeads + summary.lowStockReplenishTotal} 个。`
-      : '阈值内颜色均已达到补货目标。'
+      : '预警阈值内颜色均已达到补货目标，无需补货。'
     : '';
   summary.hiddenLowStockText = summary.hiddenLowStockCount
     ? `还有 ${summary.hiddenLowStockCount} 色低库存未展开，补货按钮会一并填入。`
@@ -3422,7 +3422,7 @@ function AppContent() {
       const accountLowStockText = accountLowStock.count
         ? accountLowStock.replenish > 0
           ? `低库存 ${accountLowStock.count} 色 · 补到 ${lowStockTarget} 个还需 ${accountLowStock.replenish} 个`
-          : `低库存 ${accountLowStock.count} 色 · 均已达到补货目标`
+          : `预警 ${accountLowStock.count} 色 · 无需补货`
         : '';
       const accountLowStockFillText = isBusy ? lowStockBatchFillBusyActionText : accountLowStock.replenish > 0 ? '补货' : '无需补货';
       const isAccountMainDisabled = isBusy;

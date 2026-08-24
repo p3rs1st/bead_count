@@ -5098,7 +5098,7 @@ const expectedLowStockTargetValidationEvidence = [
     requirement: "account cards show target-reached low-stock summaries without zero-replenishment copy",
     reports: ["desktop-account-management-report.json", "mobile-account-management-report.json"],
     checkedItem: "account list shows target-reached low-stock accounts without zero replenishment copy",
-    sourceCheckCount: 13,
+    sourceCheckCount: 14,
     reportCount: 2,
   },
   {

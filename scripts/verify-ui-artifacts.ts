@@ -3013,7 +3013,7 @@ const lowStockThresholdCopyCoverage = {
   reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
   checkedItem: "low stock warning keeps replenishment action visible and disabled when every threshold color is already at target",
   sourceChecks: [
-    "阈值内颜色均已达到补货目标。",
+    "预警阈值内颜色均已达到补货目标，无需补货。",
     "const hasLowStockReplenishment = lowStockReplenishTotal > 0;",
     "const isLowStockReplenishmentDisabled = !hasLowStockReplenishment || isBusy;",
     "const lowStockBatchFillBusyActionText = busy === '生成补库存' ? '生成中' : busy === '整理补货' ? '整理中' : '处理中';",
@@ -3041,7 +3041,7 @@ const lowStockThresholdCopyCoverage = {
     "{hiddenLowStockText}",
     "style={styles.lowStockOkText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}",
     "{lowStockEmptyText}",
-    "当前 ${item.count} · 已达目标",
+    "当前 ${item.count} · 阈值内 · 无需补",
     "const dataLowStockFillActionText = isBusy ? lowStockBatchFillBusyActionText : hasLowStockReplenishment ? '填入补货' : '无需补货';",
     "const dataLowStockFillAccessibilityLabel = isBusy\n    ? `从数据概览填入低库存补货到批量输入，${lowStockBatchFillBusyActionText}`\n    : hasLowStockReplenishment\n      ? '从数据概览填入低库存补货到批量输入'\n      : '从数据概览填入低库存补货到批量输入，无需补货';",
     "const lowStockBatchFillAccessibilityHint = hasLowStockReplenishment\n    ? `会把 ${lowStockReplenishRows.length} 色低库存建议补货填入批量输入，补到 ${lowStockTarget} 个共需 ${lowStockReplenishTotal} 个；仅更新批量输入，库存数量未改变；批量应用后当前账号库存 ${totalBeads + lowStockReplenishTotal} 个。`\n    : '当前没有需要填入批量输入的补货数量，不会修改库存数量。';",
@@ -3060,6 +3060,7 @@ const accountLowStockSummaryCoverage = {
   sourceChecks: [
     "accountLowStock.replenish > 0",
     "const accountLowStockText = accountLowStock.count",
+    "预警 ${accountLowStock.count} 色 · 无需补货",
     "const accountLowStockFillText = isBusy ? lowStockBatchFillBusyActionText : accountLowStock.replenish > 0 ? '补货' : '无需补货';",
     "const isAccountLowStockFillDisabled = accountLowStock.replenish <= 0 || isBusy;",
     "const accountLowStockFillAccessibilityLabel = isBusy\n        ? `${account.name} 从账号卡片填入低库存补货到批量输入，${lowStockBatchFillBusyActionText}`\n        : accountLowStock.replenish > 0\n          ? `${account.name} 从账号卡片填入低库存补货到批量输入`\n          : `${account.name} 从账号卡片填入低库存补货到批量输入，无需补货`;",

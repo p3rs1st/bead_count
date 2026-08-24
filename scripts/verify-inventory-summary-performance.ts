@@ -163,12 +163,14 @@ assertIncludes(appSource, "lowStockEmptyText: `暂无 ${lowStockTarget} 个及�
 assertIncludes(appSource, "const lowStockRow = {", "low stock preview display rows");
 assertIncludes(appSource, "codeLabel: displayCode(item.mard, item.coco),", "low stock preview display rows");
 assertIncludes(appSource, "countText: item.count < lowStockTarget", "low stock preview display rows");
+assertIncludes(appSource, "当前 ${item.count} · 阈值内 · 无需补", "low stock preview display rows");
 assertIncludes(appSource, "const insertIndex = summary.lowStockItems.findIndex((current) =>", "inventory summary helper");
 assertIncludes(appSource, "if (summary.lowStockItems.length > lowStockPreviewLimit)", "inventory summary helper");
 assertIncludes(appSource, "summary.lowStockReplenishRows.push(item);", "inventory summary helper");
 assertIncludes(appSource, "summary.hiddenLowStockCount = Math.max(0, summary.lowStockTotal - summary.lowStockItems.length);", "low stock panel display text");
 assertIncludes(appSource, "summary.lowStockSummaryText = summary.lowStockTotal", "low stock panel display text");
 assertIncludes(appSource, "summary.lowStockReplenishText = summary.lowStockTotal", "low stock panel display text");
+assertIncludes(appSource, "预警阈值内颜色均已达到补货目标，无需补货。", "low stock panel display text");
 assertIncludes(appSource, "summary.hiddenLowStockText = summary.hiddenLowStockCount", "low stock panel display text");
 assertIncludes(appSource, "const activeInventorySummary = useMemo(", "active inventory summary");
 assertIncludes(appSource, "() => summarizeInventory(activeData.inventory, lowStockTarget)", "active inventory summary");

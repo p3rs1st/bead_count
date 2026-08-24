@@ -1885,9 +1885,9 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByLabel("应用批量库存")).toHaveAttribute("aria-disabled", "true");
   const lowStockPanel = page.getByLabel("低库存预警");
   await expect(lowStockPanel).toContainText("2 色 ≤ 10 个");
-  await expect(lowStockPanel).toContainText("阈值内颜色均已达到补货目标。");
+  await expect(lowStockPanel).toContainText("预警阈值内颜色均已达到补货目标，无需补货。");
   await expect(lowStockPanel).toContainText("M B2 / C F08");
-  await expect(lowStockPanel).toContainText("当前 10 · 已达目标");
+  await expect(lowStockPanel).toContainText("当前 10 · 阈值内 · 无需补");
   await expect(lowStockPanel).toContainText("M C5 / C H07");
   const fillLowStockToBatchButton = page.getByRole("button", { name: "填入低库存补货到批量输入" });
   await expect(fillLowStockToBatchButton).toContainText("无需补货");
@@ -3076,7 +3076,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(page.getByText("1 色 · 10 个 · 0 张图纸", { exact: true })).toBeVisible();
   await expect(page.getByText("低库存 1 色 · 补到 10 个还需 3 个", { exact: true })).toBeVisible();
   await expect(page.getByText("低库存 2 色 · 补到 10 个还需 9 个", { exact: true })).toBeVisible();
-  await expect(page.getByText("低库存 1 色 · 均已达到补货目标", { exact: true })).toBeVisible();
+  await expect(page.getByText("预警 1 色 · 无需补货", { exact: true })).toBeVisible();
   await expect(page.getByLabel("主账号 从账号卡片填入低库存补货到批量输入")).toHaveCount(0);
   await expect(page.getByLabel("备用账号 从账号卡片填入低库存补货到批量输入")).toHaveCount(0);
   await page.getByLabel("达标账号 切换账号").click();
