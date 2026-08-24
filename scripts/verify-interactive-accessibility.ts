@@ -577,7 +577,7 @@ assert(
     "const patternForceDeductAccessibilityLabel = isBusy\n    ? `强制扣减图纸库存到零，${patternDeductBusyActionText}`\n    : '强制扣减图纸库存到零，数量强制扣减';",
     "const appendCompletionFeedbackHint = (text: string) => `${text}完成或失败都会提示。`;",
     "const busyConfirmActionAccessibilityHint = (hint: string, action: string) => isBusy ? `${hint}当前正在处理操作，完成前不能${action}。` : hint;",
-    "const singleApplyAccessibilityHint = hasSingleEditInput\n    ? busyConfirmActionAccessibilityHint(\n      appendCompletionFeedbackHint('会按当前单色编辑数量更新库存，库存不会扣到负数。'),\n      '重复应用单色库存',\n    )\n    : '填写 MARD 或 COCO，并填写非 0 整数数量后才能应用。';",
+    "const singleApplyAccessibilityHint = !hasSingleEditInput\n    ? '填写 MARD 或 COCO，并填写非 0 整数数量后才能应用。'\n    : singleEditInvalidReason\n      ? `${singleEditInvalidReason}已保留单色编辑草稿，可修正内容或清空输入，库存数量未改变。`\n      : busyConfirmActionAccessibilityHint(",
     "const batchApplyAccessibilityHint = hasBatchInput\n    ? batchPreview.invalidSharedAmount",
     "共享数量需填写非 0 整数；已保留批量输入草稿，可修正数量或重置输入，库存数量未改变。",
     "当前没有可应用的有效颜色或数量；已保留批量输入草稿，可修正内容或重置输入，库存数量未改变。",

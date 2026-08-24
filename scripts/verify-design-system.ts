@@ -301,8 +301,8 @@ const requiredStyleSnippets = [
       "style={styles.lowStockTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}",
       "style={styles.lowStockTargetLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}",
       "style={styles.dataSummaryLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}",
-      "style={[styles.primaryButtonText, isSingleEditActionDisabled && styles.disabledButtonText]}\n                  numberOfLines={1}\n                  adjustsFontSizeToFit\n                  minimumFontScale={0.75}",
-      "style={[styles.compactSecondaryButtonText, isSingleEditActionDisabled && styles.disabledButtonText]}\n                  numberOfLines={1}\n                  adjustsFontSizeToFit\n                  minimumFontScale={0.75}",
+      "style={[styles.primaryButtonText, isSingleApplyDisabled && styles.disabledButtonText]}\n                  numberOfLines={1}\n                  adjustsFontSizeToFit\n                  minimumFontScale={0.75}",
+      "style={[styles.compactSecondaryButtonText, isSingleClearDisabled && styles.disabledButtonText]}\n                  numberOfLines={1}\n                  adjustsFontSizeToFit\n                  minimumFontScale={0.75}",
       "style={[styles.compactSecondaryButtonText, isQueryEditDisabled && styles.disabledButtonText]}\n                    numberOfLines={1}\n                    adjustsFontSizeToFit\n                    minimumFontScale={0.75}",
       "style={[styles.compactSecondaryButtonText, isQueryReplenishDisabled && styles.disabledButtonText]}\n                    numberOfLines={1}\n                    adjustsFontSizeToFit\n                    minimumFontScale={0.75}",
       "style={[styles.compactSecondaryButtonText, isQueryPatternDemandFillDisabled && styles.disabledButtonText]}\n                    numberOfLines={1}\n                    adjustsFontSizeToFit\n                    minimumFontScale={0.75}",
@@ -379,7 +379,8 @@ const requiredStyleSnippets = [
   {
     id: "high-frequency-button-touch-feedback",
     snippets: [
-      "pressed && !isSingleEditActionDisabled && styles.primaryButtonPressed",
+      "pressed && !isSingleApplyDisabled && styles.primaryButtonPressed",
+      "pressed && !isSingleClearDisabled && styles.compactSecondaryButtonPressed",
       "pressed && !isBatchApplyDisabled && styles.primaryButtonPressed",
       "pressed && !isQueryEditDisabled && styles.compactSecondaryButtonPressed",
       "pressed && !isBusy && styles.collectionChipPressed",

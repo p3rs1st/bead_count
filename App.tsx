@@ -3018,6 +3018,7 @@ function AppContent() {
   const trimmedSingleMard = singleMard.trim();
   const trimmedSingleCoco = singleCoco.trim();
   const trimmedSingleDelta = singleDelta.trim();
+  const hasSingleEditColorInput = Boolean(trimmedSingleMard || trimmedSingleCoco);
   const singlePreview = useMemo(() => {
     const delta = buildBeadDelta(trimmedSingleMard, trimmedSingleCoco, trimmedSingleDelta);
     if (!delta || !trimmedSingleDelta) {
@@ -3036,8 +3037,12 @@ function AppContent() {
       nextTotal: previousTotal + next - current,
     };
   }, [activeInventoryCountMap, trimmedSingleMard, trimmedSingleCoco, trimmedSingleDelta, totalBeads]);
-  const hasSingleEditInput = Boolean(trimmedSingleMard || trimmedSingleCoco || trimmedSingleDelta);
-  const singleEditDraftInputText = describeSingleEditDraftInput(Boolean(trimmedSingleMard || trimmedSingleCoco), Boolean(trimmedSingleDelta));
+  const hasSingleEditInput = Boolean(hasSingleEditColorInput || trimmedSingleDelta);
+  const singleEditDraftInputText = describeSingleEditDraftInput(hasSingleEditColorInput, Boolean(trimmedSingleDelta));
+  const singleEditMatchedColor = hasSingleEditColorInput ? findPaletteColorByMard(trimmedSingleMard) ?? findPaletteColorByCoco(trimmedSingleCoco) : null;
+  const singleEditInvalidReason = hasSingleEditInput && !singlePreview
+    ? describeSingleEditInvalidReason(trimmedSingleMard, trimmedSingleCoco, trimmedSingleDelta)
+    : '';
   const patternAction = patternActionId ? activePatternById.get(patternActionId) ?? null : null;
   const patternActionData = patternActionDialogData?.patternId === patternActionId ? patternActionDialogData : null;
   const rollbackPatternTarget = rollbackPatternId ? activePatternById.get(rollbackPatternId) ?? null : null;
@@ -3786,7 +3791,9 @@ function AppContent() {
   }, [activeInventoryCountMap, batchCodes, trimmedBatchDelta, totalBeads]);
   const hasBatchInput = Boolean(trimmedBatchCodes || trimmedBatchDelta);
   const batchDraftInputText = describeBatchDraftInput(Boolean(trimmedBatchCodes), Boolean(trimmedBatchDelta));
-  const isSingleEditActionDisabled = !hasSingleEditInput || isBusy;
+  const isSingleApplyBlockedByValidation = !hasSingleEditInput || Boolean(singleEditInvalidReason);
+  const isSingleApplyDisabled = isSingleApplyBlockedByValidation || isBusy;
+  const isSingleClearDisabled = !hasSingleEditInput || isBusy;
   const isQueryEditDisabled = !queryColor || isBusy;
   const isQueryReplenishDisabled = !queryColor || queryReplenishAmount <= 0 || isBusy;
   const isQueryPatternDemandFillDisabled = !queryColor || !queryPatternDemand?.combinedMissing || isBusy;
@@ -3854,14 +3861,29 @@ function AppContent() {
   const appendBatchReplacementNotice = (message: string) => `${message}${batchReplacementNoticeText}`;
   const batchPrefillNoInventoryChangeText = '仅更新批量输入，库存数量未改变；批量应用后才会补齐库存。';
   const singleApplyBusyActionText = busy === '保存库存' ? '保存中' : '处理中';
-  const singleApplyActionText = hasSingleEditInput ? isBusy ? singleApplyBusyActionText : '应用' : '待输入';
-  const singleApplyAccessibilityLabel = hasSingleEditInput ? isBusy ? `应用单色库存，${singleApplyBusyActionText}` : '应用单色库存' : '应用单色库存，待输入';
-  const singleApplyAccessibilityHint = hasSingleEditInput
-    ? busyConfirmActionAccessibilityHint(
+  const singleApplyIdleActionText = !hasSingleEditInput
+    ? '待输入'
+    : singleEditInvalidReason
+      ? !hasSingleEditColorInput
+        ? '选色号'
+        : !singleEditMatchedColor
+          ? '修正色号'
+          : !trimmedSingleDelta ? '填数量' : '修正数量'
+      : '应用';
+  const singleApplyActionText = isBusy && hasSingleEditInput ? singleApplyBusyActionText : singleApplyIdleActionText;
+  const singleApplyAccessibilityLabel = hasSingleEditInput
+    ? isBusy
+      ? `应用单色库存，${singleApplyBusyActionText}`
+      : singleEditInvalidReason ? `应用单色库存，${singleApplyIdleActionText}` : '应用单色库存'
+    : '应用单色库存，待输入';
+  const singleApplyAccessibilityHint = !hasSingleEditInput
+    ? '填写 MARD 或 COCO，并填写非 0 整数数量后才能应用。'
+    : singleEditInvalidReason
+      ? `${singleEditInvalidReason}已保留单色编辑草稿，可修正内容或清空输入，库存数量未改变。`
+      : busyConfirmActionAccessibilityHint(
       appendCompletionFeedbackHint('会按当前单色编辑数量更新库存，库存不会扣到负数。'),
       '重复应用单色库存',
-    )
-    : '填写 MARD 或 COCO，并填写非 0 整数数量后才能应用。';
+    );
   const singleClearActionText = hasSingleEditInput ? '清空' : '无内容';
   const singleClearAccessibilityLabel = hasSingleEditInput ? isBusy ? '清空单色编辑，处理中' : '清空单色编辑' : '单色编辑暂无内容可清空';
   const singleClearAccessibilityHint = hasSingleEditInput ? busyClearAccessibilityHint(inputClearAccessibilityHint, '单色编辑输入') : '当前没有可清空的单色编辑输入。';
@@ -5453,18 +5475,18 @@ function AppContent() {
               <Pressable
                 style={({ pressed }) => [
                   styles.primaryButton,
-                  pressed && !isSingleEditActionDisabled && styles.primaryButtonPressed,
-                  isSingleEditActionDisabled && styles.disabledButton,
+                  pressed && !isSingleApplyDisabled && styles.primaryButtonPressed,
+                  isSingleApplyDisabled && styles.disabledButton,
                 ]}
-                disabled={isSingleEditActionDisabled}
+                disabled={isSingleApplyDisabled}
                 accessibilityRole="button"
                 accessibilityLabel={singleApplyAccessibilityLabel}
                 accessibilityHint={singleApplyAccessibilityHint}
-                accessibilityState={{ disabled: isSingleEditActionDisabled, busy: isBusy }}
+                accessibilityState={{ disabled: isSingleApplyDisabled, busy: isBusy }}
                 onPress={onSingleApply}
               >
                 <Text
-                  style={[styles.primaryButtonText, isSingleEditActionDisabled && styles.disabledButtonText]}
+                  style={[styles.primaryButtonText, isSingleApplyDisabled && styles.disabledButtonText]}
                   numberOfLines={1}
                   adjustsFontSizeToFit
                   minimumFontScale={0.75}
@@ -5475,18 +5497,18 @@ function AppContent() {
               <Pressable
                 style={({ pressed }) => [
                   styles.compactSecondaryButton,
-                  pressed && !isSingleEditActionDisabled && styles.compactSecondaryButtonPressed,
-                  isSingleEditActionDisabled && styles.disabledButton,
+                  pressed && !isSingleClearDisabled && styles.compactSecondaryButtonPressed,
+                  isSingleClearDisabled && styles.disabledButton,
                 ]}
-                disabled={isSingleEditActionDisabled}
+                disabled={isSingleClearDisabled}
                 accessibilityRole="button"
                 accessibilityLabel={singleClearAccessibilityLabel}
                 accessibilityHint={singleClearAccessibilityHint}
-                accessibilityState={{ disabled: isSingleEditActionDisabled, busy: isBusy }}
+                accessibilityState={{ disabled: isSingleClearDisabled, busy: isBusy }}
                 onPress={clearSingleEditInput}
               >
                 <Text
-                  style={[styles.compactSecondaryButtonText, isSingleEditActionDisabled && styles.disabledButtonText]}
+                  style={[styles.compactSecondaryButtonText, isSingleClearDisabled && styles.disabledButtonText]}
                   numberOfLines={1}
                   adjustsFontSizeToFit
                   minimumFontScale={0.75}
