@@ -36034,6 +36034,13 @@ const currentNativeTargetSignalStatus = {
   localUnblockerAvailable: nativeUnblockerReport.assessment.localUnblockerAvailable,
   savedWaitReportStatus: nativeTargetSignalWaitReport.status,
   waitReportStatus: nativeTargetSignalWaitReport.status,
+  waitReportCurrentRunStatus: nativeTargetSignalWaitReport.currentRun.status,
+  savedWaitReportIsHistoricalOnly:
+    nativeTargetSignalWaitReport.status === "native_target_signal_available" &&
+    nativeTargetSignalWaitReport.currentRun.status !== "native_target_signal_available",
+  savedWaitReportCanUnlockCurrentGate: false,
+  currentGateEvidenceSource: "docs/test-cases/native-target-signal-report.json",
+  currentGateRequiresFreshTargetSignalReport: nativeTargetSignalWaitReport.currentRun.requiresFreshTargetSignalReport,
   waitReportGeneratedAt: nativeTargetSignalWaitReport.generatedAt,
   waitReportAttemptCount: nativeTargetSignalWaitReport.attemptCount,
   waitReportEvidence: "docs/test-cases/native-target-signal-wait-report.json",
@@ -36236,11 +36243,38 @@ assert.equal(
   false,
   "current native target signal status must not claim completion evidence",
 );
+assert.equal(
+  currentNativeTargetSignalStatus.savedWaitReportCanUnlockCurrentGate,
+  false,
+  "historical native target wait reports must not unlock the current native/manual gate",
+);
+assert.equal(
+  currentNativeTargetSignalStatus.currentGateEvidenceSource,
+  "docs/test-cases/native-target-signal-report.json",
+  "current native target gate must use the fresh target-signal report as its evidence source",
+);
+assert.equal(
+  currentNativeTargetSignalStatus.currentGateRequiresFreshTargetSignalReport,
+  true,
+  "current native target gate summary must require a fresh target-signal report after wait evidence",
+);
+assert.equal(
+  currentNativeTargetSignalStatus.savedWaitReportIsHistoricalOnly,
+  currentNativeTargetSignalStatus.savedWaitReportStatus === "native_target_signal_available" &&
+    currentNativeTargetSignalStatus.waitReportCurrentRunStatus !== "native_target_signal_available",
+  "current native target signal status must explicitly flag preserved old wait success as historical-only",
+);
 const nativeTargetCurrentSignalSummary = {
   targetSignal: {
     status: currentNativeTargetSignalStatus.status,
     savedWaitStatus: currentNativeTargetSignalStatus.savedWaitReportStatus,
     waitStatus: currentNativeTargetSignalStatus.waitReportStatus,
+    waitCurrentRunStatus: currentNativeTargetSignalStatus.waitReportCurrentRunStatus,
+    savedWaitReportIsHistoricalOnly: currentNativeTargetSignalStatus.savedWaitReportIsHistoricalOnly,
+    savedWaitReportCanUnlockCurrentGate: currentNativeTargetSignalStatus.savedWaitReportCanUnlockCurrentGate,
+    currentGateEvidenceSource: currentNativeTargetSignalStatus.currentGateEvidenceSource,
+    currentGateRequiresFreshTargetSignalReport:
+      currentNativeTargetSignalStatus.currentGateRequiresFreshTargetSignalReport,
     waitAttemptCount: currentNativeTargetSignalStatus.waitReportAttemptCount,
     waitEvidence: currentNativeTargetSignalStatus.waitReportEvidence,
     currentWaitRunStatus: currentNativeTargetSignalStatus.waitReport.currentRun.status,
@@ -40953,6 +40987,10 @@ const completionAuditMarkdown = [
   `- Incomplete prompt items blocked by native-target/manual evidence: ${localActionableGapSummary.promptChecklist.allIncompleteBlockedByNativeTargetOrManualEvidence}`,
   `- Native target signal status: ${currentNativeTargetSignalStatus.status}`,
   `- Historical saved native target wait status, not current completion evidence: ${currentNativeTargetSignalStatus.waitReportStatus}`,
+  `- Historical saved native target wait unlocks current gate: ${currentNativeTargetSignalStatus.savedWaitReportCanUnlockCurrentGate}`,
+  `- Historical saved native target wait is historical only: ${currentNativeTargetSignalStatus.savedWaitReportIsHistoricalOnly}`,
+  `- Current native target gate evidence source: \`${currentNativeTargetSignalStatus.currentGateEvidenceSource}\``,
+  `- Current native target gate requires fresh target-signal report: ${currentNativeTargetSignalStatus.currentGateRequiresFreshTargetSignalReport}`,
   formatCurrentWaitRunLine(),
   formatPreservedWaitRunLine(),
   `- Native target signals: onlineAdb=${currentNativeTargetSignalStatus.onlineAdbDeviceCount}; devKvm=${currentNativeTargetSignalStatus.devKvmExists}; accel=${currentNativeTargetSignalStatus.hardwareAcceleratedEmulatorAvailable}; localSignal=${currentNativeTargetSignalStatus.localTargetSignalAvailable}`,
@@ -41521,6 +41559,10 @@ const completionAuditMarkdown = [
   `  - Evidence: \`${finalCompletionDecisionAudit.nextRequiredGate.evidence}\``,
   `  - Native target signal status: ${currentNativeTargetSignalStatus.status}`,
   `  - Historical saved native target wait status, not current completion evidence: ${currentNativeTargetSignalStatus.waitReportStatus}`,
+  `  - Historical saved native target wait unlocks current gate: ${currentNativeTargetSignalStatus.savedWaitReportCanUnlockCurrentGate}`,
+  `  - Historical saved native target wait is historical only: ${currentNativeTargetSignalStatus.savedWaitReportIsHistoricalOnly}`,
+  `  - Current native target gate evidence source: \`${currentNativeTargetSignalStatus.currentGateEvidenceSource}\``,
+  `  - Current native target gate requires fresh target-signal report: ${currentNativeTargetSignalStatus.currentGateRequiresFreshTargetSignalReport}`,
   formatCurrentWaitRunLine("  -"),
   formatPreservedWaitRunLine("  -"),
   `  - Host capability evidence: \`${currentNativeTargetSignalStatus.hostCapability.evidence}\``,
@@ -42397,6 +42439,18 @@ assert(
     completionAuditMarkdown.includes(`- Native target signal status: ${currentNativeTargetSignalStatus.status}`) &&
     completionAuditMarkdown.includes(
       `- Historical saved native target wait status, not current completion evidence: ${currentNativeTargetSignalStatus.waitReportStatus}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Historical saved native target wait unlocks current gate: ${currentNativeTargetSignalStatus.savedWaitReportCanUnlockCurrentGate}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Historical saved native target wait is historical only: ${currentNativeTargetSignalStatus.savedWaitReportIsHistoricalOnly}`,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Current native target gate evidence source: \`${currentNativeTargetSignalStatus.currentGateEvidenceSource}\``,
+    ) &&
+    completionAuditMarkdown.includes(
+      `- Current native target gate requires fresh target-signal report: ${currentNativeTargetSignalStatus.currentGateRequiresFreshTargetSignalReport}`,
     ) &&
     completionAuditMarkdown.includes(formatCurrentWaitRunLine()) &&
     completionAuditMarkdown.includes(formatPreservedWaitRunLine()) &&
@@ -43290,6 +43344,18 @@ assert(
     finalDecisionNextRequiredGateSection.includes(`  - Native target signal status: ${currentNativeTargetSignalStatus.status}`) &&
     finalDecisionNextRequiredGateSection.includes(
       `  - Historical saved native target wait status, not current completion evidence: ${currentNativeTargetSignalStatus.waitReportStatus}`,
+    ) &&
+    finalDecisionNextRequiredGateSection.includes(
+      `  - Historical saved native target wait unlocks current gate: ${currentNativeTargetSignalStatus.savedWaitReportCanUnlockCurrentGate}`,
+    ) &&
+    finalDecisionNextRequiredGateSection.includes(
+      `  - Historical saved native target wait is historical only: ${currentNativeTargetSignalStatus.savedWaitReportIsHistoricalOnly}`,
+    ) &&
+    finalDecisionNextRequiredGateSection.includes(
+      `  - Current native target gate evidence source: \`${currentNativeTargetSignalStatus.currentGateEvidenceSource}\``,
+    ) &&
+    finalDecisionNextRequiredGateSection.includes(
+      `  - Current native target gate requires fresh target-signal report: ${currentNativeTargetSignalStatus.currentGateRequiresFreshTargetSignalReport}`,
     ) &&
     finalDecisionNextRequiredGateSection.includes(formatCurrentWaitRunLine("  -")) &&
     finalDecisionNextRequiredGateSection.includes(formatPreservedWaitRunLine("  -")) &&
