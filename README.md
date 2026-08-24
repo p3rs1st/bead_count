@@ -18,6 +18,7 @@ Current audited state:
 - The native/manual blocker action matrix in `docs/test-cases/completion-audit-report.json` maps 9 blocker rows to 8 required native cases, 47 case references, and 7 finalization commands.
 - The same action matrix is also exported as focused command guidance in `docs/test-cases/native-manual-blocker-action-matrix.md`, including a stale-source recapture plan and a per-native-case action index for the 8 remaining native/manual cases and all 31 capture commands.
 - Local, Web, static, and guardrail evidence is refreshed and saved under `docs/test-cases/`.
+- Prompt-to-artifact traceability is saved in `docs/test-cases/completion-traceability-report.json` and cross-checks the 24 explicit objective items against current artifacts, commands, native/manual blockers, and protected-result boundaries.
 - Native/manual evidence is still required on a real Android device, KVM-capable host, or stable simulator.
 - The current shell can resolve `adb` through `/home/liucaiyu/bin/adb`, but the latest audit still records 0 online adb devices and no `/dev/kvm`.
 - If `docs/test-cases/native-target-signal-wait-report.json` still shows a saved `native_target_signal_available` status, treat it as historical wait evidence only. It does not unlock the current `native-target-signal` gate unless a fresh `docs/test-cases/native-target-signal-report.json` also records a current native target signal.
@@ -52,6 +53,7 @@ npm run typecheck
 npm run test:process-cleanup
 npm run test:core
 npm run test:web-run-report
+npm run test:completion-traceability
 npm run test:local-audit
 npm run test:completion-audit
 ```
@@ -102,6 +104,7 @@ After a real device, KVM-capable host, or stable simulator is available, follow:
 
 - Objective audit: `docs/test-cases/completion-audit-report.json`
 - Human-readable audit summary: `docs/test-cases/completion-audit-summary.md`
+- Prompt objective traceability: `docs/test-cases/completion-traceability-report.json`
 - Native/manual blocker action matrix: `nativeManualBlockerActionMatrix` inside `docs/test-cases/completion-audit-report.json`
 - Native/manual blocker action matrix guide with stale-source recapture plan and per-case execution index: `docs/test-cases/native-manual-blocker-action-matrix.md`
 - Broad local sweep: `docs/test-cases/local-audit-report.json`

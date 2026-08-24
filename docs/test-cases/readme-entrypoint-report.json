@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-24T19:11:35.825Z",
+  "generatedAt": "2026-08-24T19:54:29.452Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-readme-entrypoint.ts",
-      "sha256": "691c24f32d6a7b0e27c986f1333a8dcb35164a1d0069e3e2fcda856f43c69e0f"
+      "sha256": "c7e8a7668bac5bb92a6963e46502582ba4e7ca20adc684dab6c5a9deb0d310e5"
     },
     {
       "file": "scripts/nativeManualResultArtifacts.ts",
@@ -15,7 +15,7 @@
     },
     {
       "file": "README.md",
-      "sha256": "8833a52495cb166bbcd31e9f308bd8f8091f27c1f45188078d29e1bb66aea28c"
+      "sha256": "c891af693da0b1b12dcfad8fe57bf19b833713812bf937fa1d265a926f090f5d"
     },
     {
       "file": "package.json",
@@ -36,6 +36,7 @@
     "npm run test:process-cleanup",
     "npm run test:core",
     "npm run test:web-run-report",
+    "npm run test:completion-traceability",
     "npm run test:local-audit",
     "npm run test:completion-audit",
     "npm run test:native-target-signal",
@@ -71,6 +72,7 @@
   "checkedReferences": [
     "docs/test-cases/completion-audit-report.json",
     "docs/test-cases/completion-audit-summary.md",
+    "docs/test-cases/completion-traceability-report.json",
     "docs/test-cases/local-audit-report.json",
     "docs/test-cases/process-cleanup-report.json",
     "docs/test-cases/web-ui-run-report.json",
@@ -88,6 +90,7 @@
   ],
   "checkedBoundaryPhrases": [
     "Completion is not achieved yet.",
+    "Prompt-to-artifact traceability",
     "Native/manual evidence is still required",
     "historical wait evidence only",
     "does not unlock the current `native-target-signal` gate",

@@ -2371,14 +2371,33 @@ const expectedVerificationDocSnippets = [
     snippet:
       "Saves `docs/test-cases/completion-audit-report.json` plus `docs/test-cases/completion-audit-summary.md`, a generated Markdown view of the same objective status, prompt-to-artifact checklist, remaining blocker groups, connected-device sequence, and completion boundary.",
   },
+  {
+    id: "completion-traceability-section",
+    snippet:
+      "Verifies that the 24 explicit objective items in the completion audit each map to current artifacts and verification commands.",
+  },
+  {
+    id: "completion-traceability-boundary",
+    snippet:
+      "This is a traceability guardrail only and does not execute app workflows, collect native/manual evidence, apply result candidates, or replace the zero-blocker completion audit.",
+  },
+  {
+    id: "completion-traceability-report",
+    snippet: "docs/test-cases/completion-traceability-report.json",
+  },
 ] as const;
 const expectedVerificationDocCommandSequences = [
   {
     id: "local-before-completion-audit",
     snippet: "npm run test:local-audit\nnpm run test:completion-audit",
   },
+  {
+    id: "traceability-before-local-audit",
+    snippet: "npm run test:completion-traceability\nnpm run test:local-audit",
+  },
 ] as const;
 const expectedVerificationDocNpmCommands = [
+  "npm run test:completion-traceability",
   "npm run test:native-host-capability",
   "npm run native-target-wait",
   "npm run test:wireless-adb-target",
@@ -10971,6 +10990,7 @@ assert.deepEqual(
     "npm run test:process-cleanup",
     "npm run test:core",
     "npm run test:web-run-report",
+    "npm run test:completion-traceability",
     "npm run test:local-audit",
     "npm run test:completion-audit",
     "npm run test:native-target-signal",
@@ -11001,6 +11021,7 @@ assert(
 assert(
   readmeEntrypointReport.checkedReferences.includes("docs/test-cases/native-manual-handoff.md") &&
     readmeEntrypointReport.checkedReferences.includes("docs/test-cases/manual-native-results.json") &&
+    readmeEntrypointReport.checkedReferences.includes("docs/test-cases/completion-traceability-report.json") &&
     readmeEntrypointReport.checkedReferences.includes(nativeTargetWaitEvidence) &&
     readmeEntrypointReport.checkedReferences.includes("docs/test-cases/native-manual-device-session.sh") &&
     readmeEntrypointReport.checkedReferences.includes("docs/test-cases/native-manual-session-preflight-report.json") &&

@@ -98,6 +98,7 @@ const requiredCommands = [
   "npm run test:process-cleanup",
   "npm run test:core",
   "npm run test:web-run-report",
+  "npm run test:completion-traceability",
   "npm run test:local-audit",
   "npm run test:completion-audit",
   "npm run test:native-target-signal",
@@ -118,6 +119,7 @@ const requiredCommands = [
 const requiredReferences = [
   COMPLETION_AUDIT_PATH,
   "docs/test-cases/completion-audit-summary.md",
+  "docs/test-cases/completion-traceability-report.json",
   "docs/test-cases/local-audit-report.json",
   "docs/test-cases/process-cleanup-report.json",
   "docs/test-cases/web-ui-run-report.json",
@@ -136,6 +138,7 @@ const requiredReferences = [
 
 const requiredPhrases = [
   "Completion is not achieved yet.",
+  "Prompt-to-artifact traceability",
   "Native/manual evidence is still required",
   "historical wait evidence only",
   "does not unlock the current `native-target-signal` gate",

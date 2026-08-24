@@ -88,6 +88,7 @@ npm run test:native-manual-session-preflight-negative
 npm run test:manual-plan
 npm run test:manual-plan-negative
 npm run test:process-cleanup
+npm run test:completion-traceability
 npm run test:local-audit
 npm run test:completion-audit
 ```
@@ -204,6 +205,7 @@ Artifacts written by the verification commands:
 - `docs/test-cases/manual-native-results.template.json`
 - `docs/test-cases/manual-native-results.json`
 - `docs/test-cases/manual-native-plan-report.json`
+- `docs/test-cases/completion-traceability-report.json`
 - `docs/test-cases/completion-audit-report.json`
 - `docs/test-cases/completion-audit-summary.md`
 
@@ -504,7 +506,16 @@ Generated cases in `scripts/verify-core.ts`:
    - Saves `docs/test-cases/web-ui-run-report.json`.
    - This strengthens saved Web execution evidence but still does not execute native picker, share-sheet, gesture, or real-device visual review cases.
 
-31. Completion audit:
+31. Completion traceability:
+   - Runs `npm run test:completion-traceability`.
+   - Verifies that the 24 explicit objective items in the completion audit each map to current artifacts and verification commands.
+   - Cross-checks the 9 remaining native/manual blocker requirements against the blocker action matrix and execution queue.
+   - Verifies the 8 required native/manual cases and all 31 capture commands stay synchronized with package scripts.
+   - Confirms protected native/manual result artifacts such as `docs/test-cases/manual-native-results.completed-candidate.json` remain absent until real device or stable simulator evidence exists.
+   - Saves `docs/test-cases/completion-traceability-report.json`.
+   - This is a traceability guardrail only and does not execute app workflows, collect native/manual evidence, apply result candidates, or replace the zero-blocker completion audit.
+
+32. Completion audit:
    - Maps every objective requirement to concrete code, test, report, screenshot, or fixture evidence.
    - Verifies the Web UI run report before relying on fresh Playwright Web UI execution.
    - Verifies the local audit report before relying on the locally executable verification sweep.
@@ -531,6 +542,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Exposes a native/manual finalization sequence audit that pins the ordered path from target signal through session preflight, capture artifacts, completed-candidate init, readiness, apply, and zero-blocker completion audit.
    - Exposes `nativeManualBlockerActionMatrix`, currently 9 blocker rows, 8 unique native cases, 47 blocker-to-case references, and 7 finalization commands, so each remaining blocker points to the exact capture, candidate-readiness, candidate-apply, and final audit commands needed after a real native target is available.
    - Saves the same focused command guidance as `docs/test-cases/native-manual-blocker-action-matrix.json` and `docs/test-cases/native-manual-blocker-action-matrix.md` via `npm run test:native-manual-blocker-action-matrix`, including a stale-source recapture plan and a per-native-case action index with all 31 capture commands so the 8 remaining native/manual cases can be executed without re-merging duplicate blocker rows.
+   - Verifies `docs/test-cases/completion-traceability-report.json` before relying on prompt objective traceability, blocker-to-case mapping, capture-command coverage, or protected-result absence claims.
    - Saves `docs/test-cases/completion-audit-report.json` plus `docs/test-cases/completion-audit-summary.md`, a generated Markdown view of the same objective status, prompt-to-artifact checklist, remaining blocker groups, connected-device sequence, and completion boundary.
 
 ## Manual/UI Test Plan
