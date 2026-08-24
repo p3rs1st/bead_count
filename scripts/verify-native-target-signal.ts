@@ -620,6 +620,8 @@ const nativeTargetSignalMarkdown = [
   "",
   "## Unblock Sequence",
   "",
+  "The rows below describe the ordered gate sequence. When the current status is blocked, `executableNow=false` means the step is not usable as completion evidence yet; use the wait and diagnostic commands above only to watch for a new target signal.",
+  "",
   ...report.unblockSequence.flatMap((step) => [
     `- ${step.id}: executableNow=${step.executableNow}`,
     `  - Action: ${step.action}`,

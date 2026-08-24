@@ -3260,6 +3260,8 @@ const handoffMarkdown = [
   `- Host Android-like USB devices: ${report.connectTarget.hostCapability.usb.androidLikeDeviceCount}`,
   "",
   "Connect target unblock sequence:",
+  "",
+  "The rows below describe the ordered gate sequence. When the current status is blocked, `executableNow=false` means the step is not usable as completion evidence yet; use the wait and diagnostic commands above only to watch for a new target signal.",
   ...report.connectTarget.unblockSequence.flatMap((step) => [
     `- ${step.id}: executableNow=${step.executableNow}`,
     `  - Action: ${step.action}`,
