@@ -4777,7 +4777,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存账号", "整理账号", "检查账号", "整理删除", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "创建并切换",
     completionFeedback: "账号已创建",
-    sourceCheckCount: 224,
+    sourceCheckCount: 230,
   },
 ];
 const expectedBusyInteractionReportEvidence = [
@@ -5691,7 +5691,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "busy-runner-contract",
-    sourceCheckCount: 409,
+    sourceCheckCount: 415,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 10,
@@ -5754,7 +5754,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "export-and-pattern-action-feedback",
-    sourceCheckCount: 417,
+    sourceCheckCount: 425,
     reportEvidenceCount: 4,
     reportCount: 8,
     checkedItemCount: 160,
@@ -5839,9 +5839,9 @@ const expectedLongActionEntryPointEvidence = [
   { id: "inventory-export", label: "导出当前账号库存 Excel", sourceCheckCount: 16, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 5 },
   { id: "backup-export", label: "导出当前账号完整数据备份", sourceCheckCount: 17, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 5 },
   { id: "backup-import", label: "导入完整数据备份到当前账号", sourceCheckCount: 19, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 5 },
-  { id: "account-create", label: "创建账号并切换", sourceCheckCount: 17, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 3 },
+  { id: "account-create", label: "创建账号并切换", sourceCheckCount: 18, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 3 },
   { id: "account-switch", label: "切换账号", sourceCheckCount: 10, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 7 },
-  { id: "account-rename-save", label: "保存重命名账号", sourceCheckCount: 17, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 6 },
+  { id: "account-rename-save", label: "保存重命名账号", sourceCheckCount: 22, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 6 },
   { id: "account-delete-confirm", label: "确认删除账号", sourceCheckCount: 14, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 7 },
 ] as const;
 const expectedUserTriggeredAsyncHandlerCoverage = [

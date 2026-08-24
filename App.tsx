@@ -1521,6 +1521,10 @@ const accountNameExistsResponsive = async (accounts: AppState['accounts'], name:
   await waitForBackupImportMergeYield();
   return false;
 };
+const accountNameExists = (accounts: AppState['accounts'] | undefined, name: string, excludeAccountId = '') => {
+  const normalizedName = name.trim();
+  return Boolean(normalizedName && accounts?.some((account) => account.id !== excludeAccountId && account.name.trim() === normalizedName));
+};
 const describeInventoryDeltaRecordCountResponsive = async (deltas: BeadDelta[]) => {
   const colorKeys = new Set<string>();
   for (let index = 0; index < deltas.length; index += 1) {
@@ -3313,6 +3317,12 @@ function AppContent() {
   const trimmedEditingAccountName = editingAccountName.trim();
   const hasAccountNameInput = Boolean(trimmedAccountName);
   const hasEditingAccountNameInput = Boolean(trimmedEditingAccountName);
+  const editingAccount = editingAccountId ? accountById.get(editingAccountId) : undefined;
+  const isDuplicateAccountNameDraft = accountNameExists(state?.accounts, trimmedAccountName);
+  const isRenameAccountNameUnchanged = Boolean(
+    editingAccount && trimmedEditingAccountName && editingAccount.name.trim() === trimmedEditingAccountName,
+  );
+  const isDuplicateRenameAccountNameDraft = accountNameExists(state?.accounts, trimmedEditingAccountName, editingAccountId ?? '');
   const isAccountNameClearDisabled = !hasAccountNameInput || isBusy;
   const accountSearchClearActionText = hasAccountSearch ? '清空' : '无内容';
   const accountSearchRestoreActionText = hasAccountSearch ? '恢复全部' : '已全部';
@@ -3328,15 +3338,19 @@ function AppContent() {
   const accountSearchRestoreAccessibilityHint = hasAccountSearch
     ? busyClearAccessibilityHint(accountSearchRestoreBaseAccessibilityHint, '账号搜索')
     : accountSearchRestoreBaseAccessibilityHint;
-  const accountNameInputAccessibilityHint = '输入内容只会作为待创建账号名称，点击创建并切换后才会新增账号。';
+  const accountNameInputAccessibilityHint = isDuplicateAccountNameDraft
+    ? `已存在名为“${trimmedAccountName}”的账号，请换一个名称；当前草稿不会新增账号、切换账号或修改库存、图纸。`
+    : '输入内容只会作为待创建账号名称，点击创建并切换后才会新增账号。';
   const accountNameClearAccessibilityLabel = hasAccountNameInput ? isBusy ? '清空新账号名称，处理中' : '清空新账号名称' : '新账号名称暂无内容可清空';
   const accountNameClearAccessibilityHint = hasAccountNameInput ? busyClearAccessibilityHint(inputClearAccessibilityHint, '新账号名称输入') : '当前没有可清空的新账号名称输入。';
-  const isAccountCreateDisabled = !hasAccountNameInput || isBusy;
+  const isAccountCreateDisabled = !hasAccountNameInput || isDuplicateAccountNameDraft || isBusy;
   const accountCreateBusyActionText = busy === '检查账号' ? '检查中' : '保存中';
-  const accountCreateActionText = isBusy ? accountCreateBusyActionText : hasAccountNameInput ? '创建并切换' : '待名称';
+  const accountCreateActionText = isBusy ? accountCreateBusyActionText : isDuplicateAccountNameDraft ? '名称重复' : hasAccountNameInput ? '创建并切换' : '待名称';
   const accountCreateAccessibilityLabel = isBusy
     ? `创建账号并切换，${accountCreateBusyActionText}`
-    : hasAccountNameInput
+    : isDuplicateAccountNameDraft
+      ? '创建账号并切换，名称重复'
+      : hasAccountNameInput
       ? '创建账号并切换'
       : '创建账号并切换，待名称';
   const filteredAccounts = useMemo(
@@ -3887,9 +3901,11 @@ function AppContent() {
   const singleClearActionText = hasSingleEditInput ? '清空' : '无内容';
   const singleClearAccessibilityLabel = hasSingleEditInput ? isBusy ? '清空单色编辑，处理中' : '清空单色编辑' : '单色编辑暂无内容可清空';
   const singleClearAccessibilityHint = hasSingleEditInput ? busyClearAccessibilityHint(inputClearAccessibilityHint, '单色编辑输入') : '当前没有可清空的单色编辑输入。';
-  const accountCreateBaseAccessibilityHint = hasAccountNameInput
-    ? appendCompletionFeedbackHint('会新增一个空账号并立即切换到该账号，新账号初始为 0 色库存、0 张图纸；现有账号库存和图纸不会被修改。')
-    : '输入账号名称后才能创建并切换。';
+  const accountCreateBaseAccessibilityHint = isDuplicateAccountNameDraft
+    ? `已存在名为“${trimmedAccountName}”的账号，请换一个名称；已保留待创建名称草稿，没有新增账号、切换当前账号或修改库存、图纸。`
+    : hasAccountNameInput
+      ? appendCompletionFeedbackHint('会新增一个空账号并立即切换到该账号，新账号初始为 0 色库存、0 张图纸；现有账号库存和图纸不会被修改。')
+      : '输入账号名称后才能创建并切换。';
   const accountCreateAccessibilityHint = busyAccountActionAccessibilityHint(accountCreateBaseAccessibilityHint, '创建或切换账号');
   const batchApplyBusyActionText = busy === '解析批量输入' ? '解析中' : busy === '应用批量库存' ? '应用中' : '处理中';
   const batchApplyIdleActionText = batchPreview.invalidSharedAmount
@@ -5069,6 +5085,10 @@ function AppContent() {
       notify('无法创建账号', '账号名称不能为空；没有新增账号、切换当前账号或修改库存、图纸、账号搜索结果和页面草稿。', 'error');
       return;
     }
+    if (accountNameExists(stateRef.current?.accounts, nextName)) {
+      notify('无法创建账号', `已存在名为“${nextName}”的账号；已保留待创建名称草稿，没有新增账号、切换当前账号或修改库存、图纸、账号搜索结果。`, 'error');
+      return;
+    }
     await runBusy('保存账号', async () => {
       await setBusyStage('检查账号');
       if (await accountNameExistsResponsive(stateRef.current?.accounts ?? [], nextName)) {
@@ -5208,9 +5228,11 @@ function AppContent() {
       return;
     }
     if (account.name.trim() === nextName) {
-      setEditingAccountId(null);
-      setEditingAccountName('');
-      notify('账号名称未改变', `${account.name} 输入名称与当前名称一致，已关闭重命名编辑；账号名称、库存、图纸、当前账号和账号搜索结果均未改变。`, 'info');
+      notify('账号名称未改变', `${account.name} 输入名称与当前名称一致；已保留重命名编辑，可继续修改或取消，账号名称、库存、图纸、当前账号和账号搜索结果均未改变。`, 'info');
+      return;
+    }
+    if (accountNameExists(stateRef.current?.accounts, nextName, accountId)) {
+      notify('无法重命名', `已存在名为“${nextName}”的账号；已保留当前重命名草稿，${account.name} 原账号名称、库存、图纸、当前账号和账号搜索结果均未改变。`, 'error');
       return;
     }
     await runBusy('保存账号', async () => {
@@ -7252,27 +7274,46 @@ function AppContent() {
             }) => {
               const isEditing = editingAccountId === account.id;
               const isRenameClearDisabled = !hasEditingAccountNameInput || isBusy;
-              const isRenameSaveDisabled = !hasEditingAccountNameInput || isBusy;
+              const isRenameSaveBlockedByValidation = !hasEditingAccountNameInput || isRenameAccountNameUnchanged || isDuplicateRenameAccountNameDraft;
+              const isRenameSaveDisabled = isRenameSaveBlockedByValidation || isBusy;
               const renameClearActionText = hasEditingAccountNameInput ? '清空' : '无内容';
               const renameClearAccessibilityLabel = hasEditingAccountNameInput ? isBusy ? '清空重命名账号名称，处理中' : '清空重命名账号名称' : '重命名账号名称暂无内容可清空';
               const renameClearAccessibilityHint = hasEditingAccountNameInput ? busyClearAccessibilityHint(inputClearAccessibilityHint, '重命名账号名称输入') : '当前没有可清空的重命名账号名称输入。';
-              const renameInputAccessibilityHint = '输入内容只会作为待保存账号名称，点击保存后才会修改账号名称。';
+              const renameInputAccessibilityHint = isDuplicateRenameAccountNameDraft
+                ? `已存在名为“${trimmedEditingAccountName}”的账号，请换一个名称；当前草稿不会修改账号名称、切换账号或修改库存、图纸。`
+                : isRenameAccountNameUnchanged
+                  ? '当前名称没有变化，账号名称、库存、图纸和当前账号都不会被修改。'
+                  : '输入内容只会作为待保存账号名称，点击保存后才会修改账号名称。';
               const renameCancelActionText = '取消';
               const renameCancelAccessibilityLabel = isBusy ? '取消重命名账号，处理中' : '取消重命名账号';
               const renameCancelAccessibilityHint = busyDismissAccessibilityHint('只会退出重命名编辑；不会保存账号名称、切换账号或修改库存、图纸、账号数据。');
               const renameSaveBusyActionText = busy === '检查账号' ? '检查中' : '保存中';
-              const renameSaveActionText = isBusy ? renameSaveBusyActionText : hasEditingAccountNameInput ? '保存' : '待名称';
+              const renameSaveActionText = isBusy
+                ? renameSaveBusyActionText
+                : isDuplicateRenameAccountNameDraft
+                  ? '名称重复'
+                  : isRenameAccountNameUnchanged
+                    ? '未改名'
+                    : hasEditingAccountNameInput ? '保存' : '待名称';
               const renameSaveAccessibilityLabel = isBusy
                 ? `保存重命名账号，${renameSaveBusyActionText}`
-                : hasEditingAccountNameInput
+                : isDuplicateRenameAccountNameDraft
+                  ? '保存重命名账号，名称重复'
+                  : isRenameAccountNameUnchanged
+                    ? '保存重命名账号，未改名'
+                    : hasEditingAccountNameInput
                   ? '保存重命名账号'
                   : '保存重命名账号，待名称';
-              const renameSaveAccessibilityHint = hasEditingAccountNameInput
-                ? busyConfirmActionAccessibilityHint(
-                  appendCompletionFeedbackHint('只会保存这个账号名称；不会切换账号，除账号名称外不会修改库存、图纸或账号数据。'),
-                  '重复保存账号名称',
-                )
-                : '输入新的账号名称后才能保存。';
+              const renameSaveAccessibilityHint = isDuplicateRenameAccountNameDraft
+                ? `已存在名为“${trimmedEditingAccountName}”的账号，请换一个名称；已保留当前重命名草稿，账号名称、库存、图纸和当前账号均未改变。`
+                : isRenameAccountNameUnchanged
+                  ? '新名称与当前账号名称一致；可继续编辑或取消，账号名称、库存、图纸和当前账号均未改变。'
+                  : hasEditingAccountNameInput
+                    ? busyConfirmActionAccessibilityHint(
+                      appendCompletionFeedbackHint('只会保存这个账号名称；不会切换账号，除账号名称外不会修改库存、图纸或账号数据。'),
+                      '重复保存账号名称',
+                    )
+                    : '输入新的账号名称后才能保存。';
               return (
                 <View
                   key={account.id}

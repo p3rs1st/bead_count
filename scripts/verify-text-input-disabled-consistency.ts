@@ -453,8 +453,13 @@ assert(appSource.includes(`const patternNameInputAccessibilityHint = '${expected
 assert(appSource.includes(`const inventorySearchInputAccessibilityHint = '${expectedInventorySearchInputHint}';`), "inventory search input must keep a filter-only hint");
 assert(appSource.includes(`const patternSearchInputAccessibilityHint = '${expectedPatternSearchInputHint}';`), "pattern search input must keep a filter-only hint");
 assert(appSource.includes(`const accountSearchInputAccessibilityHint = '${expectedAccountSearchInputHint}';`), "account search input must keep a filter-only hint");
-assert(appSource.includes(`const accountNameInputAccessibilityHint = '${expectedAccountNameInputHint}';`), "new account name input must keep a deferred-create hint");
-assert(appSource.includes(`const renameInputAccessibilityHint = '${expectedRenameInputHint}';`), "rename account input must keep a deferred-save hint");
+assert(appSource.includes("const accountNameInputAccessibilityHint = isDuplicateAccountNameDraft"), "new account name input must expose duplicate-name validation state");
+assert(appSource.includes(expectedAccountNameInputHint), "new account name input must keep a deferred-create hint");
+assert(appSource.includes("当前草稿不会新增账号、切换账号或修改库存、图纸。"), "new account name input must explain duplicate-name protection");
+assert(appSource.includes("const renameInputAccessibilityHint = isDuplicateRenameAccountNameDraft"), "rename account input must expose duplicate-name validation state");
+assert(appSource.includes(expectedRenameInputHint), "rename account input must keep a deferred-save hint");
+assert(appSource.includes("当前名称没有变化，账号名称、库存、图纸和当前账号都不会被修改。"), "rename account input must explain unchanged-name protection");
+assert(appSource.includes("当前草稿不会修改账号名称、切换账号或修改库存、图纸。"), "rename account input must explain duplicate-name protection");
 assert(appSource.includes(expectedBusyInputAccessibilityHint), "busy-disabled inputs must append a busy edit-lockout accessibility hint");
 assert(
   findTextInputBlockByLabel("图纸名称").block.includes("accessibilityHint={busyInputAccessibilityHint(patternNameInputAccessibilityHint)}"),

@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-24T03:54:59.027Z",
+  "generatedAt": "2026-08-24T04:56:27.612Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "89e96eb0d5f41a37d8bd1d247f556f5954d403dc263fc54913c9d59c4be16c10"
+      "sha256": "c52857bc33676d805fe0b349e995cb7d102c0e39dd8aa418ae9e1774df87a2dc"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "3e079b4bde08e97ace7e96681c7785c86f3940880451bc89e8d295d6547f9fe2"
+      "sha256": "8f014ff60711c2d90ee93ca28a17a4a4efe508d27b1f080a6544ae8da0587bde"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,7 +24,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "de238e1a1f068c157fb0d1e54dca8968ecb4044d61581a92052db0da77f6ecbf"
+      "sha256": "c9efab85e9d8c2d839cc431ba5542a39e38fa391123425b34aedc648649d2813"
     }
   ],
   "summary": {
@@ -35,7 +35,7 @@
     "runBusyCompletionFeedbackCount": 25,
     "paintBeforeWorkStepCount": 2,
     "paintBeforeWorkSnippetCount": 13,
-    "sourceCheckCount": 1950,
+    "sourceCheckCount": 1970,
     "reportReferenceCount": 112,
     "checkedItemCount": 546
   },
@@ -66,7 +66,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 409,
+      "sourceCheckCount": 415,
       "reportEvidence": [
         {
           "reports": [
@@ -505,7 +505,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback without mutating active account data on failed saves or downloads.",
-      "sourceCheckCount": 417,
+      "sourceCheckCount": 425,
       "reportEvidence": [
         {
           "reports": [
@@ -1267,7 +1267,7 @@
     {
       "id": "account-create",
       "label": "创建账号并切换",
-      "sourceCheckCount": 17,
+      "sourceCheckCount": 18,
       "reportEvidence": [
         {
           "reports": [
@@ -1309,7 +1309,7 @@
     {
       "id": "account-rename-save",
       "label": "保存重命名账号",
-      "sourceCheckCount": 17,
+      "sourceCheckCount": 22,
       "reportEvidence": [
         {
           "reports": [
