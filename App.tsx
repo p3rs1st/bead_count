@@ -212,6 +212,9 @@ const recognitionConfidenceLabel = (confidence: Pattern['recognition']['confiden
   return '低可信';
 };
 
+const recognitionQualityLabel = (recognition: Pattern['recognition']) =>
+  `${recognitionMethodLabel(recognition.method)} · ${recognitionConfidenceLabel(recognition.confidence)}`;
+
 const canInspectPattern = (pattern: Pattern) =>
   pattern.recognitionStatus === 'success' && pattern.beads.length > 0;
 
@@ -2596,7 +2599,7 @@ function AppContent() {
         : '';
       const statusMetaText = `${recognitionStatusLabel(pattern.recognitionStatus)}${pattern.recognitionStatus === 'success' ? ` · ${recognitionMethodLabel(pattern.recognition.method)}` : ''} · ${pattern.beads.length} 色 · ${pattern.status === 'deducted' ? '已扣减' : '未扣减'}`;
       const patternRecognitionConfidenceText = pattern.recognitionStatus === 'success'
-        ? `识别可信度：${recognitionMethodLabel(pattern.recognition.method)} · ${recognitionConfidenceLabel(pattern.recognition.confidence)}`
+        ? `识别可信度：${recognitionQualityLabel(pattern.recognition)}`
         : '';
       const stockStatusText = cardSummary.shortageCount && cardSummary.firstShortage
         ? `库存不足 ${cardSummary.shortageCount} 种 · 共缺 ${cardSummary.missingTotal} 个 · ${displayCode(cardSummary.firstShortage.bead.mard, cardSummary.firstShortage.bead.coco)} 缺 ${cardSummary.firstShortage.missing}`
@@ -3187,7 +3190,7 @@ function AppContent() {
     ? `${recognitionStatusLabel(selectedPattern.recognitionStatus)}${selectedPattern.recognitionStatus === 'success' ? ` · ${recognitionMethodLabel(selectedPattern.recognition.method)}` : ''} · ${selectedPattern.status === 'deducted' ? '已扣减' : '未扣减'}`
     : '';
   const selectedPatternRecognitionConfidenceText = selectedPattern?.recognitionStatus === 'success'
-    ? `${recognitionMethodLabel(selectedPattern.recognition.method)} · ${recognitionConfidenceLabel(selectedPattern.recognition.confidence)}`
+    ? recognitionQualityLabel(selectedPattern.recognition)
     : '';
   const selectedPatternNoteText = selectedPattern?.recognition.note ?? '';
   const selectedPatternDialogAccessibilityHint = [
@@ -3220,7 +3223,7 @@ function AppContent() {
   );
   const zoomedPatternSubtitleText = useMemo(
     () => zoomedPattern
-      ? `${recognitionStatusLabel(zoomedPattern.recognitionStatus)}${zoomedPattern.recognitionStatus === 'success' ? ` · ${recognitionMethodLabel(zoomedPattern.recognition.method)}` : ''} · ${zoomedPattern.beads.length} 色 / ${zoomedPatternBeadTotal} 个 · ${zoomedPattern.status === 'deducted' ? '已扣减' : '未扣减'}`
+      ? `${recognitionStatusLabel(zoomedPattern.recognitionStatus)}${zoomedPattern.recognitionStatus === 'success' ? ` · ${recognitionQualityLabel(zoomedPattern.recognition)}` : ''} · ${zoomedPattern.beads.length} 色 / ${zoomedPatternBeadTotal} 个 · ${zoomedPattern.status === 'deducted' ? '已扣减' : '未扣减'}`
       : '',
     [zoomedPattern, zoomedPatternBeadTotal],
   );
@@ -4525,7 +4528,7 @@ function AppContent() {
             },
           };
         });
-        notify(`${patternDisplayName} 识别成功`, `识别方式：${recognitionMethod} · 识别到 ${recognition.beads.length} 种颜色、${recognizedBeadTotal} 个图纸用量；仅保存图纸识别结果，不会扣减库存、切换账号或修改其他图纸。`);
+        notify(`${patternDisplayName} 识别成功`, `识别方式：${recognitionMethod} · 可信度：${recognitionConfidenceLabel(recognition.confidence)} · 识别到 ${recognition.beads.length} 种颜色、${recognizedBeadTotal} 个图纸用量；仅保存图纸识别结果，不会扣减库存、切换账号或修改其他图纸。`);
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error);
         setPatternError(message);
@@ -4828,7 +4831,7 @@ function AppContent() {
           },
         }));
         await replaceAccountPatternsAndSave(accountId, successPatterns);
-        notify(`${pattern.name} 重新识别成功`, `识别方式：${recognitionMethod} · 识别到 ${recognition.beads.length} 种颜色、${recognizedBeadTotal} 个图纸用量；仅替换当前图纸识别结果，不会扣减库存、切换账号或修改其他图纸。`);
+        notify(`${pattern.name} 重新识别成功`, `识别方式：${recognitionMethod} · 可信度：${recognitionConfidenceLabel(recognition.confidence)} · 识别到 ${recognition.beads.length} 种颜色、${recognizedBeadTotal} 个图纸用量；仅替换当前图纸识别结果，不会扣减库存、切换账号或修改其他图纸。`);
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error);
         setPatternError(message);

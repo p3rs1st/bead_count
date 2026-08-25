@@ -1183,7 +1183,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await expect(operationNotice(page)).toContainText("全屏图纸已打开");
   await expect(operationNotice(page)).toContainText("优先级测试图纸 已进入全屏查看，可双指缩放或拖动查看细节；没有修改图纸、库存、账号数据或页面草稿。");
   await expect(zoomModal.getByText("优先级测试图纸")).toBeVisible();
-  await expect(zoomModal.getByText("识别成功 · 色号栏 · 2 色 / 20 个 · 未扣减")).toBeVisible();
+  await expect(zoomModal.getByText("识别成功 · 色号栏 · 高可信 · 2 色 / 20 个 · 未扣减")).toBeVisible();
   await expect(page.getByLabel("关闭全屏图纸")).toContainText("关闭");
   await page.getByLabel("关闭全屏图纸").click();
   await expect(page.getByLabel("全屏图纸对话框", { exact: true })).toHaveCount(0);
@@ -1395,6 +1395,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
         "pattern full-screen zoom modal",
         "pattern zoom open notice confirms pattern and inventory are unchanged while viewing",
         "pattern full-screen zoom header keeps recognition method and usage context visible",
+        "full-screen pattern header shows recognition method and confidence",
         "pattern detail and full-screen modals expose stable labels",
         "pattern modal close controls return to the previous context",
         "recognition method note",
@@ -3822,6 +3823,7 @@ test("pattern image import recognizes a local file from the web picker", async (
   await expect(page.getByText("识别成功 · 色号栏 · 5 色 · 未扣减")).toBeVisible();
   await expect(operationNotice(page)).toContainText("Web 导入图纸 识别成功");
   await expect(operationNotice(page)).toContainText("识别方式：色号栏");
+  await expect(operationNotice(page)).toContainText("可信度：高可信");
   await expect(operationNotice(page)).toContainText("识别到 5 种颜色、32 个图纸用量");
   await expect(operationNotice(page)).toContainText("仅保存图纸识别结果，不会扣减库存、切换账号或修改其他图纸。");
   await page.getByLabel("Web 导入图纸 明细").click();
@@ -3877,6 +3879,7 @@ test("pattern image import recognizes a local file from the web picker", async (
   await expect(page.getByLabel("重试图纸 明细")).toBeVisible();
   await expect(operationNotice(page)).toContainText("重试图纸 识别成功");
   await expect(operationNotice(page)).toContainText("识别方式：色号栏");
+  await expect(operationNotice(page)).toContainText("可信度：高可信");
   await expect(operationNotice(page)).toContainText("识别到 5 种颜色、32 个图纸用量");
   await expect(page.getByText("图片加载失败")).toHaveCount(0);
   await page.evaluate(() => window.localStorage.removeItem("bead-count/test-file-stage-delay-ms"));
@@ -3906,6 +3909,7 @@ test("pattern image import recognizes a local file from the web picker", async (
         "recognized bead counts are visible in pattern detail",
         "visible completion notice after pattern image import",
         "pattern import completion notice shows recognition method",
+        "pattern import completion notice shows recognition confidence",
         "pattern import completion notice summarizes recognized color and bead totals",
         "pattern import shows a save-recognition-result busy phase before completion",
         "pattern import save failure preserves name and leaves no pattern record",
@@ -3972,6 +3976,7 @@ test("real downloaded WebP pattern imports through the web picker", async ({ pag
     expect(recognizedBeadTotal).toBeGreaterThan(0);
     expect(recognizedBeadTotal).toBeLessThanOrEqual(fixture.metadata.expectedSummaryFromSourcePage.totalBeads);
     await expect(operationNotice(page)).toContainText("识别方式：按格取色");
+    await expect(operationNotice(page)).toContainText("可信度：中可信");
     await expect(operationNotice(page)).toContainText(`识别到 ${recognizedColorCount} 种颜色、${recognizedBeadTotal} 个图纸用量`);
     await expect(operationNotice(page)).toContainText("仅保存图纸识别结果，不会扣减库存、切换账号或修改其他图纸。");
     await patternActionButton(page, fixture.patternName, "明细").click();
@@ -4026,6 +4031,7 @@ test("real downloaded WebP pattern imports through the web picker", async ({ pag
         "recognized H7 black bead row is visible in pattern detail",
         "visible completion notice after real WebP pattern import",
         "real WebP import completion notice shows recognition method",
+        "real WebP import completion notice shows recognition confidence",
         "real WebP import completion notice summarizes recognized color and bead totals",
         "second downloaded WebP fixture imports through the same browser picker flow",
       ],
@@ -4087,6 +4093,7 @@ test("pattern recognition can be rerun without deleting the pattern", async ({ p
   await expect(page.getByLabel("正在处理：保存识别结果")).toBeVisible();
   await expect(operationNotice(page)).toContainText("库存充足图纸 重新识别成功");
   await expect(operationNotice(page)).toContainText("识别方式：色号栏");
+  await expect(operationNotice(page)).toContainText("可信度：高可信");
   await expect(operationNotice(page)).toContainText("识别到 5 种颜色、32 个图纸用量");
   await expect(operationNotice(page)).toContainText("仅替换当前图纸识别结果，不会扣减库存、切换账号或修改其他图纸。");
   await expect(page.getByText("识别成功 · 色号栏 · 5 色 · 未扣减")).toBeVisible();
@@ -4134,6 +4141,7 @@ test("pattern recognition can be rerun without deleting the pattern", async ({ p
         "recognizing pattern action buttons explain pending recognition",
         "pattern re-recognition completion notice summarizes recognized color count",
         "pattern re-recognition completion notice shows recognition method",
+        "pattern re-recognition completion notice shows recognition confidence",
         "pattern re-recognition completion notice summarizes recognized bead total",
         "pattern re-recognition updates the method label, bead count, and detail note",
         "pattern re-recognition keeps the pattern available for normal deduct",
@@ -4182,6 +4190,7 @@ test("failed pattern recognition can recover through re-recognition", async ({ p
   await expect(page.getByLabel("正在处理：保存识别结果")).toBeVisible();
   await expect(operationNotice(page)).toContainText("待恢复失败图纸 重新识别成功");
   await expect(operationNotice(page)).toContainText("识别方式：色号栏");
+  await expect(operationNotice(page)).toContainText("可信度：高可信");
   await expect(operationNotice(page)).toContainText("识别到 5 种颜色、32 个图纸用量");
   await expect(operationNotice(page)).toContainText("仅替换当前图纸识别结果，不会扣减库存、切换账号或修改其他图纸。");
   await expect(page.getByLabel("当前图纸筛选摘要")).toContainText("当前筛选：识别异常 · 0 张 · 总用量 0 个");
@@ -4229,6 +4238,7 @@ test("failed pattern recognition can recover through re-recognition", async ({ p
         "failed pattern re-recognition shows a save-recognition-result busy phase before completion",
         "failed pattern re-recognition start notice explains account-scoped background recognition",
         "failed pattern recovery completion notice shows recognition method",
+        "failed pattern recovery completion notice shows recognition confidence",
         "failed pattern recovery completion notice summarizes recognized color and bead totals",
         "failed pattern recovery removes the pattern from the recognition anomaly filter",
         "failed pattern recovery clears the stale failure reason",
@@ -5338,6 +5348,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   expect(detailB2Index).toBeLessThan(detailF2Index);
   await page.getByLabel("库存充足图纸 打开全屏").click();
   await expect(page.getByLabel("全屏图纸对话框", { exact: true })).toBeVisible();
+  await expect(page.getByText("识别成功 · 色号栏 · 高可信 · 2 色 / 20 个 · 未扣减", { exact: true })).toBeVisible();
   await expect(operationNotice(page)).toContainText("全屏图纸已打开");
   await expect(operationNotice(page)).toContainText("库存充足图纸 已进入全屏查看，可双指缩放或拖动查看细节；没有修改图纸、库存、账号数据或页面草稿。");
   await page.getByLabel("关闭全屏图纸").click();
@@ -5918,6 +5929,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern detail rows show current stock and shortage",
         "pattern detail summary shows total usage and stock readiness",
         "pattern detail summary shows recognition method and confidence",
+        "full-screen pattern header shows recognition method and confidence",
         "pattern detail summary shows inventory total after filling shortage",
         "pattern detail shortage action fills batch replenishment input",
         "pattern detail rows use natural MARD sorting",

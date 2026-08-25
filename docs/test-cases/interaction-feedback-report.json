@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-25T08:40:42.755Z",
+  "generatedAt": "2026-08-25T09:59:37.177Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "ec89c46ea6e11f0da6c360973bb6b449b93c46d2a9128f218adb830a3ce3f15a"
+      "sha256": "3a5f7dbb4b1ee66d71f0d86a76d3a5b781f4657cd79cad43a5c484a293ac2828"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "9a4254a322ccb4c8379ae2919adf27b46a572e41ce40c783ef6928bfffa0967f"
+      "sha256": "f9f59fca9de440a14125c2b8598df813f18bac9121dfc5fe8550d40c570d785d"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,7 +24,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "f7d66f896bf9d82ea0f58a8ca1928d6a9a631e0f93e428a364a6f6e70426dd11"
+      "sha256": "1284807b39eccdfe26bbcab72a061b3021bfb9579443ab25fb3b7835144ec11c"
     }
   ],
   "summary": {
@@ -37,7 +37,7 @@
     "paintBeforeWorkSnippetCount": 13,
     "sourceCheckCount": 2012,
     "reportReferenceCount": 112,
-    "checkedItemCount": 547
+    "checkedItemCount": 551
   },
   "contracts": [
     {
@@ -369,6 +369,7 @@
           "checkedItems": [
             "visible completion notice after pattern image import",
             "pattern import completion notice shows recognition method",
+            "pattern import completion notice shows recognition confidence",
             "pattern import completion notice summarizes recognized color and bead totals",
             "pattern import shows a save-recognition-result busy phase before completion",
             "pattern name input can be cleared before import",
@@ -400,6 +401,7 @@
             "grid-color recognition note states no trusted labeled color table was used",
             "recognized H7 black bead row is visible in pattern detail",
             "real WebP import completion notice shows recognition method",
+            "real WebP import completion notice shows recognition confidence",
             "real WebP import completion notice summarizes recognized color and bead totals"
           ],
           "reportCount": 2
@@ -1073,6 +1075,7 @@
             "recognizing pattern action buttons explain pending recognition",
             "pattern re-recognition completion notice summarizes recognized color count",
             "pattern re-recognition completion notice shows recognition method",
+            "pattern re-recognition completion notice shows recognition confidence",
             "pattern re-recognition updates the method label, bead count, and detail note",
             "deducted pattern disables re-recognition until rollback and labels it as already deducted"
           ],
@@ -1090,6 +1093,7 @@
             "failed pattern re-recognition shows a save-recognition-result busy phase before completion",
             "failed pattern re-recognition start notice explains account-scoped background recognition",
             "failed pattern recovery completion notice shows recognition method",
+            "failed pattern recovery completion notice shows recognition confidence",
             "failed pattern recovery completion notice summarizes recognized color and bead totals",
             "failed pattern recovery removes the pattern from the recognition anomaly filter",
             "failed pattern recovery clears the stale failure reason",
