@@ -2359,6 +2359,10 @@ function AppContent() {
     : '图 0';
   const dataImportTargetText = `导入目标：${activeAccountName}`;
   const hasDataImportBackupContent = activeData.inventory.length > 0 || activeData.patterns.length > 0;
+  const dataTabMetaLabel = hasDataImportBackupContent
+    ? `${activeData.inventory.length}色 · ${activeData.patterns.length}图`
+    : '空账号';
+  const dataTabAccessibilityLabel = `${activeAccountName} 数据范围，${activeData.inventory.length} 色库存，${totalBeads} 个拼豆，${activeData.patterns.length} 张图纸，${activePatternBeadTotal} 个图纸用量，可导出或导入完整备份`;
   const dataImportBackupReadinessText = hasDataImportBackupContent
     ? `当前账号已有 ${dataSummaryInventoryText} 库存和 ${dataSummaryPatternUsageText} 图纸用量；导入前先导出完整备份，之后可用备份文件回退。`
     : `当前账号暂无库存或图纸，可直接导入完整备份；导入后仍只合并到 ${activeAccountName}。`;
@@ -2378,8 +2382,8 @@ function AppContent() {
       accessibilityLabel: `${activeData.patterns.length} 张图纸，可开工 ${activeReadyPatternCount} 张，需补货 ${activeShortagePatternCount} 张，已扣减 ${activeDeductedPatternCount} 张`,
     },
     data: {
-      label: '备份',
-      accessibilityLabel: `可导出或导入 ${activeAccount?.name ?? '当前账号'} 的完整备份`,
+      label: dataTabMetaLabel,
+      accessibilityLabel: dataTabAccessibilityLabel,
     },
     accounts: {
       label: `${state?.accounts.length ?? 0} 个`,

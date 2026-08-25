@@ -5112,7 +5112,7 @@ const expectedLowStockTargetValidationEvidence = [
     ],
     checkedItem:
       "data screen shows current export and import target account summary | data screen shows current account pattern readiness summary | data screen shows current account low-stock summary | data screen shows current export and import target account summary | data screen shows current account pattern readiness summary | data screen shows current account low-stock summary | data screen explains the active backup import target before file selection | data screen explains the active backup import target before file selection",
-    sourceCheckCount: 36,
+    sourceCheckCount: 40,
     absentSourceCheckCount: 5,
     reportCount: 4,
   },
@@ -5717,7 +5717,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "busy-runner-contract",
-    sourceCheckCount: 415,
+    sourceCheckCount: 419,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 10,
