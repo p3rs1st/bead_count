@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-25T13:14:41.065Z",
+  "generatedAt": "2026-08-25T14:06:48.641Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "e8ce096c4c195fa3ada073bc1d8e3c24991f7384d4d1dfe61085d75d20ffd7bc"
+      "sha256": "a4ac1e668bc1a7479cbb2af848de28f174e6dcb3bb81fab9bcdf28e811d42bb1"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "e938bb6884c6554b08f416aeb1a85b19ff84e75b5520f31d318315437c82be3c"
+      "sha256": "1b25deb08109c9cf93b22217d48414cc550f7d335004265648a61b546a4d17ff"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "e4aa25d7766968c57fa31cb7fcbb5fb07e3c978691924726c17a8d60a4040621"
+      "sha256": "5776d4840468250c1b8b564ffca3548c450ebc452ff7efb3f175dff8e233285a"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -55,7 +55,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions.png",
       "project": "desktop",
       "view": "direct-actions",
-      "bytes": 37509,
+      "bytes": 37871,
       "width": 1280,
       "height": 900
     },
@@ -63,7 +63,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 38550,
+      "bytes": 38409,
       "width": 1280,
       "height": 900
     },
@@ -79,7 +79,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 35002,
+      "bytes": 34534,
       "width": 1280,
       "height": 900
     },
@@ -103,7 +103,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 122101,
+      "bytes": 125058,
       "width": 1280,
       "height": 900
     },
@@ -143,7 +143,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 89225,
+      "bytes": 88719,
       "width": 1081,
       "height": 1999
     },
@@ -183,7 +183,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 438513,
+      "bytes": 435153,
       "width": 1081,
       "height": 1999
     },
@@ -211,7 +211,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 175,
+      "checkedCount": 176,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -241,7 +241,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 163,
+      "checkedCount": 164,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -361,7 +361,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 175,
+      "checkedCount": 176,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -391,7 +391,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 163,
+      "checkedCount": 164,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -1182,7 +1182,7 @@
         ],
         "disabledControl": "批量应用",
         "completionFeedback": "库存已更新",
-        "sourceCheckCount": 293
+        "sourceCheckCount": 304
       },
       {
         "id": "backup-export",
@@ -2009,6 +2009,7 @@
           "pattern detail summary shows recognition method and confidence",
           "full-screen pattern header shows recognition method and confidence",
           "pattern detail summary shows inventory total after filling shortage",
+          "batch inventory preview shows related undeducted pattern demand before pattern actions",
           "pattern detail shortage action fills batch replenishment input",
           "pattern detail rows can fill inventory edit inputs",
           "pattern detail open notice confirms stock status and unchanged inventory",

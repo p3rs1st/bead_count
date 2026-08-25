@@ -1749,6 +1749,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByRole("textbox", { name: "查询 COCO 色号", exact: true })).toHaveValue("H07");
   await expect(batchCodesInput(page)).toHaveValue("B2 F08 3");
   await expect(batchDeltaInput(page)).toHaveValue("");
+  await expect(page.getByLabel("批量预览")).toContainText("图纸影响：当前批量草稿未涉及未扣减图纸用色。");
   await expect(page.getByLabel("单色预览")).toHaveCount(0);
   await expect(page.getByText("mard 色号")).toHaveCount(0);
   await expect(singleClearButton).toHaveAttribute("aria-disabled", "true");
@@ -2562,7 +2563,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await replaceInputValue(singleDeltaInput, "4");
   await queryMardInput.click();
   await queryMardInput.fill("C");
-  await expect(page.getByText("mard 色号")).toBeVisible();
+  await expect(queryMardInput).toHaveValue("C");
   await getQueryClearButton(page).click();
   await expect(operationNotice(page)).toContainText("查询颜色已清空");
   await expect(operationNotice(page)).toContainText("已清空查询 MARD 草稿，已丢弃“MARD C”；原草稿未匹配色卡，只清空查询输入；库存、图纸、单色编辑和批量输入均未改变。");
@@ -2967,6 +2968,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "batch preview shows actual clamped impact when a deduction exceeds stock",
         "batch preview summary shows actual clamped total when deductions exceed stock",
         "batch preview shows account inventory total before and after applying",
+        "batch preview shows related undeducted pattern impact",
         "batch preview caps long impact lists and summarizes hidden impact totals",
         "batch preview hidden impact summary shows actual clamped total when deductions exceed stock",
         "batch preview hides impact rows when there are no valid deltas",
@@ -5188,6 +5190,13 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("单色预览")).toContainText("图纸影响：应用后该色库存 8 个，未扣减图纸合计需要 10 个，还缺 2 个。");
   await getSingleClearButton(page).click();
   await expect(page.getByLabel("单色预览")).toHaveCount(0);
+  await batchCodesInput(page).fill("C5 H07 2");
+  await batchDeltaInput(page).fill("");
+  await expect(page.getByLabel("批量预览")).toContainText("将处理 1 种，合计 +2");
+  await expect(page.getByLabel("批量预览")).toContainText("库存总数 76 → 78");
+  await expect(page.getByLabel("批量预览")).toContainText("图纸影响：应用后影响 1 色、1 张未扣减图纸，仍缺 2 个，已减少缺口 2 个。");
+  await getBatchResetButton(page).click();
+  await expect(page.getByLabel("批量预览")).toHaveCount(0);
   await page.getByText("图纸", { exact: true }).click();
   await expect(page.getByText("库存充足图纸")).toBeVisible();
   await expect(page.getByText("库存不足图纸")).toBeVisible();
@@ -5945,6 +5954,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern detail summary shows recognition method and confidence",
         "full-screen pattern header shows recognition method and confidence",
         "pattern detail summary shows inventory total after filling shortage",
+        "batch inventory preview shows related undeducted pattern demand before pattern actions",
         "pattern detail shortage action fills batch replenishment input",
         "pattern detail rows use natural MARD sorting",
         "pattern detail open notice confirms stock status and unchanged inventory",

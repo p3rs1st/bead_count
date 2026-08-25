@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-25T13:25:28.909Z",
+  "generatedAt": "2026-08-25T14:10:48.527Z",
   "passed": true,
   "sourceSnapshots": [
     {
@@ -8,7 +8,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "e938bb6884c6554b08f416aeb1a85b19ff84e75b5520f31d318315437c82be3c"
+      "sha256": "1b25deb08109c9cf93b22217d48414cc550f7d335004265648a61b546a4d17ff"
     },
     {
       "file": "index.ts",
@@ -70,7 +70,7 @@
   "appSourceFreshness": {
     "currentAppSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "5ea51c3d044837e3a44fa6009a9c363270c0bcb2c9731aa9ff15e33288358801",
+      "value": "5d4d021aa57a600223778f213ebd78cf957d256cfea02bf242b53adf943d1a5a",
       "files": [
         "App.tsx",
         "app.json",
@@ -87,7 +87,7 @@
     },
     "builtAppSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "5ea51c3d044837e3a44fa6009a9c363270c0bcb2c9731aa9ff15e33288358801",
+      "value": "5d4d021aa57a600223778f213ebd78cf957d256cfea02bf242b53adf943d1a5a",
       "files": [
         "App.tsx",
         "app.json",
@@ -166,20 +166,20 @@
           "  Caching has been disabled for the task",
           "Task ':app:createDebugApkListingFileRedirect' is not up-to-date because:",
           "  No history is available.",
-          "Resolve mutations for :app:assembleDebug (Thread[Execution worker,5,main]) started.",
-          ":app:assembleDebug (Thread[Execution worker,5,main]) started.",
+          "Resolve mutations for :app:assembleDebug (Thread[Execution worker Thread 2,5,main]) started.",
+          ":app:assembleDebug (Thread[Execution worker Thread 2,5,main]) started.",
           "> Task :app:assembleDebug",
           "Skipping task ':app:assembleDebug' as it has no actions.",
-          "Build 6c1d9135-d209-4e5c-9bbf-8787a1c083fb is closed",
-          "Build d02f0ba1-f8e0-4153-bf58-acdc4ad1f166 is closed",
-          "Build 45e78944-90cc-4d3a-adff-67f2c79c97a8 is closed",
+          "Build 98d94fd2-ef88-4ff1-92c6-5531a92dd0f9 is closed",
+          "Build 8bab178f-52a9-4628-b55a-07e77b464b02 is closed",
+          "Build c645b6d9-dd71-4138-a648-42e56d4f027e is closed",
           "AAPT2 aapt2-8.12.0-13700139-linux Daemon #0: shutdown",
-          "Build a1694cb1-02c8-43c4-abbf-09d6bdf2bd0b is closed",
+          "Build a674ded6-0563-4a49-b1ed-9fc8f9c4ab75 is closed",
           "[Incubating] Problems report is available at: file:///tmp/bead_count_prebuild_1786338261/android/build/reports/problems/problems-report.html",
           "Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.",
           "You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.",
           "For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.",
-          "BUILD SUCCESSFUL in 50s",
+          "BUILD SUCCESSFUL in 51s",
           "216 actionable tasks: 188 executed, 28 up-to-date"
         ],
         "stderrTail": []
@@ -190,23 +190,23 @@
         "signal": null,
         "stdoutTail": [
           "  No history is available.",
-          "Resolve mutations for :app:assembleRelease (Thread[included builds Thread 2,5,main]) started.",
-          ":app:assembleRelease (Thread[included builds Thread 2,5,main]) started.",
+          "Resolve mutations for :app:assembleRelease (Thread[Execution worker,5,main]) started.",
+          ":app:assembleRelease (Thread[Execution worker,5,main]) started.",
           "> Task :app:assembleRelease",
           "Skipping task ':app:assembleRelease' as it has no actions.",
-          "Build 3580b895-aa73-4fd7-8666-b426eed855b9 is closed",
-          "Build d74f8777-8a41-4d42-9bce-89dc55daf35d is closed",
-          "Build aa03f07d-13c7-4c2d-8205-fdb2d13d070f is closed",
+          "Build af07180a-3957-4649-a63a-5925d59db77c is closed",
+          "Build 7ad158f0-01c4-410f-9794-f5dab9903f08 is closed",
+          "Build ff709546-9b66-42e0-89c0-380408594b2c is closed",
           "AAPT2 aapt2-8.12.0-13700139-linux Daemon #0: shutdown",
           "AAPT2 aapt2-8.12.0-13700139-linux Daemon #1: shutdown",
           "AAPT2 aapt2-8.12.0-13700139-linux Daemon #2: shutdown",
           "Android Lint: Disposing Uast application environment in lint classloaders [31.12.0_false, 31.12.0_true]",
-          "Build cc019958-0ef8-40e4-ba79-2aebe63e1704 is closed",
+          "Build bb4ee601-39bb-4fc2-b9e3-921962ed9dfe is closed",
           "[Incubating] Problems report is available at: file:///tmp/bead_count_prebuild_1786338261/android/build/reports/problems/problems-report.html",
           "Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.",
           "You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.",
           "For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.",
-          "BUILD SUCCESSFUL in 1m 12s",
+          "BUILD SUCCESSFUL in 1m 13s",
           "328 actionable tasks: 292 executed, 36 up-to-date",
           "Gradle was unable to watch the file system for changes. Unable to watch same file twice via different paths: Already watching path: /tmp/bead_count_prebuild_1786338261/android."
         ],
@@ -224,7 +224,7 @@
       "command": "JAVA_HOME=/data00/home/liucaiyu/.local/jdks/openjdk-17-deb12/usr/lib/jvm/java-17-openjdk-amd64 PATH=\"$JAVA_HOME/bin:$PATH\" NODE_ENV=production GRADLE_OPTS='-Xmx4096m -Dorg.gradle.jvmargs=-Xmx4096m' ANDROID_HOME=/data00/home/liucaiyu/Android/Sdk ANDROID_SDK_ROOT=/data00/home/liucaiyu/Android/Sdk EXPO_NO_TELEMETRY=1 timeout --kill-after=10s 1200s ./gradlew :app:assembleDebug --no-daemon --stacktrace --console=plain --info --max-workers=4",
       "exitCode": 0,
       "result": "apk_built_with_mirrors",
-      "duration": "50s",
+      "duration": "51s",
       "taskSummary": "216 actionable tasks: 188 executed, 28 up-to-date",
       "apk": {
         "path": "/tmp/bead_count_prebuild_1786338261/android/app/build/outputs/apk/debug/app-debug.apk",
@@ -232,7 +232,7 @@
         "bytes": 140444242,
         "appSourceFingerprint": {
           "algorithm": "sha256",
-          "value": "5ea51c3d044837e3a44fa6009a9c363270c0bcb2c9731aa9ff15e33288358801",
+          "value": "5d4d021aa57a600223778f213ebd78cf957d256cfea02bf242b53adf943d1a5a",
           "files": [
             "App.tsx",
             "app.json",
@@ -285,14 +285,14 @@
           "signal": null,
           "stdoutTail": [
             "HTTP/1.1 307 Temporary Redirect",
-            "Date: Tue, 25 Aug 2026 13:25:07 GMT",
+            "Date: Tue, 25 Aug 2026 14:10:27 GMT",
             "Content-Type: text/html; charset=UTF-8",
             "Content-Length: 169",
             "Connection: keep-alive",
             "Location: https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
             "Strict-Transport-Security: max-age=31536000; includeSubDomains; preload",
             "Server: cloudflare",
-            "CF-RAY: a30aebc19b8c35e1-FRA"
+            "CF-RAY: a30b2e2a3cefdc36-LAX"
           ],
           "stderrTail": []
         },
@@ -304,8 +304,8 @@
           "stdoutTail": [
             "http_code=307",
             "url_effective=https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
-            "remote_ip=104.16.72.101",
-            "time_total=11.344898"
+            "remote_ip=2606:4700::6810:4965",
+            "time_total=10.831225"
           ],
           "stderrTail": [
             "curl: (28) Failed to connect to github.com port 443 after 10000 ms: Timeout was reached"
@@ -317,7 +317,7 @@
           "signal": null,
           "stdoutTail": [],
           "stderrTail": [
-            "curl: (28) Failed to connect to github.com port 443 after 10000 ms: Timeout was reached"
+            "curl: (28) Failed to connect to github.com port 443 after 10001 ms: Timeout was reached"
           ]
         },
         "partialZipPath": "/home/liucaiyu/.gradle/wrapper/dists/gradle-9.3.1-bin/23ovyewtku6u96viwx3xl3oks/gradle-9.3.1-bin.zip.part",
@@ -335,15 +335,15 @@
       "command": "JAVA_HOME=/data00/home/liucaiyu/.local/jdks/openjdk-17-deb12/usr/lib/jvm/java-17-openjdk-amd64 PATH=\"$JAVA_HOME/bin:$PATH\" NODE_ENV=production GRADLE_OPTS='-Xmx4096m -Dorg.gradle.jvmargs=-Xmx4096m' ANDROID_HOME=/data00/home/liucaiyu/Android/Sdk ANDROID_SDK_ROOT=/data00/home/liucaiyu/Android/Sdk EXPO_NO_TELEMETRY=1 timeout --kill-after=10s 1200s ./gradlew :app:assembleRelease --no-daemon --stacktrace --console=plain --info --max-workers=4",
       "exitCode": 0,
       "result": "release_apk_built_with_embedded_js_bundle",
-      "duration": "1m 12s",
+      "duration": "1m 13s",
       "taskSummary": "328 actionable tasks: 292 executed, 36 up-to-date",
       "apk": {
         "path": "/tmp/bead_count_prebuild_1786338261/android/app/build/outputs/apk/release/app-release.apk",
         "presentAtGeneration": true,
-        "bytes": 71899371,
+        "bytes": 71900839,
         "appSourceFingerprint": {
           "algorithm": "sha256",
-          "value": "5ea51c3d044837e3a44fa6009a9c363270c0bcb2c9731aa9ff15e33288358801",
+          "value": "5d4d021aa57a600223778f213ebd78cf957d256cfea02bf242b53adf943d1a5a",
           "files": [
             "App.tsx",
             "app.json",

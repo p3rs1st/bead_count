@@ -62,6 +62,13 @@ type BatchPreviewImpactDisplayRow = BatchPreviewImpactRow & {
   label: string;
   impactText: string;
 };
+type BatchPreviewPatternImpact = {
+  affectedColorCount: number;
+  affectedPatternCount: number;
+  missingAfterEdit: number;
+  resolvedMissing: number;
+  text: string;
+};
 type LowStockPreviewRow = AccountData['inventory'][number] & {
   codeLabel: string;
   countText: string;
@@ -1573,6 +1580,60 @@ const mergeInventoryDeltasForPreview = (deltas: BeadDelta[]) =>
     });
     return rows;
   }, new Map());
+const buildBatchPatternImpact = (
+  patterns: Pattern[],
+  inventoryMap: Map<string, number>,
+  impactRows: BatchPreviewImpactRow[],
+): BatchPreviewPatternImpact => {
+  if (!impactRows.length) {
+    return {
+      affectedColorCount: 0,
+      affectedPatternCount: 0,
+      missingAfterEdit: 0,
+      resolvedMissing: 0,
+      text: '',
+    };
+  }
+  let affectedColorCount = 0;
+  const affectedPatternIds = new Set<string>();
+  let missingAfterEdit = 0;
+  let resolvedMissing = 0;
+  for (const row of impactRows) {
+    const currentDemand = buildQueryPatternDemand(patterns, row, row.current);
+    const nextDemand = buildQueryPatternDemand(patterns, row, row.next);
+    if (!currentDemand.patternCount && !nextDemand.patternCount) {
+      continue;
+    }
+    affectedColorCount += 1;
+    for (const pattern of patterns) {
+      if (!canDeductPattern(pattern)) {
+        continue;
+      }
+      const bead = pattern.beads.find((item) =>
+        normalizeMardCode(item.mard) === row.mard ||
+        normalizeCocoCode(item.coco) === row.coco,
+      );
+      if (bead) {
+        affectedPatternIds.add(pattern.id);
+      }
+    }
+    missingAfterEdit += nextDemand.combinedMissing;
+    resolvedMissing += Math.max(0, currentDemand.combinedMissing - nextDemand.combinedMissing);
+  }
+  const affectedPatternCount = affectedPatternIds.size;
+  const text = affectedColorCount
+    ? missingAfterEdit
+      ? `图纸影响：应用后影响 ${affectedColorCount} 色、${affectedPatternCount} 张未扣减图纸，仍缺 ${missingAfterEdit} 个${resolvedMissing ? `，已减少缺口 ${resolvedMissing} 个` : ''}。`
+      : `图纸影响：应用后影响 ${affectedColorCount} 色、${affectedPatternCount} 张未扣减图纸，相关图纸可制作${resolvedMissing ? `，已补齐缺口 ${resolvedMissing} 个` : ''}。`
+    : '图纸影响：当前批量草稿未涉及未扣减图纸用色。';
+  return {
+    affectedColorCount,
+    affectedPatternCount,
+    missingAfterEdit,
+    resolvedMissing,
+    text,
+  };
+};
 const describeZeroFloorProtectedDeltasResponsive = async (
   deltas: BeadDelta[],
   inventoryMap: Map<string, number>,
@@ -3824,6 +3885,7 @@ function AppContent() {
   const batchPreview = useMemo(() => {
     const preview = buildBatchPreview(batchCodes, trimmedBatchDelta);
     const mergedDeltas = mergeInventoryDeltasForPreview(preview.deltas);
+    const allImpactRows: BatchPreviewImpactRow[] = [];
     const impactPreviewRows: BatchPreviewImpactRow[] = [];
     let count = 0;
     let totalDelta = 0;
@@ -3848,6 +3910,7 @@ function AppContent() {
       count += 1;
       totalDelta += row.delta;
       actualTotalDelta += actualDelta;
+      allImpactRows.push(row);
       if (row.zeroFloorProtected) {
         zeroFloorProtectedCount += 1;
       }
@@ -3879,6 +3942,15 @@ function AppContent() {
       ? `还有 ${hiddenImpactCount} 种将在应用后更新，合计 ${formatSignedCount(hiddenImpactDelta)}${hiddenActualImpactDelta === hiddenImpactDelta ? '' : ` · 实际 ${formatSignedCount(hiddenActualImpactDelta)}`}${hiddenZeroFloorProtectedCount ? ` · ${hiddenZeroFloorProtectedCount} 色扣到 0` : ''}`
       : '';
     const zeroFloorSummaryText = describeZeroFloorProtectedCount(zeroFloorProtectedCount);
+    const patternImpact = preview.invalidSharedAmount
+      ? {
+        affectedColorCount: 0,
+        affectedPatternCount: 0,
+        missingAfterEdit: 0,
+        resolvedMissing: 0,
+        text: '',
+      }
+      : buildBatchPatternImpact(activeData.patterns, activeInventoryCountMap, allImpactRows);
     const batchParseSummaryText = trimmedBatchDelta
       ? preview.invalidSharedAmount
         ? `解析方式：共享数量 ${trimmedBatchDelta} 需为非 0 整数。`
@@ -3895,6 +3967,7 @@ function AppContent() {
       zeroFloorProtectedCount,
       hiddenZeroFloorProtectedCount,
       zeroFloorSummaryText,
+      patternImpact,
       count,
       totalDelta,
       actualTotalDelta,
@@ -3902,7 +3975,7 @@ function AppContent() {
       nextTotal: previousTotal + actualTotalDelta,
       batchParseSummaryText,
     };
-  }, [activeInventoryCountMap, batchCodes, trimmedBatchDelta, totalBeads]);
+  }, [activeData.patterns, activeInventoryCountMap, batchCodes, trimmedBatchDelta, totalBeads]);
   const hasBatchInput = Boolean(trimmedBatchCodes || trimmedBatchDelta);
   const batchDraftInputText = describeBatchDraftInput(Boolean(trimmedBatchCodes), Boolean(trimmedBatchDelta));
   const isSingleApplyBlockedByValidation = !hasSingleEditInput || Boolean(singleEditInvalidReason);
@@ -5957,6 +6030,11 @@ function AppContent() {
                 {batchPreview.count ? (
                   <Text style={styles.batchPreviewSummary} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
                     库存总数 {batchPreview.previousTotal} → {batchPreview.nextTotal}
+                  </Text>
+                ) : null}
+                {batchPreview.patternImpact.text ? (
+                  <Text style={styles.itemMeta} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
+                    {batchPreview.patternImpact.text}
                   </Text>
                 ) : null}
                 {batchPreview.impactPreviewRows.length ? (
