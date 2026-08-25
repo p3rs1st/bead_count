@@ -5006,7 +5006,7 @@ const expectedAccessibilityStateEvidence = [
   {
     id: "query-result-live-region",
     requirement: "query result changes are exposed through a named polite live region",
-    sourceCheckCount: 7,
+    sourceCheckCount: 9,
   },
 ];
 const expectedFileTaskResponsivenessEvidence = [
@@ -5761,7 +5761,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "inventory-feedback",
-    sourceCheckCount: 288,
+    sourceCheckCount: 294,
     reportEvidenceCount: 2,
     reportCount: 4,
     checkedItemCount: 73,
@@ -6954,7 +6954,7 @@ const expectedDesignSystemRadius = {
   max: 8,
 } as const;
 const expectedDesignSystemTypography = {
-  count: 94,
+  count: 95,
   max: 28,
   viewportScaledFontSize: false,
   letterSpacingUsed: false,

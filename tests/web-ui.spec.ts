@@ -1153,6 +1153,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await page.getByPlaceholder("mard").nth(1).fill("F2");
   await expect(page.getByText("F2 / C02")).toBeVisible();
   await expect(page.getByText("100", { exact: true }).first()).toBeVisible();
+  await expect(page.getByLabel("查询颜色结果")).toContainText("制作判断：当前库存 100 个，未扣减图纸合计需要 12 个，库存充足，直接制作无需补该色。");
   await expect(page.getByLabel("查询颜色图纸需求")).toContainText("1 张未扣减图纸共需 12 个");
   await expect(page.getByLabel("查询颜色图纸需求")).toContainText("按全部制作库存充足");
   await expect(page.getByLabel("查询颜色图纸需求")).toContainText("优先级测试图纸 需 12 个 · 单张充足");
@@ -1922,6 +1923,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByPlaceholder("coco").nth(1).fill("F08");
   await expect(queryResult).toContainText("B2 / F08");
   await expect(queryResult).toContainText("10");
+  await expect(queryResult).toContainText("制作判断：当前库存 10 个，未扣减图纸没有使用该色；只需按补货目标决定是否补库存。");
   await expect(page.getByLabel("查询颜色图纸需求")).toContainText("当前未被未扣减图纸使用");
   const inventoryFilterSummary = page.getByLabel("当前库存筛选摘要");
   await expect(inventoryFilterSummary).toContainText("当前筛选：全部 · 3 色 · 45 个");

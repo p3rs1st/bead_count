@@ -3075,6 +3075,13 @@ function AppContent() {
     }
     return buildQueryPatternDemand(activeData.patterns, queryColor, queryInventoryCount);
   }, [activeData.patterns, queryColor, queryInventoryCount]);
+  const queryMakeReadinessText = queryColor && queryPatternDemand
+    ? queryPatternDemand.patternCount
+      ? queryPatternDemand.combinedMissing
+        ? `制作判断：当前库存 ${queryInventoryCount} 个，未扣减图纸合计需要 ${queryPatternDemand.totalRequired} 个，还缺 ${queryPatternDemand.combinedMissing} 个；补齐后当前账号库存 ${totalBeads + queryPatternDemand.combinedMissing} 个。`
+        : `制作判断：当前库存 ${queryInventoryCount} 个，未扣减图纸合计需要 ${queryPatternDemand.totalRequired} 个，库存充足，直接制作无需补该色。`
+      : `制作判断：当前库存 ${queryInventoryCount} 个，未扣减图纸没有使用该色；只需按补货目标决定是否补库存。`
+    : '';
   const trimmedSingleMard = singleMard.trim();
   const trimmedSingleCoco = singleCoco.trim();
   const trimmedSingleDelta = singleDelta.trim();
@@ -3917,6 +3924,7 @@ function AppContent() {
     ? [
       `${queryResultLabel} 当前库存 ${queryResultCount} 个`,
       queryResultStatus,
+      queryMakeReadinessText,
       queryPatternDemand?.demandSummaryText,
       queryPatternDemand?.demandStatusText,
       '查询结果只读，不会立即修改库存、图纸、账号数据、单色编辑或批量输入。',
@@ -5675,6 +5683,11 @@ function AppContent() {
                   {queryResultStatus ? (
                     <Text style={styles.itemMeta} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                       {queryResultStatus}
+                    </Text>
+                  ) : null}
+                  {queryMakeReadinessText ? (
+                    <Text style={styles.queryMakeReadinessText} numberOfLines={3} adjustsFontSizeToFit minimumFontScale={0.75}>
+                      {queryMakeReadinessText}
                     </Text>
                   ) : null}
                   {queryActionHintText ? (
@@ -9276,6 +9289,12 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: '800',
     lineHeight: 18,
+  },
+  queryMakeReadinessText: {
+    color: '#355244',
+    fontSize: 12,
+    fontWeight: '700',
+    lineHeight: 17,
   },
   queryPatternDemandOkText: {
     color: '#1B5E20',
