@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-25T14:05:49.179Z",
+  "generatedAt": "2026-08-25T14:46:46.385Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "90319999a635867b6720109f571c4def3084ecfd05070a48b73538f5b97fd7d8"
+      "sha256": "96f30c45e6baf6bf104dfdc0ab94269b05e59aa8e8d9ae6335395de91ac50a61"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "1b25deb08109c9cf93b22217d48414cc550f7d335004265648a61b546a4d17ff"
+      "sha256": "e8bc441e7ddb6a04c13317dca45bc1e8596be43b4fbed5ccf8b39419a8f77204"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,7 +24,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "5776d4840468250c1b8b564ffca3548c450ebc452ff7efb3f175dff8e233285a"
+      "sha256": "705df9ce695c66d8621c61406e746d934693e6b5a903269288f29f4ee21c23f5"
     }
   ],
   "summary": {
@@ -35,7 +35,7 @@
     "runBusyCompletionFeedbackCount": 25,
     "paintBeforeWorkStepCount": 2,
     "paintBeforeWorkSnippetCount": 13,
-    "sourceCheckCount": 2065,
+    "sourceCheckCount": 2075,
     "reportReferenceCount": 112,
     "checkedItemCount": 554
   },
@@ -66,7 +66,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 453,
+      "sourceCheckCount": 458,
       "reportEvidence": [
         {
           "reports": [
@@ -744,7 +744,7 @@
     {
       "id": "batch-inventory-apply",
       "label": "应用批量库存",
-      "sourceCheckCount": 31,
+      "sourceCheckCount": 36,
       "reportEvidence": [
         {
           "reports": [

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-25T14:07:38.908Z",
+  "generatedAt": "2026-08-25T14:48:59.418Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-visual-review.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "5776d4840468250c1b8b564ffca3548c450ebc452ff7efb3f175dff8e233285a"
+      "sha256": "705df9ce695c66d8621c61406e746d934693e6b5a903269288f29f4ee21c23f5"
     },
     {
       "file": "playwright.config.ts",
@@ -19,7 +19,7 @@
     },
     {
       "file": "docs/test-cases/ui-artifact-report.json",
-      "sha256": "2f1f8510a5e264824c77518cf4837246fd39fab20582d15b453c0a79dd6bc64e"
+      "sha256": "0b216fed2f4d4f0abc32b44d2d6baf5b2f8ac9c2f4ea1e61be7505d4398337fe"
     },
     {
       "file": "docs/test-cases/ui/desktop-inventory.png",
@@ -31,19 +31,19 @@
     },
     {
       "file": "docs/test-cases/ui/desktop-direct-actions.png",
-      "sha256": "cfc98d2aa37490027cafc63d55ecd2c1961bd80608ab1429de3fd1b2c4dca063"
+      "sha256": "45010e99075a60a16859fd154d8ebfe1d3731a9bd914d2c87e6310a4e06eaefe"
     },
     {
       "file": "docs/test-cases/ui/desktop-account-management.png",
-      "sha256": "b632e14bc03697a2dd91aeeee0925666a75c2b7cacb690ee460f867c742032ff"
+      "sha256": "5f80567c376513f0ea066af39b12e2a4bf7a6aa11643c6c62d141512c33a6a07"
     },
     {
       "file": "docs/test-cases/ui/desktop-excel-import.png",
-      "sha256": "7a837c82b450b2a5824a8424b17175459ff9a9428e056bd324d8a611445e48ce"
+      "sha256": "470b345dc76b4e67ec2557429100d1eb9f98e2fccb8eeef31e2ffcb0ad69de6a"
     },
     {
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
-      "sha256": "4526893677cadfe35bffca600780527b4c8e5fd9460552ad469c51b0758fbe09"
+      "sha256": "df08980487ed5bf467c060e200c70958425fdd896f64e197c6c27af7739a0d0b"
     },
     {
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
@@ -55,7 +55,7 @@
     },
     {
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
-      "sha256": "52c399163e7160122d180b786182d28d9c28a9ede60afce3363db796c0c614ca"
+      "sha256": "5d599cb82dca186746c0c8a1c2c2761a7c78cef68d51177d507c38ba69ff4bca"
     },
     {
       "file": "docs/test-cases/ui/desktop-backup-import.png",
@@ -75,7 +75,7 @@
     },
     {
       "file": "docs/test-cases/ui/mobile-account-management.png",
-      "sha256": "e5d87ff0ddb35913a40986b31e2acb8b957c176c496da212d20499f3de6a5b8d"
+      "sha256": "f5de50dfc6e3533538d354696b7212408342cfbd1fac6913b6200766c2e47324"
     },
     {
       "file": "docs/test-cases/ui/mobile-excel-import.png",
@@ -147,9 +147,9 @@
       "height": 900,
       "sampledPixels": 14300,
       "uniqueColorBuckets": 36,
-      "nonWhiteRatio": 0.4754,
-      "darkPixelRatio": 0.0174,
-      "accentPixelRatio": 0.016
+      "nonWhiteRatio": 0.4649,
+      "darkPixelRatio": 0.0162,
+      "accentPixelRatio": 0.0146
     },
     {
       "file": "docs/test-cases/ui/desktop-account-management.png",
@@ -158,9 +158,9 @@
       "width": 1280,
       "height": 900,
       "sampledPixels": 14300,
-      "uniqueColorBuckets": 30,
-      "nonWhiteRatio": 0.8809,
-      "darkPixelRatio": 0.0155,
+      "uniqueColorBuckets": 29,
+      "nonWhiteRatio": 0.879,
+      "darkPixelRatio": 0.0173,
       "accentPixelRatio": 0.0142
     },
     {
@@ -218,10 +218,10 @@
       "width": 1280,
       "height": 900,
       "sampledPixels": 14300,
-      "uniqueColorBuckets": 56,
-      "nonWhiteRatio": 0.5153,
-      "darkPixelRatio": 0.0087,
-      "accentPixelRatio": 0.0039
+      "uniqueColorBuckets": 57,
+      "nonWhiteRatio": 0.5448,
+      "darkPixelRatio": 0.0077,
+      "accentPixelRatio": 0.0036
     },
     {
       "file": "docs/test-cases/ui/desktop-backup-import.png",
@@ -278,9 +278,9 @@
       "width": 1081,
       "height": 1999,
       "sampledPixels": 12936,
-      "uniqueColorBuckets": 32,
-      "nonWhiteRatio": 0.8793,
-      "darkPixelRatio": 0.0281,
+      "uniqueColorBuckets": 33,
+      "nonWhiteRatio": 0.9028,
+      "darkPixelRatio": 0.026,
       "accentPixelRatio": 0.0138
     },
     {
@@ -387,7 +387,7 @@
         "real-pattern-import",
         "backup-import"
       ],
-      "averageUniqueColorBuckets": 40.4
+      "averageUniqueColorBuckets": 40.5
     }
   ],
   "completionBoundary": {

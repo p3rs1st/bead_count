@@ -68,6 +68,7 @@ type BatchPreviewPatternImpact = {
   missingAfterEdit: number;
   resolvedMissing: number;
   text: string;
+  patternNamesText: string;
 };
 type LowStockPreviewRow = AccountData['inventory'][number] & {
   codeLabel: string;
@@ -779,6 +780,11 @@ const describePreviewImpact = (requestedDelta: number, current: number, next: nu
 
 const describeZeroFloorProtectedCount = (count: number) =>
   count ? `其中 ${count} 色会扣到 0。` : '';
+const formatNamedPatternList = (names: string[], visibleLimit = 3) => {
+  const visibleNames = names.slice(0, visibleLimit);
+  const hiddenCount = Math.max(0, names.length - visibleNames.length);
+  return `${visibleNames.join('、')}${hiddenCount ? ` 等 ${hiddenCount} 张` : ''}`;
+};
 
 const patternMatchesFilterFromMap = (pattern: Pattern, filter: PatternFilter, inventoryMap: Map<string, number>) => {
   if (filter === 'all') {
@@ -1592,10 +1598,11 @@ const buildBatchPatternImpact = (
       missingAfterEdit: 0,
       resolvedMissing: 0,
       text: '',
+      patternNamesText: '',
     };
   }
   let affectedColorCount = 0;
-  const affectedPatternIds = new Set<string>();
+  const affectedPatternMap = new Map<string, string>();
   let missingAfterEdit = 0;
   let resolvedMissing = 0;
   for (const row of impactRows) {
@@ -1614,24 +1621,29 @@ const buildBatchPatternImpact = (
         normalizeCocoCode(item.coco) === row.coco,
       );
       if (bead) {
-        affectedPatternIds.add(pattern.id);
+        affectedPatternMap.set(pattern.id, pattern.name);
       }
     }
     missingAfterEdit += nextDemand.combinedMissing;
     resolvedMissing += Math.max(0, currentDemand.combinedMissing - nextDemand.combinedMissing);
   }
-  const affectedPatternCount = affectedPatternIds.size;
+  const affectedPatternNames = [...affectedPatternMap.values()].sort((left, right) => left.localeCompare(right, 'zh-Hans-CN'));
+  const affectedPatternCount = affectedPatternNames.length;
   const text = affectedColorCount
     ? missingAfterEdit
       ? `图纸影响：应用后影响 ${affectedColorCount} 色、${affectedPatternCount} 张未扣减图纸，仍缺 ${missingAfterEdit} 个${resolvedMissing ? `，已减少缺口 ${resolvedMissing} 个` : ''}。`
       : `图纸影响：应用后影响 ${affectedColorCount} 色、${affectedPatternCount} 张未扣减图纸，相关图纸可制作${resolvedMissing ? `，已补齐缺口 ${resolvedMissing} 个` : ''}。`
     : '图纸影响：当前批量草稿未涉及未扣减图纸用色。';
+  const patternNamesText = affectedPatternNames.length
+    ? `涉及图纸：${formatNamedPatternList(affectedPatternNames)}。`
+    : '';
   return {
     affectedColorCount,
     affectedPatternCount,
     missingAfterEdit,
     resolvedMissing,
     text,
+    patternNamesText,
   };
 };
 const describeZeroFloorProtectedDeltasResponsive = async (
@@ -3949,6 +3961,7 @@ function AppContent() {
         missingAfterEdit: 0,
         resolvedMissing: 0,
         text: '',
+        patternNamesText: '',
       }
       : buildBatchPatternImpact(activeData.patterns, activeInventoryCountMap, allImpactRows);
     const batchParseSummaryText = trimmedBatchDelta
@@ -6035,6 +6048,11 @@ function AppContent() {
                 {batchPreview.patternImpact.text ? (
                   <Text style={styles.itemMeta} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                     {batchPreview.patternImpact.text}
+                  </Text>
+                ) : null}
+                {batchPreview.patternImpact.patternNamesText ? (
+                  <Text style={styles.itemMeta} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
+                    {batchPreview.patternImpact.patternNamesText}
                   </Text>
                 ) : null}
                 {batchPreview.impactPreviewRows.length ? (

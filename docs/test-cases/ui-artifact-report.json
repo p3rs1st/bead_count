@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-25T14:06:48.641Z",
+  "generatedAt": "2026-08-25T14:46:57.808Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "a4ac1e668bc1a7479cbb2af848de28f174e6dcb3bb81fab9bcdf28e811d42bb1"
+      "sha256": "67e9af8d76fb5c414f493a9087fcc19920ce0f21f4ed9e5d4e973733ccf2d9db"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "1b25deb08109c9cf93b22217d48414cc550f7d335004265648a61b546a4d17ff"
+      "sha256": "e8bc441e7ddb6a04c13317dca45bc1e8596be43b4fbed5ccf8b39419a8f77204"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "5776d4840468250c1b8b564ffca3548c450ebc452ff7efb3f175dff8e233285a"
+      "sha256": "705df9ce695c66d8621c61406e746d934693e6b5a903269288f29f4ee21c23f5"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -55,7 +55,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions.png",
       "project": "desktop",
       "view": "direct-actions",
-      "bytes": 37871,
+      "bytes": 38075,
       "width": 1280,
       "height": 900
     },
@@ -63,7 +63,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 38409,
+      "bytes": 37880,
       "width": 1280,
       "height": 900
     },
@@ -71,7 +71,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 35785,
+      "bytes": 35786,
       "width": 1280,
       "height": 900
     },
@@ -79,7 +79,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 34534,
+      "bytes": 34529,
       "width": 1280,
       "height": 900
     },
@@ -103,7 +103,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 125058,
+      "bytes": 122101,
       "width": 1280,
       "height": 900
     },
@@ -143,7 +143,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 88719,
+      "bytes": 88512,
       "width": 1081,
       "height": 1999
     },
@@ -241,7 +241,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 164,
+      "checkedCount": 165,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -391,7 +391,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 164,
+      "checkedCount": 165,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -1182,7 +1182,7 @@
         ],
         "disabledControl": "批量应用",
         "completionFeedback": "库存已更新",
-        "sourceCheckCount": 304
+        "sourceCheckCount": 308
       },
       {
         "id": "backup-export",
@@ -2010,6 +2010,7 @@
           "full-screen pattern header shows recognition method and confidence",
           "pattern detail summary shows inventory total after filling shortage",
           "batch inventory preview shows related undeducted pattern demand before pattern actions",
+          "batch inventory preview names related undeducted pattern before pattern actions",
           "pattern detail shortage action fills batch replenishment input",
           "pattern detail rows can fill inventory edit inputs",
           "pattern detail open notice confirms stock status and unchanged inventory",
