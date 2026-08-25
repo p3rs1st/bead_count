@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-25T06:43:29.854Z",
+  "generatedAt": "2026-08-25T07:30:56.704Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "9bfe0440af11ba90f155f10e6ae5b2094519f989bd570c7d44aac398a0376c37"
+      "sha256": "ec89c46ea6e11f0da6c360973bb6b449b93c46d2a9128f218adb830a3ce3f15a"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "2e2538c8f1a3c961776ab790d11cae268e90aadb8e83c9fd09c5a6ee83c27bba"
+      "sha256": "c7e76f95613e07022209604c09dc6574c5a948846edb737d6d5c4507fe46b5f6"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,7 +24,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "f1113bad2aef904d68a13ed2eed804041ef6320a4ddff697a4ace28877bd011f"
+      "sha256": "a93f2231dd99fb2afed2445924ea66b81ab69a5b6af8971a6210479a255e5830"
     }
   ],
   "summary": {
@@ -37,7 +37,7 @@
     "paintBeforeWorkSnippetCount": 13,
     "sourceCheckCount": 2012,
     "reportReferenceCount": 112,
-    "checkedItemCount": 546
+    "checkedItemCount": 547
   },
   "contracts": [
     {
@@ -999,6 +999,7 @@
             "pattern detail action entry through UI",
             "pattern detail modal exposes a stable label",
             "pattern detail rows show current stock and shortage",
+            "pattern detail summary shows recognition method and confidence",
             "pattern detail open notice confirms stock status and unchanged inventory"
           ],
           "reportCount": 2

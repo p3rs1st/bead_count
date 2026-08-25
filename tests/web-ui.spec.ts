@@ -5325,6 +5325,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("图纸明细用量摘要")).toContainText("总用量");
   await expect(page.getByLabel("图纸明细用量摘要")).toContainText("2 色 / 20 个");
   await expect(page.getByLabel("图纸明细用量摘要")).toContainText("库存充足");
+  await expect(page.getByLabel("图纸明细用量摘要")).toContainText("识别可信度");
+  await expect(page.getByLabel("图纸明细用量摘要")).toContainText("色号栏 · 高可信");
   await expect(page.getByText("库存 40 · 充足", { exact: true })).toBeVisible();
   const naturalDetailOrder = (await page.getByLabel("图纸明细内容").textContent()) ?? "";
   const detailB2Index = naturalDetailOrder.indexOf("M B2 / C F08");
@@ -5347,6 +5349,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("图纸明细对话框")).toBeVisible();
   await expect(page.getByLabel("图纸明细用量摘要")).toContainText("1 色 / 10 个");
   await expect(page.getByLabel("图纸明细用量摘要")).toContainText("缺 1 色 / 4 个");
+  await expect(page.getByLabel("图纸明细用量摘要")).toContainText("按格取色 · 中可信");
   await expect(page.getByLabel("图纸明细用量摘要")).toContainText("补齐后当前账号库存 80 个");
   await expect(page.getByText("库存 6 · 缺 4", { exact: true })).toBeVisible();
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-busy-stage-delay-ms", "450"));
@@ -5911,6 +5914,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern filter and search restore keeps pattern and inventory input drafts unchanged",
         "pattern detail rows show current stock and shortage",
         "pattern detail summary shows total usage and stock readiness",
+        "pattern detail summary shows recognition method and confidence",
         "pattern detail summary shows inventory total after filling shortage",
         "pattern detail shortage action fills batch replenishment input",
         "pattern detail rows use natural MARD sorting",

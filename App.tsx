@@ -202,6 +202,16 @@ const recognitionMethodLabel = (method?: Pattern['recognition']['method']) => {
   return '方式待定';
 };
 
+const recognitionConfidenceLabel = (confidence: Pattern['recognition']['confidence']) => {
+  if (confidence === 'high') {
+    return '高可信';
+  }
+  if (confidence === 'medium') {
+    return '中可信';
+  }
+  return '低可信';
+};
+
 const canInspectPattern = (pattern: Pattern) =>
   pattern.recognitionStatus === 'success' && pattern.beads.length > 0;
 
@@ -3172,10 +3182,14 @@ function AppContent() {
   const selectedPatternStatusText = selectedPattern
     ? `${recognitionStatusLabel(selectedPattern.recognitionStatus)}${selectedPattern.recognitionStatus === 'success' ? ` · ${recognitionMethodLabel(selectedPattern.recognition.method)}` : ''} · ${selectedPattern.status === 'deducted' ? '已扣减' : '未扣减'}`
     : '';
+  const selectedPatternRecognitionConfidenceText = selectedPattern?.recognitionStatus === 'success'
+    ? `${recognitionMethodLabel(selectedPattern.recognition.method)} · ${recognitionConfidenceLabel(selectedPattern.recognition.confidence)}`
+    : '';
   const selectedPatternNoteText = selectedPattern?.recognition.note ?? '';
   const selectedPatternDialogAccessibilityHint = [
     selectedPatternName,
     selectedPatternStatusText,
+    selectedPatternRecognitionConfidenceText,
     patternDetailUsageText,
     patternDetailStockStatusText,
     patternDetailAfterRefillText,
@@ -7874,6 +7888,14 @@ function AppContent() {
                         {patternDetailAfterRefillText}
                       </Text>
                     ) : null}
+                  </View>
+                  <View style={styles.dataSummaryItem}>
+                    <Text style={styles.dataSummaryLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+                      识别可信度
+                    </Text>
+                    <Text style={styles.dataSummaryValue} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+                      {selectedPatternRecognitionConfidenceText}
+                    </Text>
                   </View>
                 </View>
                 {selectedPatternDetail.shortageCount && selectedPattern ? (

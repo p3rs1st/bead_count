@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-25T07:08:41.648Z",
+  "generatedAt": "2026-08-25T08:01:03.594Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "a94c283baefdbdbb72b0ef1c74a7de0e9c2e5ee47b3b66bad1d2a6f83c99dcea"
+      "sha256": "ca9576ebf2034e42053333d0ccf50521e1ab320c47b0181ca62279803af1c2c4"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "2e2538c8f1a3c961776ab790d11cae268e90aadb8e83c9fd09c5a6ee83c27bba"
+      "sha256": "c7e76f95613e07022209604c09dc6574c5a948846edb737d6d5c4507fe46b5f6"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "f1113bad2aef904d68a13ed2eed804041ef6320a4ddff697a4ace28877bd011f"
+      "sha256": "a93f2231dd99fb2afed2445924ea66b81ab69a5b6af8971a6210479a255e5830"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -39,7 +39,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 34913,
+      "bytes": 34937,
       "width": 1280,
       "height": 900
     },
@@ -103,7 +103,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 124907,
+      "bytes": 125440,
       "width": 1280,
       "height": 900
     },
@@ -119,7 +119,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 73328,
+      "bytes": 75265,
       "width": 1081,
       "height": 1999
     },
@@ -143,7 +143,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 88719,
+      "bytes": 85513,
       "width": 1081,
       "height": 1999
     },
@@ -183,7 +183,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 449403,
+      "bytes": 438513,
       "width": 1081,
       "height": 1999
     },
@@ -241,7 +241,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 160,
+      "checkedCount": 161,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -391,7 +391,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 160,
+      "checkedCount": 161,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -2000,6 +2000,7 @@
           "pattern filter and search restore keeps pattern and inventory input drafts unchanged",
           "pattern detail rows show current stock and shortage",
           "pattern detail summary shows total usage and stock readiness",
+          "pattern detail summary shows recognition method and confidence",
           "pattern detail summary shows inventory total after filling shortage",
           "pattern detail shortage action fills batch replenishment input",
           "pattern detail rows can fill inventory edit inputs",

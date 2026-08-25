@@ -803,6 +803,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
           "pattern detail action entry through UI",
           "pattern detail modal exposes a stable label",
           "pattern detail rows show current stock and shortage",
+          "pattern detail summary shows recognition method and confidence",
           "pattern detail open notice confirms stock status and unchanged inventory",
         ],
       },
