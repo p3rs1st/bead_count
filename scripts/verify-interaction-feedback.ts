@@ -1487,7 +1487,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "tabActivePressed: {\n    backgroundColor: '#0D47A1'" },
       { file: "tests/web-ui.spec.ts", snippet: "await expect(page.getByRole(\"button\", { name: /切换到图纸页.*处理中/ })).toHaveAttribute(\"aria-label\", /处理中$/);" },
       { file: "tests/web-ui.spec.ts", snippet: "await expect(page.getByRole(\"button\", { name: /切换到账号页.*处理中/ })).toHaveAttribute(\"aria-label\", /处理中$/);" },
-      { file: "tests/web-ui.spec.ts", snippet: "await expect(page.getByRole(\"button\", { name: /切换到图纸页/ })).toContainText(\"缺 1\");" },
+      { file: "tests/web-ui.spec.ts", snippet: "await expect(page.getByRole(\"button\", { name: /切换到图纸页/ })).toContainText(\"可 0/1 · 缺 1\");" },
       { file: "tests/web-ui.spec.ts", snippet: "await expect(page.getByRole(\"button\", { name: /切换到账号页/ })).toContainText(\"2 个\");" },
       { file: "App.tsx", snippet: 'accessibilityLiveRegion="polite"' },
       { file: "App.tsx", snippet: 'accessibilityRole="progressbar"' },

@@ -1144,7 +1144,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await expect(headerOverview).toContainText("可开工 0 张 / 需补货 1 张");
   await expect(headerOverview).toContainText("已扣减 0 张");
   await expect(page.getByRole("button", { name: /切换到库存页.*3 色库存，195 个拼豆/ })).toContainText("3 色");
-  await expect(page.getByRole("button", { name: /切换到图纸页.*1 张图纸，可开工 0 张，需补货 1 张/ })).toContainText("缺 1");
+  await expect(page.getByRole("button", { name: /切换到图纸页.*1 张图纸，可开工 0 张，需补货 1 张/ })).toContainText("可 0/1 · 缺 1");
   await expect(page.getByRole("button", { name: /切换到账号页.*2 个账号/ })).toContainText("2 个");
   await expect(page.getByText("F2", { exact: true })).toBeVisible();
   await expect(page.getByText("100", { exact: true }).first()).toBeVisible();
@@ -4624,7 +4624,7 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByText("当前筛选下没有库存。")).toHaveCount(0);
   await expect(page.getByRole("button", { name: /切换到图纸页/ })).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("button", { name: /切换到图纸页.*处理中/ })).toHaveAttribute("aria-label", /处理中$/);
-  await expect(page.getByRole("button", { name: /切换到图纸页/ })).toContainText("缺 1");
+  await expect(page.getByRole("button", { name: /切换到图纸页/ })).toContainText("可 0/1 · 缺 1");
   await page.getByRole("button", { name: /切换到图纸页/ }).click({ force: true });
   await expect(page.getByText("单色增删")).toBeVisible();
   await expect(page.getByText("选择图片并识别")).toHaveCount(0);
@@ -4680,7 +4680,7 @@ test("busy states disable long-action controls before file selection completes",
   await expect(dataLowStockFillButton).toContainText("处理中");
   await expect(page.getByRole("button", { name: /切换到图纸页/ })).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("button", { name: /切换到图纸页.*处理中/ })).toHaveAttribute("aria-label", /处理中$/);
-  await expect(page.getByRole("button", { name: /切换到图纸页/ })).toContainText("缺 1");
+  await expect(page.getByRole("button", { name: /切换到图纸页/ })).toContainText("可 0/1 · 缺 1");
   await expect(page.getByRole("button", { name: /切换到账号页/ })).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("button", { name: /切换到账号页.*处理中/ })).toHaveAttribute("aria-label", /处理中$/);
   await expect(page.getByRole("button", { name: /切换到账号页/ })).toContainText("2 个");
@@ -5084,6 +5084,7 @@ test("key screens pass automated layout quality checks", async ({ page, consoleD
       "data screen empty-account import readiness guidance layout",
       "accounts screen action layout",
       "bottom inventory tab shows low-stock replenishment pressure",
+      "bottom pattern tab shows ready and shortage pressure",
       "visible interactive touch target sizes",
       "interactive element overlap",
       "visible text contrast against rendered backgrounds",

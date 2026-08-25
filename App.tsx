@@ -2352,6 +2352,11 @@ function AppContent() {
         : `${activeData.inventory.length} 色`
     : '0 色';
   const inventoryTabAccessibilityLabel = `${activeData.inventory.length} 色库存，${totalBeads} 个拼豆，${headerLowStockSummaryText}`;
+  const patternTabMetaLabel = activeData.patterns.length
+    ? activeShortagePatternCount > 0
+      ? `可 ${activeReadyPatternCount}/${activeData.patterns.length} · 缺 ${activeShortagePatternCount}`
+      : `可 ${activeReadyPatternCount}/${activeData.patterns.length}`
+    : '图 0';
   const dataImportTargetText = `导入目标：${activeAccountName}`;
   const hasDataImportBackupContent = activeData.inventory.length > 0 || activeData.patterns.length > 0;
   const dataImportBackupReadinessText = hasDataImportBackupContent
@@ -2369,7 +2374,7 @@ function AppContent() {
       accessibilityLabel: inventoryTabAccessibilityLabel,
     },
     patterns: {
-      label: activeShortagePatternCount ? `缺 ${activeShortagePatternCount}` : `图 ${activeData.patterns.length}`,
+      label: patternTabMetaLabel,
       accessibilityLabel: `${activeData.patterns.length} 张图纸，可开工 ${activeReadyPatternCount} 张，需补货 ${activeShortagePatternCount} 张，已扣减 ${activeDeductedPatternCount} 张`,
     },
     data: {
