@@ -1163,7 +1163,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   });
 
   await page.getByText("图纸", { exact: true }).click();
-  await expect(page.getByText("选择图片并识别")).toBeVisible();
+  await expect(page.getByText("图纸导入到主账号")).toBeVisible();
   const patternImportFlowHint = page.getByLabel("图纸导入流程说明");
   await expect(patternImportFlowHint).toContainText("选择图片后会先加入图纸列表并显示识别中");
   await expect(patternImportFlowHint).toContainText("会优先读取色号用量栏");
@@ -1528,7 +1528,7 @@ test("long inventory and pattern lists render in expandable windows", async ({ p
 
   const showMorePatternsButton = page.getByRole("button", { name: "显示更多图纸，剩余 3 张" });
   const patternChooserForShowMorePromise = page.waitForEvent("filechooser");
-  await page.getByRole("button", { name: "选择图纸图片并识别" }).click();
+  await page.getByRole("button", { name: "选择图纸图片并识别到长列表账号" }).click();
   await expect(page.getByLabel("正在处理：选择图纸")).toBeVisible();
   await expect(showMorePatternsButton).toHaveAttribute("aria-disabled", "true");
   await expect(showMorePatternsButton).toHaveAttribute("aria-label", "显示更多图纸，剩余 3 张，处理中");
@@ -1602,7 +1602,7 @@ test("long inventory and pattern lists render in expandable windows", async ({ p
   await expect(page.getByRole("button", { name: "收起图纸列表，当前显示 13 张，收起到 10 张" })).toContainText("收起到 10 张");
   const collapsePatternsButton = page.getByRole("button", { name: "收起图纸列表，当前显示 13 张，收起到 10 张" });
   const patternChooserForCollapsePromise = page.waitForEvent("filechooser");
-  await page.getByRole("button", { name: "选择图纸图片并识别" }).click();
+  await page.getByRole("button", { name: "选择图纸图片并识别到长列表账号" }).click();
   await expect(page.getByLabel("正在处理：选择图纸")).toBeVisible();
   await expect(collapsePatternsButton).toHaveAttribute("aria-disabled", "true");
   await expect(collapsePatternsButton).toHaveAttribute("aria-label", "收起图纸列表，当前显示 13 张，收起到 10 张，处理中");
@@ -2752,7 +2752,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByText("图纸", { exact: true }).click();
   await page.getByPlaceholder("图纸名称").fill("筛选重置图纸");
   const filterResetPatternChooserPromise = page.waitForEvent("filechooser");
-  await page.getByRole("button", { name: "选择图纸图片并识别" }).click();
+  await page.getByRole("button", { name: "选择图纸图片并识别到默认账号" }).click();
   await (await filterResetPatternChooserPromise).setFiles(GENERATED_GRID_PATTERN_PATH);
   await expect(page.getByText("筛选重置图纸")).toBeVisible();
   await expect(page.getByText("识别成功 · 按格取色 · 3 色 · 未扣减")).toBeVisible();
@@ -3756,6 +3756,7 @@ test("pattern image import recognizes a local file from the web picker", async (
   await expect(patternImportFlowHint).toContainText("无法可信读取时按格取色统计");
   await expect(patternImportFlowHint).toContainText("完成或失败都会提示");
   await expect(page.getByText("图纸会新增到当前账号 默认账号；识别只统计用量，不会立即扣减库存或影响其它账号。")).toBeVisible();
+  await expect(page.getByText("图纸导入到默认账号")).toBeVisible();
   await expect(patternNameClearButton).toHaveAttribute("aria-disabled", "true");
   await expect(patternNameClearButton).toContainText("无内容");
   await patternNameInput.fill("临时图纸名称");
@@ -3787,7 +3788,7 @@ test("pattern image import recognizes a local file from the web picker", async (
   const beforePatternSaveFailure = await snapshotActiveAccountData(page);
   await failNextStateSave(page, "模拟图纸导入保存失败");
   const failedImportChooserPromise = page.waitForEvent("filechooser");
-  await page.getByRole("button", { name: "选择图纸图片并识别" }).click();
+  await page.getByRole("button", { name: "选择图纸图片并识别到默认账号" }).click();
   await (await failedImportChooserPromise).setFiles(GENERATED_LEGEND_PATTERN_PATH);
   await expect(operationNotice(page)).toContainText("图纸识别失败");
   await expect(operationNotice(page)).toContainText("模拟图纸导入保存失败");
@@ -3796,7 +3797,7 @@ test("pattern image import recognizes a local file from the web picker", async (
   await expect(page.getByLabel("正在处理：选择图纸")).toHaveCount(0);
   await expect(patternNameInput).toHaveValue("Web 导入图纸");
   await expect(patternNameInput).toBeEditable();
-  await expect(page.getByRole("button", { name: "选择图纸图片并识别" })).not.toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByRole("button", { name: "选择图纸图片并识别到默认账号" })).not.toHaveAttribute("aria-disabled", "true");
   await expect(page.getByText("Web 导入图纸")).toHaveCount(0);
   await expect(page.getByText("模拟图纸导入保存失败")).toHaveCount(2);
   await expect(page.evaluate((storageKey: string) => {
@@ -3812,7 +3813,7 @@ test("pattern image import recognizes a local file from the web picker", async (
   const fileChooserPromise = page.waitForEvent("filechooser");
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-file-stage-delay-ms", "3000"));
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-busy-stage-delay-ms", "3000"));
-  await page.getByRole("button", { name: "选择图纸图片并识别" }).click();
+  await page.getByRole("button", { name: "选择图纸图片并识别到默认账号" }).click();
   const fileChooser = await fileChooserPromise;
   await fileChooser.setFiles(GENERATED_LEGEND_PATTERN_PATH);
 
@@ -3839,7 +3840,7 @@ test("pattern image import recognizes a local file from the web picker", async (
   await patternNameInput.fill("坏图纸");
   const invalidFileChooserPromise = page.waitForEvent("filechooser");
   const beforeInvalidPatternImport = await snapshotActiveAccountData(page);
-  await page.getByRole("button", { name: "选择图纸图片并识别" }).click();
+  await page.getByRole("button", { name: "选择图纸图片并识别到默认账号" }).click();
   await (await invalidFileChooserPromise).setFiles(WEB_INVALID_PATTERN_PATH);
   await expect(operationNotice(page)).toContainText("图纸识别失败");
   await expect(operationNotice(page)).toContainText("图片加载失败");
@@ -3848,7 +3849,7 @@ test("pattern image import recognizes a local file from the web picker", async (
   await expect(page.getByText("图片加载失败")).toHaveCount(2);
   await expect(page.getByLabel("正在处理：识别图纸")).toHaveCount(0);
   await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforeInvalidPatternImport);
-  await expect(page.getByRole("button", { name: "选择图纸图片并识别" })).not.toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByRole("button", { name: "选择图纸图片并识别到默认账号" })).not.toHaveAttribute("aria-disabled", "true");
   await expect(patternNameClearButton).not.toHaveAttribute("aria-disabled", "true");
   await patternNameClearButton.click();
   await expect(operationNotice(page)).toContainText("图纸名称已清空");
@@ -3863,14 +3864,14 @@ test("pattern image import recognizes a local file from the web picker", async (
   await patternNameInput.fill("重试图纸");
   await expect(page.getByText("图片加载失败")).toHaveCount(0);
   const retryFileChooserPromise = page.waitForEvent("filechooser");
-  await page.getByRole("button", { name: "选择图纸图片并识别" }).click();
+  await page.getByRole("button", { name: "选择图纸图片并识别到默认账号" }).click();
   await (await retryFileChooserPromise).setFiles([]);
   await expect(operationNotice(page)).toContainText("图纸导入未执行；没有新增图纸、识别图片或扣减库存");
   await expect(operationNotice(page)).toContainText("图纸名称草稿和搜索筛选已保留，可重新选择图片");
   await expect(page.getByText("图片加载失败")).toHaveCount(0);
   await expect(page.getByText("坏图纸")).toHaveCount(0);
   const validRetryFileChooserPromise = page.waitForEvent("filechooser");
-  await page.getByRole("button", { name: "选择图纸图片并识别" }).click();
+  await page.getByRole("button", { name: "选择图纸图片并识别到默认账号" }).click();
   await (await validRetryFileChooserPromise).setFiles(GENERATED_LEGEND_PATTERN_PATH);
   await expect(page.getByText("重试图纸")).toBeVisible();
   await expect(page.getByLabel("重试图纸 明细")).toBeVisible();
@@ -3953,7 +3954,7 @@ test("real downloaded WebP pattern imports through the web picker", async ({ pag
   for (const fixture of realWebpPatternFixtures) {
     await page.getByPlaceholder("图纸名称").fill(fixture.patternName);
     const fileChooserPromise = page.waitForEvent("filechooser");
-    await page.getByRole("button", { name: "选择图纸图片并识别" }).click();
+    await page.getByRole("button", { name: /^选择图纸图片并识别到/ }).click();
     const fileChooser = await fileChooserPromise;
     await fileChooser.setFiles(fixture.localImagePath);
 
@@ -4635,7 +4636,7 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByRole("button", { name: /切换到数据页/ })).toContainText("4色 · 1图");
   await page.getByRole("button", { name: /切换到图纸页/ }).click({ force: true });
   await expect(page.getByText("单色增删")).toBeVisible();
-  await expect(page.getByText("选择图片并识别")).toHaveCount(0);
+  await expect(page.getByText("图纸导入到主账号")).toHaveCount(0);
   await (await excelChooserPromise).setFiles(WEB_IMPORT_EXCEL_PATH);
   await expect(page.getByLabel("正在处理：解析 Excel")).toBeVisible();
   await expect(operationNotice(page)).toContainText("Excel 导入已开始");
@@ -4697,7 +4698,7 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByRole("button", { name: /切换到账号页/ })).toContainText("主账号 · 2个");
   await page.getByRole("button", { name: /切换到图纸页/ }).click({ force: true });
   await expect(page.getByText("导入导出")).toBeVisible();
-  await expect(page.getByText("选择图片并识别")).toHaveCount(0);
+  await expect(page.getByText("图纸导入到主账号")).toHaveCount(0);
   await (await backupChooserPromise).setFiles(WEB_IMPORT_BACKUP_PATH);
   await expect(page.getByLabel("正在处理：解析备份")).toBeVisible();
   await expect(operationNotice(page)).toContainText("完整备份导入已开始");
@@ -4733,7 +4734,7 @@ test("busy states disable long-action controls before file selection completes",
   await textInputByLabel(page, "搜索图纸或色号").fill("图纸");
   await expect(getPatternNameClearButton(page)).toContainText("清空");
   await expect(getPatternSearchClearButton(page)).toContainText("清空");
-  const patternImportButton = page.getByRole("button", { name: "选择图纸图片并识别" });
+  const patternImportButton = page.getByRole("button", { name: "选择图纸图片并识别到主账号" });
   const patternChooserPromise = page.waitForEvent("filechooser");
   await patternImportButton.click();
   await expect(page.getByLabel("正在处理：选择图纸")).toBeVisible();
@@ -4747,7 +4748,7 @@ test("busy states disable long-action controls before file selection completes",
   await expect(getPatternSearchClearButton(page)).toHaveAttribute("aria-disabled", "true");
   await expect(getPatternSearchClearButton(page)).toContainText("清空");
   await expect(patternImportButton).toHaveAttribute("aria-disabled", "true");
-  await expect(patternImportButton).toHaveAttribute("aria-label", "选择图纸图片并识别，选择中");
+  await expect(patternImportButton).toHaveAttribute("aria-label", "选择图纸图片并识别到主账号，选择中");
   await expect(patternImportButton).toContainText("选择中");
   const busyNoticeCloseButton = page.getByLabel(/^关闭操作通知/);
   await expect(busyNoticeCloseButton).toHaveAttribute("aria-label", "关闭操作通知，处理中");
@@ -4767,17 +4768,17 @@ test("busy states disable long-action controls before file selection completes",
   await (await patternChooserPromise).setFiles(GENERATED_LEGEND_PATTERN_PATH);
   await expect(page.getByLabel("正在处理：准备图纸")).toBeVisible();
   await expect(patternImportButton).toHaveAttribute("aria-disabled", "true");
-  await expect(patternImportButton).toHaveAttribute("aria-label", "选择图纸图片并识别，准备中");
+  await expect(patternImportButton).toHaveAttribute("aria-label", "选择图纸图片并识别到主账号，准备中");
   await expect(patternImportButton).toContainText("准备中");
   await expect(page.getByLabel("正在处理：识别图纸")).toBeVisible();
-  await expect(patternImportButton).toHaveAttribute("aria-label", "选择图纸图片并识别，识别中");
+  await expect(patternImportButton).toHaveAttribute("aria-label", "选择图纸图片并识别到主账号，识别中");
   await expect(patternImportButton).toContainText("识别中");
   await expect(page.getByLabel("Busy 图纸 正在识别色号用量")).toBeVisible();
   await expect(page.getByText("正在识别色号用量，完成或失败都会提示。")).toBeVisible();
   await expect(operationNotice(page)).toContainText("图纸识别已开始");
   await expect(operationNotice(page)).toContainText("Busy 图纸 已开始后台识别");
   await expect(operationNotice(page)).toContainText("识别只统计 主账号 的图纸用量，不会扣减库存；完成或失败都会提示。");
-  await expect(page.getByRole("button", { name: "选择图纸图片并识别，保存中" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "选择图纸图片并识别到主账号，保存中" })).toBeVisible();
   await expect(operationNotice(page)).toContainText("Busy 图纸 识别成功");
   await expect(page.getByText("识别成功 · 色号栏 · 5 色 · 未扣减")).toBeVisible();
   await page.getByRole("textbox", { name: "图纸名称" }).fill("取消图纸");
@@ -4791,7 +4792,7 @@ test("busy states disable long-action controls before file selection completes",
   await expect(operationNotice(page)).toContainText("图纸名称草稿和搜索筛选已保留，可重新选择图片");
   await expect(page.getByLabel("正在处理：选择图纸")).toHaveCount(0);
   await expect(patternImportButton).not.toHaveAttribute("aria-disabled", "true");
-  await expect(patternImportButton).toHaveAttribute("aria-label", "选择图纸图片并识别");
+  await expect(patternImportButton).toHaveAttribute("aria-label", "选择图纸图片并识别到主账号");
   await expect(page.getByText("取消图纸")).toHaveCount(0);
   await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforePatternCancel);
   await page.evaluate(() => window.localStorage.removeItem("bead-count/test-file-stage-delay-ms"));
@@ -4970,7 +4971,7 @@ test("UI changes persist across reloads and stay account-isolated", async ({ pag
   await page.getByText("图纸", { exact: true }).click();
   await page.getByPlaceholder("图纸名称").fill("持久化图纸");
   const fileChooserPromise = page.waitForEvent("filechooser");
-  await page.getByRole("button", { name: "选择图纸图片并识别" }).click();
+  await page.getByRole("button", { name: "选择图纸图片并识别到隔离账号" }).click();
   await (await fileChooserPromise).setFiles(GENERATED_GRID_PATTERN_PATH);
   await expect(page.getByText("持久化图纸", { exact: true })).toBeVisible();
   await expect(page.getByText("识别成功 · 按格取色 · 3 色 · 未扣减")).toBeVisible();

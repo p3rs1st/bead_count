@@ -4743,7 +4743,7 @@ const expectedBusyProtectedActionEvidence = [
     id: "pattern-import",
     action: "pattern image selection, preparation, recognition, and save-result persistence",
     busyLabels: ["选择图纸", "准备图纸", "识别图纸", "保存识别结果"],
-    disabledControl: "选择图片并识别",
+    disabledControl: "图纸导入到${dataActionAccountName}",
     completionFeedback: "识别成功",
     sourceCheckCount: 41,
   },
@@ -5717,7 +5717,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "busy-runner-contract",
-    sourceCheckCount: 426,
+    sourceCheckCount: 427,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 10,
@@ -5845,7 +5845,7 @@ const expectedLongActionEntryPointEvidence = [
     checkedItemCount: 3,
   },
   { id: "excel-import", label: "导入 Excel 库存增删记录", sourceCheckCount: 16, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 4 },
-  { id: "pattern-import", label: "选择图纸图片并识别", sourceCheckCount: 14, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 5 },
+  { id: "pattern-import", label: "选择图纸图片并识别到当前账号", sourceCheckCount: 15, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 5 },
   {
     id: "filtered-pattern-shortage-fill",
     label: "填入当前筛选图纸合并缺口到批量输入",
@@ -10582,7 +10582,10 @@ const nativeDirectBuildAttemptReport = JSON.parse(readText("docs/test-cases/nati
   limitation: string;
 };
 const isAllowedBlockedNativeLaunchInputStaleSnapshot: SourceSnapshotStaleAllowance = (mismatch) => {
-  const allowedFiles = new Set(["package.json", "docs/test-cases/native-direct-build-attempt-report.json"]);
+  const allowedFiles = new Set([
+    ...APP_SOURCE_FINGERPRINT_FILES,
+    "docs/test-cases/native-direct-build-attempt-report.json",
+  ]);
   return (
     mismatch.reason === "stale_sha256" &&
     allowedFiles.has(mismatch.snapshot.file) &&

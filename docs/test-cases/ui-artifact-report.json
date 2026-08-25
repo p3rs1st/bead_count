@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-25T04:42:16.330Z",
+  "generatedAt": "2026-08-25T05:12:06.824Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "9a5836741586a86471d9518f295fe228860ef5d6b257084f3331bc50be43c16f"
+      "sha256": "00351a0d3ee65ac7b497d8425d0c9dee112f1e85d63276d899b539e1b51e98ea"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "32d395c1bbb6002123323d117700ff2a9b7fc03c4587e954b4f0b63e331263a8"
+      "sha256": "060426f7f87102a4601dfdd909f7dd5608c58b8df28dcca8d11a9c26519857db"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "b2b6b4d63d97d6b4272188f48080a3f7f97f09eb93d702ea7f61f13d4136fdee"
+      "sha256": "402d557aa9c72e9597011c98c5095acff06acbd7ac8723210fe6ecb56674169a"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -63,7 +63,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 38071,
+      "bytes": 38446,
       "width": 1280,
       "height": 900
     },
@@ -87,7 +87,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 28368,
+      "bytes": 28367,
       "width": 1280,
       "height": 900
     },
@@ -103,7 +103,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 124907,
+      "bytes": 121986,
       "width": 1280,
       "height": 900
     },
@@ -143,7 +143,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 84639,
+      "bytes": 85513,
       "width": 1081,
       "height": 1999
     },
@@ -167,7 +167,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-import.png",
       "project": "mobile",
       "view": "pattern-import",
-      "bytes": 58311,
+      "bytes": 58324,
       "width": 1081,
       "height": 1999
     },
@@ -1140,7 +1140,7 @@
           "识别图纸",
           "保存识别结果"
         ],
-        "disabledControl": "选择图片并识别",
+        "disabledControl": "图纸导入到${dataActionAccountName}",
         "completionFeedback": "识别成功",
         "sourceCheckCount": 41
       },

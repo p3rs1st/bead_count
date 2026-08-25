@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-25T04:36:59.421Z",
+  "generatedAt": "2026-08-25T05:07:05.040Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "206bc8baba52e903dfe09c449166c202cdb3ccae5b22cd1270975b3783ac1ec7"
+      "sha256": "dd16d22eebe79b0486b8f1f33b239f3780e40f79aa424912d0da612016eb8b05"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "32d395c1bbb6002123323d117700ff2a9b7fc03c4587e954b4f0b63e331263a8"
+      "sha256": "060426f7f87102a4601dfdd909f7dd5608c58b8df28dcca8d11a9c26519857db"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,7 +24,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "b2b6b4d63d97d6b4272188f48080a3f7f97f09eb93d702ea7f61f13d4136fdee"
+      "sha256": "402d557aa9c72e9597011c98c5095acff06acbd7ac8723210fe6ecb56674169a"
     }
   ],
   "summary": {
@@ -35,7 +35,7 @@
     "runBusyCompletionFeedbackCount": 25,
     "paintBeforeWorkStepCount": 2,
     "paintBeforeWorkSnippetCount": 13,
-    "sourceCheckCount": 1987,
+    "sourceCheckCount": 1989,
     "reportReferenceCount": 112,
     "checkedItemCount": 546
   },
@@ -66,7 +66,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 426,
+      "sourceCheckCount": 427,
       "reportEvidence": [
         {
           "reports": [
@@ -936,8 +936,8 @@
     },
     {
       "id": "pattern-import",
-      "label": "选择图纸图片并识别",
-      "sourceCheckCount": 14,
+      "label": "选择图纸图片并识别到当前账号",
+      "sourceCheckCount": 15,
       "reportEvidence": [
         {
           "reports": [

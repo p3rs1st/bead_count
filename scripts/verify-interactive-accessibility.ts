@@ -635,7 +635,8 @@ assert(
   [
     "const excelImportActionText = busy === '选择 Excel' ? '选择中' : busy === '解析 Excel' || busy === '保存库存' ? '导入中' : `Excel 导入到${dataActionAccountName}`;",
     "const excelImportAccessibilityLabel = isBusy ? `导入 Excel 库存增删记录到${activeAccountName}，${excelImportActionText}` : `导入 Excel 库存增删记录到${activeAccountName}`;",
-    "const patternImportAccessibilityLabel = isBusy ? `选择图纸图片并识别，${patternImportActionText}` : '选择图纸图片并识别';",
+    "const patternImportActionText = busy === '选择图纸' ? '选择中' : busy === '准备图纸' ? '准备中' : busy === '识别图纸' ? '识别中' : busy === '保存识别结果' ? '保存中' : `图纸导入到${dataActionAccountName}`;",
+    "const patternImportAccessibilityLabel = isBusy ? `选择图纸图片并识别到${activeAccountName}，${patternImportActionText}` : `选择图纸图片并识别到${activeAccountName}`;",
     "const dataActionAccountName = accountTabMetaName;",
     "const inventoryExportActionText = inventoryExportBusyLabels.has(busy) ? '导出中' : `导出${dataActionAccountName}库存 Excel`;",
     "const backupExportActionText = isBackupExportProgressBusy ? '导出中' : `导出${dataActionAccountName}完整备份`;",
@@ -646,7 +647,7 @@ assert(
     "const busyFileActionAccessibilityHint = (hint: string, action: string) => isBusy ? `${hint}当前正在处理操作，完成前不能${action}。` : hint;",
     "const excelImportBaseAccessibilityHint = `会打开文件选择器，并把 Excel 增删记录应用到当前账号：${activeAccount?.name ?? '当前账号'}；正数增加、负数扣减，其他账号不会被修改，完成或失败都会提示。`;",
     "const excelImportAccessibilityHint = busyFileActionAccessibilityHint(excelImportBaseAccessibilityHint, '再次导入 Excel');",
-    "const patternImportBaseAccessibilityHint = `会打开图片选择器，以 ${trimmedPatternName || '图片文件名'} 新增图纸并在后台识别用量；不会立即扣减库存，完成或失败都会提示。`;",
+    "const patternImportBaseAccessibilityHint = `会打开图片选择器，以 ${trimmedPatternName || '图片文件名'} 新增图纸到当前账号：${activeAccount?.name ?? '当前账号'}，并在后台识别用量；不会立即扣减库存，完成或失败都会提示。`;",
     "const patternImportAccessibilityHint = busyFileActionAccessibilityHint(patternImportBaseAccessibilityHint, '选择或识别新图纸');",
     "const inventoryExportBaseAccessibilityHint = `会导出 ${activeAccount?.name ?? '当前账号'} 的库存 Excel，适合补货核对；不会修改库存、图纸或账号数据，完成或失败都会提示。`;",
     "const inventoryExportAccessibilityHint = busyFileActionAccessibilityHint(inventoryExportBaseAccessibilityHint, '再次导出库存');",
