@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-25T05:27:47.712Z",
+  "generatedAt": "2026-08-25T06:27:38.381Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-evidence-gaps.ts",
@@ -31,27 +31,27 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "0d7740828452d39840acd554201d1745f17e323cdb2bd312e20d8031945184b8"
+      "sha256": "c097d1a7d1128c694c2776745760afc65c664334e621b3c4def7ba0dcd79bf61"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "f6f3877c86080ac2a08c81e9ef7842750fa28508d437c9b0ad1cbd74a2f49745"
+      "sha256": "de3325c7c1064fff85577b9a86b60e4b97c0a82b473d94533fe7a7b19c3527a1"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "53609eeb134484d953f38dbd79a11f7fa0364702f33ea05eea67302fdcb7d043"
+      "sha256": "092760ad4b9ebd0c919563b5c39f3a760cd993dd8c3cc27805c229cb8760f4ef"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "5784ff21909db35c13470501134eccba58f54767cdeec205af87a2dad917af99"
+      "sha256": "d6d7938b6b62cb778f8a589008670c4f1727778acbb1161542fddccdb11faefb"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "b5c45c1538566659bd592221dc0b0752b890c816b7e478bf2c341f653454c7d0"
+      "sha256": "b25841500936f2c2f47c207692589c2e72bacf8beb1f621c7492ab489151eda1"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "7d116f8a4c85ddfa57a9fdd852902af9166eb9cf690b27f870eee9056bee8c86"
+      "sha256": "f78e25d4074b9da15e2aa64bc5935f71416a62906839fe227c309f48688d0f6b"
     }
   ],
   "passed": true,
@@ -70,7 +70,7 @@
   },
   "appSourceFingerprint": {
     "algorithm": "sha256",
-    "value": "098ab3ff06bf37c8d4ca68fc28cade04e315b2005563cc63618532d40b1e41cd",
+    "value": "8d2a3d8990698b5cc7c809412af0dd2f67f0a7b6420b9c796dbf546aa5873e30",
     "files": [
       "App.tsx",
       "app.json",
@@ -316,7 +316,7 @@
           "observedFingerprints": [
             "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
           ],
-          "currentFingerprint": "098ab3ff06bf37c8d4ca68fc28cade04e315b2005563cc63618532d40b1e41cd",
+          "currentFingerprint": "8d2a3d8990698b5cc7c809412af0dd2f67f0a7b6420b9c796dbf546aa5873e30",
           "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
           "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
           "nextCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
@@ -329,7 +329,7 @@
           "observedFingerprints": [
             "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
           ],
-          "currentFingerprint": "098ab3ff06bf37c8d4ca68fc28cade04e315b2005563cc63618532d40b1e41cd",
+          "currentFingerprint": "8d2a3d8990698b5cc7c809412af0dd2f67f0a7b6420b9c796dbf546aa5873e30",
           "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
           "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
           "nextCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
@@ -342,7 +342,7 @@
           "observedFingerprints": [
             "29423940194842d9444658d8cfc6f061b9588e0ae0395ed1d509455e1bed2ad5"
           ],
-          "currentFingerprint": "098ab3ff06bf37c8d4ca68fc28cade04e315b2005563cc63618532d40b1e41cd",
+          "currentFingerprint": "8d2a3d8990698b5cc7c809412af0dd2f67f0a7b6420b9c796dbf546aa5873e30",
           "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
           "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
           "nextCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
@@ -350,7 +350,7 @@
         }
       ],
       "appSourceFingerprintEvidence": {
-        "currentFingerprint": "098ab3ff06bf37c8d4ca68fc28cade04e315b2005563cc63618532d40b1e41cd",
+        "currentFingerprint": "8d2a3d8990698b5cc7c809412af0dd2f67f0a7b6420b9c796dbf546aa5873e30",
         "evidenceWithFingerprintCount": 3,
         "currentEvidenceCount": 0,
         "staleEvidenceCount": 3,
@@ -587,7 +587,7 @@
           "observedFingerprints": [
             "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
           ],
-          "currentFingerprint": "098ab3ff06bf37c8d4ca68fc28cade04e315b2005563cc63618532d40b1e41cd",
+          "currentFingerprint": "8d2a3d8990698b5cc7c809412af0dd2f67f0a7b6420b9c796dbf546aa5873e30",
           "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt",
           "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
           "nextCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
@@ -600,7 +600,7 @@
           "observedFingerprints": [
             "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
           ],
-          "currentFingerprint": "098ab3ff06bf37c8d4ca68fc28cade04e315b2005563cc63618532d40b1e41cd",
+          "currentFingerprint": "8d2a3d8990698b5cc7c809412af0dd2f67f0a7b6420b9c796dbf546aa5873e30",
           "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt",
           "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
           "nextCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
@@ -613,7 +613,7 @@
           "observedFingerprints": [
             "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
           ],
-          "currentFingerprint": "098ab3ff06bf37c8d4ca68fc28cade04e315b2005563cc63618532d40b1e41cd",
+          "currentFingerprint": "8d2a3d8990698b5cc7c809412af0dd2f67f0a7b6420b9c796dbf546aa5873e30",
           "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt",
           "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
           "nextCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
@@ -621,7 +621,7 @@
         }
       ],
       "appSourceFingerprintEvidence": {
-        "currentFingerprint": "098ab3ff06bf37c8d4ca68fc28cade04e315b2005563cc63618532d40b1e41cd",
+        "currentFingerprint": "8d2a3d8990698b5cc7c809412af0dd2f67f0a7b6420b9c796dbf546aa5873e30",
         "evidenceWithFingerprintCount": 3,
         "currentEvidenceCount": 0,
         "staleEvidenceCount": 3,
@@ -932,7 +932,7 @@
           "observedFingerprints": [
             "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
           ],
-          "currentFingerprint": "098ab3ff06bf37c8d4ca68fc28cade04e315b2005563cc63618532d40b1e41cd",
+          "currentFingerprint": "8d2a3d8990698b5cc7c809412af0dd2f67f0a7b6420b9c796dbf546aa5873e30",
           "notesTemplate": "docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt",
           "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
           "nextCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
@@ -945,7 +945,7 @@
           "observedFingerprints": [
             "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
           ],
-          "currentFingerprint": "098ab3ff06bf37c8d4ca68fc28cade04e315b2005563cc63618532d40b1e41cd",
+          "currentFingerprint": "8d2a3d8990698b5cc7c809412af0dd2f67f0a7b6420b9c796dbf546aa5873e30",
           "notesTemplate": "docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt",
           "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
           "nextCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
@@ -958,7 +958,7 @@
           "observedFingerprints": [
             "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
           ],
-          "currentFingerprint": "098ab3ff06bf37c8d4ca68fc28cade04e315b2005563cc63618532d40b1e41cd",
+          "currentFingerprint": "8d2a3d8990698b5cc7c809412af0dd2f67f0a7b6420b9c796dbf546aa5873e30",
           "notesTemplate": "docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt",
           "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
           "nextCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
@@ -971,7 +971,7 @@
           "observedFingerprints": [
             "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
           ],
-          "currentFingerprint": "098ab3ff06bf37c8d4ca68fc28cade04e315b2005563cc63618532d40b1e41cd",
+          "currentFingerprint": "8d2a3d8990698b5cc7c809412af0dd2f67f0a7b6420b9c796dbf546aa5873e30",
           "notesTemplate": "docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt",
           "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
           "nextCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
@@ -984,7 +984,7 @@
           "observedFingerprints": [
             "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
           ],
-          "currentFingerprint": "098ab3ff06bf37c8d4ca68fc28cade04e315b2005563cc63618532d40b1e41cd",
+          "currentFingerprint": "8d2a3d8990698b5cc7c809412af0dd2f67f0a7b6420b9c796dbf546aa5873e30",
           "notesTemplate": "docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt",
           "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
           "nextCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
@@ -992,7 +992,7 @@
         }
       ],
       "appSourceFingerprintEvidence": {
-        "currentFingerprint": "098ab3ff06bf37c8d4ca68fc28cade04e315b2005563cc63618532d40b1e41cd",
+        "currentFingerprint": "8d2a3d8990698b5cc7c809412af0dd2f67f0a7b6420b9c796dbf546aa5873e30",
         "evidenceWithFingerprintCount": 5,
         "currentEvidenceCount": 0,
         "staleEvidenceCount": 5,
@@ -1534,7 +1534,7 @@
           "observedFingerprints": [
             "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
           ],
-          "currentFingerprint": "098ab3ff06bf37c8d4ca68fc28cade04e315b2005563cc63618532d40b1e41cd",
+          "currentFingerprint": "8d2a3d8990698b5cc7c809412af0dd2f67f0a7b6420b9c796dbf546aa5873e30",
           "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
           "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
           "nextCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
@@ -1547,7 +1547,7 @@
           "observedFingerprints": [
             "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
           ],
-          "currentFingerprint": "098ab3ff06bf37c8d4ca68fc28cade04e315b2005563cc63618532d40b1e41cd",
+          "currentFingerprint": "8d2a3d8990698b5cc7c809412af0dd2f67f0a7b6420b9c796dbf546aa5873e30",
           "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
           "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
           "nextCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
@@ -1560,7 +1560,7 @@
           "observedFingerprints": [
             "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
           ],
-          "currentFingerprint": "098ab3ff06bf37c8d4ca68fc28cade04e315b2005563cc63618532d40b1e41cd",
+          "currentFingerprint": "8d2a3d8990698b5cc7c809412af0dd2f67f0a7b6420b9c796dbf546aa5873e30",
           "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
           "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
           "nextCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
@@ -1573,7 +1573,7 @@
           "observedFingerprints": [
             "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
           ],
-          "currentFingerprint": "098ab3ff06bf37c8d4ca68fc28cade04e315b2005563cc63618532d40b1e41cd",
+          "currentFingerprint": "8d2a3d8990698b5cc7c809412af0dd2f67f0a7b6420b9c796dbf546aa5873e30",
           "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
           "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
           "nextCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
@@ -1586,7 +1586,7 @@
           "observedFingerprints": [
             "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
           ],
-          "currentFingerprint": "098ab3ff06bf37c8d4ca68fc28cade04e315b2005563cc63618532d40b1e41cd",
+          "currentFingerprint": "8d2a3d8990698b5cc7c809412af0dd2f67f0a7b6420b9c796dbf546aa5873e30",
           "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
           "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
           "nextCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
@@ -1599,7 +1599,7 @@
           "observedFingerprints": [
             "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
           ],
-          "currentFingerprint": "098ab3ff06bf37c8d4ca68fc28cade04e315b2005563cc63618532d40b1e41cd",
+          "currentFingerprint": "8d2a3d8990698b5cc7c809412af0dd2f67f0a7b6420b9c796dbf546aa5873e30",
           "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
           "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
           "nextCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
@@ -1612,7 +1612,7 @@
           "observedFingerprints": [
             "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
           ],
-          "currentFingerprint": "098ab3ff06bf37c8d4ca68fc28cade04e315b2005563cc63618532d40b1e41cd",
+          "currentFingerprint": "8d2a3d8990698b5cc7c809412af0dd2f67f0a7b6420b9c796dbf546aa5873e30",
           "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
           "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
           "nextCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
@@ -1625,7 +1625,7 @@
           "observedFingerprints": [
             "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
           ],
-          "currentFingerprint": "098ab3ff06bf37c8d4ca68fc28cade04e315b2005563cc63618532d40b1e41cd",
+          "currentFingerprint": "8d2a3d8990698b5cc7c809412af0dd2f67f0a7b6420b9c796dbf546aa5873e30",
           "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
           "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
           "nextCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
@@ -1638,7 +1638,7 @@
           "observedFingerprints": [
             "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
           ],
-          "currentFingerprint": "098ab3ff06bf37c8d4ca68fc28cade04e315b2005563cc63618532d40b1e41cd",
+          "currentFingerprint": "8d2a3d8990698b5cc7c809412af0dd2f67f0a7b6420b9c796dbf546aa5873e30",
           "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
           "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
           "nextCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
@@ -1651,7 +1651,7 @@
           "observedFingerprints": [
             "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
           ],
-          "currentFingerprint": "098ab3ff06bf37c8d4ca68fc28cade04e315b2005563cc63618532d40b1e41cd",
+          "currentFingerprint": "8d2a3d8990698b5cc7c809412af0dd2f67f0a7b6420b9c796dbf546aa5873e30",
           "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
           "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
           "nextCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
@@ -1659,7 +1659,7 @@
         }
       ],
       "appSourceFingerprintEvidence": {
-        "currentFingerprint": "098ab3ff06bf37c8d4ca68fc28cade04e315b2005563cc63618532d40b1e41cd",
+        "currentFingerprint": "8d2a3d8990698b5cc7c809412af0dd2f67f0a7b6420b9c796dbf546aa5873e30",
         "evidenceWithFingerprintCount": 10,
         "currentEvidenceCount": 0,
         "staleEvidenceCount": 10,
@@ -2174,7 +2174,7 @@
           "observedFingerprints": [
             "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
           ],
-          "currentFingerprint": "098ab3ff06bf37c8d4ca68fc28cade04e315b2005563cc63618532d40b1e41cd",
+          "currentFingerprint": "8d2a3d8990698b5cc7c809412af0dd2f67f0a7b6420b9c796dbf546aa5873e30",
           "notesTemplate": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt",
           "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
           "nextCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
@@ -2187,7 +2187,7 @@
           "observedFingerprints": [
             "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
           ],
-          "currentFingerprint": "098ab3ff06bf37c8d4ca68fc28cade04e315b2005563cc63618532d40b1e41cd",
+          "currentFingerprint": "8d2a3d8990698b5cc7c809412af0dd2f67f0a7b6420b9c796dbf546aa5873e30",
           "notesTemplate": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt",
           "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
           "nextCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
@@ -2200,7 +2200,7 @@
           "observedFingerprints": [
             "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
           ],
-          "currentFingerprint": "098ab3ff06bf37c8d4ca68fc28cade04e315b2005563cc63618532d40b1e41cd",
+          "currentFingerprint": "8d2a3d8990698b5cc7c809412af0dd2f67f0a7b6420b9c796dbf546aa5873e30",
           "notesTemplate": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt",
           "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
           "nextCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
@@ -2213,7 +2213,7 @@
           "observedFingerprints": [
             "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
           ],
-          "currentFingerprint": "098ab3ff06bf37c8d4ca68fc28cade04e315b2005563cc63618532d40b1e41cd",
+          "currentFingerprint": "8d2a3d8990698b5cc7c809412af0dd2f67f0a7b6420b9c796dbf546aa5873e30",
           "notesTemplate": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt",
           "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
           "nextCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
@@ -2226,7 +2226,7 @@
           "observedFingerprints": [
             "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
           ],
-          "currentFingerprint": "098ab3ff06bf37c8d4ca68fc28cade04e315b2005563cc63618532d40b1e41cd",
+          "currentFingerprint": "8d2a3d8990698b5cc7c809412af0dd2f67f0a7b6420b9c796dbf546aa5873e30",
           "notesTemplate": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt",
           "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
           "nextCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
@@ -2234,7 +2234,7 @@
         }
       ],
       "appSourceFingerprintEvidence": {
-        "currentFingerprint": "098ab3ff06bf37c8d4ca68fc28cade04e315b2005563cc63618532d40b1e41cd",
+        "currentFingerprint": "8d2a3d8990698b5cc7c809412af0dd2f67f0a7b6420b9c796dbf546aa5873e30",
         "evidenceWithFingerprintCount": 5,
         "currentEvidenceCount": 0,
         "staleEvidenceCount": 5,
@@ -2549,7 +2549,7 @@
           "observedFingerprints": [
             "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
           ],
-          "currentFingerprint": "098ab3ff06bf37c8d4ca68fc28cade04e315b2005563cc63618532d40b1e41cd",
+          "currentFingerprint": "8d2a3d8990698b5cc7c809412af0dd2f67f0a7b6420b9c796dbf546aa5873e30",
           "notesTemplate": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",
           "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
           "nextCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
@@ -2562,7 +2562,7 @@
           "observedFingerprints": [
             "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
           ],
-          "currentFingerprint": "098ab3ff06bf37c8d4ca68fc28cade04e315b2005563cc63618532d40b1e41cd",
+          "currentFingerprint": "8d2a3d8990698b5cc7c809412af0dd2f67f0a7b6420b9c796dbf546aa5873e30",
           "notesTemplate": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",
           "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
           "nextCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
@@ -2575,7 +2575,7 @@
           "observedFingerprints": [
             "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
           ],
-          "currentFingerprint": "098ab3ff06bf37c8d4ca68fc28cade04e315b2005563cc63618532d40b1e41cd",
+          "currentFingerprint": "8d2a3d8990698b5cc7c809412af0dd2f67f0a7b6420b9c796dbf546aa5873e30",
           "notesTemplate": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",
           "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
           "nextCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
@@ -2588,7 +2588,7 @@
           "observedFingerprints": [
             "e904ccec59bc98affbc1740a5d52e3bbe32f8d690411352b76d5531206edb38c"
           ],
-          "currentFingerprint": "098ab3ff06bf37c8d4ca68fc28cade04e315b2005563cc63618532d40b1e41cd",
+          "currentFingerprint": "8d2a3d8990698b5cc7c809412af0dd2f67f0a7b6420b9c796dbf546aa5873e30",
           "notesTemplate": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",
           "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
           "nextCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
@@ -2596,7 +2596,7 @@
         }
       ],
       "appSourceFingerprintEvidence": {
-        "currentFingerprint": "098ab3ff06bf37c8d4ca68fc28cade04e315b2005563cc63618532d40b1e41cd",
+        "currentFingerprint": "8d2a3d8990698b5cc7c809412af0dd2f67f0a7b6420b9c796dbf546aa5873e30",
         "evidenceWithFingerprintCount": 4,
         "currentEvidenceCount": 0,
         "staleEvidenceCount": 4,
@@ -2933,7 +2933,7 @@
           "observedFingerprints": [
             "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
           ],
-          "currentFingerprint": "098ab3ff06bf37c8d4ca68fc28cade04e315b2005563cc63618532d40b1e41cd",
+          "currentFingerprint": "8d2a3d8990698b5cc7c809412af0dd2f67f0a7b6420b9c796dbf546aa5873e30",
           "notesTemplate": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt",
           "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
           "nextCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
@@ -2946,7 +2946,7 @@
           "observedFingerprints": [
             "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
           ],
-          "currentFingerprint": "098ab3ff06bf37c8d4ca68fc28cade04e315b2005563cc63618532d40b1e41cd",
+          "currentFingerprint": "8d2a3d8990698b5cc7c809412af0dd2f67f0a7b6420b9c796dbf546aa5873e30",
           "notesTemplate": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt",
           "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
           "nextCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
@@ -2959,7 +2959,7 @@
           "observedFingerprints": [
             "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
           ],
-          "currentFingerprint": "098ab3ff06bf37c8d4ca68fc28cade04e315b2005563cc63618532d40b1e41cd",
+          "currentFingerprint": "8d2a3d8990698b5cc7c809412af0dd2f67f0a7b6420b9c796dbf546aa5873e30",
           "notesTemplate": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt",
           "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
           "nextCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
@@ -2972,7 +2972,7 @@
           "observedFingerprints": [
             "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
           ],
-          "currentFingerprint": "098ab3ff06bf37c8d4ca68fc28cade04e315b2005563cc63618532d40b1e41cd",
+          "currentFingerprint": "8d2a3d8990698b5cc7c809412af0dd2f67f0a7b6420b9c796dbf546aa5873e30",
           "notesTemplate": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt",
           "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
           "nextCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
@@ -2980,7 +2980,7 @@
         }
       ],
       "appSourceFingerprintEvidence": {
-        "currentFingerprint": "098ab3ff06bf37c8d4ca68fc28cade04e315b2005563cc63618532d40b1e41cd",
+        "currentFingerprint": "8d2a3d8990698b5cc7c809412af0dd2f67f0a7b6420b9c796dbf546aa5873e30",
         "evidenceWithFingerprintCount": 4,
         "currentEvidenceCount": 0,
         "staleEvidenceCount": 4,
@@ -3150,7 +3150,7 @@
         {
           "path": "docs/test-cases/visual-review-report.json",
           "kind": "supporting",
-          "bytes": 12767
+          "bytes": 12769
         },
         {
           "path": "docs/test-cases/web-visual-review-report.json",
@@ -3278,7 +3278,7 @@
           "observedFingerprints": [
             "f22f0e61fdc189dcd8fc80ddaa5958e87fe4a53cb4efd7f576376c68dfddade4"
           ],
-          "currentFingerprint": "098ab3ff06bf37c8d4ca68fc28cade04e315b2005563cc63618532d40b1e41cd",
+          "currentFingerprint": "8d2a3d8990698b5cc7c809412af0dd2f67f0a7b6420b9c796dbf546aa5873e30",
           "notesTemplate": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt",
           "canonicalNotesFile": "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
           "nextCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
@@ -3291,7 +3291,7 @@
           "observedFingerprints": [
             "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
           ],
-          "currentFingerprint": "098ab3ff06bf37c8d4ca68fc28cade04e315b2005563cc63618532d40b1e41cd",
+          "currentFingerprint": "8d2a3d8990698b5cc7c809412af0dd2f67f0a7b6420b9c796dbf546aa5873e30",
           "notesTemplate": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt",
           "canonicalNotesFile": "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
           "nextCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
@@ -3304,7 +3304,7 @@
           "observedFingerprints": [
             "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
           ],
-          "currentFingerprint": "098ab3ff06bf37c8d4ca68fc28cade04e315b2005563cc63618532d40b1e41cd",
+          "currentFingerprint": "8d2a3d8990698b5cc7c809412af0dd2f67f0a7b6420b9c796dbf546aa5873e30",
           "notesTemplate": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt",
           "canonicalNotesFile": "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
           "nextCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
@@ -3317,7 +3317,7 @@
           "observedFingerprints": [
             "50168eb2f93adc11d23f5ac111bcebf2adcf5dbe05689145bcfbc377a50ecc27"
           ],
-          "currentFingerprint": "098ab3ff06bf37c8d4ca68fc28cade04e315b2005563cc63618532d40b1e41cd",
+          "currentFingerprint": "8d2a3d8990698b5cc7c809412af0dd2f67f0a7b6420b9c796dbf546aa5873e30",
           "notesTemplate": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt",
           "canonicalNotesFile": "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
           "nextCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
@@ -3325,7 +3325,7 @@
         }
       ],
       "appSourceFingerprintEvidence": {
-        "currentFingerprint": "098ab3ff06bf37c8d4ca68fc28cade04e315b2005563cc63618532d40b1e41cd",
+        "currentFingerprint": "8d2a3d8990698b5cc7c809412af0dd2f67f0a7b6420b9c796dbf546aa5873e30",
         "evidenceWithFingerprintCount": 4,
         "currentEvidenceCount": 0,
         "staleEvidenceCount": 4,

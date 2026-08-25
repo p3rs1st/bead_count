@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-25T05:12:06.824Z",
+  "generatedAt": "2026-08-25T06:12:30.070Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "00351a0d3ee65ac7b497d8425d0c9dee112f1e85d63276d899b539e1b51e98ea"
+      "sha256": "5ef837a74fb5de9ab91ee6001097778b44ae94a7151e2229b3e97237b5318447"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "060426f7f87102a4601dfdd909f7dd5608c58b8df28dcca8d11a9c26519857db"
+      "sha256": "bda66cbffac2896becb154aed67fc79b3434950ab1fd786ac93716260cea3525"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "402d557aa9c72e9597011c98c5095acff06acbd7ac8723210fe6ecb56674169a"
+      "sha256": "77b82010ea12880883244b108f3ba8d425293a5a4a08009cba2a14f9ffedac5f"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -63,7 +63,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 38446,
+      "bytes": 38409,
       "width": 1280,
       "height": 900
     },
@@ -79,7 +79,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 34686,
+      "bytes": 35371,
       "width": 1280,
       "height": 900
     },
@@ -103,7 +103,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 121986,
+      "bytes": 124907,
       "width": 1280,
       "height": 900
     },
@@ -159,7 +159,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions.png",
       "project": "mobile",
       "view": "pattern-actions",
-      "bytes": 72409,
+      "bytes": 69895,
       "width": 1081,
       "height": 1999
     },
@@ -1125,11 +1125,11 @@
         "busyLabels": [
           "选择 Excel",
           "解析 Excel",
-          "保存库存"
+          "保存 Excel"
         ],
         "disabledControl": "Excel 导入到${dataActionAccountName}",
         "completionFeedback": "Excel 已导入",
-        "sourceCheckCount": 57
+        "sourceCheckCount": 59
       },
       {
         "id": "pattern-import",
@@ -1142,7 +1142,7 @@
         ],
         "disabledControl": "图纸导入到${dataActionAccountName}",
         "completionFeedback": "识别成功",
-        "sourceCheckCount": 41
+        "sourceCheckCount": 43
       },
       {
         "id": "inventory-export",
@@ -1156,7 +1156,7 @@
         ],
         "disabledControl": "导出${dataActionAccountName}库存 Excel",
         "completionFeedback": "导出库存 Excel 完成",
-        "sourceCheckCount": 25
+        "sourceCheckCount": 27
       },
       {
         "id": "inventory-mutating-actions",
@@ -1192,7 +1192,7 @@
         ],
         "disabledControl": "导出${dataActionAccountName}完整备份",
         "completionFeedback": "导出完整数据备份完成",
-        "sourceCheckCount": 34
+        "sourceCheckCount": 36
       },
       {
         "id": "backup-import",
@@ -1205,7 +1205,7 @@
         ],
         "disabledControl": "导入备份到${dataActionAccountName}",
         "completionFeedback": "数据已导入",
-        "sourceCheckCount": 37
+        "sourceCheckCount": 41
       },
       {
         "id": "pattern-export",

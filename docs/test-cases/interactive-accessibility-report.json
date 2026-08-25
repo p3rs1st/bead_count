@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-25T05:07:04.742Z",
+  "generatedAt": "2026-08-25T05:49:41.838Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interactive-accessibility.ts",
-      "sha256": "351cf4045d2c9dd98c75f58fbf18488603b1604f829cd7e1d1f7a48d98d51275"
+      "sha256": "d3c5ff9795a2c1ea12c7d63b045d1684eb00e9a88af5064589b6ca01a4980f0a"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "060426f7f87102a4601dfdd909f7dd5608c58b8df28dcca8d11a9c26519857db"
+      "sha256": "bda66cbffac2896becb154aed67fc79b3434950ab1fd786ac93716260cea3525"
     }
   ],
   "checkedElementCount": 92,
@@ -25,462 +25,462 @@
   },
   "checkedElements": [
     {
-      "line": 1889,
+      "line": 1891,
       "kind": "Pressable",
       "label": "`${label} 色号 ${option.value}，${option.pairedLabel}${selected ? '，当前输入' : ''}`"
     },
     {
-      "line": 2040,
+      "line": 2042,
       "kind": "Pressable",
       "label": "transformedImageLabel"
     },
     {
-      "line": 5459,
+      "line": 5471,
       "kind": "Pressable",
       "label": "noticeCloseAccessibilityLabel"
     },
     {
-      "line": 5539,
+      "line": 5551,
       "kind": "Pressable",
       "label": "singleApplyAccessibilityLabel"
     },
     {
-      "line": 5561,
+      "line": 5573,
       "kind": "Pressable",
       "label": "singleClearAccessibilityLabel"
     },
     {
-      "line": 5662,
+      "line": 5674,
       "kind": "Pressable",
       "label": "queryEditAccessibilityLabel"
     },
     {
-      "line": 5684,
+      "line": 5696,
       "kind": "Pressable",
       "label": "queryReplenishAccessibilityLabel"
     },
     {
-      "line": 5706,
+      "line": 5718,
       "kind": "Pressable",
       "label": "queryPatternDemandFillAccessibilityLabel"
     },
     {
-      "line": 5728,
+      "line": 5740,
       "kind": "Pressable",
       "label": "queryClearAccessibilityLabel"
     },
     {
-      "line": 5801,
+      "line": 5813,
       "kind": "Pressable",
       "label": "collectionFillAccessibilityLabel(collection.label)"
     },
     {
-      "line": 5922,
+      "line": 5934,
       "kind": "Pressable",
       "label": "batchApplyAccessibilityLabel"
     },
     {
-      "line": 5944,
+      "line": 5956,
       "kind": "Pressable",
       "label": "batchResetAccessibilityLabel"
     },
     {
-      "line": 5967,
+      "line": 5979,
       "kind": "Pressable",
       "label": "excelImportAccessibilityLabel"
     },
     {
-      "line": 6033,
+      "line": 6045,
       "kind": "Pressable",
       "label": "lowStockTargetResetAccessibilityLabel"
     },
     {
-      "line": 6085,
+      "line": 6097,
       "kind": "Pressable",
       "label": "lowStockReplenishmentAccessibilityLabel"
     },
     {
-      "line": 6128,
+      "line": 6140,
       "kind": "Pressable",
       "label": "filter.accessibilityLabel"
     },
     {
-      "line": 6176,
+      "line": 6188,
       "kind": "Pressable",
       "label": "inventorySearchClearAccessibilityLabel"
     },
     {
-      "line": 6216,
+      "line": 6228,
       "kind": "Pressable",
       "label": "inventoryListViewResetAccessibilityLabel"
     },
     {
-      "line": 6244,
+      "line": 6256,
       "kind": "Pressable",
       "label": "accessibilityLabel"
     },
     {
-      "line": 6292,
+      "line": 6304,
       "kind": "Pressable",
       "label": "showMoreInventoryBusyAccessibilityLabel"
     },
     {
-      "line": 6316,
+      "line": 6328,
       "kind": "Pressable",
       "label": "collapseInventoryBusyAccessibilityLabel"
     },
     {
-      "line": 6351,
+      "line": 6363,
       "kind": "Pressable",
       "label": "inventoryListViewResetAccessibilityLabel"
     },
     {
-      "line": 6402,
+      "line": 6414,
       "kind": "Pressable",
       "label": "patternNameClearAccessibilityLabel"
     },
     {
-      "line": 6440,
+      "line": 6452,
       "kind": "Pressable",
       "label": "patternImportAccessibilityLabel"
     },
     {
-      "line": 6498,
+      "line": 6510,
       "kind": "Pressable",
       "label": "filter.accessibilityLabel"
     },
     {
-      "line": 6546,
+      "line": 6558,
       "kind": "Pressable",
       "label": "patternSearchClearAccessibilityLabel"
     },
     {
-      "line": 6586,
+      "line": 6598,
       "kind": "Pressable",
       "label": "patternListViewResetAccessibilityLabel"
     },
     {
-      "line": 6611,
+      "line": 6623,
       "kind": "Pressable",
       "label": "filteredPatternShortageFillAccessibilityLabel"
     },
     {
-      "line": 6766,
+      "line": 6778,
       "kind": "Pressable",
       "label": "patternInspectAccessibilityLabel"
     },
     {
-      "line": 6789,
+      "line": 6801,
       "kind": "Pressable",
       "label": "patternZoomAccessibilityLabel"
     },
     {
-      "line": 6812,
+      "line": 6824,
       "kind": "Pressable",
       "label": "patternRerunAccessibilityLabel"
     },
     {
-      "line": 6835,
+      "line": 6847,
       "kind": "Pressable",
       "label": "patternDeductAccessibilityLabel"
     },
     {
-      "line": 6858,
+      "line": 6870,
       "kind": "Pressable",
       "label": "patternRollbackAccessibilityLabel"
     },
     {
-      "line": 6881,
+      "line": 6893,
       "kind": "Pressable",
       "label": "patternExportAccessibilityLabel"
     },
     {
-      "line": 6904,
+      "line": 6916,
       "kind": "Pressable",
       "label": "patternDeleteAccessibilityLabel"
     },
     {
-      "line": 6938,
+      "line": 6950,
       "kind": "Pressable",
       "label": "showMorePatternsBusyAccessibilityLabel"
     },
     {
-      "line": 6962,
+      "line": 6974,
       "kind": "Pressable",
       "label": "collapsePatternsBusyAccessibilityLabel"
     },
     {
-      "line": 6997,
+      "line": 7009,
       "kind": "Pressable",
       "label": "patternListViewResetAccessibilityLabel"
     },
     {
-      "line": 7069,
+      "line": 7081,
       "kind": "Pressable",
       "label": "dataLowStockFillAccessibilityLabel"
     },
     {
-      "line": 7129,
+      "line": 7141,
       "kind": "Pressable",
       "label": "inventoryExportAccessibilityLabel"
     },
     {
-      "line": 7151,
+      "line": 7163,
       "kind": "Pressable",
       "label": "backupExportAccessibilityLabel"
     },
     {
-      "line": 7173,
+      "line": 7185,
       "kind": "Pressable",
       "label": "backupImportAccessibilityLabel"
     },
     {
-      "line": 7225,
+      "line": 7237,
       "kind": "Pressable",
       "label": "accountSearchClearAccessibilityLabel"
     },
     {
-      "line": 7261,
+      "line": 7273,
       "kind": "Pressable",
       "label": "accountSearchRestoreAccessibilityLabel"
     },
     {
-      "line": 7385,
+      "line": 7397,
       "kind": "Pressable",
       "label": "renameClearAccessibilityLabel"
     },
     {
-      "line": 7409,
+      "line": 7421,
       "kind": "Pressable",
       "label": "renameCancelAccessibilityLabel"
     },
     {
-      "line": 7431,
+      "line": 7443,
       "kind": "Pressable",
       "label": "renameSaveAccessibilityLabel"
     },
     {
-      "line": 7457,
+      "line": 7469,
       "kind": "Pressable",
       "label": "accountMainAccessibilityLabel"
     },
     {
-      "line": 7527,
+      "line": 7539,
       "kind": "Pressable",
       "label": "accountLowStockFillAccessibilityLabel"
     },
     {
-      "line": 7550,
+      "line": 7562,
       "kind": "Pressable",
       "label": "accountRenameAccessibilityLabel"
     },
     {
-      "line": 7572,
+      "line": 7584,
       "kind": "Pressable",
       "label": "accountDeleteAccessibilityLabel"
     },
     {
-      "line": 7607,
+      "line": 7619,
       "kind": "Pressable",
       "label": "showMoreAccountsBusyAccessibilityLabel"
     },
     {
-      "line": 7631,
+      "line": 7643,
       "kind": "Pressable",
       "label": "collapseAccountsBusyAccessibilityLabel"
     },
     {
-      "line": 7665,
+      "line": 7677,
       "kind": "Pressable",
       "label": "accountSearchRestoreAccessibilityLabel"
     },
     {
-      "line": 7707,
+      "line": 7719,
       "kind": "Pressable",
       "label": "accountNameClearAccessibilityLabel"
     },
     {
-      "line": 7730,
+      "line": 7742,
       "kind": "Pressable",
       "label": "accountCreateAccessibilityLabel"
     },
     {
-      "line": 7758,
+      "line": 7770,
       "kind": "Pressable",
       "label": "item.accessibilityLabel"
     },
     {
-      "line": 7802,
+      "line": 7814,
       "kind": "Pressable",
       "label": "selectedPatternCloseAccessibilityLabel"
     },
     {
-      "line": 7868,
+      "line": 7880,
       "kind": "Pressable",
       "label": "selectedPatternShortageFillAccessibilityLabel"
     },
     {
-      "line": 7904,
+      "line": 7916,
       "kind": "Pressable",
       "label": "selectedPatternZoomAccessibilityLabel"
     },
     {
-      "line": 7946,
+      "line": 7958,
       "kind": "Pressable",
       "label": "isBusy ? `${bead.editAccessibilityLabel}，处理中` : bead.editAccessibilityLabel"
     },
     {
-      "line": 7978,
+      "line": 7990,
       "kind": "Pressable",
       "label": "showMorePatternDetailBusyAccessibilityLabel"
     },
     {
-      "line": 8002,
+      "line": 8014,
       "kind": "Pressable",
       "label": "collapsePatternDetailBusyAccessibilityLabel"
     },
     {
-      "line": 8093,
+      "line": 8105,
       "kind": "Pressable",
       "label": "patternActionCancelAccessibilityLabel"
     },
     {
-      "line": 8117,
+      "line": 8129,
       "kind": "Pressable",
       "label": "patternShortageFillAccessibilityLabel"
     },
     {
-      "line": 8141,
+      "line": 8153,
       "kind": "Pressable",
       "label": "patternDeductConfirmAccessibilityLabel"
     },
     {
-      "line": 8165,
+      "line": 8177,
       "kind": "Pressable",
       "label": "patternForceDeductAccessibilityLabel"
     },
     {
-      "line": 8210,
+      "line": 8222,
       "kind": "Pressable",
       "label": "patternRollbackCancelAccessibilityLabel"
     },
     {
-      "line": 8232,
+      "line": 8244,
       "kind": "Pressable",
       "label": "patternRollbackConfirmAccessibilityLabel"
     },
     {
-      "line": 8275,
+      "line": 8287,
       "kind": "Pressable",
       "label": "patternDeleteCancelAccessibilityLabel"
     },
     {
-      "line": 8297,
+      "line": 8309,
       "kind": "Pressable",
       "label": "patternDeleteConfirmAccessibilityLabel"
     },
     {
-      "line": 8340,
+      "line": 8352,
       "kind": "Pressable",
       "label": "accountDeleteCancelAccessibilityLabel"
     },
     {
-      "line": 8362,
+      "line": 8374,
       "kind": "Pressable",
       "label": "accountDeleteConfirmAccessibilityLabel"
     },
     {
-      "line": 8405,
+      "line": 8417,
       "kind": "Pressable",
       "label": "zoomedPatternCloseAccessibilityLabel"
     },
     {
-      "line": 1843,
+      "line": 1845,
       "kind": "TextInput",
       "label": "accessibilityLabel"
     },
     {
-      "line": 1867,
+      "line": 1869,
       "kind": "TextInput",
       "label": "`${accessibilityLabel}搜索`"
     },
     {
-      "line": 5523,
+      "line": 5535,
       "kind": "TextInput",
       "label": "单色增删数量"
     },
     {
-      "line": 5835,
+      "line": 5847,
       "kind": "TextInput",
       "label": "批量增删颜色列表"
     },
     {
-      "line": 5906,
+      "line": 5918,
       "kind": "TextInput",
       "label": "批量同增删数量"
     },
     {
-      "line": 6016,
+      "line": 6028,
       "kind": "TextInput",
       "label": "低库存补货目标"
     },
     {
-      "line": 6158,
+      "line": 6170,
       "kind": "TextInput",
       "label": "搜索库存色号"
     },
     {
-      "line": 6385,
+      "line": 6397,
       "kind": "TextInput",
       "label": "图纸名称"
     },
     {
-      "line": 6528,
+      "line": 6540,
       "kind": "TextInput",
       "label": "搜索图纸或色号"
     },
     {
-      "line": 7207,
+      "line": 7219,
       "kind": "TextInput",
       "label": "搜索账号、库存或图纸用色"
     },
     {
-      "line": 7367,
+      "line": 7379,
       "kind": "TextInput",
       "label": "重命名账号名称"
     },
     {
-      "line": 7690,
+      "line": 7702,
       "kind": "TextInput",
       "label": "新账号名称"
     },
     {
-      "line": 2049,
+      "line": 2051,
       "kind": "Image",
       "label": "transformedImageLabel"
     },
     {
-      "line": 6683,
+      "line": 6695,
       "kind": "Image",
       "label": "`${pattern.name} 图纸预览图片`"
     },
     {
-      "line": 5400,
+      "line": 5412,
       "kind": "ActivityIndicator",
       "label": "启动加载进度指示器"
     },
     {
-      "line": 5428,
+      "line": 5440,
       "kind": "ActivityIndicator",
       "label": "处理进度指示器"
     },
     {
-      "line": 5393,
+      "line": 5405,
       "kind": "progressbar",
       "label": "正在加载本地库存"
     },
     {
-      "line": 5421,
+      "line": 5433,
       "kind": "progressbar",
       "label": "busyProgressAccessibilityLabel"
     }
@@ -495,445 +495,445 @@
   },
   "checkedPressableActions": [
     {
-      "line": 1889,
+      "line": 1891,
       "label": "`${label} 色号 ${option.value}，${option.pairedLabel}${selected ? '，当前输入' : ''}`",
       "onPress": "() => { onChangeText(option.value); onBlur(); }",
       "category": "guarded-rendered-option"
     },
     {
-      "line": 2040,
+      "line": 2042,
       "label": "transformedImageLabel",
       "onPress": "onDoubleTapZoom",
       "category": "immediate-gesture-control"
     },
     {
-      "line": 5459,
+      "line": 5471,
       "label": "noticeCloseAccessibilityLabel",
       "onPress": "dismissNotice",
       "category": "busy-feedback-exception"
     },
     {
-      "line": 5539,
+      "line": 5551,
       "label": "singleApplyAccessibilityLabel",
       "onPress": "onSingleApply",
       "category": "async-feedback-covered"
     },
     {
-      "line": 5561,
+      "line": 5573,
       "label": "singleClearAccessibilityLabel",
       "onPress": "clearSingleEditInput",
       "category": "sync-visible-feedback-or-navigation"
     },
     {
-      "line": 5662,
+      "line": 5674,
       "label": "queryEditAccessibilityLabel",
       "onPress": "selectQueryColorForEdit",
       "category": "sync-visible-feedback-or-navigation"
     },
     {
-      "line": 5684,
+      "line": 5696,
       "label": "queryReplenishAccessibilityLabel",
       "onPress": "fillQueryColorToBatch",
       "category": "async-feedback-covered"
     },
     {
-      "line": 5706,
+      "line": 5718,
       "label": "queryPatternDemandFillAccessibilityLabel",
       "onPress": "fillQueryPatternDemandToBatch",
       "category": "async-feedback-covered"
     },
     {
-      "line": 5728,
+      "line": 5740,
       "label": "queryClearAccessibilityLabel",
       "onPress": "clearQueryColor",
       "category": "sync-visible-feedback-or-navigation"
     },
     {
-      "line": 5801,
+      "line": 5813,
       "label": "collectionFillAccessibilityLabel(collection.label)",
       "onPress": "() => fillCollectionToBatch(collection.id)",
       "category": "async-feedback-covered"
     },
     {
-      "line": 5922,
+      "line": 5934,
       "label": "batchApplyAccessibilityLabel",
       "onPress": "onBatchApply",
       "category": "async-feedback-covered"
     },
     {
-      "line": 5944,
+      "line": 5956,
       "label": "batchResetAccessibilityLabel",
       "onPress": "resetBatchInput",
       "category": "sync-visible-feedback-or-navigation"
     },
     {
-      "line": 5967,
+      "line": 5979,
       "label": "excelImportAccessibilityLabel",
       "onPress": "onImportExcel",
       "category": "async-feedback-covered"
     },
     {
-      "line": 6033,
+      "line": 6045,
       "label": "lowStockTargetResetAccessibilityLabel",
       "onPress": "resetLowStockTargetInput",
       "category": "sync-visible-feedback-or-navigation"
     },
     {
-      "line": 6085,
+      "line": 6097,
       "label": "lowStockReplenishmentAccessibilityLabel",
       "onPress": "fillLowStockToBatch",
       "category": "async-feedback-covered"
     },
     {
-      "line": 6128,
+      "line": 6140,
       "label": "filter.accessibilityLabel",
       "onPress": "() => switchInventoryFilter(filter.key)",
       "category": "sync-visible-feedback-or-navigation"
     },
     {
-      "line": 6176,
+      "line": 6188,
       "label": "inventorySearchClearAccessibilityLabel",
       "onPress": "clearInventorySearch",
       "category": "sync-visible-feedback-or-navigation"
     },
     {
-      "line": 6216,
+      "line": 6228,
       "label": "inventoryListViewResetAccessibilityLabel",
       "onPress": "resetInventoryListView",
       "category": "sync-visible-feedback-or-navigation"
     },
     {
-      "line": 6244,
+      "line": 6256,
       "label": "accessibilityLabel",
       "onPress": "() => selectInventoryItemForEdit(item.mard, item.coco)",
       "category": "sync-visible-feedback-or-navigation"
     },
     {
-      "line": 6292,
+      "line": 6304,
       "label": "showMoreInventoryBusyAccessibilityLabel",
       "onPress": "showMoreInventory",
       "category": "sync-visible-feedback-or-navigation"
     },
     {
-      "line": 6316,
+      "line": 6328,
       "label": "collapseInventoryBusyAccessibilityLabel",
       "onPress": "collapseInventoryList",
       "category": "sync-visible-feedback-or-navigation"
     },
     {
-      "line": 6351,
+      "line": 6363,
       "label": "inventoryListViewResetAccessibilityLabel",
       "onPress": "resetInventoryListView",
       "category": "sync-visible-feedback-or-navigation"
     },
     {
-      "line": 6402,
+      "line": 6414,
       "label": "patternNameClearAccessibilityLabel",
       "onPress": "clearPatternNameInput",
       "category": "sync-visible-feedback-or-navigation"
     },
     {
-      "line": 6440,
+      "line": 6452,
       "label": "patternImportAccessibilityLabel",
       "onPress": "onImportPattern",
       "category": "async-feedback-covered"
     },
     {
-      "line": 6498,
+      "line": 6510,
       "label": "filter.accessibilityLabel",
       "onPress": "() => switchPatternFilter(filter.key)",
       "category": "sync-visible-feedback-or-navigation"
     },
     {
-      "line": 6546,
+      "line": 6558,
       "label": "patternSearchClearAccessibilityLabel",
       "onPress": "clearPatternSearch",
       "category": "sync-visible-feedback-or-navigation"
     },
     {
-      "line": 6586,
+      "line": 6598,
       "label": "patternListViewResetAccessibilityLabel",
       "onPress": "resetPatternListView",
       "category": "sync-visible-feedback-or-navigation"
     },
     {
-      "line": 6611,
+      "line": 6623,
       "label": "filteredPatternShortageFillAccessibilityLabel",
       "onPress": "fillFilteredPatternShortageToBatch",
       "category": "async-feedback-covered"
     },
     {
-      "line": 6766,
+      "line": 6778,
       "label": "patternInspectAccessibilityLabel",
       "onPress": "() => openSelectedPattern(pattern)",
       "category": "async-feedback-covered"
     },
     {
-      "line": 6789,
+      "line": 6801,
       "label": "patternZoomAccessibilityLabel",
       "onPress": "() => openZoomedPattern(pattern)",
       "category": "sync-visible-feedback-or-navigation"
     },
     {
-      "line": 6812,
+      "line": 6824,
       "label": "patternRerunAccessibilityLabel",
       "onPress": "() => rerunPatternRecognition(pattern)",
       "category": "async-feedback-covered"
     },
     {
-      "line": 6835,
+      "line": 6847,
       "label": "patternDeductAccessibilityLabel",
       "onPress": "() => onPatternUsePress(pattern)",
       "category": "async-feedback-covered"
     },
     {
-      "line": 6858,
+      "line": 6870,
       "label": "patternRollbackAccessibilityLabel",
       "onPress": "() => requestRollbackPattern(pattern)",
       "category": "sync-visible-feedback-or-navigation"
     },
     {
-      "line": 6881,
+      "line": 6893,
       "label": "patternExportAccessibilityLabel",
       "onPress": "() => onExportPattern(pattern)",
       "category": "async-feedback-covered"
     },
     {
-      "line": 6904,
+      "line": 6916,
       "label": "patternDeleteAccessibilityLabel",
       "onPress": "() => requestDeletePattern(pattern)",
       "category": "sync-visible-feedback-or-navigation"
     },
     {
-      "line": 6938,
+      "line": 6950,
       "label": "showMorePatternsBusyAccessibilityLabel",
       "onPress": "showMorePatterns",
       "category": "sync-visible-feedback-or-navigation"
     },
     {
-      "line": 6962,
+      "line": 6974,
       "label": "collapsePatternsBusyAccessibilityLabel",
       "onPress": "collapsePatternList",
       "category": "sync-visible-feedback-or-navigation"
     },
     {
-      "line": 6997,
+      "line": 7009,
       "label": "patternListViewResetAccessibilityLabel",
       "onPress": "resetPatternListView",
       "category": "sync-visible-feedback-or-navigation"
     },
     {
-      "line": 7069,
+      "line": 7081,
       "label": "dataLowStockFillAccessibilityLabel",
       "onPress": "fillLowStockToBatch",
       "category": "async-feedback-covered"
     },
     {
-      "line": 7129,
+      "line": 7141,
       "label": "inventoryExportAccessibilityLabel",
       "onPress": "onExportInventory",
       "category": "async-feedback-covered"
     },
     {
-      "line": 7151,
+      "line": 7163,
       "label": "backupExportAccessibilityLabel",
       "onPress": "onExportBackup",
       "category": "async-feedback-covered"
     },
     {
-      "line": 7173,
+      "line": 7185,
       "label": "backupImportAccessibilityLabel",
       "onPress": "onImportBackup",
       "category": "async-feedback-covered"
     },
     {
-      "line": 7225,
+      "line": 7237,
       "label": "accountSearchClearAccessibilityLabel",
       "onPress": "clearAccountSearch",
       "category": "sync-visible-feedback-or-navigation"
     },
     {
-      "line": 7261,
+      "line": 7273,
       "label": "accountSearchRestoreAccessibilityLabel",
       "onPress": "restoreAccountSearch",
       "category": "sync-visible-feedback-or-navigation"
     },
     {
-      "line": 7385,
+      "line": 7397,
       "label": "renameClearAccessibilityLabel",
       "onPress": "clearRenameAccountInput",
       "category": "sync-visible-feedback-or-navigation"
     },
     {
-      "line": 7409,
+      "line": 7421,
       "label": "renameCancelAccessibilityLabel",
       "onPress": "cancelRenameAccount",
       "category": "sync-visible-feedback-or-navigation"
     },
     {
-      "line": 7431,
+      "line": 7443,
       "label": "renameSaveAccessibilityLabel",
       "onPress": "saveRenameAccount",
       "category": "async-feedback-covered"
     },
     {
-      "line": 7457,
+      "line": 7469,
       "label": "accountMainAccessibilityLabel",
       "onPress": "() => switchAccount(account.id)",
       "category": "async-feedback-covered"
     },
     {
-      "line": 7527,
+      "line": 7539,
       "label": "accountLowStockFillAccessibilityLabel",
       "onPress": "fillLowStockToBatch",
       "category": "async-feedback-covered"
     },
     {
-      "line": 7550,
+      "line": 7562,
       "label": "accountRenameAccessibilityLabel",
       "onPress": "() => startRenameAccount(account.id, account.name)",
       "category": "sync-visible-feedback-or-navigation"
     },
     {
-      "line": 7572,
+      "line": 7584,
       "label": "accountDeleteAccessibilityLabel",
       "onPress": "() => requestDeleteAccount(account.id)",
       "category": "sync-visible-feedback-or-navigation"
     },
     {
-      "line": 7607,
+      "line": 7619,
       "label": "showMoreAccountsBusyAccessibilityLabel",
       "onPress": "showMoreAccounts",
       "category": "sync-visible-feedback-or-navigation"
     },
     {
-      "line": 7631,
+      "line": 7643,
       "label": "collapseAccountsBusyAccessibilityLabel",
       "onPress": "collapseAccountList",
       "category": "sync-visible-feedback-or-navigation"
     },
     {
-      "line": 7665,
+      "line": 7677,
       "label": "accountSearchRestoreAccessibilityLabel",
       "onPress": "restoreAccountSearch",
       "category": "sync-visible-feedback-or-navigation"
     },
     {
-      "line": 7707,
+      "line": 7719,
       "label": "accountNameClearAccessibilityLabel",
       "onPress": "clearAccountNameInput",
       "category": "sync-visible-feedback-or-navigation"
     },
     {
-      "line": 7730,
+      "line": 7742,
       "label": "accountCreateAccessibilityLabel",
       "onPress": "addAccount",
       "category": "async-feedback-covered"
     },
     {
-      "line": 7758,
+      "line": 7770,
       "label": "item.accessibilityLabel",
       "onPress": "() => switchTab(item.key)",
       "category": "sync-visible-feedback-or-navigation"
     },
     {
-      "line": 7802,
+      "line": 7814,
       "label": "selectedPatternCloseAccessibilityLabel",
       "onPress": "closeSelectedPattern",
       "category": "sync-visible-feedback-or-navigation"
     },
     {
-      "line": 7868,
+      "line": 7880,
       "label": "selectedPatternShortageFillAccessibilityLabel",
       "onPress": "() => fillShortageToBatch(selectedPattern, selectedPatternDetail.shortage)",
       "category": "async-feedback-covered"
     },
     {
-      "line": 7904,
+      "line": 7916,
       "label": "selectedPatternZoomAccessibilityLabel",
       "onPress": "() => openZoomedPattern(selectedPattern)",
       "category": "sync-visible-feedback-or-navigation"
     },
     {
-      "line": 7946,
+      "line": 7958,
       "label": "isBusy ? `${bead.editAccessibilityLabel}，处理中` : bead.editAccessibilityLabel",
       "onPress": "() => editPatternBeadInventory(bead.mard, bead.coco)",
       "category": "sync-visible-feedback-or-navigation"
     },
     {
-      "line": 7978,
+      "line": 7990,
       "label": "showMorePatternDetailBusyAccessibilityLabel",
       "onPress": "showMorePatternDetailRows",
       "category": "sync-visible-feedback-or-navigation"
     },
     {
-      "line": 8002,
+      "line": 8014,
       "label": "collapsePatternDetailBusyAccessibilityLabel",
       "onPress": "collapsePatternDetailRows",
       "category": "sync-visible-feedback-or-navigation"
     },
     {
-      "line": 8093,
+      "line": 8105,
       "label": "patternActionCancelAccessibilityLabel",
       "onPress": "closePatternActionDialog",
       "category": "sync-visible-feedback-or-navigation"
     },
     {
-      "line": 8117,
+      "line": 8129,
       "label": "patternShortageFillAccessibilityLabel",
       "onPress": "() => patternAction && fillShortageToBatch(patternAction, patternActionShortage)",
       "category": "async-feedback-covered"
     },
     {
-      "line": 8141,
+      "line": 8153,
       "label": "patternDeductConfirmAccessibilityLabel",
       "onPress": "() => patternAction && deductPattern(patternAction, false)",
       "category": "async-feedback-covered"
     },
     {
-      "line": 8165,
+      "line": 8177,
       "label": "patternForceDeductAccessibilityLabel",
       "onPress": "() => patternAction && deductPattern(patternAction, true)",
       "category": "async-feedback-covered"
     },
     {
-      "line": 8210,
+      "line": 8222,
       "label": "patternRollbackCancelAccessibilityLabel",
       "onPress": "closeRollbackPatternDialog",
       "category": "sync-visible-feedback-or-navigation"
     },
     {
-      "line": 8232,
+      "line": 8244,
       "label": "patternRollbackConfirmAccessibilityLabel",
       "onPress": "() => rollbackPatternTarget && rollbackPattern(rollbackPatternTarget)",
       "category": "async-feedback-covered"
     },
     {
-      "line": 8275,
+      "line": 8287,
       "label": "patternDeleteCancelAccessibilityLabel",
       "onPress": "closeDeletePatternDialog",
       "category": "sync-visible-feedback-or-navigation"
     },
     {
-      "line": 8297,
+      "line": 8309,
       "label": "patternDeleteConfirmAccessibilityLabel",
       "onPress": "() => deletePatternTarget && confirmDeletePattern(deletePatternTarget)",
       "category": "async-feedback-covered"
     },
     {
-      "line": 8340,
+      "line": 8352,
       "label": "accountDeleteCancelAccessibilityLabel",
       "onPress": "closeDeleteAccountDialog",
       "category": "sync-visible-feedback-or-navigation"
     },
     {
-      "line": 8362,
+      "line": 8374,
       "label": "accountDeleteConfirmAccessibilityLabel",
       "onPress": "confirmDeleteAccount",
       "category": "async-feedback-covered"
     },
     {
-      "line": 8405,
+      "line": 8417,
       "label": "zoomedPatternCloseAccessibilityLabel",
       "onPress": "closeZoomedPattern",
       "category": "sync-visible-feedback-or-navigation"
@@ -944,362 +944,362 @@
   "checkedDisabledPressableCount": 72,
   "checkedDisabledPressables": [
     {
-      "line": 2040,
+      "line": 2042,
       "label": "transformedImageLabel",
       "disabledCondition": "false"
     },
     {
-      "line": 5539,
+      "line": 5551,
       "label": "singleApplyAccessibilityLabel",
       "disabledCondition": "isSingleApplyDisabled"
     },
     {
-      "line": 5561,
+      "line": 5573,
       "label": "singleClearAccessibilityLabel",
       "disabledCondition": "isSingleClearDisabled"
     },
     {
-      "line": 5662,
+      "line": 5674,
       "label": "queryEditAccessibilityLabel",
       "disabledCondition": "isQueryEditDisabled"
     },
     {
-      "line": 5684,
+      "line": 5696,
       "label": "queryReplenishAccessibilityLabel",
       "disabledCondition": "isQueryReplenishDisabled"
     },
     {
-      "line": 5706,
+      "line": 5718,
       "label": "queryPatternDemandFillAccessibilityLabel",
       "disabledCondition": "isQueryPatternDemandFillDisabled"
     },
     {
-      "line": 5728,
+      "line": 5740,
       "label": "queryClearAccessibilityLabel",
       "disabledCondition": "isQueryClearDisabled"
     },
     {
-      "line": 5801,
+      "line": 5813,
       "label": "collectionFillAccessibilityLabel(collection.label)",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 5922,
+      "line": 5934,
       "label": "batchApplyAccessibilityLabel",
       "disabledCondition": "isBatchApplyDisabled"
     },
     {
-      "line": 5944,
+      "line": 5956,
       "label": "batchResetAccessibilityLabel",
       "disabledCondition": "isBatchResetDisabled"
     },
     {
-      "line": 5967,
+      "line": 5979,
       "label": "excelImportAccessibilityLabel",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 6033,
+      "line": 6045,
       "label": "lowStockTargetResetAccessibilityLabel",
       "disabledCondition": "isLowStockTargetResetDisabled"
     },
     {
-      "line": 6085,
+      "line": 6097,
       "label": "lowStockReplenishmentAccessibilityLabel",
       "disabledCondition": "isLowStockReplenishmentDisabled"
     },
     {
-      "line": 6128,
+      "line": 6140,
       "label": "filter.accessibilityLabel",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 6176,
+      "line": 6188,
       "label": "inventorySearchClearAccessibilityLabel",
       "disabledCondition": "isInventorySearchClearDisabled"
     },
     {
-      "line": 6216,
+      "line": 6228,
       "label": "inventoryListViewResetAccessibilityLabel",
       "disabledCondition": "isInventoryListViewResetDisabled"
     },
     {
-      "line": 6244,
+      "line": 6256,
       "label": "accessibilityLabel",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 6292,
+      "line": 6304,
       "label": "showMoreInventoryBusyAccessibilityLabel",
       "disabledCondition": "isShowMoreInventoryDisabled"
     },
     {
-      "line": 6316,
+      "line": 6328,
       "label": "collapseInventoryBusyAccessibilityLabel",
       "disabledCondition": "isCollapseInventoryDisabled"
     },
     {
-      "line": 6351,
+      "line": 6363,
       "label": "inventoryListViewResetAccessibilityLabel",
       "disabledCondition": "isInventoryListViewResetDisabled"
     },
     {
-      "line": 6402,
+      "line": 6414,
       "label": "patternNameClearAccessibilityLabel",
       "disabledCondition": "isPatternNameClearDisabled"
     },
     {
-      "line": 6440,
+      "line": 6452,
       "label": "patternImportAccessibilityLabel",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 6498,
+      "line": 6510,
       "label": "filter.accessibilityLabel",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 6546,
+      "line": 6558,
       "label": "patternSearchClearAccessibilityLabel",
       "disabledCondition": "isPatternSearchClearDisabled"
     },
     {
-      "line": 6586,
+      "line": 6598,
       "label": "patternListViewResetAccessibilityLabel",
       "disabledCondition": "isPatternListViewResetDisabled"
     },
     {
-      "line": 6611,
+      "line": 6623,
       "label": "filteredPatternShortageFillAccessibilityLabel",
       "disabledCondition": "isFilteredPatternShortageFillDisabled"
     },
     {
-      "line": 6766,
+      "line": 6778,
       "label": "patternInspectAccessibilityLabel",
       "disabledCondition": "isInspectDisabled"
     },
     {
-      "line": 6789,
+      "line": 6801,
       "label": "patternZoomAccessibilityLabel",
       "disabledCondition": "isZoomDisabled"
     },
     {
-      "line": 6812,
+      "line": 6824,
       "label": "patternRerunAccessibilityLabel",
       "disabledCondition": "isRerunRecognitionDisabled"
     },
     {
-      "line": 6835,
+      "line": 6847,
       "label": "patternDeductAccessibilityLabel",
       "disabledCondition": "isDeductDisabled"
     },
     {
-      "line": 6858,
+      "line": 6870,
       "label": "patternRollbackAccessibilityLabel",
       "disabledCondition": "isRollbackDisabled"
     },
     {
-      "line": 6881,
+      "line": 6893,
       "label": "patternExportAccessibilityLabel",
       "disabledCondition": "isPatternExportDisabled"
     },
     {
-      "line": 6904,
+      "line": 6916,
       "label": "patternDeleteAccessibilityLabel",
       "disabledCondition": "isPatternDeleteDisabled"
     },
     {
-      "line": 6938,
+      "line": 6950,
       "label": "showMorePatternsBusyAccessibilityLabel",
       "disabledCondition": "isShowMorePatternsDisabled"
     },
     {
-      "line": 6962,
+      "line": 6974,
       "label": "collapsePatternsBusyAccessibilityLabel",
       "disabledCondition": "isCollapsePatternsDisabled"
     },
     {
-      "line": 6997,
+      "line": 7009,
       "label": "patternListViewResetAccessibilityLabel",
       "disabledCondition": "isPatternListViewResetDisabled"
     },
     {
-      "line": 7069,
+      "line": 7081,
       "label": "dataLowStockFillAccessibilityLabel",
       "disabledCondition": "isDataLowStockFillDisabled"
     },
     {
-      "line": 7129,
+      "line": 7141,
       "label": "inventoryExportAccessibilityLabel",
       "disabledCondition": "isInventoryExportDisabled"
     },
     {
-      "line": 7151,
+      "line": 7163,
       "label": "backupExportAccessibilityLabel",
       "disabledCondition": "isBackupExportDisabled"
     },
     {
-      "line": 7173,
+      "line": 7185,
       "label": "backupImportAccessibilityLabel",
       "disabledCondition": "isBackupImportDisabled"
     },
     {
-      "line": 7225,
+      "line": 7237,
       "label": "accountSearchClearAccessibilityLabel",
       "disabledCondition": "isAccountSearchClearDisabled"
     },
     {
-      "line": 7261,
+      "line": 7273,
       "label": "accountSearchRestoreAccessibilityLabel",
       "disabledCondition": "isAccountSearchRestoreDisabled"
     },
     {
-      "line": 7385,
+      "line": 7397,
       "label": "renameClearAccessibilityLabel",
       "disabledCondition": "isRenameClearDisabled"
     },
     {
-      "line": 7409,
+      "line": 7421,
       "label": "renameCancelAccessibilityLabel",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 7431,
+      "line": 7443,
       "label": "renameSaveAccessibilityLabel",
       "disabledCondition": "isRenameSaveDisabled"
     },
     {
-      "line": 7457,
+      "line": 7469,
       "label": "accountMainAccessibilityLabel",
       "disabledCondition": "isAccountMainDisabled"
     },
     {
-      "line": 7527,
+      "line": 7539,
       "label": "accountLowStockFillAccessibilityLabel",
       "disabledCondition": "isAccountLowStockFillDisabled"
     },
     {
-      "line": 7550,
+      "line": 7562,
       "label": "accountRenameAccessibilityLabel",
       "disabledCondition": "isAccountRenameDisabled"
     },
     {
-      "line": 7572,
+      "line": 7584,
       "label": "accountDeleteAccessibilityLabel",
       "disabledCondition": "isAccountDeleteDisabled"
     },
     {
-      "line": 7607,
+      "line": 7619,
       "label": "showMoreAccountsBusyAccessibilityLabel",
       "disabledCondition": "isShowMoreAccountsDisabled"
     },
     {
-      "line": 7631,
+      "line": 7643,
       "label": "collapseAccountsBusyAccessibilityLabel",
       "disabledCondition": "isCollapseAccountsDisabled"
     },
     {
-      "line": 7665,
+      "line": 7677,
       "label": "accountSearchRestoreAccessibilityLabel",
       "disabledCondition": "isAccountSearchRestoreDisabled"
     },
     {
-      "line": 7707,
+      "line": 7719,
       "label": "accountNameClearAccessibilityLabel",
       "disabledCondition": "isAccountNameClearDisabled"
     },
     {
-      "line": 7730,
+      "line": 7742,
       "label": "accountCreateAccessibilityLabel",
       "disabledCondition": "isAccountCreateDisabled"
     },
     {
-      "line": 7758,
+      "line": 7770,
       "label": "item.accessibilityLabel",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 7802,
+      "line": 7814,
       "label": "selectedPatternCloseAccessibilityLabel",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 7868,
+      "line": 7880,
       "label": "selectedPatternShortageFillAccessibilityLabel",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 7904,
+      "line": 7916,
       "label": "selectedPatternZoomAccessibilityLabel",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 7946,
+      "line": 7958,
       "label": "isBusy ? `${bead.editAccessibilityLabel}，处理中` : bead.editAccessibilityLabel",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 7978,
+      "line": 7990,
       "label": "showMorePatternDetailBusyAccessibilityLabel",
       "disabledCondition": "isShowMorePatternDetailRowsDisabled"
     },
     {
-      "line": 8002,
+      "line": 8014,
       "label": "collapsePatternDetailBusyAccessibilityLabel",
       "disabledCondition": "isCollapsePatternDetailRowsDisabled"
     },
     {
-      "line": 8093,
+      "line": 8105,
       "label": "patternActionCancelAccessibilityLabel",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 8117,
+      "line": 8129,
       "label": "patternShortageFillAccessibilityLabel",
       "disabledCondition": "isPatternShortageFillDisabled"
     },
     {
-      "line": 8141,
+      "line": 8153,
       "label": "patternDeductConfirmAccessibilityLabel",
       "disabledCondition": "isPatternDeductConfirmDisabled"
     },
     {
-      "line": 8165,
+      "line": 8177,
       "label": "patternForceDeductAccessibilityLabel",
       "disabledCondition": "isPatternForceDeductDisabled"
     },
     {
-      "line": 8210,
+      "line": 8222,
       "label": "patternRollbackCancelAccessibilityLabel",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 8232,
+      "line": 8244,
       "label": "patternRollbackConfirmAccessibilityLabel",
       "disabledCondition": "isPatternRollbackConfirmDisabled"
     },
     {
-      "line": 8275,
+      "line": 8287,
       "label": "patternDeleteCancelAccessibilityLabel",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 8297,
+      "line": 8309,
       "label": "patternDeleteConfirmAccessibilityLabel",
       "disabledCondition": "isPatternDeleteConfirmDisabled"
     },
     {
-      "line": 8340,
+      "line": 8352,
       "label": "accountDeleteCancelAccessibilityLabel",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 8362,
+      "line": 8374,
       "label": "accountDeleteConfirmAccessibilityLabel",
       "disabledCondition": "isAccountDeleteConfirmDisabled"
     },
     {
-      "line": 8405,
+      "line": 8417,
       "label": "zoomedPatternCloseAccessibilityLabel",
       "disabledCondition": "isBusy"
     }
@@ -1307,12 +1307,12 @@
   "checkedEnabledPressableExceptionCount": 2,
   "checkedEnabledPressableExceptions": [
     {
-      "line": 1889,
+      "line": 1891,
       "label": "`${label} 色号 ${option.value}，${option.pairedLabel}${selected ? '，当前输入' : ''}`",
       "reason": "ColorCodeInput suggestion options are only rendered inside the parent focused && !disabled gate."
     },
     {
-      "line": 5459,
+      "line": 5471,
       "label": "noticeCloseAccessibilityLabel",
       "reason": "The notice close button stays clickable during busy work so it can show an explicit blocked-action notice."
     }
@@ -1320,54 +1320,54 @@
   "checkedModalCount": 6,
   "checkedModals": [
     {
-      "line": 7793,
+      "line": 7805,
       "label": "图纸明细对话框"
     },
     {
-      "line": 8037,
+      "line": 8049,
       "label": "图纸扣减对话框"
     },
     {
-      "line": 8194,
+      "line": 8206,
       "label": "回退图纸确认对话框"
     },
     {
-      "line": 8259,
+      "line": 8271,
       "label": "删除图纸确认对话框"
     },
     {
-      "line": 8324,
+      "line": 8336,
       "label": "删除账号确认对话框"
     },
     {
-      "line": 8389,
+      "line": 8401,
       "label": "全屏图纸对话框"
     }
   ],
   "checkedLiveRegionCount": 6,
   "checkedLiveRegions": [
     {
-      "line": 5441,
+      "line": 5453,
       "label": "操作通知"
     },
     {
-      "line": 5585,
+      "line": 5597,
       "label": "单色预览"
     },
     {
-      "line": 5632,
+      "line": 5644,
       "label": "查询颜色结果"
     },
     {
-      "line": 5853,
+      "line": 5865,
       "label": "批量预览"
     },
     {
-      "line": 6003,
+      "line": 6015,
       "label": "低库存预警"
     },
     {
-      "line": 6746,
+      "line": 6758,
       "label": "`${pattern.name} 正在识别色号用量`"
     }
   ],

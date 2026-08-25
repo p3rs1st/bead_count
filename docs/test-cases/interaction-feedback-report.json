@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-25T05:07:05.040Z",
+  "generatedAt": "2026-08-25T06:12:45.945Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "dd16d22eebe79b0486b8f1f33b239f3780e40f79aa424912d0da612016eb8b05"
+      "sha256": "9a9c6254f443eabfbb15fdfac99ea8f1635bc480e4606bb4596defb956f3607e"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "060426f7f87102a4601dfdd909f7dd5608c58b8df28dcca8d11a9c26519857db"
+      "sha256": "bda66cbffac2896becb154aed67fc79b3434950ab1fd786ac93716260cea3525"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,7 +24,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "402d557aa9c72e9597011c98c5095acff06acbd7ac8723210fe6ecb56674169a"
+      "sha256": "77b82010ea12880883244b108f3ba8d425293a5a4a08009cba2a14f9ffedac5f"
     }
   ],
   "summary": {
@@ -35,7 +35,7 @@
     "runBusyCompletionFeedbackCount": 25,
     "paintBeforeWorkStepCount": 2,
     "paintBeforeWorkSnippetCount": 13,
-    "sourceCheckCount": 1989,
+    "sourceCheckCount": 2012,
     "reportReferenceCount": 112,
     "checkedItemCount": 546
   },
@@ -66,7 +66,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 427,
+      "sourceCheckCount": 437,
       "reportEvidence": [
         {
           "reports": [
@@ -435,7 +435,7 @@
     {
       "id": "account-backup-feedback",
       "requirement": "Full-account backup import and export expose staged busy phases with visible completion or friendly failure notices.",
-      "sourceCheckCount": 69,
+      "sourceCheckCount": 72,
       "reportEvidence": [
         {
           "reports": [
@@ -908,7 +908,7 @@
     {
       "id": "excel-import",
       "label": "导入 Excel 库存增删记录",
-      "sourceCheckCount": 16,
+      "sourceCheckCount": 18,
       "reportEvidence": [
         {
           "reports": [
@@ -937,7 +937,7 @@
     {
       "id": "pattern-import",
       "label": "选择图纸图片并识别到当前账号",
-      "sourceCheckCount": 15,
+      "sourceCheckCount": 17,
       "reportEvidence": [
         {
           "reports": [
@@ -1195,7 +1195,7 @@
     {
       "id": "inventory-export",
       "label": "导出当前账号库存 Excel",
-      "sourceCheckCount": 18,
+      "sourceCheckCount": 20,
       "reportEvidence": [
         {
           "reports": [
@@ -1216,7 +1216,7 @@
     {
       "id": "backup-export",
       "label": "导出当前账号完整数据备份",
-      "sourceCheckCount": 18,
+      "sourceCheckCount": 20,
       "reportEvidence": [
         {
           "reports": [
@@ -1237,7 +1237,7 @@
     {
       "id": "backup-import",
       "label": "导入完整数据备份到当前账号",
-      "sourceCheckCount": 20,
+      "sourceCheckCount": 22,
       "reportEvidence": [
         {
           "reports": [
