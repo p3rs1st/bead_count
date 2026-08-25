@@ -3223,6 +3223,10 @@ function AppContent() {
         readyPatternNames.push(pattern.name);
       }
     }
+    const affectedPatternNames = sortPatternNames(affectedPatterns.map((pattern) => pattern.name));
+    const patternNamesText = affectedPatternNames.length
+      ? `涉及图纸：${formatNamedPatternList(affectedPatternNames)}。`
+      : '';
     const patternReadinessParts = [
       readyPatternNames.length ? `可开工：${formatNamedPatternList(sortPatternNames(readyPatternNames))}` : '',
       shortagePatternNames.length ? `仍需补货：${formatNamedPatternList(sortPatternNames(shortagePatternNames))}` : '',
@@ -3242,6 +3246,7 @@ function AppContent() {
       delta: delta.delta,
       impactText: describePreviewImpact(delta.delta, current, next),
       patternImpactText,
+      patternNamesText,
       patternReadinessText,
       previousTotal,
       nextTotal: previousTotal + next - current,
@@ -5794,6 +5799,11 @@ function AppContent() {
                 <Text style={styles.itemMeta} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                   {singlePreview.patternImpactText}
                 </Text>
+                {singlePreview.patternNamesText ? (
+                  <Text style={styles.itemMeta} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
+                    {singlePreview.patternNamesText}
+                  </Text>
+                ) : null}
                 {singlePreview.patternReadinessText ? (
                   <Text style={styles.itemMeta} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                     {singlePreview.patternReadinessText}
