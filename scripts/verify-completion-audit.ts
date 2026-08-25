@@ -4797,7 +4797,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["准备明细", "准备扣减", "保存图纸", "生成缺口", "整理缺口", "生成筛选缺口", "整理筛选缺口", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "accessibilityLabel={patternDeleteAccessibilityLabel}",
     completionFeedback: "图纸已删除",
-    sourceCheckCount: 382,
+    sourceCheckCount: 383,
   },
   {
     id: "account-mutating-actions",
@@ -5726,7 +5726,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "busy-runner-contract",
-    sourceCheckCount: 437,
+    sourceCheckCount: 438,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 10,
@@ -5863,7 +5863,7 @@ const expectedLongActionEntryPointEvidence = [
     reportCount: 2,
     checkedItemCount: 5,
   },
-  { id: "pattern-detail-open", label: "打开图纸明细", sourceCheckCount: 10, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 5 },
+  { id: "pattern-detail-open", label: "打开图纸明细", sourceCheckCount: 11, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 5 },
   { id: "pattern-deduct-entry", label: "图纸扣减入口", sourceCheckCount: 46, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 8 },
   { id: "pattern-shortage-fill", label: "填入图纸缺口到批量输入", sourceCheckCount: 15, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 5 },
   { id: "pattern-rerun-recognition", label: "图纸重新识别", sourceCheckCount: 22, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 30 },

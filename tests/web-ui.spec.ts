@@ -1174,14 +1174,14 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await page.getByText("明细", { exact: true }).click();
   await expect(page.getByLabel("图纸明细对话框")).toBeVisible();
   await expect(operationNotice(page)).toContainText("图纸明细已打开");
-  await expect(operationNotice(page)).toContainText("优先级测试图纸 已进入明细查看，共 2 色 / 20 个，当前缺 1 色 / 8 个；没有修改图纸、库存、账号数据或页面草稿。");
+  await expect(operationNotice(page)).toContainText("优先级测试图纸 已进入明细查看，识别可信度：色号栏 · 高可信，共 2 色 / 20 个，当前缺 1 色 / 8 个；没有修改图纸、库存、账号数据或页面草稿。");
   await expect(page.getByText("已优先读取图纸色号用量栏；未使用豆子颜色估算。")).toBeVisible();
   await expect(page.getByText("M F2 / C C02")).toBeVisible();
   await page.getByLabel("优先级测试图纸 打开全屏").click();
   const zoomModal = page.getByLabel("全屏图纸对话框", { exact: true });
   await expect(zoomModal).toBeVisible();
   await expect(operationNotice(page)).toContainText("全屏图纸已打开");
-  await expect(operationNotice(page)).toContainText("优先级测试图纸 已进入全屏查看，可双指缩放或拖动查看细节；没有修改图纸、库存、账号数据或页面草稿。");
+  await expect(operationNotice(page)).toContainText("优先级测试图纸 已进入全屏查看，识别可信度：色号栏 · 高可信；可双指缩放或拖动查看细节；没有修改图纸、库存、账号数据或页面草稿。");
   await expect(zoomModal.getByText("优先级测试图纸")).toBeVisible();
   await expect(zoomModal.getByText("识别成功 · 色号栏 · 高可信 · 2 色 / 20 个 · 未扣减")).toBeVisible();
   await expect(page.getByLabel("关闭全屏图纸")).toContainText("关闭");
@@ -3985,7 +3985,7 @@ test("real downloaded WebP pattern imports through the web picker", async ({ pag
     expect(Number(realPatternDetailSummaryText.match(/(\d+) 色 \/ (\d+) 个/)?.[2] ?? 0)).toBe(recognizedBeadTotal);
     await expect(operationNotice(page)).toContainText("图纸明细已打开");
     await expect(operationNotice(page)).toContainText(
-      `${fixture.patternName} 已进入明细查看，共 ${recognizedColorCount} 色 / ${recognizedBeadTotal} 个，当前缺 ${recognizedColorCount} 色 / ${recognizedBeadTotal} 个；没有修改图纸、库存、账号数据或页面草稿。`,
+      `${fixture.patternName} 已进入明细查看，识别可信度：按格取色 · 中可信，共 ${recognizedColorCount} 色 / ${recognizedBeadTotal} 个，当前缺 ${recognizedColorCount} 色 / ${recognizedBeadTotal} 个；没有修改图纸、库存、账号数据或页面草稿。`,
     );
     await expect(page.getByText(`${fixture.patternName} 识别成功。未读取到可信色号用量栏，已按图纸主体豆子格颜色统计。`)).toBeVisible();
     if (fixture.expectedDetailRowText) {
@@ -5333,7 +5333,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.getByLabel("库存充足图纸 明细").click();
   await expect(page.getByLabel("图纸明细对话框")).toBeVisible();
   await expect(operationNotice(page)).toContainText("图纸明细已打开");
-  await expect(operationNotice(page)).toContainText("库存充足图纸 已进入明细查看，共 2 色 / 20 个，当前库存充足；没有修改图纸、库存、账号数据或页面草稿。");
+  await expect(operationNotice(page)).toContainText("库存充足图纸 已进入明细查看，识别可信度：色号栏 · 高可信，共 2 色 / 20 个，当前库存充足；没有修改图纸、库存、账号数据或页面草稿。");
   await expect(page.getByLabel("图纸明细用量摘要")).toContainText("总用量");
   await expect(page.getByLabel("图纸明细用量摘要")).toContainText("2 色 / 20 个");
   await expect(page.getByLabel("图纸明细用量摘要")).toContainText("库存充足");
@@ -5350,7 +5350,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("全屏图纸对话框", { exact: true })).toBeVisible();
   await expect(page.getByText("识别成功 · 色号栏 · 高可信 · 2 色 / 20 个 · 未扣减", { exact: true })).toBeVisible();
   await expect(operationNotice(page)).toContainText("全屏图纸已打开");
-  await expect(operationNotice(page)).toContainText("库存充足图纸 已进入全屏查看，可双指缩放或拖动查看细节；没有修改图纸、库存、账号数据或页面草稿。");
+  await expect(operationNotice(page)).toContainText("库存充足图纸 已进入全屏查看，识别可信度：色号栏 · 高可信；可双指缩放或拖动查看细节；没有修改图纸、库存、账号数据或页面草稿。");
   await page.getByLabel("关闭全屏图纸").click();
   await expect(page.getByLabel("全屏图纸对话框", { exact: true })).toHaveCount(0);
   await expect(operationNotice(page)).toContainText("全屏图纸已关闭");

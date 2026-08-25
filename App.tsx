@@ -4860,7 +4860,7 @@ function AppContent() {
       resetPatternDetailWindow();
       notify(
         '图纸明细已打开',
-        `${pattern.name} 已进入明细查看，共 ${detailData.colorCount} 色 / ${detailData.total} 个${detailData.shortageCount ? `，当前缺 ${detailData.shortageCount} 色 / ${detailData.missingTotal} 个` : '，当前库存充足'}；没有修改图纸、库存、账号数据或页面草稿。`,
+        `${pattern.name} 已进入明细查看，识别可信度：${recognitionQualityLabel(pattern.recognition)}，共 ${detailData.colorCount} 色 / ${detailData.total} 个${detailData.shortageCount ? `，当前缺 ${detailData.shortageCount} 色 / ${detailData.missingTotal} 个` : '，当前库存充足'}；没有修改图纸、库存、账号数据或页面草稿。`,
         'info',
       );
     });
@@ -4889,7 +4889,7 @@ function AppContent() {
     }
     zoomedPatternRef.current = pattern;
     setZoomedPattern(pattern);
-    notify('全屏图纸已打开', `${pattern.name} 已进入全屏查看，可双指缩放或拖动查看细节；没有修改图纸、库存、账号数据或页面草稿。`, 'info');
+    notify('全屏图纸已打开', `${pattern.name} 已进入全屏查看，识别可信度：${recognitionQualityLabel(pattern.recognition)}；可双指缩放或拖动查看细节；没有修改图纸、库存、账号数据或页面草稿。`, 'info');
   };
 
   const closeZoomedPattern = () => {
