@@ -2367,6 +2367,7 @@ function AppContent() {
   const accountTabMetaName = activeAccountName.length > 4 ? `${activeAccountName.slice(0, 4)}...` : activeAccountName;
   const accountTabMetaLabel = `${accountTabMetaName} · ${accountCount}个`;
   const accountTabAccessibilityLabel = `当前账号 ${activeAccountName}，共 ${accountCount} 个账号`;
+  const dataActionAccountName = accountTabMetaName;
   const dataImportBackupReadinessText = hasDataImportBackupContent
     ? `当前账号已有 ${dataSummaryInventoryText} 库存和 ${dataSummaryPatternUsageText} 图纸用量；导入前先导出完整备份，之后可用备份文件回退。`
     : `当前账号暂无库存或图纸，可直接导入完整备份；导入后仍只合并到 ${activeAccountName}。`;
@@ -3300,16 +3301,16 @@ function AppContent() {
   const isBackupImportDisabled = isBusy;
   const excelImportActionText = busy === '选择 Excel' ? '选择中' : busy === '解析 Excel' || busy === '保存库存' ? '导入中' : '从 Excel 导入增删记录';
   const patternImportActionText = busy === '选择图纸' ? '选择中' : busy === '准备图纸' ? '准备中' : busy === '识别图纸' ? '识别中' : busy === '保存识别结果' ? '保存中' : '选择图片并识别';
-  const inventoryExportActionText = inventoryExportBusyLabels.has(busy) ? '导出中' : '导出库存 Excel';
+  const inventoryExportActionText = inventoryExportBusyLabels.has(busy) ? '导出中' : `导出${dataActionAccountName}库存 Excel`;
   const isBackupExportProgressBusy = backupExportBusyLabels.has(busy) || busy.startsWith(backupExportPatternProgressLabelPrefix);
-  const backupExportActionText = isBackupExportProgressBusy ? '导出中' : '导出完整数据备份';
+  const backupExportActionText = isBackupExportProgressBusy ? '导出中' : `导出${dataActionAccountName}完整备份`;
   const isBackupImportProgressBusy = backupImportProgressBusyLabels.has(busy) || busy.startsWith('还原图纸 ');
-  const backupImportActionText = busy === '选择备份' ? '选择中' : isBackupImportProgressBusy ? '导入中' : '导入完整数据到当前账号';
+  const backupImportActionText = busy === '选择备份' ? '选择中' : isBackupImportProgressBusy ? '导入中' : `导入备份到${dataActionAccountName}`;
   const excelImportAccessibilityLabel = isBusy ? `导入 Excel 库存增删记录，${excelImportActionText}` : '导入 Excel 库存增删记录';
   const patternImportAccessibilityLabel = isBusy ? `选择图纸图片并识别，${patternImportActionText}` : '选择图纸图片并识别';
-  const inventoryExportAccessibilityLabel = isBusy ? `导出当前账号库存 Excel，${inventoryExportActionText}` : '导出当前账号库存 Excel';
-  const backupExportAccessibilityLabel = isBusy ? `导出当前账号完整数据备份，${backupExportActionText}` : '导出当前账号完整数据备份';
-  const backupImportAccessibilityLabel = isBusy ? `导入完整数据备份到当前账号，${backupImportActionText}` : '导入完整数据备份到当前账号';
+  const inventoryExportAccessibilityLabel = isBusy ? `导出${activeAccountName}库存 Excel，${inventoryExportActionText}` : `导出${activeAccountName}库存 Excel`;
+  const backupExportAccessibilityLabel = isBusy ? `导出${activeAccountName}完整数据备份，${backupExportActionText}` : `导出${activeAccountName}完整数据备份`;
+  const backupImportAccessibilityLabel = isBusy ? `导入完整数据备份到${activeAccountName}，${backupImportActionText}` : `导入完整数据备份到${activeAccountName}`;
   const excelImportBaseAccessibilityHint = `会打开文件选择器，并把 Excel 增删记录应用到当前账号：${activeAccount?.name ?? '当前账号'}；正数增加、负数扣减，其他账号不会被修改，完成或失败都会提示。`;
   const excelImportAccessibilityHint = busyFileActionAccessibilityHint(excelImportBaseAccessibilityHint, '再次导入 Excel');
   const patternImportBaseAccessibilityHint = `会打开图片选择器，以 ${trimmedPatternName || '图片文件名'} 新增图纸并在后台识别用量；不会立即扣减库存，完成或失败都会提示。`;

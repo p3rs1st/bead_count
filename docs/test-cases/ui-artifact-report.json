@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-25T02:38:40.034Z",
+  "generatedAt": "2026-08-25T04:04:57.562Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "ffaa62fa704e909748c7dba968814f9823a2221c25fa188c9eff04db8e39faa4"
+      "sha256": "f92c00e85ef36848f7b574860a9c65321c99577055a18973fb370be0c3c14844"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "c642b25783885179fc2f26684d730ed2b6e1b302de53a2a1e67f1c6ebe5663b6"
+      "sha256": "073ae709bcd294138927441acce0ac3ca4914f71cd1567aaa9f62f361c552f1a"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "4fad3d43a783eb41bd834bc51520dd73da9bdd08aafe7e1e4ec6d5e71040d0be"
+      "sha256": "61719aae6461caeb0e31590992845dd45f7d781d16503b69d5fc8ba5400f9d7f"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -87,7 +87,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 28368,
+      "bytes": 28365,
       "width": 1280,
       "height": 900
     },
@@ -103,7 +103,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 124907,
+      "bytes": 121986,
       "width": 1280,
       "height": 900
     },
@@ -143,7 +143,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 88719,
+      "bytes": 85513,
       "width": 1081,
       "height": 1999
     },
@@ -1154,9 +1154,9 @@
           "保存库存文件",
           "分享库存文件"
         ],
-        "disabledControl": "导出库存 Excel",
+        "disabledControl": "导出${dataActionAccountName}库存 Excel",
         "completionFeedback": "导出库存 Excel 完成",
-        "sourceCheckCount": 23
+        "sourceCheckCount": 25
       },
       {
         "id": "inventory-mutating-actions",
@@ -1190,7 +1190,7 @@
           "保存备份",
           "分享备份"
         ],
-        "disabledControl": "导出完整数据备份",
+        "disabledControl": "导出${dataActionAccountName}完整备份",
         "completionFeedback": "导出完整数据备份完成",
         "sourceCheckCount": 34
       },
@@ -1203,9 +1203,9 @@
           "还原图纸",
           "保存数据"
         ],
-        "disabledControl": "导入完整数据到当前账号",
+        "disabledControl": "导入备份到${dataActionAccountName}",
         "completionFeedback": "数据已导入",
-        "sourceCheckCount": 38
+        "sourceCheckCount": 37
       },
       {
         "id": "pattern-export",

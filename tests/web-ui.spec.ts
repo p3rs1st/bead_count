@@ -691,7 +691,7 @@ const importInvalidBackupAndExpectUnchangedInventory = async (page: Page, filePa
 
   await page.getByText("数据", { exact: true }).click();
   const fileChooserPromise = page.waitForEvent("filechooser");
-  await page.getByRole("button", { name: "导入完整数据备份到当前账号" }).click();
+  await page.getByRole("button", { name: "导入完整数据备份到主账号" }).click();
   await (await fileChooserPromise).setFiles(filePath);
   await expect(operationNotice(page)).toContainText("解析备份");
   await expect(operationNotice(page)).toContainText(expectedMessage);
@@ -1195,9 +1195,9 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await expect(page.getByText("优先级测试图纸", { exact: true })).toBeVisible();
 
   await page.getByText("数据", { exact: true }).click();
-  await expect(page.getByText("导出库存 Excel")).toBeVisible();
-  await expect(page.getByText("导出完整数据备份")).toBeVisible();
-  await expect(page.getByText("导入完整数据到当前账号")).toBeVisible();
+  await expect(page.getByText("导出主账号库存 Excel")).toBeVisible();
+  await expect(page.getByText("导出主账号完整备份")).toBeVisible();
+  await expect(page.getByText("导入备份到主账号")).toBeVisible();
   const dataSummary = page.getByLabel("导入导出账号概览");
   await expect(dataSummary).toContainText("当前账号");
   await expect(dataSummary).toContainText("主账号");
@@ -1229,8 +1229,8 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await expect(backupImportSafetyHint).toContainText("导入前先导出完整备份");
   await expect(backupImportSafetyHint).toContainText("之后可用备份文件回退");
   await expect(page.getByText("导入完成或失败都会提示；成功时会显示本次导入和合并后的色数、拼豆、图纸、图纸用量，方便和备份前导出的文件核对。")).toBeVisible();
-  const inventoryExportButton = page.getByRole("button", { name: "导出当前账号库存 Excel" });
-  const backupExportButton = page.getByRole("button", { name: "导出当前账号完整数据备份" });
+  const inventoryExportButton = page.getByRole("button", { name: "导出主账号库存 Excel" });
+  const backupExportButton = page.getByRole("button", { name: "导出主账号完整数据备份" });
   const beforeInventoryExportFailure = await snapshotActiveAccountData(page);
   await failNextBrowserDownload(page, "模拟库存导出下载失败");
   await inventoryExportButton.click();
@@ -1253,12 +1253,12 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await expect(page.getByLabel("正在处理：生成库存表")).toHaveAttribute("role", "progressbar");
   await expect(page.getByText("主账号 · 完成或失败都会提示结果，期间请留在当前页面。")).toBeVisible();
   await expect(inventoryExportButton).toHaveAttribute("aria-disabled", "true");
-  await expect(inventoryExportButton).toHaveAttribute("aria-label", "导出当前账号库存 Excel，导出中");
+  await expect(inventoryExportButton).toHaveAttribute("aria-label", "导出主账号库存 Excel，导出中");
   await expect(inventoryExportButton).toContainText("导出中");
   await expect(backupExportButton).toHaveAttribute("aria-disabled", "true");
-  await expect(backupExportButton).toHaveAttribute("aria-label", "导出当前账号完整数据备份，导出完整数据备份");
-  await expect(backupExportButton).toContainText("导出完整数据备份");
-  await expect(page.getByRole("button", { name: /导入完整数据备份到当前账号/ })).toHaveAttribute("aria-disabled", "true");
+  await expect(backupExportButton).toHaveAttribute("aria-label", "导出主账号完整数据备份，导出主账号完整备份");
+  await expect(backupExportButton).toContainText("导出主账号完整备份");
+  await expect(page.getByRole("button", { name: /导入完整数据备份到主账号/ })).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("正在处理：准备库存文件")).toBeVisible();
   const inventoryDownload = await inventoryDownloadPromise;
   await page.evaluate(() => window.localStorage.removeItem("bead-count/test-file-stage-delay-ms"));
@@ -1289,12 +1289,12 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await expect(page.getByLabel("正在处理：打包图纸 1/1")).toBeVisible();
   await expect(page.getByText("主账号 · 完成或失败都会提示结果，期间请留在当前页面。")).toBeVisible();
   await expect(backupExportButton).toHaveAttribute("aria-disabled", "true");
-  await expect(backupExportButton).toHaveAttribute("aria-label", "导出当前账号完整数据备份，导出中");
+  await expect(backupExportButton).toHaveAttribute("aria-label", "导出主账号完整数据备份，导出中");
   await expect(backupExportButton).toContainText("导出中");
   await expect(inventoryExportButton).toHaveAttribute("aria-disabled", "true");
-  await expect(inventoryExportButton).toHaveAttribute("aria-label", "导出当前账号库存 Excel，导出库存 Excel");
-  await expect(inventoryExportButton).toContainText("导出库存 Excel");
-  await expect(page.getByRole("button", { name: /导入完整数据备份到当前账号/ })).toHaveAttribute("aria-disabled", "true");
+  await expect(inventoryExportButton).toHaveAttribute("aria-label", "导出主账号库存 Excel，导出主账号库存 Excel");
+  await expect(inventoryExportButton).toContainText("导出主账号库存 Excel");
+  await expect(page.getByRole("button", { name: /导入完整数据备份到主账号/ })).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("正在处理：准备备份文件")).toBeVisible();
   const backupDownload = await backupDownloadPromise;
   await page.evaluate(() => window.localStorage.removeItem("bead-count/test-file-stage-delay-ms"));
@@ -4269,7 +4269,7 @@ test("full backup import merges inventory and patterns into the active web accou
   const beforeBackupImportFailure = await snapshotActiveAccountData(page);
   await failNextStateSave(page, "模拟备份导入保存失败");
   const failedBackupChooserPromise = page.waitForEvent("filechooser");
-  const backupImportButton = page.getByRole("button", { name: "导入完整数据备份到当前账号" });
+  const backupImportButton = page.getByRole("button", { name: "导入完整数据备份到备用账号" });
   await backupImportButton.click();
   await (await failedBackupChooserPromise).setFiles(WEB_IMPORT_BACKUP_PATH);
   await expect(operationNotice(page)).toContainText("保存数据");
@@ -4662,23 +4662,23 @@ test("busy states disable long-action controls before file selection completes",
   await expect(accountNameInput(page)).toHaveValue("备用账号");
 
   await page.getByText("数据", { exact: true }).click();
-  const backupImportButton = page.getByRole("button", { name: "导入完整数据备份到当前账号" });
-  const inventoryExportButton = page.getByRole("button", { name: "导出当前账号库存 Excel" });
-  const backupExportButton = page.getByRole("button", { name: "导出当前账号完整数据备份" });
+  const backupImportButton = page.getByRole("button", { name: "导入完整数据备份到主账号" });
+  const inventoryExportButton = page.getByRole("button", { name: "导出主账号库存 Excel" });
+  const backupExportButton = page.getByRole("button", { name: "导出主账号完整数据备份" });
   const dataLowStockFillButton = page.getByRole("button", { name: "从数据概览填入低库存补货到批量输入" });
   await expect(dataLowStockFillButton).toContainText("填入补货");
   const backupChooserPromise = page.waitForEvent("filechooser");
   await backupImportButton.click();
   await expect(page.getByLabel("正在处理：选择备份")).toBeVisible();
   await expect(backupImportButton).toHaveAttribute("aria-disabled", "true");
-  await expect(backupImportButton).toHaveAttribute("aria-label", "导入完整数据备份到当前账号，选择中");
+  await expect(backupImportButton).toHaveAttribute("aria-label", "导入完整数据备份到主账号，选择中");
   await expect(backupImportButton).toContainText("选择中");
   await expect(inventoryExportButton).toHaveAttribute("aria-disabled", "true");
-  await expect(inventoryExportButton).toHaveAttribute("aria-label", "导出当前账号库存 Excel，导出库存 Excel");
-  await expect(inventoryExportButton).toContainText("导出库存 Excel");
+  await expect(inventoryExportButton).toHaveAttribute("aria-label", "导出主账号库存 Excel，导出主账号库存 Excel");
+  await expect(inventoryExportButton).toContainText("导出主账号库存 Excel");
   await expect(backupExportButton).toHaveAttribute("aria-disabled", "true");
-  await expect(backupExportButton).toHaveAttribute("aria-label", "导出当前账号完整数据备份，导出完整数据备份");
-  await expect(backupExportButton).toContainText("导出完整数据备份");
+  await expect(backupExportButton).toHaveAttribute("aria-label", "导出主账号完整数据备份，导出主账号完整备份");
+  await expect(backupExportButton).toContainText("导出主账号完整备份");
   await expect(dataLowStockFillButton).toHaveAttribute("aria-disabled", "true");
   await expect(dataLowStockFillButton).toHaveAttribute("aria-label", "从数据概览填入低库存补货到批量输入，处理中");
   await expect(dataLowStockFillButton).toContainText("处理中");
@@ -4700,7 +4700,7 @@ test("busy states disable long-action controls before file selection completes",
   await expect(operationNotice(page)).toContainText("主账号 的完整备份已开始解析，只会合并到当前账号");
   await expect(operationNotice(page)).toContainText("保存前不会修改库存、图纸或账号数据");
   await expect(backupImportButton).toHaveAttribute("aria-disabled", "true");
-  await expect(backupImportButton).toHaveAttribute("aria-label", "导入完整数据备份到当前账号，导入中");
+  await expect(backupImportButton).toHaveAttribute("aria-label", "导入完整数据备份到主账号，导入中");
   await expect(backupImportButton).toContainText("导入中");
   await expect(page.getByLabel("正在处理：整理备份")).toBeVisible();
   await expect(page.getByLabel("正在处理：还原图纸 0/1")).toBeVisible();
@@ -4719,7 +4719,7 @@ test("busy states disable long-action controls before file selection completes",
   await expect(operationNotice(page)).toContainText("当前账号和页面草稿均未改变，可重新选择备份文件");
   await expect(page.getByLabel("正在处理：选择备份")).toHaveCount(0);
   await expect(backupImportButton).not.toHaveAttribute("aria-disabled", "true");
-  await expect(backupImportButton).toHaveAttribute("aria-label", "导入完整数据备份到当前账号");
+  await expect(backupImportButton).toHaveAttribute("aria-label", "导入完整数据备份到主账号");
   await expect(page.getByText("主账号 · 4 色 · 232 个")).toBeVisible();
   await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforeBackupCancel);
 
@@ -5047,7 +5047,7 @@ test("key screens pass automated layout quality checks", async ({ page, consoleD
   await page.getByLabel("关闭图纸明细").click();
 
   await page.getByText("数据", { exact: true }).click();
-  await expect(page.getByText("导出完整数据备份")).toBeVisible();
+  await expect(page.getByText("导出图纸账号完整备份")).toBeVisible();
   issues.push(...await runLayoutAudit(page, "data"));
 
   await page.evaluate((storageKey: string) => {
