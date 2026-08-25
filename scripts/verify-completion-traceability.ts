@@ -132,7 +132,6 @@ const sourceSnapshotPaths = [
   "scripts/nativeManualResultArtifacts.ts",
   "scripts/stableGeneratedReport.ts",
   "package.json",
-  COMPLETION_AUDIT_PATH,
   BLOCKER_ACTION_MATRIX_PATH,
   EXECUTION_QUEUE_PATH,
 ] as const;

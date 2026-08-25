@@ -3074,6 +3074,14 @@ const expectedTestEvidenceIntegritySourceSnapshotFiles = [
   "docs/test-cases/patterns/pixelbeads-cute-cat.json",
   "docs/test-cases/patterns/pixelbeads-spongebob.json",
 ] as const;
+const expectedCompletionTraceabilitySourceSnapshotFiles = [
+  "scripts/verify-completion-traceability.ts",
+  "scripts/nativeManualResultArtifacts.ts",
+  "scripts/stableGeneratedReport.ts",
+  "package.json",
+  "docs/test-cases/native-manual-blocker-action-matrix.json",
+  "docs/test-cases/native-manual-execution-queue-report.json",
+] as const;
 const expectedTestEvidenceCountsByExtension = {
   ".err": 10,
   ".jpg": 9,
@@ -6708,6 +6716,10 @@ const interactiveAccessibilityReport = JSON.parse(readText("docs/test-cases/inte
   assertions: string[];
   limitation: string;
   completionBoundary: UiInteractionProxyCompletionBoundary;
+};
+const completionTraceabilityReport = JSON.parse(readText("docs/test-cases/completion-traceability-report.json")) as {
+  passed: boolean;
+  sourceSnapshots: SourceSnapshot[];
 };
 const testEvidenceIntegrityReport = JSON.parse(readText("docs/test-cases/test-evidence-integrity-report.json")) as {
   passed: boolean;
@@ -12587,6 +12599,11 @@ assertSourceSnapshotsCurrent(
   "test evidence integrity report",
   testEvidenceIntegrityReport.sourceSnapshots,
   expectedTestEvidenceIntegritySourceSnapshotFiles,
+);
+assertSourceSnapshotsCurrent(
+  "completion traceability report",
+  completionTraceabilityReport.sourceSnapshots,
+  expectedCompletionTraceabilitySourceSnapshotFiles,
 );
 assert.equal(
   testEvidenceIntegrityReport.fileCount,
