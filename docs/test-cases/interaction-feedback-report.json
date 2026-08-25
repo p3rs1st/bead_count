@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-25T15:33:47.631Z",
+  "generatedAt": "2026-08-25T16:25:55.697Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "4cd36175e9eb22c2871ae0a2a36171ad62f548bf64e2c3c8740d9ed352d8482a"
+      "sha256": "890c70b50975734cf8ba49cea927b216873f497bad00a3f4adf52ab65b663921"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "82cb8d191663f292d0bce8a16227ada3782de5790c3f1edb55505d96fd277984"
+      "sha256": "f614162a11208179c743b74e30a92501078527fd7bcbc6af81225d4b8363f0f3"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,7 +24,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "30ea8f0f728e169867bcef6148218f26c2ed4a39e0c5f32f07013561d2d81895"
+      "sha256": "91d326bb7f98330314c8509bdd74e3556ec307aaffd42ce325d67c245d185e2e"
     }
   ],
   "summary": {
@@ -35,9 +35,9 @@
     "runBusyCompletionFeedbackCount": 25,
     "paintBeforeWorkStepCount": 2,
     "paintBeforeWorkSnippetCount": 13,
-    "sourceCheckCount": 2085,
+    "sourceCheckCount": 2100,
     "reportReferenceCount": 112,
-    "checkedItemCount": 554
+    "checkedItemCount": 555
   },
   "contracts": [
     {
@@ -66,7 +66,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 463,
+      "sourceCheckCount": 468,
       "reportEvidence": [
         {
           "reports": [
@@ -224,7 +224,7 @@
     {
       "id": "inventory-feedback",
       "requirement": "Single and batch inventory edits validate input, run under busy state, disable controls, and show success or error notices without mutating active account data on failed saves.",
-      "sourceCheckCount": 309,
+      "sourceCheckCount": 314,
       "reportEvidence": [
         {
           "reports": [
@@ -713,7 +713,7 @@
     {
       "id": "single-inventory-apply",
       "label": "应用单色库存",
-      "sourceCheckCount": 25,
+      "sourceCheckCount": 30,
       "reportEvidence": [
         {
           "reports": [
@@ -723,7 +723,8 @@
           "checkedItems": [
             "visible completion notice after inventory edit",
             "single inventory save start notice explains pending inventory persistence before completion",
-            "single inventory preview shows related undeducted pattern impact"
+            "single inventory preview shows related undeducted pattern impact",
+            "single inventory preview groups related patterns by post-apply readiness"
           ],
           "reportCount": 2
         },

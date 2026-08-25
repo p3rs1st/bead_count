@@ -4765,7 +4765,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存库存", "生成色卡", "整理色卡", "生成补库存", "整理补货", "生成查询补货", "整理查询补货", "生成查询缺口", "整理查询缺口", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "批量应用",
     completionFeedback: "库存已更新",
-    sourceCheckCount: 313,
+    sourceCheckCount: 319,
   },
   {
     id: "backup-export",
@@ -5172,6 +5172,7 @@ const expectedFeatureEntryEvidence = [
       "single inventory preview shows actual clamped impact when a deduction exceeds stock",
       "single inventory preview shows account inventory total before and after applying",
       "single inventory preview shows related undeducted pattern impact",
+      "single inventory preview groups related patterns by post-apply readiness",
       "single inventory edit inputs can be cleared",
       "blank single inventory edit keeps apply action disabled",
       "single inventory clear notice confirms cleared fields and unchanged inventory",
@@ -5730,7 +5731,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "busy-runner-contract",
-    sourceCheckCount: 463,
+    sourceCheckCount: 468,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 10,
@@ -5765,7 +5766,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "inventory-feedback",
-    sourceCheckCount: 309,
+    sourceCheckCount: 314,
     reportEvidenceCount: 2,
     reportCount: 4,
     checkedItemCount: 74,
@@ -5828,7 +5829,7 @@ const expectedLongActionEntryPointIds = [
   "account-delete-confirm",
 ] as const;
 const expectedLongActionEntryPointEvidence = [
-  { id: "single-inventory-apply", label: "应用单色库存", sourceCheckCount: 25, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 6 },
+  { id: "single-inventory-apply", label: "应用单色库存", sourceCheckCount: 30, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 7 },
   { id: "batch-inventory-apply", label: "应用批量库存", sourceCheckCount: 41, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 4 },
   { id: "batch-palette-fill", label: "填入常用色卡到批量输入", sourceCheckCount: 18, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 3 },
   { id: "query-replenishment-fill", label: "补齐查询颜色到批量输入", sourceCheckCount: 16, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 5 },

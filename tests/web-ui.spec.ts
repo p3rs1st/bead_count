@@ -2879,6 +2879,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "single inventory preview shows actual clamped impact when a deduction exceeds stock",
         "single inventory preview shows account inventory total before and after applying",
         "single inventory preview shows related undeducted pattern impact",
+        "single inventory preview groups related patterns by post-apply readiness",
         "single inventory edit inputs can be cleared",
         "blank single inventory edit keeps apply action disabled",
         "single inventory clear notice confirms cleared fields and unchanged inventory",
@@ -5188,6 +5189,11 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.getByRole("textbox", { name: "单色增删数量" }).fill("2");
   await expect(page.getByLabel("单色预览")).toContainText("M C5 / C H07 · 当前 6 · 变化 +2 → 8");
   await expect(page.getByLabel("单色预览")).toContainText("图纸影响：应用后该色库存 8 个，未扣减图纸合计需要 10 个，还缺 2 个。");
+  await expect(page.getByLabel("单色预览")).toContainText("应用后状态：仍需补货：库存不足图纸。");
+  await page.getByRole("textbox", { name: "单色增删数量" }).fill("4");
+  await expect(page.getByLabel("单色预览")).toContainText("M C5 / C H07 · 当前 6 · 变化 +4 → 10");
+  await expect(page.getByLabel("单色预览")).toContainText("图纸影响：应用后该色库存 10 个，未扣减图纸合计需要 10 个，图纸仍可制作。");
+  await expect(page.getByLabel("单色预览")).toContainText("应用后状态：可开工：库存不足图纸。");
   await getSingleClearButton(page).click();
   await expect(page.getByLabel("单色预览")).toHaveCount(0);
   await batchCodesInput(page).fill("C5 H07 2");

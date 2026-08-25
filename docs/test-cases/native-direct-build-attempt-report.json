@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-25T15:37:57.433Z",
+  "generatedAt": "2026-08-25T16:15:54.708Z",
   "passed": true,
   "sourceSnapshots": [
     {
@@ -8,7 +8,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "82cb8d191663f292d0bce8a16227ada3782de5790c3f1edb55505d96fd277984"
+      "sha256": "f614162a11208179c743b74e30a92501078527fd7bcbc6af81225d4b8363f0f3"
     },
     {
       "file": "index.ts",
@@ -70,7 +70,7 @@
   "appSourceFreshness": {
     "currentAppSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "5d7357b9d914f2b6fa4c37e1eba71ddc08ef0d6344c132ac7d16e566566c15f5",
+      "value": "06e50771c2e6d4a83669889f1a1d24a2fd4d4868846d93822ef1e9229a7bd848",
       "files": [
         "App.tsx",
         "app.json",
@@ -87,7 +87,7 @@
     },
     "builtAppSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "5d7357b9d914f2b6fa4c37e1eba71ddc08ef0d6344c132ac7d16e566566c15f5",
+      "value": "06e50771c2e6d4a83669889f1a1d24a2fd4d4868846d93822ef1e9229a7bd848",
       "files": [
         "App.tsx",
         "app.json",
@@ -166,20 +166,20 @@
           "  Caching has been disabled for the task",
           "Task ':app:createDebugApkListingFileRedirect' is not up-to-date because:",
           "  No history is available.",
-          "Resolve mutations for :app:assembleDebug (Thread[included builds Thread 2,5,main]) started.",
-          ":app:assembleDebug (Thread[included builds Thread 2,5,main]) started.",
+          "Resolve mutations for :app:assembleDebug (Thread[Execution worker Thread 3,5,main]) started.",
+          ":app:assembleDebug (Thread[Execution worker Thread 3,5,main]) started.",
           "> Task :app:assembleDebug",
           "Skipping task ':app:assembleDebug' as it has no actions.",
-          "Build 3436d31a-6133-4eb2-80d6-011c73d9fd4f is closed",
-          "Build 508289fa-07fb-49a6-8c5c-30d9bc395222 is closed",
-          "Build 295cc0bd-f98d-49ef-915d-f8b8adc2118c is closed",
+          "Build 2e7a6ab7-d116-4e8e-a73c-80561cbd8ad9 is closed",
+          "Build b1f68d47-3036-4f29-a34f-fc1f7321ac5a is closed",
+          "Build ee4a725c-2421-4157-a94c-9bb7515df9a2 is closed",
           "AAPT2 aapt2-8.12.0-13700139-linux Daemon #0: shutdown",
-          "Build 8a8db5d5-190b-41e1-aca3-c8c872b5e0de is closed",
+          "Build 0e205311-c037-4264-b069-0bb92eaa1c8e is closed",
           "[Incubating] Problems report is available at: file:///tmp/bead_count_prebuild_1786338261/android/build/reports/problems/problems-report.html",
           "Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.",
           "You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.",
           "For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.",
-          "BUILD SUCCESSFUL in 51s",
+          "BUILD SUCCESSFUL in 48s",
           "216 actionable tasks: 188 executed, 28 up-to-date"
         ],
         "stderrTail": []
@@ -189,19 +189,19 @@
         "exitCode": 0,
         "signal": null,
         "stdoutTail": [
-          "Task ':app:createReleaseApkListingFileRedirect' is not up-to-date because:",
           "  No history is available.",
           "Resolve mutations for :app:assembleRelease (Thread[Execution worker Thread 2,5,main]) started.",
           ":app:assembleRelease (Thread[Execution worker Thread 2,5,main]) started.",
           "> Task :app:assembleRelease",
           "Skipping task ':app:assembleRelease' as it has no actions.",
-          "Build eb62b15a-0025-40e3-93c8-2809e5388ee8 is closed",
-          "Build 11264682-9b25-4a60-9040-98257291ac74 is closed",
-          "Build 59552610-eeff-4d43-9b89-4f81bb3f33d4 is closed",
+          "Build de8e2a14-f289-4821-ba6a-a4dd89955eba is closed",
+          "Build 36d46a90-3260-4b04-8549-3042a910f947 is closed",
+          "Build 974cd007-a66f-4d70-8f4d-07e1d6833a50 is closed",
           "AAPT2 aapt2-8.12.0-13700139-linux Daemon #0: shutdown",
           "AAPT2 aapt2-8.12.0-13700139-linux Daemon #1: shutdown",
+          "AAPT2 aapt2-8.12.0-13700139-linux Daemon #2: shutdown",
           "Android Lint: Disposing Uast application environment in lint classloaders [31.12.0_false, 31.12.0_true]",
-          "Build db6cbee8-cd31-48b6-9f3c-97c090d5aaba is closed",
+          "Build 666e3a80-eb8c-45a5-9244-7752d09df5ad is closed",
           "[Incubating] Problems report is available at: file:///tmp/bead_count_prebuild_1786338261/android/build/reports/problems/problems-report.html",
           "Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.",
           "You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.",
@@ -224,7 +224,7 @@
       "command": "JAVA_HOME=/data00/home/liucaiyu/.local/jdks/openjdk-17-deb12/usr/lib/jvm/java-17-openjdk-amd64 PATH=\"$JAVA_HOME/bin:$PATH\" NODE_ENV=production GRADLE_OPTS='-Xmx4096m -Dorg.gradle.jvmargs=-Xmx4096m' ANDROID_HOME=/data00/home/liucaiyu/Android/Sdk ANDROID_SDK_ROOT=/data00/home/liucaiyu/Android/Sdk EXPO_NO_TELEMETRY=1 timeout --kill-after=10s 1200s ./gradlew :app:assembleDebug --no-daemon --stacktrace --console=plain --info --max-workers=4",
       "exitCode": 0,
       "result": "apk_built_with_mirrors",
-      "duration": "51s",
+      "duration": "48s",
       "taskSummary": "216 actionable tasks: 188 executed, 28 up-to-date",
       "apk": {
         "path": "/tmp/bead_count_prebuild_1786338261/android/app/build/outputs/apk/debug/app-debug.apk",
@@ -232,7 +232,7 @@
         "bytes": 140444242,
         "appSourceFingerprint": {
           "algorithm": "sha256",
-          "value": "5d7357b9d914f2b6fa4c37e1eba71ddc08ef0d6344c132ac7d16e566566c15f5",
+          "value": "06e50771c2e6d4a83669889f1a1d24a2fd4d4868846d93822ef1e9229a7bd848",
           "files": [
             "App.tsx",
             "app.json",
@@ -285,14 +285,14 @@
           "signal": null,
           "stdoutTail": [
             "HTTP/1.1 307 Temporary Redirect",
-            "Date: Tue, 25 Aug 2026 15:37:34 GMT",
+            "Date: Tue, 25 Aug 2026 16:15:33 GMT",
             "Content-Type: text/html; charset=UTF-8",
             "Content-Length: 169",
             "Connection: keep-alive",
             "Location: https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
             "Strict-Transport-Security: max-age=31536000; includeSubDomains; preload",
             "Server: cloudflare",
-            "CF-RAY: a30badc81ecbdc94-FRA"
+            "CF-RAY: a30be56b996a2b97-LAX"
           ],
           "stderrTail": []
         },
@@ -302,13 +302,13 @@
           "exitCode": 28,
           "signal": null,
           "stdoutTail": [
-            "http_code=302",
-            "url_effective=https://release-assets.githubusercontent.com/...redacted...",
-            "remote_ip=20.205.243.166",
-            "time_total=12.592494"
+            "http_code=307",
+            "url_effective=https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
+            "remote_ip=104.16.73.101",
+            "time_total=10.864008"
           ],
           "stderrTail": [
-            "curl: (28) Failed to connect to release-assets.githubusercontent.com port 443 after 10000 ms: Timeout was reached"
+            "curl: (28) Failed to connect to github.com port 443 after 10000 ms: Timeout was reached"
           ]
         },
         "githubReleaseProbe": {
@@ -340,10 +340,10 @@
       "apk": {
         "path": "/tmp/bead_count_prebuild_1786338261/android/app/build/outputs/apk/release/app-release.apk",
         "presentAtGeneration": true,
-        "bytes": 71902515,
+        "bytes": 71903287,
         "appSourceFingerprint": {
           "algorithm": "sha256",
-          "value": "5d7357b9d914f2b6fa4c37e1eba71ddc08ef0d6344c132ac7d16e566566c15f5",
+          "value": "06e50771c2e6d4a83669889f1a1d24a2fd4d4868846d93822ef1e9229a7bd848",
           "files": [
             "App.tsx",
             "app.json",

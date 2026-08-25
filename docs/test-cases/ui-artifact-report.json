@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-25T15:33:47.491Z",
+  "generatedAt": "2026-08-25T16:25:55.475Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "2442643dd5f96d1c1143be83dc97f3c8df69f3e19d40d82084afbe7266f2dc14"
+      "sha256": "b199ea0af1a127997c23f8880f117a8c9b152f68474faa83f851b6176d2dfed7"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "82cb8d191663f292d0bce8a16227ada3782de5790c3f1edb55505d96fd277984"
+      "sha256": "f614162a11208179c743b74e30a92501078527fd7bcbc6af81225d4b8363f0f3"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "30ea8f0f728e169867bcef6148218f26c2ed4a39e0c5f32f07013561d2d81895"
+      "sha256": "91d326bb7f98330314c8509bdd74e3556ec307aaffd42ce325d67c245d185e2e"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -63,7 +63,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 38409,
+      "bytes": 38446,
       "width": 1280,
       "height": 900
     },
@@ -103,7 +103,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 122101,
+      "bytes": 125058,
       "width": 1280,
       "height": 900
     },
@@ -143,7 +143,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 89225,
+      "bytes": 84639,
       "width": 1081,
       "height": 1999
     },
@@ -183,7 +183,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 438513,
+      "bytes": 435153,
       "width": 1081,
       "height": 1999
     },
@@ -211,7 +211,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 176,
+      "checkedCount": 177,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -361,7 +361,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 176,
+      "checkedCount": 177,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -1182,7 +1182,7 @@
         ],
         "disabledControl": "批量应用",
         "completionFeedback": "库存已更新",
-        "sourceCheckCount": 313
+        "sourceCheckCount": 319
       },
       {
         "id": "backup-export",
@@ -1664,6 +1664,7 @@
           "single inventory preview shows actual clamped impact when a deduction exceeds stock",
           "single inventory preview shows account inventory total before and after applying",
           "single inventory preview shows related undeducted pattern impact",
+          "single inventory preview groups related patterns by post-apply readiness",
           "single inventory edit inputs can be cleared",
           "blank single inventory edit keeps apply action disabled",
           "single inventory clear notice confirms cleared fields and unchanged inventory",

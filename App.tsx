@@ -3205,6 +3205,31 @@ function AppContent() {
     const previousTotal = totalBeads;
     const next = Math.max(0, current + delta.delta);
     const patternDemandAfterEdit = buildQueryPatternDemand(activeData.patterns, delta, next);
+    const nextInventoryMap = new Map(activeInventoryCountMap);
+    nextInventoryMap.set(`${delta.mard}::${delta.coco}`, next);
+    const affectedPatterns = activeData.patterns.filter((pattern) =>
+      canDeductPattern(pattern) &&
+      pattern.beads.some((item) =>
+        normalizeMardCode(item.mard) === delta.mard ||
+        normalizeCocoCode(item.coco) === delta.coco,
+      ),
+    );
+    const readyPatternNames: string[] = [];
+    const shortagePatternNames: string[] = [];
+    for (const pattern of affectedPatterns) {
+      if (hasPatternShortageFromMap(nextInventoryMap, pattern)) {
+        shortagePatternNames.push(pattern.name);
+      } else {
+        readyPatternNames.push(pattern.name);
+      }
+    }
+    const patternReadinessParts = [
+      readyPatternNames.length ? `可开工：${formatNamedPatternList(sortPatternNames(readyPatternNames))}` : '',
+      shortagePatternNames.length ? `仍需补货：${formatNamedPatternList(sortPatternNames(shortagePatternNames))}` : '',
+    ].filter(Boolean);
+    const patternReadinessText = patternReadinessParts.length
+      ? `应用后状态：${patternReadinessParts.join('；')}。`
+      : '';
     const patternImpactText = patternDemandAfterEdit.patternCount
       ? patternDemandAfterEdit.combinedMissing
         ? `图纸影响：应用后该色库存 ${next} 个，未扣减图纸合计需要 ${patternDemandAfterEdit.totalRequired} 个，还缺 ${patternDemandAfterEdit.combinedMissing} 个。`
@@ -3217,6 +3242,7 @@ function AppContent() {
       delta: delta.delta,
       impactText: describePreviewImpact(delta.delta, current, next),
       patternImpactText,
+      patternReadinessText,
       previousTotal,
       nextTotal: previousTotal + next - current,
     };
@@ -5768,6 +5794,11 @@ function AppContent() {
                 <Text style={styles.itemMeta} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                   {singlePreview.patternImpactText}
                 </Text>
+                {singlePreview.patternReadinessText ? (
+                  <Text style={styles.itemMeta} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
+                    {singlePreview.patternReadinessText}
+                  </Text>
+                ) : null}
               </View>
             ) : null}
 
