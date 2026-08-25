@@ -101,6 +101,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
   report: [
     "inventory summary and swatches",
     "header overview shows current account inventory and pattern readiness",
+    "header overview shows low-stock replenishment status",
     "header overview shows deducted pattern count",
     "bottom tabs show inventory, pattern, and account summaries before switching",
     "query by MARD",
@@ -3287,6 +3288,7 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
     checkedItems: [
       "inventory summary and swatches",
       "header overview shows current account inventory and pattern readiness",
+      "header overview shows low-stock replenishment status",
       "header overview shows deducted pattern count",
       "bottom tabs show inventory, pattern, and account summaries before switching",
       "MARD input filters suggestions and fills the paired COCO code",

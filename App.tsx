@@ -2331,7 +2331,14 @@ function AppContent() {
   const busyStatusText = busy ? `正在处理：${busy}` : '';
   const busyCompletionHintText = busy ? `${activeAccountName} · 完成或失败都会提示结果，期间请留在当前页面。` : '';
   const busyProgressAccessibilityLabel = busyStatusText;
-  const headerSummaryPrimary = `${activeAccount?.name ?? '未选择账号'} · ${activeData.inventory.length} 色 · ${totalBeads} 个`;
+  const headerLowStockSummaryText = activeData.inventory.length
+    ? lowStockTotal
+      ? lowStockReplenishTotal > 0
+        ? `低库存 ${lowStockTotal} 色 / 需补 ${lowStockReplenishTotal} 个`
+        : `预警 ${lowStockTotal} 色 / 无需补货`
+      : '低库存 0 色'
+    : '未建库存';
+  const headerSummaryPrimary = `${activeAccountName} · ${activeData.inventory.length} 色 · ${totalBeads} 个 · ${headerLowStockSummaryText}`;
   const headerSummaryDetail = `图纸 ${activeData.patterns.length} 张 / ${activePatternBeadTotal} 个 · 可开工 ${activeReadyPatternCount} 张 / 需补货 ${activeShortagePatternCount} 张 / 已扣减 ${activeDeductedPatternCount} 张`;
   const dataSummaryInventoryText = `${activeData.inventory.length} 色 / ${totalBeads} 个`;
   const dataSummaryPatternUsageText = `${activeData.patterns.length} 张 / ${activePatternBeadTotal} 个`;

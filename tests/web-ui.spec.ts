@@ -698,7 +698,7 @@ const importInvalidBackupAndExpectUnchangedInventory = async (page: Page, filePa
   await expect(page.getByLabel("正在处理：选择备份")).toHaveCount(0);
   await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforeImport);
   await page.getByText("库存", { exact: true }).click();
-  await expect(page.getByText("主账号 · 3 色 · 195 个")).toBeVisible();
+  await expect(page.getByLabel("当前账号总览")).toContainText("主账号 · 3 色 · 195 个 · 低库存 0 色");
   await page.getByText("图纸", { exact: true }).click();
   await expect(page.getByText("优先级测试图纸", { exact: true })).toBeVisible();
   await expect(page.getByText("备份导入图纸")).toHaveCount(0);
@@ -1139,7 +1139,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await expect(page.getByText("拼豆库存", { exact: true })).toBeVisible();
   const headerOverview = page.getByLabel("当前账号总览");
   await expect(headerOverview).toContainText("主账号");
-  await expect(headerOverview).toContainText("3 色 · 195 个");
+  await expect(headerOverview).toContainText("3 色 · 195 个 · 低库存 0 色");
   await expect(headerOverview).toContainText("图纸 1 张 / 20 个");
   await expect(headerOverview).toContainText("可开工 0 张 / 需补货 1 张");
   await expect(headerOverview).toContainText("已扣减 0 张");
@@ -1376,6 +1376,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
       checked: [
         "inventory summary and swatches",
         "header overview shows current account inventory and pattern readiness",
+        "header overview shows low-stock replenishment status",
         "header overview shows deducted pattern count",
         "bottom tabs show inventory, pattern, and account summaries before switching",
         "query by MARD",
@@ -4424,7 +4425,7 @@ test("full backup import merges inventory and patterns into the active web accou
 
   await page.getByText("账号", { exact: true }).click();
   await page.getByText("主账号", { exact: true }).click();
-  await expect(page.getByText("主账号 · 3 色 · 195 个")).toBeVisible();
+  await expect(page.getByLabel("当前账号总览")).toContainText("主账号 · 3 色 · 195 个 · 低库存 0 色");
   await page.getByText("图纸", { exact: true }).click();
   await expect(page.getByText("优先级测试图纸", { exact: true })).toBeVisible();
 
@@ -4938,7 +4939,7 @@ test("UI changes persist across reloads and stay account-isolated", async ({ pag
   await replaceInputValue(page.getByPlaceholder("mard").first(), "F2");
   await replaceInputValue(page.getByPlaceholder("数量，负数为删"), "22");
   await page.getByLabel("应用单色库存").click();
-  await expect(page.getByText("默认账号 · 1 色 · 22 个")).toBeVisible();
+  await expect(page.getByLabel("当前账号总览")).toContainText("默认账号 · 1 色 · 22 个 · 低库存 0 色");
   await expect(snapshotActiveAccountData(page)).resolves.toMatchObject({
     activeAccountName: "默认账号",
     inventory: [{ mard: "F2", coco: "C02", count: 22 }],
@@ -4953,7 +4954,7 @@ test("UI changes persist across reloads and stay account-isolated", async ({ pag
   await batchCodesInput(page).fill("B2 F08");
   await batchDeltaInput(page).fill("9");
   await page.getByLabel("应用批量库存").click();
-  await expect(page.getByText("隔离账号 · 1 色 · 9 个")).toBeVisible();
+  await expect(page.getByLabel("当前账号总览")).toContainText("隔离账号 · 1 色 · 9 个 · 低库存 1 色 / 需补 1 个");
 
   await page.getByText("图纸", { exact: true }).click();
   await page.getByPlaceholder("图纸名称").fill("持久化图纸");
@@ -4964,7 +4965,7 @@ test("UI changes persist across reloads and stay account-isolated", async ({ pag
   await expect(page.getByText("识别成功 · 按格取色 · 3 色 · 未扣减")).toBeVisible();
 
   await page.reload();
-  await expect(page.getByText("隔离账号 · 1 色 · 9 个")).toBeVisible();
+  await expect(page.getByLabel("当前账号总览")).toContainText("隔离账号 · 1 色 · 9 个 · 低库存 1 色 / 需补 1 个");
   await page.getByPlaceholder("coco").nth(1).fill("F08");
   await expect(page.getByText("B2 / F08")).toBeVisible();
   await expect(page.getByText("9", { exact: true }).first()).toBeVisible();
@@ -4974,7 +4975,7 @@ test("UI changes persist across reloads and stay account-isolated", async ({ pag
 
   await page.getByText("账号", { exact: true }).click();
   await page.getByLabel("默认账号 切换账号").click();
-  await expect(page.getByText("默认账号 · 1 色 · 22 个")).toBeVisible();
+  await expect(page.getByLabel("当前账号总览")).toContainText("默认账号 · 1 色 · 22 个 · 低库存 0 色");
   await page.getByText("库存", { exact: true }).click();
   await expect(page.getByText("F2", { exact: true })).toBeVisible();
   await expect(page.getByText("C02", { exact: true })).toBeVisible();
@@ -5018,7 +5019,7 @@ test("key screens pass automated layout quality checks", async ({ page, consoleD
 
   await page.goto("/");
   await expect(page.getByText("拼豆库存", { exact: true })).toBeVisible();
-  await expect(page.getByLabel("当前账号总览")).toContainText("图纸账号 · 3 色 · 76 个");
+  await expect(page.getByLabel("当前账号总览")).toContainText("图纸账号 · 3 色 · 76 个 · 低库存 1 色 / 需补 4 个");
   await expect(page.getByLabel("当前账号总览")).toContainText("图纸 2 张 / 30 个");
   await expect(page.getByLabel("当前账号总览")).toContainText("可开工 1 张 / 需补货 1 张");
   issues.push(...await runLayoutAudit(page, "inventory"));
@@ -5352,14 +5353,14 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.evaluate(() => window.localStorage.removeItem("bead-count/test-busy-stage-delay-ms"));
   await expect(operationNotice(page)).toContainText("库存不足图纸 · 已生成 1 种、共 4 个缺少拼豆的批量补库存记录。");
   await expect(operationNotice(page)).toContainText("仅更新批量输入，库存数量未改变；批量应用后才会补齐库存。");
-  await expect(page.getByText("图纸账号 · 3 色 · 76 个")).toBeVisible();
+  await expect(page.getByLabel("当前账号总览")).toContainText("图纸账号 · 3 色 · 76 个 · 低库存 1 色 / 需补 4 个");
   await expect(batchCodesInput(page)).toHaveValue("C5 H07 4");
   await expect(batchDeltaInput(page)).toHaveValue("");
   await page.getByText("图纸", { exact: true }).click();
   await page.getByLabel("库存不足图纸 明细").click();
   await expect(page.getByLabel("图纸明细对话框")).toBeVisible();
   await page.getByLabel("M C5 / C H07 编辑库存").click();
-  await expect(page.getByText("图纸账号 · 3 色 · 76 个")).toBeVisible();
+  await expect(page.getByLabel("当前账号总览")).toContainText("图纸账号 · 3 色 · 76 个 · 低库存 1 色 / 需补 4 个");
   await expect(operationNotice(page)).toContainText("M C5 / C H07 · 当前库存 6 个。");
   await expect(page.getByPlaceholder("mard").first()).toHaveValue("C5");
   await expect(page.getByPlaceholder("coco").first()).toHaveValue("H07");
@@ -5528,7 +5529,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
     /3 色，56 个库存，2 张图纸，图纸用量 30 个，可开工 0 张，需补货 1 张，已扣减 1 张/,
   );
   await page.getByText("库存", { exact: true }).click();
-  await expect(page.getByText("图纸账号 · 3 色 · 56 个")).toBeVisible();
+  await expect(page.getByLabel("当前账号总览")).toContainText("图纸账号 · 3 色 · 56 个 · 低库存 1 色 / 需补 4 个");
   await page.getByPlaceholder("mard").nth(1).fill("F2");
   await page.getByPlaceholder("coco").nth(1).fill("C02");
   await expect(page.getByText("F2 / C02")).toBeVisible();
@@ -5607,7 +5608,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(operationNotice(page)).toContainText("已回退 2 色、20 个拼豆");
   await expect(operationNotice(page)).toContainText("仅恢复当前账号库存并将「库存充足图纸」恢复为未扣减，没有切换账号、修改其他图纸或页面草稿。");
   await page.getByText("库存", { exact: true }).click();
-  await expect(page.getByText("图纸账号 · 3 色 · 76 个")).toBeVisible();
+  await expect(page.getByLabel("当前账号总览")).toContainText("图纸账号 · 3 色 · 76 个 · 低库存 1 色 / 需补 4 个");
 
   await page.getByText("图纸", { exact: true }).click();
   await page.getByLabel("库存不足图纸 扣减").click();
@@ -5627,7 +5628,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(operationNotice(page)).toContainText("库存不足图纸 · 已生成 1 种、共 4 个缺少拼豆的批量补库存记录。");
   await expect(operationNotice(page)).toContainText("仅更新批量输入，库存数量未改变；批量应用后才会补齐库存。");
   await expect(operationNotice(page)).toContainText("批量应用后当前账号库存 80 个。");
-  await expect(page.getByText("图纸账号 · 3 色 · 76 个")).toBeVisible();
+  await expect(page.getByLabel("当前账号总览")).toContainText("图纸账号 · 3 色 · 76 个 · 低库存 1 色 / 需补 4 个");
   await expect(batchCodesInput(page)).toHaveValue("C5 H07 4");
   await expect(batchDeltaInput(page)).toHaveValue("");
 
@@ -5656,7 +5657,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(operationNotice(page)).toContainText("仅扣减当前账号库存并将「库存不足图纸」标记为已扣减，没有切换账号、修改其他图纸或页面草稿。");
   await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
   await page.getByText("库存", { exact: true }).click();
-  await expect(page.getByText("图纸账号 · 3 色 · 70 个")).toBeVisible();
+  await expect(page.getByLabel("当前账号总览")).toContainText("图纸账号 · 3 色 · 70 个 · 低库存 1 色 / 需补 10 个");
   await getQueryClearButton(page).click();
   await expect(page.getByText("请选择或输入 MARD/COCO 色号")).toBeVisible();
   await page.getByPlaceholder("mard").nth(1).fill("C5");
@@ -5682,7 +5683,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
   await page.evaluate(() => window.localStorage.removeItem("bead-count/test-busy-stage-delay-ms"));
   await page.getByText("库存", { exact: true }).click();
-  await expect(page.getByText("图纸账号 · 3 色 · 76 个")).toBeVisible();
+  await expect(page.getByLabel("当前账号总览")).toContainText("图纸账号 · 3 色 · 76 个 · 低库存 1 色 / 需补 4 个");
   await getQueryClearButton(page).click();
   await page.getByPlaceholder("mard").nth(1).fill("C5");
   await expect(page.getByText("C5 / H07")).toBeVisible();
