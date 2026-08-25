@@ -4765,7 +4765,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存库存", "生成色卡", "整理色卡", "生成补库存", "整理补货", "生成查询补货", "整理查询补货", "生成查询缺口", "整理查询缺口", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "批量应用",
     completionFeedback: "库存已更新",
-    sourceCheckCount: 308,
+    sourceCheckCount: 313,
   },
   {
     id: "backup-export",
@@ -5499,6 +5499,7 @@ const expectedFeatureEntryEvidence = [
       "pattern detail summary shows inventory total after filling shortage",
       "batch inventory preview shows related undeducted pattern demand before pattern actions",
       "batch inventory preview names related undeducted pattern before pattern actions",
+      "batch inventory preview groups related patterns by post-apply readiness",
       "pattern detail shortage action fills batch replenishment input",
       "pattern detail rows can fill inventory edit inputs",
       "pattern detail open notice confirms stock status and unchanged inventory",
@@ -5729,7 +5730,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "busy-runner-contract",
-    sourceCheckCount: 458,
+    sourceCheckCount: 463,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 10,
@@ -5828,7 +5829,7 @@ const expectedLongActionEntryPointIds = [
 ] as const;
 const expectedLongActionEntryPointEvidence = [
   { id: "single-inventory-apply", label: "应用单色库存", sourceCheckCount: 25, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 6 },
-  { id: "batch-inventory-apply", label: "应用批量库存", sourceCheckCount: 36, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 4 },
+  { id: "batch-inventory-apply", label: "应用批量库存", sourceCheckCount: 41, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 4 },
   { id: "batch-palette-fill", label: "填入常用色卡到批量输入", sourceCheckCount: 18, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 3 },
   { id: "query-replenishment-fill", label: "补齐查询颜色到批量输入", sourceCheckCount: 16, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 5 },
   {

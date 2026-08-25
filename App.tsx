@@ -69,6 +69,7 @@ type BatchPreviewPatternImpact = {
   resolvedMissing: number;
   text: string;
   patternNamesText: string;
+  patternReadinessText: string;
 };
 type LowStockPreviewRow = AccountData['inventory'][number] & {
   codeLabel: string;
@@ -785,6 +786,8 @@ const formatNamedPatternList = (names: string[], visibleLimit = 3) => {
   const hiddenCount = Math.max(0, names.length - visibleNames.length);
   return `${visibleNames.join('、')}${hiddenCount ? ` 等 ${hiddenCount} 张` : ''}`;
 };
+const sortPatternNames = (names: string[]) =>
+  [...names].sort((left, right) => left.localeCompare(right, 'zh-Hans-CN'));
 
 const patternMatchesFilterFromMap = (pattern: Pattern, filter: PatternFilter, inventoryMap: Map<string, number>) => {
   if (filter === 'all') {
@@ -1599,12 +1602,17 @@ const buildBatchPatternImpact = (
       resolvedMissing: 0,
       text: '',
       patternNamesText: '',
+      patternReadinessText: '',
     };
   }
   let affectedColorCount = 0;
-  const affectedPatternMap = new Map<string, string>();
+  const affectedPatternMap = new Map<string, Pattern>();
+  const nextInventoryMap = new Map(inventoryMap);
   let missingAfterEdit = 0;
   let resolvedMissing = 0;
+  for (const row of impactRows) {
+    nextInventoryMap.set(`${row.mard}::${row.coco}`, row.next);
+  }
   for (const row of impactRows) {
     const currentDemand = buildQueryPatternDemand(patterns, row, row.current);
     const nextDemand = buildQueryPatternDemand(patterns, row, row.next);
@@ -1621,14 +1629,28 @@ const buildBatchPatternImpact = (
         normalizeCocoCode(item.coco) === row.coco,
       );
       if (bead) {
-        affectedPatternMap.set(pattern.id, pattern.name);
+        affectedPatternMap.set(pattern.id, pattern);
       }
     }
     missingAfterEdit += nextDemand.combinedMissing;
     resolvedMissing += Math.max(0, currentDemand.combinedMissing - nextDemand.combinedMissing);
   }
-  const affectedPatternNames = [...affectedPatternMap.values()].sort((left, right) => left.localeCompare(right, 'zh-Hans-CN'));
+  const affectedPatterns = [...affectedPatternMap.values()];
+  const affectedPatternNames = sortPatternNames(affectedPatterns.map((pattern) => pattern.name));
   const affectedPatternCount = affectedPatternNames.length;
+  const readyPatternNames: string[] = [];
+  const shortagePatternNames: string[] = [];
+  for (const pattern of affectedPatterns) {
+    if (hasPatternShortageFromMap(nextInventoryMap, pattern)) {
+      shortagePatternNames.push(pattern.name);
+    } else {
+      readyPatternNames.push(pattern.name);
+    }
+  }
+  const patternReadinessParts = [
+    readyPatternNames.length ? `可开工：${formatNamedPatternList(sortPatternNames(readyPatternNames))}` : '',
+    shortagePatternNames.length ? `仍需补货：${formatNamedPatternList(sortPatternNames(shortagePatternNames))}` : '',
+  ].filter(Boolean);
   const text = affectedColorCount
     ? missingAfterEdit
       ? `图纸影响：应用后影响 ${affectedColorCount} 色、${affectedPatternCount} 张未扣减图纸，仍缺 ${missingAfterEdit} 个${resolvedMissing ? `，已减少缺口 ${resolvedMissing} 个` : ''}。`
@@ -1637,6 +1659,9 @@ const buildBatchPatternImpact = (
   const patternNamesText = affectedPatternNames.length
     ? `涉及图纸：${formatNamedPatternList(affectedPatternNames)}。`
     : '';
+  const patternReadinessText = patternReadinessParts.length
+    ? `应用后状态：${patternReadinessParts.join('；')}。`
+    : '';
   return {
     affectedColorCount,
     affectedPatternCount,
@@ -1644,6 +1669,7 @@ const buildBatchPatternImpact = (
     resolvedMissing,
     text,
     patternNamesText,
+    patternReadinessText,
   };
 };
 const describeZeroFloorProtectedDeltasResponsive = async (
@@ -3962,6 +3988,7 @@ function AppContent() {
         resolvedMissing: 0,
         text: '',
         patternNamesText: '',
+        patternReadinessText: '',
       }
       : buildBatchPatternImpact(activeData.patterns, activeInventoryCountMap, allImpactRows);
     const batchParseSummaryText = trimmedBatchDelta
@@ -6053,6 +6080,11 @@ function AppContent() {
                 {batchPreview.patternImpact.patternNamesText ? (
                   <Text style={styles.itemMeta} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
                     {batchPreview.patternImpact.patternNamesText}
+                  </Text>
+                ) : null}
+                {batchPreview.patternImpact.patternReadinessText ? (
+                  <Text style={styles.itemMeta} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
+                    {batchPreview.patternImpact.patternReadinessText}
                   </Text>
                 ) : null}
                 {batchPreview.impactPreviewRows.length ? (

@@ -5196,6 +5196,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("批量预览")).toContainText("库存总数 76 → 78");
   await expect(page.getByLabel("批量预览")).toContainText("图纸影响：应用后影响 1 色、1 张未扣减图纸，仍缺 2 个，已减少缺口 2 个。");
   await expect(page.getByLabel("批量预览")).toContainText("涉及图纸：库存不足图纸。");
+  await expect(page.getByLabel("批量预览")).toContainText("应用后状态：仍需补货：库存不足图纸。");
   await getBatchResetButton(page).click();
   await expect(page.getByLabel("批量预览")).toHaveCount(0);
   await page.getByText("图纸", { exact: true }).click();
@@ -5259,6 +5260,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(batchCodesInput(page)).toHaveValue("C5 H07 4");
   await expect(batchDeltaInput(page)).toHaveValue("");
   await expect(page.getByLabel("批量预览")).toContainText("将处理 1 种，合计 +4");
+  await expect(page.getByLabel("批量预览")).toContainText("应用后状态：可开工：库存不足图纸。");
   await page.getByText("图纸", { exact: true }).click();
   await patternNameInput.fill("恢复筛选保留图纸名称草稿");
   await expect(patternNameInput).toHaveValue("恢复筛选保留图纸名称草稿");
@@ -5957,6 +5959,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern detail summary shows inventory total after filling shortage",
         "batch inventory preview shows related undeducted pattern demand before pattern actions",
         "batch inventory preview names related undeducted pattern before pattern actions",
+        "batch inventory preview groups related patterns by post-apply readiness",
         "pattern detail shortage action fills batch replenishment input",
         "pattern detail rows use natural MARD sorting",
         "pattern detail open notice confirms stock status and unchanged inventory",
