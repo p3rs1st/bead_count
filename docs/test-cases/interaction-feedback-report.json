@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-25T03:22:31.417Z",
+  "generatedAt": "2026-08-25T04:36:59.421Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "16523a2de517a99310fc1d6fd231580ddfd44e774de048ee3ecef9e62f773a49"
+      "sha256": "206bc8baba52e903dfe09c449166c202cdb3ccae5b22cd1270975b3783ac1ec7"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "073ae709bcd294138927441acce0ac3ca4914f71cd1567aaa9f62f361c552f1a"
+      "sha256": "32d395c1bbb6002123323d117700ff2a9b7fc03c4587e954b4f0b63e331263a8"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,7 +24,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "61719aae6461caeb0e31590992845dd45f7d781d16503b69d5fc8ba5400f9d7f"
+      "sha256": "b2b6b4d63d97d6b4272188f48080a3f7f97f09eb93d702ea7f61f13d4136fdee"
     }
   ],
   "summary": {
@@ -35,7 +35,7 @@
     "runBusyCompletionFeedbackCount": 25,
     "paintBeforeWorkStepCount": 2,
     "paintBeforeWorkSnippetCount": 13,
-    "sourceCheckCount": 1985,
+    "sourceCheckCount": 1987,
     "reportReferenceCount": 112,
     "checkedItemCount": 546
   },
@@ -66,7 +66,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 425,
+      "sourceCheckCount": 426,
       "reportEvidence": [
         {
           "reports": [
@@ -908,7 +908,7 @@
     {
       "id": "excel-import",
       "label": "导入 Excel 库存增删记录",
-      "sourceCheckCount": 15,
+      "sourceCheckCount": 16,
       "reportEvidence": [
         {
           "reports": [

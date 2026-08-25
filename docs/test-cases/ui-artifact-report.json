@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-25T04:04:57.562Z",
+  "generatedAt": "2026-08-25T04:42:16.330Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "f92c00e85ef36848f7b574860a9c65321c99577055a18973fb370be0c3c14844"
+      "sha256": "9a5836741586a86471d9518f295fe228860ef5d6b257084f3331bc50be43c16f"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "073ae709bcd294138927441acce0ac3ca4914f71cd1567aaa9f62f361c552f1a"
+      "sha256": "32d395c1bbb6002123323d117700ff2a9b7fc03c4587e954b4f0b63e331263a8"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "61719aae6461caeb0e31590992845dd45f7d781d16503b69d5fc8ba5400f9d7f"
+      "sha256": "b2b6b4d63d97d6b4272188f48080a3f7f97f09eb93d702ea7f61f13d4136fdee"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -63,7 +63,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 38409,
+      "bytes": 38071,
       "width": 1280,
       "height": 900
     },
@@ -71,7 +71,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 35793,
+      "bytes": 35724,
       "width": 1280,
       "height": 900
     },
@@ -87,7 +87,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 28365,
+      "bytes": 28368,
       "width": 1280,
       "height": 900
     },
@@ -103,7 +103,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 121986,
+      "bytes": 124907,
       "width": 1280,
       "height": 900
     },
@@ -143,7 +143,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 85513,
+      "bytes": 84639,
       "width": 1081,
       "height": 1999
     },
@@ -151,7 +151,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 84192,
+      "bytes": 84136,
       "width": 1081,
       "height": 1999
     },
@@ -183,7 +183,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 448142,
+      "bytes": 449403,
       "width": 1081,
       "height": 1999
     },
@@ -1127,7 +1127,7 @@
           "解析 Excel",
           "保存库存"
         ],
-        "disabledControl": "从 Excel 导入增删记录",
+        "disabledControl": "Excel 导入到${dataActionAccountName}",
         "completionFeedback": "Excel 已导入",
         "sourceCheckCount": 57
       },

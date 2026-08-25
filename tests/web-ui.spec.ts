@@ -1231,6 +1231,10 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await expect(page.getByText("导入完成或失败都会提示；成功时会显示本次导入和合并后的色数、拼豆、图纸、图纸用量，方便和备份前导出的文件核对。")).toBeVisible();
   const inventoryExportButton = page.getByRole("button", { name: "导出主账号库存 Excel" });
   const backupExportButton = page.getByRole("button", { name: "导出主账号完整数据备份" });
+  await page.getByText("库存", { exact: true }).click();
+  const mainAccountExcelImportButton = page.getByRole("button", { name: "导入 Excel 库存增删记录到主账号" });
+  await expect(mainAccountExcelImportButton).toContainText("Excel 导入到主账号");
+  await page.getByText("数据", { exact: true }).click();
   const beforeInventoryExportFailure = await snapshotActiveAccountData(page);
   await failNextBrowserDownload(page, "模拟库存导出下载失败");
   await inventoryExportButton.click();
@@ -1481,7 +1485,7 @@ test("long inventory and pattern lists render in expandable windows", async ({ p
 
   const showMoreInventoryButton = page.getByRole("button", { name: "显示更多库存，剩余 12 色" });
   const excelChooserForInventoryShowMorePromise = page.waitForEvent("filechooser");
-  await page.getByRole("button", { name: "导入 Excel 库存增删记录" }).click();
+  await page.getByRole("button", { name: "导入 Excel 库存增删记录到长列表账号" }).click();
   await expect(page.getByLabel("正在处理：选择 Excel")).toBeVisible();
   await expect(showMoreInventoryButton).toHaveAttribute("aria-disabled", "true");
   await expect(showMoreInventoryButton).toHaveAttribute("aria-label", "显示更多库存，剩余 12 色，处理中");
@@ -1498,7 +1502,7 @@ test("long inventory and pattern lists render in expandable windows", async ({ p
   await expect(page.getByRole("button", { name: "收起库存列表，当前显示 60 色，收起到 48 色" })).toContainText("收起到 48 色");
   const collapseInventoryButton = page.getByRole("button", { name: "收起库存列表，当前显示 60 色，收起到 48 色" });
   const excelChooserForInventoryCollapsePromise = page.waitForEvent("filechooser");
-  await page.getByRole("button", { name: "导入 Excel 库存增删记录" }).click();
+  await page.getByRole("button", { name: "导入 Excel 库存增删记录到长列表账号" }).click();
   await expect(page.getByLabel("正在处理：选择 Excel")).toBeVisible();
   await expect(collapseInventoryButton).toHaveAttribute("aria-disabled", "true");
   await expect(collapseInventoryButton).toHaveAttribute("aria-label", "收起库存列表，当前显示 60 色，收起到 48 色，处理中");
@@ -3623,7 +3627,7 @@ test("Excel inventory import merges deltas from the web file picker", async ({ p
   const beforeExcelImportFailure = await snapshotActiveAccountData(page);
   await failNextStateSave(page, "模拟 Excel 导入保存失败");
   const failedImportChooserPromise = page.waitForEvent("filechooser");
-  await page.getByRole("button", { name: "导入 Excel 库存增删记录" }).click();
+  await page.getByRole("button", { name: "导入 Excel 库存增删记录到默认账号" }).click();
   await (await failedImportChooserPromise).setFiles(WEB_IMPORT_EXCEL_PATH);
   await expect(operationNotice(page)).toContainText("保存库存");
   await expect(operationNotice(page)).toContainText("模拟 Excel 导入保存失败");
@@ -3655,10 +3659,10 @@ test("Excel inventory import merges deltas from the web file picker", async ({ p
   ]);
   await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforeExcelImportFailure);
   await restoreStateSave(page);
-  await expect(page.getByRole("button", { name: "导入 Excel 库存增删记录" })).not.toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByRole("button", { name: "导入 Excel 库存增删记录到默认账号" })).not.toHaveAttribute("aria-disabled", "true");
 
   const fileChooserPromise = page.waitForEvent("filechooser");
-  await page.getByRole("button", { name: "导入 Excel 库存增删记录" }).click();
+  await page.getByRole("button", { name: "导入 Excel 库存增删记录到默认账号" }).click();
   const fileChooser = await fileChooserPromise;
   await fileChooser.setFiles(WEB_IMPORT_EXCEL_PATH);
 
@@ -3674,7 +3678,7 @@ test("Excel inventory import merges deltas from the web file picker", async ({ p
   await expect(page.getByText("8", { exact: true }).first()).toBeVisible();
 
   const missingAmountFileChooserPromise = page.waitForEvent("filechooser");
-  await page.getByRole("button", { name: "导入 Excel 库存增删记录" }).click();
+  await page.getByRole("button", { name: "导入 Excel 库存增删记录到默认账号" }).click();
   await (await missingAmountFileChooserPromise).setFiles(WEB_MISSING_AMOUNT_EXCEL_PATH);
   await expect(operationNotice(page)).toContainText("Excel 已导入");
   await expect(operationNotice(page)).toContainText("已处理 1 种拼豆，库存总数 43 → 49（+6）。只更新当前账号库存；不会修改图纸、账号列表或切换当前账号。");
@@ -3690,7 +3694,7 @@ test("Excel inventory import merges deltas from the web file picker", async ({ p
 
   const beforeEmptyExcelImport = await snapshotActiveAccountData(page);
   const invalidFileChooserPromise = page.waitForEvent("filechooser");
-  await page.getByRole("button", { name: "导入 Excel 库存增删记录" }).click();
+  await page.getByRole("button", { name: "导入 Excel 库存增删记录到默认账号" }).click();
   await (await invalidFileChooserPromise).setFiles(WEB_EMPTY_EXCEL_PATH);
   await expect(operationNotice(page)).toContainText("没有可导入的记录");
   await expect(operationNotice(page)).toContainText("请填写 MARD 或 COCO，并填写非 0 整数数量。");
@@ -4514,7 +4518,7 @@ test("busy states disable long-action controls before file selection completes",
   });
 
   await page.goto("/");
-  const excelImportButton = page.getByRole("button", { name: "导入 Excel 库存增删记录" });
+  const excelImportButton = page.getByRole("button", { name: "导入 Excel 库存增删记录到主账号" });
   await expect(page.getByRole("textbox", { name: "单色 MARD 色号" })).toBeVisible();
   await expect(page.getByRole("textbox", { name: "单色 COCO 色号" })).toBeVisible();
   await expect(page.getByRole("textbox", { name: "单色增删数量" })).toBeVisible();
@@ -4564,7 +4568,7 @@ test("busy states disable long-action controls before file selection completes",
   await excelImportButton.click();
   await expect(page.getByLabel("正在处理：选择 Excel")).toBeVisible();
   await expect(excelImportButton).toHaveAttribute("aria-disabled", "true");
-  await expect(excelImportButton).toHaveAttribute("aria-label", "导入 Excel 库存增删记录，选择中");
+  await expect(excelImportButton).toHaveAttribute("aria-label", "导入 Excel 库存增删记录到主账号，选择中");
   await expect(excelImportButton).toContainText("选择中");
   await expect(page.getByRole("textbox", { name: "单色 MARD 色号" })).not.toBeEditable();
   await expect(page.getByRole("textbox", { name: "单色 COCO 色号" })).not.toBeEditable();
@@ -4638,7 +4642,7 @@ test("busy states disable long-action controls before file selection completes",
   await expect(operationNotice(page)).toContainText("主账号 的库存增删记录已开始解析，只会应用到当前账号库存");
   await expect(operationNotice(page)).toContainText("保存前不会修改库存、图纸或账号数据");
   await expect(excelImportButton).toHaveAttribute("aria-disabled", "true");
-  await expect(excelImportButton).toHaveAttribute("aria-label", "导入 Excel 库存增删记录，导入中");
+  await expect(excelImportButton).toHaveAttribute("aria-label", "导入 Excel 库存增删记录到主账号，导入中");
   await expect(excelImportButton).toContainText("导入中");
   await expect(page.getByLabel("正在处理：保存库存")).toBeVisible();
   await expect(operationNotice(page)).toContainText("Excel 已导入");
@@ -4653,7 +4657,7 @@ test("busy states disable long-action controls before file selection completes",
   await expect(operationNotice(page)).toContainText("当前账号库存、图纸、账号数据和页面草稿均未改变，可重新选择文件");
   await expect(page.getByLabel("正在处理：选择 Excel")).toHaveCount(0);
   await expect(excelImportButton).not.toHaveAttribute("aria-disabled", "true");
-  await expect(excelImportButton).toHaveAttribute("aria-label", "导入 Excel 库存增删记录");
+  await expect(excelImportButton).toHaveAttribute("aria-label", "导入 Excel 库存增删记录到主账号");
   await expect(page.getByText("主账号 · 4 色 · 212 个")).toBeVisible();
   await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforeExcelCancel);
 

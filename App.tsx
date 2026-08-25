@@ -3299,14 +3299,14 @@ function AppContent() {
   const isInventoryExportDisabled = isBusy;
   const isBackupExportDisabled = isBusy;
   const isBackupImportDisabled = isBusy;
-  const excelImportActionText = busy === '选择 Excel' ? '选择中' : busy === '解析 Excel' || busy === '保存库存' ? '导入中' : '从 Excel 导入增删记录';
+  const excelImportActionText = busy === '选择 Excel' ? '选择中' : busy === '解析 Excel' || busy === '保存库存' ? '导入中' : `Excel 导入到${dataActionAccountName}`;
   const patternImportActionText = busy === '选择图纸' ? '选择中' : busy === '准备图纸' ? '准备中' : busy === '识别图纸' ? '识别中' : busy === '保存识别结果' ? '保存中' : '选择图片并识别';
   const inventoryExportActionText = inventoryExportBusyLabels.has(busy) ? '导出中' : `导出${dataActionAccountName}库存 Excel`;
   const isBackupExportProgressBusy = backupExportBusyLabels.has(busy) || busy.startsWith(backupExportPatternProgressLabelPrefix);
   const backupExportActionText = isBackupExportProgressBusy ? '导出中' : `导出${dataActionAccountName}完整备份`;
   const isBackupImportProgressBusy = backupImportProgressBusyLabels.has(busy) || busy.startsWith('还原图纸 ');
   const backupImportActionText = busy === '选择备份' ? '选择中' : isBackupImportProgressBusy ? '导入中' : `导入备份到${dataActionAccountName}`;
-  const excelImportAccessibilityLabel = isBusy ? `导入 Excel 库存增删记录，${excelImportActionText}` : '导入 Excel 库存增删记录';
+  const excelImportAccessibilityLabel = isBusy ? `导入 Excel 库存增删记录到${activeAccountName}，${excelImportActionText}` : `导入 Excel 库存增删记录到${activeAccountName}`;
   const patternImportAccessibilityLabel = isBusy ? `选择图纸图片并识别，${patternImportActionText}` : '选择图纸图片并识别';
   const inventoryExportAccessibilityLabel = isBusy ? `导出${activeAccountName}库存 Excel，${inventoryExportActionText}` : `导出${activeAccountName}库存 Excel`;
   const backupExportAccessibilityLabel = isBusy ? `导出${activeAccountName}完整数据备份，${backupExportActionText}` : `导出${activeAccountName}完整数据备份`;

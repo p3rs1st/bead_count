@@ -633,7 +633,8 @@ assert(
 );
 assert(
   [
-    "const excelImportAccessibilityLabel = isBusy ? `导入 Excel 库存增删记录，${excelImportActionText}` : '导入 Excel 库存增删记录';",
+    "const excelImportActionText = busy === '选择 Excel' ? '选择中' : busy === '解析 Excel' || busy === '保存库存' ? '导入中' : `Excel 导入到${dataActionAccountName}`;",
+    "const excelImportAccessibilityLabel = isBusy ? `导入 Excel 库存增删记录到${activeAccountName}，${excelImportActionText}` : `导入 Excel 库存增删记录到${activeAccountName}`;",
     "const patternImportAccessibilityLabel = isBusy ? `选择图纸图片并识别，${patternImportActionText}` : '选择图纸图片并识别';",
     "const dataActionAccountName = accountTabMetaName;",
     "const inventoryExportActionText = inventoryExportBusyLabels.has(busy) ? '导出中' : `导出${dataActionAccountName}库存 Excel`;",

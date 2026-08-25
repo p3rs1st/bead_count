@@ -4735,7 +4735,7 @@ const expectedBusyProtectedActionEvidence = [
     id: "excel-import",
     action: "Excel inventory import",
     busyLabels: ["选择 Excel", "解析 Excel", "保存库存"],
-    disabledControl: "从 Excel 导入增删记录",
+    disabledControl: "Excel 导入到${dataActionAccountName}",
     completionFeedback: "Excel 已导入",
     sourceCheckCount: 57,
   },
@@ -5717,7 +5717,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "busy-runner-contract",
-    sourceCheckCount: 425,
+    sourceCheckCount: 426,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 10,
@@ -5844,7 +5844,7 @@ const expectedLongActionEntryPointEvidence = [
     reportCount: 2,
     checkedItemCount: 3,
   },
-  { id: "excel-import", label: "导入 Excel 库存增删记录", sourceCheckCount: 15, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 4 },
+  { id: "excel-import", label: "导入 Excel 库存增删记录", sourceCheckCount: 16, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 4 },
   { id: "pattern-import", label: "选择图纸图片并识别", sourceCheckCount: 14, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 5 },
   {
     id: "filtered-pattern-shortage-fill",
