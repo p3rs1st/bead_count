@@ -1731,6 +1731,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await replaceInputValue(singleDeltaInput, "25");
   await expect(page.getByLabel("单色预览")).toContainText("M F2 / C C02 · 当前 0 · 变化 +25 → 25");
   await expect(page.getByLabel("单色预览")).toContainText("库存总数 0 → 25");
+  await expect(page.getByLabel("单色预览")).toContainText("图纸影响：未扣减图纸没有使用该色。");
   await expect(page.getByLabel("应用单色库存")).toContainText("应用");
   await expect(singleClearButton).not.toHaveAttribute("aria-disabled", "true");
   await expect(singleClearButton).toHaveAttribute("aria-label", "清空单色编辑");
@@ -2043,6 +2044,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await replaceInputValue(singleMardInput, "C5");
   await replaceInputValue(singleDeltaInput, "-15");
   await expect(page.getByLabel("单色预览")).toContainText("M C5 / C H07 · 当前 10 · 变化 -15 · 实际 -10 → 0");
+  await expect(page.getByLabel("单色预览")).toContainText("图纸影响：未扣减图纸没有使用该色。");
 
   await batchCodesInput(page).fill("F2 2\nC02 -1\nC5 H07 -3");
   await batchDeltaInput(page).fill("");
@@ -2875,6 +2877,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "single inventory preview shows current and next count",
         "single inventory preview shows actual clamped impact when a deduction exceeds stock",
         "single inventory preview shows account inventory total before and after applying",
+        "single inventory preview shows related undeducted pattern impact",
         "single inventory edit inputs can be cleared",
         "blank single inventory edit keeps apply action disabled",
         "single inventory clear notice confirms cleared fields and unchanged inventory",
@@ -5179,6 +5182,12 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   });
 
   await page.goto("/");
+  await page.getByRole("textbox", { name: "单色 MARD 色号" }).fill("C5");
+  await page.getByRole("textbox", { name: "单色增删数量" }).fill("2");
+  await expect(page.getByLabel("单色预览")).toContainText("M C5 / C H07 · 当前 6 · 变化 +2 → 8");
+  await expect(page.getByLabel("单色预览")).toContainText("图纸影响：应用后该色库存 8 个，未扣减图纸合计需要 10 个，还缺 2 个。");
+  await getSingleClearButton(page).click();
+  await expect(page.getByLabel("单色预览")).toHaveCount(0);
   await page.getByText("图纸", { exact: true }).click();
   await expect(page.getByText("库存充足图纸")).toBeVisible();
   await expect(page.getByText("库存不足图纸")).toBeVisible();

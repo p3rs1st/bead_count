@@ -3105,16 +3105,23 @@ function AppContent() {
     const current = getMappedInventoryCount(activeInventoryCountMap, delta);
     const previousTotal = totalBeads;
     const next = Math.max(0, current + delta.delta);
+    const patternDemandAfterEdit = buildQueryPatternDemand(activeData.patterns, delta, next);
+    const patternImpactText = patternDemandAfterEdit.patternCount
+      ? patternDemandAfterEdit.combinedMissing
+        ? `图纸影响：应用后该色库存 ${next} 个，未扣减图纸合计需要 ${patternDemandAfterEdit.totalRequired} 个，还缺 ${patternDemandAfterEdit.combinedMissing} 个。`
+        : `图纸影响：应用后该色库存 ${next} 个，未扣减图纸合计需要 ${patternDemandAfterEdit.totalRequired} 个，图纸仍可制作。`
+      : '图纸影响：未扣减图纸没有使用该色。';
     return {
       code: displayCode(delta.mard, delta.coco),
       current,
       next,
       delta: delta.delta,
       impactText: describePreviewImpact(delta.delta, current, next),
+      patternImpactText,
       previousTotal,
       nextTotal: previousTotal + next - current,
     };
-  }, [activeInventoryCountMap, trimmedSingleMard, trimmedSingleCoco, trimmedSingleDelta, totalBeads]);
+  }, [activeData.patterns, activeInventoryCountMap, trimmedSingleMard, trimmedSingleCoco, trimmedSingleDelta, totalBeads]);
   const hasSingleEditInput = Boolean(hasSingleEditColorInput || trimmedSingleDelta);
   const singleEditDraftInputText = describeSingleEditDraftInput(hasSingleEditColorInput, Boolean(trimmedSingleDelta));
   const singleEditMatchedColor = hasSingleEditColorInput ? findPaletteColorByMard(trimmedSingleMard) ?? findPaletteColorByCoco(trimmedSingleCoco) : null;
@@ -5644,6 +5651,9 @@ function AppContent() {
                 </Text>
                 <Text style={styles.batchPreviewSummary} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
                   库存总数 {singlePreview.previousTotal} → {singlePreview.nextTotal}
+                </Text>
+                <Text style={styles.itemMeta} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>
+                  {singlePreview.patternImpactText}
                 </Text>
               </View>
             ) : null}

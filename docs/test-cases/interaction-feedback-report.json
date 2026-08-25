@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-25T12:24:59.369Z",
+  "generatedAt": "2026-08-25T13:14:41.072Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "bd660dfba72f6febb8020c6a5d37ca68149f8ffa5039fd19e6f8eb01118976d7"
+      "sha256": "68724f8f1969f97be0768f7ad1281dfbf9ed4001b2e3ba3b857e7cd8c5cab5d3"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "b773c62b2c8606b48b80a08c83a0245c1bdb99d9206fa8228fdd5551e70808d5"
+      "sha256": "e938bb6884c6554b08f416aeb1a85b19ff84e75b5520f31d318315437c82be3c"
     },
     {
       "file": "src/lib/files.ts",
@@ -24,7 +24,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "e8bdb65302b251ac635fe8a5ee60704da9eeaf07379beaf86e4638e11ba6a811"
+      "sha256": "e4aa25d7766968c57fa31cb7fcbb5fb07e3c978691924726c17a8d60a4040621"
     }
   ],
   "summary": {
@@ -35,9 +35,9 @@
     "runBusyCompletionFeedbackCount": 25,
     "paintBeforeWorkStepCount": 2,
     "paintBeforeWorkSnippetCount": 13,
-    "sourceCheckCount": 2028,
+    "sourceCheckCount": 2047,
     "reportReferenceCount": 112,
-    "checkedItemCount": 551
+    "checkedItemCount": 553
   },
   "contracts": [
     {
@@ -66,7 +66,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 438,
+      "sourceCheckCount": 444,
       "reportEvidence": [
         {
           "reports": [
@@ -224,7 +224,7 @@
     {
       "id": "inventory-feedback",
       "requirement": "Single and batch inventory edits validate input, run under busy state, disable controls, and show success or error notices without mutating active account data on failed saves.",
-      "sourceCheckCount": 302,
+      "sourceCheckCount": 309,
       "reportEvidence": [
         {
           "reports": [
@@ -238,6 +238,7 @@
             "single inventory apply button recovers after save failure",
             "single inventory apply succeeds after save failure retry",
             "single inventory edit inputs can be cleared",
+            "single inventory preview shows related undeducted pattern impact",
             "single inventory clear notice keeps query and batch drafts unchanged",
             "single inventory clear closes pending color suggestions",
             "negative inventory edit applies a zero-floor count through UI",
@@ -712,7 +713,7 @@
     {
       "id": "single-inventory-apply",
       "label": "应用单色库存",
-      "sourceCheckCount": 19,
+      "sourceCheckCount": 25,
       "reportEvidence": [
         {
           "reports": [
@@ -721,7 +722,8 @@
           ],
           "checkedItems": [
             "visible completion notice after inventory edit",
-            "single inventory save start notice explains pending inventory persistence before completion"
+            "single inventory save start notice explains pending inventory persistence before completion",
+            "single inventory preview shows related undeducted pattern impact"
           ],
           "reportCount": 2
         },
