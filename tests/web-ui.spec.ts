@@ -81,7 +81,9 @@ const TEST_PATTERN_IMAGE_URI = `data:image/jpeg;base64,${readFileSync(
 const TEST_GRID_PATTERN_IMAGE_URI = `data:image/jpeg;base64,${readFileSync(GENERATED_GRID_PATTERN_PATH, "base64")}`;
 const STABLE_BACKUP_FIXTURE_EXPORTED_AT = "2026-07-27T00:00:00.000Z";
 const STABLE_BACKUP_FIXTURE_ENTRY_DATE = new Date(STABLE_BACKUP_FIXTURE_EXPORTED_AT);
-const stableBackupZipFileOptions = { date: STABLE_BACKUP_FIXTURE_ENTRY_DATE };
+const stableBackupZipFileOptions = { date: STABLE_BACKUP_FIXTURE_ENTRY_DATE, createFolders: false };
+const stableTimestampedDownloadName = (fileName: string) =>
+  fileName.replace(/_\d+(\.(?:xlsx|zip))$/, "_<timestamp>$1");
 type RealWebpPatternMetadata = {
   name: string;
   sourcePage: string;
@@ -1444,11 +1446,11 @@ test("inventory, query, patterns, data, and accounts render without layout regre
       consoleWarnings,
       downloadContent: {
         inventoryWorkbook: {
-          fileName: inventoryDownload.suggestedFilename(),
+          fileName: stableTimestampedDownloadName(inventoryDownload.suggestedFilename()),
           rows: inventoryRows,
         },
         backupZip: {
-          fileName: backupDownload.suggestedFilename(),
+          fileName: stableTimestampedDownloadName(backupDownload.suggestedFilename()),
           schema: backupManifest.schema,
           accountName: backupManifest.account.name,
           inventoryCount: backupManifest.data.inventory.length,
@@ -1456,7 +1458,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
           patternImages: backupManifest.patternImages,
         },
         retryBackupZip: {
-          fileName: retryBackupDownload.suggestedFilename(),
+          fileName: stableTimestampedDownloadName(retryBackupDownload.suggestedFilename()),
           schema: retryBackupManifest.schema,
           accountName: retryBackupManifest.account.name,
           inventoryCount: retryBackupManifest.data.inventory.length,

@@ -858,6 +858,8 @@ const readWorkbookRows = (base64: string) => {
   return XLSX.utils.sheet_to_json<Record<string, unknown>>(sheet, { defval: "" });
 };
 
+const sha256Base64 = (base64: string) => createHash("sha256").update(Buffer.from(base64, "base64")).digest("hex");
+
 const expectBackupParseError = async (base64: string, expectedMessage: string) => {
   let errorMessage = "";
   try {
@@ -1055,6 +1057,35 @@ const runFileChecks = async () => {
     fileName: "pattern_test.jpg",
     base64: buildGridPattern(),
   }));
+  const deterministicBackupOptions = {
+    exportedAt: "2026-07-27T00:00:00.000Z",
+    entryDate: new Date("2026-07-27T00:00:00.000Z"),
+  };
+  const deterministicBackupBase64 = await createBackupZipBase64(
+    account,
+    data,
+    async () => ({
+      fileName: "pattern_test.jpg",
+      base64: buildGridPattern(),
+    }),
+    undefined,
+    deterministicBackupOptions,
+  );
+  const repeatedDeterministicBackupBase64 = await createBackupZipBase64(
+    account,
+    data,
+    async () => ({
+      fileName: "pattern_test.jpg",
+      base64: buildGridPattern(),
+    }),
+    undefined,
+    deterministicBackupOptions,
+  );
+  assert.equal(
+    sha256Base64(repeatedDeterministicBackupBase64),
+    sha256Base64(deterministicBackupBase64),
+    "backup ZIP export stays byte-stable when exportedAt and entryDate are fixed",
+  );
   const { manifest, zip } = await parseBackupZipBase64(backupBase64);
   assert.equal(manifest.account.name, "测试账号", "backup keeps account metadata");
   assert.equal(manifest.data.inventory.length, 2, "backup keeps inventory");

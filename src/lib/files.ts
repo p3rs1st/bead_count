@@ -406,7 +406,10 @@ export const createBackupZipBase64 = async (
   const zip = new JSZip();
   const patternImages: Record<string, string> = {};
   const usedPatternImageNames = new Set<string>();
-  const zipFileOptions = options?.entryDate ? { date: options.entryDate } : undefined;
+  const zipFileOptions = {
+    ...(options?.entryDate ? { date: options.entryDate } : {}),
+    createFolders: false,
+  };
   const patternCount = data.patterns.length;
   if (patternCount) {
     await onProgress?.(`打包图纸 0/${patternCount}`);

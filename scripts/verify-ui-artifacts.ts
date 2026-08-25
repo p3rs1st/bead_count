@@ -2886,7 +2886,8 @@ const fileTaskResponsivenessCoverage = [
     sourceChecks: [
       "export const createBackupZipBase64 = async",
       "const patternCount = data.patterns.length;",
-      "const zipFileOptions = options?.entryDate ? { date: options.entryDate } : undefined;",
+      "const zipFileOptions = {",
+      "createFolders: false,",
       "await onProgress?.(`打包图纸 0/${patternCount}`);",
       "let packedPatternCount = 0;",
       "for (const pattern of data.patterns)",
