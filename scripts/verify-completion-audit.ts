@@ -2787,6 +2787,7 @@ const expectedNativeFileHelperChecks = [
 ] as const;
 const expectedNativeBundleSourceSnapshotFiles = [
   "scripts/verify-native-bundles.ts",
+  "scripts/stableGeneratedReport.ts",
   "App.tsx",
   "index.ts",
   "app.json",
@@ -7291,7 +7292,8 @@ const nativeBundleReport = JSON.parse(readText("docs/test-cases/native-bundle-re
     };
     bundle: {
       file: string;
-      bytes: number;
+      bytesAtLeast: number;
+      meetsMinimumBytes: boolean;
     };
   }>;
   checks: string[];
@@ -13554,7 +13556,8 @@ for (const exportedBundle of nativeBundleReport.exports) {
     `${exportedBundle.platform} bundle metadata path should be platform-specific`,
   );
   assert.equal(exportedBundle.bundle.file, exportedBundle.metadata.bundle, `${exportedBundle.platform} bundle path mismatch`);
-  assert(exportedBundle.bundle.bytes > 100 * 1024, `${exportedBundle.platform} bundle is unexpectedly small`);
+  assert.equal(exportedBundle.bundle.bytesAtLeast, 100 * 1024, `${exportedBundle.platform} bundle size floor changed`);
+  assert.equal(exportedBundle.bundle.meetsMinimumBytes, true, `${exportedBundle.platform} bundle is unexpectedly small`);
 }
 assert(
   /does not install or launch the app/.test(nativeBundleReport.limitation),

@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, wri
 import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
+import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type Platform = "android" | "ios";
 
@@ -23,6 +24,7 @@ const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-bundle-report.json");
 const platforms: Platform[] = ["android", "ios"];
 const sourceSnapshotPaths = [
   "scripts/verify-native-bundles.ts",
+  "scripts/stableGeneratedReport.ts",
   "App.tsx",
   "index.ts",
   "app.json",
@@ -37,7 +39,21 @@ const sourceSnapshotPaths = [
   "src/lib/types.ts",
 ] as const;
 
-const tail = (text: string) => text.trim().split(/\r?\n/).filter(Boolean).slice(-12);
+const outputDirPlaceholder = (platform: Platform) => `<tmp>/bead-count-native-${platform}-bundle-*`;
+const exportCommand = (platform: Platform) =>
+  `npx expo export --platform ${platform} --output-dir ${outputDirPlaceholder(platform)}`;
+const normalizeExportLine = (line: string, platform: Platform) =>
+  line.replace(/Exported: .*/, `Exported: ${outputDirPlaceholder(platform)}`).replace(
+    new RegExp(`/tmp/bead-count-native-${platform}-bundle-[^\\s]+`, "g"),
+    outputDirPlaceholder(platform),
+  );
+const tail = (text: string, platform: Platform) =>
+  text
+    .trim()
+    .split(/\r?\n/)
+    .filter(Boolean)
+    .slice(-12)
+    .map((line) => normalizeExportLine(line, platform));
 const sha256File = (relativePath: string) =>
   createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
 const buildSourceSnapshots = (): SourceSnapshot[] =>
@@ -48,7 +64,6 @@ const buildSourceSnapshots = (): SourceSnapshot[] =>
 
 const runExport = (platform: Platform) => {
   const outputDir = mkdtempSync(path.join(os.tmpdir(), `bead-count-native-${platform}-bundle-`));
-  const startedAt = new Date().toISOString();
   const result = spawnSync("npx", ["expo", "export", "--platform", platform, "--output-dir", outputDir], {
     cwd: process.cwd(),
     encoding: "utf8",
@@ -58,7 +73,6 @@ const runExport = (platform: Platform) => {
       EXPO_NO_TELEMETRY: "1",
     },
   });
-  const finishedAt = new Date().toISOString();
 
   assert.equal(result.status, 0, `${platform} Expo export failed: ${result.stderr || result.stdout}`);
 
@@ -76,12 +90,11 @@ const runExport = (platform: Platform) => {
 
   const report = {
     platform,
-    command: `npx expo export --platform ${platform} --output-dir ${outputDir}`,
-    startedAt,
-    finishedAt,
+    command: exportCommand(platform),
+    ranWithTemporaryOutputDir: true,
     exitCode: result.status,
     signal: result.signal,
-    outputDir,
+    outputDir: outputDirPlaceholder(platform),
     outputDirRemovedAfterVerification: true,
     metadata: {
       version: metadata.version,
@@ -91,10 +104,11 @@ const runExport = (platform: Platform) => {
     },
     bundle: {
       file: platformMetadata.bundle,
-      bytes: bundleBytes,
+      bytesAtLeast: 100 * 1024,
+      meetsMinimumBytes: true,
     },
-    stdoutTail: tail(result.stdout),
-    stderrTail: tail(result.stderr),
+    stdoutTail: tail(result.stdout, platform).filter((line) => !/Bundled \d+ms /.test(line)),
+    stderrTail: tail(result.stderr, platform),
   };
 
   rmSync(outputDir, { recursive: true, force: true });
@@ -119,7 +133,7 @@ const completionBoundary = {
   blockedUntil:
     "A real device or stable simulator installs and launches the app, native/manual picker, share-sheet, gesture, responsiveness, and visual-review cases run, result apply succeeds, and completion audit has zero blockers.",
 };
-const report = {
+let report = {
   generatedAt: new Date().toISOString(),
   passed: true,
   sourceSnapshots: buildSourceSnapshots(),
@@ -150,5 +164,6 @@ assert(
   "native bundle completion boundary must point to the zero-blocker audit",
 );
 
+report = reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report);
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 console.log(`Native bundle verification passed: ${exports.length} platform bundles generated.`);

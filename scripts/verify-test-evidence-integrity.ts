@@ -122,11 +122,6 @@ const VOLATILE_GENERATED_AT_REPORT_SCRIPTS = [
     reason: "records local audit startedAt, finishedAt, per-step durations, and total duration",
   },
   {
-    file: "scripts/verify-native-bundles.ts",
-    category: "timed_build_run",
-    reason: "records Expo native bundle export attempts, temporary output directories, and command timing",
-  },
-  {
     file: "scripts/verify-native-direct-build-attempt.ts",
     category: "native_attempt_log",
     reason: "records native direct-build attempt state from the current workstation environment",
