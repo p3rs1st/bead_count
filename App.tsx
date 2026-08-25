@@ -2595,6 +2595,9 @@ function AppContent() {
         )
         : '';
       const statusMetaText = `${recognitionStatusLabel(pattern.recognitionStatus)}${pattern.recognitionStatus === 'success' ? ` · ${recognitionMethodLabel(pattern.recognition.method)}` : ''} · ${pattern.beads.length} 色 · ${pattern.status === 'deducted' ? '已扣减' : '未扣减'}`;
+      const patternRecognitionConfidenceText = pattern.recognitionStatus === 'success'
+        ? `识别可信度：${recognitionMethodLabel(pattern.recognition.method)} · ${recognitionConfidenceLabel(pattern.recognition.confidence)}`
+        : '';
       const stockStatusText = cardSummary.shortageCount && cardSummary.firstShortage
         ? `库存不足 ${cardSummary.shortageCount} 种 · 共缺 ${cardSummary.missingTotal} 个 · ${displayCode(cardSummary.firstShortage.bead.mard, cardSummary.firstShortage.bead.coco)} 缺 ${cardSummary.firstShortage.missing}`
         : '库存充足';
@@ -2701,6 +2704,7 @@ function AppContent() {
         deductedSummaryText: canRollback ? describeDeductedDeltas(pattern.deductedDeltas) : '',
         patternSearchMatchText,
         statusMetaText,
+        patternRecognitionConfidenceText,
         stockStatusText,
       };
     });
@@ -6702,6 +6706,7 @@ function AppContent() {
                     deductedSummaryText,
                     patternSearchMatchText,
                     statusMetaText,
+                    patternRecognitionConfidenceText,
                     stockStatusText,
                   }) => (
                     <View key={pattern.id} style={styles.patternCard}>
@@ -6716,6 +6721,9 @@ function AppContent() {
                       <View style={styles.patternBody}>
                         <Text style={styles.itemTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{pattern.name}</Text>
                         <Text style={styles.itemMeta} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{statusMetaText}</Text>
+                        {patternRecognitionConfidenceText ? (
+                          <Text style={styles.itemMeta} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{patternRecognitionConfidenceText}</Text>
+                        ) : null}
                         {patternSearchMatchText ? (
                           <Text style={styles.patternSearchMatchText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
                             {patternSearchMatchText}

@@ -442,6 +442,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
   "pattern-actions-report": [
     "pattern detail action entry through UI",
     "pattern list shows recognition method labels",
+    "pattern list shows recognition method and confidence",
     "pattern list shows total bead usage before opening detail",
     "pattern list shows stock readiness before opening the action dialog",
     "pattern list shows first missing color and amount before opening the action dialog",
@@ -3604,6 +3605,7 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
       "pattern detail and full-screen modals expose stable labels",
       "pattern detail action entry through UI",
       "pattern list shows recognition method labels",
+      "pattern list shows recognition method and confidence",
       "pattern list shows total bead usage before opening detail",
       "pattern list shows stock readiness before opening the action dialog",
       "pattern list shows first missing color and amount before opening the action dialog",

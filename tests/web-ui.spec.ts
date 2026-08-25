@@ -5287,6 +5287,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(patternFilterSummary).toContainText("合并制作库存充足");
   await expect(fillFilteredPatternShortageButton).toHaveAttribute("aria-disabled", "true");
   await expect(currentPatternList.getByText("库存充足图纸", { exact: true })).toBeVisible();
+  await expect(currentPatternList.getByText("识别可信度：色号栏 · 高可信", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "显示可开工图纸" }).click();
   await expect(operationNotice(page)).toContainText("图纸筛选已保持");
   await expect(operationNotice(page)).toContainText("已保持“可开工”，当前显示 1 张 / 总用量 20 个；只确认图纸列表视图，没有修改图纸、库存、账号数据或页面草稿。");
@@ -5304,6 +5305,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(patternFilterSummary).toContainText("合并制作缺 1 色 / 4 个 · M C5 / C H07 缺 4");
   await expect(fillFilteredPatternShortageButton).not.toHaveAttribute("aria-disabled", "true");
   await expect(page.getByText("库存不足图纸")).toBeVisible();
+  await expect(page.getByText("识别可信度：按格取色 · 中可信")).toBeVisible();
   await expect(page.getByText("库存充足图纸")).toHaveCount(0);
   await page.getByRole("button", { name: "显示识别异常图纸" }).click();
   await expect(patternFilterSummary).toContainText("当前筛选：识别异常 · 0 张 · 总用量 0 个");
@@ -5884,6 +5886,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
       checked: [
         "pattern detail action entry through UI",
         "pattern list shows recognition method labels",
+        "pattern list shows recognition method and confidence",
         "pattern list shows total bead usage before opening detail",
         "pattern list shows stock readiness before opening the action dialog",
         "pattern list shows first missing color and amount before opening the action dialog",

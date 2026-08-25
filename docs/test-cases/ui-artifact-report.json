@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-25T08:01:03.594Z",
+  "generatedAt": "2026-08-25T09:14:52.101Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "ca9576ebf2034e42053333d0ccf50521e1ab320c47b0181ca62279803af1c2c4"
+      "sha256": "d94c77c6acde9834e923713e46ec53e8087bbb07931083e6797b76107e2df0a9"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "c7e76f95613e07022209604c09dc6574c5a948846edb737d6d5c4507fe46b5f6"
+      "sha256": "9a4254a322ccb4c8379ae2919adf27b46a572e41ce40c783ef6928bfffa0967f"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "a93f2231dd99fb2afed2445924ea66b81ab69a5b6af8971a6210479a255e5830"
+      "sha256": "f7d66f896bf9d82ea0f58a8ca1928d6a9a631e0f93e428a364a6f6e70426dd11"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -39,7 +39,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 34937,
+      "bytes": 34115,
       "width": 1280,
       "height": 900
     },
@@ -47,7 +47,7 @@
       "file": "docs/test-cases/ui/desktop-accounts.png",
       "project": "desktop",
       "view": "accounts",
-      "bytes": 37544,
+      "bytes": 36702,
       "width": 1280,
       "height": 900
     },
@@ -63,7 +63,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 38409,
+      "bytes": 38550,
       "width": 1280,
       "height": 900
     },
@@ -79,7 +79,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 34686,
+      "bytes": 35001,
       "width": 1280,
       "height": 900
     },
@@ -95,7 +95,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-rerun.png",
       "project": "desktop",
       "view": "pattern-rerun",
-      "bytes": 38172,
+      "bytes": 38185,
       "width": 1280,
       "height": 900
     },
@@ -103,7 +103,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 125440,
+      "bytes": 125003,
       "width": 1280,
       "height": 900
     },
@@ -111,7 +111,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 28211,
+      "bytes": 27850,
       "width": 1280,
       "height": 900
     },
@@ -119,7 +119,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 75265,
+      "bytes": 70023,
       "width": 1081,
       "height": 1999
     },
@@ -127,7 +127,7 @@
       "file": "docs/test-cases/ui/mobile-accounts.png",
       "project": "mobile",
       "view": "accounts",
-      "bytes": 85802,
+      "bytes": 82837,
       "width": 1081,
       "height": 1999
     },
@@ -159,7 +159,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions.png",
       "project": "mobile",
       "view": "pattern-actions",
-      "bytes": 72409,
+      "bytes": 71561,
       "width": 1081,
       "height": 1999
     },
@@ -175,7 +175,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-rerun.png",
       "project": "mobile",
       "view": "pattern-rerun",
-      "bytes": 79592,
+      "bytes": 79755,
       "width": 1081,
       "height": 1999
     },
@@ -191,7 +191,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import.png",
       "project": "mobile",
       "view": "backup-import",
-      "bytes": 65211,
+      "bytes": 64982,
       "width": 1081,
       "height": 1999
     }
@@ -241,7 +241,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 161,
+      "checkedCount": 162,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -391,7 +391,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 161,
+      "checkedCount": 162,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -1970,6 +1970,7 @@
           "pattern detail and full-screen modals expose stable labels",
           "pattern detail action entry through UI",
           "pattern list shows recognition method labels",
+          "pattern list shows recognition method and confidence",
           "pattern list shows total bead usage before opening detail",
           "pattern list shows stock readiness before opening the action dialog",
           "pattern list shows first missing color and amount before opening the action dialog",
