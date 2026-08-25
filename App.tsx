@@ -2344,6 +2344,14 @@ function AppContent() {
   const dataSummaryPatternUsageText = `${activeData.patterns.length} 张 / ${activePatternBeadTotal} 个`;
   const dataSummaryPatternStatusText = `可开工 ${activeReadyPatternCount} 张 / 需补货 ${activeShortagePatternCount} 张`;
   const dataSummaryLowStockText = `${lowStockTotal} 色 / 需补 ${lowStockReplenishTotal} 个`;
+  const inventoryTabMetaLabel = activeData.inventory.length
+    ? lowStockReplenishTotal > 0
+      ? `${activeData.inventory.length} 色 · 补 ${lowStockReplenishTotal}`
+      : lowStockTotal > 0
+        ? `${activeData.inventory.length} 色 · 预警`
+        : `${activeData.inventory.length} 色`
+    : '0 色';
+  const inventoryTabAccessibilityLabel = `${activeData.inventory.length} 色库存，${totalBeads} 个拼豆，${headerLowStockSummaryText}`;
   const dataImportTargetText = `导入目标：${activeAccountName}`;
   const hasDataImportBackupContent = activeData.inventory.length > 0 || activeData.patterns.length > 0;
   const dataImportBackupReadinessText = hasDataImportBackupContent
@@ -2357,8 +2365,8 @@ function AppContent() {
   const patternImportTargetHintText = `图纸会新增到当前账号 ${activeAccountName}；识别只统计用量，不会立即扣减库存或影响其它账号。`;
   const tabSummaries: Record<Tab, { label: string; accessibilityLabel: string }> = {
     inventory: {
-      label: `${activeData.inventory.length} 色`,
-      accessibilityLabel: `${activeData.inventory.length} 色库存，${totalBeads} 个拼豆`,
+      label: inventoryTabMetaLabel,
+      accessibilityLabel: inventoryTabAccessibilityLabel,
     },
     patterns: {
       label: activeShortagePatternCount ? `缺 ${activeShortagePatternCount}` : `图 ${activeData.patterns.length}`,

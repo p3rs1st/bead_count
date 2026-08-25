@@ -1465,7 +1465,7 @@ const contracts: FeedbackContract[] = [
       { file: "tests/web-ui.spec.ts", snippet: "await expect(page.getByRole(\"button\", { name: \"显示缺货颜色\" })).toContainText(\"缺货 0\");" },
       { file: "tests/web-ui.spec.ts", snippet: "await expect(page.getByRole(\"button\", { name: \"显示识别异常图纸\" })).toContainText(\"识别异常 0\");" },
       { file: "tests/web-ui.spec.ts", snippet: "await expect(operationNotice(page)).toContainText(\"页面已保持\");" },
-      { file: "tests/web-ui.spec.ts", snippet: "await expect(operationNotice(page)).toContainText(\"已保持“库存”页，3 色库存，45 个拼豆；只确认当前工作区，库存、图纸、账号数据和页面草稿均未改变。\");" },
+      { file: "tests/web-ui.spec.ts", snippet: "await expect(operationNotice(page)).toContainText(\"已保持“库存”页，3 色库存，45 个拼豆，预警 2 色 / 无需补货；只确认当前工作区，库存、图纸、账号数据和页面草稿均未改变。\");" },
       { file: "tests/web-ui.spec.ts", snippet: "await expect(operationNotice(page)).toContainText(\"页面已切换\");" },
       { file: "tests/web-ui.spec.ts", snippet: "await expect(operationNotice(page)).toContainText(\"已切到“账号”页，4 个账号；只切换工作区，库存、图纸、账号数据和页面草稿均未改变。\");" },
       { file: "App.tsx", snippet: "const accountMainBusyActionText = busy === '整理账号' ? '整理中' : busy === '保存账号' ? '保存中' : '处理中';" },

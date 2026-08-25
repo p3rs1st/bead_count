@@ -869,6 +869,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "data screen action layout",
     "data screen empty-account import readiness guidance layout",
     "accounts screen action layout",
+    "bottom inventory tab shows low-stock replenishment pressure",
     "visible interactive touch target sizes",
     "interactive element overlap",
     "visible text contrast against rendered backgrounds",

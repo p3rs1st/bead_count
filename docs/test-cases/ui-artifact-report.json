@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-24T23:43:43.893Z",
+  "generatedAt": "2026-08-25T00:57:39.673Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "f290b436a052462ba1469e2f4149c61d6c3c40bd01dfd88fe76c8bc39f4821b4"
+      "sha256": "9b39ed510d97c82c47856970fb4622c426a2e30ac52d9ae3ad88bd210375e404"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "3d9688e8f363d08c588408a001a9781faa0b3cbdb88dbf005767d4e663610976"
+      "sha256": "ced030a46abec10c75249f0a00b0a5a9eda0bd34f23e1a3c497812a220f6c4d7"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "0e870df86732c0bb61042eb7f5dda131e0f716a9e9f46e2c598fdab4b44e90b6"
+      "sha256": "bd36e572b2ed47221796532345680528eb19d0531473dfd292fef2ec6d05f9a2"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -47,7 +47,7 @@
       "file": "docs/test-cases/ui/desktop-accounts.png",
       "project": "desktop",
       "view": "accounts",
-      "bytes": 35670,
+      "bytes": 36253,
       "width": 1280,
       "height": 900
     },
@@ -55,7 +55,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions.png",
       "project": "desktop",
       "view": "direct-actions",
-      "bytes": 36281,
+      "bytes": 36560,
       "width": 1280,
       "height": 900
     },
@@ -63,7 +63,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 36616,
+      "bytes": 38061,
       "width": 1280,
       "height": 900
     },
@@ -71,7 +71,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 34999,
+      "bytes": 35249,
       "width": 1280,
       "height": 900
     },
@@ -79,7 +79,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 34354,
+      "bytes": 34609,
       "width": 1280,
       "height": 900
     },
@@ -87,7 +87,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 27437,
+      "bytes": 27432,
       "width": 1280,
       "height": 900
     },
@@ -95,7 +95,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-rerun.png",
       "project": "desktop",
       "view": "pattern-rerun",
-      "bytes": 36718,
+      "bytes": 37178,
       "width": 1280,
       "height": 900
     },
@@ -111,7 +111,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 27365,
+      "bytes": 27576,
       "width": 1280,
       "height": 900
     },
@@ -127,7 +127,7 @@
       "file": "docs/test-cases/ui/mobile-accounts.png",
       "project": "mobile",
       "view": "accounts",
-      "bytes": 82865,
+      "bytes": 84970,
       "width": 1081,
       "height": 1999
     },
@@ -135,7 +135,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions.png",
       "project": "mobile",
       "view": "direct-actions",
-      "bytes": 73841,
+      "bytes": 74771,
       "width": 1081,
       "height": 1999
     },
@@ -143,7 +143,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 84893,
+      "bytes": 87404,
       "width": 1081,
       "height": 1999
     },
@@ -151,7 +151,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 82073,
+      "bytes": 82721,
       "width": 1081,
       "height": 1999
     },
@@ -159,7 +159,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions.png",
       "project": "mobile",
       "view": "pattern-actions",
-      "bytes": 70053,
+      "bytes": 70592,
       "width": 1081,
       "height": 1999
     },
@@ -175,7 +175,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-rerun.png",
       "project": "mobile",
       "view": "pattern-rerun",
-      "bytes": 76102,
+      "bytes": 77068,
       "width": 1081,
       "height": 1999
     },
@@ -191,7 +191,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import.png",
       "project": "mobile",
       "view": "backup-import",
-      "bytes": 63778,
+      "bytes": 64330,
       "width": 1081,
       "height": 1999
     }
@@ -341,7 +341,7 @@
       "file": "docs/test-cases/ui/desktop-layout-audit-report.json",
       "project": "desktop",
       "kind": "layout-audit-report",
-      "checkedCount": 11,
+      "checkedCount": 12,
       "hasConsoleErrorsField": true,
       "hasConsoleWarningsField": true,
       "hasDialogMessagesField": false,
@@ -491,7 +491,7 @@
       "file": "docs/test-cases/ui/mobile-layout-audit-report.json",
       "project": "mobile",
       "kind": "layout-audit-report",
-      "checkedCount": 11,
+      "checkedCount": 12,
       "hasConsoleErrorsField": true,
       "hasConsoleWarningsField": true,
       "hasDialogMessagesField": false,

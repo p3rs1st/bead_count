@@ -1925,7 +1925,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByRole("button", { name: "显示库存充足颜色" })).toContainText("充足 1");
   await page.getByText("库存", { exact: true }).click();
   await expect(operationNotice(page)).toContainText("页面已保持");
-  await expect(operationNotice(page)).toContainText("已保持“库存”页，3 色库存，45 个拼豆；只确认当前工作区，库存、图纸、账号数据和页面草稿均未改变。");
+  await expect(operationNotice(page)).toContainText("已保持“库存”页，3 色库存，45 个拼豆，预警 2 色 / 无需补货；只确认当前工作区，库存、图纸、账号数据和页面草稿均未改变。");
   const inventorySearchInput = textInputByLabel(page, "搜索库存色号");
   const clearInventorySearchButton = getInventorySearchClearButton(page);
   const resetInventoryListViewButton = getInventoryResetButton(page);
@@ -5022,6 +5022,7 @@ test("key screens pass automated layout quality checks", async ({ page, consoleD
   await expect(page.getByLabel("当前账号总览")).toContainText("图纸账号 · 3 色 · 76 个 · 低库存 1 色 / 需补 4 个");
   await expect(page.getByLabel("当前账号总览")).toContainText("图纸 2 张 / 30 个");
   await expect(page.getByLabel("当前账号总览")).toContainText("可开工 1 张 / 需补货 1 张");
+  await expect(page.getByRole("button", { name: /切换到库存页.*3 色库存，76 个拼豆，低库存 1 色 \/ 需补 4 个/ })).toContainText("3 色 · 补 4");
   issues.push(...await runLayoutAudit(page, "inventory"));
 
   await page.getByText("图纸", { exact: true }).click();
@@ -5082,6 +5083,7 @@ test("key screens pass automated layout quality checks", async ({ page, consoleD
       "data screen action layout",
       "data screen empty-account import readiness guidance layout",
       "accounts screen action layout",
+      "bottom inventory tab shows low-stock replenishment pressure",
       "visible interactive touch target sizes",
       "interactive element overlap",
       "visible text contrast against rendered backgrounds",
