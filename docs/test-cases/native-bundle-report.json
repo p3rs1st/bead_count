@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-25T21:51:40.795Z",
+  "generatedAt": "2026-08-25T22:49:01.619Z",
   "passed": true,
   "sourceSnapshots": [
     {
@@ -12,7 +12,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "f75b4b30bd690f39251647289b079792eda819069613d19b7518e087a2b23299"
+      "sha256": "4a081db575290d17851264580a3908575be87ef02f83a5694981f850b664fd6d"
     },
     {
       "file": "index.ts",
@@ -40,7 +40,7 @@
     },
     {
       "file": "src/lib/inventory.ts",
-      "sha256": "aa474f7fda15da9bf9292800f7ae121eb2e9075df43abe03abd3aa6b37572139"
+      "sha256": "25abcbd18dddbdf6ce02bc00cd08c7f5bd45bf84f10f04d007b8b60073472338"
     },
     {
       "file": "src/lib/palette.ts",
@@ -71,18 +71,23 @@
       "metadata": {
         "version": 0,
         "bundler": "metro",
-        "bundle": "_expo/static/js/android/index-d3f31ae2bc7536dba439bd8bc2898b2b.hbc",
+        "bundle": "_expo/static/js/android/index-7422e80e1cad16fcf9c348dca6fc3685.hbc",
         "assetCount": 0
       },
       "bundle": {
-        "file": "_expo/static/js/android/index-d3f31ae2bc7536dba439bd8bc2898b2b.hbc",
+        "file": "_expo/static/js/android/index-7422e80e1cad16fcf9c348dca6fc3685.hbc",
         "bytesAtLeast": 102400,
         "meetsMinimumBytes": true
       },
       "stdoutTail": [
-        "Starting Metro Bundler",
+        "| (node:848936) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.",
+        "| (Use `node --trace-warnings ...` to show where the warning was created)",
+        "| (node:848936) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.",
+        "| (Use `node --trace-warnings ...` to show where the warning was created)",
+        "| (node:848936) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.",
+        "| (Use `node --trace-warnings ...` to show where the warning was created)",
         "› android bundles (1):",
-        "_expo/static/js/android/index-d3f31ae2bc7536dba439bd8bc2898b2b.hbc (3.5MB)",
+        "_expo/static/js/android/index-7422e80e1cad16fcf9c348dca6fc3685.hbc (3.5MB)",
         "› Files (1):",
         "metadata.json (150B)",
         "Exported: <tmp>/bead-count-native-android-bundle-*"
@@ -100,18 +105,23 @@
       "metadata": {
         "version": 0,
         "bundler": "metro",
-        "bundle": "_expo/static/js/ios/index-a4b349d01bb2716e60a14bfdfc3260a7.hbc",
+        "bundle": "_expo/static/js/ios/index-f1469c79c3982197c5cd0a88d8bc6653.hbc",
         "assetCount": 0
       },
       "bundle": {
-        "file": "_expo/static/js/ios/index-a4b349d01bb2716e60a14bfdfc3260a7.hbc",
+        "file": "_expo/static/js/ios/index-f1469c79c3982197c5cd0a88d8bc6653.hbc",
         "bytesAtLeast": 102400,
         "meetsMinimumBytes": true
       },
       "stdoutTail": [
-        "Starting Metro Bundler",
+        "| (node:849221) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.",
+        "| (Use `node --trace-warnings ...` to show where the warning was created)",
+        "| (node:849221) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.",
+        "| (Use `node --trace-warnings ...` to show where the warning was created)",
+        "| (node:849221) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.",
+        "| (Use `node --trace-warnings ...` to show where the warning was created)",
         "› ios bundles (1):",
-        "_expo/static/js/ios/index-a4b349d01bb2716e60a14bfdfc3260a7.hbc (3.5MB)",
+        "_expo/static/js/ios/index-f1469c79c3982197c5cd0a88d8bc6653.hbc (3.5MB)",
         "› Files (1):",
         "metadata.json (142B)",
         "Exported: <tmp>/bead-count-native-ios-bundle-*"

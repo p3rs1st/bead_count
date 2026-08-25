@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-08-25T21:28:09.219Z",
+  "generatedAt": "2026-08-25T22:38:24.700Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "def6332676131de9defa45fbb747f4eccd7f5cff3a681218c18dd7fe6e768120"
+      "sha256": "1bf45f5cd2c267dea4b9af4d39bdb54fed775c72838bf8472e242c7aca1df953"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -12,11 +12,15 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "f75b4b30bd690f39251647289b079792eda819069613d19b7518e087a2b23299"
+      "sha256": "4a081db575290d17851264580a3908575be87ef02f83a5694981f850b664fd6d"
     },
     {
       "file": "src/lib/files.ts",
       "sha256": "25f2718479922207aae18762f9fed16b79fdc912918c23a28d1c7ac21a7c2407"
+    },
+    {
+      "file": "src/lib/inventory.ts",
+      "sha256": "25abcbd18dddbdf6ce02bc00cd08c7f5bd45bf84f10f04d007b8b60073472338"
     },
     {
       "file": "src/lib/storage.ts",
@@ -24,7 +28,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "9da0276aa04911a4ebac3e6f26d2c8c6e279d8ba624f0807f1ee94055a149763"
+      "sha256": "078deaa780274e4ae288f3dcd3cddf21c2b99a54409b746701610752f052f446"
     }
   ],
   "summary": {
@@ -35,9 +39,9 @@
     "runBusyCompletionFeedbackCount": 25,
     "paintBeforeWorkStepCount": 2,
     "paintBeforeWorkSnippetCount": 13,
-    "sourceCheckCount": 2109,
+    "sourceCheckCount": 2117,
     "reportReferenceCount": 112,
-    "checkedItemCount": 556
+    "checkedItemCount": 558
   },
   "contracts": [
     {
@@ -360,7 +364,7 @@
     {
       "id": "pattern-import-feedback",
       "requirement": "Pattern import exposes selection, preparation, recognition, and save-result busy phases with success or failure notices without mutating active account data on failures.",
-      "sourceCheckCount": 69,
+      "sourceCheckCount": 77,
       "reportEvidence": [
         {
           "reports": [
@@ -381,6 +385,8 @@
             "pattern import save failure preserves active account data snapshot",
             "pattern import button recovers after save failure",
             "pattern import succeeds after save failure retry",
+            "pattern import recognition failure keeps the in-page pattern retryable when failure-state save fails",
+            "persisted interrupted pattern recognition is recovered as failed on reload",
             "legend-usage recognition note states the labeled color table took priority over grid-color estimation",
             "invalid pattern image shows failure notice and clears busy state",
             "invalid pattern image preserves active account data snapshot",

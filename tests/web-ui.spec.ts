@@ -16,6 +16,13 @@ const GENERATED_LEGEND_PATTERN_PATH = path.join(
   "patterns",
   "generated-legend-priority-pattern.jpg",
 );
+const GENERATED_INCOMPLETE_LEGEND_PATTERN_PATH = path.join(
+  process.cwd(),
+  "docs",
+  "test-cases",
+  "patterns",
+  "generated-incomplete-legend-pattern.jpg",
+);
 const GENERATED_GRID_PATTERN_PATH = path.join(
   process.cwd(),
   "docs",
@@ -614,22 +621,25 @@ const replaceInputValue = async (input: Locator, value: string) => {
   }
   await expect(input).toHaveValue(value);
 };
-const failNextStateSave = async (page: Page, errorMessage: string) => {
-  await page.evaluate(({ storageKey, message }) => {
+const failNthStateSave = async (page: Page, failureNumber: number, errorMessage: string) => {
+  await page.evaluate(({ storageKey, message, failAt }) => {
     const originalSetItem = Storage.prototype.setItem;
-    let failNextStateSave = true;
+    let stateSaveCount = 0;
     (window as typeof window & { __restoreBeadCountSetItem?: () => void }).__restoreBeadCountSetItem = () => {
       Storage.prototype.setItem = originalSetItem;
     };
     Storage.prototype.setItem = function setItemWithOneFailure(key: string, value: string) {
-      if (failNextStateSave && key === storageKey) {
-        failNextStateSave = false;
+      if (key === storageKey) {
+        stateSaveCount += 1;
+      }
+      if (key === storageKey && stateSaveCount === failAt) {
         throw new Error(message);
       }
       return originalSetItem.call(this, key, value);
     };
-  }, { storageKey: STORAGE_KEY, message: errorMessage });
+  }, { storageKey: STORAGE_KEY, message: errorMessage, failAt: failureNumber });
 };
+const failNextStateSave = async (page: Page, errorMessage: string) => failNthStateSave(page, 1, errorMessage);
 const restoreStateSave = async (page: Page) => {
   await page.evaluate(() => {
     (window as typeof window & { __restoreBeadCountSetItem?: () => void }).__restoreBeadCountSetItem?.();
@@ -3823,6 +3833,47 @@ test("pattern image import recognizes a local file from the web picker", async (
   await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforePatternSaveFailure);
   await restoreStateSave(page);
 
+  await patternNameInput.fill("半失败图纸");
+  await failNthStateSave(page, 2, "模拟识别失败状态保存失败");
+  const failedStatusSaveChooserPromise = page.waitForEvent("filechooser");
+  await page.getByRole("button", { name: "选择图纸图片并识别到默认账号" }).click();
+  await (await failedStatusSaveChooserPromise).setFiles(GENERATED_INCOMPLETE_LEGEND_PATTERN_PATH);
+  await expect(operationNotice(page)).toContainText("图纸识别失败");
+  await expect(operationNotice(page)).toContainText("图纸色号栏识别不完整");
+  await expect(operationNotice(page)).toContainText("已把当前页面中的图纸标记为识别失败，可重新识别或删除");
+  await expect(operationNotice(page)).toContainText("失败状态暂未保存到本地存档：模拟识别失败状态保存失败");
+  await expect(page.getByText("半失败图纸", { exact: true })).toBeVisible();
+  await expect(page.getByText("识别失败 · 0 色 · 未扣减")).toBeVisible();
+  await expect(page.getByText("半失败图纸 识别失败。图纸色号栏识别不完整")).toBeVisible();
+  await expect(page.getByLabel("半失败图纸 正在识别色号用量")).toHaveCount(0);
+  await expect(patternActionButton(page, "半失败图纸", "重新识别")).toContainText("重识别");
+  await expect(page.evaluate((storageKey: string) => {
+    const saved = JSON.parse(window.localStorage.getItem(storageKey) ?? "{}") as {
+      activeAccountId?: string;
+      dataByAccount?: Record<string, { patterns?: Array<{ name?: string; recognitionStatus?: string }> }>;
+    };
+    return saved.dataByAccount?.[saved.activeAccountId as string]?.patterns
+      ?.find((pattern) => pattern.name === "半失败图纸")?.recognitionStatus;
+  }, STORAGE_KEY)).resolves.toBe("recognizing");
+  await restoreStateSave(page);
+  await page.reload();
+  await page.getByText("图纸", { exact: true }).click();
+  await expect(page.getByText("半失败图纸", { exact: true })).toBeVisible();
+  await expect(page.getByText("识别失败 · 0 色 · 未扣减")).toBeVisible();
+  await expect(page.getByText("上次识别未完成，已标记为识别失败，可重新识别或删除。")).toBeVisible();
+  await expect(page.evaluate((storageKey: string) => {
+    const saved = JSON.parse(window.localStorage.getItem(storageKey) ?? "{}") as {
+      activeAccountId?: string;
+      dataByAccount?: Record<string, { patterns?: Array<{ name?: string; recognitionStatus?: string; recognition?: { note?: string } }> }>;
+    };
+    return saved.dataByAccount?.[saved.activeAccountId as string]?.patterns
+      ?.find((pattern) => pattern.name === "半失败图纸");
+  }, STORAGE_KEY)).resolves.toMatchObject({
+    recognitionStatus: "failed",
+    recognition: { note: "上次识别未完成，已标记为识别失败，可重新识别或删除。" },
+  });
+
+  await patternNameInput.fill("Web 导入图纸");
   const fileChooserPromise = page.waitForEvent("filechooser");
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-file-stage-delay-ms", "3000"));
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-busy-stage-delay-ms", "3000"));
@@ -3874,7 +3925,7 @@ test("pattern image import recognizes a local file from the web picker", async (
   await expect(page.getByText("图片加载失败")).toHaveCount(0);
   await getPatternResetButton(page).first().click();
   await expect(patternSearchInput).toHaveValue("");
-  await expect(patternFilterSummary).toContainText("当前筛选：全部 · 1 张 · 总用量 32 个");
+  await expect(patternFilterSummary).toContainText("当前筛选：全部 · 2 张 · 总用量 32 个");
   await patternNameInput.fill("重试图纸");
   await expect(page.getByText("图片加载失败")).toHaveCount(0);
   const retryFileChooserPromise = page.waitForEvent("filechooser");
@@ -3928,6 +3979,8 @@ test("pattern image import recognizes a local file from the web picker", async (
         "pattern import save failure preserves active account data snapshot",
         "pattern import button recovers after save failure",
         "pattern import succeeds after save failure retry",
+        "pattern import recognition failure keeps the in-page pattern retryable when failure-state save fails",
+        "persisted interrupted pattern recognition is recovered as failed on reload",
         "invalid pattern image shows failure notice and clears busy state",
         "invalid pattern image preserves active account data snapshot",
         "invalid pattern image import button recovers after failure",

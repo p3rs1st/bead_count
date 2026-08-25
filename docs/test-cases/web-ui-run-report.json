@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-25T21:25:24.330Z",
+  "generatedAt": "2026-08-25T22:38:13.460Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-web-ui-run.ts",
-      "sha256": "e32d317aff69f2c922735318578c19848e15e3dbf16a81fcd0a7196b4833ec69"
+      "sha256": "565b159efe9f50b8287d9a0376cc38cdad20cf2ea1b1a8d83f36d863fd5fadc4"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,11 +11,11 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "f75b4b30bd690f39251647289b079792eda819069613d19b7518e087a2b23299"
+      "sha256": "4a081db575290d17851264580a3908575be87ef02f83a5694981f850b664fd6d"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "9da0276aa04911a4ebac3e6f26d2c8c6e279d8ba624f0807f1ee94055a149763"
+      "sha256": "078deaa780274e4ae288f3dcd3cddf21c2b99a54409b746701610752f052f446"
     },
     {
       "file": "playwright.config.ts",
@@ -27,7 +27,7 @@
     },
     {
       "file": "src/lib/inventory.ts",
-      "sha256": "aa474f7fda15da9bf9292800f7ae121eb2e9075df43abe03abd3aa6b37572139"
+      "sha256": "25abcbd18dddbdf6ce02bc00cd08c7f5bd45bf84f10f04d007b8b60073472338"
     },
     {
       "file": "src/lib/files.ts",
@@ -492,7 +492,7 @@
     "rowCount": 7,
     "expectedProjectCount": 2,
     "expectedReportReferenceCount": 26,
-    "expectedCheckedItemReferenceCount": 136,
+    "expectedCheckedItemReferenceCount": 140,
     "status": "passed",
     "limitation": "This saved Web UI evidence gate verifies generated Playwright UI report checked items. It does not replace native picker, share-sheet, gesture, responsiveness, or real-device visual-review evidence."
   },
@@ -602,6 +602,8 @@
         "pattern import completion notice shows recognition method",
         "pattern import save failure preserves name and leaves no pattern record",
         "pattern import succeeds after save failure retry",
+        "pattern import recognition failure keeps the in-page pattern retryable when failure-state save fails",
+        "persisted interrupted pattern recognition is recovered as failed on reload",
         "invalid pattern image shows failure notice and clears busy state",
         "real downloaded WebP pattern opens from the web file picker",
         "visible completion notice after real WebP pattern import",
@@ -616,7 +618,7 @@
       ],
       "expectedProjectCount": 2,
       "expectedReportCount": 8,
-      "expectedCheckedItemCount": 12,
+      "expectedCheckedItemCount": 14,
       "checkedByReport": [
         {
           "project": "desktop",
@@ -627,7 +629,7 @@
             "desktop-failed-pattern-rerun-report.json"
           ],
           "reportCount": 4,
-          "checkedItemCount": 76,
+          "checkedItemCount": 78,
           "status": "passed"
         },
         {
@@ -639,7 +641,7 @@
             "mobile-failed-pattern-rerun-report.json"
           ],
           "reportCount": 4,
-          "checkedItemCount": 76,
+          "checkedItemCount": 78,
           "status": "passed"
         }
       ],

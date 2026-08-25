@@ -20,10 +20,10 @@ type FeedbackContract = {
   id: string;
   requirement: string;
   sourceChecks: Array<({
-    file: "App.tsx" | "src/lib/files.ts" | "src/lib/storage.ts" | "tests/web-ui.spec.ts";
+    file: "App.tsx" | "src/lib/files.ts" | "src/lib/storage.ts" | "src/lib/inventory.ts" | "tests/web-ui.spec.ts";
     snippet: string;
   } | {
-    file: "App.tsx" | "src/lib/files.ts" | "src/lib/storage.ts" | "tests/web-ui.spec.ts";
+    file: "App.tsx" | "src/lib/files.ts" | "src/lib/storage.ts" | "src/lib/inventory.ts" | "tests/web-ui.spec.ts";
     absentSnippet: string;
   })>;
   reportEvidence: ReportEvidence[];
@@ -58,6 +58,7 @@ const sourceSnapshotPaths = [
   "scripts/stableGeneratedReport.ts",
   "App.tsx",
   "src/lib/files.ts",
+  "src/lib/inventory.ts",
   "src/lib/storage.ts",
   "tests/web-ui.spec.ts",
 ] as const;
@@ -73,11 +74,13 @@ const buildSourceSnapshots = () =>
 
 const appSource = readText("App.tsx");
 const fileToolsSource = readText("src/lib/files.ts");
+const inventorySource = readText("src/lib/inventory.ts");
 const storageSource = readText("src/lib/storage.ts");
 const webTestSource = readText("tests/web-ui.spec.ts");
 const sourceByFile = {
   "App.tsx": appSource,
   "src/lib/files.ts": fileToolsSource,
+  "src/lib/inventory.ts": inventorySource,
   "src/lib/storage.ts": storageSource,
   "tests/web-ui.spec.ts": webTestSource,
 };
@@ -2372,9 +2375,17 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "? `已清空待导入图纸名称，已丢弃“${discardedPatternName}”草稿；只清空待导入图纸名称，图纸列表、图纸搜索筛选、库存和库存输入草稿均未改变。`" },
       { file: "App.tsx", snippet: "notify(`${patternDisplayName} 识别成功`, `识别方式：${recognitionMethod} · 可信度：${recognitionConfidenceLabel(recognition.confidence)} · 识别到 ${recognition.beads.length} 种颜色、${recognizedBeadTotal} 个图纸用量；仅保存图纸识别结果，不会扣减库存、切换账号或修改其他图纸。`);" },
       { file: "App.tsx", snippet: "notify('图纸识别失败', `${message}。未扣减库存、未切换账号或修改其他图纸；如果图纸已加入列表，会保留为识别失败并可重新识别或删除。`, 'error');" },
+      { file: "App.tsx", snippet: "replaceAccountPatternsLocally(importedPatternAccountId, nextPatterns);" },
+      { file: "App.tsx", snippet: "失败状态暂未保存到本地存档" },
+      { file: "src/lib/inventory.ts", snippet: "const normalizePatternRecognitionStatus = (status: unknown, beads: PatternBead[]): PatternRecognitionStatus => {" },
+      { file: "src/lib/inventory.ts", snippet: "if (status === \"recognizing\") {\n    return beads.length ? \"success\" : \"failed\";" },
+      { file: "src/lib/inventory.ts", snippet: "return \"上次识别未完成，已标记为识别失败，可重新识别或删除。\";" },
       { file: "tests/web-ui.spec.ts", snippet: "pattern import start notice explains account-scoped background recognition before completion" },
       { file: "tests/web-ui.spec.ts", snippet: "pattern import selection start notice explains account scope and cancellation safety" },
       { file: "tests/web-ui.spec.ts", snippet: "await expect(operationNotice(page)).toContainText(\"未扣减库存、未切换账号或修改其他图纸\");" },
+      { file: "tests/web-ui.spec.ts", snippet: "await failNthStateSave(page, 2, \"模拟识别失败状态保存失败\");" },
+      { file: "tests/web-ui.spec.ts", snippet: "await expect(operationNotice(page)).toContainText(\"已把当前页面中的图纸标记为识别失败，可重新识别或删除\");" },
+      { file: "tests/web-ui.spec.ts", snippet: "await expect(page.getByText(\"上次识别未完成，已标记为识别失败，可重新识别或删除。\")).toBeVisible();" },
       { file: "tests/web-ui.spec.ts", snippet: "pattern name input can be cleared before import" },
       { file: "tests/web-ui.spec.ts", snippet: "pattern name clear keeps pattern search filters and inventory drafts unchanged" },
       { file: "tests/web-ui.spec.ts", snippet: "pattern name clear also clears stale failure panel" },
@@ -2408,6 +2419,8 @@ const contracts: FeedbackContract[] = [
           "pattern import save failure preserves active account data snapshot",
           "pattern import button recovers after save failure",
           "pattern import succeeds after save failure retry",
+          "pattern import recognition failure keeps the in-page pattern retryable when failure-state save fails",
+          "persisted interrupted pattern recognition is recovered as failed on reload",
           "legend-usage recognition note states the labeled color table took priority over grid-color estimation",
           "invalid pattern image shows failure notice and clears busy state",
           "invalid pattern image preserves active account data snapshot",

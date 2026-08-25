@@ -71,6 +71,25 @@ const recognitionStatuses = new Set<PatternRecognitionStatus>(["unrecognized", "
 const recognitionMethods = new Set<PatternRecognitionMethod>(["legend-usage", "grid-color-count", "pixel-color-cluster"]);
 const recognitionConfidences = new Set<Pattern["recognition"]["confidence"]>(["low", "medium", "high"]);
 
+const normalizePatternRecognitionStatus = (status: unknown, beads: PatternBead[]): PatternRecognitionStatus => {
+  if (status === "recognizing") {
+    return beads.length ? "success" : "failed";
+  }
+  if (recognitionStatuses.has(status as PatternRecognitionStatus)) {
+    return status as PatternRecognitionStatus;
+  }
+  return beads.length ? "success" : "unrecognized";
+};
+
+const normalizePatternRecognitionNote = (pattern: Pattern, recognitionStatus: PatternRecognitionStatus) => {
+  if (pattern.recognitionStatus === "recognizing" && recognitionStatus === "failed") {
+    return "上次识别未完成，已标记为识别失败，可重新识别或删除。";
+  }
+  return typeof pattern.recognition?.note === "string" && pattern.recognition.note.trim()
+    ? pattern.recognition.note
+    : "历史图纸记录。";
+};
+
 export const buildBeadDelta = (
   mard: unknown,
   coco: unknown,
@@ -273,21 +292,16 @@ export const sanitizePattern = (pattern: Pattern): Pattern => {
   const deductedDeltas = status === "deducted"
     ? sanitizeDeductedDeltas(pattern.deductedDeltas, beads)
     : [];
+  const recognitionStatus = normalizePatternRecognitionStatus(pattern.recognitionStatus, beads);
   return {
     ...pattern,
     beads,
     status,
     deductedDeltas: deductedDeltas.length ? deductedDeltas : undefined,
-    recognitionStatus: recognitionStatuses.has(pattern.recognitionStatus)
-      ? pattern.recognitionStatus
-      : beads.length
-        ? "success"
-        : "unrecognized",
+    recognitionStatus,
     recognition: {
       confidence: recognitionConfidences.has(pattern.recognition?.confidence) ? pattern.recognition.confidence : "low",
-      note: typeof pattern.recognition?.note === "string" && pattern.recognition.note.trim()
-        ? pattern.recognition.note
-        : "历史图纸记录。",
+      note: normalizePatternRecognitionNote(pattern, recognitionStatus),
       method: recognitionMethods.has(pattern.recognition?.method as PatternRecognitionMethod)
         ? pattern.recognition?.method
         : undefined,
@@ -301,21 +315,16 @@ export const sanitizePatternResponsive = async (pattern: Pattern): Promise<Patte
   const deductedDeltas = status === "deducted"
     ? await sanitizeDeductedDeltasResponsive(pattern.deductedDeltas, beads)
     : [];
+  const recognitionStatus = normalizePatternRecognitionStatus(pattern.recognitionStatus, beads);
   return {
     ...pattern,
     beads,
     status,
     deductedDeltas: deductedDeltas.length ? deductedDeltas : undefined,
-    recognitionStatus: recognitionStatuses.has(pattern.recognitionStatus)
-      ? pattern.recognitionStatus
-      : beads.length
-        ? "success"
-        : "unrecognized",
+    recognitionStatus,
     recognition: {
       confidence: recognitionConfidences.has(pattern.recognition?.confidence) ? pattern.recognition.confidence : "low",
-      note: typeof pattern.recognition?.note === "string" && pattern.recognition.note.trim()
-        ? pattern.recognition.note
-        : "历史图纸记录。",
+      note: normalizePatternRecognitionNote(pattern, recognitionStatus),
       method: recognitionMethods.has(pattern.recognition?.method as PatternRecognitionMethod)
         ? pattern.recognition?.method
         : undefined,

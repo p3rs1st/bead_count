@@ -4714,19 +4714,13 @@ function AppContent() {
               note: `${item.name} 识别失败。${message}`,
             },
           }));
-          await updateState((current) => {
-            const accountData = current.dataByAccount[importedPatternAccountId] ?? emptyAccountData();
-            return {
-              ...current,
-              dataByAccount: {
-                ...current.dataByAccount,
-                [importedPatternAccountId]: {
-                  ...accountData,
-                  patterns: nextPatterns,
-                },
-              },
-            };
-          });
+          try {
+            await replaceAccountPatternsAndSave(importedPatternAccountId, nextPatterns);
+          } catch (saveError) {
+            replaceAccountPatternsLocally(importedPatternAccountId, nextPatterns);
+            const saveMessage = saveError instanceof Error ? saveError.message : String(saveError);
+            notify('图纸识别失败', `${message}。已把当前页面中的图纸标记为识别失败，可重新识别或删除；失败状态暂未保存到本地存档：${saveMessage}。`, 'error');
+          }
         }
       }
     });

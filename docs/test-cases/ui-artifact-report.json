@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-25T21:27:23.266Z",
+  "generatedAt": "2026-08-25T22:38:24.528Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "397a1569a87aac9d42ac4030339b7433fa185db2805353113eb7188151d12a39"
+      "sha256": "a65f02516c478286c0d877fb916be4c74c491cec19c93b23c8f95435bec5233c"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,15 +11,15 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "f75b4b30bd690f39251647289b079792eda819069613d19b7518e087a2b23299"
+      "sha256": "4a081db575290d17851264580a3908575be87ef02f83a5694981f850b664fd6d"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "9da0276aa04911a4ebac3e6f26d2c8c6e279d8ba624f0807f1ee94055a149763"
+      "sha256": "078deaa780274e4ae288f3dcd3cddf21c2b99a54409b746701610752f052f446"
     },
     {
       "file": "src/lib/inventory.ts",
-      "sha256": "aa474f7fda15da9bf9292800f7ae121eb2e9075df43abe03abd3aa6b37572139"
+      "sha256": "25abcbd18dddbdf6ce02bc00cd08c7f5bd45bf84f10f04d007b8b60073472338"
     },
     {
       "file": "src/lib/files.ts",
@@ -63,7 +63,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 37880,
+      "bytes": 38446,
       "width": 1280,
       "height": 900
     },
@@ -71,7 +71,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 35785,
+      "bytes": 35786,
       "width": 1280,
       "height": 900
     },
@@ -87,7 +87,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 28416,
+      "bytes": 28467,
       "width": 1280,
       "height": 900
     },
@@ -103,7 +103,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 125058,
+      "bytes": 122101,
       "width": 1280,
       "height": 900
     },
@@ -143,7 +143,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 85513,
+      "bytes": 88719,
       "width": 1081,
       "height": 1999
     },
@@ -167,7 +167,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-import.png",
       "project": "mobile",
       "view": "pattern-import",
-      "bytes": 58383,
+      "bytes": 58370,
       "width": 1081,
       "height": 1999
     },
@@ -183,7 +183,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 435153,
+      "bytes": 438513,
       "width": 1081,
       "height": 1999
     },
@@ -251,7 +251,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import-report.json",
       "project": "desktop",
       "kind": "pattern-import-report",
-      "checkedCount": 29,
+      "checkedCount": 31,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -401,7 +401,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-import-report.json",
       "project": "mobile",
       "kind": "pattern-import-report",
-      "checkedCount": 29,
+      "checkedCount": 31,
       "hasConsoleErrorsField": false,
       "hasConsoleWarningsField": false,
       "hasDialogMessagesField": true,
@@ -962,7 +962,9 @@
           "pattern import save failure preserves name and leaves no pattern record",
           "pattern import save failure preserves active account data snapshot",
           "pattern import button recovers after save failure",
-          "pattern import succeeds after save failure retry"
+          "pattern import succeeds after save failure retry",
+          "pattern import recognition failure keeps the in-page pattern retryable when failure-state save fails",
+          "persisted interrupted pattern recognition is recovered as failed on reload"
         ]
       },
       {

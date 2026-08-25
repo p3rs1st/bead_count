@@ -1585,6 +1585,18 @@ const runStorageChecks = async () => {
               note: "",
             },
           },
+          {
+            id: "pattern_interrupted",
+            name: "中断识别图纸",
+            importedAt: "2026-07-27T00:00:00.000Z",
+            beads: [],
+            status: "available",
+            recognitionStatus: "recognizing",
+            recognition: {
+              confidence: "low",
+              note: "图纸已加入管理，正在识别色号用量。",
+            },
+          },
         ],
       },
       orphan_account: {
@@ -1632,8 +1644,15 @@ const runStorageChecks = async () => {
       recognition: { confidence: "low", note: "历史图纸记录。", method: undefined },
       deductedDeltas: [{ mard: "F2", coco: "C02", delta: -1 }],
       beads: [["F2", "C02", 2]],
+    }, {
+      id: "pattern_interrupted",
+      status: "available",
+      recognitionStatus: "failed",
+      recognition: { confidence: "low", note: "上次识别未完成，已标记为识别失败，可重新识别或删除。", method: undefined },
+      deductedDeltas: [],
+      beads: [],
     }],
-    "state normalization sanitizes persisted patterns",
+    "state normalization sanitizes persisted patterns and clears interrupted recognition",
   );
 
   return {

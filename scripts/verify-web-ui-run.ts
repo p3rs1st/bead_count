@@ -248,6 +248,8 @@ const expectedSavedUiEvidence: SavedUiEvidenceSpec[] = [
       "pattern import completion notice shows recognition method",
       "pattern import save failure preserves name and leaves no pattern record",
       "pattern import succeeds after save failure retry",
+      "pattern import recognition failure keeps the in-page pattern retryable when failure-state save fails",
+      "persisted interrupted pattern recognition is recovered as failed on reload",
       "invalid pattern image shows failure notice and clears busy state",
       "real downloaded WebP pattern opens from the web file picker",
       "visible completion notice after real WebP pattern import",

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-25T21:14:32.757Z",
+  "generatedAt": "2026-08-25T22:28:28.799Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-core.ts",
-      "sha256": "c00c1b5f56351560ae39efebc7b7c977859586abec7b90c082c087bc78a0d755"
+      "sha256": "b21c696f5091caec8b739245e081f704a91c4194fb00540c740dc867311a92e4"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "src/lib/inventory.ts",
-      "sha256": "aa474f7fda15da9bf9292800f7ae121eb2e9075df43abe03abd3aa6b37572139"
+      "sha256": "25abcbd18dddbdf6ce02bc00cd08c7f5bd45bf84f10f04d007b8b60073472338"
     },
     {
       "file": "src/lib/files.ts",
@@ -434,6 +434,17 @@
             "count": 2
           }
         ]
+      },
+      {
+        "id": "pattern_interrupted",
+        "status": "available",
+        "recognitionStatus": "failed",
+        "recognition": {
+          "confidence": "low",
+          "note": "上次识别未完成，已标记为识别失败，可重新识别或删除。"
+        },
+        "deductedDeltas": [],
+        "beads": []
       }
     ]
   },
