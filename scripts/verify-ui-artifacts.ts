@@ -1300,7 +1300,7 @@ const busyProtectedActionCoverage = [
       "const busyRef = useRef('');",
       "const isActionBusy = () => Boolean(busyRef.current || busy);",
       "const busyStatusText = busy ? `正在处理：${busy}` : '';",
-      "const busyCompletionHintText = busy ? `${activeAccountName} · 完成或失败都会提示结果，期间请留在当前页面。` : '';",
+      "const busyCompletionHintText = busy ? `${activeAccountName} · 其他操作已锁定，完成或失败都会提示；请留在当前页面。` : '';",
       "const busyProgressAccessibilityLabel = busyStatusText;",
       "accessibilityLabel={busyProgressAccessibilityLabel}",
       "accessibilityHint={busyCompletionHintText}",
@@ -2514,7 +2514,7 @@ const accessibilityStateCoverage = [
     requirement: "busy state is announced with visible progress feedback while long actions are running",
     sourceChecks: [
       "const busyStatusText = busy ? `正在处理：${busy}` : '';",
-      "const busyCompletionHintText = busy ? `${activeAccountName} · 完成或失败都会提示结果，期间请留在当前页面。` : '';",
+      "const busyCompletionHintText = busy ? `${activeAccountName} · 其他操作已锁定，完成或失败都会提示；请留在当前页面。` : '';",
       "const busyProgressAccessibilityLabel = busyStatusText;",
       "accessibilityLabel={busyProgressAccessibilityLabel}",
       "accessibilityHint={busyCompletionHintText}",

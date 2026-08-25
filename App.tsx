@@ -2331,7 +2331,7 @@ function AppContent() {
   const activeDeductedPatternCount = activePatternSummary.deducted;
   const activeAccountName = activeAccount?.name ?? '未选择账号';
   const busyStatusText = busy ? `正在处理：${busy}` : '';
-  const busyCompletionHintText = busy ? `${activeAccountName} · 完成或失败都会提示结果，期间请留在当前页面。` : '';
+  const busyCompletionHintText = busy ? `${activeAccountName} · 其他操作已锁定，完成或失败都会提示；请留在当前页面。` : '';
   const busyProgressAccessibilityLabel = busyStatusText;
   const headerLowStockSummaryText = activeData.inventory.length
     ? lowStockTotal
