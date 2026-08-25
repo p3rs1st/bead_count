@@ -2637,6 +2637,7 @@ const expectedUiArtifactSourceSnapshotFiles = [
 ] as const;
 const expectedWebUiRunSourceSnapshotFiles = [
   "scripts/verify-web-ui-run.ts",
+  "scripts/stableGeneratedReport.ts",
   "App.tsx",
   "tests/web-ui.spec.ts",
   "playwright.config.ts",
@@ -6517,13 +6518,13 @@ const webUiRunReport = JSON.parse(readText("docs/test-cases/web-ui-run-report.js
   command: string;
   appUrl: string;
   passed: boolean;
-  durationMs: number;
+  durationRecorded: boolean;
   projectCount: number;
   titleCount: number;
   testCount: number;
   expectedProjects: string[];
   expectedTitles: string[];
-  tests: Array<{ project: string; title: string; status: string; durationMs: number }>;
+  tests: Array<{ project: string; title: string; status: string; durationRecorded: boolean }>;
   savedUiEvidenceSummary: {
     rowCount: number;
     expectedProjectCount: number;
@@ -12191,8 +12192,8 @@ assert.equal(webUiRunReport.passed, true, "Web UI run report must pass");
 assert.equal(webUiRunReport.command, "npx playwright test --reporter=json", "Web UI run command changed unexpectedly");
 assert.match(webUiRunReport.appUrl, /^https?:\/\//, "Web UI run report must record APP_URL");
 assert(
-  Number.isInteger(webUiRunReport.durationMs) && webUiRunReport.durationMs > 0,
-  "Web UI run report must record a positive total duration",
+  webUiRunReport.durationRecorded,
+  "Web UI run report must record that a positive total duration was observed",
 );
 assert.deepEqual(webUiRunReport.expectedProjects.sort(), [...expectedUiProjects].sort(), "Web UI run project list changed unexpectedly");
 assert.deepEqual(
@@ -12212,7 +12213,7 @@ assert(
   webUiRunReport.tests.every((test) => expectedUiProjects.includes(test.project as (typeof expectedUiProjects)[number])),
   "Web UI run report contains an unexpected project",
 );
-assert(webUiRunReport.tests.every((test) => test.durationMs > 0), "Web UI run report must include positive durations");
+assert(webUiRunReport.tests.every((test) => test.durationRecorded), "Web UI run report must include positive duration observations");
 assert.equal(
   webUiRunReport.consoleDiagnosticsGate.source,
   "tests/web-ui.spec.ts auto fixture",

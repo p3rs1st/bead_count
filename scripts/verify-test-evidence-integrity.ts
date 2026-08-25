@@ -142,11 +142,6 @@ const VOLATILE_GENERATED_AT_REPORT_SCRIPTS = [
     reason: "records durationMs and progress interval evidence for the native/manual readiness rejection matrix",
   },
   {
-    file: "scripts/verify-web-ui-run.ts",
-    category: "timed_ui_run",
-    reason: "records Playwright Web UI command execution, per-test durations, and app URL runtime state",
-  },
-  {
     file: "scripts/wait-native-target-signal.ts",
     category: "wait_probe",
     reason: "records a current native-target wait/polling observation rather than a stable source-derived report",

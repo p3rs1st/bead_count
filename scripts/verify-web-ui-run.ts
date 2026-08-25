@@ -5,6 +5,7 @@ import http from "node:http";
 import https from "node:https";
 import path from "node:path";
 import { spawn } from "node:child_process";
+import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
 
 type SourceSnapshot = {
   file: string;
@@ -32,7 +33,7 @@ type TestSummary = {
   project: string;
   title: string;
   status: string;
-  durationMs: number;
+  durationRecorded: boolean;
 };
 
 type ObjectiveCoverageSpec = {
@@ -74,6 +75,7 @@ const UI_ARTIFACT_DIR = path.join(ARTIFACT_DIR, "ui");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "web-ui-run-report.json");
 const sourceSnapshotPaths = [
   "scripts/verify-web-ui-run.ts",
+  "scripts/stableGeneratedReport.ts",
   "App.tsx",
   "tests/web-ui.spec.ts",
   "playwright.config.ts",
@@ -570,14 +572,17 @@ const main = async () => {
   const parsed = parseJsonReporterOutput(result.stdout);
   const specs = (parsed.suites ?? []).flatMap((suite) => collectSpecs(suite));
   const tests: TestSummary[] = [];
+  const durationMeasurements: number[] = [];
   for (const spec of specs) {
     for (const test of spec.tests ?? []) {
       const firstResult = test.results?.[0];
+      const durationMs = firstResult?.duration ?? 0;
+      durationMeasurements.push(durationMs);
       tests.push({
         project: test.projectName ?? "unknown",
         title: spec.title,
         status: firstResult?.status ?? "unknown",
-        durationMs: firstResult?.duration ?? 0,
+        durationRecorded: durationMs > 0,
       });
     }
   }
@@ -590,7 +595,7 @@ const main = async () => {
     [],
     "Playwright Web UI run has non-passed tests",
   );
-  assert(tests.every((test) => test.durationMs > 0), "Playwright Web UI run must record positive test durations");
+  assert(durationMeasurements.every((durationMs) => durationMs > 0), "Playwright Web UI run must record positive test durations");
 
   const passedTestKeys = new Set(tests.map((test) => `${test.project}::${test.title}`));
   const objectiveCoverage = expectedObjectiveCoverage.map((item) => {
@@ -697,15 +702,19 @@ const main = async () => {
       "This saved Web UI evidence gate verifies generated Playwright UI report checked items. It does not replace native picker, share-sheet, gesture, responsiveness, or real-device visual-review evidence.",
   };
 
-  const report = {
+  let report = {
     generatedAt: new Date().toISOString(),
     sourceSnapshots: buildSourceSnapshots(),
     command,
     timeoutMs: playwrightRunTimeoutMs,
     appUrl,
     passed: true,
-    durationMs: result.durationMs,
-    webServer,
+    durationRecorded: result.durationMs > 0,
+    webServer: {
+      mode: webServer.mode,
+      appUrl: webServer.appUrl,
+      logPath: webServer.logPath ? "<tmp>/bead_count_expo_web_<pid>.log" : undefined,
+    },
     projectCount: expectedProjects.length,
     titleCount: expectedTitles.length,
     testCount: tests.length,
@@ -717,11 +726,17 @@ const main = async () => {
     consoleDiagnosticsGate,
     savedUiEvidenceSummary,
     savedUiEvidenceGate,
-    stdoutTail: result.stdout.trim().split(/\r?\n/).slice(-12),
+    playwrightStats: {
+      expected: expectedTestKeys.length,
+      skipped: 0,
+      unexpected: 0,
+      flaky: 0,
+    },
     stderrTail: result.stderr.trim().split(/\r?\n/).filter(Boolean).slice(-12),
     limitation:
       "This report is a fresh Playwright Web UI execution against APP_URL. It does not execute native picker, share-sheet, gesture, or real-device visual review cases.",
   };
+  report = reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, report);
 
   mkdirSync(ARTIFACT_DIR, { recursive: true });
   writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
