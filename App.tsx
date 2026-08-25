@@ -2363,6 +2363,10 @@ function AppContent() {
     ? `${activeData.inventory.length}色 · ${activeData.patterns.length}图`
     : '空账号';
   const dataTabAccessibilityLabel = `${activeAccountName} 数据范围，${activeData.inventory.length} 色库存，${totalBeads} 个拼豆，${activeData.patterns.length} 张图纸，${activePatternBeadTotal} 个图纸用量，可导出或导入完整备份`;
+  const accountCount = state?.accounts.length ?? 0;
+  const accountTabMetaName = activeAccountName.length > 4 ? `${activeAccountName.slice(0, 4)}...` : activeAccountName;
+  const accountTabMetaLabel = `${accountTabMetaName} · ${accountCount}个`;
+  const accountTabAccessibilityLabel = `当前账号 ${activeAccountName}，共 ${accountCount} 个账号`;
   const dataImportBackupReadinessText = hasDataImportBackupContent
     ? `当前账号已有 ${dataSummaryInventoryText} 库存和 ${dataSummaryPatternUsageText} 图纸用量；导入前先导出完整备份，之后可用备份文件回退。`
     : `当前账号暂无库存或图纸，可直接导入完整备份；导入后仍只合并到 ${activeAccountName}。`;
@@ -2386,8 +2390,8 @@ function AppContent() {
       accessibilityLabel: dataTabAccessibilityLabel,
     },
     accounts: {
-      label: `${state?.accounts.length ?? 0} 个`,
-      accessibilityLabel: `${state?.accounts.length ?? 0} 个账号`,
+      label: accountTabMetaLabel,
+      accessibilityLabel: accountTabAccessibilityLabel,
     },
   };
   const tabItems = TABS.map((item) => {

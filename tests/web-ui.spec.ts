@@ -1146,7 +1146,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await expect(page.getByRole("button", { name: /切换到库存页.*3 色库存，195 个拼豆/ })).toContainText("3 色");
   await expect(page.getByRole("button", { name: /切换到图纸页.*1 张图纸，可开工 0 张，需补货 1 张/ })).toContainText("可 0/1 · 缺 1");
   await expect(page.getByRole("button", { name: /切换到数据页.*主账号 数据范围，3 色库存，195 个拼豆，1 张图纸，20 个图纸用量/ })).toContainText("3色 · 1图");
-  await expect(page.getByRole("button", { name: /切换到账号页.*2 个账号/ })).toContainText("2 个");
+  await expect(page.getByRole("button", { name: /切换到账号页.*当前账号 主账号，共 2 个账号/ })).toContainText("主账号 · 2个");
   await expect(page.getByText("F2", { exact: true })).toBeVisible();
   await expect(page.getByText("100", { exact: true }).first()).toBeVisible();
 
@@ -1379,7 +1379,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
         "header overview shows current account inventory and pattern readiness",
         "header overview shows low-stock replenishment status",
         "header overview shows deducted pattern count",
-        "bottom tabs show inventory, pattern, and account summaries before switching",
+        "bottom tabs show inventory, pattern, data, and active-account summaries before switching",
         "query by MARD",
         "query by MARD shows the exact stock count for the selected color",
         "query scope hint explains MARD or COCO lookup and read-only behavior",
@@ -3230,7 +3230,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await accountSearchInput.fill("备用");
   await page.getByPlaceholder("新账号名称").fill("备用账号新");
   await expect(operationNotice(page)).toContainText("页面已切换");
-  await expect(operationNotice(page)).toContainText("已切到“账号”页，4 个账号；只切换工作区，库存、图纸、账号数据和页面草稿均未改变。");
+  await expect(operationNotice(page)).toContainText("已切到“账号”页，当前账号 主账号，共 4 个账号；只切换工作区，库存、图纸、账号数据和页面草稿均未改变。");
   const createAccountNameClearButton = getAccountCreateNameClearButton(page);
   await expect(createAccountNameClearButton).not.toHaveAttribute("aria-disabled", "true");
   await expect(createAccountNameClearButton).toContainText("清空");
@@ -4690,7 +4690,7 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByRole("button", { name: /切换到数据页/ })).toContainText("4色 · 1图");
   await expect(page.getByRole("button", { name: /切换到账号页/ })).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("button", { name: /切换到账号页.*处理中/ })).toHaveAttribute("aria-label", /处理中$/);
-  await expect(page.getByRole("button", { name: /切换到账号页/ })).toContainText("2 个");
+  await expect(page.getByRole("button", { name: /切换到账号页/ })).toContainText("主账号 · 2个");
   await page.getByRole("button", { name: /切换到图纸页/ }).click({ force: true });
   await expect(page.getByText("导入导出")).toBeVisible();
   await expect(page.getByText("选择图片并识别")).toHaveCount(0);

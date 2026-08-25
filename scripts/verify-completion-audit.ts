@@ -4737,7 +4737,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["选择 Excel", "解析 Excel", "保存库存"],
     disabledControl: "从 Excel 导入增删记录",
     completionFeedback: "Excel 已导入",
-    sourceCheckCount: 54,
+    sourceCheckCount: 57,
   },
   {
     id: "pattern-import",
@@ -5162,7 +5162,7 @@ const expectedFeatureEntryEvidence = [
       "header overview shows current account inventory and pattern readiness",
       "header overview shows low-stock replenishment status",
       "header overview shows deducted pattern count",
-      "bottom tabs show inventory, pattern, and account summaries before switching",
+      "bottom tabs show inventory, pattern, data, and active-account summaries before switching",
       "MARD input filters suggestions and fills the paired COCO code",
       "single inventory preview shows current and next count",
       "single inventory preview shows actual clamped impact when a deduction exceeds stock",
@@ -5717,7 +5717,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "busy-runner-contract",
-    sourceCheckCount: 419,
+    sourceCheckCount: 421,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 10,
