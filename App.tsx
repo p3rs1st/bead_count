@@ -3082,6 +3082,17 @@ function AppContent() {
         : `制作判断：当前库存 ${queryInventoryCount} 个，未扣减图纸合计需要 ${queryPatternDemand.totalRequired} 个，库存充足，直接制作无需补该色。`
       : `制作判断：当前库存 ${queryInventoryCount} 个，未扣减图纸没有使用该色；只需按补货目标决定是否补库存。`
     : '';
+  const queryReplenishmentChoiceText = queryColor
+    ? queryPatternDemand?.combinedMissing
+      ? queryReplenishAmount > queryPatternDemand.combinedMissing
+        ? `补货选择：补货目标需补 ${queryReplenishAmount} 个，图纸缺口需补 ${queryPatternDemand.combinedMissing} 个；若只做当前未扣减图纸，点“补图纸”更少。`
+        : queryReplenishAmount < queryPatternDemand.combinedMissing
+          ? `补货选择：补货目标需补 ${queryReplenishAmount} 个，图纸缺口需补 ${queryPatternDemand.combinedMissing} 个；若要做完相关图纸，点“补图纸”。`
+          : `补货选择：补货目标和图纸缺口都需补 ${queryReplenishAmount} 个，点“补齐”或“补图纸”都会生成同样数量。`
+      : queryReplenishAmount > 0
+        ? `补货选择：当前未扣减图纸无需该色，只需按补货目标补 ${queryReplenishAmount} 个可点“补齐”。`
+        : '补货选择：补货目标和未扣减图纸都无需补该色。'
+    : '';
   const trimmedSingleMard = singleMard.trim();
   const trimmedSingleCoco = singleCoco.trim();
   const trimmedSingleDelta = singleDelta.trim();
@@ -3925,6 +3936,7 @@ function AppContent() {
       `${queryResultLabel} 当前库存 ${queryResultCount} 个`,
       queryResultStatus,
       queryMakeReadinessText,
+      queryReplenishmentChoiceText,
       queryPatternDemand?.demandSummaryText,
       queryPatternDemand?.demandStatusText,
       '查询结果只读，不会立即修改库存、图纸、账号数据、单色编辑或批量输入。',
@@ -5688,6 +5700,11 @@ function AppContent() {
                   {queryMakeReadinessText ? (
                     <Text style={styles.queryMakeReadinessText} numberOfLines={3} adjustsFontSizeToFit minimumFontScale={0.75}>
                       {queryMakeReadinessText}
+                    </Text>
+                  ) : null}
+                  {queryReplenishmentChoiceText ? (
+                    <Text style={styles.queryActionHintText} numberOfLines={3} adjustsFontSizeToFit minimumFontScale={0.75}>
+                      {queryReplenishmentChoiceText}
                     </Text>
                   ) : null}
                   {queryActionHintText ? (

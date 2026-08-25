@@ -2787,6 +2787,8 @@ const accessibilityStateCoverage = [
       "const queryResultCount =",
       "const queryMakeReadinessText = queryColor && queryPatternDemand",
       "{queryMakeReadinessText}",
+      "const queryReplenishmentChoiceText = queryColor",
+      "{queryReplenishmentChoiceText}",
       "const queryResultAccessibilityHint = queryColor",
       "accessibilityHint={queryResultAccessibilityHint}",
     ],

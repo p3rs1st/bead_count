@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-25T11:42:00.329Z",
+  "generatedAt": "2026-08-25T12:35:26.871Z",
   "passed": true,
   "sourceSnapshots": [
     {
@@ -8,7 +8,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "b41e41b21bac33461917bf71c773092e56c08e09bc96dd267eacf44617a955e3"
+      "sha256": "b773c62b2c8606b48b80a08c83a0245c1bdb99d9206fa8228fdd5551e70808d5"
     },
     {
       "file": "index.ts",
@@ -70,7 +70,7 @@
   "appSourceFreshness": {
     "currentAppSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "064b9e0262c9512fd9fc5dfc652148ed1b8bc0e1c4c61f6a06539c43d07043ef",
+      "value": "32b0bfc2d86f68f577160a26ad5f9241f31a1bc76ccb87e8194a6aad31ff3021",
       "files": [
         "App.tsx",
         "app.json",
@@ -87,7 +87,7 @@
     },
     "builtAppSourceFingerprint": {
       "algorithm": "sha256",
-      "value": "064b9e0262c9512fd9fc5dfc652148ed1b8bc0e1c4c61f6a06539c43d07043ef",
+      "value": "32b0bfc2d86f68f577160a26ad5f9241f31a1bc76ccb87e8194a6aad31ff3021",
       "files": [
         "App.tsx",
         "app.json",
@@ -166,20 +166,20 @@
           "  Caching has been disabled for the task",
           "Task ':app:createDebugApkListingFileRedirect' is not up-to-date because:",
           "  No history is available.",
-          "Resolve mutations for :app:assembleDebug (Thread[Execution worker,5,main]) started.",
-          ":app:assembleDebug (Thread[Execution worker,5,main]) started.",
+          "Resolve mutations for :app:assembleDebug (Thread[Execution worker Thread 3,5,main]) started.",
+          ":app:assembleDebug (Thread[Execution worker Thread 3,5,main]) started.",
           "> Task :app:assembleDebug",
           "Skipping task ':app:assembleDebug' as it has no actions.",
-          "Build f86eef7e-afd3-49d1-9c46-aa1405df98ef is closed",
-          "Build f83d6006-a2dd-404a-bb70-e0ccd93b37b6 is closed",
-          "Build 8e9a032f-164a-4910-be9b-80a4dd2daeb0 is closed",
+          "Build 37eaa466-133d-4504-afae-0673801b85f6 is closed",
+          "Build 9c33ec0b-aea5-469a-8abd-1e1db13f5b1a is closed",
+          "Build eb5e069f-08f4-46ef-9235-549efaf45bb5 is closed",
           "AAPT2 aapt2-8.12.0-13700139-linux Daemon #0: shutdown",
-          "Build 73c02bbd-f733-421a-a418-f40e9116cf28 is closed",
+          "Build 9373d9db-2edd-4658-939e-670aa36086e2 is closed",
           "[Incubating] Problems report is available at: file:///tmp/bead_count_prebuild_1786338261/android/build/reports/problems/problems-report.html",
           "Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.",
           "You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.",
           "For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.",
-          "BUILD SUCCESSFUL in 51s",
+          "BUILD SUCCESSFUL in 50s",
           "216 actionable tasks: 188 executed, 28 up-to-date"
         ],
         "stderrTail": []
@@ -190,23 +190,23 @@
         "signal": null,
         "stdoutTail": [
           "  No history is available.",
-          "Resolve mutations for :app:assembleRelease (Thread[Execution worker,5,main]) started.",
-          ":app:assembleRelease (Thread[Execution worker,5,main]) started.",
+          "Resolve mutations for :app:assembleRelease (Thread[included builds Thread 2,5,main]) started.",
+          ":app:assembleRelease (Thread[included builds Thread 2,5,main]) started.",
           "> Task :app:assembleRelease",
           "Skipping task ':app:assembleRelease' as it has no actions.",
-          "Build 25eb23b2-3b6f-4d05-a99e-9fb15e3d4e54 is closed",
-          "Build acbfc7c2-c241-44f3-a33d-0efdb3f45588 is closed",
-          "Build 2b7a8c90-bd1d-410a-82a5-a132e92609a6 is closed",
+          "Build d65d40da-924b-4d09-88ab-0d0871689ad9 is closed",
+          "Build 45c322a4-fb35-4539-b6a3-30536684907c is closed",
+          "Build cc13b694-6941-4687-8c3c-4484aaa95b9e is closed",
           "AAPT2 aapt2-8.12.0-13700139-linux Daemon #0: shutdown",
           "AAPT2 aapt2-8.12.0-13700139-linux Daemon #1: shutdown",
           "AAPT2 aapt2-8.12.0-13700139-linux Daemon #2: shutdown",
           "Android Lint: Disposing Uast application environment in lint classloaders [31.12.0_false, 31.12.0_true]",
-          "Build d0ab2a0b-0e8d-48a1-a099-011972f41f15 is closed",
+          "Build 1bf30371-bfa5-40d7-a8c1-b85ad302270c is closed",
           "[Incubating] Problems report is available at: file:///tmp/bead_count_prebuild_1786338261/android/build/reports/problems/problems-report.html",
           "Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.",
           "You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.",
           "For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.",
-          "BUILD SUCCESSFUL in 1m 13s",
+          "BUILD SUCCESSFUL in 1m 10s",
           "328 actionable tasks: 292 executed, 36 up-to-date",
           "Gradle was unable to watch the file system for changes. Unable to watch same file twice via different paths: Already watching path: /tmp/bead_count_prebuild_1786338261/android."
         ],
@@ -224,7 +224,7 @@
       "command": "JAVA_HOME=/data00/home/liucaiyu/.local/jdks/openjdk-17-deb12/usr/lib/jvm/java-17-openjdk-amd64 PATH=\"$JAVA_HOME/bin:$PATH\" NODE_ENV=production GRADLE_OPTS='-Xmx4096m -Dorg.gradle.jvmargs=-Xmx4096m' ANDROID_HOME=/data00/home/liucaiyu/Android/Sdk ANDROID_SDK_ROOT=/data00/home/liucaiyu/Android/Sdk EXPO_NO_TELEMETRY=1 timeout --kill-after=10s 1200s ./gradlew :app:assembleDebug --no-daemon --stacktrace --console=plain --info --max-workers=4",
       "exitCode": 0,
       "result": "apk_built_with_mirrors",
-      "duration": "51s",
+      "duration": "50s",
       "taskSummary": "216 actionable tasks: 188 executed, 28 up-to-date",
       "apk": {
         "path": "/tmp/bead_count_prebuild_1786338261/android/app/build/outputs/apk/debug/app-debug.apk",
@@ -232,7 +232,7 @@
         "bytes": 140444242,
         "appSourceFingerprint": {
           "algorithm": "sha256",
-          "value": "064b9e0262c9512fd9fc5dfc652148ed1b8bc0e1c4c61f6a06539c43d07043ef",
+          "value": "32b0bfc2d86f68f577160a26ad5f9241f31a1bc76ccb87e8194a6aad31ff3021",
           "files": [
             "App.tsx",
             "app.json",
@@ -285,14 +285,14 @@
           "signal": null,
           "stdoutTail": [
             "HTTP/1.1 307 Temporary Redirect",
-            "Date: Tue, 25 Aug 2026 11:41:48 GMT",
+            "Date: Tue, 25 Aug 2026 12:35:05 GMT",
             "Content-Type: text/html; charset=UTF-8",
             "Content-Length: 169",
             "Connection: keep-alive",
             "Location: https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
             "Strict-Transport-Security: max-age=31536000; includeSubDomains; preload",
             "Server: cloudflare",
-            "CF-RAY: a30a5469aa021d3e-LAX"
+            "CF-RAY: a30aa278cb2bd39d-FRA"
           ],
           "stderrTail": []
         },
@@ -302,38 +302,23 @@
           "exitCode": 28,
           "signal": null,
           "stdoutTail": [
-            "http_code=302",
-            "url_effective=https://release-assets.githubusercontent.com/...redacted...",
-            "remote_ip=20.205.243.166",
-            "time_total=11.432378"
+            "http_code=307",
+            "url_effective=https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
+            "remote_ip=2606:4700::6810:4865",
+            "time_total=11.041739"
           ],
           "stderrTail": [
-            "curl: (28) Failed to connect to release-assets.githubusercontent.com port 443 after 10001 ms: Timeout was reached"
+            "curl: (28) Failed to connect to github.com port 443 after 10001 ms: Timeout was reached"
           ]
         },
         "githubReleaseProbe": {
           "command": "curl -I --max-time 20 --connect-timeout 10 -sS https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
-          "exitCode": 0,
+          "exitCode": 28,
           "signal": null,
-          "stdoutTail": [
-            "HTTP/2 302 ",
-            "date: Tue, 25 Aug 2026 11:41:49 GMT",
-            "content-type: text/html; charset=utf-8",
-            "location: https://release-assets.githubusercontent.com/...redacted...",
-            "vary: X-PJAX, X-PJAX-Container, Turbo-Visit, Turbo-Frame, X-Requested-With, X-GitHub-Client-Version, Sec-Fetch-Site,Accept-Encoding, Accept, X-Requested-With",
-            "cache-control: no-cache",
-            "strict-transport-security: max-age=31536000; includeSubdomains; preload",
-            "x-frame-options: deny",
-            "x-content-type-options: nosniff",
-            "x-xss-protection: 0",
-            "referrer-policy: no-referrer-when-downgrade",
-            "content-security-policy: default-src 'none'; base-uri 'self'; child-src github.githubassets.com github.com/assets-cdn/worker/ github.com/assets/ gist.github.com/assets-cdn/worker/; connect-src 'self' uploads.github.com www.githubstatus.com collector.github.com raw.githubusercontent.com api.github.com github-cloud.s3.amazonaws.com github-production-repository-file-5c1aeb.s3.amazonaws.com github-production-upload-manifest-file-7fdce7.s3.amazonaws.com github-production-user-asset-6210df.s3.amazonaws.com *.rel.tunnels.api.visualstudio.com wss://*.rel.tunnels.api.visualstudio.com github.githubassets.com objects-origin.githubusercontent.com copilot-proxy.githubusercontent.com proxy.individual.githubcopilot.com proxy.business.githubcopilot.com proxy.enterprise.githubcopilot.com *.actions.githubusercontent.com wss://*.actions.githubusercontent.com productionresultssa0.blob.core.windows.net productionresultssa1.blob.core.windows.net productionresultssa2.blob.core.windows.net productionresultssa3.blob.core.windows.net productionresultssa4.blob.core.windows.net productionresultssa5.blob.core.windows.net productionresultssa6.blob.core.windows.net productionresultssa7.blob.core.windows.net productionresultssa8.blob.core.windows.net productionresultssa9.blob.core.windows.net productionresultssa10.blob.core.windows.net productionresultssa11.blob.core.windows.net productionresultssa12.blob.core.windows.net productionresultssa13.blob.core.windows.net productionresultssa14.blob.core.windows.net productionresultssa15.blob.core.windows.net productionresultssa16.blob.core.windows.net productionresultssa17.blob.core.windows.net productionresultssa18.blob.core.windows.net productionresultssa19.blob.core.windows.net github-production-repository-image-32fea6.s3.amazonaws.com github-production-release-asset-2e65be.s3.amazonaws.com insights.github.com wss://alive.github.com wss://alive-staging.github.com api.githubcopilot.com api.individual.githubcopilot.com api.business.githubcopilot.com api.enterprise.githubcopilot.com wss://production-copilot-host.webpubsub.azure.com; font-src github.githubassets.com; form-action 'self' github.com gist.github.com copilot-workspace.githubnext.com objects-origin.githubusercontent.com; frame-ancestors 'none'; frame-src viewscreen.githubusercontent.com notebooks.githubusercontent.com; img-src 'self' data: blob: github.githubassets.com media.githubusercontent.com camo.githubusercontent.com identicons.github.com avatars.githubusercontent.com private-avatars.githubusercontent.com github-cloud.s3.amazonaws.com objects.githubusercontent.com release-assets.githubusercontent.com secured-user-images.githubusercontent.com user-images.githubusercontent.com private-user-images.githubusercontent.com opengraph.githubassets.com repository-images.githubusercontent.com marketplace-screenshots.githubusercontent.com copilotprodattachments.blob.core.windows.net/github-production-copilot-attachments/ github-production-user-asset-6210df.s3.amazonaws.com customer-stories-feed.github.com spotlights-feed.github.com explore-feed.github.com objects-origin.githubusercontent.com *.githubusercontent.com; manifest-src 'self'; media-src github.com user-images.githubusercontent.com secured-user-images.githubusercontent.com private-user-images.githubusercontent.com github-production-user-asset-6210df.s3.amazonaws.com gist.github.com github.githubassets.com; script-src github.githubassets.com; style-src 'unsafe-inline' github.githubassets.com; upgrade-insecure-requests; worker-src github.githubassets.com github.com/assets-cdn/worker/ github.com/assets/ gist.github.com/assets-cdn/worker/",
-            "server: github.com",
-            "content-length: 0",
-            "x-github-request-id: EFDE:2651B:DE0D2:EFB54:6A8D7F88",
-            "x-github-edge-region: southeastasia"
-          ],
-          "stderrTail": []
+          "stdoutTail": [],
+          "stderrTail": [
+            "curl: (28) Failed to connect to github.com port 443 after 10000 ms: Timeout was reached"
+          ]
         },
         "partialZipPath": "/home/liucaiyu/.gradle/wrapper/dists/gradle-9.3.1-bin/23ovyewtku6u96viwx3xl3oks/gradle-9.3.1-bin.zip.part",
         "partialZipBytes": 661504,
@@ -350,15 +335,15 @@
       "command": "JAVA_HOME=/data00/home/liucaiyu/.local/jdks/openjdk-17-deb12/usr/lib/jvm/java-17-openjdk-amd64 PATH=\"$JAVA_HOME/bin:$PATH\" NODE_ENV=production GRADLE_OPTS='-Xmx4096m -Dorg.gradle.jvmargs=-Xmx4096m' ANDROID_HOME=/data00/home/liucaiyu/Android/Sdk ANDROID_SDK_ROOT=/data00/home/liucaiyu/Android/Sdk EXPO_NO_TELEMETRY=1 timeout --kill-after=10s 1200s ./gradlew :app:assembleRelease --no-daemon --stacktrace --console=plain --info --max-workers=4",
       "exitCode": 0,
       "result": "release_apk_built_with_embedded_js_bundle",
-      "duration": "1m 13s",
+      "duration": "1m 10s",
       "taskSummary": "328 actionable tasks: 292 executed, 36 up-to-date",
       "apk": {
         "path": "/tmp/bead_count_prebuild_1786338261/android/app/build/outputs/apk/release/app-release.apk",
         "presentAtGeneration": true,
-        "bytes": 71897975,
+        "bytes": 71898927,
         "appSourceFingerprint": {
           "algorithm": "sha256",
-          "value": "064b9e0262c9512fd9fc5dfc652148ed1b8bc0e1c4c61f6a06539c43d07043ef",
+          "value": "32b0bfc2d86f68f577160a26ad5f9241f31a1bc76ccb87e8194a6aad31ff3021",
           "files": [
             "App.tsx",
             "app.json",
