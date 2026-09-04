@@ -109,7 +109,12 @@ const rowIsThisVerifier = (row: ProcessRow) =>
   /\bps\b/.test(row.comm);
 const rowIsShellWrapper = (row: ProcessRow) =>
   /(?:^|\/)(?:bash|sh|node|npm|npx|tsx)$/.test(row.comm) &&
-  (row.args.includes("verify-process-cleanup") || row.args.includes("verify-local-audit"));
+  (
+    row.args.includes("verify-process-cleanup") ||
+    row.args.includes("verify-local-audit") ||
+    row.args.includes("test:process-cleanup") ||
+    row.args.includes("test:local-audit")
+  );
 const containsRepoPath = (row: ProcessRow) => row.args.includes(repoRoot) || row.args.includes("bead_count");
 const classifyLingeringProcess = (row: ProcessRow): string | null => {
   if (rowIsThisVerifier(row) || rowIsShellWrapper(row)) {
