@@ -11179,8 +11179,17 @@ assert.equal(
 );
 assert.deepEqual(
   scriptAuditCoverageReport.intentionallyExcludedScripts.map((script) => script.name).sort(),
-  ["android", "ios", "start", "test:web", "web"],
+  ["android", "ios", "start", "test:web", "test:web-run-report", "web"],
   "script audit coverage lifecycle/dev-server exclusions must stay explicit",
+);
+assert(
+  scriptAuditCoverageReport.intentionallyExcludedScripts.some(
+    (script) =>
+      script.name === "test:web-run-report" &&
+      /Expo Web server/.test(script.reason) &&
+      /completion audit references it as evidence/.test(script.reason),
+  ),
+  "script audit coverage must explain why test:web-run-report is excluded from local audit execution",
 );
 assert(
   scriptAuditCoverageReport.rows.some(

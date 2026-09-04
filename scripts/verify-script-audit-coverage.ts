@@ -15,6 +15,7 @@ type ScriptCoverageRow = {
   coveredByLocalAudit: boolean;
   referencedByCompletionAudit: boolean;
   intentionallyExcluded: boolean;
+  intentionallyExcludedReason?: string;
 };
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
@@ -26,7 +27,14 @@ const sourceSnapshotPaths = [
   "scripts/verify-local-audit.ts",
   "scripts/verify-completion-audit.ts",
 ] as const;
-const lifecycleOrDevServerScripts = new Set(["start", "android", "ios", "web", "test:web"]);
+const lifecycleOrDevServerScripts = new Map<string, string>([
+  ["start", "Lifecycle entrypoint; not a standalone local audit verifier."],
+  ["android", "Lifecycle entrypoint; not a standalone local audit verifier."],
+  ["ios", "Lifecycle entrypoint; not a standalone local audit verifier."],
+  ["web", "Lifecycle entrypoint; not a standalone local audit verifier."],
+  ["test:web", "Playwright Web UI coverage requires an externally running Expo Web server."],
+  ["test:web-run-report", "Wrapper that verifies saved Web UI artifacts from an Expo Web server run; completion audit references it as evidence, but local audit does not own starting that server."],
+]);
 
 const readText = (relativePath: string) => readFileSync(path.join(process.cwd(), relativePath), "utf8");
 const readJson = <T>(relativePath: string) => JSON.parse(readText(relativePath)) as T;
@@ -73,7 +81,8 @@ const rows: ScriptCoverageRow[] = Object.keys(packageJson.scripts)
     const command = `npm run ${name}`;
     const coveredByLocalAudit = commandReferencesInclude(localAuditReferences, command);
     const referencedByCompletionAudit = commandReferencesInclude(completionAuditReferences, command);
-    const intentionallyExcluded = lifecycleOrDevServerScripts.has(name);
+    const intentionallyExcludedReason = lifecycleOrDevServerScripts.get(name);
+    const intentionallyExcluded = intentionallyExcludedReason !== undefined;
     const category: ScriptCoverageRow["category"] = intentionallyExcluded
       ? "lifecycle-or-dev-server"
       : name.includes("native") && !coveredByLocalAudit
@@ -86,6 +95,7 @@ const rows: ScriptCoverageRow[] = Object.keys(packageJson.scripts)
       coveredByLocalAudit,
       referencedByCompletionAudit,
       intentionallyExcluded,
+      ...(intentionallyExcludedReason ? { intentionallyExcludedReason } : {}),
     };
   });
 
@@ -101,7 +111,7 @@ assert.deepEqual(
 );
 assert.deepEqual(
   lifecycleRows.map((row) => row.name),
-  [...lifecycleOrDevServerScripts].sort(),
+  [...lifecycleOrDevServerScripts.keys()].sort(),
   "lifecycle/dev-server script exclusion list must stay explicit",
 );
 assert(
@@ -126,7 +136,7 @@ const report = reuseGeneratedAtWhenUnchanged(OUTPUT_PATH, {
   intentionallyExcludedScripts: lifecycleRows.map((row) => ({
     name: row.name,
     command: row.command,
-    reason: "Lifecycle or dev-server entrypoint; not a standalone local audit verifier.",
+    reason: row.intentionallyExcludedReason ?? "Lifecycle or dev-server entrypoint; not a standalone local audit verifier.",
   })),
   rows,
   completionBoundary: {

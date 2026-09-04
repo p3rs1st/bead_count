@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-09-04T21:31:42.595Z",
+  "generatedAt": "2026-09-04T21:53:10.836Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-script-audit-coverage.ts",
-      "sha256": "3d9074d4631ab75f16bb79239fd80dd2a46a18b086346bcc64d8f4c6751f6c1e"
+      "sha256": "3e2d8e41a2758eaa4e324a5628af197fa91937c7947e492142193ae3832a8d74"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -19,7 +19,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "e2b2557bd092f1db2d6c58d2cd97dafdd0926985d6b6330917a98954cb3a72f0"
+      "sha256": "7a559cad5d07ad32f1a7e493cab2062445008c5007494afbbc9aeec040aa8aa6"
     }
   ],
   "passed": true,
@@ -27,33 +27,38 @@
   "coveredScriptCount": 74,
   "localAuditCoveredScriptCount": 67,
   "completionAuditReferencedScriptCount": 74,
-  "intentionallyExcludedScriptCount": 5,
+  "intentionallyExcludedScriptCount": 6,
   "uncoveredScriptCount": 0,
   "intentionallyExcludedScripts": [
     {
       "name": "android",
       "command": "npm run android",
-      "reason": "Lifecycle or dev-server entrypoint; not a standalone local audit verifier."
+      "reason": "Lifecycle entrypoint; not a standalone local audit verifier."
     },
     {
       "name": "ios",
       "command": "npm run ios",
-      "reason": "Lifecycle or dev-server entrypoint; not a standalone local audit verifier."
+      "reason": "Lifecycle entrypoint; not a standalone local audit verifier."
     },
     {
       "name": "start",
       "command": "npm run start",
-      "reason": "Lifecycle or dev-server entrypoint; not a standalone local audit verifier."
+      "reason": "Lifecycle entrypoint; not a standalone local audit verifier."
     },
     {
       "name": "test:web",
       "command": "npm run test:web",
-      "reason": "Lifecycle or dev-server entrypoint; not a standalone local audit verifier."
+      "reason": "Playwright Web UI coverage requires an externally running Expo Web server."
+    },
+    {
+      "name": "test:web-run-report",
+      "command": "npm run test:web-run-report",
+      "reason": "Wrapper that verifies saved Web UI artifacts from an Expo Web server run; completion audit references it as evidence, but local audit does not own starting that server."
     },
     {
       "name": "web",
       "command": "npm run web",
-      "reason": "Lifecycle or dev-server entrypoint; not a standalone local audit verifier."
+      "reason": "Lifecycle entrypoint; not a standalone local audit verifier."
     }
   ],
   "rows": [
@@ -63,7 +68,8 @@
       "category": "lifecycle-or-dev-server",
       "coveredByLocalAudit": false,
       "referencedByCompletionAudit": false,
-      "intentionallyExcluded": true
+      "intentionallyExcluded": true,
+      "intentionallyExcludedReason": "Lifecycle entrypoint; not a standalone local audit verifier."
     },
     {
       "name": "ios",
@@ -71,7 +77,8 @@
       "category": "lifecycle-or-dev-server",
       "coveredByLocalAudit": false,
       "referencedByCompletionAudit": false,
-      "intentionallyExcluded": true
+      "intentionallyExcluded": true,
+      "intentionallyExcludedReason": "Lifecycle entrypoint; not a standalone local audit verifier."
     },
     {
       "name": "native-manual-audit-refresh",
@@ -111,7 +118,8 @@
       "category": "lifecycle-or-dev-server",
       "coveredByLocalAudit": false,
       "referencedByCompletionAudit": false,
-      "intentionallyExcluded": true
+      "intentionallyExcluded": true,
+      "intentionallyExcludedReason": "Lifecycle entrypoint; not a standalone local audit verifier."
     },
     {
       "name": "test:account-summary-performance",
@@ -615,15 +623,17 @@
       "category": "lifecycle-or-dev-server",
       "coveredByLocalAudit": true,
       "referencedByCompletionAudit": true,
-      "intentionallyExcluded": true
+      "intentionallyExcluded": true,
+      "intentionallyExcludedReason": "Playwright Web UI coverage requires an externally running Expo Web server."
     },
     {
       "name": "test:web-run-report",
       "command": "npm run test:web-run-report",
-      "category": "audit-verifier",
+      "category": "lifecycle-or-dev-server",
       "coveredByLocalAudit": false,
       "referencedByCompletionAudit": true,
-      "intentionallyExcluded": false
+      "intentionallyExcluded": true,
+      "intentionallyExcludedReason": "Wrapper that verifies saved Web UI artifacts from an Expo Web server run; completion audit references it as evidence, but local audit does not own starting that server."
     },
     {
       "name": "test:web-visual-review",
@@ -671,7 +681,8 @@
       "category": "lifecycle-or-dev-server",
       "coveredByLocalAudit": false,
       "referencedByCompletionAudit": true,
-      "intentionallyExcluded": true
+      "intentionallyExcluded": true,
+      "intentionallyExcludedReason": "Lifecycle entrypoint; not a standalone local audit verifier."
     }
   ],
   "completionBoundary": {
