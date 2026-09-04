@@ -149,6 +149,14 @@ const appSourceFingerprintEvidence = (relativePath: string, currentAppSourceFing
 };
 const firstMissingCaptureCommand = (draftResult: DraftResult) =>
   draftResult.captureCommands.find((command) => command.includes("npm run test:native-case-evidence")) ?? "";
+const captureLabelFromCommand = (command: string) => /\bCAPTURE_LABEL=([^\s]+)/.exec(command)?.[1];
+const captureCommandForEvidencePath = (caseId: string, evidencePath: string, captureCommands: readonly string[], fallbackCommand: string) => {
+  const matchingCommand = captureCommands.find((command) => {
+    const label = captureLabelFromCommand(command);
+    return label ? evidencePath.includes(`${caseId}-${label}-`) || evidencePath.includes(`${label}-capture-provenance.txt`) : false;
+  });
+  return matchingCommand ?? fallbackCommand;
+};
 
 const plan = readJson<ManualPlan>("docs/test-cases/manual-native-plan.json");
 const manualPlanReport = readJson<ManualPlanReport>("docs/test-cases/manual-native-plan-report.json");
@@ -316,7 +324,7 @@ const caseGaps = requiredCases.map((manualCase) => {
     action: "wait_for_real_native_execution",
     notesTemplate,
     canonicalNotesFile,
-    nextCaptureCommand,
+    nextCaptureCommand: captureCommandForEvidencePath(manualCase.id, evidence.path, draftResult.captureCommands, nextCaptureCommand),
     rule:
       `Do not pre-create ${evidence.path}. After the native case runs on a real device or stable simulator, ` +
       `copy ${notesTemplate} to ${canonicalNotesFile}, replace every TODO with observed results, and list only ` +
@@ -331,10 +339,10 @@ const caseGaps = requiredCases.map((manualCase) => {
       currentFingerprint: currentAppSourceFingerprint,
       notesTemplate,
       canonicalNotesFile,
-      nextCaptureCommand,
+      nextCaptureCommand: captureCommandForEvidencePath(manualCase.id, evidence.path, draftResult.captureCommands, nextCaptureCommand),
       rule:
         `Do not edit the fingerprint inside ${evidence.path} by hand. After the app source changes, rerun this case on a real ` +
-        `device or stable simulator with ${nextCaptureCommand}; regenerate capture provenance from the current app source, ` +
+        `device or stable simulator with ${captureCommandForEvidencePath(manualCase.id, evidence.path, draftResult.captureCommands, nextCaptureCommand)}; regenerate capture provenance from the current app source, ` +
         `refresh ${canonicalNotesFile} from observed results, and only then use it in completed-candidate evidence.`,
     }),
   );
@@ -420,6 +428,10 @@ for (const manualCase of caseGaps) {
   for (const instruction of manualCase.missingEvidenceRecoveryInstructions) {
     assert.equal(instruction.action, "wait_for_real_native_execution", `${manualCase.id} missing evidence recovery must wait for real execution`);
     assert.equal(instruction.notesTemplate, manualCase.notesTemplate, `${manualCase.id} missing evidence recovery template mismatch`);
+    assert(
+      draftByCase.get(manualCase.id)?.captureCommands.includes(instruction.nextCaptureCommand),
+      `${manualCase.id} missing evidence recovery command must come from the case capture commands`,
+    );
     assert.equal(
       instruction.canonicalNotesFile,
       manualCase.notesTemplate.replace("-notes.template.txt", "-notes.txt"),
@@ -442,6 +454,10 @@ for (const manualCase of caseGaps) {
     assert.equal(instruction.currentFingerprint, currentAppSourceFingerprint, `${manualCase.id} stale recovery current fingerprint mismatch`);
     assert(instruction.observedFingerprints.length > 0, `${manualCase.id} stale recovery must preserve observed fingerprints`);
     assert.equal(instruction.notesTemplate, manualCase.notesTemplate, `${manualCase.id} stale recovery template mismatch`);
+    assert(
+      draftByCase.get(manualCase.id)?.captureCommands.includes(instruction.nextCaptureCommand),
+      `${manualCase.id} stale recovery command must come from the case capture commands`,
+    );
     assert.equal(
       instruction.canonicalNotesFile,
       manualCase.notesTemplate.replace("-notes.template.txt", "-notes.txt"),
