@@ -960,6 +960,13 @@ const steps: Step[] = [
     requiredArtifacts: ["docs/test-cases/process-cleanup-report.json"],
   },
   {
+    id: "completion-traceability-final",
+    command: "npm run test:completion-traceability",
+    purpose:
+      "Refresh completion traceability after all local-audit producers have settled final native/manual blocker and cleanup reports.",
+    requiredArtifacts: ["docs/test-cases/completion-traceability-report.json"],
+  },
+  {
     id: "test-evidence-integrity-final",
     command: "npm run test:test-evidence-integrity",
     purpose:

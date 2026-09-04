@@ -3016,6 +3016,7 @@ const expectedLocalAuditSteps = [
   { id: "android-emulator-probe", command: "npm run test:android-emulator-probe" },
   { id: "native-readiness", command: "npm run test:native-readiness" },
   { id: "process-cleanup-final", command: "npm run test:process-cleanup" },
+  { id: "completion-traceability-final", command: "npm run test:completion-traceability" },
   { id: "test-evidence-integrity-final", command: "npm run test:test-evidence-integrity" },
 ] as const;
 const localAuditStepEvidence = `docs/test-cases/local-audit-report.json records ${expectedLocalAuditSteps.length} prerequisite verification steps across typecheck, optional QA tooling, process cleanup, core logic, UI artifacts, native contracts, native readiness, manual plan, and negative result validation`;
@@ -10888,6 +10889,13 @@ assert(
   localAuditReport.steps.findIndex((step) => step.id === "native-manual-capture-commands-final") <
     localAuditReport.steps.findIndex((step) => step.id === "native-case-evidence-queue-preflight"),
   "local audit must validate queue preflight against the final capture helper",
+);
+assert(
+  localAuditReport.steps.findIndex((step) => step.id === "native-manual-blocker-action-matrix") <
+    localAuditReport.steps.findIndex((step) => step.id === "completion-traceability-final") &&
+    localAuditReport.steps.findIndex((step) => step.id === "completion-traceability-final") <
+      localAuditReport.steps.findIndex((step) => step.id === "test-evidence-integrity-final"),
+  "local audit must refresh completion traceability after final blocker matrix and before final evidence integrity",
 );
 assert.equal(
   localAuditReport.steps[localAuditReport.steps.length - 1]?.id,
