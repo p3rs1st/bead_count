@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-04T21:58:48.082Z",
+  "generatedAt": "2026-09-04T22:37:31.310Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-evidence-gaps.ts",
@@ -31,7 +31,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "e33da8a9b2fb6b57003d96f80fcfbed383598642a1c72a5205d4c1938f3edaf3"
+      "sha256": "955e6a955f66e35750c920700699c1cbbce77b49d00eec6ef0ae1d2ae3acc8b9"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -39,19 +39,19 @@
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "6429a5d0c96985587ad8cb9a8f9179091ff895d6c6676a132e6c2491b02dc9ae"
+      "sha256": "f6c4fbbcf22cda3a1bc615b0771b1fcef6060db2d43f9bda4094f8e9a89205bd"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "ae412e3b9a0d74c204834e34cee98ffe8f49f09f541e6813de7693a864f03b06"
+      "sha256": "30dd87b5858bfa2728e66987b48548d3a964c0ba7bca9d73baf1c400fc60e250"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "86bdd4268bcfaacc7e8c930b263dd3de1dc39f9ac8de4fae0b0de1ad816d153b"
+      "sha256": "3ffb42adf01ebe9427974fa5bffc98bcc846fa2a65f9d75fc4bf5d5861007278"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "dab58666ed7956167f2d15c566084a4dab09426bb669b67cd423bad532b5e310"
+      "sha256": "0a733e00b95167656178b8a6cf8aeed8c96c3eea005937f734ba47134dc3a617"
     }
   ],
   "passed": true,
@@ -66,7 +66,7 @@
       "The host exposes /dev/kvm and emulator -accel-check succeeds.",
       "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
     ],
-    "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+    "reason": "Do not repeat prior blocked emulator, package-reuse, quick-capture, picker, share-sheet, gesture, responsiveness, or visual-review attempts before a new native target signal exists."
   },
   "appSourceFingerprint": {
     "algorithm": "sha256",

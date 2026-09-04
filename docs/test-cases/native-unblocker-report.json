@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-09-04T20:20:13.668Z",
+  "generatedAt": "2026-09-04T22:14:36.553Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-unblocker.ts",
-      "sha256": "2b6b915ace14b6da37bc380f662843f3be2b2180a605e81b4d25683ff6cdbe6e"
+      "sha256": "f517f82a0d4efc3c89e107f839f0ea7b4416c73d90d3270dce9ff5f15d0638a8"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -118,7 +118,7 @@
       "The host exposes /dev/kvm and emulator -accel-check succeeds.",
       "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
     ],
-    "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+    "reason": "Do not repeat prior blocked emulator, package-reuse, quick-capture, picker, share-sheet, gesture, responsiveness, or visual-review attempts before a new native target signal exists."
   },
   "assessment": {
     "localUnblockerAvailable": false,

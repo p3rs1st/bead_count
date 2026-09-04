@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-04T21:59:16.511Z",
+  "generatedAt": "2026-09-04T22:37:59.958Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue-negative.ts",
@@ -35,15 +35,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-      "sha256": "22adaeea7ad686d3d318b84e90cd57ed311e67fb12095b44cdeda76b86b3d5fd"
+      "sha256": "eda1b27c38b05ed2d65da1ad8f89727e3367619395987885ce7482090364a564"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "06788572134e3667c8f22538dda352d76c6756527a82c005a015f4725f86c807"
+      "sha256": "db49f84e1b6ce8cd05be71c8529176882e61ba9811b9a231e720d17f1a8e00fd"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "5b7a5aa1432398c6f4e64cba4519471f6a0dce277dc02f3d624d8668b20c0376"
+      "sha256": "a2a0934c1a8e56930cb333fd44997fd79a7db1bf7fbeaa93a0f14918a2b28a4d"
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
@@ -64,7 +64,7 @@
       "> tsx scripts/verify-native-manual-execution-queue.ts",
       "Native rerun gate: blocked_until_new_native_target_signal",
       "Repeat blocked native attempts: false",
-      "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+      "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, quick-capture, picker, share-sheet, gesture, responsiveness, or visual-review attempts before a new native target signal exists.",
       "Acceptable new native target signals:",
       "- An adb device reports state=device and can launch the app UI.",
       "- The host exposes /dev/kvm and emulator -accel-check succeeds.",
@@ -172,12 +172,12 @@
     ]
   },
   "preservedReports": {
-    "queueReport": "5b7a5aa1432398c6f4e64cba4519471f6a0dce277dc02f3d624d8668b20c0376",
-    "queueChecklist": "6afaa4ff90e6081c5185c2d909f62222441dfd2b7ea3a93367c77b0f5610683a",
+    "queueReport": "a2a0934c1a8e56930cb333fd44997fd79a7db1bf7fbeaa93a0f14918a2b28a4d",
+    "queueChecklist": "aa5c129368905ffaa9fe35753d324a79374be346ecc092f723431398671fade5",
     "candidateSkeleton": "f04516ea4dba9f1781e775bb25f2d062e125e42f92d138689c54f1ead05785f1",
     "draftReport": "194c75f4435674735f4e135895374c67aabda204c2685b37ad512b834289052a",
-    "evidenceGapsReport": "22adaeea7ad686d3d318b84e90cd57ed311e67fb12095b44cdeda76b86b3d5fd",
-    "handoffReport": "06788572134e3667c8f22538dda352d76c6756527a82c005a015f4725f86c807"
+    "evidenceGapsReport": "eda1b27c38b05ed2d65da1ad8f89727e3367619395987885ce7482090364a564",
+    "handoffReport": "db49f84e1b6ce8cd05be71c8529176882e61ba9811b9a231e720d17f1a8e00fd"
   },
   "assertions": [
     "a zero-byte expected capture artifact remains in missingArtifacts",

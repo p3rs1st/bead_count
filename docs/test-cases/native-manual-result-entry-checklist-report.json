@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-04T21:59:08.402Z",
+  "generatedAt": "2026-09-04T22:37:51.833Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-entry-checklist.ts",
@@ -39,15 +39,15 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "e33da8a9b2fb6b57003d96f80fcfbed383598642a1c72a5205d4c1938f3edaf3"
+      "sha256": "955e6a955f66e35750c920700699c1cbbce77b49d00eec6ef0ae1d2ae3acc8b9"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "5b7a5aa1432398c6f4e64cba4519471f6a0dce277dc02f3d624d8668b20c0376"
+      "sha256": "a2a0934c1a8e56930cb333fd44997fd79a7db1bf7fbeaa93a0f14918a2b28a4d"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "9fcf00e6dbc60a8031cce6019e77a0cfb1b41baecd6b2a8addbb25a41e62463e"
+      "sha256": "02be041fa3cff5d2dd22fce04476950658a7179c5dc92639ecb4f44cd98d6def"
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
@@ -55,15 +55,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-readiness-report.json",
-      "sha256": "594ec203d0a93801d6172b7e6f33a3677532a4fec728ae758674792be34e29fc"
+      "sha256": "23b1b842997162cffdce150fb58608501fe53087691999cdd877e39b94dbeaad"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "ad7e0eb5ff76c2ba147e63abe55a4b7291041abb6dd85b34aa85500ba18aacd0"
+      "sha256": "dc8e89715ed96a2bd9e852fc33e256603856e328a1a2959d40e87d9b76760812"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "ebe9d14e4edc28718abf42807d15c8d82df0427fa9587ac9c94933418968d1d1"
+      "sha256": "42f7f55741bd53e3c9d4963703d30fc434f4a7e1f6d70dc47843754150b12a12"
     }
   ],
   "passed": true,
@@ -78,7 +78,7 @@
       "The host exposes /dev/kvm and emulator -accel-check succeeds.",
       "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
     ],
-    "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+    "reason": "Do not repeat prior blocked emulator, package-reuse, quick-capture, picker, share-sheet, gesture, responsiveness, or visual-review attempts before a new native target signal exists."
   },
   "appSourceFingerprint": {
     "algorithm": "sha256",

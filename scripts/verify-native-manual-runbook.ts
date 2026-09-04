@@ -871,7 +871,9 @@ assert(
   "runbook must expose acceptable new native target signals as an explicit list",
 );
 assert(
-  runbook.includes("Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until a new target signal is available"),
+  runbook.includes(
+    "Do not repeat prior blocked emulator, package-reuse, quick-capture, picker, share-sheet, gesture, responsiveness, or visual-review attempts before a new native target signal exists.",
+  ),
   "runbook must warn against repeating blocked native attempts without a new target signal",
 );
 assert(

@@ -208,7 +208,7 @@ const rerunGate = {
   ],
   reason: localUnblockerAvailable
     ? "A native target signal is currently available, so the native/manual capture sequence can be attempted."
-    : "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+    : "Do not repeat prior blocked emulator, package-reuse, quick-capture, picker, share-sheet, gesture, responsiveness, or visual-review attempts before a new native target signal exists.",
 };
 const verificationCommandsAfterNewSignal = [
   "npm run test:native-target-signal",

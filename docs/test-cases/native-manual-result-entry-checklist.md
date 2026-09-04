@@ -21,7 +21,7 @@ Capture manifest invalid artifacts: 31
 Default completed candidate exists: no
 Native rerun gate: blocked_until_new_native_target_signal
 Repeat blocked native attempts: false
-Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.
+Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, quick-capture, picker, share-sheet, gesture, responsiveness, or visual-review attempts before a new native target signal exists.
 Acceptable new native target signals:
 - An adb device reports state=device and can launch the app UI.
 - The host exposes /dev/kvm and emulator -accel-check succeeds.

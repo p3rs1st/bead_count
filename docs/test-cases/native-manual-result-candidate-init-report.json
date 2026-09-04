@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-04T20:23:15.436Z",
+  "generatedAt": "2026-09-04T22:24:12.757Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-candidate-init.ts",
@@ -27,7 +27,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "5b7a5aa1432398c6f4e64cba4519471f6a0dce277dc02f3d624d8668b20c0376"
+      "sha256": "a2a0934c1a8e56930cb333fd44997fd79a7db1bf7fbeaa93a0f14918a2b28a4d"
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
@@ -67,7 +67,7 @@
       "The host exposes /dev/kvm and emulator -accel-check succeeds.",
       "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
     ],
-    "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+    "reason": "Do not repeat prior blocked emulator, package-reuse, quick-capture, picker, share-sheet, gesture, responsiveness, or visual-review attempts before a new native target signal exists."
   },
   "passed": true,
   "skeleton": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",

@@ -53,7 +53,7 @@ Current native rerun gate from `docs/test-cases/native-manual-next-actions-repor
 
 - Native rerun gate: `blocked_until_new_native_target_signal`
 - Repeat blocked native attempts: `false`
-- Rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.
+- Rerun gate reason: Do not repeat prior blocked emulator, package-reuse, quick-capture, picker, share-sheet, gesture, responsiveness, or visual-review attempts before a new native target signal exists.
 - Acceptable new native target signals:
   - An adb device reports state=device and can launch the app UI.
   - The host exposes /dev/kvm and emulator -accel-check succeeds.
@@ -82,7 +82,7 @@ The preserved latest blocked run is diagnostic context only.
 
 The saved wait report status is historical gate context only. The current run above is still blocked, is not completion evidence, and does not allow native/manual completion to be claimed.
 
-Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until a new target signal is available. Future native attempts require one of these signals first: an adb device reports `state=device` and can launch the app UI, the host exposes `/dev/kvm` and emulator acceleration succeeds, or a stable simulator session can collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.
+Do not repeat prior blocked emulator, package-reuse, quick-capture, picker, share-sheet, gesture, responsiveness, or visual-review attempts before a new native target signal exists. Future native attempts require one of these signals first: an adb device reports `state=device` and can launch the app UI, the host exposes `/dev/kvm` and emulator acceleration succeeds, or a stable simulator session can collect native picker, share-sheet, gesture, responsiveness, and visual artifacts.
 
 ## Before Device Execution
 

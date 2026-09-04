@@ -268,7 +268,7 @@ print_plan() {
   echo "Device-readiness blockers: device_evidence=blocked, fixture_staging=blocked, app_launch=blocked"
   echo "Native rerun gate: blocked_until_new_native_target_signal"
   echo "Repeat blocked native attempts: false"
-  echo "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+  echo "Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, quick-capture, picker, share-sheet, gesture, responsiveness, or visual-review attempts before a new native target signal exists."
   echo "Acceptable new native target signals:"
   echo '- An adb device reports state=device and can launch the app UI.'
   echo '- The host exposes /dev/kvm and emulator -accel-check succeeds.'
@@ -658,7 +658,7 @@ run_connect_target_guidance() {
   echo 'Fallback adb command: /data00/home/liucaiyu/Android/Sdk/platform-tools/adb (absolute Android SDK platform-tools path for shells that do not bootstrap PATH)'
   echo 'Native rerun gate: blocked_until_new_native_target_signal'
   echo 'Repeat blocked native attempts: false'
-  echo 'Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.'
+  echo 'Native rerun gate reason: Do not repeat prior blocked emulator, package-reuse, quick-capture, picker, share-sheet, gesture, responsiveness, or visual-review attempts before a new native target signal exists.'
   echo "Connected-device quick start:"
   echo '  1. Connect a real Android device or stable simulator that can launch the app UI.'
   echo '  2. Run NATIVE_TARGET_WAIT_ATTEMPTS=120 NATIVE_TARGET_WAIT_INTERVAL_SECONDS=5 npm run native-target-wait while connecting the target; it is wait evidence only, not completion evidence.'

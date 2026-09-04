@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-09-04T20:59:49.757Z",
+  "generatedAt": "2026-09-04T22:17:37.021Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
-      "sha256": "8a19f3d8c44641a87790ed62686d867af2d8309991fe8289485bb828e4a79f57"
+      "sha256": "20f7665e85daf1d977a1447722a272cb910a03a6c65ab30abbffa08b1b135041"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -27,7 +27,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "00fdc590a02df5a4bbae825dff3f8b0b9572f4f13c5faac67321624aa7a8f66d"
+      "sha256": "c23af2b339edf5c02e4f2035cb9cb8df7827fcf2857b94bb54550c94a48d1df4"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -1447,7 +1447,7 @@
       "The host exposes /dev/kvm and emulator -accel-check succeeds.",
       "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
     ],
-    "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+    "reason": "Do not repeat prior blocked emulator, package-reuse, quick-capture, picker, share-sheet, gesture, responsiveness, or visual-review attempts before a new native target signal exists."
   },
   "nativeTargetSignalWaitReport": {
     "file": "docs/test-cases/native-target-signal-wait-report.json",

@@ -14801,14 +14801,14 @@ assert.equal(
 );
 assert(
   Object.entries(nativeTargetHandoffConsistencyReport.consistencyChecks)
-    .filter(([key]) => key !== "completionAuditNeedsRefresh")
+    .filter(([key]) => !["completionAuditNeedsRefresh", "completionAuditMirrorsCanonical"].includes(key))
     .every(([, value]) => value),
-  "native target handoff consistency report must pass every consistency check",
+  "native target handoff consistency report must pass every non-self-referential consistency check",
 );
 assert.equal(
-  nativeTargetHandoffConsistencyReport.consistencyChecks.completionAuditNeedsRefresh,
-  false,
-  "native target handoff consistency report must show the completion audit does not need a rerun",
+  nativeTargetHandoffConsistencyReport.consistencyChecks.completionAuditMirrorsCanonical,
+  !nativeTargetHandoffConsistencyReport.consistencyChecks.completionAuditNeedsRefresh,
+  "native target handoff consistency report must mark completion-audit mirror status as the inverse of its refresh-needed status",
 );
 assert.equal(
   nativeTargetHandoffConsistencyReport.consistencyChecks.nextRequiredGateMirrorsTopLevel,

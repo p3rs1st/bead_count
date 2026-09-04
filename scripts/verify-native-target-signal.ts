@@ -187,7 +187,7 @@ const localSignalStatus = localTargetSignalAvailable
   : "blocked_until_new_native_target_signal";
 const localSignalReason = localTargetSignalAvailable
   ? "A native target signal is currently available, so the native/manual capture sequence can be attempted."
-  : "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.";
+  : "Do not repeat prior blocked emulator, package-reuse, quick-capture, picker, share-sheet, gesture, responsiveness, or visual-review attempts before a new native target signal exists.";
 const rerunGate: NativeRerunGate = {
   ...nativeUnblockerReport.rerunGate,
   status: localSignalStatus,
@@ -377,7 +377,7 @@ let report = {
         `Run ${WIRELESS_ADB_TARGET_COMMAND} to discover wireless adb services; it writes ${WIRELESS_ADB_TARGET_ARTIFACT} and is not completion evidence.`,
         `If the device is already paired, run ${WIRELESS_ADB_CONNECT_COMMAND}.`,
         `If the device shows a pairing code, run ${WIRELESS_ADB_PAIR_COMMAND}; the pair code is redacted from saved reports.`,
-        "Do not repeat prior blocked native attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+        "Do not repeat prior blocked emulator, package-reuse, quick-capture, picker, share-sheet, gesture, responsiveness, or visual-review attempts before a new native target signal exists.",
         "Connect a real Android device or move to a host where /dev/kvm exists and emulator -accel-check succeeds.",
         "Then run npm run test:native-target-signal, npm run test:native-unblocker, npm run test:native-target-signal, npm run test:native-manual-session-script, and npm run native-manual-post-signal-check before preparing device fixtures.",
       ],
@@ -431,7 +431,7 @@ assert.equal(
   report.rerunGate.reason,
   report.observedSignals.localTargetSignalAvailable
     ? "A native target signal is currently available, so the native/manual capture sequence can be attempted."
-    : "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available.",
+    : "Do not repeat prior blocked emulator, package-reuse, quick-capture, picker, share-sheet, gesture, responsiveness, or visual-review attempts before a new native target signal exists.",
   "target signal reason must follow the current lightweight adb/KVM probe",
 );
 assert.equal(

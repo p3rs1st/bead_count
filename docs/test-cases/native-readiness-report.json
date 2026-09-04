@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-04T21:59:28.285Z",
+  "generatedAt": "2026-09-04T22:38:11.604Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-readiness.ts",
@@ -19,27 +19,27 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "e33da8a9b2fb6b57003d96f80fcfbed383598642a1c72a5205d4c1938f3edaf3"
+      "sha256": "955e6a955f66e35750c920700699c1cbbce77b49d00eec6ef0ae1d2ae3acc8b9"
     },
     {
       "file": "docs/test-cases/android-emulator-probe-report.json",
-      "sha256": "a0306c751f22ef0da1498c90f5ed2a020fca3a61f423ae550da6dbdf36f8e730"
+      "sha256": "579dd6480361a1713db07ab700c3e05bb89160d1cd89768fbe94937251646c04"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "5b7a5aa1432398c6f4e64cba4519471f6a0dce277dc02f3d624d8668b20c0376"
+      "sha256": "a2a0934c1a8e56930cb333fd44997fd79a7db1bf7fbeaa93a0f14918a2b28a4d"
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "9fcf00e6dbc60a8031cce6019e77a0cfb1b41baecd6b2a8addbb25a41e62463e"
+      "sha256": "02be041fa3cff5d2dd22fce04476950658a7179c5dc92639ecb4f44cd98d6def"
     },
     {
       "file": "docs/test-cases/native-manual-result-candidate-init-report.json",
-      "sha256": "4c529b2c882543b443dc8816090ae644c87ba997399588c6ece4f7c412ef2c19"
+      "sha256": "f5ce6c9c16cb5181c0ee387d98698272dd081c069ff770df2f806fe9280bd6b2"
     },
     {
       "file": "docs/test-cases/native-manual-result-entry-checklist-report.json",
-      "sha256": "8c356525e2bc5c06e4befe462e2c8fcca37165ac4fdb21dafabfd1d0f255fa0c"
+      "sha256": "45fa041622d300f85d3308d1f0fc6c687f74d40173a65109fb034d71acfd6bf8"
     }
   ],
   "automatedNativeReady": false,
@@ -54,7 +54,7 @@
       "The host exposes /dev/kvm and emulator -accel-check succeeds.",
       "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
     ],
-    "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+    "reason": "Do not repeat prior blocked emulator, package-reuse, quick-capture, picker, share-sheet, gesture, responsiveness, or visual-review attempts before a new native target signal exists."
   },
   "readiness": {
     "androidAutomatedReady": false,
@@ -647,7 +647,7 @@
         "The host exposes /dev/kvm and emulator -accel-check succeeds.",
         "A stable simulator session can launch the app UI and collect native picker, share-sheet, gesture, responsiveness, and visual artifacts."
       ],
-      "reason": "Do not repeat prior blocked emulator, package-reuse, or quick-capture attempts until an online adb device, KVM-capable host, or stable simulator signal is available."
+      "reason": "Do not repeat prior blocked emulator, package-reuse, quick-capture, picker, share-sheet, gesture, responsiveness, or visual-review attempts before a new native target signal exists."
     }
   },
   "nativeManualCaseNextSteps": {
