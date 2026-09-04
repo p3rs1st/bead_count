@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-09-04T21:06:16.951Z",
+  "generatedAt": "2026-09-04T21:37:18.717Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "23a6a14f84ddd4736b326c91b50265a35f9de80b990d7fe22a4f533f392de754"
+      "sha256": "0e8e8c670f986814feda95ce023271b80effc4e102ed9e6ae4c245ada1742c0a"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -19,7 +19,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "17c2781f64a1404ae8d3b38f8853f48545b0087b9718bda6727d46190e6d5567"
+      "sha256": "e2b2557bd092f1db2d6c58d2cd97dafdd0926985d6b6330917a98954cb3a72f0"
     },
     {
       "file": "scripts/verify-native-target-handoff-consistency.ts",
@@ -103,7 +103,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "de26da9840ff8db67f4b90f1b13b9d83fcd4e060a0a8d031822b48afa006bed8"
+      "sha256": "57875c311b31c97def71ae860fb617df4058ba68e97e52c3eae07d935795f9d6"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -111,7 +111,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "9f030f2f899f0474efb045e492e121072f847688c7ee68a9d7a706590b091118"
+      "sha256": "5c53e39ea6ba370100ac696f1a413d999eaf6706e472ba42cde8b48cf3b2687b"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
@@ -119,7 +119,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "f6a148feaef705fc7f938153dc0f7d8758bb005e20aace4cd6531e4b29acef00"
+      "sha256": "a9774e6e494ea8de8e6a1284430ca00aac0e996f59dd4a453637205d36463993"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -650,7 +650,7 @@
       "Optionally run `NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh` as the session-wrapper finalization check.",
       "Run `npm run test:completion-audit`; completion is only achieved when it reports zero blockers."
     ],
-    "rerunGuard": "Do not run blocked emulator/package-reuse attempts again until the native target signal changes."
+    "rerunGuard": "Do not repeat prior blocked emulator, package-reuse, quick-capture, picker, share-sheet, gesture, responsiveness, or visual-review attempts before a new native target signal exists."
   },
   "firstBlockedCaseFilteredCaptureRecipe": {
     "sourceReport": "docs/test-cases/native-manual-execution-queue-report.json",

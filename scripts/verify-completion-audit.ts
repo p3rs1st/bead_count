@@ -25276,7 +25276,8 @@ assert.deepEqual(
       "Optionally run `NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh` as the session-wrapper finalization check.",
       "Run `npm run test:completion-audit`; completion is only achieved when it reports zero blockers.",
     ],
-    rerunGuard: "Do not run blocked emulator/package-reuse attempts again until the native target signal changes.",
+    rerunGuard:
+      "Do not repeat prior blocked emulator, package-reuse, quick-capture, picker, share-sheet, gesture, responsiveness, or visual-review attempts before a new native target signal exists.",
   },
   "native manual handoff report must expose the connected-device quick start",
 );
