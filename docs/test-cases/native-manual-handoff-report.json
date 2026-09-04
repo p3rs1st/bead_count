@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-04T17:11:25.119Z",
+  "generatedAt": "2026-09-04T18:08:24.435Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
@@ -103,7 +103,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "a293741258dc333e44459b2dc8bfd8ef794f44fca51e6c88ed4c781cb84895de"
+      "sha256": "a4216808e40222b66a3509b99e4944ffc567e4fef210fd1c9b1ca03f19ca4139"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -111,15 +111,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "82b02e49148a75eb1d756064c1746a9c94f7bd35642569e271c1e9955f06d89f"
+      "sha256": "41f2c6eea423af823a0d8b47c3ef1110ddf0a41b8944bc1021705eb29c70144e"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "2002509e5bafb92666d1a3ab49ced4522eb105b58b86f9ab0edc9e91f5d5f878"
+      "sha256": "89f381c783ee093cb5a31154c1950566bdfee7c78c74cfcb8692e6d7dc15f6bb"
     },
     {
       "file": "docs/test-cases/native-manual-session-preflight-report.json",
-      "sha256": "bdd8cf0cc9b1bac70c1fdfc71a057b36d803780220afd05f25b5699fdd00c36d"
+      "sha256": "b2136f6166011d54c7a531ec383514aaf824f2963bc09043c984879272645c8e"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -2290,7 +2290,7 @@
   },
   "caseEvidenceCapture": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
-    "result": "native_rerun_gate_closed_for_case_capture",
+    "result": "no_case_selected_for_native_case_capture",
     "manualCasesStillRequired": true,
     "commandExamples": {
       "native-pattern-generated-grid": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",

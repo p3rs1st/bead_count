@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-18T11:21:57.142Z",
+  "generatedAt": "2026-09-04T18:00:15.403Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-audit-refresh.ts",
-      "sha256": "708d7506316c95de8504c2501f283c945a79cf3302e4c4553075360dd61ae534"
+      "sha256": "4079ed600862c77cff30ccf0dd3e20786517852a88c8e04b51303d5657b4c14f"
     },
     {
       "file": "scripts/stableGeneratedReport.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "scripts/refresh-native-manual-audit-evidence.ts",
-      "sha256": "fd5327dd4631f21494b52052dcb0786fb4da936678617d85b487758d143860be"
+      "sha256": "dc79d5cde9a5cab668fdf68d9b240e42787411fded87a70514aab72f8bd9e94c"
     }
   ],
   "passed": true,
@@ -25,8 +25,8 @@
   },
   "guardrailCommandCount": 10,
   "finalSnapshotCommandCount": 31,
-  "postLocalSnapshotCommandCount": 20,
-  "totalCommandCount": 61,
+  "postLocalSnapshotCommandCount": 21,
+  "totalCommandCount": 62,
   "assertions": [
     "guardrail commands run before final sourceSnapshot rebuild",
     "readiness and apply negative guardrails are excluded from the final rebuild phase",

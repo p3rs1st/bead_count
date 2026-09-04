@@ -235,6 +235,9 @@ assertBeforeInPostLocal("test:native-manual-session-script", "test:native-manual
 assertBeforeInPostLocal("test:native-manual-handoff", "test:native-manual-blocker-action-matrix");
 assertBeforeInPostLocal("test:native-target-handoff-consistency", "test:completion-audit");
 assertBeforeInPostLocal("test:native-manual-execution-queue-negative", "test:completion-audit");
+assertBeforeInPostLocal("test:native-manual-blocker-action-matrix", "test:completion-traceability");
+assertBeforeInPostLocal("test:completion-traceability", "test:test-evidence-integrity");
+assertBeforeInPostLocal("test:completion-traceability", "test:completion-audit");
 assertBeforeInPostLocal("test:native-manual-blocker-action-matrix", "test:test-evidence-integrity");
 assertBeforeInPostLocal("test:test-evidence-integrity", "test:completion-audit");
 
@@ -257,6 +260,7 @@ const allowedDuplicateCommands = new Set([
   "test:native-target-handoff-consistency",
   "test:native-manual-execution-queue-negative",
   "test:native-manual-blocker-action-matrix",
+  "test:completion-traceability",
   "test:test-evidence-integrity",
   "test:native-result-candidate-init-verify",
   "test:native-result-readiness",
