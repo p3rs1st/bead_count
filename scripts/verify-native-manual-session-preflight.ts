@@ -595,6 +595,11 @@ const parseAdbDevices = (output: string) =>
       const [serial = "unknown", state = "unknown"] = line.split(/\s+/);
       return { serial, state, raw: line };
     });
+const normalizeAdbStderr = (stderr: string) =>
+  stderr
+    .split(/\r?\n/)
+    .filter((line) => !/^\* daemon (not running; starting now|started successfully)/.test(line.trim()))
+    .join("\n");
 
 const packageJson = readJson<PackageJson>("package.json");
 const sessionScriptReport = readJson<SessionScriptReport>("docs/test-cases/native-manual-session-script-report.json");
@@ -1307,7 +1312,7 @@ let report = {
     exitCode: adbProbe.status,
     signal: adbProbe.signal,
     stdoutTail: tail(adbProbe.stdout),
-    stderrTail: tail(adbProbe.stderr),
+    stderrTail: tail(normalizeAdbStderr(adbProbe.stderr)),
     devices: adbDevices,
     onlineDeviceCount: onlineDevices.length,
     reportOnlineDeviceCounts,
