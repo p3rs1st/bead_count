@@ -1,4 +1,5 @@
-import { toByteArray } from "base64-js";
+import { fromByteArray, toByteArray } from "base64-js";
+import { Buffer } from "buffer/";
 import jpeg from "jpeg-js";
 import { PatternBead, PatternRecognitionResult } from "./types";
 import { ALL_PALETTE_COLORS } from "./palette";
@@ -929,7 +930,7 @@ const findLegendLabelBoxes = async (image: ReturnType<typeof decodeJpegPixels>) 
       group,
       score: group.length * 100000 + group.reduce((sum, item) => sum + item.width * item.height, 0),
     }))
-    .sort((a, b) => b.score - a.score)[0]?.group ?? [];
+    .sort((a, b) => b.score - a.score)[0]?.group ?? (candidates.length === 1 ? candidates : []);
 
   return bestGroup.sort((a, b) => a.top - b.top || a.left - b.left);
 };
@@ -1257,7 +1258,7 @@ const recognizeLegendUsage = async (image: ReturnType<typeof decodeJpegPixels>):
     .sort((a, b) => b.count - a.count)
     .map(({ confidence: _confidence, ...item }) => item);
   return {
-    beads: result.length >= 2 ? result : [],
+    beads: result,
     labelCount: boxes.length,
     parsedCount,
   };
@@ -1412,26 +1413,31 @@ const describeRecognitionSamples = (
 export const recognizePatternImageBase64 = async (
   legendBase64: string,
   bodyBase64 = legendBase64,
+  mode: "strict" | "review" | "grid" = "strict",
 ): Promise<PatternRecognitionResult> => {
-  const legendImage = decodeJpegPixels(legendBase64);
-  await yieldToUI();
-  const legendMatches = await recognizeLegendUsage(legendImage);
-  if (
-    legendMatches.labelCount >= 2 &&
-    legendMatches.beads.length === legendMatches.labelCount &&
-    legendMatches.parsedCount === legendMatches.labelCount
-  ) {
-    return {
-      beads: legendMatches.beads,
-      method: "legend-usage",
-      confidence: "high",
-      note: "已优先读取图纸色号用量栏；未使用豆子颜色估算。",
-    };
-  }
-  if (legendMatches.labelCount >= 2) {
-    throw new Error(
-      `图纸色号栏识别不完整：检测到 ${legendMatches.labelCount} 个色号标签，成功读取 ${legendMatches.parsedCount} 个。为避免错误扣减，未保存本次结果。请放大或裁正图纸后重试。`,
-    );
+  if (mode !== "grid") {
+    const legendImage = decodeJpegPixels(legendBase64);
+    await yieldToUI();
+    const legend = await recognizeLegendUsage(legendImage);
+    if (
+      legend.labelCount > 0 &&
+      legend.beads.length === legend.labelCount &&
+      legend.parsedCount === legend.labelCount
+    ) {
+      return {
+        beads: legend.beads,
+        method: "legend-usage",
+        confidence: "high",
+        note: "已优先读取图纸色号用量栏；未使用豆子颜色估算。",
+      };
+    }
+    if (legend.labelCount >= 2) {
+      const note = `图纸色号栏识别不完整：检测到 ${legend.labelCount} 个色号标签，读取了 ${legend.beads.length} 种颜色。请对照原图补齐，或改为按格识别。`;
+      if (mode === "strict") {
+        throw new Error(`图纸色号栏识别不完整：检测到 ${legend.labelCount} 个色号标签，成功读取 ${legend.parsedCount} 个。为避免错误扣减，未保存本次结果。请放大或裁正图纸后重试。`);
+      }
+      return { beads: legend.beads, method: "legend-usage", confidence: "low", note, requiresReview: true };
+    }
   }
 
   const image = decodeJpegPixels(bodyBase64);
@@ -1533,7 +1539,85 @@ export const recognizePatternImageBase64 = async (
   };
 };
 
-export const recognizePatternImage = async (uri: string): Promise<PatternRecognitionResult> => {
+export const generatePhotoPattern = async (base64: string, gridSize: number, stockColors?: string[]) => {
+  const image = decodeJpegPixels(base64);
+  const columns = Math.max(1, Math.round(gridSize * image.width / Math.max(image.width, image.height)));
+  const rows = Math.max(1, Math.round(gridSize * image.height / Math.max(image.width, image.height)));
+  const colors = stockColors
+    ? PALETTE_SAMPLES.filter((color) => stockColors.includes(color.mard))
+    : PALETTE_SAMPLES;
+  if (!colors.length) throw new Error("当前库存没有可用于生成图纸的颜色。");
+  const nearest = (sample: Pick<Pixel, "r" | "g" | "b">, palette: PaletteSample[]) =>
+    palette.reduce((best, color) => colorDistance(sample, color) < colorDistance(sample, best) ? color : best);
+  const pixels: Array<Pick<Pixel, "r" | "g" | "b">> = [];
+  const frequency = new Map<PaletteSample, number>();
+  for (let row = 0; row < rows; row += 1) {
+    if (row % 4 === 0) await yieldToUI();
+    for (let col = 0; col < columns; col += 1) {
+      const pixel = { r: 0, g: 0, b: 0 };
+      for (let dy = 0; dy < 3; dy += 1) {
+        for (let dx = 0; dx < 3; dx += 1) {
+          const x = Math.floor((col + (dx + 0.5) / 3) * image.width / columns);
+          const y = Math.floor((row + (dy + 0.5) / 3) * image.height / rows);
+          const offset = (y * image.width + x) * 4;
+          pixel.r += image.data[offset] / 9;
+          pixel.g += image.data[offset + 1] / 9;
+          pixel.b += image.data[offset + 2] / 9;
+        }
+      }
+      const color = nearest(pixel, colors);
+      frequency.set(color, (frequency.get(color) ?? 0) + 1);
+      pixels.push(pixel);
+    }
+  }
+  const palette = [...frequency.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12).map(([color]) => color);
+  const cells = pixels.map((pixel) => nearest(pixel, palette));
+  const cellSize = 20;
+  const width = columns * cellSize + 1;
+  const height = rows * cellSize + 1;
+  const data = new Uint8Array(width * height * 4);
+  const counts = new Map<PaletteSample, number>();
+  for (const color of cells) counts.set(color, (counts.get(color) ?? 0) + 1);
+  for (let y = 0; y < height; y += 1) {
+    for (let x = 0; x < width; x += 1) {
+      const offset = (y * width + x) * 4;
+      const color = cells[Math.floor(y / cellSize) * columns + Math.floor(x / cellSize)];
+      const gridLine = x % cellSize === 0 || y % cellSize === 0;
+      data[offset] = gridLine ? 120 : color.r;
+      data[offset + 1] = gridLine ? 120 : color.g;
+      data[offset + 2] = gridLine ? 120 : color.b;
+      data[offset + 3] = 255;
+    }
+  }
+  await yieldToUI();
+  // jpeg-js uses Buffer.from in its synchronous CommonJS encoder.
+  const jpegGlobals = globalThis as { Buffer?: { from(bytes: number[]): Uint8Array } };
+  const originalBuffer = jpegGlobals.Buffer;
+  let encoded: Uint8Array;
+  try {
+    jpegGlobals.Buffer ??= Buffer;
+    encoded = jpeg.encode({ width, height, data }, 90).data;
+  } finally {
+    if (originalBuffer === undefined) delete jpegGlobals.Buffer;
+  }
+  return {
+    base64: fromByteArray(encoded),
+    rows,
+    columns,
+    beads: [...counts.entries()].map(([color, count]) => ({
+      key: paletteKey(color), mard: color.mard, coco: color.coco, colorHex: color.hex, count,
+    })),
+    note: `照片已生成 ${columns} × ${rows} 格图纸，共 ${counts.size} 色。请核对用色和库存。`,
+  };
+};
+
+export const generatePhotoPatternFromUri = async (uri: string, gridSize: number, stockColors?: string[]) => {
+  const { manipulateAsync, SaveFormat, readFileAsBase64 } = await loadExpoImageTools();
+  const normalized = await manipulateAsync(uri, [], { compress: 0.9, format: SaveFormat.JPEG });
+  return generatePhotoPattern(await readFileAsBase64(normalized.uri), gridSize, stockColors);
+};
+
+export const recognizePatternImage = async (uri: string, mode?: "review" | "grid"): Promise<PatternRecognitionResult> => {
   const { manipulateAsync, SaveFormat, readFileAsBase64 } = await loadExpoImageTools();
   let sourceUri = uri;
   let sourceBase64 = await readFileAsBase64(uri);
@@ -1565,5 +1649,5 @@ export const recognizePatternImage = async (uri: string): Promise<PatternRecogni
     normalizeForWidth(1440),
     normalizeForWidth(720),
   ]);
-  return recognizePatternImageBase64(legendBase64, bodyBase64);
+  return recognizePatternImageBase64(legendBase64, bodyBase64, mode);
 };

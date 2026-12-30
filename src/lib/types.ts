@@ -29,6 +29,7 @@ export type PatternRecognitionResult = {
   method: PatternRecognitionMethod;
   confidence: "low" | "medium" | "high";
   note: string;
+  requiresReview?: true;
 };
 
 export type Pattern = {
@@ -39,6 +40,10 @@ export type Pattern = {
   beads: PatternBead[];
   status: "available" | "deducted";
   deductedDeltas?: BeadDelta[];
+  colorReplacements?: Record<string, string>;
+  gridRows?: number;
+  gridColumns?: number;
+  makingRow?: number;
   recognitionStatus: PatternRecognitionStatus;
   recognition: {
     method?: PatternRecognitionMethod;
@@ -60,6 +65,7 @@ export type AccountData = {
 
 export type AppState = {
   activeAccountId: string;
+  autoDeductOnImport?: boolean;
   accounts: Account[];
   dataByAccount: Record<string, AccountData>;
 };

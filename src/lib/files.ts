@@ -119,7 +119,7 @@ export const safeBackupZipFileName = (account: Pick<Account, "id" | "name">, tim
   return `bead_count_backup_${baseName}_${timestamp}.zip`;
 };
 
-const appendJsonField = (parts: string[], key: string, value: JsonPrimitive | undefined) => {
+const appendJsonField = (parts: string[], key: string, value: JsonPrimitive | Record<string, string> | undefined) => {
   if (value === undefined) {
     return;
   }
@@ -176,6 +176,10 @@ const stringifyPatternResponsive = async (pattern: Pattern) => {
   }
   fields.push(`${JSON.stringify("beads")}:${beads}`);
   appendJsonField(fields, "status", pattern.status);
+  appendJsonField(fields, "colorReplacements", pattern.colorReplacements);
+  appendJsonField(fields, "gridRows", pattern.gridRows);
+  appendJsonField(fields, "gridColumns", pattern.gridColumns);
+  appendJsonField(fields, "makingRow", pattern.makingRow);
   if (pattern.deductedDeltas !== undefined) {
     const deductedDeltas = await stringifyJsonArrayResponsive(pattern.deductedDeltas, (delta) => JSON.stringify(delta));
     if (fields.length) {

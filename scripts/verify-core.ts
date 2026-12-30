@@ -20,7 +20,7 @@ import {
   sanitizeImportedData,
   sanitizeImportedDataResponsive,
 } from "../src/lib/files";
-import { recognizePatternImageBase64 } from "../src/lib/patternRecognition";
+import { generatePhotoPattern, recognizePatternImageBase64 } from "../src/lib/patternRecognition";
 import { emptyAccountData, normalizeAppState, normalizeAppStateResponsive, safeRestoredPatternImageFileName } from "../src/lib/storage";
 import type { Account, AccountData, AppState, BeadItem, Pattern } from "../src/lib/types";
 import { reuseGeneratedAtWhenUnchanged } from "./stableGeneratedReport";
@@ -571,7 +571,7 @@ const buildFalseTinyGridBoundsPattern = () => {
   });
 };
 
-const buildTwoColorLegendPattern = () => {
+const buildTwoColorLegendPattern = (singleColor = false) => {
   const width = 720;
   const height = 720;
   const frame = Buffer.alloc(width * height * 4);
@@ -589,7 +589,7 @@ const buildTwoColorLegendPattern = () => {
   [
     ["F2", 7],
     ["B2", 3],
-  ].forEach(([mard, count], index) => {
+  ].slice(0, singleColor ? 1 : 2).forEach(([mard, count], index) => {
     const left = 52;
     const top = 52 + index * 44;
     const labelWidth = 126;
@@ -1728,6 +1728,16 @@ const runRecognitionChecks = async () => {
   assert.equal(twoColorLegendCounts.get("F2"), 7, `two-color legend keeps F2 legend count: ${JSON.stringify(twoColorLegendResult.beads)}`);
   assert.equal(twoColorLegendCounts.get("B2"), 3, `two-color legend keeps B2 legend count: ${JSON.stringify(twoColorLegendResult.beads)}`);
 
+  const singleLegend = await recognizePatternImageBase64(buildTwoColorLegendPattern(true), gridPatternBase64);
+  assert.equal(singleLegend.method, "legend-usage");
+  assert.deepEqual(singleLegend.beads.map(({ mard, count }) => ({ mard, count })), [{ mard: "F2", count: 7 }]);
+  const photoPattern = await generatePhotoPattern(gridPatternBase64, 16, ["F2", "B2"]);
+  assert.equal(photoPattern.beads.reduce((sum, bead) => sum + bead.count, 0), 16 * 16);
+  assert.ok(photoPattern.beads.every((bead) => ["F2", "B2"].includes(bead.mard)));
+  const photoJpeg = jpeg.decode(Buffer.from(photoPattern.base64, "base64"));
+  assert.equal(photoJpeg.width, 321);
+  assert.equal(photoJpeg.height, 321);
+
   const extendedPrefixLegendPatternBase64 = buildExtendedPrefixLegendPattern();
   const extendedPrefixLegendResult = await recognizePatternImageBase64(extendedPrefixLegendPatternBase64, gridPatternBase64);
   assert.equal(extendedPrefixLegendResult.method, "legend-usage", "extended-prefix legend usage must take priority over grid color counting");
@@ -1762,6 +1772,12 @@ const runRecognitionChecks = async () => {
     "图纸色号栏识别不完整：检测到 2 个色号标签，成功读取 1 个。为避免错误扣减，未保存本次结果。请放大或裁正图纸后重试。",
     "incomplete legend usage must fail instead of falling back to conflicting grid counts",
   );
+
+  const partialLegend = await recognizePatternImageBase64(incompleteLegendPatternBase64, gridPatternBase64, "review");
+  assert.equal(partialLegend.requiresReview, true);
+  assert.equal(partialLegend.beads.length, 1);
+  const explicitGrid = await recognizePatternImageBase64(incompleteLegendPatternBase64, gridPatternBase64, "grid");
+  assert.equal(explicitGrid.method, "grid-color-count");
 
   const zeroCountLegendPatternBase64 = buildZeroCountLegendPattern();
   let zeroCountLegendError = "";

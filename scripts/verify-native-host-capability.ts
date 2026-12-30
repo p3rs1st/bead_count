@@ -102,7 +102,7 @@ const runCommandStdout = (command: string, args: string[], timeout = 15000) => {
 const readIfExists = (filePath: string) => (existsSync(filePath) ? readFileSync(filePath, "utf8") : "");
 const readTrimIfExists = (filePath: string) => readIfExists(filePath).trim();
 const commandPath = (name: string) =>
-  (process.env.PATH ?? "")
+  String(process.env.PATH ?? "")
     .split(path.delimiter)
     .filter(Boolean)
     .map((directory) => path.join(directory, name))

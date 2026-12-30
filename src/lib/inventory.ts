@@ -286,6 +286,26 @@ export const sanitizeDeductedDeltasResponsive = async (
   return sanitizedDeltas;
 };
 
+const sanitizeColorReplacements = (value: unknown): Pattern["colorReplacements"] => {
+  if (!isRecord(value)) return undefined;
+  const entries = Object.entries(value).filter((entry): entry is [string, string] => {
+    const [from, to] = entry;
+    return /^[A-Z]+[0-9]+$/.test(from) && typeof to === "string" && /^[A-Z]+[0-9]+$/.test(to) && from !== to;
+  });
+  return entries.length ? Object.fromEntries(entries) : undefined;
+};
+
+const sanitizePatternProgress = (pattern: Pattern) => {
+  const valid = (value?: number): value is number =>
+    typeof value === "number" && Number.isSafeInteger(value) && value > 0;
+  const gridRows = valid(pattern.gridRows) && valid(pattern.gridColumns) ? pattern.gridRows : undefined;
+  return {
+    gridRows,
+    gridColumns: gridRows ? pattern.gridColumns : undefined,
+    makingRow: valid(pattern.makingRow) ? Math.min(pattern.makingRow, gridRows ?? 9999) : undefined,
+  };
+};
+
 export const sanitizePattern = (pattern: Pattern): Pattern => {
   const beads = sanitizePatternBeads(pattern.beads);
   const status = patternStatuses.has(pattern.status) ? pattern.status : "available";
@@ -298,6 +318,8 @@ export const sanitizePattern = (pattern: Pattern): Pattern => {
     beads,
     status,
     deductedDeltas: deductedDeltas.length ? deductedDeltas : undefined,
+    colorReplacements: sanitizeColorReplacements(pattern.colorReplacements),
+    ...sanitizePatternProgress(pattern),
     recognitionStatus,
     recognition: {
       confidence: recognitionConfidences.has(pattern.recognition?.confidence) ? pattern.recognition.confidence : "low",
@@ -321,6 +343,8 @@ export const sanitizePatternResponsive = async (pattern: Pattern): Promise<Patte
     beads,
     status,
     deductedDeltas: deductedDeltas.length ? deductedDeltas : undefined,
+    colorReplacements: sanitizeColorReplacements(pattern.colorReplacements),
+    ...sanitizePatternProgress(pattern),
     recognitionStatus,
     recognition: {
       confidence: recognitionConfidences.has(pattern.recognition?.confidence) ? pattern.recognition.confidence : "low",
